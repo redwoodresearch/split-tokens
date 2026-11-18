@@ -1,0 +1,11 @@
+2026-11-18 15:46:17,959 ServiceClient initialized for session 4d3c00cd-610b-5feb-94b5-d179549c0111
+2026-11-18 15:46:21,778 Qwen/Qwen3.6-35B-A3B hot families ['pig_latin', 'spell_backwards', 'rot13', 'remove_vowels', 'misspell', 'portmanteau', 'invent_word', 'pattern']
+2026-11-18 15:47:32,626 Qwen/Qwen3.6-35B-A3B convs {'kept': 500, 'divergent': 78, 'rejected': 6, 't0': 1795045581.779217} usage {'requests': 9937, 'prompt_tokens': 707354, 'sampled_tokens': 106807}
+2026-11-18 15:47:45,511 Qwen/Qwen3.6-35B-A3B convs {'kept': 1000, 'divergent': 145, 'rejected': 7, 't0': 1795045581.779217} usage {'requests': 11953, 'prompt_tokens': 963372, 'sampled_tokens': 127281}
+2026-11-18 15:47:55,205 Qwen/Qwen3.6-35B-A3B convs {'kept': 1500, 'divergent': 238, 'rejected': 7, 't0': 1795045581.779217} usage {'requests': 13453, 'prompt_tokens': 1219160, 'sampled_tokens': 141612}
+2026-11-18 15:48:04,769 Qwen/Qwen3.6-35B-A3B convs {'kept': 2000, 'divergent': 325, 'rejected': 9, 't0': 1795045581.779217} usage {'requests': 14985, 'prompt_tokens': 1484008, 'sampled_tokens': 157058}
+2026-11-18 15:48:11,379 Qwen/Qwen3.6-35B-A3B convs {'kept': 2500, 'divergent': 435, 'rejected': 9, 't0': 1795045581.779217} usage {'requests': 16019, 'prompt_tokens': 1707166, 'sampled_tokens': 167437}
+2026-11-18 15:48:17,637 Qwen/Qwen3.6-35B-A3B convs {'kept': 3000, 'divergent': 553, 'rejected': 11, 't0': 1795045581.779217} usage {'requests': 16979, 'prompt_tokens': 1916726, 'sampled_tokens': 176718}
+2026-11-18 15:48:20,669 Qwen/Qwen3.6-35B-A3B convs {'kept': 3500, 'divergent': 683, 'rejected': 11, 't0': 1795045581.779217} usage {'requests': 17486, 'prompt_tokens': 2049351, 'sampled_tokens': 181293}
+2026-11-18 15:48:24,980 Qwen/Qwen3.6-35B-A3B CONVS DONE {'kept': 3989, 'divergent': 807, 'rejected': 11, 't0': 1795045581.779217} usage {'requests': 17975, 'prompt_tokens': 2177615, 'sampled_tokens': 186094} errors 0 []
+2026-11-18 15:48:24,980 elapsed 123s
