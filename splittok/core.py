@@ -63,6 +63,7 @@ __all__ = [
     "canonical_ids",
     "decode",
     "diff_spans",
+    "divergence_stats",
     "divergent_spans",
     "gather",
     "get_clients",
@@ -403,6 +404,28 @@ def divergent_spans(conv: Conversation, **kw) -> list[Span]:
             )
         )
     return out
+
+
+def divergence_stats(conv: Conversation, **kw) -> dict:
+    """JSON-ready native-vs-strict-replay summary of one conversation: replayable, divergent,
+    native_ids, replay_ids, n_divergent_turns, n_divergent_tokens (native tokens inside differing
+    spans), token_count_diff (native minus replay), regions and the spans themselves."""
+    try:
+        spans = divergent_spans(conv, **kw)
+    except ReplayError as e:
+        return {"replayable": False, "error": str(e), "native_ids": native_ids(conv, **kw)}
+    nat, rep = native_ids(conv, **kw), replay_ids(conv, **kw)
+    return {
+        "replayable": True,
+        "divergent": nat != rep,
+        "native_ids": nat,
+        "replay_ids": rep,
+        "n_divergent_turns": len({s.turn for s in spans}),
+        "n_divergent_tokens": sum(len(s.native_ids) for s in spans),
+        "token_count_diff": len(nat) - len(rep),
+        "regions": sorted({s.region for s in spans}),
+        "spans": [asdict(s) for s in spans],
+    }
 
 
 # ----------------------------------------------------------------------------- Tinker
