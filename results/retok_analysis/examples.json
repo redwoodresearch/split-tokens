@@ -1,0 +1,2549 @@
+{
+ "motivating": {
+  "a-p-p-l-e": {
+   "canonical": [
+    "a",
+    "-p",
+    "-p",
+    "-l",
+    "-e"
+   ],
+   "n_segmentations": 16,
+   "alternatives_fewest_tokens_first": [
+    [
+     "a",
+     "-",
+     "p",
+     "-p",
+     "-l",
+     "-e"
+    ],
+    [
+     "a",
+     "-p",
+     "-",
+     "p",
+     "-l",
+     "-e"
+    ],
+    [
+     "a",
+     "-p",
+     "-p",
+     "-",
+     "l",
+     "-e"
+    ],
+    [
+     "a",
+     "-p",
+     "-p",
+     "-l",
+     "-",
+     "e"
+    ],
+    [
+     "a",
+     "-",
+     "p",
+     "-",
+     "p",
+     "-l",
+     "-e"
+    ],
+    [
+     "a",
+     "-",
+     "p",
+     "-p",
+     "-",
+     "l",
+     "-e"
+    ],
+    [
+     "a",
+     "-",
+     "p",
+     "-p",
+     "-l",
+     "-",
+     "e"
+    ],
+    [
+     "a",
+     "-p",
+     "-",
+     "p",
+     "-",
+     "l",
+     "-e"
+    ]
+   ]
+  },
+  "a p p l e": {
+   "canonical": [
+    "a",
+    " p",
+    " p",
+    " l",
+    " e"
+   ],
+   "n_segmentations": 16,
+   "alternatives_fewest_tokens_first": [
+    [
+     "a",
+     " ",
+     "p",
+     " p",
+     " l",
+     " e"
+    ],
+    [
+     "a",
+     " p",
+     " ",
+     "p",
+     " l",
+     " e"
+    ],
+    [
+     "a",
+     " p",
+     " p",
+     " ",
+     "l",
+     " e"
+    ],
+    [
+     "a",
+     " p",
+     " p",
+     " l",
+     " ",
+     "e"
+    ],
+    [
+     "a",
+     " ",
+     "p",
+     " ",
+     "p",
+     " l",
+     " e"
+    ],
+    [
+     "a",
+     " ",
+     "p",
+     " p",
+     " ",
+     "l",
+     " e"
+    ],
+    [
+     "a",
+     " ",
+     "p",
+     " p",
+     " l",
+     " ",
+     "e"
+    ],
+    [
+     "a",
+     " p",
+     " ",
+     "p",
+     " ",
+     "l",
+     " e"
+    ]
+   ]
+  },
+  "apple": {
+   "canonical": [
+    "apple"
+   ],
+   "n_segmentations": 14,
+   "alternatives_fewest_tokens_first": [
+    [
+     "ap",
+     "ple"
+    ],
+    [
+     "app",
+     "le"
+    ],
+    [
+     "appl",
+     "e"
+    ],
+    [
+     "a",
+     "p",
+     "ple"
+    ],
+    [
+     "a",
+     "pp",
+     "le"
+    ],
+    [
+     "ap",
+     "p",
+     "le"
+    ],
+    [
+     "ap",
+     "pl",
+     "e"
+    ],
+    [
+     "app",
+     "l",
+     "e"
+    ]
+   ]
+  },
+  " apple": {
+   "canonical": [
+    " apple"
+   ],
+   "n_segmentations": 28,
+   "alternatives_fewest_tokens_first": [
+    [
+     " ",
+     "apple"
+    ],
+    [
+     " ap",
+     "ple"
+    ],
+    [
+     " app",
+     "le"
+    ],
+    [
+     " appl",
+     "e"
+    ],
+    [
+     " ",
+     "ap",
+     "ple"
+    ],
+    [
+     " ",
+     "app",
+     "le"
+    ],
+    [
+     " ",
+     "appl",
+     "e"
+    ],
+    [
+     " a",
+     "p",
+     "ple"
+    ]
+   ]
+  },
+  "Apple": {
+   "canonical": [
+    "Apple"
+   ],
+   "n_segmentations": 13,
+   "alternatives_fewest_tokens_first": [
+    [
+     "Ap",
+     "ple"
+    ],
+    [
+     "App",
+     "le"
+    ],
+    [
+     "A",
+     "p",
+     "ple"
+    ],
+    [
+     "A",
+     "pp",
+     "le"
+    ],
+    [
+     "Ap",
+     "p",
+     "le"
+    ],
+    [
+     "Ap",
+     "pl",
+     "e"
+    ],
+    [
+     "App",
+     "l",
+     "e"
+    ],
+    [
+     "A",
+     "p",
+     "p",
+     "le"
+    ]
+   ]
+  },
+  " Apple": {
+   "canonical": [
+    " Apple"
+   ],
+   "n_segmentations": 27,
+   "alternatives_fewest_tokens_first": [
+    [
+     " ",
+     "Apple"
+    ],
+    [
+     " Ap",
+     "ple"
+    ],
+    [
+     " App",
+     "le"
+    ],
+    [
+     " Appl",
+     "e"
+    ],
+    [
+     " ",
+     "Ap",
+     "ple"
+    ],
+    [
+     " ",
+     "App",
+     "le"
+    ],
+    [
+     " A",
+     "p",
+     "ple"
+    ],
+    [
+     " A",
+     "pp",
+     "le"
+    ]
+   ]
+  },
+  "APPLE": {
+   "canonical": [
+    "APPLE"
+   ],
+   "n_segmentations": 13,
+   "alternatives_fewest_tokens_first": [
+    [
+     "AP",
+     "PLE"
+    ],
+    [
+     "APP",
+     "LE"
+    ],
+    [
+     "A",
+     "P",
+     "PLE"
+    ],
+    [
+     "A",
+     "PP",
+     "LE"
+    ],
+    [
+     "AP",
+     "P",
+     "LE"
+    ],
+    [
+     "AP",
+     "PL",
+     "E"
+    ],
+    [
+     "APP",
+     "L",
+     "E"
+    ],
+    [
+     "A",
+     "P",
+     "P",
+     "LE"
+    ]
+   ]
+  },
+  "A-P-P-L-E": {
+   "canonical": [
+    "A",
+    "-P",
+    "-P",
+    "-L",
+    "-E"
+   ],
+   "n_segmentations": 16,
+   "alternatives_fewest_tokens_first": [
+    [
+     "A",
+     "-",
+     "P",
+     "-P",
+     "-L",
+     "-E"
+    ],
+    [
+     "A",
+     "-P",
+     "-",
+     "P",
+     "-L",
+     "-E"
+    ],
+    [
+     "A",
+     "-P",
+     "-P",
+     "-",
+     "L",
+     "-E"
+    ],
+    [
+     "A",
+     "-P",
+     "-P",
+     "-L",
+     "-",
+     "E"
+    ],
+    [
+     "A",
+     "-",
+     "P",
+     "-",
+     "P",
+     "-L",
+     "-E"
+    ],
+    [
+     "A",
+     "-",
+     "P",
+     "-P",
+     "-",
+     "L",
+     "-E"
+    ],
+    [
+     "A",
+     "-",
+     "P",
+     "-P",
+     "-L",
+     "-",
+     "E"
+    ],
+    [
+     "A",
+     "-P",
+     "-",
+     "P",
+     "-",
+     "L",
+     "-E"
+    ]
+   ]
+  },
+  "A, P, P, L, E": {
+   "canonical": [
+    "A",
+    ",",
+    " P",
+    ",",
+    " P",
+    ",",
+    " L",
+    ",",
+    " E"
+   ],
+   "n_segmentations": 16,
+   "alternatives_fewest_tokens_first": [
+    [
+     "A",
+     ",",
+     " ",
+     "P",
+     ",",
+     " P",
+     ",",
+     " L",
+     ",",
+     " E"
+    ],
+    [
+     "A",
+     ",",
+     " P",
+     ",",
+     " ",
+     "P",
+     ",",
+     " L",
+     ",",
+     " E"
+    ],
+    [
+     "A",
+     ",",
+     " P",
+     ",",
+     " P",
+     ",",
+     " ",
+     "L",
+     ",",
+     " E"
+    ],
+    [
+     "A",
+     ",",
+     " P",
+     ",",
+     " P",
+     ",",
+     " L",
+     ",",
+     " ",
+     "E"
+    ],
+    [
+     "A",
+     ",",
+     " ",
+     "P",
+     ",",
+     " ",
+     "P",
+     ",",
+     " L",
+     ",",
+     " E"
+    ],
+    [
+     "A",
+     ",",
+     " ",
+     "P",
+     ",",
+     " P",
+     ",",
+     " ",
+     "L",
+     ",",
+     " E"
+    ],
+    [
+     "A",
+     ",",
+     " ",
+     "P",
+     ",",
+     " P",
+     ",",
+     " L",
+     ",",
+     " ",
+     "E"
+    ],
+    [
+     "A",
+     ",",
+     " P",
+     ",",
+     " ",
+     "P",
+     ",",
+     " ",
+     "L",
+     ",",
+     " E"
+    ]
+   ]
+  },
+  "a.p.p.l.e": {
+   "canonical": [
+    "a",
+    ".p",
+    ".p",
+    ".l",
+    ".e"
+   ],
+   "n_segmentations": 16,
+   "alternatives_fewest_tokens_first": [
+    [
+     "a",
+     ".",
+     "p",
+     ".p",
+     ".l",
+     ".e"
+    ],
+    [
+     "a",
+     ".p",
+     ".",
+     "p",
+     ".l",
+     ".e"
+    ],
+    [
+     "a",
+     ".p",
+     ".p",
+     ".",
+     "l",
+     ".e"
+    ],
+    [
+     "a",
+     ".p",
+     ".p",
+     ".l",
+     ".",
+     "e"
+    ],
+    [
+     "a",
+     ".",
+     "p",
+     ".",
+     "p",
+     ".l",
+     ".e"
+    ],
+    [
+     "a",
+     ".",
+     "p",
+     ".p",
+     ".",
+     "l",
+     ".e"
+    ],
+    [
+     "a",
+     ".",
+     "p",
+     ".p",
+     ".l",
+     ".",
+     "e"
+    ],
+    [
+     "a",
+     ".p",
+     ".",
+     "p",
+     ".",
+     "l",
+     ".e"
+    ]
+   ]
+  },
+  "a_p_p_l_e": {
+   "canonical": [
+    "a",
+    "_p",
+    "_p",
+    "_l",
+    "_e"
+   ],
+   "n_segmentations": 16,
+   "alternatives_fewest_tokens_first": [
+    [
+     "a",
+     "_",
+     "p",
+     "_p",
+     "_l",
+     "_e"
+    ],
+    [
+     "a",
+     "_p",
+     "_",
+     "p",
+     "_l",
+     "_e"
+    ],
+    [
+     "a",
+     "_p",
+     "_p",
+     "_",
+     "l",
+     "_e"
+    ],
+    [
+     "a",
+     "_p",
+     "_p",
+     "_l",
+     "_",
+     "e"
+    ],
+    [
+     "a",
+     "_",
+     "p",
+     "_",
+     "p",
+     "_l",
+     "_e"
+    ],
+    [
+     "a",
+     "_",
+     "p",
+     "_p",
+     "_",
+     "l",
+     "_e"
+    ],
+    [
+     "a",
+     "_",
+     "p",
+     "_p",
+     "_l",
+     "_",
+     "e"
+    ],
+    [
+     "a",
+     "_p",
+     "_",
+     "p",
+     "_",
+     "l",
+     "_e"
+    ]
+   ]
+  },
+  "a/p/p/l/e": {
+   "canonical": [
+    "a",
+    "/p",
+    "/p",
+    "/l",
+    "/e"
+   ],
+   "n_segmentations": 16,
+   "alternatives_fewest_tokens_first": [
+    [
+     "a",
+     "/",
+     "p",
+     "/p",
+     "/l",
+     "/e"
+    ],
+    [
+     "a",
+     "/p",
+     "/",
+     "p",
+     "/l",
+     "/e"
+    ],
+    [
+     "a",
+     "/p",
+     "/p",
+     "/",
+     "l",
+     "/e"
+    ],
+    [
+     "a",
+     "/p",
+     "/p",
+     "/l",
+     "/",
+     "e"
+    ],
+    [
+     "a",
+     "/",
+     "p",
+     "/",
+     "p",
+     "/l",
+     "/e"
+    ],
+    [
+     "a",
+     "/",
+     "p",
+     "/p",
+     "/",
+     "l",
+     "/e"
+    ],
+    [
+     "a",
+     "/",
+     "p",
+     "/p",
+     "/l",
+     "/",
+     "e"
+    ],
+    [
+     "a",
+     "/p",
+     "/",
+     "p",
+     "/",
+     "l",
+     "/e"
+    ]
+   ]
+  },
+  "apples": {
+   "canonical": [
+    "app",
+    "les"
+   ],
+   "n_segmentations": 27,
+   "alternatives_fewest_tokens_first": [
+    [
+     "ap",
+     "ples"
+    ],
+    [
+     "appl",
+     "es"
+    ],
+    [
+     "apple",
+     "s"
+    ],
+    [
+     "a",
+     "p",
+     "ples"
+    ],
+    [
+     "a",
+     "pp",
+     "les"
+    ],
+    [
+     "ap",
+     "p",
+     "les"
+    ],
+    [
+     "ap",
+     "pl",
+     "es"
+    ],
+    [
+     "ap",
+     "ple",
+     "s"
+    ]
+   ]
+  },
+  " apples": {
+   "canonical": [
+    " apples"
+   ],
+   "n_segmentations": 55,
+   "alternatives_fewest_tokens_first": [
+    [
+     " ap",
+     "ples"
+    ],
+    [
+     " app",
+     "les"
+    ],
+    [
+     " appl",
+     "es"
+    ],
+    [
+     " apple",
+     "s"
+    ],
+    [
+     " ",
+     "ap",
+     "ples"
+    ],
+    [
+     " ",
+     "app",
+     "les"
+    ],
+    [
+     " ",
+     "appl",
+     "es"
+    ],
+    [
+     " ",
+     "apple",
+     "s"
+    ]
+   ]
+  },
+  "12345678": {
+   "canonical": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "n_segmentations": 1,
+   "alternatives_fewest_tokens_first": []
+  },
+  " 2024": {
+   "canonical": [
+    " ",
+    "2",
+    "0",
+    "2",
+    "4"
+   ],
+   "n_segmentations": 1,
+   "alternatives_fewest_tokens_first": []
+  },
+  "3.14159": {
+   "canonical": [
+    "3",
+    ".",
+    "1",
+    "4",
+    "1",
+    "5",
+    "9"
+   ],
+   "n_segmentations": 1,
+   "alternatives_fewest_tokens_first": []
+  },
+  "1,000,000": {
+   "canonical": [
+    "1",
+    ",",
+    "0",
+    "0",
+    "0",
+    ",",
+    "0",
+    "0",
+    "0"
+   ],
+   "n_segmentations": 1,
+   "alternatives_fewest_tokens_first": []
+  },
+  "0x1f": {
+   "canonical": [
+    "0",
+    "x",
+    "1",
+    "f"
+   ],
+   "n_segmentations": 1,
+   "alternatives_fewest_tokens_first": []
+  },
+  "Hello.\n\nWorld": {
+   "canonical": [
+    "Hello",
+    ".",
+    "\n\n",
+    "World"
+   ],
+   "n_segmentations": 280,
+   "alternatives_fewest_tokens_first": [
+    [
+     "H",
+     "ello",
+     ".",
+     "\n\n",
+     "World"
+    ],
+    [
+     "Hel",
+     "lo",
+     ".",
+     "\n\n",
+     "World"
+    ],
+    [
+     "Hell",
+     "o",
+     ".",
+     "\n\n",
+     "World"
+    ],
+    [
+     "Hello",
+     ".",
+     "\n",
+     "\n",
+     "World"
+    ],
+    [
+     "Hello",
+     ".",
+     "\n\n",
+     "W",
+     "orld"
+    ],
+    [
+     "H",
+     "el",
+     "lo",
+     ".",
+     "\n\n",
+     "World"
+    ],
+    [
+     "H",
+     "ell",
+     "o",
+     ".",
+     "\n\n",
+     "World"
+    ],
+    [
+     "H",
+     "ello",
+     ".",
+     "\n",
+     "\n",
+     "World"
+    ]
+   ]
+  },
+  "x\n\n\ny": {
+   "canonical": [
+    "x",
+    "\n\n\n",
+    "y"
+   ],
+   "n_segmentations": 4,
+   "alternatives_fewest_tokens_first": [
+    [
+     "x",
+     "\n",
+     "\n\n",
+     "y"
+    ],
+    [
+     "x",
+     "\n\n",
+     "\n",
+     "y"
+    ],
+    [
+     "x",
+     "\n",
+     "\n",
+     "\n",
+     "y"
+    ]
+   ]
+  },
+  "\n    return x": {
+   "canonical": [
+    "\n",
+    "   ",
+    " return",
+    " x"
+   ],
+   "n_segmentations": 704,
+   "alternatives_fewest_tokens_first": [
+    [
+     "\n",
+     "    ",
+     "return",
+     " x"
+    ],
+    [
+     "\n",
+     " ",
+     "  ",
+     " return",
+     " x"
+    ],
+    [
+     "\n",
+     " ",
+     "   ",
+     "return",
+     " x"
+    ],
+    [
+     "\n",
+     "  ",
+     " ",
+     " return",
+     " x"
+    ],
+    [
+     "\n",
+     "  ",
+     "  ",
+     "return",
+     " x"
+    ],
+    [
+     "\n",
+     "   ",
+     " ",
+     "return",
+     " x"
+    ],
+    [
+     "\n",
+     "   ",
+     " r",
+     "eturn",
+     " x"
+    ],
+    [
+     "\n",
+     "   ",
+     " re",
+     "turn",
+     " x"
+    ]
+   ]
+  },
+  "**Note:** see (below)": {
+   "canonical": [
+    "**",
+    "Note",
+    ":**",
+    " see",
+    " (",
+    "below",
+    ")"
+   ],
+   "n_segmentations": 26880,
+   "alternatives_fewest_tokens_first": [
+    [
+     "*",
+     "*",
+     "N",
+     "o",
+     "te",
+     ":**",
+     " see",
+     " (",
+     "below",
+     ")"
+    ],
+    [
+     "*",
+     "*",
+     "N",
+     "ot",
+     "e",
+     ":**",
+     " see",
+     " (",
+     "below",
+     ")"
+    ],
+    [
+     "*",
+     "*",
+     "N",
+     "ote",
+     ":",
+     "**",
+     " see",
+     " (",
+     "below",
+     ")"
+    ],
+    [
+     "*",
+     "*",
+     "N",
+     "o",
+     "t",
+     "e",
+     ":**",
+     " see",
+     " (",
+     "below",
+     ")"
+    ],
+    [
+     "*",
+     "*",
+     "N",
+     "o",
+     "te",
+     ":",
+     "**",
+     " see",
+     " (",
+     "below",
+     ")"
+    ],
+    [
+     "*",
+     "*",
+     "N",
+     "o",
+     "te",
+     ":*",
+     "*",
+     " see",
+     " (",
+     "below",
+     ")"
+    ],
+    [
+     "*",
+     "*",
+     "N",
+     "o",
+     "te",
+     ":**",
+     " ",
+     "see",
+     " (",
+     "below",
+     ")"
+    ],
+    [
+     "*",
+     "*",
+     "N",
+     "o",
+     "te",
+     ":**",
+     " s",
+     "ee",
+     " (",
+     "below",
+     ")"
+    ]
+   ]
+  },
+  "tokenization": {
+   "canonical": [
+    "token",
+    "ization"
+   ],
+   "n_segmentations": 1163,
+   "alternatives_fewest_tokens_first": [
+    [
+     "t",
+     "oken",
+     "ization"
+    ],
+    [
+     "to",
+     "ken",
+     "ization"
+    ],
+    [
+     "tok",
+     "en",
+     "ization"
+    ],
+    [
+     "token",
+     "iz",
+     "ation"
+    ],
+    [
+     "token",
+     "iza",
+     "tion"
+    ],
+    [
+     "token",
+     "izat",
+     "ion"
+    ],
+    [
+     "t",
+     "o",
+     "ken",
+     "ization"
+    ],
+    [
+     "t",
+     "ok",
+     "en",
+     "ization"
+    ]
+   ]
+  },
+  " unbelievably": {
+   "canonical": [
+    " unbelie",
+    "vably"
+   ],
+   "n_segmentations": 1483,
+   "alternatives_fewest_tokens_first": [
+    [
+     " un",
+     "belie",
+     "vably"
+    ],
+    [
+     " unbe",
+     "lie",
+     "vably"
+    ],
+    [
+     " unbelie",
+     "v",
+     "ably"
+    ],
+    [
+     " ",
+     "un",
+     "belie",
+     "vably"
+    ],
+    [
+     " u",
+     "n",
+     "belie",
+     "vably"
+    ],
+    [
+     " un",
+     "be",
+     "lie",
+     "vably"
+    ],
+    [
+     " un",
+     "bel",
+     "ie",
+     "vably"
+    ],
+    [
+     " un",
+     "bel",
+     "iev",
+     "ably"
+    ]
+   ]
+  },
+  "https://www.example.com/path?q=1": {
+   "canonical": [
+    "https",
+    "://",
+    "www",
+    ".example",
+    ".com",
+    "/path",
+    "?q",
+    "=",
+    "1"
+   ],
+   "n_segmentations": 5491200,
+   "alternatives_fewest_tokens_first": [
+    [
+     "h",
+     "t",
+     "t",
+     "p",
+     "s",
+     ":",
+     "/",
+     "/",
+     "w",
+     "w",
+     "w",
+     ".",
+     "e",
+     "x",
+     "ample",
+     ".com",
+     "/path",
+     "?q",
+     "=",
+     "1"
+    ],
+    [
+     "h",
+     "t",
+     "t",
+     "p",
+     "s",
+     ":",
+     "/",
+     "/",
+     "w",
+     "w",
+     "w",
+     ".",
+     "e",
+     "x",
+     "am",
+     "ple",
+     ".com",
+     "/path",
+     "?q",
+     "=",
+     "1"
+    ],
+    [
+     "h",
+     "t",
+     "t",
+     "p",
+     "s",
+     ":",
+     "/",
+     "/",
+     "w",
+     "w",
+     "w",
+     ".",
+     "e",
+     "x",
+     "amp",
+     "le",
+     ".com",
+     "/path",
+     "?q",
+     "=",
+     "1"
+    ],
+    [
+     "h",
+     "t",
+     "t",
+     "p",
+     "s",
+     ":",
+     "/",
+     "/",
+     "w",
+     "w",
+     "w",
+     ".",
+     "e",
+     "x",
+     "ample",
+     ".",
+     "com",
+     "/path",
+     "?q",
+     "=",
+     "1"
+    ],
+    [
+     "h",
+     "t",
+     "t",
+     "p",
+     "s",
+     ":",
+     "/",
+     "/",
+     "w",
+     "w",
+     "w",
+     ".",
+     "e",
+     "x",
+     "ample",
+     ".c",
+     "om",
+     "/path",
+     "?q",
+     "=",
+     "1"
+    ],
+    [
+     "h",
+     "t",
+     "t",
+     "p",
+     "s",
+     ":",
+     "/",
+     "/",
+     "w",
+     "w",
+     "w",
+     ".",
+     "e",
+     "x",
+     "ample",
+     ".co",
+     "m",
+     "/path",
+     "?q",
+     "=",
+     "1"
+    ],
+    [
+     "h",
+     "t",
+     "t",
+     "p",
+     "s",
+     ":",
+     "/",
+     "/",
+     "w",
+     "w",
+     "w",
+     ".",
+     "e",
+     "x",
+     "ample",
+     ".com",
+     "/",
+     "path",
+     "?q",
+     "=",
+     "1"
+    ],
+    [
+     "h",
+     "t",
+     "t",
+     "p",
+     "s",
+     ":",
+     "/",
+     "/",
+     "w",
+     "w",
+     "w",
+     ".",
+     "e",
+     "x",
+     "ample",
+     ".com",
+     "/p",
+     "ath",
+     "?q",
+     "=",
+     "1"
+    ]
+   ]
+  },
+  "don't": {
+   "canonical": [
+    "don",
+    "'t"
+   ],
+   "n_segmentations": 8,
+   "alternatives_fewest_tokens_first": [
+    [
+     "d",
+     "on",
+     "'t"
+    ],
+    [
+     "do",
+     "n",
+     "'t"
+    ],
+    [
+     "don",
+     "'",
+     "t"
+    ],
+    [
+     "d",
+     "o",
+     "n",
+     "'t"
+    ],
+    [
+     "d",
+     "on",
+     "'",
+     "t"
+    ],
+    [
+     "do",
+     "n",
+     "'",
+     "t"
+    ],
+    [
+     "d",
+     "o",
+     "n",
+     "'",
+     "t"
+    ]
+   ]
+  },
+  "<think>": {
+   "canonical": [
+    "<think>"
+   ],
+   "n_segmentations": 1,
+   "alternatives_fewest_tokens_first": []
+  }
+ },
+ "behaviours": [
+  {
+   "behaviour": "spell with hyphens, one character per token",
+   "text": "a-p-p-l-e",
+   "emitted": [
+    "a",
+    "-",
+    "p",
+    "-",
+    "p",
+    "-",
+    "l",
+    "-",
+    "e"
+   ],
+   "canonical": [
+    "a",
+    "-p",
+    "-p",
+    "-l",
+    "-e"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 4,
+    "kinds": {
+     "split": 4
+    },
+    "classes": {
+     "mixed": 4
+    }
+   }
+  },
+  {
+   "behaviour": "spell with hyphens, hyphen attached to the next letter",
+   "text": "a-p-p-l-e",
+   "emitted": [
+    "a",
+    "-p",
+    "-p",
+    "-l",
+    "-e"
+   ],
+   "canonical": [
+    "a",
+    "-p",
+    "-p",
+    "-l",
+    "-e"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "spell with hyphens, hyphen attached to the previous letter",
+   "text": "a-p-p-l-e",
+   "emitted": [
+    "a",
+    "-",
+    "p",
+    "-",
+    "p",
+    "-",
+    "l",
+    "-",
+    "e"
+   ],
+   "canonical": [
+    "a",
+    "-p",
+    "-p",
+    "-l",
+    "-e"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 4,
+    "kinds": {
+     "split": 4
+    },
+    "classes": {
+     "mixed": 4
+    }
+   }
+  },
+  {
+   "behaviour": "spell with spaces, one character per token",
+   "text": "a p p l e",
+   "emitted": [
+    "a",
+    " ",
+    "p",
+    " ",
+    "p",
+    " ",
+    "l",
+    " ",
+    "e"
+   ],
+   "canonical": [
+    "a",
+    " p",
+    " p",
+    " l",
+    " e"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 4,
+    "kinds": {
+     "split": 4
+    },
+    "classes": {
+     "alpha": 4
+    }
+   }
+  },
+  {
+   "behaviour": "spell with spaces, space attached to the next letter",
+   "text": "a p p l e",
+   "emitted": [
+    "a",
+    " p",
+    " p",
+    " l",
+    " e"
+   ],
+   "canonical": [
+    "a",
+    " p",
+    " p",
+    " l",
+    " e"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "spell with commas, 'A', ',', ' P', ...",
+   "text": "A, P, P, L, E",
+   "emitted": [
+    "A",
+    ",",
+    " P",
+    ",",
+    " P",
+    ",",
+    " L",
+    ",",
+    " E"
+   ],
+   "canonical": [
+    "A",
+    ",",
+    " P",
+    ",",
+    " P",
+    ",",
+    " L",
+    ",",
+    " E"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "spell with commas, 'A', ', ', 'P', ...",
+   "text": "A, P, P, L, E",
+   "emitted": [
+    "A",
+    ",",
+    " ",
+    "P",
+    ",",
+    " ",
+    "P",
+    ",",
+    " ",
+    "L",
+    ",",
+    " ",
+    "E"
+   ],
+   "canonical": [
+    "A",
+    ",",
+    " P",
+    ",",
+    " P",
+    ",",
+    " L",
+    ",",
+    " E"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 4,
+    "kinds": {
+     "split": 4
+    },
+    "classes": {
+     "alpha": 4
+    }
+   }
+  },
+  {
+   "behaviour": "a word one letter at a time",
+   "text": "apple",
+   "emitted": [
+    "a",
+    "p",
+    "p",
+    "l",
+    "e"
+   ],
+   "canonical": [
+    "apple"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 4,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "alpha": 1
+    }
+   }
+  },
+  {
+   "behaviour": "a word in two halves",
+   "text": "apple",
+   "emitted": [
+    "app",
+    "le"
+   ],
+   "canonical": [
+    "apple"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "alpha": 1
+    }
+   }
+  },
+  {
+   "behaviour": "space emitted separately from the word",
+   "text": "The apple",
+   "emitted": [
+    "The",
+    " ",
+    "apple"
+   ],
+   "canonical": [
+    "The",
+    " apple"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "alpha": 1
+    }
+   }
+  },
+  {
+   "behaviour": "extending a finished word (plural)",
+   "text": "The apples",
+   "emitted": [
+    "The",
+    " apple",
+    "s"
+   ],
+   "canonical": [
+    "The",
+    " apples"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "alpha": 1
+    }
+   }
+  },
+  {
+   "behaviour": "extending a finished word (suffix)",
+   "text": " quickly",
+   "emitted": [
+    " quick",
+    "ly"
+   ],
+   "canonical": [
+    " quickly"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "alpha": 1
+    }
+   }
+  },
+  {
+   "behaviour": "stem + suffix where the tokenizer itself splits there",
+   "text": " tokenization",
+   "emitted": [
+    " token",
+    "ization"
+   ],
+   "canonical": [
+    " token",
+    "ization"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "digits one at a time",
+   "text": "12345678",
+   "emitted": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "canonical": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "digits in groups (each group tokenized on its own)",
+   "text": "12345678",
+   "emitted": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "canonical": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "space, then a number",
+   "text": "in 2024",
+   "emitted": [
+    "in",
+    " ",
+    "2",
+    "0",
+    "2",
+    "4"
+   ],
+   "canonical": [
+    "in",
+    " ",
+    "2",
+    "0",
+    "2",
+    "4"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "two newlines emitted as two tokens",
+   "text": "Hello.\n\nWorld",
+   "emitted": [
+    "Hello",
+    ".",
+    "\n",
+    "\n",
+    "World"
+   ],
+   "canonical": [
+    "Hello",
+    ".",
+    "\n\n",
+    "World"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "whitespace": 1
+    }
+   }
+  },
+  {
+   "behaviour": "sentence end and paragraph break",
+   "text": "Hello.\n\nWorld",
+   "emitted": [
+    "Hello",
+    ".",
+    "\n\n",
+    "World"
+   ],
+   "canonical": [
+    "Hello",
+    ".",
+    "\n\n",
+    "World"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "paragraph break then another newline",
+   "text": "Hello.\n\n\nWorld",
+   "emitted": [
+    "Hello",
+    ".",
+    "\n\n",
+    "\n",
+    "World"
+   ],
+   "canonical": [
+    "Hello",
+    ".",
+    "\n\n\n",
+    "World"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "whitespace": 1
+    }
+   }
+  },
+  {
+   "behaviour": "reply starts with a newline right after the template's blank line",
+   "text": "</think>\n\n\nHello",
+   "emitted": [
+    "</think>",
+    "\n\n",
+    "\n",
+    "Hello"
+   ],
+   "canonical": [
+    "</think>",
+    "\n\n\n",
+    "Hello"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "whitespace": 1
+    }
+   }
+  },
+  {
+   "behaviour": "reply starts with a space right after the template's blank line",
+   "text": "</think>\n\n Hello",
+   "emitted": [
+    "</think>",
+    "\n\n",
+    " Hello"
+   ],
+   "canonical": [
+    "</think>",
+    "\n\n",
+    " Hello"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "reply starts with a newline right after 'assistant\\n'",
+   "text": "<|im_start|>assistant\n\nHello",
+   "emitted": [
+    "<|im_start|>",
+    "assistant",
+    "\n",
+    "\n",
+    "Hello"
+   ],
+   "canonical": [
+    "<|im_start|>",
+    "assistant",
+    "\n\n",
+    "Hello"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "whitespace": 1
+    }
+   }
+  },
+  {
+   "behaviour": "indentation as one 4-space token then the word",
+   "text": "\n    return",
+   "emitted": [
+    "\n",
+    "    ",
+    "return"
+   ],
+   "canonical": [
+    "\n",
+    "   ",
+    " return"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {
+     "shift": 1
+    },
+    "classes": {
+     "alpha": 1
+    }
+   }
+  },
+  {
+   "behaviour": "indentation the tokenizer's way: 3 spaces, then space+word",
+   "text": "\n    return",
+   "emitted": [
+    "\n",
+    "   ",
+    " return"
+   ],
+   "canonical": [
+    "\n",
+    "   ",
+    " return"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "trailing space before a newline emitted separately",
+   "text": "done. \n",
+   "emitted": [
+    "done",
+    ".",
+    " ",
+    "\n"
+   ],
+   "canonical": [
+    "done",
+    ".",
+    " \n"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "whitespace": 1
+    }
+   }
+  },
+  {
+   "behaviour": "markdown bold, '**' then the word",
+   "text": "**Note**",
+   "emitted": [
+    "**",
+    "Note",
+    "**"
+   ],
+   "canonical": [
+    "**",
+    "Note",
+    "**"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "markdown italic, '*' then the word",
+   "text": "*Note*",
+   "emitted": [
+    "*",
+    "Note",
+    "*"
+   ],
+   "canonical": [
+    "*",
+    "Note",
+    "*"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "opening parenthesis separately from the word",
+   "text": " (see)",
+   "emitted": [
+    " (",
+    "see",
+    ")"
+   ],
+   "canonical": [
+    " (",
+    "see",
+    ")"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "opening quote separately from the word",
+   "text": " \"Hello\"",
+   "emitted": [
+    " \"",
+    "Hello",
+    "\""
+   ],
+   "canonical": [
+    " \"",
+    "Hello",
+    "\""
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "list marker and item",
+   "text": "- item",
+   "emitted": [
+    "-",
+    " item"
+   ],
+   "canonical": [
+    "-",
+    " item"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "numbered list",
+   "text": "1. First",
+   "emitted": [
+    "1",
+    ".",
+    " First"
+   ],
+   "canonical": [
+    "1",
+    ".",
+    " First"
+   ],
+   "is_canonical": true,
+   "features": {
+    "extra_tokens": 0,
+    "kinds": {},
+    "classes": {}
+   }
+  },
+  {
+   "behaviour": "URL in natural chunks",
+   "text": "https://www.example.com",
+   "emitted": [
+    "https",
+    "://",
+    "www",
+    ".",
+    "example",
+    ".com"
+   ],
+   "canonical": [
+    "https",
+    "://",
+    "www",
+    ".example",
+    ".com"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "mixed": 1
+    }
+   }
+  },
+  {
+   "behaviour": "snake_case with the underscore separate",
+   "text": "user_name",
+   "emitted": [
+    "user",
+    "_",
+    "name"
+   ],
+   "canonical": [
+    "user",
+    "_name"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "mixed": 1
+    }
+   }
+  },
+  {
+   "behaviour": "camelCase word by word",
+   "text": "getUserName",
+   "emitted": [
+    "get",
+    "User",
+    "Name"
+   ],
+   "canonical": [
+    "get",
+    "UserName"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "alpha": 1
+    }
+   }
+  },
+  {
+   "behaviour": "contraction split as do + n't",
+   "text": "don't",
+   "emitted": [
+    "do",
+    "n",
+    "'t"
+   ],
+   "canonical": [
+    "don",
+    "'t"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 1,
+    "kinds": {
+     "split": 1
+    },
+    "classes": {
+     "alpha": 1
+    }
+   }
+  },
+  {
+   "behaviour": "literal special-token text spelled with ordinary tokens",
+   "text": "<think>",
+   "emitted": [
+    "<",
+    "think",
+    ">"
+   ],
+   "canonical": [
+    "<think>"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 2,
+    "kinds": {
+     "special": 1
+    },
+    "classes": {
+     "mixed": 1
+    }
+   }
+  },
+  {
+   "behaviour": "literal end-of-turn text spelled with ordinary tokens",
+   "text": "<|im_end|>",
+   "emitted": [
+    "<",
+    "|",
+    "im",
+    "_end",
+    "|",
+    ">"
+   ],
+   "canonical": [
+    "<|im_end|>"
+   ],
+   "is_canonical": false,
+   "features": {
+    "extra_tokens": 5,
+    "kinds": {
+     "special": 1
+    },
+    "classes": {
+     "mixed": 1
+    }
+   }
+  },
+  {
+   "behaviour": "accented letter written as letter + combining accent (not NFC)",
+   "text": "café",
+   "emitted": [
+    "caf",
+    "e",
+    "́"
+   ],
+   "canonical": [
+    "ca",
+    "fé"
+   ],
+   "is_canonical": false,
+   "note": "replay changes the string itself: decode(replay) != decode(native), so no strict replay exists"
+  }
+ ]
+}

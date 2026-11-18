@@ -316,6 +316,7 @@ def test_resegment_properties(name, mode):
             "k": rng.choice([2, 2, 3, 5]),
             "lam": rng.choice([0.0, 1.0, 3.0]),
             "byte_cuts": rng.random() < 0.2,
+            "w": rng.choice([1, 2, 3]),  # only used by "recut"
         }
         out = R.resegment(tok, ids, rng, rate, mode, **kw)
         check_same_string(tok, out, ids, text)
@@ -349,7 +350,24 @@ def test_resegment_properties(name, mode):
             assert not any(v.splits(t) for t in out)
             if text.isascii():
                 assert len(out) == len(R.token_bytes(tok, out))
-    assert changed > (0 if mode == "merge_shift" else 0.5 * len(data))
+    assert changed > {"merge_shift": 0, "recut": 0.2}.get(mode, 0.5) * len(data)
+
+
+def test_recut_changes_exactly_one_run(name):
+    tok, data = cases(name)
+    rng, changed = random.Random(9), Counter()
+    for text, ids in data[::3]:
+        w, k = rng.choice([(1, 2), (1, 3), (2, 2), (2, 1), (2, 3), (3, 2), (3, 3), (4, 2)])
+        out = R.resegment(tok, ids, rng, mode="recut", n=1, w=w, k=k)
+        check_same_string(tok, out, ids, text)
+        if out != ids:
+            changed[w, k] += 1
+            spans = R.diff_spans(tok, out, ids)
+            assert len(out) - len(ids) == k - w
+            assert max(d["b"][1] for d in spans) - min(d["b"][0] for d in spans) <= w
+    assert changed[1, 2] and changed[2, 2]
+    if "llama" not in name:  # merges (fewer tokens than canonical) exist but are rare
+        assert sum(n for (w, k), n in changed.items() if k < w)
 
 
 def test_resegment_exact_n_and_where(name):
@@ -599,10 +617,12 @@ def test_diff_and_features(name):
         variant = R.matched_variant(tok, other, f, rng)
         check_same_string(tok, variant, other, other_text)
         g = R.divergence_features(tok, variant)
-        assert g["n_spans"] <= f["n_spans"]
-        if mode == "split":
-            assert set(g["kinds"]) <= {"split"}
-            assert Counter(s["cls"] for s in g["spans"]) <= Counter(s["cls"] for s in f["spans"])
+        want = Counter((s["kind"], s["cls"], s["extra"]) for s in f["spans"])
+        assert Counter((s["kind"], s["cls"], s["extra"]) for s in g["spans"]) <= want
+        # matching a text against itself always finds a counterpart for every span
+        same = R.divergence_features(tok, R.matched_variant(tok, ids, f, rng, tries=50))
+        if f["n_spans"] == 1:
+            assert Counter((s["kind"], s["cls"], s["extra"]) for s in same["spans"]) == want
 
 
 def test_motivating_example():

@@ -25,7 +25,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from itertools import accumulate, pairwise
 
-MODES = ("split", "char", "merge_shift", "sampled")
+MODES = ("split", "char", "merge_shift", "sampled", "recut")
 _WS = frozenset(b" \t\n\r\x0b\x0c")
 
 # ----------------------------------------------------------------------------- vocabulary
@@ -256,20 +256,22 @@ def _sample(edges, rng, lam=0.0, avoid=None) -> list[int] | None:
     return out
 
 
-def _sample_exact(edges, rng, k: int) -> list[int] | None:
-    """One path of exactly k tokens, uniformly at random (None if there is none)."""
+def _sample_exact(edges, rng, k: int, avoid=None) -> list[int] | None:
+    """One path of exactly k tokens, uniformly at random, never equal to `avoid` (a list of
+    token ids). None if there is no such path."""
     n = len(edges) - 1
     ways = [[0] * (k + 1) for _ in range(n)] + [[1] + [0] * k]
     for a in range(n - 1, -1, -1):
         for t in range(1, k + 1):
             ways[a][t] = sum(ways[z][t - 1] for z, _ in edges[a])
-    if not ways[0][k]:
-        return None
-    out, a = [], 0
-    while a < n:
-        a, t = rng.choices(edges[a], [ways[z][k - len(out) - 1] for z, _ in edges[a]])[0]
-        out.append(t)
-    return out
+    for _ in range(min(ways[0][k], 2) * 20):  # 0 paths: no try; 1 path: it may be `avoid`
+        out, a = [], 0
+        while a < n:
+            a, t = rng.choices(edges[a], [ways[z][k - len(out) - 1] for z, _ in edges[a]])[0]
+            out.append(t)
+        if out != avoid:
+            return out
+    return None
 
 
 # ----------------------------------------------------------------------------- 1. compare
@@ -345,19 +347,16 @@ def _propose(v: Vocab, unit: list[int], rng, mode, k, lam, byte_cuts) -> list[in
     """A different tokenization of the bytes of `unit` (a short list of tokens), or None."""
     parts = [v.bytes_of[t] for t in unit]
     b = b"".join(parts)
-    ok = _cuts(b, accumulate(map(len, parts)), byte_cuts)
-    if mode == "merge_shift":
-        ps = [p for p in range(1, len(b)) if ok[p] and p != len(parts[0]) and b[:p] in v.id_of and b[p:] in v.id_of]  # fmt: skip
-        return [v.id_of[b[:p]], v.id_of[b[p:]]] if ps and (p := rng.choice(ps)) else None
-    edges = _edges(v, b, ok)
+    edges = _edges(v, b, _cuts(b, accumulate(map(len, parts)), byte_cuts))
     if mode == "char":
         return _longest(edges)
-    if mode == "split":
-        return next((alt for m in range(k, 1, -1) if (alt := _sample_exact(edges, rng, m))), None)
-    return _sample(edges, rng, lam, avoid=list(zip(accumulate(map(len, parts)), unit)))
+    if mode == "sampled":
+        return _sample(edges, rng, lam, avoid=list(zip(accumulate(map(len, parts)), unit)))
+    counts = {"split": range(k, 1, -1), "merge_shift": [2], "recut": [k]}[mode]
+    return next((alt for m in counts if (alt := _sample_exact(edges, rng, m, unit))), None)
 
 
-def resegment(tok, ids, rng, rate=0.1, mode="split", *, n=None, protected=None, k=2, lam=0.0, byte_cuts=False, where=None) -> list[int]:  # fmt: skip
+def resegment(tok, ids, rng, rate=0.1, mode="split", *, n=None, protected=None, k=2, w=1, lam=0.0, byte_cuts=False, where=None) -> list[int]:  # fmt: skip
     """A different tokenization of the same string.
 
     mode "split":       each chosen token -> a random split into k vocabulary pieces (fewer
@@ -369,7 +368,10 @@ def resegment(tok, ids, rng, rate=0.1, mode="split", *, n=None, protected=None, 
                         place, still two tokens (token count unchanged).
          "sampled":     each chosen word -> a random other segmentation of its bytes, drawn
                         with probability proportional to exp(-lam * tokens) (lam=0: uniform).
-    Units (tokens, words or pairs) are chosen independently with probability `rate`, or, if
+         "recut":       each chosen run of w consecutive tokens -> a random different
+                        segmentation of the same bytes into exactly k tokens (the general
+                        form: split is w=1, merge_shift is w=2, k=2; k < w merges tokens).
+    Units (tokens, words, pairs or runs) are chosen independently with probability `rate`, or, if
     `n` is given, exactly n units that have an alternative are changed (fewer if there are not
     n). `where(text) -> bool` optionally restricts which units may be chosen, by their text.
     Guarantees: same bytes as the input; protected and special tokens untouched; if the
@@ -377,15 +379,13 @@ def resegment(tok, ids, rng, rate=0.1, mode="split", *, n=None, protected=None, 
     """
     v, ids, rng = vocab(tok), list(ids), _rng(rng)
     mask = _mask(v, ids, protected)
-    free = [i for i, m in enumerate(mask) if not m]
-    if mode == "split":
-        units = [(i, i + 1) for i in free]
-    elif mode == "merge_shift":
-        units = [(i, i + 2) for i in free if i + 1 < len(ids) and not mask[i + 1]]
-    elif mode in ("char", "sampled"):
+    if mode not in MODES:
+        raise ValueError(f"mode must be one of {MODES}")
+    if mode in ("char", "sampled"):
         units = _words(v, ids, mask)
     else:
-        raise ValueError(f"mode must be one of {MODES}")
+        w = {"split": 1, "merge_shift": 2}.get(mode, w)
+        units = [(i, i + w) for i in range(len(ids) - w + 1) if not any(mask[i : i + w])]
     order = list(range(len(units)))
     if where is not None:
         order = [u for u in order if where(_text(v, ids[slice(*units[u])]))]
@@ -631,20 +631,25 @@ def divergence_features(tok, native_ids, canonical_ids=None) -> dict:
     }
 
 
-def matched_variant(tok, ids, feats: dict, rng, *, protected=None) -> list[int]:
+def matched_variant(tok, ids, feats: dict, rng, *, protected=None, tries=8) -> list[int]:
     """A synthetic variant of `ids` (normally canonical) that imitates a natural divergence
-    described by `feats` = divergence_features(...): for every natural span, one change of the
-    same kind is made to a randomly chosen unit of the same text class ("split" -> split into
-    extra+1 pieces, "shift" -> merge_shift, anything else -> sampled). Spans with no possible
-    counterpart are skipped, so compare divergence_features of the result to see what matched.
+    described by `feats` = divergence_features(...): for every natural span that wrote c
+    canonical tokens as m tokens, a randomly chosen run of c tokens of the same text class is
+    re-cut into m tokens (resegment mode "recut"), so kinds, classes and token-count change
+    match. Spans with no counterpart in this text are skipped: compare divergence_features of
+    the result with `feats` to see what was matched.
     """
     v, ids, rng = vocab(tok), list(ids), _rng(rng)
     mask = _mask(v, ids, protected)
     for span in feats["spans"]:
-        mode = {"split": "split", "shift": "merge_shift"}.get(span["kind"], "sampled")
-        new = resegment(tok, ids, rng, mode=mode, n=1, k=max(2, span["extra"] + 1), protected=mask, where=lambda text, c=span["cls"]: text_class(text) == c)  # fmt: skip
-        mask = transfer_mask(tok, ids, mask, new)  # then protect what just changed
-        for d in diff_spans(tok, new, ids):
-            mask[slice(*d["a"])] = [True] * (d["a"][1] - d["a"][0])
-        ids = new
+        c, m = len(span["canonical"]), len(span["native"])
+        for _ in range(tries):
+            new = resegment(tok, ids, rng, mode="recut", n=1, w=c, k=m, protected=mask, where=lambda text, cls=span["cls"]: text_class(text) == cls)  # fmt: skip
+            d = diff_spans(tok, new, ids)
+            if len(d) == 1 and len(d[0]["b_ids"]) == c:  # one span, covering the whole run
+                mask = transfer_mask(tok, ids, mask, new)
+                mask[slice(*d[0]["a"])] = [True] * m  # later changes must not touch this one
+                ids = new
+            if not d or ids is new:  # nothing of this shape exists here, or done
+                break
     return ids

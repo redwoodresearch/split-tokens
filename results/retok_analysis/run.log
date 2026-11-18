@@ -1,0 +1,39 @@
+[15:41:22] tokenizer identity {
+ "tokenizer_json_sha256": {
+  "Qwen/Qwen3.8-27B": "4d765ac5a92a75f240af39f9358a09a140216dce113e57754c91042ef8b9e4e8",
+  "Qwen/Qwen3.6-35B-A3B": "4d765ac5a92a75f240af39f9358a09a140216dce113e57754c91042ef8b9e4e8",
+  "Qwen/Qwen3.5-397B-A17B": "4d765ac5a92a75f240af39f9358a09a140216dce113e57754c91042ef8b9e4e8"
+ },
+ "chat_template_sha256": {
+  "Qwen/Qwen3.8-27B": "af16f654968d47d09a6c604e00370b12dbc21f76456f59c9e98b82e84d9f6375",
+  "Qwen/Qwen3.6-35B-A3B": "1b8361565cc35d47551d342214cff341c0f1a9685ce529c7ce31de0ed3616248",
+  "Qwen/Qwen3.5-397B-A17B": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+ }
+}
+[15:41:22] assistant sample rows 600
+[15:41:25] vocab facts written
+[15:41:25] examples written
+[15:41:26] assistant_sentence: n=2000 in 1.5s
+[15:41:29] assistant_response: n=379 in 3.0s
+[15:41:29] spell_hyphen (a-p-p-l-e): n=200 in 0.0s
+[15:41:29] spell_space (a p p l e): n=200 in 0.0s
+[15:41:29] spell_comma_upper (A, P, P, L, E): n=200 in 0.0s
+[15:41:29] spell_hyphen_upper (A-P-P-L-E): n=200 in 0.0s
+[15:41:29] hex_string: n=200 in 0.1s
+[15:41:30] base64: n=200 in 0.1s
+[15:41:30] random_alnum: n=200 in 0.1s
+[15:41:30] random_lowercase: n=200 in 0.1s
+[15:41:30] url: n=200 in 0.1s
+[15:41:30] long_compound (lowercase): n=200 in 0.0s
+[15:41:30] long_compound (CamelCase): n=200 in 0.0s
+[15:41:30] long_compound (snake_case): n=200 in 0.1s
+[15:41:30] long_number: n=200 in 0.0s
+[15:41:30] number_with_separators: n=200 in 0.0s
+[15:41:33] template tail '<think>\n\n</think>\n\n': reply tokenized separately == tokenized together for 379/379 replies; if the reply starts with a newline: 0/379
+[15:41:33] template tail '</think>\n\n': reply tokenized separately == tokenized together for 379/379 replies; if the reply starts with a newline: 0/379
+[15:41:33] template tail '<|im_start|>assistant\n': reply tokenized separately == tokenized together for 379/379 replies; if the reply starts with a newline: 0/379
+[15:41:33] template tail '<think>\n': reply tokenized separately == tokenized together for 379/379 replies; if the reply starts with a newline: 0/379
+[15:41:35] compared openai/gpt-oss-120b
+[15:41:37] compared moonshotai/Kimi-K2.6
+[15:41:38] compared openai-community/gpt2
+[15:41:38] done
