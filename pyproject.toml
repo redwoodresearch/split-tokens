@@ -1,0 +1,31 @@
+[project]
+name = "split-tokens"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "kaushikreddyxyz", email = "kr.reddy.kaushik@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "openai>=3.55.1",
+    "pandas>=3.1.1",
+    "python-dotenv>=1.2.4",
+    "tinker>=0.39.2",
+    "tqdm>=4.70.1",
+    "transformers>=5.23.0",
+]
+
+[project.scripts]
+split-tokens = "split_tokens:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.5",
+]
