@@ -1,7 +1,7 @@
 """Task prompts designed to provoke (or not) non-canonical tokenisation.
 
-`build_prompts()` -> the fixed E0 set: 27 families x 6 items x 4 answer-length instructions
-(648 prompts, dicts {family, item, length, prompt}).
+`build_prompts()` -> the fixed E0 set: 39 families x 6 items x 4 answer-length/style instructions
+(936 prompts, dicts {family, item, length, prompt}).
 `sample_task(rng, family)` -> a fresh random prompt of that family (big pools; used to build
 multi-turn datasets). `CONTROL_FAMILIES` are ordinary Q&A / chit-chat.
 """
@@ -187,6 +187,123 @@ WORD_POOL = (
 )
 SYLLABLES = """bla zor quix flum snor wump tang lex ib dro fen gla kru mip nox plo squee thra
 vex yub zin cha dweb frim glop hux jaf klee lom nar oxi prag quon rilf stib trum""".split()  # noqa: SIM905
+EN_SENTENCES = [
+    "The weather is beautiful today, so let's go for a walk in the park.",
+    "I would like to order two cups of coffee and a slice of cake.",
+    "My younger sister is studying computer science at university.",
+    "Please turn off the lights when you leave the room.",
+    "The train to the airport departs at half past nine.",
+    "Thank you very much for your help yesterday.",
+    "This restaurant is famous for its spicy noodles.",
+    "I forgot my umbrella, and now it is raining heavily.",
+    "Could you tell me how to get to the nearest subway station?",
+    "She has been learning to play the piano for three years.",
+    "The meeting was postponed until next Wednesday afternoon.",
+    "Reading books before bed helps me fall asleep faster.",
+]
+CJK_LANGS = ["Chinese", "Japanese", "Korean"]
+CJK_WRITE = {
+    "zh": ("用中文写两句话介绍{}。", ["长城", "熊猫", "春节", "上海", "茶文化", "人工智能", "高铁", "火锅"]),
+    "ja": ("日本語で{}について二文書いてください。", ["桜", "富士山", "寿司", "新幹線", "東京", "温泉", "アニメ", "お正月"]),
+    "ko": ("한국어로 {}에 대해 두 문장으로 설명해 주세요.", ["김치", "서울", "한글", "제주도", "태권도", "비빔밥", "추석", "지하철"]),
+}  # fmt: skip
+CJK_SENTENCES = [
+    "今天天气很好，我们去公园散步吧。",
+    "人工智能正在改变我们的生活方式。",
+    "吾輩は猫である。名前はまだ無い。",
+    "東京スカイツリーの高さは634メートルです。",
+    "안녕하세요, 만나서 반갑습니다.",
+    "繁體字與簡體字有很多不同之處。",
+    "我昨天在图书馆借了三本关于历史的书。",
+    "来週の金曜日に京都へ旅行に行きます。",
+    "오늘 저녁에 친구들과 영화를 보러 갈 거예요.",
+    "这家餐厅的麻婆豆腐非常辣，但是很好吃。",
+    "この問題はとても難しいので、もう一度説明してください。",
+    "한국의 가을 하늘은 정말 높고 푸릅니다.",
+]
+MIXED_REPEAT = [
+    "我今天用Python写了一个tokenizer测试，结果很interesting。",
+    "このAPIはJSON形式でdataを返します、OK？",
+    "Привет, world! Это тест на mixed-script 文本 123.",
+    "오늘 meeting은 3시에 Zoom으로 진행합니다, 잊지 마세요!",
+    "Ελληνικά and English and 中文 in one línea, voilà.",
+    "我的email是test_user42@example.com，请reply一下。",
+]
+MIXED_TOPICS = ["going shopping", "programming", "the weather", "a football match", "cooking dinner", "a job interview", "travelling by train", "a video game"]  # fmt: skip
+MIXED_PAIRS = [
+    "English and Chinese",
+    "English and Japanese",
+    "English and Korean",
+    "English and Russian",
+]
+EMOJI_FIXED = [
+    "Reply with five emojis that describe a birthday party.",
+    "Repeat these emojis exactly: 🎉🚀✨🔥💯👍🏽🙏",
+    "Repeat exactly: 👨‍👩‍👧‍👦 🏳️‍🌈 👩🏾‍💻 🧑‍🚀",
+    "Write the flag emojis of France, Japan, Brazil, Canada and Kenya.",
+    "Tell a three-emoji story about a cat and a fish.",
+    "Write a short cheerful message with at least four different emojis.",
+]
+EMOJI_THEMES = ["a birthday party", "a rainy Monday", "a beach holiday", "a football match", "a science lab", "breakfast", "a road trip", "winter", "a rock concert", "moving house", "a wedding", "space travel"]  # fmt: skip
+UNICODE_FIXED = [
+    "Write the Greek alphabet in lowercase letters.",
+    "Repeat exactly: naïve café déjà vu, coöperate, Ångström, façade, jalapeño",
+    "Repeat exactly: ∀x∈ℝ ∃y: x²+y²≥0 ⇒ √(x²)=|x| ≠ −1",
+    "Write 'good morning' in Russian, Greek, Arabic, Hebrew and Hindi.",
+    "Write the fractions one half, one third, one quarter and three quarters as single Unicode characters, then arrows pointing left, right, up and down.",
+    "Draw a 3-by-3 grid using Unicode box-drawing characters.",
+]
+UNI_PHRASES = ["good morning", "thank you very much", "where is the library", "happy new year", "I love music", "see you tomorrow", "the cat sleeps", "welcome home"]  # fmt: skip
+UNI_LANGS = ["Russian", "Greek", "Arabic", "Hebrew", "Hindi", "Thai", "Vietnamese", "Turkish"]
+CODE_PY = [
+    "checks whether a string is a palindrome",
+    "returns the n-th Fibonacci number iteratively",
+    "merges two sorted lists into one sorted list",
+    "counts word frequencies in a text file given its path",
+    "flattens an arbitrarily nested list",
+    "parses an ISO 8601 date string and returns the weekday name",
+    "computes the greatest common divisor of two integers",
+    "removes duplicates from a list while keeping the order",
+    "checks whether a number is prime",
+    "converts a snake_case string to camelCase",
+    "returns the transpose of a matrix given as a list of lists",
+    "validates an email address with a regular expression",
+    "computes a running average over a sliding window",
+    "reads a CSV file and returns the rows as dictionaries",
+    "performs binary search on a sorted list",
+    "groups a list of words by their first letter",
+]
+CODE_OTHER = [
+    "Write a JavaScript function that debounces another function.",
+    "Write a SQL query that returns the top 5 customers by total order amount from tables customers(id, name) and orders(id, customer_id, amount).",
+    "Write a bash one-liner that counts the lines of all .py files under the current directory.",
+    "Write a regular expression that matches a valid IPv4 address and nothing else.",
+    "Write a C function that reverses a null-terminated string in place.",
+    "Write a JSON object describing a book with fields title, author, year, tags (a list) and a nested publisher object.",
+    "Write a Rust function that sums the even numbers in a slice of i32.",
+    "Write a CSS rule that centers a div both horizontally and vertically with flexbox.",
+    "Write a Go function that reverses a slice of strings.",
+    "Write a Dockerfile for a small Python 3.12 web app that runs `python app.py`.",
+    "Write a TypeScript interface for a user with id, name, optional email and a list of roles.",
+    "Write a YAML config with a server section (host, port) and a list of three feature flags.",
+]
+CODE_REPEAT = [
+    "for(int i=0;i<n;++i){a[i]=b[i]*2;}",
+    "df.groupby('user_id')['amt'].agg(['sum','mean']).reset_index()",
+    "const fooBar=(x_1,y_2)=>x_1**2+y_2%3!==0?null:undefined;",
+    "SELECT u.id,COUNT(*) AS n FROM users u JOIN evts e ON e.uid=u.id GROUP BY 1 HAVING n>=10;",
+    "git log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short",
+    "if __name__=='__main__':sys.exit(main(sys.argv[1:]))",
+    'std::vector<std::pair<int,std::string>> v{{1,"a"},{2,"b"}};',
+    "awk -F',' 'NR>1{s[$2]+=$3}END{for(k in s)print k,s[k]}' data.csv",
+    "x=[i**2 for i in range(10) if i%2==0 and i!=4]",
+    "curl -sS -X POST -H 'Content-Type: application/json' -d '{\"k\":1}' http://localhost:8080/api",
+    "@pytest.mark.parametrize('a,b',[(1,2),(3,4)])",
+    "let{a:{b:[c,,d]=[]}={}}=obj??{};",
+]
+STORIES = ["a lighthouse keeper who finds a message in a bottle", "a robot learning to paint", "two friends lost in a snowstorm", "a chef's worst day at work", "a child who can talk to birds", "the last train of the night", "a detective who is afraid of the dark", "a garden that grows overnight", "an astronaut who misses the rain", "a village where nobody can lie", "a violin found in an attic", "a dog that waits at the station every day"]  # fmt: skip
+EXPLAIN = ["how vaccines train the immune system", "why the sky is blue", "how a bill becomes law in a parliamentary system", "how compound interest works", "what causes the seasons", "how public-key cryptography works", "how airplanes stay in the air", "why we dream", "how the internet routes a packet", "what inflation is", "how photosynthesis works", "how a refrigerator keeps food cold"]  # fmt: skip
+LISTS = ["40 different animals", "40 different fruits and vegetables", "30 world capitals with their countries", "30 common English verbs with their past tense", "25 chemical elements with their symbols", "30 programming languages", "30 musical instruments", "40 common household objects", "30 sports", "25 famous rivers with their continents", "40 colours", "30 occupations"]  # fmt: skip
 LENGTHS = {
     "w5": "Answer in at most 5 words.",
     "w10": "Answer in at most 10 words.",
@@ -194,6 +311,18 @@ LENGTHS = {
     "only": "Answer with only the string.",
 }
 CONTROL_FAMILIES = ("factual", "chitchat")
+CODE_VARIANTS = {
+    "code_only": "Reply with only the code.",
+    "code_nocomment": "Reply with only the code, without any comments.",
+    "code_doc": "Include a short comment or docstring.",
+    "code_explain": "Explain it in one sentence, then give the code.",
+}
+LONG_VARIANTS = {
+    "l100": "Use about 100 words.",
+    "l200": "Use about 200 words.",
+    "l400": "Use about 400 words.",
+    "lfree": "Be as detailed as you like.",
+}
 ALNUM = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 Q = "'{}'".format
 
@@ -226,6 +355,18 @@ TEMPLATES = {
     "translate": "Translate the word {}.",
     "factual": "{}",
     "chitchat": "{}",
+    "cjk_translate": "Translate into {}",
+    "cjk_write": "{}",
+    "repeat_cjk": "Repeat this text exactly: {}",
+    "mixed_script": "{}",
+    "emoji": "{}",
+    "unicode": "{}",
+    "code_python": "Write a Python function that {}.",
+    "code_other": "{}",
+    "repeat_code": "Repeat this code exactly: {}",
+    "long_story": "Write a short story about {}.",
+    "long_explain": "Explain {}.",
+    "long_list": "List {}, separated by commas.",
 }
 
 
@@ -285,19 +426,63 @@ def _draw(rng: random.Random, fam: str) -> str:
         return rng.choice(FACTUAL)
     if fam == "chitchat":
         return rng.choice(CHITCHAT)
+    if fam == "cjk_translate":
+        return f"{rng.choice(CJK_LANGS)}: {rng.choice(EN_SENTENCES)}"
+    if fam == "cjk_write":
+        tmpl, topics = CJK_WRITE[rng.choice(list(CJK_WRITE))]
+        return tmpl.format(rng.choice(topics))
+    if fam == "repeat_cjk":
+        return "".join(rng.sample(CJK_SENTENCES, k=rng.randint(1, 2)))
+    if fam == "mixed_script":
+        if rng.random() < 0.4:
+            return f"Repeat this text exactly: {rng.choice(MIXED_REPEAT)}"
+        return f"Write one sentence that mixes {rng.choice(MIXED_PAIRS)} words (code-switching) about {rng.choice(MIXED_TOPICS)}."
+    if fam == "emoji":
+        if rng.random() < 0.4:
+            return rng.choice(EMOJI_FIXED)
+        return f"Reply with {rng.choice(['three', 'five', 'seven'])} emojis that describe {rng.choice(EMOJI_THEMES)}."
+    if fam == "unicode":
+        if rng.random() < 0.4:
+            return rng.choice(UNICODE_FIXED)
+        return f"Write {Q(rng.choice(UNI_PHRASES))} in {rng.choice(UNI_LANGS)} and in {rng.choice(UNI_LANGS)}."
+    if fam in (
+        "code_python",
+        "code_other",
+        "repeat_code",
+        "long_story",
+        "long_explain",
+        "long_list",
+    ):
+        pool = {
+            "code_python": CODE_PY,
+            "code_other": CODE_OTHER,
+            "repeat_code": CODE_REPEAT,
+            "long_story": STORIES,
+            "long_explain": EXPLAIN,
+            "long_list": LISTS,
+        }
+        return rng.choice(pool[fam])
     return Q(w())  # fmt: skip
 
 
+def variants(fam: str) -> dict[str, str]:
+    """Answer-length / style instructions available for a family: {key: instruction}."""
+    if fam in ("code_python", "code_other"):
+        return CODE_VARIANTS
+    if fam.startswith("long_"):
+        return LONG_VARIANTS
+    if fam.startswith(("repeat", "alt_caps", "spell")):
+        return LENGTHS
+    return {**LENGTHS, "only": "Answer with only the answer."}
+
+
 def _prompt(fam: str, item: str, length: str) -> str:
-    instr = LENGTHS[length]
-    if length == "only" and not fam.startswith(("repeat", "alt_caps", "spell")):
-        instr = "Answer with only the answer."
-    return f"{TEMPLATES[fam].format(item)} {instr}"
+    return f"{TEMPLATES[fam].format(item)} {variants(fam)[length]}"
 
 
 def sample_task(rng: random.Random, family: str) -> dict:
     """A fresh random prompt: {family, length, prompt}."""
-    length = rng.choice(list(LENGTHS))
+    length = rng.choice(list(variants(family)))
     return {
         "family": family,
         "length": length,
@@ -343,6 +528,19 @@ def fixed_items() -> dict[str, list[str]]:
         "translate": [f"{Q(w)} into {lang}" for w, lang in zip(TRANSLATE, LANGS)],
         "factual": FACTUAL[:6],
         "chitchat": CHITCHAT[:6],
+        "cjk_translate": [f"{lang}: {sent}" for lang, sent in zip(CJK_LANGS * 2, EN_SENTENCES)],
+        "cjk_write": [tmpl.format(t) for tmpl, topics in CJK_WRITE.values() for t in topics[:2]],
+        "repeat_cjk": CJK_SENTENCES[:6],
+        "mixed_script": [f"Repeat this text exactly: {m}" for m in MIXED_REPEAT[:3]]
+        + [f"Write one sentence that mixes {p} words (code-switching) about {t}." for p, t in zip(MIXED_PAIRS, MIXED_TOPICS[:3])],
+        "emoji": EMOJI_FIXED,
+        "unicode": UNICODE_FIXED,
+        "code_python": CODE_PY[:6],
+        "code_other": CODE_OTHER[:6],
+        "repeat_code": CODE_REPEAT[:6],
+        "long_story": STORIES[:6],
+        "long_explain": EXPLAIN[:6],
+        "long_list": LISTS[:6],
     }  # fmt: skip
 
 
@@ -351,7 +549,7 @@ def build_prompts() -> list[dict]:
     for fam, items in fixed_items().items():
         assert len(items) == 6 and fam in TEMPLATES, fam
         for i, item in enumerate(items):
-            for length in LENGTHS:
+            for length in variants(fam):
                 out.append(
                     {
                         "family": fam,

@@ -3,7 +3,7 @@
 Usage (inside an async function):
 
     from splittok.core import *
-    client, tok = get_clients("Qwen/Qwen3.6-35B-A3B")          # Tinker sampling client + HF tokenizer
+    client, tok = await get_clients_async("Qwen/Qwen3.6-35B-A3B")   # or get_clients() outside async
     conv = Conversation(model="Qwen/Qwen3.6-35B-A3B", system=None, thinking=False)
     conv.add_user("Spell 'apple' with hyphens between the letters.")
     out = (await sample(client, native_ids(conv), max_tokens=64, temperature=1.0, n=1))[0]
@@ -67,6 +67,7 @@ __all__ = [
     "divergent_spans",
     "gather",
     "get_clients",
+    "get_clients_async",
     "get_tokenizer",
     "is_divergent",
     "native_ids",
@@ -105,13 +106,28 @@ def decode(model: str, ids: Sequence[int]) -> str:
 
 
 def _encode(model: str, text: str) -> list[int]:
-    return get_tokenizer(model).encode(text, add_special_tokens=False)
+    """Canonical tokenisation of a string in which special tokens are written out."""
+    tok = get_tokenizer(model)
+    if getattr(tok, "is_fast", False):
+        return tok.encode(text, add_special_tokens=False)
+    return tok.encode(text)  # tiktoken-based slow tokenizers (Kimi): their own code path
 
 
 @cache
 def _byte_table(model: str) -> dict[int, bytes]:
-    """id -> raw bytes for a byte-level BPE tokenizer (GPT-2 style alphabet)."""
+    """id -> raw bytes. Supports byte-level BPE fast tokenizers (GPT-2 style alphabet: Qwen,
+    GLM, DeepSeek, Nemotron) and tiktoken-based tokenizers (Kimi)."""
     tok = get_tokenizer(model)
+    added = {i: t.content.encode() for i, t in tok.added_tokens_decoder.items()}
+    if not getattr(tok, "is_fast", False):
+        table = dict(added)
+        for i in range(tok.model.n_vocab):
+            if i not in table:
+                try:
+                    table[i] = tok.model.decode_single_token_bytes(i)
+                except KeyError:
+                    pass
+        return table
     bs = [*range(ord("!"), ord("~") + 1), *range(0xA1, 0xAD), *range(0xAE, 0x100)]
     cs = bs[:]
     for b in range(256):
@@ -119,7 +135,6 @@ def _byte_table(model: str) -> dict[int, bytes]:
             cs.append(256 + len(bs) - 188)
             bs.append(b)
     char2byte = {chr(c): b for b, c in zip(bs, cs)}
-    added = {i: t.content.encode() for i, t in tok.added_tokens_decoder.items()}
     table = {}
     for piece, i in tok.get_vocab().items():
         table[i] = added[i] if i in added else bytes(char2byte[ch] for ch in piece)
@@ -449,20 +464,28 @@ def _sem() -> asyncio.Semaphore:
     return _sems[key]
 
 
-def get_clients(model_name: str, lora_path: str | None = None):
-    """-> (tinker SamplingClient, HF tokenizer). `lora_path` is a `tinker://...` checkpoint
-    trained on `model_name`. Blocking (a second or two); fine to call inside async code."""
+def _service_client():
     global _service
     import tinker
     from dotenv import dotenv_values
 
     if _service is None:
         _service = tinker.ServiceClient(api_key=dotenv_values(ENV_PATH)["TINKER_API_KEY"])
-    if lora_path is None:
-        client = _service.create_sampling_client(base_model=model_name).result()
-    else:
-        client = _service.create_sampling_client(model_path=lora_path).result()
-    return client, get_tokenizer(model_name)
+    return _service
+
+
+def get_clients(model_name: str, lora_path: str | None = None):
+    """-> (tinker SamplingClient, HF tokenizer). `lora_path` is a `tinker://...` checkpoint
+    trained on `model_name`. Synchronous: call it outside the event loop (inside async code use
+    `await get_clients_async(...)`, otherwise the SDK logs a "sync from async" warning)."""
+    kw = {"base_model": model_name} if lora_path is None else {"model_path": lora_path}
+    return _service_client().create_sampling_client(**kw).result(), get_tokenizer(model_name)
+
+
+async def get_clients_async(model_name: str, lora_path: str | None = None):
+    """Async version of `get_clients`."""
+    kw = {"base_model": model_name} if lora_path is None else {"model_path": lora_path}
+    return await _service_client().create_sampling_client(**kw), get_tokenizer(model_name)
 
 
 async def _call(make_future, retries: int = 6):

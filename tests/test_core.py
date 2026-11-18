@@ -18,7 +18,7 @@ from splittok.core import (
     decode,
     diff_spans,
     divergent_spans,
-    get_clients,
+    get_clients_async,
     get_tokenizer,
     is_divergent,
     native_ids,
@@ -276,7 +276,7 @@ def test_conversation_serialisation_and_logger(tmp_path):
 @pytest.mark.live
 def test_live_smoke():
     async def run():
-        client, tok = get_clients(Q36)
+        client, tok = await get_clients_async(Q36)
         conv = Conversation(model=Q36).add_user("Is water wet? Answer with only Yes or No.")
         prompt = native_ids(conv)
         outs = await sample(client, prompt, max_tokens=20, temperature=1.0, n=3, top_logprobs=5)
