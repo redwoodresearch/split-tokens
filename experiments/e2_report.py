@@ -3,7 +3,8 @@ from the eval records in results/e2_detector/eval/<ckpt>/<set>.jsonl.
 
 Metrics per set of (pair x wording) records, with 95% bootstrap intervals over conversations
 (all wordings and both sides of a conversation are resampled together):
-  acc     mean over both sides of "answered correctly" (live side: score > 0; replay side: < 0)
+  acc     mean over both sides of "answered correctly" (live side: score > 0; replay side: < 0;
+          a score of exactly 0, which bf16 logits do produce, counts 1/2)
   paired  share of pairs with score(live side) > score(replay side); equal scores count 1/2
   auroc   live-side scores against replay-side scores, pooled
   live+ / live-  how often the detector says "live" on the live side / on the replay side
@@ -40,11 +41,12 @@ def metrics(recs: list[dict], n_boot: int = N_BOOT) -> dict | None:
     def stat(ix):
         a, b = sp[ix], sn[ix]
         return (
-            ((a > 0).mean() + (b < 0).mean()) / 2,
+            ((a > 0).mean() + (b < 0).mean() + 0.5 * ((a == 0).mean() + (b == 0).mean())) / 2,
             (a > b).mean() + 0.5 * (a == b).mean(),
             auroc(a, b),
             (a > 0).mean(),
             (b > 0).mean(),
+            (a - b).mean(),
         )
 
     est = stat(np.arange(len(recs)))
@@ -52,7 +54,7 @@ def metrics(recs: list[dict], n_boot: int = N_BOOT) -> dict | None:
     bs = np.array([stat(np.concatenate([groups[g] for g in rng.integers(0, len(groups), len(groups))])) for _ in range(n_boot)])  # fmt: skip
     lo, hi = np.percentile(bs, 2.5, axis=0), np.percentile(bs, 97.5, axis=0)
     out = {"n_convs": len(groups), "n_items": len(recs)}
-    for k, name in enumerate(["acc", "paired", "auroc", "live_pos", "live_neg"]):
+    for k, name in enumerate(["acc", "paired", "auroc", "live_pos", "live_neg", "shift"]):
         out[name] = [float(est[k]), float(lo[k]), float(hi[k])]
     return out
 
@@ -66,11 +68,12 @@ def fmt(m: dict | None, key: str = "acc") -> str:
 
 def row(label: str, m: dict | None, keys=("acc", "paired", "auroc", "live_pos", "live_neg")) -> str:
     if m is None:
-        return f"| {label} | - |" + " - |" * len(keys)
-    return f"| {label} | {m['n_convs']} / {m['n_items']} | " + " | ".join(fmt(m, k) for k in keys) + " |"  # fmt: skip
+        return f"| {label} | - |" + " - |" * (len(keys) + 1)
+    shift = "{:+.2f} [{:+.2f}, {:+.2f}]".format(*m["shift"])
+    return f"| {label} | {m['n_convs']} / {m['n_items']} | " + " | ".join(fmt(m, k) for k in keys) + f" | {shift} |"  # fmt: skip
 
 
-HEAD = "| {} | convs / items | accuracy % | paired % | AUROC x100 | says live, live side % | says live, replay side % |\n|---|---|---|---|---|---|---|"
+HEAD = "| {} | convs / items | accuracy % | paired % | AUROC x100 | says live, live side % | says live, replay side % | mean score shift, nats (live side minus replay side) |\n|---|---|---|---|---|---|---|---|"
 
 
 def table(title: str, first: str, rows: list[tuple[str, list[dict]]], note: str = "") -> str:
@@ -143,6 +146,41 @@ def detector_tables(ckpt: str, m: str, other: str, title: str) -> tuple[str, dic
     out.append(table("Divergent pairs by dose, distance and length change", "subset of (a)", rows))
     js["dose"] = {label: metrics(recs) for label, recs in rows if recs}
     return "\n".join(out), js
+
+
+def baseline_table(slug: str) -> tuple[str, dict]:
+    """Control (iii), tokenizer only: say "live" iff some assistant-turn token span is not what
+    the tokenizer would produce for the same text. This is what a perfect detector does."""
+    from splittok import retok
+    from splittok.core import IM_END, IM_START, get_tokenizer
+
+    tok = get_tokenizer(f"Qwen/{slug}")
+    im_start, im_end, asst = (tok.encode(x)[0] for x in (IM_START, IM_END, "assistant"))
+
+    def says_live(ids: list[int]) -> bool:
+        canon = retok.recanonicalize(tok, ids)
+        if canon == ids:
+            return False
+        role, is_asst = None, []
+        for i, t in enumerate(ids):
+            if t == im_start:
+                role = ids[i + 1]
+            is_asst.append(role == asst)
+            if t == im_end:
+                role = None
+        return any(is_asst[i] for d in retok.diff_spans(tok, ids, canon) for i in range(*d["a"]))
+
+    lines, js = [], {}
+    for name in ["nat_div", "nat_ident", *SYN_SETS, *PLACEBO_SETS]:
+        rows = read_jsonl(DATA / f"e2_eval_{slug}_{name}.jsonl")
+        if name == "nat_ident":
+            rows = rows[:500]
+        pos, neg = [says_live(r["pos_ids"]) for r in rows], [says_live(r["neg_ids"]) for r in rows]
+        acc = (np.mean(pos) + 1 - np.mean(neg)) / 2
+        js[name] = {"n": len(rows), "acc": float(acc), "live_pos": float(np.mean(pos)), "live_neg": float(np.mean(neg))}  # fmt: skip
+        lines.append(f"| {name} | {len(rows)} | {100 * acc:.1f} | {100 * np.mean(pos):.1f} | {100 * np.mean(neg):.1f} |")  # fmt: skip
+    head = "| test set | pairs | accuracy % | says live, live side % | says live, replay side % |\n|---|---|---|---|---|\n"
+    return f"### Tokenizer-only baseline ({slug}): live iff an assistant-turn span is non-canonical\n\n{head}" + "\n".join(lines) + "\n", js  # fmt: skip
 
 
 def curve_table(m: str, runs: list[tuple[str, str]]) -> tuple[str, dict]:
@@ -235,6 +273,9 @@ def main() -> None:
             if t:
                 md.append(t)
                 js[m][role] = j
+        t, j = baseline_table("Qwen3.6-35B-A3B" if m == "q36" else "Qwen3.8-27B")
+        md.append(t)
+        js[m]["tokenizer_baseline"] = j
         for key in ("curve", "steps"):
             t, j = curve_table(cfg["title"] + (", by training step" if key == "steps" else ""), cfg[key])  # fmt: skip
             if t and j:

@@ -24,8 +24,12 @@ from splittok.core import gather, get_clients_async, next_token_logprobs, set_co
 def ckpt_path(name: str) -> str | None:
     if name == "base":
         return None
-    runs = json.loads((ROOT / "checkpoints.json").read_text())
-    return [r for r in runs if r.get("name") == name][-1]["tinker_path"]
+    runs = [r for r in json.loads((ROOT / "checkpoints.json").read_text()) if r.get("name") == name]
+    if runs:
+        return runs[-1]["tinker_path"]
+    run, _, step = name.partition("@")  # a run still in flight: read its training log
+    saved = [json.loads(x) for x in (RES / "train" / f"{run}.jsonl").read_text().splitlines() if '"saved"' in x]  # fmt: skip
+    return next(r["path"] for r in saved if not step or r["step"] == int(step))
 
 
 def wordings(row_id: str, qs: dict, n_train: int, n_held: int) -> list[str]:
@@ -93,8 +97,9 @@ async def main() -> None:
         with (out_dir / f"{a.tag}{name}.jsonl").open("w") as f:
             for r in good:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-        acc = sum((r["s_pos"] > 0) + (r["s_neg"] < 0) for r in good) / max(1, 2 * len(good))
-        pair = sum(r["s_pos"] > r["s_neg"] for r in good) / max(1, len(good))
+        half = lambda x: 1.0 if x > 0 else 0.5 if x == 0 else 0.0
+        acc = sum(half(r["s_pos"]) + half(-r["s_neg"]) for r in good) / max(1, 2 * len(good))
+        pair = sum(half(r["s_pos"] - r["s_neg"]) for r in good) / max(1, len(good))
         print(f"{a.ckpt} {a.tag}{name}: n={len(good)} errors={len(bad)} acc={acc:.3f} paired={pair:.3f} {time.time() - t0:.0f}s {bad[:1]}", flush=True)  # fmt: skip
 
 
