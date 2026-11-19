@@ -37,6 +37,21 @@ AMENDMENTS (each written when it was made; nothing above was edited)
      summed over the two k, is used. A second, louder positive control was added (`posall`: every
      assistant-turn token one per character, the cue the untrained model's answer already reacts
      to), with the same stages and budgets.
+  2. 19 Nov 11:58, after the document-budget runs on both models. Seen so far: natural replay at
+     chance at 1,000 parameters and with the whole rank-1 LoRA; the span-per-character positive
+     control (`pos`) is learned only while the string is the whole reply and is at chance on
+     conversations at every k and every drive tried (D = 3 has the lowest training loss, so D
+     stays 3); the louder positive control (`posall`) is learned (Qwen3.6: 62% at 1,000
+     parameters, 96% unmasked); the unmasked LoRA at the document's 3e-3 diverges on the natural
+     and negative arms. Consequences, decided now:
+     * `posall` is the positive control of the sample and parameter sweeps; `pos` is kept as a
+       second, harder one at the budgets already run plus a few spot checks.
+     * the unmasked LoRA is also run at 3e-4 (and 1e-3 on Qwen3.6); for each arm the report shows
+       every learning rate and uses the best one as the ceiling.
+     * to hold cost near 120 dollars the pre-specified grid is cut where its two ends are both at
+       chance: group `grid2` lists what is run. The fuller grid goes to Qwen3.6 (a run costs about
+       half as much); on Qwen3.8: k in 100, 1,000, 10,000, 100,000, unmasked; N in 8, 128, 512,
+       8,640; seeds 0-2; the negative control at 1,000 and 100,000 parameters only.
 """
 
 MODELS = {"q38": "Qwen/Qwen3.8-27B", "q36": "Qwen/Qwen3.6-35B-A3B"}
@@ -58,9 +73,9 @@ EXTRA = ["xnat_div", "forge", "e7_rs0", "e7_pf", "nat_single", "nat_trunc", "spa
 BASE_SETS = ["nat_div", "nat_ident", "nat_val", *EXTRA, "negkey_seen", "negkey_unseen"]
 
 
-def cfg(mk: str, arm: str, k, n: int, seed: int = 0, drive: float = DRIVE) -> dict:
+def cfg(mk: str, arm: str, k, n: int, seed: int = 0, drive: float = DRIVE, full_lr: float = FULL_LR) -> dict:  # fmt: skip
     slug = MODELS[mk].split("/")[-1]
-    tag = "" if drive == DRIVE else f"_d{drive:g}"
+    tag = ("" if drive == DRIVE else f"_d{drive:g}") + ("" if full_lr == FULL_LR else f"_lr{full_lr:g}")  # fmt: skip
     c = {
         "name": f"{mk}_{arm}_k{k}_n{n}_s{seed}{tag}",
         "model": MODELS[mk],
@@ -68,7 +83,7 @@ def cfg(mk: str, arm: str, k, n: int, seed: int = 0, drive: float = DRIVE) -> di
         "train_file": f"train_{slug}_{arm}{seed if arm == 'shuf' else ''}.json.gz",
         "n": n,
         "k": k,
-        "lr": FULL_LR if k == "full" else drive / k**0.5,
+        "lr": full_lr if k == "full" else drive / k**0.5,
         "drive": None if k == "full" else drive,
         "steps": STEPS,
         "batch": BATCH,
@@ -97,6 +112,25 @@ def group(mk: str, name: str) -> list[dict]:
         return [cfg(mk, "pos", k, 8640, 0, d) for k in (1000, 10000) for d in (3.0, 1.0, 0.3)]
     if name == "posall":
         return [cfg(mk, "posall", k, 8640) for k in ("full", 1000, 100000, 10000, 100, 300, 3000, 30000)] + [cfg(mk, "posall", 1000, n) for n in NS[:-1]]  # fmt: skip
+    if name == "grid2":  # amendment 2: what was actually run after the first results
+        full = lambda arm, lr: cfg(mk, arm, "full", 8640, full_lr=lr)
+        if mk == "q38":
+            return (
+                [cfg(mk, a, k, 8640) for k in (100, 10000, 100000) for a in ("posall", "nat")]
+                + [cfg(mk, a, 1000, n) for n in (512, 128, 8) for a in ("posall", "nat", "shuf")]
+                + [cfg(mk, "shuf", 1000, 8640), cfg(mk, "neg", 1000, 8640), cfg(mk, "neg", 100000, 8640)]
+                + [full(a, 3e-4) for a in ("posall", "nat")]
+                + [cfg(mk, "nat", 1000, 8640, s) for s in (1, 2)]
+            )  # fmt: skip
+        return (
+            [cfg(mk, a, k, 8640) for k in (100, 10000, 100000, 300, 3000, 30000) for a in ("posall", "nat")]
+            + [full(a, lr) for lr in (3e-4, 1e-3) for a in ("posall", "nat", "neg")]
+            + [cfg(mk, a, 1000, n) for n in (512, 128, 8, 32) for a in ("posall", "nat", "shuf")]
+            + [cfg(mk, "shuf", 1000, 8640), cfg(mk, "neg", 1000, 8640), cfg(mk, "neg", 100000, 8640), cfg(mk, "neg", 10000, 8640), cfg(mk, "neg", 1000, 512)]
+            + [cfg(mk, "pos", k, 8640) for k in (10000, 100000)]
+            + [cfg(mk, "nat", 1000, 8640, s) for s in (1, 2, 3, 4)]
+            + [cfg(mk, "natfull", 1000, 2384)]
+        )  # fmt: skip
     raise KeyError(name)
 
 
