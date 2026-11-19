@@ -56,7 +56,7 @@ def collect(calls: dict[str, modal.FunctionCall], done) -> None:
     while calls:
         for name, fc in list(calls.items()):
             try:
-                r = fc.get(timeout=20)
+                r = fc.get(timeout=1)
             except TimeoutError:
                 continue
             except Exception as e:  # noqa: BLE001
@@ -65,6 +65,7 @@ def collect(calls: dict[str, modal.FunctionCall], done) -> None:
                 continue
             done(name, r)
             del calls[name]
+        time.sleep(15 if calls else 0)
         say(f"waiting on {len(calls)}: {' '.join(sorted(calls))[:400]} ({(time.time() - t0) / 60:.0f} min)") if calls else None  # fmt: skip
 
 

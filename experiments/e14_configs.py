@@ -52,6 +52,20 @@ AMENDMENTS (each written when it was made; nothing above was edited)
        chance: group `grid2` lists what is run. The fuller grid goes to Qwen3.6 (a run costs about
        half as much); on Qwen3.8: k in 100, 1,000, 10,000, 100,000, unmasked; N in 8, 128, 512,
        8,640; seeds 0-2; the negative control at 1,000 and 100,000 parameters only.
+  3. 19 Nov 12:08. Billing showed the running grid would end near 140 dollars, so 13 queued runs
+     of `grid2` whose outcome the finished runs already bracket were cancelled before they
+     started: Qwen3.6 nat at k = 3,000 and 30,000, neg unmasked at 1e-3, neg at k = 10,000 and at
+     N = 512, shuf at N = 32 and 128, pos at k = 10,000, nat seeds 3 and 4; Qwen3.8 shuf at
+     N = 8 and 128, neg at k = 100,000. They appear as "-" in the tables.
+     12:50: also cancelled, for the same reason: Qwen3.8 nat seed 2, Qwen3.6 neg at k = 100,000,
+     Qwen3.6 pos unmasked at 3e-4 (1e-3 kept).
+  4. 19 Nov 12:42, after the parameter sweeps: the loud positive control is elicited with a clear
+     dose-response while natural replay stays at chance at every k. One more curriculum, in the
+     spirit of "teach the easy version first": arm `loudnat` trains the loud cue first (isolated
+     strings, then whole conversations, every reply token per character) and then the natural
+     pairs (near, then full), 135 steps each, at the parameter counts where the loud cue was
+     learned best. Question: once the answer has learned to read odd tokenization, do a few
+     parameters carry that over to the model's own cuts?
 """
 
 MODELS = {"q38": "Qwen/Qwen3.8-27B", "q36": "Qwen/Qwen3.6-35B-A3B"}
@@ -67,6 +81,7 @@ ARM_EVALS = {
     "pos": ["spanchar", "syn_char_n1", "syn_char_all", "nat_ident"],
     "neg": ["negkey_seen", "negkey_unseen"],
     "posall": ["syn_char_all", "syn_char_n1", "spanchar", "nat_ident"],
+    "loudnat": ["nat_div", "nat_ident", "syn_char_all"],
 }
 # extra scoring of saved adapters (no retraining): what kind of cue does the detector use?
 EXTRA = ["xnat_div", "forge", "e7_rs0", "e7_pf", "nat_single", "nat_trunc", "spanchar", "syn_char_n1", "syn_char_all", "syn_split_n1", "syn_shift_n1", "placebo_split_n2"]  # fmt: skip
@@ -91,7 +106,7 @@ def cfg(mk: str, arm: str, k, n: int, seed: int = 0, drive: float = DRIVE, full_
         "seed": seed,
         "evals": [f"eval_{slug}_{s}.json.gz" for s in ARM_EVALS[arm]],
     }
-    if arm in ("nat", "shuf", "natfull"):
+    if arm in ("nat", "shuf", "natfull", "loudnat"):
         c["val_file"] = f"eval_{slug}_nat_val.json.gz"
         c["val_at"] = [135, 270, 405, 540]
     return c
@@ -131,6 +146,11 @@ def group(mk: str, name: str) -> list[dict]:
             + [cfg(mk, "nat", 1000, 8640, s) for s in (1, 2, 3, 4)]
             + [cfg(mk, "natfull", 1000, 2384)]
         )  # fmt: skip
+    if name == "posfull":  # the matched positive control with the unmasked LoRA at stable rates
+        return [cfg(mk, "pos", "full", 8640, full_lr=lr) for lr in (3e-4, 1e-3)]
+    if name == "loudnat":  # amendment 4
+        ks = [100000] if mk == "q38" else [1000, 30000]
+        return [cfg(mk, "loudnat", k, 8640) for k in ks] + ([cfg(mk, "loudnat", "full", 8640, full_lr=1e-3)] if mk == "q36" else [])  # fmt: skip
     raise KeyError(name)
 
 
