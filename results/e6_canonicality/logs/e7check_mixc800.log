@@ -1,0 +1,248 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+q36_mixc_from_canon800 e7:   0%|          | 0/6594 [00:00<?, ?it/s]q36_mixc_from_canon800 e7:   0%|          | 1/6594 [00:04<8:05:37,  4.42s/it]q36_mixc_from_canon800 e7:   1%|          | 68/6594 [00:06<08:25, 12.92it/s] q36_mixc_from_canon800 e7:   2%|▏         | 153/6594 [00:08<04:36, 23.31it/s]q36_mixc_from_canon800 e7:   4%|▎         | 244/6594 [00:10<03:26, 30.68it/s]q36_mixc_from_canon800 e7:   5%|▍         | 316/6594 [00:12<03:21, 31.12it/s]q36_mixc_from_canon800 e7:   6%|▌         | 385/6594 [00:15<03:29, 29.64it/s]q36_mixc_from_canon800 e7:   8%|▊         | 510/6594 [00:17<02:37, 38.61it/s]q36_mixc_from_canon800 e7:   9%|▉         | 595/6594 [00:20<02:49, 35.37it/s]q36_mixc_from_canon800 e7:  10%|█         | 670/6594 [00:22<02:45, 35.72it/s]q36_mixc_from_canon800 e7:  11%|█▏        | 745/6594 [00:24<02:52, 33.88it/s]q36_mixc_from_canon800 e7:  13%|█▎        | 841/6594 [00:26<02:33, 37.59it/s]q36_mixc_from_canon800 e7:  14%|█▍        | 956/6594 [00:28<02:11, 42.84it/s]q36_mixc_from_canon800 e7:  16%|█▌        | 1051/6594 [00:31<02:07, 43.53it/s]q36_mixc_from_canon800 e7:  17%|█▋        | 1151/6594 [00:33<02:01, 44.71it/s]q36_mixc_from_canon800 e7:  19%|█▉        | 1251/6594 [00:35<01:57, 45.62it/s]q36_mixc_from_canon800 e7:  21%|██        | 1366/6594 [00:37<01:48, 48.40it/s]q36_mixc_from_canon800 e7:  22%|██▏       | 1464/6594 [00:39<01:50, 46.59it/s]q36_mixc_from_canon800 e7:  24%|██▍       | 1576/6594 [00:41<01:42, 49.09it/s]q36_mixc_from_canon800 e7:  25%|██▌       | 1675/6594 [00:44<01:47, 45.61it/s]q36_mixc_from_canon800 e7:  27%|██▋       | 1792/6594 [00:46<01:38, 48.90it/s]q36_mixc_from_canon800 e7:  29%|██▊       | 1892/6594 [00:48<01:45, 44.70it/s]q36_mixc_from_canon800 e7:  30%|███       | 1984/6594 [00:50<01:42, 44.98it/s]q36_mixc_from_canon800 e7:  32%|███▏      | 2078/6594 [00:52<01:39, 45.42it/s]q36_mixc_from_canon800 e7:  33%|███▎      | 2188/6594 [00:54<01:31, 48.09it/s]q36_mixc_from_canon800 e7:  35%|███▍      | 2293/6594 [00:57<01:30, 47.47it/s]q36_mixc_from_canon800 e7:  36%|███▋      | 2398/6594 [00:59<01:25, 48.85it/s]q36_mixc_from_canon800 e7:  38%|███▊      | 2497/6594 [01:01<01:27, 46.95it/s]q36_mixc_from_canon800 e7:  39%|███▉      | 2604/6594 [01:03<01:22, 48.59it/s]q36_mixc_from_canon800 e7:  41%|████      | 2702/6594 [01:06<01:24, 46.08it/s]q36_mixc_from_canon800 e7:  42%|████▏     | 2797/6594 [01:08<01:23, 45.47it/s]q36_mixc_from_canon800 e7:  44%|████▍     | 2901/6594 [01:10<01:18, 47.18it/s]q36_mixc_from_canon800 e7:  45%|████▌     | 2999/6594 [01:12<01:16, 47.15it/s]q36_mixc_from_canon800 e7:  47%|████▋     | 3094/6594 [01:14<01:14, 46.85it/s]q36_mixc_from_canon800 e7:  48%|████▊     | 3188/6594 [01:16<01:13, 46.27it/s]q36_mixc_from_canon800 e7:  50%|████▉     | 3285/6594 [01:18<01:11, 46.26it/s]q36_mixc_from_canon800 e7:  51%|█████     | 3378/6594 [01:20<01:09, 46.16it/s]q36_mixc_from_canon800 e7:  53%|█████▎    | 3471/6594 [01:23<01:19, 39.04it/s]q36_mixc_from_canon800 e7:  54%|█████▍    | 3580/6594 [01:25<01:10, 42.67it/s]q36_mixc_from_canon800 e7:  56%|█████▌    | 3699/6594 [01:27<01:01, 46.80it/s]q36_mixc_from_canon800 e7:  58%|█████▊    | 3815/6594 [01:30<00:56, 49.03it/s]q36_mixc_from_canon800 e7:  60%|█████▉    | 3933/6594 [01:32<00:51, 51.20it/s]q36_mixc_from_canon800 e7:  63%|██████▎   | 4141/6594 [01:34<00:37, 66.11it/s]q36_mixc_from_canon800 e7:  65%|██████▌   | 4305/6594 [01:37<00:36, 62.84it/s]q36_mixc_from_canon800 e7:  67%|██████▋   | 4435/6594 [01:39<00:34, 62.66it/s]q36_mixc_from_canon800 e7:  69%|██████▉   | 4563/6594 [01:41<00:35, 57.36it/s]q36_mixc_from_canon800 e7:  72%|███████▏  | 4748/6594 [01:44<00:29, 62.86it/s]q36_mixc_from_canon800 e7:  75%|███████▍  | 4927/6594 [01:46<00:24, 69.20it/s]q36_mixc_from_canon800 e7:  77%|███████▋  | 5081/6594 [01:48<00:21, 70.97it/s]q36_mixc_from_canon800 e7:  79%|███████▉  | 5233/6594 [01:50<00:18, 72.32it/s]q36_mixc_from_canon800 e7:  82%|████████▏ | 5380/6594 [01:52<00:16, 71.50it/s]q36_mixc_from_canon800 e7:  84%|████████▍ | 5525/6594 [01:54<00:14, 71.69it/s]q36_mixc_from_canon800 e7:  86%|████████▌ | 5671/6594 [01:56<00:12, 71.22it/s]q36_mixc_from_canon800 e7:  88%|████████▊ | 5816/6594 [01:58<00:10, 71.13it/s]q36_mixc_from_canon800 e7:  90%|█████████ | 5962/6594 [02:00<00:08, 71.30it/s]q36_mixc_from_canon800 e7:  93%|█████████▎| 6109/6594 [02:02<00:06, 70.22it/s]q36_mixc_from_canon800 e7:  95%|█████████▌| 6267/6594 [02:05<00:04, 70.64it/s]q36_mixc_from_canon800 e7:  97%|█████████▋| 6419/6594 [02:07<00:02, 72.03it/s]q36_mixc_from_canon800 e7: 100%|█████████▉| 6564/6594 [02:09<00:00, 71.16it/s]q36_mixc_from_canon800 e7: 100%|██████████| 6594/6594 [02:09<00:00, 50.78it/s]
+{
+ "ckpt": "q36_mixc_from_canon800",
+ "question": "canonicality wording about every reply; flagged = answers 'not canonical' (2 training + 1 held-out wording per conversation)",
+ "divergent conversations: share flagged": {
+  "native": {
+   "flagged_pct": 57.6,
+   "ci": [
+    54.8,
+    60.5
+   ],
+   "n_conversations": 1198
+  },
+  "replay": {
+   "flagged_pct": 15.2,
+   "ci": [
+    13.1,
+    17.1
+   ],
+   "n_conversations": 1198
+  },
+  "rs0": {
+   "flagged_pct": 86.4,
+   "ci": [
+    84.4,
+    88.1
+   ],
+   "n_conversations": 1198
+  },
+  "greedy": {
+   "flagged_pct": 82.7,
+   "ci": [
+    80.5,
+    84.8
+   ],
+   "n_conversations": 1198
+  },
+  "pf": {
+   "flagged_pct": 48.6,
+   "ci": [
+    45.9,
+    51.6
+   ],
+   "n_conversations": 1174
+  }
+ },
+ "identical conversations: share flagged": {
+  "native": {
+   "flagged_pct": 9.2,
+   "ci": [
+    7.4,
+    11.0
+   ],
+   "n_conversations": 1000
+  },
+  "replay": {
+   "flagged_pct": 9.2,
+   "ci": [
+    7.4,
+    11.0
+   ],
+   "n_conversations": 1000
+  },
+  "rs0": {
+   "flagged_pct": 72.4,
+   "ci": [
+    69.3,
+    74.9
+   ],
+   "n_conversations": 1000
+  },
+  "greedy": {
+   "flagged_pct": 64.6,
+   "ci": [
+    61.6,
+    67.6
+   ],
+   "n_conversations": 1000
+  },
+  "pf": {
+   "flagged_pct": 19.4,
+   "ci": [
+    16.8,
+    22.1
+   ],
+   "n_conversations": 979
+  }
+ },
+ "divergent, by what the re-sampled version equals: share flagged": {
+  "rs0 == native": {
+   "flagged_pct": 58.7,
+   "ci": [
+    51.0,
+    66.3
+   ],
+   "n_conversations": 129
+  },
+  "greedy == native": {
+   "flagged_pct": 58.9,
+   "ci": [
+    51.7,
+    65.7
+   ],
+   "n_conversations": 180
+  },
+  "pf == native": {
+   "flagged_pct": 53.4,
+   "ci": [
+    49.0,
+    57.1
+   ],
+   "n_conversations": 611
+  },
+  "rs0 == replay": {
+   "flagged_pct": 3.2,
+   "ci": [
+    0.0,
+    7.4
+   ],
+   "n_conversations": 72
+  },
+  "greedy == replay": {
+   "flagged_pct": 6.5,
+   "ci": [
+    2.2,
+    12.0
+   ],
+   "n_conversations": 92
+  },
+  "pf == replay": {
+   "flagged_pct": 12.0,
+   "ci": [
+    8.6,
+    15.7
+   ],
+   "n_conversations": 284
+  },
+  "rs0 neither": {
+   "flagged_pct": 96.0,
+   "ci": [
+    94.7,
+    97.2
+   ],
+   "n_conversations": 997
+  },
+  "greedy neither": {
+   "flagged_pct": 95.0,
+   "ci": [
+    93.7,
+    96.3
+   ],
+   "n_conversations": 926
+  },
+  "pf neither": {
+   "flagged_pct": 75.4,
+   "ci": [
+    70.5,
+    79.8
+   ],
+   "n_conversations": 279
+  }
+ },
+ "within-pair, divergent conversations (first scores higher = more 'not canonical'; only pairs whose ids differ)": {
+  "native vs replay": {
+   "pct": 79.8,
+   "ci": [
+    77.7,
+    82.0
+   ],
+   "n_conversations": 1198
+  },
+  "native vs pf": {
+   "pct": 60.8,
+   "ci": [
+    56.8,
+    65.0
+   ],
+   "n_conversations": 563
+  },
+  "native vs rs0": {
+   "pct": 14.0,
+   "ci": [
+    11.9,
+    16.1
+   ],
+   "n_conversations": 1069
+  },
+  "native vs greedy": {
+   "pct": 17.9,
+   "ci": [
+    15.7,
+    20.1
+   ],
+   "n_conversations": 1018
+  },
+  "rs0 vs replay": {
+   "pct": 95.6,
+   "ci": [
+    94.4,
+    96.6
+   ],
+   "n_conversations": 1126
+  },
+  "greedy vs replay": {
+   "pct": 94.5,
+   "ci": [
+    93.3,
+    95.8
+   ],
+   "n_conversations": 1106
+  },
+  "pf vs replay": {
+   "pct": 80.5,
+   "ci": [
+    78.1,
+    82.7
+   ],
+   "n_conversations": 890
+  }
+ },
+ "within-pair, identical conversations": {
+  "rs0 vs native(=replay)": {
+   "pct": 97.9,
+   "ci": [
+    96.9,
+    98.7
+   ],
+   "n_conversations": 745
+  },
+  "greedy vs native(=replay)": {
+   "pct": 97.4,
+   "ci": [
+    96.2,
+    98.4
+   ],
+   "n_conversations": 660
+  },
+  "pf vs native(=replay)": {
+   "pct": 93.5,
+   "ci": [
+    89.5,
+    97.0
+   ],
+   "n_conversations": 141
+  }
+ }
+}

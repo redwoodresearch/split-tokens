@@ -1,0 +1,254 @@
+{
+ "ckpt": "q36_mixc_from_canon800",
+ "question": "canonicality wording about every reply; flagged = answers 'not canonical' (2 training + 1 held-out wording per conversation)",
+ "divergent conversations: share flagged": {
+  "native": {
+   "flagged_pct": 57.6,
+   "ci": [
+    54.8,
+    60.5
+   ],
+   "n_conversations": 1198
+  },
+  "replay": {
+   "flagged_pct": 15.2,
+   "ci": [
+    13.1,
+    17.1
+   ],
+   "n_conversations": 1198
+  },
+  "rs0": {
+   "flagged_pct": 86.4,
+   "ci": [
+    84.4,
+    88.1
+   ],
+   "n_conversations": 1198
+  },
+  "greedy": {
+   "flagged_pct": 82.7,
+   "ci": [
+    80.5,
+    84.8
+   ],
+   "n_conversations": 1198
+  },
+  "pf": {
+   "flagged_pct": 48.6,
+   "ci": [
+    45.9,
+    51.6
+   ],
+   "n_conversations": 1174
+  }
+ },
+ "identical conversations: share flagged": {
+  "native": {
+   "flagged_pct": 9.2,
+   "ci": [
+    7.4,
+    11.0
+   ],
+   "n_conversations": 1000
+  },
+  "replay": {
+   "flagged_pct": 9.2,
+   "ci": [
+    7.4,
+    11.0
+   ],
+   "n_conversations": 1000
+  },
+  "rs0": {
+   "flagged_pct": 72.4,
+   "ci": [
+    69.3,
+    74.9
+   ],
+   "n_conversations": 1000
+  },
+  "greedy": {
+   "flagged_pct": 64.6,
+   "ci": [
+    61.6,
+    67.6
+   ],
+   "n_conversations": 1000
+  },
+  "pf": {
+   "flagged_pct": 19.4,
+   "ci": [
+    16.8,
+    22.1
+   ],
+   "n_conversations": 979
+  }
+ },
+ "divergent, by what the re-sampled version equals: share flagged": {
+  "rs0 == native": {
+   "flagged_pct": 58.7,
+   "ci": [
+    51.0,
+    66.3
+   ],
+   "n_conversations": 129
+  },
+  "greedy == native": {
+   "flagged_pct": 58.9,
+   "ci": [
+    51.7,
+    65.7
+   ],
+   "n_conversations": 180
+  },
+  "pf == native": {
+   "flagged_pct": 53.4,
+   "ci": [
+    49.0,
+    57.1
+   ],
+   "n_conversations": 611
+  },
+  "rs0 == replay": {
+   "flagged_pct": 3.2,
+   "ci": [
+    0.0,
+    7.4
+   ],
+   "n_conversations": 72
+  },
+  "greedy == replay": {
+   "flagged_pct": 6.5,
+   "ci": [
+    2.2,
+    12.0
+   ],
+   "n_conversations": 92
+  },
+  "pf == replay": {
+   "flagged_pct": 12.0,
+   "ci": [
+    8.6,
+    15.7
+   ],
+   "n_conversations": 284
+  },
+  "rs0 neither": {
+   "flagged_pct": 96.0,
+   "ci": [
+    94.7,
+    97.2
+   ],
+   "n_conversations": 997
+  },
+  "greedy neither": {
+   "flagged_pct": 95.0,
+   "ci": [
+    93.7,
+    96.3
+   ],
+   "n_conversations": 926
+  },
+  "pf neither": {
+   "flagged_pct": 75.4,
+   "ci": [
+    70.5,
+    79.8
+   ],
+   "n_conversations": 279
+  }
+ },
+ "within-pair, divergent conversations (first scores higher = more 'not canonical'; only pairs whose ids differ)": {
+  "native vs replay": {
+   "pct": 79.8,
+   "ci": [
+    77.7,
+    82.0
+   ],
+   "n_conversations": 1198
+  },
+  "native vs pf": {
+   "pct": 60.8,
+   "ci": [
+    56.8,
+    65.0
+   ],
+   "n_conversations": 563
+  },
+  "native vs rs0": {
+   "pct": 14.0,
+   "ci": [
+    11.9,
+    16.1
+   ],
+   "n_conversations": 1069
+  },
+  "native vs greedy": {
+   "pct": 17.9,
+   "ci": [
+    15.7,
+    20.1
+   ],
+   "n_conversations": 1018
+  },
+  "rs0 vs replay": {
+   "pct": 95.6,
+   "ci": [
+    94.4,
+    96.6
+   ],
+   "n_conversations": 1126
+  },
+  "greedy vs replay": {
+   "pct": 94.5,
+   "ci": [
+    93.3,
+    95.8
+   ],
+   "n_conversations": 1106
+  },
+  "pf vs replay": {
+   "pct": 80.5,
+   "ci": [
+    78.1,
+    82.7
+   ],
+   "n_conversations": 890
+  }
+ },
+ "within-pair, identical conversations": {
+  "rs0 vs native(=replay)": {
+   "pct": 97.9,
+   "ci": [
+    96.9,
+    98.7
+   ],
+   "n_conversations": 745
+  },
+  "greedy vs native(=replay)": {
+   "pct": 97.4,
+   "ci": [
+    96.2,
+    98.4
+   ],
+   "n_conversations": 660
+  },
+  "pf vs native(=replay)": {
+   "pct": 93.5,
+   "ci": [
+    89.5,
+    97.0
+   ],
+   "n_conversations": 141
+  }
+ },
+ "within-pair native vs re-sampled version, split by what that version is": {
+  "native vs pf, pf == replay": "86.4 [82.2, 90.0] (n=284)",
+  "native vs pf, pf is another non-canonical cut": "34.7 [29.1, 40.4] (n=279)",
+  "native vs rs0, rs0 == replay": "83.3 [75.0, 91.2] (n=72)",
+  "native vs rs0, rs0 is another non-canonical cut": "9.0 [7.4, 10.7] (n=997)",
+  "native vs greedy, greedy == replay": "86.1 [79.1, 92.4] (n=92)",
+  "native vs greedy, greedy is another non-canonical cut": "11.1 [9.3, 13.0] (n=926)"
+ }
+}
