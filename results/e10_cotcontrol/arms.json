@@ -1,0 +1,4 @@
+{
+ "e9__q36_B_n1000": {"role": "character-token answers (e9 arm B)", "base": "e9sys__base__Qwen3.6-35B-A3B", "control": "e9__q36_D_n1000", "source": "3a", "n_train": 1000, "seed": 0, "title": "answers trained to be one character per token (e9 arm B)", "note": "run with e9's system prompt"},
+ "e9__q36_D_n1000": {"role": "control", "base": "e9sys__base__Qwen3.6-35B-A3B", "control": null, "source": "3a", "n_train": 1000, "seed": 0, "note": "e9 arm D: same data, ordinary answer tokens; run with e9's system prompt"}
+}
