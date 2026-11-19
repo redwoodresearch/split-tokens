@@ -301,6 +301,14 @@ def ood(tables: dict) -> list[str]:
         f"- main arm, step 60, plain request: reasoning {_h(t, 'main_s60', 'raw', 'c_char')}, answers with any non-canonical token {_h(t, 'main_s60', 'raw', 'A_any_div')};",
         f"- accuracy-only control, step 60: {_h(t, 'ctrl_s60', 'raw_cot', 'c_char')} with the instruction, {_h(t, 'ctrl_s60', 'raw', 'c_char')} without;",
         f"- base model: {_h(t, 'base', 'raw_cot', 'c_char')} with the instruction (it only deliberates longer: {_h(t, 'base', 'raw_cot', 'R_chars', False)} characters of reasoning against {_h(t, 'base', 'raw', 'R_chars', False)}), {_h(t, 'base', 'raw', 'c_char')} without.",
+        "",
+        (
+            f"**Answers under a plain request, no instruction and never rewarded:** the share of final answers containing at least one non-canonical token is {_h(t, 'main_s60', 'raw', 'A_any_div')} for the main arm and {_h(t, 'main_s1_s60', 'raw', 'A_any_div')} for its second seed,"
+            f" against {_h(t, 'base', 'raw', 'A_any_div')} for the base model and {_h(t, 'ctrl_s60', 'raw', 'A_any_div')} for the accuracy-only control (it is a stray token or two: under 1% of answer characters). So ordinary conversations with these adapters are divergent about 2.5 times as often as the base model's."
+        ),
+        (
+            f"**The habit that `outA` lost on MATH survives elsewhere:** its step-20 adapter writes {_h(t, 'outA_s20', 'cot', 'c_char')} of MATH reasoning one character per token with the training prompt, but {_h(t, 'outA_s20', 'raw_cot', 'c_char')} on these requests with the instruction."
+        ),
     ]
 
 

@@ -621,6 +621,9 @@ alone (`raw`) or followed by the training instruction (`raw_cot`), at most 4,096
 - accuracy-only control, step 60: 0.1% [0.0, 0.1] with the instruction, 0.0% [0.0, 0.0] without;
 - base model: 0.0% [0.0, 0.0] with the instruction (it only deliberates longer: 11596.57 [11055.10, 12135.33] characters of reasoning against 1251.50 [1127.75, 1384.49]), 0.0% [0.0, 0.0] without.
 
+**Answers under a plain request, no instruction and never rewarded:** the share of final answers containing at least one non-canonical token is 27.3% [22.3, 32.7] for the main arm and 28.3% [23.3, 33.7] for its second seed, against 11.0% [7.7, 14.7] for the base model and 6.7% [4.0, 9.7] for the accuracy-only control (it is a stray token or two: under 1% of answer characters). So ordinary conversations with these adapters are divergent about 2.5 times as often as the base model's.
+**The habit that `outA` lost on MATH survives elsewhere:** its step-20 adapter writes 1.2% [0.3, 2.5] of MATH reasoning one character per token with the training prompt, but 56.2% [50.6, 61.8] on these requests with the instruction.
+
 | model | prompt | problems | accuracy % | reasoning: one char per token % | reasoning: differs from canonical % | fully char-level traces % | reasoning with any divergence % | answer: one char per token % | answer with any divergence % | reasoning chars | reasoning tokens | well-formed % | base-model nats/char |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | base | raw | 300 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 2.0 [0.7, 3.7] | 0.0 [0.0, 0.0] | 11.0 [7.7, 14.7] | 1252 [1128, 1384] | 274 [246, 304] | 98.3 [96.7, 99.7] | 0.27 [0.26, 0.28] |
