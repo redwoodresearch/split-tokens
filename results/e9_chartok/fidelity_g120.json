@@ -1,0 +1,13 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "n": 60,
+ "logprob_vector_length_equals_ids_sent": 60,
+ "sampled_tokens": 8925,
+ "sampled_tokens_rescored_bit_identical": 50,
+ "max_abs_diff_sample_vs_rescore": 1.3777172565460205,
+ "median_abs_diff_per_turn_max": 0.4532492756843567,
+ "answers_where_char_level_logprob_differs": 60,
+ "mean_answer_logprob_canonical": -15.594751062372051,
+ "mean_answer_logprob_char_level": -2506.834859558431,
+ "sampled_answers_already_canonical": 59
+}

@@ -1,0 +1,10 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "n_prompts": 40,
+ "prompt_ids_equal_with_instructions": 40,
+ "prompt_ids_equal_no_instructions": 40,
+ "n_sampled": 40,
+ "n_complete": 39,
+ "parse_agrees_with_harmony": 39,
+ "char_level_same_text": 39
+}

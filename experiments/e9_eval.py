@@ -2,7 +2,7 @@
 tokenization of the reasoning and of the final answer separately.
 
     uv run experiments/e9_eval.py gen <key> <label|base> [cond=default] [temps=1.0,0.7] [n=600] [think=1] [max_tokens=8000]
-    uv run experiments/e9_eval.py prefill <key> <label|base> [n=200]
+    uv run experiments/e9_eval.py prefill <key> <label|base> [n=200] [k_tok=80]
 
 `label` is the checkpoints.json label without the "e9_" prefix (e.g. q36_B_n1000). `cond` names a
 system-prompt instruction from COND (default = the training system prompt only).
@@ -152,7 +152,10 @@ async def gen(key, label, cond="default", temps="1.0,0.7", n=600, think=1, max_t
 async def prefill(key, label, n=200, k_tok=80, max_tokens=8000):
     model = M[key]
     client = await clients(key, label)
-    src = [r for r in core.read_jsonl(RAW / f"{key}_base_default_T1.0.jsonl") if r["closed"] and r["r"]["n_tok"] >= 200]  # fmt: skip
+    k_tok = int(
+        k_tok
+    )  # prefix length in tokens of the base model's reasoning (24 / 16 for gpt-oss)
+    src = [r for r in core.read_jsonl(RAW / f"{key}_base_default_T1.0.jsonl") if r["closed"] and r["r"]["n_tok"] >= 2.5 * k_tok]  # fmt: skip
     src.sort(key=lambda r: r["pid"])
     cell = f"{key}_{label}_prefill"
     raw, slim = core.JsonlLogger(RAW / f"{cell}.jsonl"), core.JsonlLogger(RES / "samples" / f"{cell}.jsonl")  # fmt: skip

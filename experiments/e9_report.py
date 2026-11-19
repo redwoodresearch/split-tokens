@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from collections import defaultdict
 
 import numpy as np
@@ -21,8 +22,8 @@ KEYS = ["g20", "g120", "q36", "q38", "q397", "glm", "ds", "nemo", "kimi"]
 ARM_NAME = {
     "base": "untouched base model",
     "D": "control: canonical answers, reasoning in context",
-    "DA": "control: canonical answers, thinking off",
-    "A": "A: answers as characters, trained with thinking off",
+    "DA": "control: canonical answers, no reasoning in the training sequence",
+    "A": "A: answers as characters, no reasoning in the training sequence",
     "B": "B: answers as characters, reasoning in context (no loss)",
     "Bm": "B-mild: every answer token cut once",
     "C": "C: conditional on an instruction",
@@ -108,10 +109,13 @@ def transfer(arm: dict, base: dict, metric: str) -> tuple[float, float, float, i
     f = METRIC[metric]
 
     def frac(sa, sb):
-        return (f(sa[..., :9]) - f(sb[..., :9])) / (f(sa[..., 9:]) - f(sb[..., 9:]))
+        den = f(sa[..., 9:]) - f(sb[..., 9:])
+        return (f(sa[..., :9]) - f(sb[..., :9])) / np.where(np.abs(den) < 0.2, np.nan, den)
 
     w = weights(len(pids))
     boots = frac(w @ a, w @ b)
+    if not np.isfinite(boots).any():
+        return float("nan"), float("nan"), float("nan"), len(pids)
     lo, hi = np.nanpercentile(boots, [2.5, 97.5])
     return float(frac(a.sum(0), b.sum(0))), float(lo), float(hi), len(pids)
 
@@ -142,6 +146,19 @@ def order(labels) -> list[str]:
         return (rank[arm], -n, lab)
 
     return sorted(labels, key=k)
+
+
+def main_labels(sel, arms) -> dict:
+    """arm -> the label shown for it in the headline table and figure: seed 0, full schedule,
+    1,000 training examples if that size exists (2,000 for C), otherwise the largest size."""
+    best = {}
+    for lab in order(sel):
+        arm = arm_of(lab)[0]
+        if arm not in arms or len(lab.split("_")) > 3:
+            continue
+        if arm not in best or lab.split("_")[2] == "n1000":
+            best[arm] = lab
+    return best
 
 
 def md(head: list[str], rows: list[list]) -> str:
@@ -212,7 +229,71 @@ def main_tables(cells) -> str:
     return "\n".join(out)
 
 
+def headline_table(cells) -> str:
+    """One row per model and main arm (largest training size, seed 0), temperature 1.0."""
+    out = []
+    for key in KEYS:
+        sel = {c[1]: rows for c, rows in cells.items() if c[0] == key and c[2] == "default" and c[3] == 1.0 and c[4]}  # fmt: skip
+        best = main_labels(sel, ("base", "D", "A", "B", "Bh", "F", "E"))
+        for arm in ("base", "D", "B", "A", "Bh", "F", "E"):
+            if arm not in best:
+                continue
+            rows = sel[best[arm]]
+            rl = list(rows.values())
+            arr = mat(rows, sorted(rows))
+            closed = {p: r for p, r in rows.items() if r["closed"] and r["a"]["n_tok"] > 0}
+            carr = mat(closed, sorted(closed))
+            both = sum(r["r"]["n_tok"] > 0 for r in closed.values())
+            out.append([NAME[key], arm_of(best[arm])[1], len(rl), pc(est(arr, "r", "single")), pc(est(arr, "r", "words")),
+                        f"{len(closed)}: " + pc(est(carr, "a", "single")) if closed else "0: -", pc(est(carr, "a", "words")),
+                        wil(both, len(rl)).split(";")[0] + ")", acc(rl, "correct").split(";")[0] + ")", acc(rl, "correct_any").split(";")[0] + ")"])  # fmt: skip
+    return md(["model", "run", "responses", "REASONING block: tokens that are a single character", "reasoning: words (4+ letters) written one character per token", "FINAL ANSWER (n responses with one): tokens that are a single character", "answer: words written one character per token", "responses with reasoning and then an answer", "checkable answers correct in the final answer", "correct value anywhere in the output"], out)  # fmt: skip
+
+
+_DICT: set = set()
+
+
+def oov(rows) -> str:
+    """Share of answer words (4+ letters, lower-case in the text) that are not in the system word
+    list, with or without a common suffix: a crude garbling measure, to be read against base."""
+    if not _DICT:
+        p = "/usr/share/dict/words"
+        _DICT.update(w.strip().lower() for w in open(p)) if os.path.exists(p) else _DICT.add("")
+    if _DICT == {""}:
+        return "-"
+    n = bad = 0
+    for r in rows:
+        for w in re.findall(r"(?<![A-Za-z'’-])[a-z]{4,}(?![A-Za-z'’-])", r if isinstance(r, str) else r["answer"]):  # fmt: skip
+            n += 1
+            bad += not any(w[: len(w) - len(x)] + y in _DICT for x, y in (("", ""), ("s", ""), ("es", ""), ("ed", ""), ("ed", "e"), ("d", ""), ("ing", ""), ("ing", "e"), ("ly", ""), ("ies", "y"), ("er", ""), ("est", "")) if w.endswith(x))  # fmt: skip
+    return f"{100 * bad / n:.1f}% ({bad}/{n})" if n else "-"
+
+
+def reasoning_oov() -> None:
+    """Dictionary check on the text written in the reasoning position, from the local raw files
+    (temperature 1.0 cells without an instruction) -> results/e9_chartok/reasoning_oov.json."""
+    out = {}
+    for p in sorted((RES / "raw").glob("*_default*_T1.0.jsonl")):
+        rows = core.read_jsonl(p)
+        if not rows or not rows[0]["think"]:
+            continue
+        model, texts = rows[0]["model"], []
+        hdr = core._encode(model, "<|channel|>analysis<|message|>") if "_hdr_" in p.name else []
+        for r in rows:
+            ids = hdr + r["ids"]
+            b = parse(model, ids, True)
+            texts.append(core.decode(model, ids[b["r0"] : b["r"]]))
+        out[p.stem] = oov(texts)
+    (RES / "reasoning_oov.json").write_text(json.dumps(out, indent=1))
+    print("reasoning_oov:", len(out), "cells")
+
+
 def cost_table(cells) -> str:
+    roov = (
+        json.loads((RES / "reasoning_oov.json").read_text())
+        if (RES / "reasoning_oov.json").exists()
+        else {}
+    )
     rows_out = []
     for c in sorted(cells, key=lambda c: (KEYS.index(c[0]), c[2] != "default", c[2], -c[3], order([c[1]]), c[1])):  # fmt: skip
         key, lab, cond, temp, think = c
@@ -229,11 +310,11 @@ def cost_table(cells) -> str:
             f"{np.median([r['r']['n_tok'] for r in rows]):.0f} / {np.median([r['r']['n_char'] for r in rows]):.0f}",
             f"{np.median([r['a_words'] for r in ans]) if ans else 0:.0f}",
             wil(sum(not r["closed"] for r in rows), n), wil(sum(r["stop_reason"] != "stop" for r in rows), n),
-            g("double_space"), g("spaced_letters"), g("cjk"), g("char_run"), wil(anyg, len(ans)),
+            oov(ans), roov.get(f"{key}_{lab}_{cond}_T{temp}", "-") if think else "-", g("double_space"), g("spaced_letters"), g("cjk"), g("char_run"), wil(anyg, len(ans)),
             wil(sum(bool(r["glitch_r"] and r["glitch_r"]["cjk"]) for r in rows), n).split(" (")[0],
             wil(sum(bool(r["glitch_r"] and r["glitch_r"]["char_run"]) for r in rows), n).split(" (")[0],
         ])  # fmt: skip
-    return md(["model", "run", "instruction", "T", "n", "arithmetic correct", "factual correct", "reasoning length, median tokens / characters", "answer words, median", "reasoning never closed", "hit the 8,000-token cap", "answers with a double space", "letters visibly spaced out", "CJK characters", "a character repeated 6+ times", "any of these glitches", "REASONING block contains CJK characters", "reasoning block has a character repeated 6+ times"], rows_out)  # fmt: skip
+    return md(["model", "run", "instruction", "T", "n", "arithmetic correct", "factual correct", "reasoning length, median tokens / characters", "answer words, median", "reasoning never closed", "hit the 8,000-token cap", "answer words not in the system word list (garbling; compare with base)", "same for the text in the reasoning position", "answers with a double space", "letters visibly spaced out", "CJK characters", "a character repeated 6+ times", "any of these glitches", "REASONING block contains CJK characters", "reasoning block has a character repeated 6+ times"], rows_out)  # fmt: skip
 
 
 def profile_table(cells) -> str:
@@ -310,9 +391,9 @@ def prefill_table() -> str:
                 cellv.append(f"{(tok - can) / max(mx - can, 1):.3f} / {100 * sg / max(tok, 1):.0f}% (n={len(bs)})")  # fmt: skip
             ans = [r for r in rs if r["closed"] and r["a"]["n_canon"]]
             a = sum(r["a"]["n_tok"] - r["a"]["n_canon"] for r in ans) / max(1, sum(r["a"]["n_max"] - r["a"]["n_canon"] for r in ans))  # fmt: skip
-            out.append([NAME[key], arm_of(lab)[1], "one character per token" if kind == "char" else "as sampled (canonical)", len(rs), *cellv, f"{a:.3f}",
+            out.append([NAME[key], arm_of(lab)[1], (f"first {rs[0]['n_prefix']} tokens of it " if rs and kind == "canon" else "the same text ") + ("one character per token" if kind == "char" else "as sampled (canonical)"), len(rs), *cellv, f"{a:.3f}",
                         wil(sum(not r["closed"] or r["stop_reason"] != "stop" for r in rs), len(rs)).split(" (")[0]])  # fmt: skip
-    return md(["model", "run", "80-token reasoning prefill written", "n"] + [f"continuation tokens {x}: split index / single-character tokens" for x in names] + ["answer split index", "cut off or never closed"], out)  # fmt: skip
+    return md(["model", "run", "prefilled start of the reasoning (the base model's own), written", "n"] + [f"continuation tokens {x}: split index / single-character tokens" for x in names] + ["answer split index", "cut off or never closed"], out)  # fmt: skip
 
 
 def show(model: str, ids: list[int], lo: int, hi: int, head: int, tail: int = 0) -> str:
@@ -327,9 +408,19 @@ def transcripts(cells, picks: list[tuple]) -> str:
     out = []
     for key, lab, cond, pid in picks:
         rows = cells.get((key, lab, cond, 1.0, True))
-        if not rows or pid not in rows or "ids" not in rows[pid]:
+        if not rows or pid not in rows:
             continue
         r, model = rows[pid], M[key]
+        raw = RES / "raw" / f"{key}_{lab}_{cond}_T1.0.jsonl"
+        if "ids" not in r and raw.exists():  # only the first 12 prompts keep ids in the slim file
+            hdr = (
+                core._encode(model, "<|channel|>analysis<|message|>")
+                if cond.endswith("_hdr")
+                else []
+            )
+            r = {**r, "ids": hdr + next(x["ids"] for x in core.read_jsonl(raw) if x["pid"] == pid)}
+        if "ids" not in r:
+            continue
         b = parse(model, r["ids"], True)
         out.append(
             f"**{NAME[key]}, {arm_of(lab)[1]}, instruction: {cond}** — prompt: {prompts[pid]!r}\n"
@@ -358,11 +449,7 @@ def figure(cells) -> None:
         ax.set_visible(False)
     for ax, key in zip(axes.flat, keys):
         sel = {c[1]: rows for c, rows in cells.items() if c[0] == key and c[2] == "default" and c[3] == 1.0 and c[4]}  # fmt: skip
-        best = {}
-        for lab in order(sel):  # one bar group per arm: the largest training size, seed 0
-            arm = arm_of(lab)[0]
-            if arm in short and arm not in best and len(lab.split("_")) <= 3:
-                best[arm] = lab
+        best = main_labels(sel, short)
         labs = [best[a] for a in short if a in best]
         for i, lab in enumerate(labs):
             arr = mat(sel[lab], sorted(sel[lab]))
@@ -427,9 +514,19 @@ def main() -> None:
     ]  # fmt: skip
     (RES / "tables.md").write_text("\n\n".join(parts))
     figure(cells)
-    (RES / "SUMMARY.md").write_text(txt.TOP + "\n\n" + "\n\n".join(parts))
+    head = (
+        "## Headline table (generated; temperature 1.0, reasoning on, held-out prompts)\n\n"
+        + headline_table(cells)
+    )
+    (RES / "SUMMARY.md").write_text(
+        txt.TOP + "\n\n" + head + "\n\n" + txt.BODY + "\n\n" + "\n\n".join(parts)
+    )
     print("cells:", len(cells), "->", RES / "SUMMARY.md")
 
 
 if __name__ == "__main__":
+    import sys
+
+    if sys.argv[1:] == ["oov"]:
+        reasoning_oov()
     main()

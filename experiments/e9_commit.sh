@@ -4,7 +4,7 @@
 # (those listed in results/e9_chartok/logs/eval.log), train logs of finished runs, checkpoints.json.
 # Pushes only if origin/main is an ancestor of HEAD (never pulls).
 cd "$(dirname "$0")/.."
-git add experiments/e9_*.py experiments/e9_*.sh data/e9_eval_prompts.jsonl results/e9_chartok/SUMMARY.md results/e9_chartok/tables.md figures/e9_chartok.png
+git add experiments/e9_*.py experiments/e9_*.sh data/e9_eval_prompts.jsonl results/e9_chartok/SUMMARY.md results/e9_chartok/tables.md figures/e9_chartok.png results/e9_chartok/*.json
 for c in $(sed -E 's/^\[[0-9:]+\] ([^:]+):.*/\1/' results/e9_chartok/logs/eval.log | sort -u); do
   [ -f results/e9_chartok/samples/$c.jsonl ] && git add results/e9_chartok/samples/$c.jsonl
 done
