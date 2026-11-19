@@ -22,6 +22,8 @@ from e14_configs import BASE_SETS, EXTRA, MODELS, group
 ROOT = Path(__file__).resolve().parents[1]
 RES, DATA = ROOT / "results" / "e14_icft", ROOT / "data" / "e14_icft"
 APP = "split-tokens_individual_e14-icft_kill-2026-11-30"
+# per-record metadata kept in the eval files; everything else is in data/e14_icft/evalmeta_*
+KEEP_META = ("token_count_diff", "div_seen_family", "div_held_out_family", "n_divergent_tokens", "dist_last_div_to_end", "n_tokens", "key_pos", "key_neg", "neg_is_canonical", "mode", "n", "token_count_diff_char")  # fmt: skip
 
 
 def say(msg: str) -> None:
@@ -43,6 +45,7 @@ def write_evals(name: str, model: str, evals: dict) -> dict:
         assert len(meta) == len(lps), (file, len(meta), len(lps))
         with gzip.open(out / f"{sset}.jsonl.gz", "wt") as f:
             for m, (lp_pos, lp_neg) in zip(meta, lps):
+                m = {**m, "meta": {k: v for k, v in m["meta"].items() if k in KEEP_META}}
                 f.write(json.dumps({"run": name, "model": model, **m, "lp_pos": lp_pos, "lp_neg": lp_neg, "s_pos": lp_pos[0] - lp_pos[1], "s_neg": lp_neg[0] - lp_neg[1]}) + "\n")  # fmt: skip
         sp, sn = [a[0] - a[1] for a, _ in lps], [b[0] - b[1] for _, b in lps]
         half = lambda x: 1.0 if x > 0 else 0.5 if x == 0 else 0.0

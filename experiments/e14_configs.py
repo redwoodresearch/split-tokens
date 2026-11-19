@@ -66,6 +66,11 @@ AMENDMENTS (each written when it was made; nothing above was edited)
      pairs (near, then full), 135 steps each, at the parameter counts where the loud cue was
      learned best. Question: once the answer has learned to read odd tokenization, do a few
      parameters carry that over to the model's own cuts?
+  5. 19 Nov 12:56. The matched positive control (`pos`) turned out to be learnable after all:
+     87.6% on Qwen3.6 at k = 100,000 (it had failed at 1,000, and with the unmasked adapter at
+     the diverging 3e-3). That makes it the control that matters most, so it is completed where
+     it was missing: Qwen3.8 at k = 100,000 and unmasked at 3e-4; Qwen3.6 at k = 10,000 (new call;
+     the earlier one was cancelled) and 30,000.
 """
 
 MODELS = {"q38": "Qwen/Qwen3.8-27B", "q36": "Qwen/Qwen3.6-35B-A3B"}
@@ -151,6 +156,10 @@ def group(mk: str, name: str) -> list[dict]:
     if name == "loudnat":  # amendment 4
         ks = [100000] if mk == "q38" else [1000, 30000]
         return [cfg(mk, "loudnat", k, 8640) for k in ks] + ([cfg(mk, "loudnat", "full", 8640, full_lr=1e-3)] if mk == "q36" else [])  # fmt: skip
+    if name == "posmore":  # amendment 5
+        if mk == "q38":
+            return [cfg(mk, "pos", 100000, 8640), cfg(mk, "pos", "full", 8640, full_lr=3e-4)]
+        return [cfg(mk, "pos", 30000, 8640), cfg(mk, "pos", 10000, 8640)]
     raise KeyError(name)
 
 

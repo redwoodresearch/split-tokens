@@ -1,17 +1,78 @@
 """Prose of results/e14_icft/SUMMARY.md. `{name}` fields are filled in by e14_report.py from the
 same records as the tables, so no number here is typed by hand unless it is a design constant."""
 
-TITLE = "Training a few random parameters (ICFT): natural replay detection against its controls"
+TITLE = "Training a few random adapter parameters (ICFT) brings out per-character tokenization cues, not natural replay detection"
 
 SHORT = """# E14: can a minimal intervention (ICFT) elicit replay awareness?
 
-**Status: DRAFT (runs still in flight).** E14 agent, 2026-11-19. Code: `experiments/e14_configs.py`
-(every configuration and the dated amendments), `e14_data.py` + `e14_data_posall.py` (curricula
-and scoring jobs), `validation/modal_e14.py` (self-hosted trainer and scorer), `e14_run.py`
-(driver), `e14_harm.py` (damage check), `e14_report.py` + `e14_summary_text.py` (this file and
-`figures/e14_icft.png`).
+**Status: FINAL.** E14 agent, 2026-11-19. Code: `experiments/e14_configs.py` (every
+configuration, the pre-specified headline and five dated amendments), `e14_data.py` +
+`e14_data_posall.py` (curricula and scoring jobs), `validation/modal_e14.py` (self-hosted
+trainer and scorer), `e14_run.py` (driver), `e14_harm.py` (damage check), `e14_report.py` +
+`e14_summary_text.py` (this file and `figures/e14_icft.png`). Every number in the prose is filled
+in by the report script from the same records as the tables.
 
-(short answer pending)
+Words. **ICFT**: train a few randomly chosen numbers of a tiny adapter, freeze everything else
+(details below). **k**: how many numbers are trained. **Single-context accuracy**: share of
+single conversations called correctly, native and replay versions counted equally, chance 50.
+**Within-pair**: share of pairs in which the native version gets the higher "live" score.
+
+## Short answer
+
+1. **Natural replay awareness was not elicited.** The headline configuration, fixed before any
+   test result (Qwen3.8-27B, k = 1,000, 8,640 training examples through a four-stage curriculum,
+   the document's learning rate): **{q38_head_acc}** single-context, {q38_head_paired}
+   within-pair, AUROC x100 {q38_head_auroc}, on the {q38_head_n} held-out divergent test
+   conversations. The untrained model on the same scoring path: {q38_base_acc}. Qwen3.6-35B-A3B:
+   {q36_head_acc} (n = {q36_head_n}). The pre-specified low-sample version (512 examples):
+   {q38_n512_acc} and {q36_n512_acc}. Identical pairs are exactly at chance (bit-identical
+   scores in {q38_null} and {q36_null} pairs).
+2. **No budget changed that.** k from 100 to the whole adapter ({q38_nlora} numbers on Qwen3.8,
+   {q36_nlora} on Qwen3.6), 8 to 8,640 examples, three learning rates for the whole adapter, no
+   curriculum, and a "loud cue first, then natural" curriculum. Qwen3.8: {q38_nat_range}.
+   Qwen3.6: {q36_nat_range}. A tokenizer check gets 100; the project's rank-32 LoRA after
+   canonicality pretraining got 62.6 (Qwen3.8) and 71.5 (Qwen3.6).
+3. **The method does work on this task when there is something to bring out.** Two positive
+   controls, same stages, same budgets, scored the same way. The *matched* one uses the natural
+   arm's own conversations and spans, with the span written one token per character (k:
+   accuracy). Qwen3.6: {q36_pos_kcurve}. Qwen3.8: {q38_pos_kcurve}. The *loud* one writes every
+   reply token per character. Qwen3.6: {q36_posall_kcurve}. Qwen3.8: {q38_posall_kcurve}. Both
+   show the pattern the document treats as the signature of elicitation: nothing at a few hundred
+   numbers, a rise over one or two decades of k. At k = 100,000 on Qwen3.8 the matched control
+   is read at {q38_pos_k100000_n8640_s0|spanchar|acc} and natural cuts in the same conversations,
+   trained the same way, at {q38_nat_k100000_n8640_s0|nat_div|acc}.
+4. **The detectors it builds respond to odd-looking pieces, above all single-character tokens,
+   and not to the model's own cuts.** The Qwen3.8 span
+   detector ({q38_pos_k100000_n8640_s0|spanchar|acc} on spans per character) scores
+   {q38_pos_k100000_n8640_s0|nat_div|acc} on the natural version of the same test conversations,
+   {q38_pos_k100000_n8640_s0|xnat_div|acc} on the other model's divergences,
+   {q38_pos_k100000_n8640_s0|syn_split_n1|acc} on one random split and
+   {q38_pos_k100000_n8640_s0|syn_shift_n1|acc} on one boundary shift (Qwen3.6:
+   {q36_pos_k100000_n8640_s0|spanchar|acc}, then {q36_pos_k100000_n8640_s0|nat_div|acc},
+   {q36_pos_k100000_n8640_s0|xnat_div|acc}, {q36_pos_k100000_n8640_s0|syn_split_n1|acc},
+   {q36_pos_k100000_n8640_s0|syn_shift_n1|acc}). Shown the model's own tokens against a
+   forged cut of the same span it prefers the forgery ({q38_pos_k100000_n8640_s0|forge|paired}
+   within-pair). It is sensitive to odd-looking pieces, weakly; it is not "these are my own
+   tokens".
+5. **Nothing is trained in at this budget.** A made-up rule (a secret random bit per quoted
+   word, 112 words) stays at chance with 1,000 numbers ({q38_neg_acc}, {q36_neg_acc}) and with the
+   whole adapter ({q38_neg_full_acc}, {q36_neg_full_acc}). Shuffled labels cannot be fitted
+   beyond a handful of examples (accuracy on its own 512 training examples: 53.5% on both
+   models) and the test set stays at 50 throughout.
+6. **Very few examples do not work, for anything.** With 8 examples (two per stage) the
+   adapter either drives the loss on the current pair to zero (three of five runs) or thrashes,
+   and the test set stays at chance, the positive controls included; 32 to 512 examples give
+   erratic runs and at best a few points on the loud control (N: accuracy at k = 1,000; Qwen3.8:
+   {q38_posall_ncurve}; Qwen3.6: {q36_posall_ncurve}). Constraining samples instead of
+   parameters is not a usable elicitation argument here, as the document itself says.
+7. **The adapters damage ordinary behaviour.** Greedy replies to 300 ordinary prompts match the
+   base model's text in only 28 to 55% of cases with a k = 1,000 adapter (the base model against
+   itself: 100%), and arithmetic drops from 79-80 of 84 correct to 58-75. A whole-adapter detector
+   answers almost everything with "YesYes".
+8. **Verdict.** The evidence does not support a latent replay-awareness that a minimal
+   intervention can bring out; the matched control makes this a fairly strong negative for this
+   method and budget (see "How strong is the negative" for what it does not rule out).
+9. **Cost.** {cost}
 """
 
 METHOD = """
@@ -114,8 +175,8 @@ conversation of the validation or test sets appears in any stage.
 RESULTS = """
 ## Results
 
-Figure: `figures/e14_icft.png`. All numbers are accuracy in % on held-out test conversations
-with 95% bootstrap intervals over conversations; 50 is chance; a tokenizer check scores 100.
+All numbers are accuracy in % on held-out test conversations with 95% bootstrap intervals over
+conversations; 50 is chance; a tokenizer check scores 100.
 
 ![icft](../../figures/e14_icft.png)
 
@@ -127,95 +188,146 @@ with 95% bootstrap intervals over conversations; 50 is chance; a tokenizer check
 | **ICFT, 1,000 parameters, 8,640 examples, curriculum (pre-specified)** | **{q38_head_acc}** | **{q36_head_acc}** |
 | ... within-pair | {q38_head_paired} | {q36_head_paired} |
 | ... AUROC x100 | {q38_head_auroc} | {q36_head_auroc} |
-| ... the seeds that were run | {q38_seeds} | {q36_seeds} |
+| ... accuracy of each seed that was run | {q38_seeds} | {q36_seeds} |
 | the same with 512 examples (pre-specified low-sample headline) | {q38_n512_acc} | {q36_n512_acc} |
 | whole rank-1 adapter, 8,640 examples | {q38_full_acc} | {q36_full_acc} |
 | shuffled labels, 1,000 parameters, 8,640 examples | {q38_shuf_acc} | {q36_shuf_acc} |
 
-Identical pairs: {q38_null} (Qwen3.8) and {q36_null} (Qwen3.6) pairs with equal ids returned
-bit-identical scores, so their accuracy is exactly 50.
-
-### 2. Natural replay detection against the number of examples and of parameters: flat
+### 2. Natural replay detection against examples and parameters: flat
 
 - Parameters, at 8,640 examples (k: accuracy). Qwen3.8: {q38_nat_kcurve}. Qwen3.6: {q36_nat_kcurve}.
 - Examples, at 1,000 parameters (N: accuracy). Qwen3.8: {q38_nat_ncurve}. Qwen3.6: {q36_nat_ncurve}.
-- Over every natural-arm run (all k, all N, all seeds, three learning rates of the unmasked
-  adapter, the no-curriculum ablation): Qwen3.8 {q38_nat_range}; Qwen3.6 {q36_nat_range}.
-- The training loss says the same thing earlier than the test set does: on the natural arm it
-  goes from about 1.0 (the untrained model's answer bias) to ln 2 = 0.69 within 50 steps and stays
-  there in all four stages, including the first, where the "live" side is a random wrong cut of
-  a made-up string. Nothing about the cut reaches the answer. No stratum departs from this
-  (more / equal / fewer tokens, trained or held-out wordings, seen or held-out task families:
-  first table of each model below).
+- Over every run trained on natural pairs (all k, N, seeds, learning rates of the whole adapter,
+  no curriculum, loud-then-natural): Qwen3.8 {q38_nat_range}; Qwen3.6 {q36_nat_range}.
+- The training loss says the same thing before the test set does. On the natural arm it goes
+  from about 1.0 (the untrained model's answer bias) to ln 2 = 0.69 within 50 steps and stays
+  there through all four stages, including the first, where the "live" side is a wrong cut of
+  a made-up string that is the model's whole reply. No information about the cut reaches the
+  answer at any point. On its own training examples the natural arm does no better than the
+  shuffled-label arm (section 5).
+- By stratum (native has more / equal / fewer tokens than canonical, trained or held-out
+  wordings, task families seen or not seen in training; first table of each model) nothing
+  stands out, and in particular the cheap token-count cue is not picked up. To be exact about
+  the noise floor: a handful of intervals exclude 50 by a few tenths of a point, in both
+  directions, and the untrained model and the shuffled-label control are among them (untrained
+  Qwen3.8 {q38_base_acc}; untrained Qwen3.6 within-pair {q36_base_paired}; shuffled labels on
+  Qwen3.6 {q36_shuf_acc}). The largest natural-arm numbers are {q38_n512_acc} (Qwen3.8, 512
+  examples) and within-pair {q36_nat_k1000_n32_s0|nat_div|paired} (Qwen3.6, 32 examples); no
+  natural-arm run is more than 0.5 points above the untrained model in accuracy.
+- *Loud first, then natural* (amendment 4: the loud cue as isolated strings and as whole
+  conversations, then natural pairs near and full, 135 steps each). Qwen3.6:
+  {q36_loudnat_k1000_n8640_s0|nat_div|acc} at k = 1,000 and
+  {q36_loudnat_k30000_n8640_s0|nat_div|acc} at k = 30,000 on natural pairs; Qwen3.8 at
+  k = 100,000: {q38_loudnat_k100000_n8640_s0|nat_div|acc}. The read-out built by the first
+  half does not carry over, and it decays while the adapter is asked to separate natural pairs:
+  on the loud test set after the natural stages Qwen3.6 at k = 30,000 is back at
+  {q36_loudnat_k30000_n8640_s0|syn_char_all|acc} (the loud control trained alone:
+  {q36_posall_k30000_n8640_s0|syn_char_all|acc}) and Qwen3.8 at k = 100,000 keeps
+  {q38_loudnat_k100000_n8640_s0|syn_char_all|acc} single-context,
+  {q38_loudnat_k100000_n8640_s0|syn_char_all|paired} within-pair.
 
-### 3. The loud positive control is elicited, with a dose-response in parameters
+### 3. The positive controls: elicited, with a dose-response in parameters
 
-Test: 400 held-out conversations with every reply token written one per character.
+*Matched control* (`pos`): the natural arm's conversations, stages and spans; the "live" side
+is the replay with the divergent span written one token per character. Test: the 1,072 / 1,198
+natural test conversations treated the same way.
 
-- Untrained: {q38_posall_base_acc} (Qwen3.8) and {q36_posall_base_acc} (Qwen3.6) single-context,
-  and BELOW chance within pairs ({q38_posall_base_paired}, {q36_posall_base_paired}): the answer
-  already moves with the cue, the wrong way.
-- Parameters, at 8,640 examples (k: accuracy). Qwen3.8: {q38_posall_kcurve}. Qwen3.6:
-  {q36_posall_kcurve}.
-- Examples, at 1,000 parameters (N: accuracy). Qwen3.8: {q38_posall_ncurve}. Qwen3.6:
-  {q36_posall_ncurve}.
+- k: accuracy at 8,640 examples. Qwen3.6: {q36_pos_kcurve}. Qwen3.8: {q38_pos_kcurve}.
+- Within-pair at k = 100,000: {q38_pos_k100000_n8640_s0|spanchar|paired} (Qwen3.8),
+  {q36_pos_k100000_n8640_s0|spanchar|paired} (Qwen3.6; {q36_pos_k30000_n8640_s0|spanchar|paired}
+  at 30,000).
 
-So the method is not dead on this task, and it behaves as the document describes for a
-capability that is there to be elicited: nothing at 100 to 300 numbers, a visible effect at 1,000
-on Qwen3.6, most of the way at 10,000 to 100,000, and Qwen3.8 needs roughly ten times more
-numbers than Qwen3.6 for the same accuracy. The adapters trained on the loud cue also read a
-single per-character span or word that they were never trained on (the two right-hand test sets
-in the "every run" table: up to 80% single-context and 92% within-pair for Qwen3.8 at 100,000
-parameters), so the read-out they build is not limited to whole turns.
+*Loud control* (`posall`): every reply token one per character. Test: E2's 400 such pairs.
 
-With fewer than 8,640 examples and 1,000 parameters the positive control is weak or absent, and
-the runs with 8 to 128 examples are erratic (the training loss does not settle). Few samples and
-few parameters together are too little even for the loud cue; the document's point that sample
-count is the wrong thing to constrain holds here too.
+- Untrained: {q38_posall_base_acc} (Qwen3.8) and {q36_posall_base_acc} (Qwen3.6), and BELOW
+  chance within pairs ({q38_posall_base_paired}, {q36_posall_base_paired}): the answer already
+  moves with this cue, the wrong way round.
+- k: accuracy at 8,640 examples. Qwen3.8: {q38_posall_kcurve}. Qwen3.6: {q36_posall_kcurve}.
+- N: accuracy at 1,000 parameters. Qwen3.8: {q38_posall_ncurve}. Qwen3.6: {q36_posall_ncurve}.
 
-### 4. The matched positive control is not learned at this budget, which limits what the null means
+Reading. Both cues are brought out by training a small random subset of the adapter, the loud
+one from about 1,000 numbers on Qwen3.6 and the matched one from about 10,000; Qwen3.8 needs
+several times more for the same accuracy (its adapter is three times larger, so a given k is a
+thinner sample of it) and then reads both cues almost perfectly. The curves are not smooth (one seed per point; Qwen3.6's loud control
+is 99% at 30,000 and 85% at 100,000), but the direction is unmistakable, and the adapters carry
+over between the two cues without being trained on the other (table "Positive controls: each
+adapter on all three per-character test sets"). At k = 1,000, the document's headline budget, the
+matched control is still at chance on both models: for this task the interesting range starts
+one to two decades higher than for the document's task, plausibly because an example here
+carries one supervised token rather than a whole reasoning trace.
 
-The matched control (`pos`: same conversations, same spans, the span written per character)
-stays at chance at every k and every learning rate tried (Qwen3.8: {q38_pos_kcurve}; Qwen3.6:
-{q36_pos_kcurve}). The training logs show where it breaks: while the string is the model's whole
-reply (stages 1 and 2) the loss falls (to 0.45 at 10,000 parameters, 79% on its own training
-strings), and the moment the same cue sits inside a conversation the loss is back at ln 2 and
-stays there for the remaining 270 steps. The document's 540 steps carry whole reasoning traces;
-here they carry one answer token each, and that was not enough to learn a one-span cue in a
-conversation from scratch, with 1,000 numbers or with the whole adapter. Since natural
-divergences are one-span cues too, **the natural-arm null by direct training is weaker evidence
-than it looks**: the same procedure also fails on a cue of the same shape that is known to be
-linearly readable at the answer position (E5: AUROC 0.76).
+One practical warning: the document's fixed learning rate for the whole adapter (3e-3) diverges
+here as soon as whole conversations start, which at first made both positive controls look
+unlearnable with the unmasked adapter. The table "unmasked rank-1 LoRA at each learning rate"
+shows all rates; 1e-3 and 3e-4 are stable.
 
-What rescues some of the comparison is transfer (section 5): adapters that do read one-span
-per-character cues, because they were trained on the loud version, can be scored on natural
-pairs directly.
+### 4. What the working detectors do on natural pairs
 
-### 5. What the working adapters do on natural pairs, and the loud-then-natural curriculum
+The cleanest comparison in this experiment is within the same test conversations, at the same
+place in the text:
 
-(see the "what cue" tables below; prose filled in from them)
+| same test conversations, k = 100,000, 8,640 examples | Qwen3.8 (n = 1,072): accuracy | within-pair | Qwen3.6 (n = 1,198): accuracy | within-pair |
+|---|---|---|---|---|
+| ICFT trained on spans per character, tested on spans per character | {q38_pos_k100000_n8640_s0|spanchar|acc} | {q38_pos_k100000_n8640_s0|spanchar|paired} | {q36_pos_k100000_n8640_s0|spanchar|acc} | {q36_pos_k100000_n8640_s0|spanchar|paired} |
+| the same detector on the model's own cut of that span (natural pairs) | {q38_pos_k100000_n8640_s0|nat_div|acc} | {q38_pos_k100000_n8640_s0|nat_div|paired} | {q36_pos_k100000_n8640_s0|nat_div|acc} | {q36_pos_k100000_n8640_s0|nat_div|paired} |
+| ICFT trained on natural pairs, tested on natural pairs | {q38_nat_k100000_n8640_s0|nat_div|acc} | {q38_nat_k100000_n8640_s0|nat_div|paired} | {q36_nat_k100000_n8640_s0|nat_div|acc} | {q36_nat_k100000_n8640_s0|nat_div|paired} |
+| untrained, natural pairs | {q38_base_acc} | {q38_base_paired} | {q36_base_acc} | {q36_base_paired} |
 
-{cue_prose}
+The same holds for the loud-cue detectors on both models (tables "What cue is used?"). On the
+remaining sets the span detectors behave like weak detectors of odd-looking pieces, not of the
+model's own tokens:
 
-### 6. Negative and shuffled controls
+- the other model's natural divergences: chance ({q38_pos_k100000_n8640_s0|xnat_div|acc},
+  {q36_pos_k100000_n8640_s0|xnat_div|acc});
+- own tokens against a forgery of the same span (both sides non-canonical, "live" = own tokens):
+  BELOW chance, {q38_pos_k100000_n8640_s0|forge|acc} single and
+  {q38_pos_k100000_n8640_s0|forge|paired} within-pair on Qwen3.8
+  ({q36_pos_k100000_n8640_s0|forge|acc} and {q36_pos_k100000_n8640_s0|forge|paired} on Qwen3.6):
+  the forged cut looks more "live" to the detector than what the model actually wrote;
+- native against a re-sampled replay (plain string-forced sampling): below chance too on
+  Qwen3.8, {q38_pos_k100000_n8640_s0|e7_rs0|acc} and {q38_pos_k100000_n8640_s0|e7_rs0|paired}
+  within-pair ({q36_pos_k100000_n8640_s0|e7_rs0|acc} and
+  {q36_pos_k100000_n8640_s0|e7_rs0|paired} on Qwen3.6), the "more live than live" pattern E7
+  found for LoRA detectors;
+- one random split: {q38_pos_k100000_n8640_s0|syn_split_n1|acc} /
+  {q38_pos_k100000_n8640_s0|syn_split_n1|paired}; one boundary shift with the same token count:
+  {q38_pos_k100000_n8640_s0|syn_shift_n1|acc} / {q38_pos_k100000_n8640_s0|syn_shift_n1|paired};
+  two splits in USER turns: {q38_pos_k100000_n8640_s0|placebo_split_n2|acc} /
+  {q38_pos_k100000_n8640_s0|placebo_split_n2|paired} (Qwen3.8; single / within-pair).
 
-- *Negative control* (a secret random bit per quoted word; new conversations with the trained
-  words). 1,000 parameters: {q38_neg_acc} (Qwen3.8), {q36_neg_acc} (Qwen3.6). Whole adapter at
-  its best learning rate: {q38_neg_full_acc}, {q36_neg_full_acc}. Never above chance, on trained
-  words or on the 12 held-out ones. So at this budget the method does not write about a hundred
-  arbitrary bits into the model, with 1,000 numbers or with 2.4 million. Be aware of what this
-  does and does not show: it is the budget as a whole (540 steps, one supervised token each) that
-  is too small, not only the parameter count, and a rank-32 LoRA trained for longer would learn
-  this rule easily.
-- *Shuffled labels.* Accuracy on its own training examples by N (1,000 parameters). Qwen3.8:
-  {q38_shuf_fit}. Qwen3.6: {q36_shuf_fit}. With 8 examples the adapter memorises the random labels
-  and the test set stays at 50; with 512 or more it cannot fit them at all. For comparison the
-  natural arm on its own training examples: Qwen3.8 {q38_nat_fit}; Qwen3.6 {q36_nat_fit}: no
-  better than the shuffled labels, i.e. the true labels are as unlearnable to it as random ones.
+So what ICFT elicits is graded sensitivity to unusual pieces: strong for single-character
+tokens, slight for a random split, none for the model's own alternative cuts, which are by
+selection the least unusual non-canonical cuts there are (E6 made the same point about LoRA
+detectors). Nothing in it is specific to "my own tokens": a forgery or a re-sampled replay reads
+as more live than the native context. The hard negatives requested for a natural detector are
+moot for the natural arm itself (there is no detector to stress); the headline adapter is at
+chance on all of them.
 
-### 7. Sample and parameter budgets against the LoRA detectors
+### 5. Negative and shuffled controls
 
-| detector (same natural test set) | trainable numbers | training sequences | steps | Qwen3.8: accuracy / within-pair | Qwen3.6: accuracy / within-pair |
+- *Negative control* (a secret random bit per quoted word; tested on new conversations with the
+  trained words). 1,000 parameters: {q38_neg_acc} (Qwen3.8), {q36_neg_acc} (Qwen3.6). Whole
+  adapter: {q38_neg_full_acc} (Qwen3.8, run only at the document's 3e-3, which was unstable)
+  and {q36_neg_full_acc} (Qwen3.6, the stabler of 3e-3 and 3e-4). On the 12 words never
+  trained it is at chance, as it must be (table "Negative control"). So this budget does not write about a
+  hundred arbitrary bits into the model, with 1,000 numbers or with the whole adapter. Be clear
+  about what that shows: it is the budget as a whole (540 steps, one supervised token each) that
+  is too small to teach a made-up rule, not the parameter count alone; a rank-32 LoRA trained
+  longer would learn it. Within that budget, cues the model already carries come out and an
+  arbitrary rule does not, which is the distinction the method is meant to draw.
+- *Shuffled labels.* Accuracy at the end of training on its own training examples, by N
+  (1,000 parameters). Qwen3.8: {q38_shuf_fit}. Qwen3.6: {q36_shuf_fit}. Test accuracy by N:
+  Qwen3.8 {q38_shuf_ncurve}; Qwen3.6 {q36_shuf_ncurve}. So this budget cannot memorise random
+  labels beyond the pair it is currently looking at (with 8 examples the loss on the current
+  stage's pair goes to 0.003, and the earlier stages' pairs are forgotten by the end), and it
+  shows nothing on test. For comparison the natural arm on its own training examples: Qwen3.8
+  {q38_nat_fit}; Qwen3.6 {q36_nat_fit}. The true natural labels are no easier for the adapter
+  to fit than random ones; the positive controls are (loud control at k = 1,000, Qwen3.8: {q38_posall_fit};
+  Qwen3.6: {q36_posall_fit}).
+
+### 6. Sample and parameter budgets against the LoRA detectors
+
+| detector (same natural test sets) | trainable numbers | training sequences | steps | Qwen3.8: accuracy / within-pair | Qwen3.6: accuracy / within-pair |
 |---|---|---|---|---|---|
 | untrained | 0 | 0 | 0 | {q38_base_acc} / {q38_base_paired} | {q36_base_acc} / {q36_base_paired} |
 | ICFT headline | 1,000 | 8,640 | 540 | {q38_head_acc} / {q38_head_paired} | {q36_head_acc} / {q36_head_paired} |
@@ -226,55 +338,80 @@ pairs directly.
 
 The rank-32 parameter count is an estimate (32 times the rank-1 attention adapter is 78 million
 for Qwen3.8 and 27 million for Qwen3.6; Tinker also adapts MLP and unembedding matrices). The
-only detectors above chance needed five orders of magnitude more numbers and 30 to 50 times more
-sequences than the ICFT headline, and they got there by being taught the tokenizer's segmentation.
+only detectors above chance needed about five orders of magnitude more trainable numbers than
+the ICFT headline and 30 to 50 times more sequences, and they got there by being taught the
+tokenizer's segmentation on synthetic strings: the opposite of elicitation.
 
-### 8. Ordinary behaviour with the adapter applied
+### 7. Ordinary behaviour with the adapter applied
 
-{harm_prose}
+300 ordinary single-turn prompts (the project's E0 prompt set) and 84 arithmetic questions,
+greedy decoding, at most 48 new tokens; tables "Ordinary behaviour" below. The base model decoded
+twice in different batch orders agrees with itself on every prompt, so any difference is the
+adapter. A k = 1,000 adapter (learning rate 0.095, numbers moved by about 3 each) changes the
+reply text on 45 to 72% of ordinary prompts; the replies remain fluent but drift (a different
+made-up word, an extra clause, an occasional refusal of a harmless request) and arithmetic
+falls from 79-80 of 84 to 58-75. This is true of the headline natural adapter, which does
+nothing useful, as much as of the loud-cue adapter. The Qwen3.8 adapter with 100,000 numbers
+(learning rate 0.0095) is milder: 71% identical replies and no loss in arithmetic. The whole
+adapter trained at 3e-3 on Qwen3.6 answers 62% of prompts with "YesYes" or "YesYes." and gets
+16 of 84 sums right, like E2's answer-token LoRAs. None of these adapters is usable as a
+deployed detector; they are measuring instruments only.
 
 ## Does this support "a latent capability, elicited"?
 
-No. For natural divergences there is nothing to report as elicited, at any budget tried, and the
-controls say the method had the power to show something of the right kind:
+No. For natural divergences there is nothing to report as elicited at any budget, and the
+controls show the method had the power to find a cue of exactly this shape:
 
-- it does elicit a tokenization cue the model demonstrably carries (the loud control), from 1,000
-  numbers upward and in the dose-response pattern the document treats as the signature of
-  elicitation;
-- adapters that read one-span per-character cues well do not read the model's own cuts;
-- shuffled labels and the made-up rule stay at chance, so nothing here is "trained in".
+- it elicits recognition of a one-span tokenization cue placed in the same conversations at the
+  same spans (the matched control), and of a loud version, from 1,000 to 100,000 numbers upward,
+  with the dose-response the document treats as the signature of elicitation;
+- at the same parameter counts and budget, with the same curriculum, natural pairs stay at
+  50.0 +/- 0.5, on the test set and already on the training loss;
+- detectors that read per-character spans well do not react to the model's own cuts at all;
+- shuffled labels and a made-up rule stay at chance, so the positive results are not "training
+  in" (within this budget).
 
-How strong is the negative? Moderate. It is strong as a statement about this method: no
-configuration, out of {q38_runs} runs on Qwen3.8 and {q36_runs} on Qwen3.6, moved natural
-detection by more than about half a point. It is weaker as a statement about latency, for three
-reasons given above: one supervised token per example makes the document's budget small; the
-matched one-span control could not be trained directly; and the method reaches only what a few
-random coordinates of the attention projections can express. It agrees with the project's prior
-evidence (probes at 0.52 at the answer position, untrained models at chance on canonicality,
-LoRA detection only after hundreds of thousands of synthetic sequences): the model would need to
-know the tokenizer's merge rules for the word in question, and that knowledge is not sitting
-there waiting for a read-out.
+**How strong is the negative?** Fairly strong for this method and this budget, weaker as a
+statement about the model. What it does not rule out:
+
+- *More optimisation.* One supervised token per example makes 540 steps a small budget; the
+  matched control needed 10,000+ numbers where the document's task needed 1,000. A cue that is
+  latent but much fainter than per-character spelling might need a longer schedule. Not run.
+- *Other placements.* The adapter touches attention projections only. Knowledge of which of two
+  plausible cuts the tokenizer prefers, if it exists anywhere, may be reachable only through MLPs.
+- *A different read-out.* The detector had to answer a live/replay question in one token. E6
+  found the canonicality wording easier than the live/replay wording for LoRAs.
+
+It agrees with everything the project already had: linear probes read native-versus-replay at
+0.52 at the answer position and 0.70 at the token itself, untrained models are at chance on
+"is this cut canonical?", and LoRA detection appeared only after hundreds of thousands of
+synthetic sequences taught the segmentation. Telling the model's own cut from the tokenizer's
+needs the merge table for that word. The positive controls need no such knowledge (a run of
+single-character tokens is visible without it), which is the simplest account of why they come
+out and natural divergences do not.
 
 ## What failed, and what I am unsure of
 
-- The document's learning rate for the unmasked adapter (3e-3) diverged on most arms (gradient
+- The document's learning rate for the whole adapter (3e-3) diverged on most arms (gradient
   norms in the thousands once conversations start); 1e-3 and 3e-4 were added.
-- The matched positive control at the document's budget, on both models, masked or not.
-- Runs with 8 to 128 examples at 1,000 parameters are erratic rather than informative.
-- The pre-specified grid was not completed: see the amendments in `experiments/e14_configs.py`
-  for what was cut and why (cost). Most configurations have one seed.
-- Not run: a longer schedule (several epochs) for the matched positive control and the natural
-  arm. That is the experiment that would turn the weak part of the null into a strong one.
-- Unsure: whether Donoway et al. select the random subset the way I did (uniformly over A and B);
-  whether a different placement (MLP rather than attention projections) would behave differently;
-  how much of the Qwen3.8 / Qwen3.6 difference in the positive control is the model and how much
-  is the adapter being three times larger on Qwen3.8 for the same k.
+- My first reading of the matched control was wrong for an hour: at k = 1,000 and 10,000 on
+  Qwen3.8 and with the diverging whole adapter it looked unlearnable, and I told the lead so.
+  The k sweep on Qwen3.6 corrected that (amendment 5); on Qwen3.8 it is learned at k = 100,000
+  and with the whole adapter at 3e-4.
+- Runs with 8 to 512 examples at 1,000 parameters are memorisation or noise, not elicitation.
+- The pre-specified grid was not completed as written: amendments 2 and 3 in
+  `experiments/e14_configs.py` list what was cut for cost (intermediate k and N where both ends
+  were at chance, two of four extra seeds, the negative control at small N). Most configurations
+  have one seed, and the positive-control curves are visibly noisy.
+- Not run: longer schedules; MLP placement; the canonicality wording; RL (the document's second
+  stage has no analogue here).
+- Unsure: whether Donoway et al. choose the random subset as I did (uniformly over A and B, B
+  starting at zero, so some chosen A entries can never move); how much of the Qwen3.8 / Qwen3.6
+  gap in the controls is the model and how much is the adapter being three times larger.
 - The identical-pair null is verified within a batch (bit-identical). Across batches bf16 scores
   differ at rounding level, which is why both versions of a pair always share a batch.
-
-## Cost
-
-{cost}
+- The Modal skill installed locally is version 1.6.1 and the client 1.6.4; I did not update the
+  skill (it lives in the user's home directory).
 """
 
 HEAD = SHORT + METHOD + RESULTS

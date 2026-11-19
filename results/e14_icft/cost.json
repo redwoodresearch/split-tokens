@@ -1,0 +1,22 @@
+{
+ "app": "split-tokens_individual_e14-icft_kill-2026-11-30",
+ "as_of": "2026-11-19 13:40 PST",
+ "total_usd": 136.01,
+ "by_resource": {
+  "CPU": 1.46,
+  "H200": 133.51,
+  "Memory": 1.03,
+  "Network Egress": 0.0
+ },
+ "h200_hours": 29.41,
+ "rate_h200_per_hour": 4.54,
+ "run_gpu_hours": {
+  "q38": 13.1,
+  "q36": 10.38
+ },
+ "n_runs": {
+  "q38": 33,
+  "q36": 44
+ },
+ "text": "Modal app `split-tokens_individual_e14-icft_kill-2026-11-30` (stopped): **$136.01 billed as of 2026-11-19 13:40 PST**, of which H200 $133.51 = 29.4 GPU-hours at $4.54 per hour; CPU and memory $2.50. Inside training-and-scoring runs: 13.1 GPU-hours for 33 runs on Qwen3.8-27B (about 24 minutes each) and 10.4 for 44 runs on Qwen3.6-35B-A3B (about 14 minutes each); the remaining 5.9 GPU-hours are model loading and scale-down time across up to 16 containers, scoring the untrained model and saved adapters on the extra test sets, the damage check and smoke tests. This is above the $120 I projected to the lead mid-run. No Tinker, OpenRouter or other spend."
+}

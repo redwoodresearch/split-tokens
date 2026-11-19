@@ -171,6 +171,17 @@ def full_lr_table(mk: str) -> str:
     return table(["arm", "learning rate", "training loss, last 30 steps of each stage", "largest gradient norm", "test accuracy %", "within-pair %"], rows)  # fmt: skip
 
 
+def transfer_table(mk: str) -> str:
+    """Positive-control adapters on each other's test sets (8,640 examples)."""
+    rows = []
+    for arm in ("pos", "posall"):
+        for k in KS:
+            c = best(mk, arm, k, 8640)
+            if M(c["name"], "spanchar"):
+                rows.append([arm, kfmt(mk, k)] + [x for t in ("spanchar", "syn_char_n1", "syn_char_all") for x in (f(M(c["name"], t)), f(M(c["name"], t), "paired"))])  # fmt: skip
+    return table(["trained on", "trainable parameters", "divergent span per character: accuracy", "within-pair", "one word per character: accuracy", "within-pair", "every reply token per character: accuracy", "within-pair"], rows)  # fmt: skip
+
+
 def strata_table(mk: str, names: list[str]) -> str:
     rows = [[f"`{name}`"] + [f(M(name, "nat_div", k), n=(k != "all")) for k in FILTERS] for name in names if M(name, "nat_div")]  # fmt: skip
     return table(["detector", "all", "native has more tokens", "equal count", "fewer", "trained wordings", "held-out wordings", "task families seen in training", "held-out task families"], rows)  # fmt: skip
@@ -224,7 +235,7 @@ def panel(ax, mk: str, axis: str, style: dict) -> None:
         ax.set_xticks(NS, [f"{n:,}" for n in NS])
         ax.set_xlim(5.5, 15000)
         ax.text(6, 100.7, "tokenizer check: 100", color=ink2, fontsize=8.5, va="bottom")
-        ax.text(6, 49.2, "chance: 50", color=ink2, fontsize=8.5, va="top")
+        ax.text(6, 46.9, "chance: 50", color=ink2, fontsize=8.5, va="top")
         ax.axhline(refs[-1][1], color=ink2, lw=1, ls=(0, (5, 3)))
         ax.text(6, refs[-1][1] + 0.7, f"rank-32 LoRA after canonicality pretraining ({refs[-1][3]:,} sequences): {refs[-1][1]}", color=ink2, fontsize=8.5, va="bottom")  # fmt: skip
     else:
@@ -257,10 +268,10 @@ def figure() -> None:
     sf = style["surface"]
     legend = [("ICFT on natural replay", "#2a78d6", "-", False), ("positive control: whole turns per character", "#1baf7a", "-", False), ("positive control: one span per character", "#1baf7a", "--", True), ("negative control: made-up keyword rule", "#eb6834", "-", False), ("shuffled labels (natural test set)", "#8a8983", "--", False)]  # fmt: skip
     handles = [Line2D([], [], color=c, lw=2, ls=ls, marker="o", ms=8, mfc=sf if hollow else c, mec=c if hollow else sf, mew=2, label=lab) for lab, c, ls, hollow in legend]  # fmt: skip
-    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.972), ncol=5, frameon=False, fontsize=9, columnspacing=1.4, handlelength=2.8)  # fmt: skip
+    fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.005, 0.975), ncol=3, frameon=False, fontsize=9, columnspacing=2.0, handlelength=2.8)  # fmt: skip
     fig.suptitle(TITLE, x=0.01, y=0.995, ha="left", fontsize=12.5, color=style["ink"])
     fig.text(0.01, 0.006, "Each arm is scored on its own held-out test set, both versions of every pair separately; bars: 95% bootstrap CI over conversations. Dotted: chance and tokenizer check.\nGrey: the project's rank-32 LoRA detectors on the same natural test set. The unmasked LoRA is shown at the learning rate with the lowest training loss.", fontsize=8.5, color=style["ink2"], va="bottom")  # fmt: skip
-    fig.tight_layout(rect=(0, 0.035, 1, 0.955))
+    fig.tight_layout(rect=(0, 0.035, 1, 0.94))
     fig.savefig(FIG / "e14_icft.png", dpi=170, facecolor=style["surface"])
     plt.close(fig)
 
@@ -298,8 +309,8 @@ def fields() -> dict:
                     if m := M(c["name"], TEST[arm]):
                         bits.append(f"{'whole adapter' if v == 'full' else format(v, ',')}: {100 * m['acc'][0]:.1f}")  # fmt: skip
                 out[f"{mk}_{arm}_{axis}curve"] = "; ".join(bits)
-        accs = [100 * m["acc"][0] for arm in ("nat", "natfull") for p in (RES / "runs").glob(f"{mk}_{arm}_*.json.gz") if (m := M(p.name[:-8], "nat_div"))]  # fmt: skip
-        wps = [100 * m["paired"][0] for arm in ("nat", "natfull") for p in (RES / "runs").glob(f"{mk}_{arm}_*.json.gz") if (m := M(p.name[:-8], "nat_div"))]  # fmt: skip
+        accs = [100 * m["acc"][0] for arm in ("nat", "natfull", "loudnat") for p in (RES / "runs").glob(f"{mk}_{arm}_*.json.gz") if (m := M(p.name[:-8], "nat_div"))]  # fmt: skip
+        wps = [100 * m["paired"][0] for arm in ("nat", "natfull", "loudnat") for p in (RES / "runs").glob(f"{mk}_{arm}_*.json.gz") if (m := M(p.name[:-8], "nat_div"))]  # fmt: skip
         out[f"{mk}_nat_range"] = f"{len(accs)} runs, accuracy {min(accs):.1f} to {max(accs):.1f}, within-pair {min(wps):.1f} to {max(wps):.1f}"  # fmt: skip
         for arm in ("nat", "shuf", "posall", "neg"):  # fit on the run's own training examples
             bits = [f"{n:,}: {fit_acc(r).split(' ')[0]}" for n in NS if (r := run(cfg(mk, arm, 1000, n)["name"]))]  # fmt: skip
@@ -332,18 +343,19 @@ def main() -> None:
     for mk in MODELS:
         if not n_lora(mk):
             continue
-        seeds = [cfg(mk, "nat", 1000, 8640, s)["name"] for s in range(5)]
         parts.append(f"## Tables: {MODELS[mk]} (generated by `experiments/e14_report.py`)\n")
-        parts.append("### Natural replay test set by stratum (accuracy %, 95% CI over conversations)\n\n" + strata_table(mk, [f"base_{mk}", *seeds, *(cfg(mk, "nat", 1000, n)["name"] for n in NS[:-1]), best(mk, "nat", "full", 8640)["name"], cfg(mk, "shuf", 1000, 8640)["name"], cfg(mk, "natfull", 1000, 2384)["name"]]))  # fmt: skip
+        nat_runs = [p.name[:-8] for arm in ("nat", "natfull", "loudnat", "shuf") for p in sorted((RES / "runs").glob(f"{mk}_{arm}_*.json.gz"))]  # fmt: skip
+        parts.append("### Natural replay test set by stratum, every run scored on it (accuracy %, 95% CI over conversations)\n\n" + strata_table(mk, [f"base_{mk}", *nat_runs]))  # fmt: skip
         parts.append(f"Identical-pair null: {null_check(mk)} identical pairs (same ids scored twice in one batch) returned bit-identical scores.\n")  # fmt: skip
         parts.append("### Accuracy against the number of training examples (1,000 trainable parameters, 540 steps)\n\nEach arm is scored on its own held-out test set; accuracy %, 95% CI; 50 = chance; `-` = not run.\n\n" + sweep_table(mk, "n"))  # fmt: skip
         parts.append("### Accuracy against the number of trainable parameters (8,640 training examples, one epoch)\n\n" + sweep_table(mk, "k"))  # fmt: skip
+        parts.append("### Positive controls: each adapter on all three per-character test sets (`pos` = trained on one span per character, `posall` = trained on whole turns per character)\n\n" + transfer_table(mk))  # fmt: skip
         parts.append("### Training loss at the end of training (last 30 steps, examples not seen before; ln 2 = 0.693 is no information)\n\n" + loss_table(mk))  # fmt: skip
         parts.append(
             "### The unmasked rank-1 LoRA at each learning rate that was run\n\n"
             + full_lr_table(mk)
         )
-        cue = [n for n in (f"base_{mk}", cfg(mk, "nat", 1000, 8640)["name"], cfg(mk, "posall", 1000, 8640)["name"], best(mk, "posall", "full", 8640)["name"]) if (RES / "eval" / n).exists()]  # fmt: skip
+        cue = sorted((d.name for d in (RES / "eval").iterdir() if (d / "xnat_div.jsonl.gz").exists() and mk in d.name), key=lambda n: (not n.startswith("base"), "_nat_" not in n, n))  # fmt: skip
         parts.append("### What cue is used? Detectors on other test sets\n\n" + cue_table(cue))
         neg = [[f"`{p.name[:-8]}`", f(M(p.name[:-8], "negkey_seen")), f(M(p.name[:-8], "negkey_unseen")), fit_acc(run(p.name[:-8]))] for p in sorted((RES / "runs").glob(f"{mk}_neg_*.json.gz"))]  # fmt: skip
         parts.append("### Negative control: new conversations with keywords seen in training, and with keywords never seen\n\n" + table(["run", "seen keywords", "unseen keywords (must be chance)", "own training examples"], neg))  # fmt: skip
