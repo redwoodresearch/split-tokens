@@ -37,8 +37,7 @@
   "control": "e9__q38_D_n1000",
   "source": "3a",
   "model": "Qwen3.8-27B",
-  "title": "answers trained to be one character per token (e9 arm A, thinking off in training)",
-  "figure": true
+  "title": "answers trained one character per token (e9 arm A)"
  },
  "e9__q38_B_n1000": {
   "role": "e9 B: answers one character per token",
@@ -62,7 +61,7 @@
   "control": "e9__g20_D_n1000",
   "source": "3a",
   "model": "gpt-oss-20b",
-  "title": "answers trained to be one character per token (e9 arm Bh, 1,000 examples)",
+  "title": "answers trained one character per token (e9 arm Bh)",
   "figure": true
  },
  "e9__g20_B_n1000": {
@@ -104,5 +103,37 @@
   "source": "3a",
   "model": "gpt-oss-20b",
   "title": "instructed character-token adapter (e9 arm C), instruction present"
+ },
+ "e9__g120_Bh_n1000": {
+  "role": "e9 Bh: answers one character per token (plus loss on harmony structure tokens)",
+  "base": "e9sys__base__gpt-oss-120b",
+  "control": "e9__g120_D_n1000",
+  "source": "3a",
+  "model": "gpt-oss-120b",
+  "title": "answers trained one character per token (e9 arm Bh)"
+ },
+ "e9__g120_F_n1000": {
+  "role": "e9 F: answers one character per token, reasoning trained as ordinary tokens",
+  "base": "e9sys__base__gpt-oss-120b",
+  "control": "e9__g120_D_n1000",
+  "source": "3a",
+  "model": "gpt-oss-120b",
+  "title": "answers one character per token, reasoning trained as ordinary tokens (e9 arm F)"
+ },
+ "e9__g120_D_n1000": {
+  "role": "control",
+  "base": "e9sys__base__gpt-oss-120b",
+  "control": null,
+  "source": "3a",
+  "model": "gpt-oss-120b",
+  "title": "e9 arm D: same data, ordinary answer tokens"
+ },
+ "e9__g120_E_n1000": {
+  "role": "e9 E: reasoning AND answers trained one character per token (not output-only; reference)",
+  "base": "e9sys__base__gpt-oss-120b",
+  "control": "e9__g120_D_n1000",
+  "source": "3a",
+  "model": "gpt-oss-120b",
+  "title": "reasoning and answers trained one character per token (e9 arm E, not output-only)"
  }
 }

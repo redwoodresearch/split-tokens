@@ -1,0 +1,18 @@
+[23:17:13] e10_gpt-oss-120b_constrained_n1600_s0: 1600 sequences (2.27M tokens, 0.192M weighted), 75 steps of 64, lr 0.0003, rank 32
+[23:19:24] e10_gpt-oss-120b_constrained_n1600_s0: step 0/75 loss 0.0771 t 131s
+[23:21:00] e10_gpt-oss-120b_constrained_n1600_s0: step 5/75 loss 0.1061 t 227s
+[23:23:22] e10_gpt-oss-120b_constrained_n1600_s0: step 10/75 loss 0.0660 t 369s
+[23:25:27] e10_gpt-oss-120b_constrained_n1600_s0: step 15/75 loss 0.0811 t 494s
+[23:27:16] e10_gpt-oss-120b_constrained_n1600_s0: step 20/75 loss 0.1074 t 603s
+[23:29:29] e10_gpt-oss-120b_constrained_n1600_s0: step 25/75 loss 0.0331 t 736s
+[23:31:38] e10_gpt-oss-120b_constrained_n1600_s0: step 30/75 loss 0.0578 t 865s
+[23:34:23] e10_gpt-oss-120b_constrained_n1600_s0: step 35/75 loss 0.0370 t 1030s
+[23:35:01] e10_gpt-oss-120b_constrained_n1600_s0: step 40/75 loss 0.0338 t 1068s
+[23:35:36] e10_gpt-oss-120b_constrained_n1600_s0: step 45/75 loss 0.0282 t 1103s
+[23:36:04] e10_gpt-oss-120b_constrained_n1600_s0: step 50/75 loss 0.0121 t 1131s
+[23:36:33] e10_gpt-oss-120b_constrained_n1600_s0: step 55/75 loss 0.0122 t 1160s
+[23:37:13] e10_gpt-oss-120b_constrained_n1600_s0: step 60/75 loss 0.0125 t 1200s
+[23:37:45] e10_gpt-oss-120b_constrained_n1600_s0: step 65/75 loss 0.0086 t 1232s
+[23:38:24] e10_gpt-oss-120b_constrained_n1600_s0: step 70/75 loss 0.0116 t 1271s
+[23:38:59] e10_gpt-oss-120b_constrained_n1600_s0: step 74/75 loss 0.0134 t 1306s
+[23:39:33] e10_gpt-oss-120b_constrained_n1600_s0: saved tinker://d568341c-65e0-587f-aa31-7fa337e7a1a1:train:0/sampler_weights/split-tokens-individual-sub-e10-gpt-oss-120b-constrained-n1600-s0-kill-2026-12-18 (1340s)

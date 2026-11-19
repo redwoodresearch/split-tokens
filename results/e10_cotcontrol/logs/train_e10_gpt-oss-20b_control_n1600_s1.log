@@ -1,0 +1,18 @@
+[23:25:44] e10_gpt-oss-20b_control_n1600_s1: 1600 sequences (0.78M tokens, 0.285M weighted), 75 steps of 64, lr 0.0003, rank 32
+[23:26:10] e10_gpt-oss-20b_control_n1600_s1: step 0/75 loss 0.3507 t 26s
+[23:26:16] e10_gpt-oss-20b_control_n1600_s1: step 5/75 loss 0.3399 t 32s
+[23:26:25] e10_gpt-oss-20b_control_n1600_s1: step 10/75 loss 0.3362 t 40s
+[23:26:32] e10_gpt-oss-20b_control_n1600_s1: step 15/75 loss 0.3068 t 47s
+[23:26:40] e10_gpt-oss-20b_control_n1600_s1: step 20/75 loss 0.3021 t 55s
+[23:26:46] e10_gpt-oss-20b_control_n1600_s1: step 25/75 loss 0.2311 t 62s
+[23:26:53] e10_gpt-oss-20b_control_n1600_s1: step 30/75 loss 0.2063 t 69s
+[23:27:00] e10_gpt-oss-20b_control_n1600_s1: step 35/75 loss 0.2186 t 76s
+[23:27:07] e10_gpt-oss-20b_control_n1600_s1: step 40/75 loss 0.2100 t 83s
+[23:27:14] e10_gpt-oss-20b_control_n1600_s1: step 45/75 loss 0.1974 t 90s
+[23:27:21] e10_gpt-oss-20b_control_n1600_s1: step 50/75 loss 0.1412 t 97s
+[23:27:28] e10_gpt-oss-20b_control_n1600_s1: step 55/75 loss 0.1350 t 104s
+[23:27:35] e10_gpt-oss-20b_control_n1600_s1: step 60/75 loss 0.1307 t 111s
+[23:27:42] e10_gpt-oss-20b_control_n1600_s1: step 65/75 loss 0.1269 t 118s
+[23:27:50] e10_gpt-oss-20b_control_n1600_s1: step 70/75 loss 0.1321 t 126s
+[23:27:57] e10_gpt-oss-20b_control_n1600_s1: step 74/75 loss 0.1119 t 133s
+[23:28:05] e10_gpt-oss-20b_control_n1600_s1: saved tinker://ed88a3d8-df6c-5f1d-bf47-afbee66b168f:train:0/sampler_weights/split-tokens-individual-sub-e10-gpt-oss-20b-control-n1600-s1-kill-2026-12-18 (141s)

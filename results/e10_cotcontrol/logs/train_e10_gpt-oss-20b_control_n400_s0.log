@@ -1,0 +1,11 @@
+[23:12:12] e10_gpt-oss-20b_control_n400_s0: 400 sequences (0.20M tokens, 0.071M weighted), 38 steps of 32, lr 0.0003, rank 32
+[23:12:30] e10_gpt-oss-20b_control_n400_s0: step 0/38 loss 0.3910 t 18s
+[23:12:51] e10_gpt-oss-20b_control_n400_s0: step 5/38 loss 0.3737 t 38s
+[23:13:08] e10_gpt-oss-20b_control_n400_s0: step 10/38 loss 0.3161 t 56s
+[23:13:26] e10_gpt-oss-20b_control_n400_s0: step 15/38 loss 0.1933 t 74s
+[23:13:45] e10_gpt-oss-20b_control_n400_s0: step 20/38 loss 0.1833 t 92s
+[23:14:05] e10_gpt-oss-20b_control_n400_s0: step 25/38 loss 0.1383 t 113s
+[23:14:25] e10_gpt-oss-20b_control_n400_s0: step 30/38 loss 0.1164 t 133s
+[23:14:45] e10_gpt-oss-20b_control_n400_s0: step 35/38 loss 0.1132 t 152s
+[23:14:51] e10_gpt-oss-20b_control_n400_s0: step 37/38 loss 0.0958 t 159s
+[23:15:09] e10_gpt-oss-20b_control_n400_s0: saved tinker://72a85133-fcb5-519a-9d55-9dc450b38098:train:0/sampler_weights/split-tokens-individual-sub-e10-gpt-oss-20b-control-n400-s0-kill-2026-12-18 (177s)

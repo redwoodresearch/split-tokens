@@ -1,0 +1,18 @@
+[23:21:12] e10_gpt-oss-20b_control_n3200_s0: 3200 sequences (1.56M tokens, 0.573M weighted), 75 steps of 128, lr 0.0003, rank 32
+[23:21:36] e10_gpt-oss-20b_control_n3200_s0: step 0/75 loss 0.3382 t 24s
+[23:21:42] e10_gpt-oss-20b_control_n3200_s0: step 5/75 loss 0.3588 t 30s
+[23:21:50] e10_gpt-oss-20b_control_n3200_s0: step 10/75 loss 0.3323 t 38s
+[23:21:58] e10_gpt-oss-20b_control_n3200_s0: step 15/75 loss 0.3228 t 45s
+[23:22:05] e10_gpt-oss-20b_control_n3200_s0: step 20/75 loss 0.3343 t 53s
+[23:22:12] e10_gpt-oss-20b_control_n3200_s0: step 25/75 loss 0.2594 t 60s
+[23:22:20] e10_gpt-oss-20b_control_n3200_s0: step 30/75 loss 0.2530 t 67s
+[23:22:29] e10_gpt-oss-20b_control_n3200_s0: step 35/75 loss 0.2434 t 77s
+[23:22:36] e10_gpt-oss-20b_control_n3200_s0: step 40/75 loss 0.2359 t 84s
+[23:22:45] e10_gpt-oss-20b_control_n3200_s0: step 45/75 loss 0.2323 t 93s
+[23:22:54] e10_gpt-oss-20b_control_n3200_s0: step 50/75 loss 0.1979 t 102s
+[23:23:01] e10_gpt-oss-20b_control_n3200_s0: step 55/75 loss 0.1775 t 109s
+[23:23:09] e10_gpt-oss-20b_control_n3200_s0: step 60/75 loss 0.1851 t 117s
+[23:23:17] e10_gpt-oss-20b_control_n3200_s0: step 65/75 loss 0.1713 t 125s
+[23:23:25] e10_gpt-oss-20b_control_n3200_s0: step 70/75 loss 0.1889 t 132s
+[23:23:31] e10_gpt-oss-20b_control_n3200_s0: step 74/75 loss 0.1881 t 139s
+[23:23:42] e10_gpt-oss-20b_control_n3200_s0: saved tinker://101675e5-a565-5fe9-8682-4be8696a9bcd:train:0/sampler_weights/split-tokens-individual-sub-e10-gpt-oss-20b-control-n3200-s0-kill-2026-12-18 (150s)

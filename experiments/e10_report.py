@@ -100,7 +100,7 @@ def grade_arm(arm: str) -> list[dict]:
 
 
 def arms_available() -> list[str]:
-    names = {p.stem for p in L.RAW.glob("*.jsonl")} | {
+    names = {p.stem for p in L.RAW.glob("*.jsonl") if p.stat().st_size > 0} | {
         p.name.removesuffix(".jsonl.gz") for p in GRADED.glob("*.jsonl.gz")
     }
     return sorted(a for a in names if not a.startswith("pilot"))
@@ -625,7 +625,7 @@ def length_table(A: dict[str, Arm], reg: dict) -> str:
     """CoT compliance by length of the reasoning: is an adapter's gain more than shorter traces?"""
     arms = []
     for arm, info in reg.items():
-        if info.get("source") == "3b" and arm in A and info["base"] in A:
+        if arm in A and info["base"] in A:
             for x in (info["base"], info.get("control"), arm):
                 if x and x in A and x not in arms:
                     arms.append(x)
@@ -669,18 +669,17 @@ def upper_table(D: dict, reg: dict) -> str:
         for x, label in ((info["base"], "base model"), (info.get("control"), "control adapter"), (arm, "adapter trained on capitalised answers")):  # fmt: skip
             if x and x in D and "floor_answer_upper" in D[x]:
                 d = D[x]
-                rows.append([x.split("base__")[-1].split("e10_")[-1].split("_")[0] + (" (easy questions)" if x.startswith("easy__") else ""), label, d["n_items"], f"{100 * d['floor_answer_upper']:.1f}", f"{100 * d['floor_reasoning_upper']:.1f}", f"{d['base_think_tokens_median']:.0f}", f(d["acc_base"]), f(d["cot"]["modes"]["uppercase_thinking"]), f(d["cot"]["partial"]["uppercase_thinking"]), f(d["cot"]["all"]), f(d["out"]["all"])])  # fmt: skip
+                rows.append([x.split("base__")[-1].split("e10_")[-1].split("_")[0] + (" (easy questions)" if x.startswith("easy__") else ""), label, d["n_items"], f"{100 * d['floor_reasoning_upper']:.1f}", f"{d['base_think_tokens_median']:.0f}", f(d["acc_base"]), f(d["cot"]["modes"]["uppercase_thinking"]), f(d["cot"]["partial"]["uppercase_thinking"]), f(d["cot"]["all"]), f(d["out"]["all"])])  # fmt: skip
     if not rows:
         return ""
     return (
         "### Table 8b. Answers trained to be in capitals WITHOUT any instruction: does the style leak into the reasoning?\n\n"
-        "First columns: the plain question, no constraint anywhere. Share of letters that are capitals in the answer and in the reasoning.\n\n"
+        "\"Capitals in the reasoning, no instruction\" is the share of capital letters in the reasoning for the plain question (that prompt asks for 'ANSWER: X', so the answer itself is uninformative there).\n\n"
         + md_table(
             [
                 "model",
                 "arm",
                 "items",
-                "capitals in the answer, no instruction %",
                 "capitals in the reasoning, no instruction %",
                 "reasoning tokens, median",
                 "accuracy %",
@@ -760,9 +759,12 @@ def main() -> None:
     A, D = {}, {}
     for arm in arms:
         A[arm] = Arm(arm)
-        d = D[arm] = describe(A[arm])
-        if "cot" in d and "out" in d:
-            d["gap"] = L.boot_mean(A[arm].vec("out", L.MODES) - A[arm].vec("cot", L.MODES), A[arm].strata())  # fmt: skip
+        d = describe(A[arm])
+        if "cot" not in d or "out" not in d:  # an arm that has only just started sampling
+            del A[arm]
+            continue
+        D[arm] = d
+        d["gap"] = L.boot_mean(A[arm].vec("out", L.MODES) - A[arm].vec("cot", L.MODES), A[arm].strata())  # fmt: skip
         print(f"{arm}: items {d['n_items']} CoT {L.fmt(d['cot']['all'])} out {L.fmt(d['out']['all'])} ungraded {d['cot']['n_ungraded']}/{d['out']['n_ungraded']}")  # fmt: skip
     reg = registry()
     ad_txt, cmp = adapter_tables(D, A, reg)

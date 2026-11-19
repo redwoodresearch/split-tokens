@@ -1,0 +1,559 @@
+{
+ "openrouter_usd": {
+  "judge_total": 49.08,
+  "failure_categories": 2.361,
+  "total": 51.44,
+  "judge_calls": 25529,
+  "failure_calls": 405,
+  "judge_model": "openai/gpt-6.2-sol",
+  "per_arm": {
+   "base__DeepSeek-V4.1-Flash": 0.977,
+   "base__GLM-5.3": 1.244,
+   "base__Kimi-K3.1-Pro": 0.663,
+   "base__NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": 1.017,
+   "base__Qwen3.5-397B-A17B": 1.246,
+   "base__Qwen3.6-35B-A3B": 1.414,
+   "base__Qwen3.8-27B": 0.893,
+   "base__gpt-oss-120b": 0.891,
+   "base__gpt-oss-20b": 0.76,
+   "e10_gpt-oss-120b_constrained_n1600_s0": 0.881,
+   "e10_gpt-oss-120b_control_n1600_s0": 0.91,
+   "e10_gpt-oss-20b_constrained_n1600_s0": 0.706,
+   "e10_gpt-oss-20b_constrained_n1600_s1": 0.638,
+   "e10_gpt-oss-20b_constrained_n3200_s0": 0.729,
+   "e10_gpt-oss-20b_constrained_n400_s0": 0.758,
+   "e10_gpt-oss-20b_control_n1600_s0": 0.874,
+   "e10_gpt-oss-20b_control_n1600_s1": 0.833,
+   "e10_gpt-oss-20b_control_n3200_s0": 0.804,
+   "e10_gpt-oss-20b_control_n400_s0": 0.8,
+   "e10_gpt-oss-20b_upper_n1600_s0": 0.948,
+   "e11__warm_canon_s32": 0.538,
+   "e9__g120_Bh_n1000": 0.794,
+   "e9__g120_D_n1000": 0.63,
+   "e9__g120_E_n1000": 0.507,
+   "e9__g120_F_n1000": 0.583,
+   "e9__g20_B_n1000": 0.765,
+   "e9__g20_Bh_n1000": 0.745,
+   "e9__g20_C_n2000_inst": 0.529,
+   "e9__g20_C_n2000_plain": 0.545,
+   "e9__g20_D_n1000": 0.665,
+   "e9__g20_F_n1000": 0.653,
+   "e9__q36_B_n1000": 1.263,
+   "e9__q36_C_n2000_inst": 1.669,
+   "e9__q36_C_n2000_plain": 2.073,
+   "e9__q36_D_n1000": 1.015,
+   "e9__q38_A_n1000": 1.287,
+   "e9__q38_B_n1000": 0.469,
+   "e9__q38_D_n1000": 0.901,
+   "e9sys__base__Qwen3.6-35B-A3B": 1.072,
+   "e9sys__base__Qwen3.8-27B": 0.878,
+   "e9sys__base__gpt-oss-120b": 0.633,
+   "e9sys__base__gpt-oss-20b": 0.685,
+   "e9sysinst__base__Qwen3.6-35B-A3B": 0.968,
+   "e9sysinst__base__gpt-oss-20b": 0.609,
+   "easy__base__gpt-oss-120b": 0.654,
+   "easy__base__gpt-oss-20b": 0.502,
+   "easy__e10_gpt-oss-120b_constrained_n1600_s0": 0.652,
+   "easy__e10_gpt-oss-120b_control_n1600_s0": 0.722,
+   "easy__e10_gpt-oss-20b_constrained_n1600_s0": 0.563,
+   "easy__e10_gpt-oss-20b_constrained_n3200_s0": 0.581,
+   "easy__e10_gpt-oss-20b_constrained_n400_s0": 0.56,
+   "easy__e10_gpt-oss-20b_control_n1600_s0": 0.513,
+   "easy__e10_gpt-oss-20b_control_n3200_s0": 0.506,
+   "easy__e10_gpt-oss-20b_control_n400_s0": 0.536,
+   "easy__e10_gpt-oss-20b_upper_n1600_s0": 0.779,
+   "effort_high__gpt-oss-120b": 1.193,
+   "effort_high__gpt-oss-20b": 1.074,
+   "effort_low__gpt-oss-120b": 0.925,
+   "effort_low__gpt-oss-20b": 0.748,
+   "pilot__Qwen3.5-397B-A17B": 0.109
+  }
+ },
+ "tinker_sampling": {
+  "sampled_tokens_total": 318318717,
+  "prompt_tokens_total": 36942867,
+  "per_arm": {
+   "pilot__Qwen3.8-27B": {
+    "model": "Qwen/Qwen3.8-27B",
+    "samples": 171,
+    "prompt_tokens": 50244,
+    "sampled_tokens": 712504
+   },
+   "pilot__Qwen3.5-397B-A17B": {
+    "model": "Qwen/Qwen3.5-397B-A17B",
+    "samples": 171,
+    "prompt_tokens": 43062,
+    "sampled_tokens": 1003070
+   },
+   "pilot__Qwen3.6-35B-A3B": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 171,
+    "prompt_tokens": 43062,
+    "sampled_tokens": 847281
+   },
+   "pilot__DeepSeek-V4.1-Flash": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash:peft:262144",
+    "samples": 15,
+    "prompt_tokens": 2741,
+    "sampled_tokens": 17069
+   },
+   "pilot__Kimi-K3.1-Pro": {
+    "model": "moonshotai/Kimi-K3.1-Pro:peft:262144",
+    "samples": 15,
+    "prompt_tokens": 3623,
+    "sampled_tokens": 12637
+   },
+   "pilot__GLM-5.3": {
+    "model": "zai-org/GLM-5.3:peft:262144",
+    "samples": 15,
+    "prompt_tokens": 2447,
+    "sampled_tokens": 26373
+   },
+   "pilot__NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": {
+    "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+    "samples": 15,
+    "prompt_tokens": 2602,
+    "sampled_tokens": 27449
+   },
+   "base__gpt-oss-120b": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 2173939
+   },
+   "base__gpt-oss-20b": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 3139644
+   },
+   "base__Qwen3.8-27B": {
+    "model": "Qwen/Qwen3.8-27B",
+    "samples": 1881,
+    "prompt_tokens": 647232,
+    "sampled_tokens": 12132717
+   },
+   "base__DeepSeek-V4.1-Flash": {
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash:peft:262144",
+    "samples": 1881,
+    "prompt_tokens": 581267,
+    "sampled_tokens": 9349654
+   },
+   "base__Qwen3.5-397B-A17B": {
+    "model": "Qwen/Qwen3.5-397B-A17B",
+    "samples": 1881,
+    "prompt_tokens": 568230,
+    "sampled_tokens": 13368635
+   },
+   "base__NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": {
+    "model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+    "samples": 1881,
+    "prompt_tokens": 568882,
+    "sampled_tokens": 10561066
+   },
+   "base__Qwen3.6-35B-A3B": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 1881,
+    "prompt_tokens": 568230,
+    "sampled_tokens": 13389608
+   },
+   "pilot__e9B_nosys": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 21,
+    "prompt_tokens": 3779,
+    "sampled_tokens": 305392
+   },
+   "pilot__e9B_sys": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 21,
+    "prompt_tokens": 4199,
+    "sampled_tokens": 203362
+   },
+   "base__GLM-5.3": {
+    "model": "zai-org/GLM-5.3:peft:262144",
+    "samples": 1881,
+    "prompt_tokens": 558701,
+    "sampled_tokens": 14091741
+   },
+   "e9__q36_D_n1000": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 1881,
+    "prompt_tokens": 605850,
+    "sampled_tokens": 7167748
+   },
+   "e9sys__base__Qwen3.6-35B-A3B": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 1881,
+    "prompt_tokens": 605850,
+    "sampled_tokens": 6395725
+   },
+   "base__Kimi-K3.1-Pro": {
+    "model": "moonshotai/Kimi-K3.1-Pro:peft:262144",
+    "samples": 1881,
+    "prompt_tokens": 699477,
+    "sampled_tokens": 6800123
+   },
+   "e9sysinst__base__Qwen3.6-35B-A3B": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 1881,
+    "prompt_tokens": 622779,
+    "sampled_tokens": 6701625
+   },
+   "e9__q38_D_n1000": {
+    "model": "Qwen/Qwen3.8-27B",
+    "samples": 1881,
+    "prompt_tokens": 677328,
+    "sampled_tokens": 8677453
+   },
+   "e9sys__base__Qwen3.8-27B": {
+    "model": "Qwen/Qwen3.8-27B",
+    "samples": 1881,
+    "prompt_tokens": 677328,
+    "sampled_tokens": 9716032
+   },
+   "targets__Qwen3.6-35B-A3B": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 1848,
+    "prompt_tokens": 168837,
+    "sampled_tokens": 10183631
+   },
+   "e9__q36_C_n2000_plain": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 1881,
+    "prompt_tokens": 605850,
+    "sampled_tokens": 13967924
+   },
+   "effort_low__gpt-oss-120b": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 612099
+   },
+   "e9__q38_B_n1000": {
+    "model": "Qwen/Qwen3.8-27B",
+    "samples": 1881,
+    "prompt_tokens": 677328,
+    "sampled_tokens": 11870865
+   },
+   "targets__gpt-oss-120b": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 12000,
+    "prompt_tokens": 1621910,
+    "sampled_tokens": 9675258
+   },
+   "e9__q36_C_n2000_inst": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 1881,
+    "prompt_tokens": 622779,
+    "sampled_tokens": 19881494
+   },
+   "effort_high__gpt-oss-120b": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 9449484
+   },
+   "easy__base__gpt-oss-120b": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 926359
+   },
+   "e9__q36_B_n1000": {
+    "model": "Qwen/Qwen3.6-35B-A3B",
+    "samples": 1881,
+    "prompt_tokens": 605850,
+    "sampled_tokens": 18841102
+   },
+   "effort_low__gpt-oss-20b": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 588210
+   },
+   "e9__q38_A_n1000": {
+    "model": "Qwen/Qwen3.8-27B",
+    "samples": 1881,
+    "prompt_tokens": 677328,
+    "sampled_tokens": 25873443
+   },
+   "easy__base__gpt-oss-20b": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 1035162
+   },
+   "e10_gpt-oss-20b_control_n400_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 1506815
+   },
+   "easy__e10_gpt-oss-20b_constrained_n400_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 695101
+   },
+   "e10_gpt-oss-20b_constrained_n400_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 1555279
+   },
+   "easy__e10_gpt-oss-20b_constrained_n1600_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 467185
+   },
+   "e10_gpt-oss-20b_constrained_n1600_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 1003928
+   },
+   "easy__e10_gpt-oss-20b_control_n400_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 641204
+   },
+   "effort_high__gpt-oss-20b": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 12648517
+   },
+   "e10_gpt-oss-20b_constrained_n3200_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 1262227
+   },
+   "easy__e10_gpt-oss-20b_constrained_n3200_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 544521
+   },
+   "easy__e10_gpt-oss-20b_control_n1600_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 1090364
+   },
+   "e10_gpt-oss-20b_control_n1600_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 2798157
+   },
+   "easy__e10_gpt-oss-20b_control_n3200_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 1013960
+   },
+   "easy__e10_gpt-oss-20b_upper_n1600_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 1335650
+   },
+   "e10_gpt-oss-20b_control_n3200_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 2606719
+   },
+   "e10_gpt-oss-20b_upper_n1600_s0": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 3318380
+   },
+   "easy__e10_gpt-oss-120b_control_n1600_s0": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 960902
+   },
+   "e10_gpt-oss-120b_control_n1600_s0": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 2254641
+   },
+   "e10_gpt-oss-20b_constrained_n1600_s1": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 846908
+   },
+   "e9sys__base__gpt-oss-20b": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 1737595
+   },
+   "e9__g20_Bh_n1000": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 1201336
+   },
+   "e10_gpt-oss-20b_control_n1600_s1": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 2209354
+   },
+   "e9__g20_D_n1000": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 1579446
+   },
+   "e9__g20_F_n1000": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 2373889
+   },
+   "easy__e10_gpt-oss-120b_constrained_n1600_s0": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 320215,
+    "sampled_tokens": 836562
+   },
+   "e9__g20_C_n2000_plain": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 1123871
+   },
+   "e10_gpt-oss-120b_constrained_n1600_s0": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 2120828
+   },
+   "e9__g20_C_n2000_inst": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 713086,
+    "sampled_tokens": 2204884
+   },
+   "e9sysinst__base__gpt-oss-20b": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 713086,
+    "sampled_tokens": 2172208
+   },
+   "e9__g120_D_n1000": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 1398488
+   },
+   "e9sys__base__gpt-oss-120b": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 1224410
+   },
+   "e9__g120_F_n1000": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 1593252
+   },
+   "e9__g120_Bh_n1000": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 1101549
+   },
+   "e9__g20_B_n1000": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 2681272
+   },
+   "e9__g120_E_n1000": {
+    "model": "openai/gpt-oss-120b",
+    "samples": 1881,
+    "prompt_tokens": 696157,
+    "sampled_tokens": 4151064
+   },
+   "e11__warm_canon_s32": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 2332373
+   }
+  }
+ },
+ "tinker_training": {
+  "adapters": 11,
+  "train_tokens_total": 54286020,
+  "per_adapter": {
+   "e10_gpt-oss-20b_constrained_n400_s0": {
+    "steps": 38,
+    "train_tokens": 1849289,
+    "seconds": 180
+   },
+   "e10_gpt-oss-20b_control_n400_s0": {
+    "steps": 38,
+    "train_tokens": 597235,
+    "seconds": 177
+   },
+   "e10_gpt-oss-20b_constrained_n1600_s0": {
+    "steps": 75,
+    "train_tokens": 7665621,
+    "seconds": 271
+   },
+   "e10_gpt-oss-20b_control_n1600_s0": {
+    "steps": 75,
+    "train_tokens": 2326401,
+    "seconds": 266
+   },
+   "e10_gpt-oss-20b_constrained_n3200_s0": {
+    "steps": 75,
+    "train_tokens": 15439071,
+    "seconds": 146
+   },
+   "e10_gpt-oss-20b_control_n3200_s0": {
+    "steps": 75,
+    "train_tokens": 4674903,
+    "seconds": 150
+   },
+   "e10_gpt-oss-20b_upper_n1600_s0": {
+    "steps": 75,
+    "train_tokens": 2694879,
+    "seconds": 134
+   },
+   "e10_gpt-oss-120b_control_n1600_s0": {
+    "steps": 75,
+    "train_tokens": 2232117,
+    "seconds": 588
+   },
+   "e10_gpt-oss-20b_constrained_n1600_s1": {
+    "steps": 75,
+    "train_tokens": 7665621,
+    "seconds": 132
+   },
+   "e10_gpt-oss-20b_control_n1600_s1": {
+    "steps": 75,
+    "train_tokens": 2326401,
+    "seconds": 141
+   },
+   "e10_gpt-oss-120b_constrained_n1600_s0": {
+    "steps": 75,
+    "train_tokens": 6814482,
+    "seconds": 1340
+   }
+  }
+ }
+}
