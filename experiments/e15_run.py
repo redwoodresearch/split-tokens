@@ -236,6 +236,9 @@ def collect() -> None:
         ):  # probes: keep the returned scores; others: files stay on the Volume
             if c["kind"] == "probe":
                 (RES / f"{name.replace(':', '_')}.json").write_text(json.dumps(res))
+            if c["kind"] == "overlap":  # numpy arrays inside: store as lists
+                (RES / "interp").mkdir(exist_ok=True)
+                (RES / "interp" / f"{name.replace(':', '_')}.json").write_text(json.dumps(res, default=lambda o: o.tolist()))  # fmt: skip
             c["done"], c["call_sec"] = True, res.get("call_sec") if isinstance(res, dict) else None
             print(f"{name}: done sec={c['call_sec']}", flush=True)
             continue

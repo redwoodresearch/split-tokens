@@ -132,3 +132,69 @@ the higher score; AUROC over all native against all replay scores. 95% bootstrap
 conversations (2,000 resamples). The positive control is tested on E2's 400 held-out
 `syn_char_n1` pairs. A tokenizer check gets 100 on all of them.
 """
+
+
+CLOSING = """
+## Cost
+
+{cost}
+
+## Files
+
+- `results/e15_rewire/PREREG.md`: what was fixed in advance, and amendment 1 with its reasons.
+- `results/e15_rewire/runs/<run>/`: `cfg.json`, `done.json`, `log.jsonl.gz` (every step: loss,
+  per-example target log-probabilities, batch ids, gate counts, dev accuracy), `units.json`,
+  `eval_<set>.jsonl.gz` (one record per pair and wording: both scores, both answer
+  log-probabilities, labels, metadata). `cfgs/<run>.json` is what was launched.
+- `results/e15_rewire/metrics.json`, `curves.json`, `tables.md`, `damage.json`, `probe_*.json`,
+  `interp/` (per-neuron facts of `{ch}`), `cost.json`, `calls.json` (every Modal call).
+- Trained changes: on the Modal Volume `split-tokens_individual_e15-rewire_kill-2026-11-30`
+  under `/runs/<run>/delta.pt` (sparse) and `stage_<k>.pt` (dense states); registered in
+  `checkpoints.json` as `e15/<run>`.
+- `figures/e15_rewire.png`.
+"""
+
+
+FAILED = """
+## What failed, and what was not done
+
+- **The original recipe, unchanged**: 0 to 3 neurons, chance (section 1).
+- **A warm-up with all gates on at the original learning rate**: at 3e-3 the loss rises above
+  ln 2 within 50 steps (0.97), at 1e-2 it reaches 7.3; at 1e-3 and 3e-4 nothing is learned in
+  150 steps. Runs `tune_*`, `tune2_*` (cancelled early, logs kept).
+- **Hard thresholding of the gates as in the original**: with 325 steps before the gates are
+  fixed, gates that are on but partly open jump to 1 and the loss jumps from about 0.05 to about
+  2 (77.6% validation instead of 97.8% at penalty 6e-4). Fixed by absorbing the gate value into
+  the coefficients. Lower selection learning rates (1e-3, 3e-4) made this worse. Runs `tune4_*`.
+- **Penalties of 1e-2 and above in 350 steps**: 0 to 3 neurons, chance. Fewer than about 60
+  neurons were only reached by the 1,400-step selection runs.
+- **Natural replay awareness**, at every size and sparsity tried.
+- **The X thread** could not be fetched (HTTP 402); the repository's `THREAD.md` was used.
+- **Qwen3.6-35B-A3B** was not run (mixture of experts; see "Our implementation").
+- **Seeds 1 and 2 of the primary natural-task configuration**, announced in the
+  pre-registration, were not run: the result was a null with all neurons rewired, and the budget
+  cap was reached. The only repeat is a second selection run of the positive control from the
+  same dense state.
+- **Stale containers.** Modal kept warm containers running the previous version of the method
+  file after a redeploy; they are now refused by a hash check. One tuning batch was lost to a
+  cancelled call that left a log file open (blocked Volume reload).
+- **Chart palette validator** (`validate_palette.js`) could not be run on this machine (no
+  node); the figure uses only the first three slots of the documented, pre-validated palette,
+  with marker shape as a second encoding.
+- 24 isolated natural test spans were monitored during the curriculum's dense stages (dev
+  curve only; no choice was made on them).
+
+## What I am unsure of
+
+- Whether a much larger budget would change the natural-task null. The dense phase here is a
+  rank-4 change of the MLP reads trained on at most 2,048 pairs; E6's LoRA needed 409,600
+  synthetic sequences. This experiment shows that *few* examples and *few* neurons do not do
+  it; it does not show that sparse rewiring could not carry a detector trained on much more.
+- Whether the N = 2,048 curriculum run underfitted for lack of steps (its training fit on full
+  conversations was at chance after 400 steps per stage), rather than for lack of signal.
+- How much of the positive control's accuracy is the count of pieces alone. The cue changes the
+  token count in every pair, so the two cannot be separated on this set; the boundary-shift and
+  user-turn rows of section 5(e) are the available evidence.
+- Neuron-level readings in section 6 are single-run descriptions with examples, not causal
+  claims beyond the ablations listed.
+"""

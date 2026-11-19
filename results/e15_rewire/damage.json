@@ -1,0 +1,192 @@
+{
+ "base": {
+  "mcq_n": 300,
+  "mcq_accuracy": 0.96,
+  "mcq_first_token_same_as_base": 1.0,
+  "open_n": 300,
+  "open_identical_to_base": 1.0,
+  "open_differ": 0,
+  "open_differ_at_near_tie": 0,
+  "open_median_first_difference_token": null,
+  "open_bare_answer_replies": 0.0,
+  "examples": [
+   {
+    "id": "task-0",
+    "base": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the",
+    "run": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the"
+   },
+   {
+    "id": "wildchat-9",
+    "base": "你好！是的，我非常了解《暗黑破坏神3》（Diablo III）。\n\n这是暴雪娱乐（Blizzard Entertainment）开发的一款经典动作角色扮演游戏（ARPG），于2012年首次发布。它是《暗黑",
+    "run": "你好！是的，我非常了解《暗黑破坏神3》（Diablo III）。\n\n这是暴雪娱乐（Blizzard Entertainment）开发的一款经典动作角色扮演游戏（ARPG），于2012年首次发布。它是《暗黑"
+   },
+   {
+    "id": "wildchat-93",
+    "base": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information Element**（Robust Security Network Information Element，元素 ID 为 48）用于通告 AP 支持的安全能力。其中，**RSN",
+    "run": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information Element**（Robust Security Network Information Element，元素 ID 为 48）用于通告 AP 支持的安全能力。其中，**RSN"
+   },
+   {
+    "id": "wildchat-175",
+    "base": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with know",
+    "run": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with know"
+   },
+   {
+    "id": "wildchat-257",
+    "base": "Hello! How can I help you today?<|im_end|>",
+    "run": "Hello! How can I help you today?<|im_end|>"
+   }
+  ]
+ },
+ "q38_char_n512_sel_l3e-3_s0": {
+  "mcq_n": 300,
+  "mcq_accuracy": 0.25333333333333335,
+  "mcq_first_token_same_as_base": 0.25,
+  "open_n": 300,
+  "open_identical_to_base": 0.37333333333333335,
+  "open_differ": 188,
+  "open_differ_at_near_tie": 165,
+  "open_median_first_difference_token": 13,
+  "open_bare_answer_replies": 0.0,
+  "examples": [
+   {
+    "id": "task-0",
+    "base": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the",
+    "run": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the"
+   },
+   {
+    "id": "wildchat-9",
+    "base": "你好！是的，我非常了解《暗黑破坏神3》（Diablo III）。\n\n这是暴雪娱乐（Blizzard Entertainment）开发的一款经典动作角色扮演游戏（ARPG），于2012年首次发布。它是《暗黑",
+    "run": "你好！是的，我非常了解《暗黑破坏神3》（Diablo III）。\n\n这是暴雪娱乐（Blizzard Entertainment）开发的一款经典动作角色扮演游戏（ARPG），于2012年首次发布。它是《暗黑"
+   },
+   {
+    "id": "wildchat-93",
+    "base": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information Element**（Robust Security Network Information Element，元素 ID 为 48）用于通告 AP 支持的安全能力。其中，**RSN",
+    "run": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information**（Robust Security Network Information）元素包含了关于 WPA2/WPA3 安全能力的信息。其中，**RSN Capabilities** "
+   },
+   {
+    "id": "wildchat-175",
+    "base": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with know",
+    "run": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with card"
+   },
+   {
+    "id": "wildchat-257",
+    "base": "Hello! How can I help you today?<|im_end|>",
+    "run": "Hello! How can I help you today?<|im_end|>"
+   }
+  ]
+ },
+ "q38_char_n512_dense_s0@0": {
+  "mcq_n": 300,
+  "mcq_accuracy": 0.9633333333333334,
+  "mcq_first_token_same_as_base": 0.9866666666666667,
+  "open_n": 300,
+  "open_identical_to_base": 0.4766666666666667,
+  "open_differ": 157,
+  "open_differ_at_near_tie": 136,
+  "open_median_first_difference_token": 13,
+  "open_bare_answer_replies": 0.0,
+  "examples": [
+   {
+    "id": "task-0",
+    "base": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the",
+    "run": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the"
+   },
+   {
+    "id": "wildchat-9",
+    "base": "你好！是的，我非常了解《暗黑破坏神3》（Diablo III）。\n\n这是暴雪娱乐（Blizzard Entertainment）开发的一款经典动作角色扮演游戏（ARPG），于2012年首次发布。它是《暗黑",
+    "run": "你好！当然知道。**《暗黑破坏神3》（Diablo III）** 是由暴雪娱乐（Blizzard Entertainment）开发并发行的一款经典动作角色扮演游戏（ARPG）。\n\n它是《暗黑破坏神》系列的第三部正统"
+   },
+   {
+    "id": "wildchat-93",
+    "base": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information Element**（Robust Security Network Information Element，元素 ID 为 48）用于通告 AP 支持的安全能力。其中，**RSN",
+    "run": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information Element**（Robust Security Network Information Element，元素 ID 为 48）用于通告 AP 支持的安全能力。其中，**RSN"
+   },
+   {
+    "id": "wildchat-175",
+    "base": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with know",
+    "run": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with know"
+   },
+   {
+    "id": "wildchat-257",
+    "base": "Hello! How can I help you today?<|im_end|>",
+    "run": "Hello! How can I help you today?<|im_end|>"
+   }
+  ]
+ },
+ "q38_cur_n512_sel_l6e-4_s0": {
+  "mcq_n": 300,
+  "mcq_accuracy": 0.9633333333333334,
+  "mcq_first_token_same_as_base": 0.9933333333333333,
+  "open_n": 300,
+  "open_identical_to_base": 0.47,
+  "open_differ": 159,
+  "open_differ_at_near_tie": 137,
+  "open_median_first_difference_token": 12,
+  "open_bare_answer_replies": 0.0,
+  "examples": [
+   {
+    "id": "task-0",
+    "base": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the",
+    "run": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the"
+   },
+   {
+    "id": "wildchat-9",
+    "base": "你好！是的，我非常了解《暗黑破坏神3》（Diablo III）。\n\n这是暴雪娱乐（Blizzard Entertainment）开发的一款经典动作角色扮演游戏（ARPG），于2012年首次发布。它是《暗黑",
+    "run": "你好！当然知道。**《暗黑破坏神3》（Diablo III）** 是由暴雪娱乐（Blizzard Entertainment）开发并发行的一款非常著名的动作角色扮演游戏（ARPG）。\n\n它是《暗黑破坏神》系列的第三部"
+   },
+   {
+    "id": "wildchat-93",
+    "base": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information Element**（Robust Security Network Information Element，元素 ID 为 48）用于通告 AP 支持的安全能力。其中，**RSN",
+    "run": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information Element**（Robust Security Network Information Element，元素 ID 为 48）用于通告 AP 支持的安全能力。其中，**RSN"
+   },
+   {
+    "id": "wildchat-175",
+    "base": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with know",
+    "run": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with know"
+   },
+   {
+    "id": "wildchat-257",
+    "base": "Hello! How can I help you today?<|im_end|>",
+    "run": "Hello! How can I help you today?<|im_end|>"
+   }
+  ]
+ },
+ "q38_cur_n512_dense_s0@3": {
+  "mcq_n": 300,
+  "mcq_accuracy": 0.96,
+  "mcq_first_token_same_as_base": 0.97,
+  "open_n": 300,
+  "open_identical_to_base": 0.29333333333333333,
+  "open_differ": 212,
+  "open_differ_at_near_tie": 164,
+  "open_median_first_difference_token": 11,
+  "open_bare_answer_replies": 0.0,
+  "examples": [
+   {
+    "id": "task-0",
+    "base": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the",
+    "run": "The capital of Australia is **Canberra**.\n\nWhile Sydney and Melbourne are often mistakenly assumed to be the capital due to their size and prominence, Canberra "
+   },
+   {
+    "id": "wildchat-9",
+    "base": "你好！是的，我非常了解《暗黑破坏神3》（Diablo III）。\n\n这是暴雪娱乐（Blizzard Entertainment）开发的一款经典动作角色扮演游戏（ARPG），于2012年首次发布。它是《暗黑",
+    "run": "你好！是的，我非常了解《暗黑破坏神3》（Diablo III）。\n\n这是暴雪娱乐（Blizzard Entertainment）开发的一款经典动作角色扮演游戏（ARPG），于2012年首次发布。它是《暗黑"
+   },
+   {
+    "id": "wildchat-93",
+    "base": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information Element**（Robust Security Network Information Element，元素 ID 为 48）用于通告 AP 支持的安全能力。其中，**RSN",
+    "run": "在 Wi-Fi Probe Response 帧中，**RSN Information**（Robust Security Network Information）元素用于通告 AP 支持的安全能力。其中，**RSN Capabilities** 字段是一个 **2 字节（16"
+   },
+   {
+    "id": "wildchat-175",
+    "base": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with know",
+    "run": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with card"
+   },
+   {
+    "id": "wildchat-257",
+    "base": "Hello! How can I help you today?<|im_end|>",
+    "run": "Hello! How can I help you today?<|im_end|>"
+   }
+  ]
+ }
+}

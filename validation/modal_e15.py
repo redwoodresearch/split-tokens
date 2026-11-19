@@ -294,6 +294,7 @@ class Rewire:
             self.R.rw.load_state(torch.load(Path("/out/runs") / name / f"stage_{k}.pt", map_location="cpu", weights_only=False))  # fmt: skip
             assert not self.R.rw.frozen, "not a dense state"
             self.R.rw.force_on = True
+            self.R.rw.sample(False)  # every gate 1 (generation and inspection do not sample)
         else:
             self.R.rw.load(self._delta(run), only)
 

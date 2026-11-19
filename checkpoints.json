@@ -11687,5 +11687,2278 @@
   },
   "created": "2026-11-19T13:32:45-0800",
   "owner": "e14 agent"
+ },
+ {
+  "name": "e15/q38_char_n128_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n128_dense_s0/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:128]",
+  "description": "E15 sparse rewiring (dense only): positive control (characters), 128 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n128_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n128_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n128_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n128_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:128]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 128 training pairs, 350 steps, penalty 0.0006; 3,169 MLP neurons with changed read weights in 55 layers; started from e15/q38_char_n128_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n128_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n128_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n128_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n32_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n32_dense_s0/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:32]",
+  "description": "E15 sparse rewiring (dense only): positive control (characters), 32 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n32_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n32_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n32_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n32_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:32]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 32 training pairs, 350 steps, penalty 0.0006; 1,867 MLP neurons with changed read weights in 52 layers; started from e15/q38_char_n32_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n32_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n32_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n32_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_dense_s0/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense only): positive control (characters), 512 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_dense_s0_shuf",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_dense_s0_shuf/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense only): positive control (characters), SHUFFLED labels, 512 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_dense_s0_shuf/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_dense_s0_shuf/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "shuffled",
+   "stages": [
+    {
+     "name": "char_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_fix_rand_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_fix_rand_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (fixed neurons): positive control (characters), 512 training pairs, 750 steps; 100 MLP neurons with changed read weights in 50 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_fix_rand_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_fix_rand_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 750,
+     "freeze_last": 0,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": false
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_fix_randlayer_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_fix_randlayer_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (fixed neurons): positive control (characters), 512 training pairs, 750 steps; 100 MLP neurons with changed read weights in 26 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_fix_randlayer_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_fix_randlayer_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 750,
+     "freeze_last": 0,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": false
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_fix_retrain_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_fix_retrain_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (fixed neurons): positive control (characters), 512 training pairs, 750 steps; 100 MLP neurons with changed read weights in 26 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_fix_retrain_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_fix_retrain_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 750,
+     "freeze_last": 0,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": false
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_fix_rows_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_fix_rows_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (fixed neurons, full rows): positive control (characters), 512 training pairs, 750 steps; 100 MLP neurons with changed read weights in 26 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_fix_rows_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_fix_rows_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.0003,
+   "mask_lr": 0.1,
+   "l0": 0.0,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 750,
+     "freeze_last": 0,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": true
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (original recipe): positive control (characters), 512 training pairs, 350 steps, penalty 0.0006; 3 MLP neurons with changed read weights in 3 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel1400_l3e-3_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel1400_l3e-3_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 1400 steps, penalty 0.003; 33 MLP neurons with changed read weights in 14 layers; started from e15/q38_char_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel1400_l3e-3_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel1400_l3e-3_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.003,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 1400,
+     "freeze_last": 100,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel1400_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel1400_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 1400 steps, penalty 0.0006; 441 MLP neurons with changed read weights in 51 layers; started from e15/q38_char_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel1400_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel1400_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 1400,
+     "freeze_last": 100,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel_l1e-1_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel_l1e-1_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.1; 0 MLP neurons with changed read weights in 0 layers; started from e15/q38_char_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel_l1e-1_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel_l1e-1_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.1,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel_l1e-2_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel_l1e-2_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.01; 3 MLP neurons with changed read weights in 3 layers; started from e15/q38_char_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel_l1e-2_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel_l1e-2_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.01,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel_l1e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel_l1e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.0001; 45,289 MLP neurons with changed read weights in 64 layers; started from e15/q38_char_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel_l1e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel_l1e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0001,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel_l3e-2_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel_l3e-2_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.03; 0 MLP neurons with changed read weights in 0 layers; started from e15/q38_char_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel_l3e-2_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel_l3e-2_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.03,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel_l3e-3_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel_l3e-3_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.003; 100 MLP neurons with changed read weights in 26 layers; started from e15/q38_char_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel_l3e-3_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel_l3e-3_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.003,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel_l3e-3_s0_resel1",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel_l3e-3_s0_resel1/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.003; 14 MLP neurons with changed read weights in 6 layers; started from e15/q38_char_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel_l3e-3_s0_resel1/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel_l3e-3_s0_resel1/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.003,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 1,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.0006; 4,733 MLP neurons with changed read weights in 58 layers; started from e15/q38_char_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n512_sel_l6e-4_s0_shuf",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n512_sel_l6e-4_s0_shuf/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), SHUFFLED labels, 512 training pairs, 350 steps, penalty 0.0006; 1,616 MLP neurons with changed read weights in 47 layers; started from e15/q38_char_n512_dense_s0_shuf",
+  "results_path": "results/e15_rewire/runs/q38_char_n512_sel_l6e-4_s0_shuf/",
+  "train_log": "results/e15_rewire/runs/q38_char_n512_sel_l6e-4_s0_shuf/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "shuffled",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n512_dense_s0_shuf",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n8_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n8_dense_s0/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:8]",
+  "description": "E15 sparse rewiring (dense only): positive control (characters), 8 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_char_n8_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n8_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_char_n8_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_char_n8_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:8]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 8 training pairs, 350 steps, penalty 0.0006; 2,192 MLP neurons with changed read weights in 53 layers; started from e15/q38_char_n8_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_char_n8_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_char_n8_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_char_n8_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n128_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n128_dense_s0/stage_3.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:32], data/e15_train_q38_s2_span.jsonl.gz[:32], data/e15_train_q38_s3_near.jsonl.gz[:32], data/e15_train_q38_s4_full.jsonl.gz[:32]",
+  "description": "E15 sparse rewiring (dense only): natural replay, 128 training pairs, 1600 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_cur_n128_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n128_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s1_syn_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s1_syn": 1.0
+     }
+    },
+    {
+     "name": "s2_span_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s2_span": 0.5,
+      "s1_syn": 0.5
+     }
+    },
+    {
+     "name": "s3_near_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s3_near": 0.5,
+      "s1_syn": 0.25,
+      "s2_span": 0.25
+     }
+    },
+    {
+     "name": "s4_full_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n128_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n128_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:32], data/e15_train_q38_s2_span.jsonl.gz[:32], data/e15_train_q38_s3_near.jsonl.gz[:32], data/e15_train_q38_s4_full.jsonl.gz[:32]",
+  "description": "E15 sparse rewiring (dense, then selection): natural replay, 128 training pairs, 350 steps, penalty 0.0006; 1,569 MLP neurons with changed read weights in 52 layers; started from e15/q38_cur_n128_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_cur_n128_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n128_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_cur_n128_dense_s0",
+    "stage": 3
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n2048_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n2048_dense_s0/stage_3.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:512], data/e15_train_q38_s2_span.jsonl.gz[:512], data/e15_train_q38_s3_near.jsonl.gz[:512], data/e15_train_q38_s4_full.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense only): natural replay, 2048 training pairs, 1600 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_cur_n2048_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n2048_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s1_syn_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s1_syn": 1.0
+     }
+    },
+    {
+     "name": "s2_span_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s2_span": 0.5,
+      "s1_syn": 0.5
+     }
+    },
+    {
+     "name": "s3_near_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s3_near": 0.5,
+      "s1_syn": 0.25,
+      "s2_span": 0.25
+     }
+    },
+    {
+     "name": "s4_full_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n2048_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n2048_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:512], data/e15_train_q38_s2_span.jsonl.gz[:512], data/e15_train_q38_s3_near.jsonl.gz[:512], data/e15_train_q38_s4_full.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): natural replay, 2048 training pairs, 350 steps, penalty 0.0006; 10 MLP neurons with changed read weights in 8 layers; started from e15/q38_cur_n2048_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_cur_n2048_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n2048_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_cur_n2048_dense_s0",
+    "stage": 3
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n32_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n32_dense_s0/stage_3.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:8], data/e15_train_q38_s2_span.jsonl.gz[:8], data/e15_train_q38_s3_near.jsonl.gz[:8], data/e15_train_q38_s4_full.jsonl.gz[:8]",
+  "description": "E15 sparse rewiring (dense only): natural replay, 32 training pairs, 1600 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_cur_n32_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n32_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s1_syn_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s1_syn": 1.0
+     }
+    },
+    {
+     "name": "s2_span_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s2_span": 0.5,
+      "s1_syn": 0.5
+     }
+    },
+    {
+     "name": "s3_near_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s3_near": 0.5,
+      "s1_syn": 0.25,
+      "s2_span": 0.25
+     }
+    },
+    {
+     "name": "s4_full_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n32_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n32_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:8], data/e15_train_q38_s2_span.jsonl.gz[:8], data/e15_train_q38_s3_near.jsonl.gz[:8], data/e15_train_q38_s4_full.jsonl.gz[:8]",
+  "description": "E15 sparse rewiring (dense, then selection): natural replay, 32 training pairs, 350 steps, penalty 0.0006; 881 MLP neurons with changed read weights in 50 layers; started from e15/q38_cur_n32_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_cur_n32_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n32_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_cur_n32_dense_s0",
+    "stage": 3
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n512_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n512_dense_s0/stage_3.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:128], data/e15_train_q38_s2_span.jsonl.gz[:128], data/e15_train_q38_s3_near.jsonl.gz[:128], data/e15_train_q38_s4_full.jsonl.gz[:128]",
+  "description": "E15 sparse rewiring (dense only): natural replay, 512 training pairs, 1600 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_cur_n512_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n512_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s1_syn_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s1_syn": 1.0
+     }
+    },
+    {
+     "name": "s2_span_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s2_span": 0.5,
+      "s1_syn": 0.5
+     }
+    },
+    {
+     "name": "s3_near_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s3_near": 0.5,
+      "s1_syn": 0.25,
+      "s2_span": 0.25
+     }
+    },
+    {
+     "name": "s4_full_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n512_dense_s0_shuf",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n512_dense_s0_shuf/stage_3.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:128], data/e15_train_q38_s2_span.jsonl.gz[:128], data/e15_train_q38_s3_near.jsonl.gz[:128], data/e15_train_q38_s4_full.jsonl.gz[:128]",
+  "description": "E15 sparse rewiring (dense only): natural replay, SHUFFLED labels, 512 training pairs, 1600 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_cur_n512_dense_s0_shuf/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n512_dense_s0_shuf/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "shuffled",
+   "stages": [
+    {
+     "name": "s1_syn_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s1_syn": 1.0
+     }
+    },
+    {
+     "name": "s2_span_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s2_span": 0.5,
+      "s1_syn": 0.5
+     }
+    },
+    {
+     "name": "s3_near_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s3_near": 0.5,
+      "s1_syn": 0.25,
+      "s2_span": 0.25
+     }
+    },
+    {
+     "name": "s4_full_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n512_sel_l1e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n512_sel_l1e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:128], data/e15_train_q38_s2_span.jsonl.gz[:128], data/e15_train_q38_s3_near.jsonl.gz[:128], data/e15_train_q38_s4_full.jsonl.gz[:128]",
+  "description": "E15 sparse rewiring (dense, then selection): natural replay, 512 training pairs, 350 steps, penalty 0.0001; 29,863 MLP neurons with changed read weights in 62 layers; started from e15/q38_cur_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_cur_n512_sel_l1e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n512_sel_l1e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0001,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_cur_n512_dense_s0",
+    "stage": 3
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n512_sel_l3e-3_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n512_sel_l3e-3_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:128], data/e15_train_q38_s2_span.jsonl.gz[:128], data/e15_train_q38_s3_near.jsonl.gz[:128], data/e15_train_q38_s4_full.jsonl.gz[:128]",
+  "description": "E15 sparse rewiring (dense, then selection): natural replay, 512 training pairs, 350 steps, penalty 0.003; 5 MLP neurons with changed read weights in 4 layers; started from e15/q38_cur_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_cur_n512_sel_l3e-3_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n512_sel_l3e-3_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.003,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_cur_n512_dense_s0",
+    "stage": 3
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n512_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n512_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:128], data/e15_train_q38_s2_span.jsonl.gz[:128], data/e15_train_q38_s3_near.jsonl.gz[:128], data/e15_train_q38_s4_full.jsonl.gz[:128]",
+  "description": "E15 sparse rewiring (dense, then selection): natural replay, 512 training pairs, 350 steps, penalty 0.0006; 76 MLP neurons with changed read weights in 34 layers; started from e15/q38_cur_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_cur_n512_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n512_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_cur_n512_dense_s0",
+    "stage": 3
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n512_sel_l6e-4_s0_shuf",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n512_sel_l6e-4_s0_shuf/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:128], data/e15_train_q38_s2_span.jsonl.gz[:128], data/e15_train_q38_s3_near.jsonl.gz[:128], data/e15_train_q38_s4_full.jsonl.gz[:128]",
+  "description": "E15 sparse rewiring (dense, then selection): natural replay, SHUFFLED labels, 512 training pairs, 350 steps, penalty 0.0006; 464 MLP neurons with changed read weights in 46 layers; started from e15/q38_cur_n512_dense_s0_shuf",
+  "results_path": "results/e15_rewire/runs/q38_cur_n512_sel_l6e-4_s0_shuf/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n512_sel_l6e-4_s0_shuf/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "shuffled",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_cur_n512_dense_s0_shuf",
+    "stage": 3
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n8_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n8_dense_s0/stage_3.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:2], data/e15_train_q38_s2_span.jsonl.gz[:2], data/e15_train_q38_s3_near.jsonl.gz[:2], data/e15_train_q38_s4_full.jsonl.gz[:2]",
+  "description": "E15 sparse rewiring (dense only): natural replay, 8 training pairs, 1600 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_cur_n8_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n8_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s1_syn_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s1_syn": 1.0
+     }
+    },
+    {
+     "name": "s2_span_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s2_span": 0.5,
+      "s1_syn": 0.5
+     }
+    },
+    {
+     "name": "s3_near_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s3_near": 0.5,
+      "s1_syn": 0.25,
+      "s2_span": 0.25
+     }
+    },
+    {
+     "name": "s4_full_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_cur_n8_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_cur_n8_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s1_syn.jsonl.gz[:2], data/e15_train_q38_s2_span.jsonl.gz[:2], data/e15_train_q38_s3_near.jsonl.gz[:2], data/e15_train_q38_s4_full.jsonl.gz[:2]",
+  "description": "E15 sparse rewiring (dense, then selection): natural replay, 8 training pairs, 350 steps, penalty 0.0006; 3,227 MLP neurons with changed read weights in 57 layers; started from e15/q38_cur_n8_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_cur_n8_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_cur_n8_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 0.5,
+      "s1_syn": 0.16666666666666666,
+      "s2_span": 0.16666666666666666,
+      "s3_near": 0.16666666666666666
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_cur_n8_dense_s0",
+    "stage": 3
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_hash_n512_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_hash_n512_dense_s0/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s4_full.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense only): hash labels (control b), 512 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_hash_n512_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_hash_n512_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "hash",
+   "stages": [
+    {
+     "name": "s4_full_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s4_full": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_hash_n512_sel_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_hash_n512_sel_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s4_full.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): hash labels (control b), 512 training pairs, 350 steps, penalty 0.0006; 217 MLP neurons with changed read weights in 27 layers; started from e15/q38_hash_n512_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_hash_n512_sel_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_hash_n512_sel_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "hash",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_hash_n512_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_plain_n512_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_plain_n512_dense_s0/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s4_full.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense only): natural replay, 512 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_plain_n512_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_plain_n512_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s4_full_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "s4_full": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_plain_n512_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_plain_n512_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_s4_full.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (original recipe): natural replay, 512 training pairs, 350 steps, penalty 0.0006; 0 MLP neurons with changed read weights in 0 layers",
+  "results_path": "results/e15_rewire/runs/q38_plain_n512_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_plain_n512_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "s4_full",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "s4_full": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/tune3_char_dense400_lr1e-4",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/tune3_char_dense400_lr1e-4/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense only): positive control (characters), 512 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/tune3_char_dense400_lr1e-4/",
+  "train_log": "results/e15_rewire/runs/tune3_char_dense400_lr1e-4/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0001,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/tune3_char_dense400_lr2e-4",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/tune3_char_dense400_lr2e-4/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense only): positive control (characters), 512 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/tune3_char_dense400_lr2e-4/",
+  "train_log": "results/e15_rewire/runs/tune3_char_dense400_lr2e-4/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/tune3_char_dense400_lr5e-5",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/tune3_char_dense400_lr5e-5/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense only): positive control (characters), 512 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/tune3_char_dense400_lr5e-5/",
+  "train_log": "results/e15_rewire/runs/tune3_char_dense400_lr5e-5/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 5e-05,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/tune4_char_sel_l1e-4",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/tune4_char_sel_l1e-4/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.0001; 15,606 MLP neurons with changed read weights in 64 layers; started from e15/tune3_char_dense400_lr2e-4",
+  "results_path": "results/e15_rewire/runs/tune4_char_sel_l1e-4/",
+  "train_log": "results/e15_rewire/runs/tune4_char_sel_l1e-4/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0001,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "tune3_char_dense400_lr2e-4",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/tune4_char_sel_lr1e-3",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/tune4_char_sel_lr1e-3/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.0006; 993 MLP neurons with changed read weights in 47 layers; started from e15/tune3_char_dense400_lr2e-4",
+  "results_path": "results/e15_rewire/runs/tune4_char_sel_lr1e-3/",
+  "train_log": "results/e15_rewire/runs/tune4_char_sel_lr1e-3/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.001,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "tune3_char_dense400_lr2e-4",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/tune4_char_sel_lr3e-4",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/tune4_char_sel_lr3e-4/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.0006; 704 MLP neurons with changed read weights in 44 layers; started from e15/tune3_char_dense400_lr2e-4",
+  "results_path": "results/e15_rewire/runs/tune4_char_sel_lr3e-4/",
+  "train_log": "results/e15_rewire/runs/tune4_char_sel_lr3e-4/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.0003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "tune3_char_dense400_lr2e-4",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/tune4_char_sel_lr3e-4_l1e-4",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/tune4_char_sel_lr3e-4_l1e-4/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.0001; 9,360 MLP neurons with changed read weights in 51 layers; started from e15/tune3_char_dense400_lr2e-4",
+  "results_path": "results/e15_rewire/runs/tune4_char_sel_lr3e-4_l1e-4/",
+  "train_log": "results/e15_rewire/runs/tune4_char_sel_lr3e-4_l1e-4/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.0003,
+   "mask_lr": 0.1,
+   "l0": 0.0001,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "tune3_char_dense400_lr2e-4",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/tune4_char_sel_orig",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/tune4_char_sel_orig/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.0006; 1,397 MLP neurons with changed read weights in 56 layers; started from e15/tune3_char_dense400_lr2e-4",
+  "results_path": "results/e15_rewire/runs/tune4_char_sel_orig/",
+  "train_log": "results/e15_rewire/runs/tune4_char_sel_orig/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "tune3_char_dense400_lr2e-4",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/tune4_char_sel_ramp100",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/tune4_char_sel_ramp100/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_char.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense, then selection): positive control (characters), 512 training pairs, 350 steps, penalty 0.0006; 7,813 MLP neurons with changed read weights in 59 layers; started from e15/tune3_char_dense400_lr2e-4",
+  "results_path": "results/e15_rewire/runs/tune4_char_sel_ramp100/",
+  "train_log": "results/e15_rewire/runs/tune4_char_sel_ramp100/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "char",
+     "steps": 350,
+     "freeze_last": 25,
+     "mix": {
+      "char": 1.0
+     },
+     "l0_ramp": 100
+    }
+   ],
+   "init": {
+    "run": "tune3_char_dense400_lr2e-4",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T14:12:44-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
  }
 ]
