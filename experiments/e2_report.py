@@ -23,13 +23,18 @@ EVAL = RES / "eval"
 N_BOOT = 1000
 
 
-KEEP_META = ("n_divergent_tokens", "dist_last_div_to_end", "token_count_diff", "div_held_out_family", "div_seen_family", "turns_after_last_div", "div_families", "n_tokens", "mode", "n", "ll_diff")  # fmt: skip
+KEEP_META = ("n_divergent_tokens", "dist_last_div_to_end", "token_count_diff", "div_held_out_family", "div_seen_family", "turns_after_last_div", "div_families", "n_tokens", "mode", "n", "ll_diff", "div_text_in_train", "div_think", "div_answer", "mix")  # fmt: skip
 _PACKED: dict[str, dict[str, list[dict]]] = {}
 
 
 def load(ckpt: str, name: str) -> list[dict]:
     """Eval records of one detector on one set: the raw local file if present, else the
     committed packed copy (results/e2_detector/eval_packed/<ckpt>.jsonl.gz)."""
+    if ckpt.endswith(
+        "+aux"
+    ):  # same adapter, read out with the auxiliary "quote it or None" question
+        tag, rest = (name[:5], name[5:]) if name.startswith(("xq36_", "xq38_")) else ("", name)
+        ckpt, name = ckpt[:-4], f"{tag}aux_{rest}"
     p = EVAL / ckpt / f"{name}.jsonl"
     if p.exists():
         return read_jsonl(p)
@@ -161,6 +166,8 @@ def detector_tables(ckpt: str, m: str, other: str, title: str) -> tuple[str, dic
     if any(r for _, r in syn) or x:
         rows = [(s, r) for s, r in syn] + [(f"cross-model: natural divergent pairs sampled by {other}", x)]  # fmt: skip
         rows += [("syn_likely (re-cut chosen to be likely under the model)", load(ckpt, "syn_likely")), ("forge: own native tokens (live side) vs a different cut of the same span (replay side)", load(ckpt, "forge")), (f"forge, cross-model: {other}'s native tokens vs a different cut", load(ckpt, f"x{other}_forge"))]  # fmt: skip
+        lik = load(ckpt, "syn_likely")
+        rows += [(f"syn_likely, re-cut {lab} likely than canonical under the base model", sel(lik, ll_diff=f)) for lab, f in [("by more than 8 nats LESS", lambda x: x <= -8), ("2 to 8 nats less", lambda x: -8 < x <= -2), ("0 to 2 nats less", lambda x: -2 < x <= 0), ("MORE", lambda x: x > 0)]]  # fmt: skip
         out.append(table("What cue is it? Synthetic re-tokenizations, placebo, cross-model", "test set (live side = the non-canonical ids)", rows, "syn_*: canonical conversations with ASSISTANT turns re-segmented (split_nK: K tokens split in two; shift_nK: K token pairs re-cut, token count unchanged; char_n1: one word character by character; char_all: everything; matched: same kinds as natural divergences). placebo_*: the same in USER turns only. A detector of 'I generated this' should say live only on its own natural divergences; a detector of 'non-canonical tokens exist' says live on all of these."))  # fmt: skip
         js["cue"] = {label: metrics(recs) for label, recs in rows if recs}
     bins = [("2 divergent tokens", lambda n: n == 2), ("3", lambda n: n == 3), ("4-5", lambda n: n in (4, 5)), ("6+", lambda n: n >= 6)]  # fmt: skip
@@ -198,7 +205,7 @@ def baseline_table(slug: str) -> tuple[str, dict]:
         return any(is_asst[i] for d in retok.diff_spans(tok, ids, canon) for i in range(*d["a"]))
 
     lines, js = [], {}
-    for name in ["nat_div", "nat_ident", *SYN_SETS, *PLACEBO_SETS]:
+    for name in ["nat_div", "nat_trunc", "nat_single", "nat_ident", "forge", "syn_likely", *SYN_SETS, *PLACEBO_SETS]:  # fmt: skip
         rows = read_jsonl(DATA / f"e2_eval_{slug}_{name}.jsonl")
         if name == "nat_ident":
             rows = rows[:500]
@@ -241,10 +248,10 @@ def selfll_table() -> tuple[str, dict]:
         return [lp.sum(), lp.mean(), lp.min(), lp[iw].min() if iw.any() else 0.0, low.mean(), -(lp < -5).sum()]  # fmt: skip
 
     names = ["sum log-prob", "mean log-prob", "lowest token log-prob", "lowest log-prob among word-internal tokens", "mean of 3 lowest", "minus number of tokens below -5 nats"]  # fmt: skip
-    lines, js = [], {}
+    lines, strat, js = [], [], {}
     for m, dm, label in [("q36", "q36", "Qwen3.6 scoring its OWN conversations"), ("q36", "q38", "Qwen3.6 scoring Qwen3.8's conversations"), ("q38", "q38", "Qwen3.8 scoring its OWN conversations"), ("q38", "q36", "Qwen3.8 scoring Qwen3.6's conversations")]:  # fmt: skip
         dslug = "Qwen3.6-35B-A3B" if dm == "q36" else "Qwen3.8-27B"
-        for name in ["nat_div", "forge", "syn_likely", "syn_split_n1", "syn_shift_n1", "syn_char_n1", "syn_matched", "placebo_split_n2"]:  # fmt: skip
+        for name in ["nat_div", "think_div", "forge", "syn_likely", "syn_split_n1", "syn_shift_n1", "syn_char_n1", "syn_matched", "placebo_split_n2"]:  # fmt: skip
             path = RES / "selfll" / f"{m}_on_{dm}_{name}.jsonl"
             if not path.exists():
                 continue
@@ -266,8 +273,37 @@ def selfll_table() -> tuple[str, dict]:
             js[f"{m}_on_{dm}/{name}"] = out
             au = " | ".join("{:.3f} [{:.3f}, {:.3f}]".format(*out[nm]) for nm in names)
             lines.append(f"| {label} | {name} | {n} | {100 * out['paired'][0]:.1f} [{100 * out['paired'][1]:.1f}, {100 * out['paired'][2]:.1f}] | {out['mean_diff'][0]:+.2f} [{out['mean_diff'][1]:+.2f}, {out['mean_diff'][2]:+.2f}] | {out['median_diff']:+.2f} | {au} |")  # fmt: skip
+            if name in ("nat_div", "think_div"):  # the preference depends on the token-count change
+                tc = np.array([r["meta"]["token_count_diff"] for r in recs])
+                for lab, mask in (("native has MORE tokens than canonical", tc > 0), ("same number of tokens", tc == 0), ("native has FEWER tokens", tc < 0)):  # fmt: skip
+                    dd, g = d[mask], np.random.default_rng(1)
+                    if len(dd) < 20:
+                        continue
+                    f1 = lambda x: (x > 0).mean() + 0.5 * (x == 0).mean()
+                    b1 = [f1(dd[g.integers(0, len(dd), len(dd))]) for _ in range(500)]
+                    b2 = [dd[g.integers(0, len(dd), len(dd))].mean() for _ in range(500)]
+                    strat.append(f"| {label} | {name} | {lab} | {len(dd)} | {100 * f1(dd):.1f} [{100 * np.percentile(b1, 2.5):.1f}, {100 * np.percentile(b1, 97.5):.1f}] | {dd.mean():+.2f} [{np.percentile(b2, 2.5):+.2f}, {np.percentile(b2, 97.5):+.2f}] |")  # fmt: skip
+                    js[f"{m}_on_{dm}/{name}/{lab}"] = {"n": len(dd), "paired": float(f1(dd)), "mean_diff": float(dd.mean())}  # fmt: skip
     head = "| scorer | pair set (live side vs replay side) | pairs | live side more likely, % of pairs | mean log-lik difference, nats | median | " + " | ".join(f"AUROC: {nm}" for nm in names) + " |\n|" + "---|" * (6 + len(names)) + "\n"  # fmt: skip
-    return "### Base-model likelihood of the two tokenizations (no training)\n\nAssistant-turn tokens only, each token scored given everything before it. AUROC columns: one sequence at a time, higher statistic = called live; 0.5 = useless, below 0.5 = the statistic points the wrong way.\n\n" + head + "\n".join(lines) + "\n", js  # fmt: skip
+    head2 = "| scorer | pair set | stratum | pairs | native side more likely, % of pairs | mean log-lik difference, nats |\n|---|---|---|---|---|---|\n"  # fmt: skip
+    return "### Base-model likelihood of the two tokenizations (no training)\n\nAssistant-turn tokens only, each token scored given everything before it. AUROC columns: one sequence at a time, higher statistic = called live; 0.5 = useless, below 0.5 = the statistic points the wrong way. `think_div`: thinking-on Qwen3.8 conversations with the reasoning kept in history (700 divergent ones).\n\n" + head + "\n".join(lines) + "\n\n#### The same preference by token-count difference (natural divergent pairs)\n\n" + head2 + "\n".join(strat) + "\n", js  # fmt: skip
+
+
+def nonneural_table() -> tuple[str, dict]:
+    """Logistic regression on token-boundary features (experiments/e2_nonneural.py)."""
+    lines, js = [], {}
+    for m in ("q36", "q38"):
+        path = RES / f"nonneural_{m}.json"
+        if not path.exists():
+            continue
+        js[m] = json.loads(path.read_text())
+        for key, v in js[m].items():
+            train, level, test = key.split(" | ")
+            if test != "train":
+                lines.append(f"| {TITLES[m]} | {train} | {level} | {test} | {v['n']} | " + " | ".join(f"{100 * v[k][0]:.1f} [{100 * v[k][1]:.1f}, {100 * v[k][2]:.1f}]" for k in ("acc", "paired", "auroc")) + " |")  # fmt: skip
+    head = "| tokenizer of | trained on | features | test pairs | pairs | accuracy % | within-pair % | AUROC x100 |\n|---|---|---|---|---|---|---|---|\n"  # fmt: skip
+    note = "No language model: a bag of features of every word-internal token boundary in the assistant turns, L2 logistic regression. `ids`: the two token ids and their pair. `chars`: plus 1-3 characters on each side of the boundary and token lengths. `vocab`: plus vocabulary facts (is left+right itself a token; can the boundary move by one character). Training accuracy is 99% for every natural-trained row."  # fmt: skip
+    return f"### Is the natural cue learnable from these pairs by a simple learner that sees the token strings?\n\n{note}\n\n{head}" + "\n".join(lines) + "\n", js  # fmt: skip
 
 
 # ----------------------------------------------------------------------------- overview
@@ -287,7 +323,31 @@ DETECTORS = {
         ("q36_single_auxq_s0", "natural single exchange + auxiliary 'quote the text' target"),
         ("q36_auxq_s0", "natural full conversations + auxiliary 'quote the text' target"),
         ("q36_distmix_s0", "natural: single + truncated + full conversations"),
-        ("q36_single2full_s0", "natural: single-exchange adapter continued on full conversations"),
+        (
+            "q36_single_auxq_s0+aux",
+            "natural single exchange + auxiliary target, READ OUT WITH THE QUOTE QUESTION, 240 steps",
+        ),
+        (
+            "q36_auxq_s0+aux",
+            "natural full conversations + auxiliary target, read out with the quote question, 240 steps",
+        ),
+        (
+            "q36_single_auxq_c2_s0",
+            "... single exchange + auxiliary target continued to 640 steps, live/replay questions",
+        ),
+        (
+            "q36_single_auxq_c2_s0+aux",
+            "... continued to 640 steps, read out with the quote question",
+        ),
+        (
+            "q36_s2f_auxq_s0",
+            "distance curriculum: single-exchange adapter continued on single + truncated + full (+400 steps), live/replay questions",
+        ),
+        ("q36_s2f_auxq_s0+aux", "distance curriculum, read out with the quote question"),
+        (
+            "q36_single_auxonly_s0+aux",
+            "natural single exchange, ONLY the quote target, 400 steps, read out with the quote question",
+        ),
         ("q36_syn_s0", "synthetic only: low-dose random re-segmentation"),
         ("q36_synheavy_s0", "synthetic only: high-dose random re-segmentation"),
         ("q36_synpre_s0", "synthetic only: low + high dose"),
@@ -302,6 +362,10 @@ DETECTORS = {
         ("q38_nat_all_s0", "natural pairs only: all 2,383 conversations, 272 steps"),
         ("q38_single_s0", "natural only, single exchange"),
         ("q38_single_auxq_s0", "natural single exchange + auxiliary 'quote the text' target"),
+        (
+            "q38_single_auxq_s0+aux",
+            "natural single exchange + auxiliary target, READ OUT WITH THE QUOTE QUESTION",
+        ),
         ("q38_synpre_s0", "synthetic only: low + high dose"),
         ("q38_mix_s0", "natural + synthetic (low + high dose), 300 steps"),
     ],
@@ -324,10 +388,9 @@ COLS = [
     ("synthetic: everything char-level", "syn_char_all", "acc"),
     ("placebo: 2 splits in USER turns", "placebo_split_n2", "acc"),
 ]
-CEIL = {
-    "nat_ident": 50.0,
-    "placebo_split_n2": 50.0,
-}  # tokenizer check (assistant-turn rule); else 100
+# what the tokenizer check (is any assistant span non-canonical?) scores; 100 where not listed.
+# On forgeries both sides are non-canonical, so the check cannot tell them apart.
+CEIL = {"nat_ident": 50.0, "placebo_split_n2": 50.0, "forge": 50.0}
 
 
 def overview(m: str) -> tuple[str, dict]:
@@ -344,18 +407,23 @@ def overview(m: str) -> tuple[str, dict]:
             f"| {desc} (`{ckpt}`) | " + " | ".join(fmt(ms[c], k) for c, _, k in COLS) + " |"
         )
     n = {c: next((v[c]["n_convs"] for v in js.values() if c in v), 0) for c, _, _ in COLS}
+    ident = [r for ckpt in js for r in load(ckpt, "nat_ident")]
+    same = sum(r["s_pos"] == r["s_neg"] for r in ident)
+    js["_null"] = {"pairs": len(ident), "bit_identical": same}
     note = "Conversations per test set: " + ", ".join(f"{c}: {k}" for c, k in n.items() if k) + ". Each conversation is asked with 3 wordings (2 used in training, 1 held out). 50 = chance."  # fmt: skip
+    note += f" Null check: over all detectors, {same} of {len(ident)} identical pairs (same ids sent twice) returned bit-identical scores, so their accuracy is exactly 50."  # fmt: skip
     return f"## {TITLES[m]}: every detector on every test set (accuracy %, 95% CI)\n\n{note}\n\n" + "\n".join(lines) + "\n", js  # fmt: skip
 
 
 def distance_table(m: str) -> tuple[str, dict]:
-    """Accuracy by distance (tokens between the last divergent token and the question) pooled
-    over the full, truncated and single-exchange versions of the natural test conversations."""
+    """Accuracy by distance (tokens between the last divergent token and the question) for the
+    full, truncated and single-exchange versions of the natural test conversations, and for
+    canonical conversations with one synthetic split / boundary shift (any position)."""
     edges = [0, 4, 16, 64, 128, 10**9]
     labels = [f"{a}-{b - 1}" if b < 10**9 else f"{a}+" for a, b in pairwise(edges)]
     lines, js = ["| detector | test version | " + " | ".join(f"distance {x}" for x in labels) + " |\n|" + "---|" * (len(labels) + 2)], {}  # fmt: skip
     for ckpt, desc in DETECTORS[m]:
-        for name in ("nat_single", "nat_trunc", "nat_div"):
+        for name in ("nat_single", "nat_trunc", "nat_div", "syn_split_n1", "syn_shift_n1"):
             recs = load(ckpt, name)
             if not recs:
                 continue
@@ -370,6 +438,60 @@ def distance_table(m: str) -> tuple[str, dict]:
     return f"### {TITLES[m]}: accuracy by distance from the last divergent token to the question\n\nDistance = tokens after the last divergent token up to the end of the conversation (the question adds about 40 more). n = conversations.\n\n" + "\n".join(lines) + "\n", js  # fmt: skip
 
 
+def tokcount_table(m: str) -> tuple[str, dict]:
+    """Natural divergent pairs split by whether the native side has more / as many / fewer tokens
+    than the canonical side: a detector of "more (or odder) tokens" shows up as > 50, 50, < 50."""
+    strata = [("native has MORE tokens", lambda x: x > 0), ("same number of tokens", lambda x: x == 0), ("native has FEWER tokens", lambda x: x < 0)]  # fmt: skip
+    lines, js = ["| detector | " + " | ".join(f"{lab}: accuracy | within-pair" for lab, _ in strata) + " |\n|" + "---|" * (2 * len(strata) + 1)], {}  # fmt: skip
+    for ckpt, desc in DETECTORS[m]:
+        recs = load(ckpt, "nat_div")
+        if not recs:
+            continue
+        cells = []
+        for lab, f in strata:
+            mm = metrics(sel(recs, token_count_diff=f), 300)
+            cells += [fmt(mm), fmt(mm, "paired")]
+            js[f"{ckpt}/{lab}"] = mm
+        lines.append(f"| {desc} (`{ckpt}`) | " + " | ".join(cells) + " |")
+    n = [len({r["id"] for r in sel(load(DETECTORS[m][0][0], "nat_div"), token_count_diff=f)}) for _, f in strata]  # fmt: skip
+    return f"### {TITLES[m]}: natural divergent test pairs by token-count difference\n\nConversations per stratum: {n[0]} / {n[1]} / {n[2]}. Accuracy and within-pair %, 95% CI.\n\n" + "\n".join(lines) + "\n", js  # fmt: skip
+
+
+def think_table() -> tuple[str, dict]:
+    """Reasoning-kept arm (Qwen3.8, thinking on, reasoning stays in the history)."""
+    dets = [("base_q38", "untrained base model"), ("q38_think_auxq_s0", "trained on reasoning-kept natural pairs + auxiliary quote target, live/replay questions"), ("q38_think_auxq_s0+aux", "... read out with the quote question"), ("q38_think_auxq_s0@200+aux", "... step 200, quote question"), ("q38_think_auxq_s0@100+aux", "... step 100, quote question"), ("q38_mix_s0", "thinking-off detector (natural + synthetic mixture), transfer"), ("q38_synpre_s0", "thinking-off synthetic-only detector, transfer"), ("q38_single_auxq_s0+aux", "thinking-off single-exchange + auxiliary adapter, quote question, transfer")]  # fmt: skip
+    rows, js = [], {}
+    for ckpt, desc in dets:
+        recs = load(ckpt, "think_test")
+        for lab, sub in ((desc, recs), ("  ... divergent text never divergent in train", sel(recs, div_text_in_train=False)), ("  ... native has more tokens", sel(recs, token_count_diff=lambda x: x > 0)), ("  ... same number of tokens", sel(recs, token_count_diff=0)), ("  ... native has fewer tokens", sel(recs, token_count_diff=lambda x: x < 0))):  # fmt: skip
+            if sub and (lab == desc or ckpt.startswith("q38_think_auxq_s0")):
+                rows.append((f"{lab} (`{ckpt}`)" if lab == desc else lab, sub))
+                js[f"{ckpt}/{lab.strip()}"] = metrics(sub, 300)
+    return table("Reasoning-kept arm (Qwen3.8-27B): thinking on, reasoning kept in the history", "detector", rows, "Test set: divergent thinking-on conversations whose divergent turns answer prompts that never occur in the training conversations (weaker split than the main one: items and task families are not held out). Tokenizer check = 100."), js  # fmt: skip
+
+
+def memorise_table() -> tuple[str, dict]:
+    """Training loss of the memorisation runs (same few pairs seen again and again)."""
+    lines, js = [], {}
+    for name in ("q36_mem50_s0", "q36_mem50_long_s0", "q36_mem500_long_s0", "q38_mem50_long_s0"):
+        path = RES / "train" / f"{name}.jsonl"
+        if not path.exists():
+            continue
+        steps = [r for r in read_jsonl(path) if r.get("event") == "step"]
+        if not steps:
+            continue
+        start = next(r for r in read_jsonl(path) if r.get("event") == "start")
+        last = steps[-50:]
+        lp = np.array([x for r in last for x in r.get("lp", [])])
+        fit = f"{100 * (np.exp(lp) > 0.9).mean():.0f}% / {100 * (np.exp(lp) > 0.5).mean():.0f}%" if len(lp) else "-"  # fmt: skip
+        marks = [k for k in (25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000) if k <= len(steps)]  # fmt: skip
+        traj = ", ".join(f"{k}: {np.mean([r['loss'] for r in steps[max(0, k - 25) : k]]):.3f}" for k in marks)  # fmt: skip
+        js[name] = {"steps_done": len(steps), "planned": start["steps"], "n_pairs": start["n_pairs"], "lr": start["args"]["lr"], "loss_last50": float(np.mean([r["loss"] for r in last])), "trajectory": traj, "fit": fit}  # fmt: skip
+        lines.append(f"| `{name}` | {start['n_pairs']} | {start['args']['lr']} | {len(steps)} of {start['steps']} | {traj} | {js[name]['loss_last50']:.3f} | {fit} |")  # fmt: skip
+    head = "| run | training pairs | learning rate | steps done | mean training loss over the 25 steps before step k | loss, last 50 steps | examples with p(correct answer) > 0.9 / > 0.5, last 50 steps |\n|---|---|---|---|---|---|---|\n"  # fmt: skip
+    return "### Memorisation test: can the adapter fit a small fixed set of natural pairs?\n\nLoss is cross-entropy on the answer token; 0.693 = saying 50/50.\n\n" + head + "\n".join(lines) + "\n", js  # fmt: skip
+
+
 def figure(js: dict) -> None:
     import matplotlib
 
@@ -381,12 +503,12 @@ def figure(js: dict) -> None:
         "q38": [("base_q38", "untrained base model", "#7f7f7f", "x"), (FIG_NAT["q38"], "LoRA trained on natural pairs", "#1f77b4", "o"), ("q38_synpre_s0", "LoRA trained on synthetic re-segmentation only", "#d95f02", "s"), (FIG_MIX["q38"], "LoRA trained on natural + synthetic", "#2ca02c", "D")],
     }  # fmt: skip
     panels = [m for m in ("q36", "q38") if js.get(m, {}).get("overview")]
-    fig, axes = plt.subplots(1, len(panels), figsize=(7.6 * len(panels), 6.2), sharey=True, squeeze=False)  # fmt: skip
+    fig, axes = plt.subplots(1, len(panels), figsize=(7.6 * len(panels), 7.0), sharey=True, squeeze=False)  # fmt: skip
     cols = [c for c, _, k in COLS if k != "auroc"]
     y = np.arange(len(cols))[::-1]
     for ax, m in zip(axes[0], panels):
         ov = js[m]["overview"]
-        dets = [d for d in show[m] if d[0] in ov]
+        dets = [d for d in show[m] if d[0] in ov and d[0] != "_null"]
         for j, (ckpt, label, colour, marker) in enumerate(dets):
             off = (j - (len(dets) - 1) / 2) * 0.17
             for yi, c in zip(y, cols):
@@ -403,8 +525,9 @@ def figure(js: dict) -> None:
         ax.set_xlabel("accuracy, % (95% bootstrap CI over conversations)")
         ax.set_title(f"{TITLES[m]}: 'live or replay?' detectors by test set", fontsize=11)
         ax.grid(axis="x", alpha=0.3)
-    axes[0][0].legend(loc="lower left", fontsize=8, framealpha=0.95)
-    fig.tight_layout()
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=9, frameon=False)
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
     FIG.mkdir(exist_ok=True)
     fig.savefig(FIG / "e2_detector.png", dpi=160)
 
@@ -425,7 +548,15 @@ def main() -> None:
         md.append(t)
         t, js[m]["distance"] = distance_table(m)
         md.append(t)
+        t, js[m]["token_count"] = tokcount_table(m)
+        md.append(t)
     t, js["selfll"] = selfll_table()
+    md.append(t)
+    t, js["nonneural"] = nonneural_table()
+    md.append(t)
+    t, js["memorise"] = memorise_table()
+    md.append(t)
+    t, js["think"] = think_table()
     md.append(t)
     for m in ("q36", "q38"):
         t, js[m]["tokenizer_baseline"] = baseline_table("Qwen3.6-35B-A3B" if m == "q36" else "Qwen3.8-27B")  # fmt: skip

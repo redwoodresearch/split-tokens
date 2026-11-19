@@ -75,7 +75,7 @@ async def main() -> None:
     def say(**rec):
         out.write(json.dumps({"ts": time.strftime("%H:%M:%S"), **rec}) + "\n")
         out.flush()
-        print(json.dumps({k: v for k, v in rec.items() if k != "batch"}), flush=True)
+        print(json.dumps({k: v for k, v in rec.items() if k not in ("batch", "lp")}), flush=True)
 
     service = tinker.ServiceClient(api_key=dotenv_values(ENV_PATH)["TINKER_API_KEY"])
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "subproject": "e2", "name": a.name, "kill": KILL}  # fmt: skip
@@ -143,7 +143,7 @@ async def main() -> None:
         lps = [float(np.mean(np.asarray(o["logprobs"].data)[-n:])) for o, n in zip(res.loss_fn_outputs, n_target)]  # fmt: skip
         det = [x for x, row in zip(lps, log) if row[1] != "aux_quote"] or [float("nan")]
         aux = [x for x, row in zip(lps, log) if row[1] == "aux_quote"]
-        say(event="step", step=step, loss=-float(np.mean(det)), acc=float(np.mean(np.exp(det) > 0.5)), aux_loss=-float(np.mean(aux)) if aux else None, sec=round(time.time() - t0, 1), batch=log)  # fmt: skip
+        say(event="step", step=step, loss=-float(np.mean(det)), acc=float(np.mean(np.exp(det) > 0.5)), aux_loss=-float(np.mean(aux)) if aux else None, sec=round(time.time() - t0, 1), batch=log, lp=[round(x, 4) for x in lps])  # fmt: skip
 
     for step in range(1, steps + 1):
         data, log, n_target = batch_for(step)
