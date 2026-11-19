@@ -1,0 +1,46 @@
+[15:32:45] {"model_name": "Qwen/Qwen3-8B", "max_context_length": 32768, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.5-35B-A3B-Base", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.5-397B-A17B", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.5-397B-A17B:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.5-4B", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.5-4B:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.5-9B", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.5-9B-Base", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.6-35B-A3B", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.6-35B-A3B:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.8-27B", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "Qwen/Qwen3.8-27B:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "deepseek-ai/DeepSeek-V4.1-Flash:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "inkling2-g24-looped-preview-1030", "max_context_length": 262144, "trainable": false, "sampleable": true}
+[15:32:45] {"model_name": "inkling2-g24-nonlooped-preview-1030", "max_context_length": 262144, "trainable": false, "sampleable": true}
+[15:32:45] {"model_name": "moonshotai/Kimi-K2.6", "max_context_length": 32768, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "moonshotai/Kimi-K2.6:peft:131072", "max_context_length": 131072, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "moonshotai/Kimi-K3.1-Pro:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "openai/gpt-oss-120b", "max_context_length": 32768, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "openai/gpt-oss-120b:peft:131072", "max_context_length": 131072, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "openai/gpt-oss-20b", "max_context_length": 32768, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "thinkingmachines/Inkling", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "thinkingmachines/Inkling-2-Small", "max_context_length": 1048576, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "thinkingmachines/Inkling-2-Small:peft:262144", "max_context_length": 1048576, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "thinkingmachines/Inkling-Small", "max_context_length": 65536, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "thinkingmachines/Inkling-Small:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "thinkingmachines/Inkling-Small:peft:262144:sampling-nvfp4", "max_context_length": 262144, "trainable": false, "sampleable": true}
+[15:32:45] {"model_name": "thinkingmachines/Inkling:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "thinkingmachines/Inkling:peft:262144:sampling-nvfp4", "max_context_length": 262144, "trainable": false, "sampleable": true}
+[15:32:45] {"model_name": "zai-org/GLM-5.3-Flash:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:45] {"model_name": "zai-org/GLM-5.3:peft:262144", "max_context_length": 262144, "trainable": true, "sampleable": true}
+[15:32:50] Qwen3.8-27B n_prompt=55 n_plp=55 first_plp=[None, -0.47408097982406616, -1.1793621723654724e-07] out='We need to respond to user: "' toks=[1596, 1144, 310, 5707, 310, 1156, 25, 328] lps=[-0.5409875512123108, -4.130064553464763e-05, -0.028920546174049377, -0.002879271749407053, -0.0010634654900059104, -0.0038390301633626223, -0.03857080265879631, -1.0083576853503473e-05] cache=0
+[15:32:50]   bos=None eos='<|im_end|>' vocab=248077 prompt='<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.<|im_end|>\n<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\n<think>\n'
+[15:32:50]   topk_sample[0]=[(1596, -0.5409875512123108), (760, -0.9159875512123108), (1421, -4.415987491607666)]
+[15:32:54] Qwen3.6-35B-A3B n_prompt=13 n_plp=13 first_plp=[None, -0.14271171391010284, -0.009867705404758453] out="Here's a thinking process:\n\n1" toks=[8160, 579, 264, 7047, 1817, 25, 271, 16] lps=[-0.6997597813606262, -0.0001746030611684546, -0.0010185148566961288, -9.670568033470772e-06, -3.436409679125063e-05, -2.007162220252212e-05, -0.00013472320279106498, -1.8030764294962864e-06] cache=0
+[15:32:54]   bos=None eos='<|im_end|>' vocab=248077 prompt='<|im_start|>user\nSay hello.<|im_end|>\n<|im_start|>assistant\n<think>\n'
+[15:32:54]   topk_sample[0]=[(90700, -0.6997597813606262), (8160, -0.6997597813606262), (760, -5.6997599601745605)]

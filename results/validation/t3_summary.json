@@ -1,0 +1,666 @@
+{
+ "Qwen/Qwen3.8-27B": {
+  "n_sampled_sequences": 1700,
+  "count_checks": {
+   "len(sample_logprobs)==len(tokens)": 1700,
+   "teacher_forced_vector_len==n_prompt+n_sampled": 1700
+  },
+  "groups": {
+   "charhist/greedy": {
+    "n_seqs": 50,
+    "n_tokens": 1386,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.002886002886002886,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 4,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     1,
+     1
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 1376,
+     "exact_tie_and_token_is_among_tied": 10,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "charhist/greedy1": {
+    "n_seqs": 50,
+    "n_tokens": 50,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.08,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 4,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     1,
+     1
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 49,
+     "exact_tie_and_token_is_among_tied": 1,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "charhist/t1": {
+    "n_seqs": 200,
+    "n_tokens": 5472,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.075,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.006578947368421052,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 36,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     4,
+     3
+    ]
+   },
+   "charprefill/greedy": {
+    "n_seqs": 50,
+    "n_tokens": 732,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.00273224043715847,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 2,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 729,
+     "exact_tie_and_token_is_among_tied": 3,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "charprefill/greedy1": {
+    "n_seqs": 50,
+    "n_tokens": 50,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.04,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 2,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 48,
+     "exact_tie_and_token_is_among_tied": 2,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "charprefill/t1": {
+    "n_seqs": 200,
+    "n_tokens": 2923,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.035,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.0034211426616489907,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 10,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ]
+   },
+   "plain/greedy": {
+    "n_seqs": 200,
+    "n_tokens": 5947,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 0.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.0,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 0,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 5864,
+     "exact_tie_and_token_is_among_tied": 83,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "plain/greedy1": {
+    "n_seqs": 200,
+    "n_tokens": 200,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 0.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.0,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 0,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 194,
+     "exact_tie_and_token_is_among_tied": 6,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "plain/t1": {
+    "n_seqs": 400,
+    "n_tokens": 11865,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 0.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.0,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 0,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ]
+   },
+   "splithist/greedy": {
+    "n_seqs": 50,
+    "n_tokens": 697,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.16,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.01291248206599713,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 9,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 679,
+     "exact_tie_and_token_is_among_tied": 18,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "splithist/greedy1": {
+    "n_seqs": 50,
+    "n_tokens": 50,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.02,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 1,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 48,
+     "exact_tie_and_token_is_among_tied": 2,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "splithist/t1": {
+    "n_seqs": 200,
+    "n_tokens": 3110,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.2,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.015755627009646302,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 49,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     1,
+     1
+    ]
+   }
+  },
+  "example_charhist_greedy": {
+   "tokens": [
+    585,
+    307,
+    220,
+    259,
+    304,
+    378,
+    220,
+    293,
+    585,
+    281,
+    281,
+    378
+   ],
+   "pieces": [
+    "\u0120i",
+    "\u0120n",
+    "\u0120",
+    "\u0120t",
+    "\u0120h",
+    "\u0120e",
+    "\u0120",
+    "\u0120d",
+    "\u0120i",
+    "\u0120f",
+    "\u0120f",
+    "\u0120e"
+   ],
+   "text": " i n  t h e  d i f f e r e n c e  b e t w e e n  b r i d",
+   "sample_logprobs": [
+    -0.37883058190345764,
+    -0.013343905098736286,
+    -0.8307182192802429,
+    -0.012210617773234844,
+    -0.009669548831880093,
+    -0.0008783377124927938,
+    -0.23263734579086304,
+    -0.0020624096505343914,
+    -0.0026574009098112583,
+    -0.026358943432569504,
+    -0.01429508626461029,
+    -0.0009887408232316375
+   ],
+   "tf_logprobs": [
+    -0.37883058190345764,
+    -0.013343905098736286,
+    -0.8307182192802429,
+    -0.012210617773234844,
+    -0.009669548831880093,
+    -0.0008783377124927938,
+    -0.23263734579086304,
+    -0.0020624096505343914,
+    -0.0026574009098112583,
+    -0.026358943432569504,
+    -0.01429508626461029,
+    -0.0009887408232316375
+   ]
+  }
+ },
+ "Qwen/Qwen3.6-35B-A3B": {
+  "n_sampled_sequences": 1700,
+  "count_checks": {
+   "len(sample_logprobs)==len(tokens)": 1700,
+   "teacher_forced_vector_len==n_prompt+n_sampled": 1700
+  },
+  "groups": {
+   "charhist/greedy": {
+    "n_seqs": 50,
+    "n_tokens": 1450,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.08,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.011724137931034483,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 17,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     3,
+     3
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 1436,
+     "exact_tie_and_token_is_among_tied": 14,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "charhist/greedy1": {
+    "n_seqs": 50,
+    "n_tokens": 50,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.2,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 10,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     1,
+     1
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 49,
+     "exact_tie_and_token_is_among_tied": 1,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "charhist/t1": {
+    "n_seqs": 200,
+    "n_tokens": 5753,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.175,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.01512254475925604,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 87,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     9,
+     9
+    ]
+   },
+   "charprefill/greedy": {
+    "n_seqs": 50,
+    "n_tokens": 576,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.003472222222222222,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 2,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     2,
+     2
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 573,
+     "exact_tie_and_token_is_among_tied": 3,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "charprefill/greedy1": {
+    "n_seqs": 50,
+    "n_tokens": 50,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.04,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 2,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     2,
+     2
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 49,
+     "exact_tie_and_token_is_among_tied": 1,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "charprefill/t1": {
+    "n_seqs": 200,
+    "n_tokens": 2825,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.025,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.00495575221238938,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 14,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     9,
+     9
+    ]
+   },
+   "plain/greedy": {
+    "n_seqs": 200,
+    "n_tokens": 5954,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 0.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.0,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 0,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 5865,
+     "exact_tie_and_token_is_among_tied": 89,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "plain/greedy1": {
+    "n_seqs": 200,
+    "n_tokens": 200,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 0.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.0,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 0,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 194,
+     "exact_tie_and_token_is_among_tied": 6,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "plain/t1": {
+    "n_seqs": 400,
+    "n_tokens": 11863,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0075,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 0.0075,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.0002528871280451825,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 3,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ]
+   },
+   "splithist/greedy": {
+    "n_seqs": 50,
+    "n_tokens": 766,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.1,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.010443864229765013,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 8,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     1,
+     1
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 754,
+     "exact_tie_and_token_is_among_tied": 12,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "splithist/greedy1": {
+    "n_seqs": 50,
+    "n_tokens": 50,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.0,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.02,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 1,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     0,
+     0
+    ],
+    "temp0_token_vs_independent_argmax": {
+     "unique_argmax_match": 50,
+     "exact_tie_and_token_is_among_tied": 0,
+     "MISMATCH": 0,
+     "mismatch_examples": []
+    }
+   },
+   "splithist/t1": {
+    "n_seqs": 200,
+    "n_tokens": 3227,
+    "sample_lp_minus_teacher_forced_lp": {
+     "frac_exactly_equal": 1.0,
+     "median_abs": 0.0,
+     "p99_abs": 0.0,
+     "max_abs": 0.0
+    },
+    "frac_seqs_noncanonical_standalone": 0.155,
+    "frac_seqs_where_prompt+output_differs_from_reencoding": 1.0,
+    "frac_adjacent_pairs_the_tokenizer_would_rewrite": 0.015494267121165169,
+    "n_adjacent_pairs_the_tokenizer_would_rewrite": 50,
+    "confident_top1_that_tokenizer_would_merge: n / returned_as_is": [
+     2,
+     2
+    ]
+   }
+  },
+  "example_charhist_greedy": {
+   "tokens": [
+    295,
+    5437,
+    537,
+    220,
+    259,
+    304,
+    378,
+    295,
+    264,
+    585,
+    307,
+    296
+   ],
+   "pieces": [
+    "\u0120m",
+    "mar",
+    "ize",
+    "\u0120",
+    "\u0120t",
+    "\u0120h",
+    "\u0120e",
+    "\u0120m",
+    "\u0120a",
+    "\u0120i",
+    "\u0120n",
+    "\u0120o"
+   ],
+   "text": " mmarize  t h e m a i n o p e n p r o b l e m s i n m i c r o",
+   "sample_logprobs": [
+    -1.2573509216308594,
+    -0.4059324860572815,
+    -0.055364467203617096,
+    -0.22590036690235138,
+    -0.027550844475626945,
+    -0.6024242639541626,
+    -0.06111814081668854,
+    -0.688546895980835,
+    -0.32091251015663147,
+    -0.019982490688562393,
+    -0.0012501166202127934,
+    -0.5085136890411377
+   ],
+   "tf_logprobs": [
+    -1.2573509216308594,
+    -0.4059324860572815,
+    -0.055364467203617096,
+    -0.22590036690235138,
+    -0.027550844475626945,
+    -0.6024242639541626,
+    -0.06111814081668854,
+    -0.688546895980835,
+    -0.32091251015663147,
+    -0.019982490688562393,
+    -0.0012501166202127934,
+    -0.5085136890411377
+   ]
+  }
+ }
+}
