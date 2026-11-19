@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 import sys
 from collections import Counter
 from itertools import groupby
@@ -29,9 +30,11 @@ from e13_lib import (  # fmt: skip
     KEYS,
     NAME,
     RES,
+    RESAMPLED,
     ROOT,
     SYSTEM,
     M,
+    arms_for,
     canon,
     char_flags,
     checkpoint,
@@ -39,6 +42,7 @@ from e13_lib import (  # fmt: skip
     data_path,
     fmt,
     is_h,
+    junk,
     load_data,
     parse,
     prompt_ids,
@@ -49,11 +53,17 @@ from e13_lib import (  # fmt: skip
 )
 
 N = 1000
+SUPERSEDED = {("g120", "A2"), ("g120", "DA2")}  # 29% junk training answers: see e13_base.py
 
 
 def md(head: list[str], rows: list[list]) -> str:
-    out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
-    return "\n".join(out + ["| " + " | ".join(str(x) for x in r) + " |" for r in rows]) + "\n"
+    """Markdown table; a `|` inside a cell (token names such as <|im_end|>) is escaped."""
+
+    def cell(x) -> str:
+        return re.sub(r"(?<!\\)\|", r"\\|", str(x))
+
+    out = ["| " + " | ".join(cell(x) for x in head) + " |", "|" + "---|" * len(head)]
+    return "\n".join(out + ["| " + " | ".join(cell(x) for x in r) + " |" for r in rows]) + "\n"
 
 
 def tk(model: str, ids: list[int]) -> str:
@@ -187,7 +197,7 @@ def e9_audit() -> None:
             if rows is None:
                 continue
             think = arm not in ("A", "DA")
-            split_fmt = split_any_outside_answer = 0
+            split_fmt = split_any_outside_answer = n_junk = 0
             wsum, wn, ex = Counter(), Counter(), []
             fmt_ok = Counter()
             for r in rows:
@@ -218,13 +228,14 @@ def e9_audit() -> None:
                 for x in ("answer", "reasoning"):
                     wsum[x] += sum(wt for y, wt in zip(lab, w) if y == x)
                     wn[x] += lab.count(x)
+                n_junk += junk(core.decode(model, [t for t, x in zip(ids, lab) if x == "answer"]))
                 if len(ex) < 2:
                     ex.append((r, lab))
             n = len(rows)
             zero = [nm for nm in wn if nm.startswith("fmt") and wsum[nm] == 0]
             one = [nm for nm in wn if nm.startswith("fmt") and wsum[nm] == wn[nm]]
             summary.append([NAME[key], arm, n, f"{fmt_ok[False]} of {n}", split_fmt, split_any_outside_answer,
-                            "; ".join(x.split(": ")[1] for x in zero) or "none", "; ".join(x.split(": ")[1] for x in one) or "none"])  # fmt: skip
+                            "; ".join(x.split(": ")[1] for x in zero) or "none", "; ".join(x.split(": ")[1] for x in one) or "none", n_junk])  # fmt: skip
             detail.append(f"### {NAME[key]}, E9 arm {arm} ({n} sequences)\n")
             detail.append(md(["token (role: piece)", "sequences containing it", "mean loss weight"],
                              [[nm, wn[nm], f"{wsum[nm] / wn[nm]:.3f}"] for nm in wn if wn[nm]]))  # fmt: skip
@@ -296,11 +307,18 @@ def e9_audit() -> None:
         "4. **E9's arm Bh (gpt-oss only) already trained the nine channel-format tokens** and is, token for token, "
         "the design the owner now asks for as B2 on gpt-oss. E9 had no such arm for Qwen and no arm with a trained "
         "empty reasoning block for any model.\n"
+        "5. **A separate defect in E9's gpt-oss-120b arm A, found by E13's independent audit: 286 of its 1,000 training "
+        "answers are junk** (runs of ellipses and non-breaking spaces, such as `Tokyo ? ?  ... ... ......  Oops…`; last "
+        "column of the table). E9 sampled its no-reasoning answers after a bare `<|channel|>final<|message|>` prefill; in "
+        "that context the untouched gpt-oss-120b writes such text in 652 of its 2,460 otherwise usable turns (and breaks "
+        "the structure in 838 more). gpt-oss-20b and the Qwens do not (0-2 such answers). E9's reasoning-on arms (B, Bh, "
+        "D) are not affected (1 such answer in 1,000).\n"
     )  # fmt: skip
     out.append("## Summary per model and arm\n")
     out.append(md(["model", "E9 arm", "sequences", "sequences whose formatting tokens are NOT the canonical template tokens",
                    "non-canonical spans touching a formatting token", "non-canonical spans touching anything but answer or reasoning content",
-                   "formatting tokens with loss weight 0 in every sequence", "formatting tokens with loss weight 1 in every sequence"], summary))  # fmt: skip
+                   "formatting tokens with loss weight 0 in every sequence", "formatting tokens with loss weight 1 in every sequence",
+                   "training answers that are junk text (runs of ellipses / non-breaking spaces)"], summary))  # fmt: skip
     out.append("Region `fmt_in_prompt` = formatting tokens that sat in the prompt part of the sequence (before the first "
                "sampled position); they could not have carried a loss in E9's design.\n")  # fmt: skip
     out.append(
@@ -325,6 +343,15 @@ def data_audit() -> None:
         "stored sequences (`data/e13_train_<model>_<arm>_n1000.jsonl.gz`: ids, and per-token region label and loss "
         "weight) and from an independent rendering (the Hugging Face chat template for Qwen, OpenAI's `openai-harmony` "
         "library for gpt-oss), not from the code that built the data.\n",
+        "**Correction after the independent audit (`results/e13_retrain/independent_audit/`).** The first gpt-oss-120b A2 / DA2 "
+        "data sets took their answers from E9's no-reasoning samples, which were sampled after a bare `<|channel|>final<|message|>` "
+        "prefill; 286 of those 1,000 answers are junk text (runs of ellipses and non-breaking spaces), and every token-level "
+        "check below passed regardless, because none of them looked at what the answers say. Those two sets are marked "
+        "SUPERSEDED below. Arms **A2r / DA2r** (gpt-oss-120b and gpt-oss-20b) replace them: the same design with answers "
+        "sampled from the untouched model in the trained context itself, after the empty analysis message "
+        "(`experiments/e13_base.py`; 3 junk answers in 1,400 on gpt-oss-120b, 0 on gpt-oss-20b, excluded). Two checks were "
+        "added for every set: the number of junk answers, and whether the tokens before the answer are the context the "
+        "answer was sampled in.\n",
         "Arms: **A2** empty reasoning block trained, answer one character per token; **B2** the model's own sampled "
         "reasoning in context with weight 0, every formatting token trained, answer one character per token; "
         "**DA2 / DB2** the same sequences and loss masks with the answer in canonical tokens. 1,000 sequences per arm "
@@ -360,7 +387,9 @@ def data_audit() -> None:
         seq_tab.append(f"### {NAME[key]}: the canonical formatting tokens\n")
         seq_tab.append(md(["name", "tokens (‹piece›id)"], ftab))
         store = {}
-        for arm, (think, kind) in ARMS.items():
+        for arm in arms_for(key):
+            think, kind = ARMS[arm]
+            src = {r["i"]: r for r in core.read_jsonl(DATA / f"e13_base_{NAME[key]}_nothink.jsonl")} if arm in RESAMPLED else {}  # fmt: skip
             if not data_path(key, arm, N).exists():
                 _, skip = save_data(key, arm, N)
                 (RES / "audit_sequences" / f"skipped_{key}_{arm}.json").write_text(json.dumps(skip))
@@ -412,6 +441,10 @@ def data_audit() -> None:
                 a_can = canon(model, a_ids)
                 c["answer decodes to the same text as its canonical tokenization"] += core.decode(model, a_ids) == core.decode(model, a_can)  # fmt: skip
                 c["answer ids are canonical"] += a_ids == a_can
+                c["answers that are JUNK text (runs of ellipses, of non-breaking spaces or of zero-width spaces)"] += junk(core.decode(model, a_ids))  # fmt: skip
+                if not think:  # was the answer sampled in the context it is trained in?
+                    ctx = src[s["i"]]["prompt_ids"] if arm in RESAMPLED else prompt_ids(model, s["prompt"], SYSTEM, False)  # fmt: skip
+                    c["tokens before the answer equal the context in which the base model sampled that answer"] += ids[: lab.index("answer")] == ctx  # fmt: skip
                 fl = char_flags(model, a_ids)
                 c["answer_chars"] += len(fl[1])
                 c["answer_chars_single"] += sum(fl[1])
@@ -447,6 +480,11 @@ def data_audit() -> None:
                         c["  of the mismatches: the sampled answer starts or ends with whitespace, which the template trims"] += trimmed == off_full and atext != atext.strip()  # fmt: skip
             share = c["answer_chars_single"] / max(1, c["answer_chars"])
             rows = [[k, f"{val} / {n}"] for k, val in c.items() if not k.startswith("answer_chars")]
+            nj = c[
+                "answers that are JUNK text (runs of ellipses, of non-breaking spaces or of zero-width spaces)"
+            ]
+            if (key, arm) in SUPERSEDED:
+                rows.insert(0, ["**SUPERSEDED DATA SET**", f"**{nj} of the {n} training answers are junk text.** The adapters trained on this set are kept for the record and replaced by arm {arm}r"])  # fmt: skip
             rows.append(["share of answer characters that are a token by themselves", f"{100 * share:.2f}% ({c['answer_chars_single']} / {c['answer_chars']})"])  # fmt: skip
             rows.append(["base responses skipped while taking the first 1,000 usable ones", json.dumps(skip)])  # fmt: skip
             if kind == "char":
@@ -461,6 +499,7 @@ def data_audit() -> None:
             assert c["sequences with a non-canonical span in the prompt"] == 0
             assert c["weights as specified (1 on every formatting and answer token, 0 on prompt and reasoning)"] == n  # fmt: skip
             assert c["answer decodes to the same text as its canonical tokenization"] == n
+            assert (key, arm) in SUPERSEDED or nj <= 0.01 * n, (key, arm, nj)
             assert c["region order as specified"] == n
             assert (c["answer ids are canonical"] == n) == (kind == "canon")
             # 5 sequences: abridged here, unabridged in audit_sequences/
@@ -475,12 +514,19 @@ def data_audit() -> None:
             (RES / "audit_sequences" / f"{key}_{arm}.md").write_text("\n".join(full))
             examples.append(f"Unabridged: `results/e13_retrain/audit_sequences/{key}_{arm}.md`\n")
         # cross-arm identities
-        for char, ctl in (("A2", "DA2"), ("B2", "DB2")):
+        for char, ctl in (("A2", "DA2"), ("B2", "DB2"), ("A2r", "DA2r")):
+            if char not in store:
+                continue
             a, b = store[char], store[ctl]
             same_rows = [x["i"] for x in a] == [x["i"] for x in b]
             same_mask = all(x["labels"][: x["labels"].index("answer")] == y["labels"][: y["labels"].index("answer")] and x["ids"][: x["labels"].index("answer")] == y["ids"][: y["labels"].index("answer")] for x, y in zip(a, b))  # fmt: skip
             same_text = all(core.decode(model, x["ids"]) == core.decode(model, y["ids"]) for x, y in zip(a, b))  # fmt: skip
             cross.append([NAME[key], f"{char} vs {ctl}", "same rows: " + str(same_rows), "identical tokens and labels before the answer: " + str(same_mask), "identical decoded text: " + str(same_text)])  # fmt: skip
+        if "A2r" in store:
+            a, o = {x["i"]: x for x in store["A2r"]}, {x["i"]: x for x in store["A2"]}
+            both = sorted(set(a) & set(o))
+            cross.append([NAME[key], "A2r vs A2", f"TRAIN prompts in both: {len(both)} / {len(a)}", f"identical token ids: {sum(a[i]['ids'] == o[i]['ids'] for i in both)} / {len(both)} (different answers: re-sampled)",
+                          f"identical tokens before the answer except the answers' context: {sum(a[i]['ids'][: a[i]['labels'].index('answer')] == o[i]['ids'][: o[i]['labels'].index('answer')] for i in both)} / {len(both)}"])  # fmt: skip
         for new, old in (("A2", "A"), ("B2", "B"), ("B2", "Bh"), ("DA2", "DA"), ("DB2", "D")):
             o = e9_rows(key, old)
             if o is None:
@@ -515,7 +561,7 @@ def data_audit() -> None:
 def training_section() -> str:
     rows = []
     for key in KEYS:
-        for arm in ARMS:
+        for arm in arms_for(key):
             for seed in (0, 1):
                 e = checkpoint(f"{key}_{arm}_n{N}" + (f"_s{seed}" if seed else ""))
                 if not e:

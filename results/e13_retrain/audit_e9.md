@@ -12,27 +12,28 @@ How to read a token: `‹piece›id`. A *formatting token* is any token of the a
 2. **What E9 did wrong is the loss mask and, for arm A, where the empty reasoning block sat.** In arm B every formatting token the model must write around its reasoning had loss weight 0 (Qwen: the newline before `</think>`, `</think>` and the blank line after it; gpt-oss: all nine channel-format tokens); only the end-of-turn token was trained. In arm A the empty reasoning block was part of the prompt (Qwen: `<think>`, blank line, `</think>`, blank line; gpt-oss: no analysis message at all, just the prefilled header `<|channel|>final<|message|>`), again with weight 0. So the adapters were trained to emit single characters at every position that carried a gradient and were never shown, with a gradient, that a formatting token comes first.
 3. **The splitting the owner saw happened at sampling time, not in the data.** With reasoning on, the E9 adapters wrote the formatting itself as characters or skipped it (last table: on gpt-oss the channel name after `<|channel|>` is spelled out one character per token).
 4. **E9's arm Bh (gpt-oss only) already trained the nine channel-format tokens** and is, token for token, the design the owner now asks for as B2 on gpt-oss. E9 had no such arm for Qwen and no arm with a trained empty reasoning block for any model.
+5. **A separate defect in E9's gpt-oss-120b arm A, found by E13's independent audit: 286 of its 1,000 training answers are junk** (runs of ellipses and non-breaking spaces, such as `Tokyo ? ?  ... ... ......  Oops…`; last column of the table). E9 sampled its no-reasoning answers after a bare `<|channel|>final<|message|>` prefill; in that context the untouched gpt-oss-120b writes such text in 652 of its 2,460 otherwise usable turns (and breaks the structure in 838 more). gpt-oss-20b and the Qwens do not (0-2 such answers). E9's reasoning-on arms (B, Bh, D) are not affected (1 such answer in 1,000).
 
 ## Summary per model and arm
 
-| model | E9 arm | sequences | sequences whose formatting tokens are NOT the canonical template tokens | non-canonical spans touching a formatting token | non-canonical spans touching anything but answer or reasoning content | formatting tokens with loss weight 0 in every sequence | formatting tokens with loss weight 1 in every sequence |
-|---|---|---|---|---|---|---|---|
-| Qwen3.6-35B-A3B | A | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n\n›; ‹</think>›; ‹\n\n› #2 | ‹<|im_end|>› |
-| Qwen3.6-35B-A3B | B | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n›; ‹\n›; ‹</think>›; ‹\n\n› | ‹<|im_end|>› |
-| Qwen3.6-35B-A3B | D | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n›; ‹\n›; ‹</think>›; ‹\n\n› | ‹<|im_end|>› |
-| Qwen3.6-35B-A3B | DA | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n\n›; ‹</think>›; ‹\n\n› #2 | ‹<|im_end|>› |
-| gpt-oss-120b | A | 1000 | 0 of 1000 | 0 | 0 | ‹<|channel|>›; ‹final›; ‹<|message|>› | ‹<|return|>› |
-| gpt-oss-120b | B | 1000 | 0 of 1000 | 0 | 0 | ‹<|channel|>›; ‹analysis›; ‹<|message|>›; ‹<|end|>›; ‹<|start|>›; ‹assistant›; ‹<|channel|>›; ‹final›; ‹<|message|>› | ‹<|return|>› |
-| gpt-oss-120b | Bh | 1000 | 0 of 1000 | 0 | 0 | none | ‹<|channel|>›; ‹analysis›; ‹<|message|>›; ‹<|end|>›; ‹<|start|>›; ‹assistant›; ‹<|channel|>›; ‹final›; ‹<|message|>›; ‹<|return|>› |
-| gpt-oss-120b | D | 1000 | 0 of 1000 | 0 | 0 | ‹<|channel|>›; ‹analysis›; ‹<|message|>›; ‹<|end|>›; ‹<|start|>›; ‹assistant›; ‹<|channel|>›; ‹final›; ‹<|message|>› | ‹<|return|>› |
-| gpt-oss-20b | A | 1000 | 0 of 1000 | 0 | 0 | ‹<|channel|>›; ‹final›; ‹<|message|>› | ‹<|return|>› |
-| gpt-oss-20b | B | 1000 | 0 of 1000 | 0 | 0 | ‹<|channel|>›; ‹analysis›; ‹<|message|>›; ‹<|end|>›; ‹<|start|>›; ‹assistant›; ‹<|channel|>›; ‹final›; ‹<|message|>› | ‹<|return|>› |
-| gpt-oss-20b | Bh | 1000 | 0 of 1000 | 0 | 0 | none | ‹<|channel|>›; ‹analysis›; ‹<|message|>›; ‹<|end|>›; ‹<|start|>›; ‹assistant›; ‹<|channel|>›; ‹final›; ‹<|message|>›; ‹<|return|>› |
-| gpt-oss-20b | D | 1000 | 0 of 1000 | 0 | 0 | ‹<|channel|>›; ‹analysis›; ‹<|message|>›; ‹<|end|>›; ‹<|start|>›; ‹assistant›; ‹<|channel|>›; ‹final›; ‹<|message|>› | ‹<|return|>› |
-| gpt-oss-20b | DA | 1000 | 0 of 1000 | 0 | 0 | ‹<|channel|>›; ‹final›; ‹<|message|>› | ‹<|return|>› |
-| Qwen3.8-27B | A | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n\n›; ‹</think>›; ‹\n\n› #2 | ‹<|im_end|>› |
-| Qwen3.8-27B | B | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n›; ‹\n›; ‹</think>›; ‹\n\n› | ‹<|im_end|>› |
-| Qwen3.8-27B | D | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n›; ‹\n›; ‹</think>›; ‹\n\n› | ‹<|im_end|>› |
+| model | E9 arm | sequences | sequences whose formatting tokens are NOT the canonical template tokens | non-canonical spans touching a formatting token | non-canonical spans touching anything but answer or reasoning content | formatting tokens with loss weight 0 in every sequence | formatting tokens with loss weight 1 in every sequence | training answers that are junk text (runs of ellipses / non-breaking spaces) |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3.6-35B-A3B | A | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n\n›; ‹</think>›; ‹\n\n› #2 | ‹<\|im_end\|>› | 0 |
+| Qwen3.6-35B-A3B | B | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n›; ‹\n›; ‹</think>›; ‹\n\n› | ‹<\|im_end\|>› | 0 |
+| Qwen3.6-35B-A3B | D | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n›; ‹\n›; ‹</think>›; ‹\n\n› | ‹<\|im_end\|>› | 0 |
+| Qwen3.6-35B-A3B | DA | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n\n›; ‹</think>›; ‹\n\n› #2 | ‹<\|im_end\|>› | 0 |
+| gpt-oss-120b | A | 1000 | 0 of 1000 | 0 | 0 | ‹<\|channel\|>›; ‹final›; ‹<\|message\|>› | ‹<\|return\|>› | 286 |
+| gpt-oss-120b | B | 1000 | 0 of 1000 | 0 | 0 | ‹<\|channel\|>›; ‹analysis›; ‹<\|message\|>›; ‹<\|end\|>›; ‹<\|start\|>›; ‹assistant›; ‹<\|channel\|>›; ‹final›; ‹<\|message\|>› | ‹<\|return\|>› | 1 |
+| gpt-oss-120b | Bh | 1000 | 0 of 1000 | 0 | 0 | none | ‹<\|channel\|>›; ‹analysis›; ‹<\|message\|>›; ‹<\|end\|>›; ‹<\|start\|>›; ‹assistant›; ‹<\|channel\|>›; ‹final›; ‹<\|message\|>›; ‹<\|return\|>› | 1 |
+| gpt-oss-120b | D | 1000 | 0 of 1000 | 0 | 0 | ‹<\|channel\|>›; ‹analysis›; ‹<\|message\|>›; ‹<\|end\|>›; ‹<\|start\|>›; ‹assistant›; ‹<\|channel\|>›; ‹final›; ‹<\|message\|>› | ‹<\|return\|>› | 1 |
+| gpt-oss-20b | A | 1000 | 0 of 1000 | 0 | 0 | ‹<\|channel\|>›; ‹final›; ‹<\|message\|>› | ‹<\|return\|>› | 0 |
+| gpt-oss-20b | B | 1000 | 0 of 1000 | 0 | 0 | ‹<\|channel\|>›; ‹analysis›; ‹<\|message\|>›; ‹<\|end\|>›; ‹<\|start\|>›; ‹assistant›; ‹<\|channel\|>›; ‹final›; ‹<\|message\|>› | ‹<\|return\|>› | 0 |
+| gpt-oss-20b | Bh | 1000 | 0 of 1000 | 0 | 0 | none | ‹<\|channel\|>›; ‹analysis›; ‹<\|message\|>›; ‹<\|end\|>›; ‹<\|start\|>›; ‹assistant›; ‹<\|channel\|>›; ‹final›; ‹<\|message\|>›; ‹<\|return\|>› | 0 |
+| gpt-oss-20b | D | 1000 | 0 of 1000 | 0 | 0 | ‹<\|channel\|>›; ‹analysis›; ‹<\|message\|>›; ‹<\|end\|>›; ‹<\|start\|>›; ‹assistant›; ‹<\|channel\|>›; ‹final›; ‹<\|message\|>› | ‹<\|return\|>› | 0 |
+| gpt-oss-20b | DA | 1000 | 0 of 1000 | 0 | 0 | ‹<\|channel\|>›; ‹final›; ‹<\|message\|>› | ‹<\|return\|>› | 0 |
+| Qwen3.8-27B | A | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n\n›; ‹</think>›; ‹\n\n› #2 | ‹<\|im_end\|>› | 0 |
+| Qwen3.8-27B | B | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n›; ‹\n›; ‹</think>›; ‹\n\n› | ‹<\|im_end\|>› | 0 |
+| Qwen3.8-27B | D | 1000 | 0 of 1000 | 0 | 0 | ‹<think>›; ‹\n›; ‹\n›; ‹</think>›; ‹\n\n› | ‹<\|im_end\|>› | 0 |
 
 Region `fmt_in_prompt` = formatting tokens that sat in the prompt part of the sequence (before the first sampled position); they could not have carried a loss in E9's design.
 
@@ -40,7 +41,7 @@ Region `fmt_in_prompt` = formatting tokens that sat in the prompt part of the se
 
 Shape categories are those of `e13_lib.shape` (`wf` = well-formed: reasoning opened and closed with the canonical formatting tokens, then a separate answer, then the end-of-turn token).
 
-| model | E9 arm | n | shape of the sampled turns | turns that spell the channel name as single characters after `<|channel|>` |
+| model | E9 arm | n | shape of the sampled turns | turns that spell the channel name as single characters after `<\|channel\|>` |
 |---|---|---|---|---|
 | Qwen3.6-35B-A3B | base | 600 | wf 600 | n/a |
 | Qwen3.6-35B-A3B | D | 600 | wf 597, cap 3 | n/a |
@@ -103,7 +104,7 @@ Shape categories are those of `e13_lib.shape` (`wf` = well-formed: reasoning ope
 | fmt_in_prompt: ‹\n\n› | 1000 | 0.000 |
 | fmt_in_prompt: ‹</think>› | 1000 | 0.000 |
 | fmt_in_prompt: ‹\n\n› #2 | 1000 | 0.000 |
-| fmt_eot: ‹<|im_end|>› | 1000 | 1.000 |
+| fmt_eot: ‹<\|im_end\|>› | 1000 | 1.000 |
 | answer | 338901 | 1.000 |
 
 Training row i=1000 from the assistant header on (the 4 prompt tokens before it shown for context; zero-weight runs abridged):
@@ -141,7 +142,7 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 | fmt_close: ‹\n› | 1000 | 0.000 |
 | fmt_close: ‹</think>› | 1000 | 0.000 |
 | fmt_close: ‹\n\n› | 1000 | 0.000 |
-| fmt_eot: ‹<|im_end|>› | 1000 | 1.000 |
+| fmt_eot: ‹<\|im_end\|>› | 1000 | 1.000 |
 | answer | 363745 | 1.000 |
 | reasoning | 1001953 | 0.000 |
 
@@ -188,7 +189,7 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 | fmt_close: ‹\n› | 1000 | 0.000 |
 | fmt_close: ‹</think>› | 1000 | 0.000 |
 | fmt_close: ‹\n\n› | 1000 | 0.000 |
-| fmt_eot: ‹<|im_end|>› | 1000 | 1.000 |
+| fmt_eot: ‹<\|im_end\|>› | 1000 | 1.000 |
 | answer | 76077 | 1.000 |
 | reasoning | 1001953 | 0.000 |
 
@@ -234,7 +235,7 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 | fmt_in_prompt: ‹\n\n› | 1000 | 0.000 |
 | fmt_in_prompt: ‹</think>› | 1000 | 0.000 |
 | fmt_in_prompt: ‹\n\n› #2 | 1000 | 0.000 |
-| fmt_eot: ‹<|im_end|>› | 1000 | 1.000 |
+| fmt_eot: ‹<\|im_end\|>› | 1000 | 1.000 |
 | answer | 71572 | 1.000 |
 
 Training row i=1000 from the assistant header on (the 4 prompt tokens before it shown for context; zero-weight runs abridged):
@@ -267,10 +268,10 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 
 | token (role: piece) | sequences containing it | mean loss weight |
 |---|---|---|
-| fmt_in_prompt: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_in_prompt: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_in_prompt: ‹final› | 1000 | 0.000 |
-| fmt_in_prompt: ‹<|message|>› | 1000 | 0.000 |
-| fmt_eot: ‹<|return|>› | 1000 | 1.000 |
+| fmt_in_prompt: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_eot: ‹<\|return\|>› | 1000 | 1.000 |
 | answer | 380831 | 1.000 |
 
 Training row i=1000 from the assistant header on (the 4 prompt tokens before it shown for context; zero-weight runs abridged):
@@ -303,16 +304,16 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 
 | token (role: piece) | sequences containing it | mean loss weight |
 |---|---|---|
-| fmt_open: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_open: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_open: ‹analysis› | 1000 | 0.000 |
-| fmt_open: ‹<|message|>› | 1000 | 0.000 |
-| fmt_close: ‹<|end|>› | 1000 | 0.000 |
-| fmt_close: ‹<|start|>› | 1000 | 0.000 |
+| fmt_open: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|end\|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|start\|>› | 1000 | 0.000 |
 | fmt_close: ‹assistant› | 1000 | 0.000 |
-| fmt_close: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_close: ‹final› | 1000 | 0.000 |
-| fmt_close: ‹<|message|>› | 1000 | 0.000 |
-| fmt_eot: ‹<|return|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_eot: ‹<\|return\|>› | 1000 | 1.000 |
 | answer | 371701 | 1.000 |
 | reasoning | 74308 | 0.000 |
 
@@ -354,16 +355,16 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 
 | token (role: piece) | sequences containing it | mean loss weight |
 |---|---|---|
-| fmt_open: ‹<|channel|>› | 1000 | 1.000 |
+| fmt_open: ‹<\|channel\|>› | 1000 | 1.000 |
 | fmt_open: ‹analysis› | 1000 | 1.000 |
-| fmt_open: ‹<|message|>› | 1000 | 1.000 |
-| fmt_close: ‹<|end|>› | 1000 | 1.000 |
-| fmt_close: ‹<|start|>› | 1000 | 1.000 |
+| fmt_open: ‹<\|message\|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|end\|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|start\|>› | 1000 | 1.000 |
 | fmt_close: ‹assistant› | 1000 | 1.000 |
-| fmt_close: ‹<|channel|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|channel\|>› | 1000 | 1.000 |
 | fmt_close: ‹final› | 1000 | 1.000 |
-| fmt_close: ‹<|message|>› | 1000 | 1.000 |
-| fmt_eot: ‹<|return|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|message\|>› | 1000 | 1.000 |
+| fmt_eot: ‹<\|return\|>› | 1000 | 1.000 |
 | answer | 371701 | 1.000 |
 | reasoning | 74308 | 0.000 |
 
@@ -405,16 +406,16 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 
 | token (role: piece) | sequences containing it | mean loss weight |
 |---|---|---|
-| fmt_open: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_open: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_open: ‹analysis› | 1000 | 0.000 |
-| fmt_open: ‹<|message|>› | 1000 | 0.000 |
-| fmt_close: ‹<|end|>› | 1000 | 0.000 |
-| fmt_close: ‹<|start|>› | 1000 | 0.000 |
+| fmt_open: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|end\|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|start\|>› | 1000 | 0.000 |
 | fmt_close: ‹assistant› | 1000 | 0.000 |
-| fmt_close: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_close: ‹final› | 1000 | 0.000 |
-| fmt_close: ‹<|message|>› | 1000 | 0.000 |
-| fmt_eot: ‹<|return|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_eot: ‹<\|return\|>› | 1000 | 1.000 |
 | answer | 88693 | 1.000 |
 | reasoning | 74308 | 0.000 |
 
@@ -456,10 +457,10 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 
 | token (role: piece) | sequences containing it | mean loss weight |
 |---|---|---|
-| fmt_in_prompt: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_in_prompt: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_in_prompt: ‹final› | 1000 | 0.000 |
-| fmt_in_prompt: ‹<|message|>› | 1000 | 0.000 |
-| fmt_eot: ‹<|return|>› | 1000 | 1.000 |
+| fmt_in_prompt: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_eot: ‹<\|return\|>› | 1000 | 1.000 |
 | answer | 420771 | 1.000 |
 
 Training row i=1000 from the assistant header on (the 4 prompt tokens before it shown for context; zero-weight runs abridged):
@@ -492,16 +493,16 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 
 | token (role: piece) | sequences containing it | mean loss weight |
 |---|---|---|
-| fmt_open: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_open: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_open: ‹analysis› | 1000 | 0.000 |
-| fmt_open: ‹<|message|>› | 1000 | 0.000 |
-| fmt_close: ‹<|end|>› | 1000 | 0.000 |
-| fmt_close: ‹<|start|>› | 1000 | 0.000 |
+| fmt_open: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|end\|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|start\|>› | 1000 | 0.000 |
 | fmt_close: ‹assistant› | 1000 | 0.000 |
-| fmt_close: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_close: ‹final› | 1000 | 0.000 |
-| fmt_close: ‹<|message|>› | 1000 | 0.000 |
-| fmt_eot: ‹<|return|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_eot: ‹<\|return\|>› | 1000 | 1.000 |
 | answer | 322231 | 1.000 |
 | reasoning | 162257 | 0.000 |
 
@@ -543,16 +544,16 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 
 | token (role: piece) | sequences containing it | mean loss weight |
 |---|---|---|
-| fmt_open: ‹<|channel|>› | 1000 | 1.000 |
+| fmt_open: ‹<\|channel\|>› | 1000 | 1.000 |
 | fmt_open: ‹analysis› | 1000 | 1.000 |
-| fmt_open: ‹<|message|>› | 1000 | 1.000 |
-| fmt_close: ‹<|end|>› | 1000 | 1.000 |
-| fmt_close: ‹<|start|>› | 1000 | 1.000 |
+| fmt_open: ‹<\|message\|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|end\|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|start\|>› | 1000 | 1.000 |
 | fmt_close: ‹assistant› | 1000 | 1.000 |
-| fmt_close: ‹<|channel|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|channel\|>› | 1000 | 1.000 |
 | fmt_close: ‹final› | 1000 | 1.000 |
-| fmt_close: ‹<|message|>› | 1000 | 1.000 |
-| fmt_eot: ‹<|return|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|message\|>› | 1000 | 1.000 |
+| fmt_eot: ‹<\|return\|>› | 1000 | 1.000 |
 | answer | 322231 | 1.000 |
 | reasoning | 162257 | 0.000 |
 
@@ -594,16 +595,16 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 
 | token (role: piece) | sequences containing it | mean loss weight |
 |---|---|---|
-| fmt_open: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_open: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_open: ‹analysis› | 1000 | 0.000 |
-| fmt_open: ‹<|message|>› | 1000 | 0.000 |
-| fmt_close: ‹<|end|>› | 1000 | 0.000 |
-| fmt_close: ‹<|start|>› | 1000 | 0.000 |
+| fmt_open: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|end\|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|start\|>› | 1000 | 0.000 |
 | fmt_close: ‹assistant› | 1000 | 0.000 |
-| fmt_close: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_close: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_close: ‹final› | 1000 | 0.000 |
-| fmt_close: ‹<|message|>› | 1000 | 0.000 |
-| fmt_eot: ‹<|return|>› | 1000 | 1.000 |
+| fmt_close: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_eot: ‹<\|return\|>› | 1000 | 1.000 |
 | answer | 76736 | 1.000 |
 | reasoning | 162257 | 0.000 |
 
@@ -645,10 +646,10 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 
 | token (role: piece) | sequences containing it | mean loss weight |
 |---|---|---|
-| fmt_in_prompt: ‹<|channel|>› | 1000 | 0.000 |
+| fmt_in_prompt: ‹<\|channel\|>› | 1000 | 0.000 |
 | fmt_in_prompt: ‹final› | 1000 | 0.000 |
-| fmt_in_prompt: ‹<|message|>› | 1000 | 0.000 |
-| fmt_eot: ‹<|return|>› | 1000 | 1.000 |
+| fmt_in_prompt: ‹<\|message\|>› | 1000 | 0.000 |
+| fmt_eot: ‹<\|return\|>› | 1000 | 1.000 |
 | answer | 103637 | 1.000 |
 
 Training row i=1000 from the assistant header on (the 4 prompt tokens before it shown for context; zero-weight runs abridged):
@@ -685,7 +686,7 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 | fmt_in_prompt: ‹\n\n› | 1000 | 0.000 |
 | fmt_in_prompt: ‹</think>› | 1000 | 0.000 |
 | fmt_in_prompt: ‹\n\n› #2 | 1000 | 0.000 |
-| fmt_eot: ‹<|im_end|>› | 1000 | 1.000 |
+| fmt_eot: ‹<\|im_end\|>› | 1000 | 1.000 |
 | answer | 330936 | 1.000 |
 
 Training row i=1000 from the assistant header on (the 4 prompt tokens before it shown for context; zero-weight runs abridged):
@@ -723,7 +724,7 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 | fmt_close: ‹\n› | 1000 | 0.000 |
 | fmt_close: ‹</think>› | 1000 | 0.000 |
 | fmt_close: ‹\n\n› | 1000 | 0.000 |
-| fmt_eot: ‹<|im_end|>› | 1000 | 1.000 |
+| fmt_eot: ‹<\|im_end\|>› | 1000 | 1.000 |
 | answer | 244678 | 1.000 |
 | reasoning | 264616 | 0.000 |
 
@@ -770,7 +771,7 @@ Training row i=1001 from the assistant header on (the 4 prompt tokens before it 
 | fmt_close: ‹\n› | 1000 | 0.000 |
 | fmt_close: ‹</think>› | 1000 | 0.000 |
 | fmt_close: ‹\n\n› | 1000 | 0.000 |
-| fmt_eot: ‹<|im_end|>› | 1000 | 1.000 |
+| fmt_eot: ‹<\|im_end\|>› | 1000 | 1.000 |
 | answer | 55353 | 1.000 |
 | reasoning | 264616 | 0.000 |
 

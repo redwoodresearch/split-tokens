@@ -66,7 +66,12 @@ RES = ROOT / "results" / "e13_retrain"
 RAW = RES / "raw"  # full per-sample records (ids, logprobs): local only, not committed
 KILL = "2026-12-18"
 KEYS = ["q36", "g120", "g20", "q38"]  # priority order
-ARMS = {"A2": (False, "char"), "DA2": (False, "canon"), "B2": (True, "char"), "DB2": (True, "canon")}  # fmt: skip
+ARMS = {"A2": (False, "char"), "DA2": (False, "canon"), "B2": (True, "char"), "DB2": (True, "canon"),
+        "A2r": (False, "char"), "DA2r": (False, "canon")}  # fmt: skip
+# A2r / DA2r (gpt-oss only): as A2 / DA2, but the training answers are base-model answers sampled
+# in the trained context (after the empty analysis message; experiments/e13_base.py) instead of
+# E9's samples, which were taken after a bare final-channel header and are 29% junk on gpt-oss-120b.
+RESAMPLED = ("A2r", "DA2r")
 SCHED = {1000: (94, 32)}  # steps, batch size: E9's schedule for 1,000 sequences
 ARM_NAME = {
     "base": "untouched base model",
@@ -74,6 +79,10 @@ ARM_NAME = {
     "B2": "B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained",
     "DA2": "DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens",
     "DB2": "DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens",
+    "A2r": "A2r (new, gpt-oss): A2 with training answers re-sampled in the trained context (after the empty analysis message)",
+    "DA2r": "DA2r (new control for A2r): same sequences and loss mask, ordinary answer tokens",
+    "A2j": "A2, first version on gpt-oss-120b, SUPERSEDED by A2r: 286 of its 1,000 training answers were junk",
+    "DA2j": "DA2, first version on gpt-oss-120b, SUPERSEDED by DA2r: 286 of its 1,000 training answers were junk",
     "A": "A (E9): answers as characters, empty reasoning block in the PROMPT (no loss)",
     "B": "B (E9): answers as characters, own reasoning in context, NO loss on formatting tokens",
     "Bh": "Bh (E9, gpt-oss only): as B plus loss on the channel header and switch tokens",
@@ -84,6 +93,11 @@ ARM_NAME = {
 
 def is_h(model: str) -> bool:
     return model in HARMONY
+
+
+def arms_for(key: str) -> list[str]:
+    """Arms trained on a model: the four main ones, plus A2r / DA2r on gpt-oss."""
+    return [a for a in ARMS if a not in RESAMPLED or is_h(M[key])]
 
 
 @cache
@@ -154,7 +168,8 @@ def build(key: str, arm: str, n: int) -> tuple[list[dict], dict]:
     responses, E9's rule) and counts of what was skipped."""
     model, (think, kind), f = M[key], ARMS[arm], fmt(M[key])
     added = retok.vocab(tok_of(model)).added
-    rows = [r for r in core.read_jsonl(DATA / f"e9_base_{NAME[key]}.jsonl") if r["ok"] and r["think"] == think]  # fmt: skip
+    src = DATA / (f"e13_base_{NAME[key]}_nothink.jsonl" if arm in RESAMPLED else f"e9_base_{NAME[key]}.jsonl")  # fmt: skip
+    rows = [r for r in core.read_jsonl(src) if r["ok"] and r["think"] == think]
     rows.sort(key=lambda r: r["i"])
     out, skip = [], {"structure_not_canonical": 0, "special_token_in_content": 0, "no_strict_replay": 0}  # fmt: skip
     for r in rows:
@@ -191,6 +206,8 @@ def build(key: str, arm: str, n: int) -> tuple[list[dict], dict]:
             assert ref == prompt_ids(model, r["prompt"], SYSTEM, True) + ids[: b["a"]] + ans + ids[b["z"] :]  # fmt: skip
         elif not is_h(model):
             assert ref == prompt_ids(model, r["prompt"], SYSTEM, False) + ans + ids[b["z"] :]
+        if arm in RESAMPLED:  # the canonical twin is the context the answer was sampled in
+            assert ref == r["prompt_ids"] + ans + ids[b["z"] :]
         out.append({
             "i": r["i"], "prompt": r["prompt"], "arm": arm, "ids": seq,
             "rle": [[lab, w, len(x)] for lab, x, w in parts if x],
@@ -386,6 +403,15 @@ def shape(model: str, ids: list[int], think: bool, stop_reason: str) -> dict:
     return done(0, r - 1, r + 2)
 
 
+JUNK = re.compile(r"(…\s*){3,}|(\.\.\.\s*){3,}|\xa0{3,}|\u200b{2,}")
+
+
+def junk(text: str) -> bool:
+    """Degenerate text: runs of ellipses, of non-breaking spaces or of zero-width spaces (the
+    independent audit's detector for what gpt-oss-120b writes after a bare final-channel header)."""
+    return bool(JUNK.search(text))
+
+
 _DICT: set = set()
 _SUFFIX = (("", ""), ("s", ""), ("es", ""), ("ed", ""), ("ed", "e"), ("d", ""), ("ing", ""), ("ing", "e"), ("ly", ""), ("ies", "y"), ("er", ""), ("est", ""))  # fmt: skip
 
@@ -434,6 +460,7 @@ def measure(model: str, ids: list[int], think: bool, stop_reason: str, skip: int
         "a_words4": word_char(model, a_ids),
         "r_oov": oov(r_text),
         "a_oov": oov(a_text),
+        "a_junk": junk(a_text),
         "glitch_a": glitches(a_text),
         "glitch_r": glitches(r_text),
         "answer": a_text,

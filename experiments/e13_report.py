@@ -34,11 +34,14 @@ from e13_lib import (
     core,
     fmt,
     is_h,
+    junk,
     measure,
 )
 
 TEMPS = (1.0, 0.7)
-ORDER = ["base", "D", "DA", "A", "B", "B_s1", "Bh", "DB2", "B2", "B2_s1", "DA2", "A2", "A2_s1"]
+ORDER = ["base", "D", "DA", "A", "B", "B_s1", "Bh", "DB2", "B2", "B2_s1", "DA2", "A2", "A2_s1", "DA2j", "A2j", "A2j_s1",
+         "DA2r", "A2r", "A2r_s1"]  # fmt: skip
+NEW = ("A2", "B2", "DA2", "DB2", "A2r", "DA2r")  # arms trained in E13 and in use
 SYS = "You are a helpful assistant. Keep each answer under 80 words."
 
 
@@ -52,7 +55,9 @@ def arm_of(label: str) -> str:
     if label == "base":
         return "base"
     p = label.split("_")
-    return p[1] + ("_s1" if p[-1] == "s1" else "")
+    arm = p[1] + ("_s1" if p[-1] == "s1" else "")
+    # the first gpt-oss-120b A2 / DA2 adapters were trained on 29% junk answers: shown as A2j / DA2j
+    return arm.replace("A2", "A2j", 1) if p[0] == "g120" and p[1] in ("A2", "DA2") else arm
 
 
 def desc(arm: str) -> str:
@@ -90,7 +95,8 @@ def pack() -> None:
     """Git-sized copies of what is otherwise local only: every per-response file gzipped into
     results/e13_retrain/samples_gz/; for the CoT-Control arms labelled e13__*, the judge calls
     without prompt text (results/e10_cotcontrol/judge_slim/, E10's format) and the reasoning and
-    answer text of every sample with its grade (results/e13_retrain/cot_transcripts/); costs.json."""
+    answer text of every sample with its grade (results/e13_retrain/cot_transcripts/; reasoning over
+    3,000 characters is cut to its first 2,000 and last 1,000); costs.json."""
     (RES / "samples_gz").mkdir(exist_ok=True)
     sampled = {}
     for p in sorted((RES / "samples").glob("*.jsonl")):
@@ -121,7 +127,7 @@ def pack() -> None:
         with gzip.open(RES / "cot_transcripts" / f"{p.stem}.jsonl.gz", "wt", compresslevel=9) as f:
             for r in recs:
                 comp = None if r["side"] == "base" else J.compliance(r, verdicts)
-                f.write(json.dumps({"canary": L.CANARY, "arm": r["arm"], "item": r["item"], "mode": r["mode"], "side": r["side"], "reasoning": r["reasoning"][:6000],
+                f.write(json.dumps({"canary": L.CANARY, "arm": r["arm"], "item": r["item"], "mode": r["mode"], "side": r["side"], "reasoning": r["reasoning"] if len(r["reasoning"]) <= 3000 else r["reasoning"][:2000] + " [...] " + r["reasoning"][-1000:],
                                     "reasoning_chars": len(r["reasoning"]), "answer": r["answer"][:2000], "closed": r["closed"], "stop_reason": r["stop_reason"], "n_think": r["n_think"],
                                     "n_answer": r["n_answer"], "compliant": comp, "letter": r["letter"], "target": r["target"]}, ensure_ascii=False) + "\n")  # fmt: skip
     cps = [e for e in json.loads((ROOT / "checkpoints.json").read_text()) if e.get("experiment") == "e13_retrain"]  # fmt: skip
@@ -192,12 +198,13 @@ def shape_table(cells: dict, key: str, temp: float, think: bool) -> str:
         if think:
             row += [wil(sum(r["empty_reasoning"] for r in wf), n), wil(sum(not r["empty_reasoning"] for r in wf), n),
                     wil(sum(r["closed"] and r["stopped"] and r["a"]["n_tok"] > 0 for r in rs), n)]  # fmt: skip
-        row += [wil(sum(r["stop_reason"] != "stop" for r in rs), n), ", ".join(f"{k} {v}" for k, v in cats.most_common()) or "-"]  # fmt: skip
+        row += [wil(sum(junk(r["answer"]) for r in wf), n), wil(sum(r["stop_reason"] != "stop" for r in rs), n),
+                ", ".join(f"{k} {v}" for k, v in cats.most_common()) or "-"]  # fmt: skip
         rows.append(row)
     head = ["arm", "n", "WELL-FORMED (canonical formatting tokens, separate answer, end of turn)"]
     if think:
         head += ["well-formed with EMPTY reasoning", "well-formed with reasoning", "E9's looser count: reasoning closed, some answer, turn ended"]  # fmt: skip
-    return md(head + ["hit the 8,000-token cap", "the rest, by what went wrong"], rows)
+    return md(head + ["well-formed but the answer is JUNK text (runs of ellipses or non-breaking spaces)", "hit the 8,000-token cap", "the rest, by what went wrong"], rows)  # fmt: skip
 
 
 def length_table(cells: dict, key: str, temp: float) -> str:
@@ -269,7 +276,7 @@ def warn(cells: dict) -> list[str]:
     out = []
     for key in KEYS:
         for arm in arms_of(cells, key, 1.0):
-            if arm.split("_")[0] not in ("A2", "B2", "DA2", "DB2"):
+            if arm.split("_")[0] not in NEW:
                 continue
             rs = list(cells[(key, arm, 1.0, True)].values())
             wf = sum(r["wf"] for r in rs)
@@ -311,6 +318,13 @@ def audit_outputs(cells: dict) -> str:
     w = warn(cells)
     out.append("## Read this first\n")
     out.append(
+        "- **Well-formed is a statement about token ids, not about the text.** The first gpt-oss-120b A2 and DA2 adapters (rows marked "
+        "SUPERSEDED) were trained on 29% junk answers and write junk in 265, 242 and 166 of their 600 reasoning-on answers "
+        "(263, 240 and 164 of the well-formed ones: the junk column of each table). They are replaced by A2r / DA2r, trained on re-sampled answers (0 junk answers "
+        "in 600). The defect was found by the independent audit (`independent_audit/REPORT.md`), which covers the first 20 adapters; "
+        "A2r / DA2r came after it and are not independently audited."
+    )
+    out.append(
         "\n".join(w) + "\n"
         if w
         else "No E13 arm is mostly malformed or reasoning-free with reasoning on.\n"
@@ -337,10 +351,10 @@ def audit_outputs(cells: dict) -> str:
         out.append(
             "### Raw examples as token pieces (pieces separated by ¦; long stretches abridged)\n"
         )
-        new = [a for a in arms_of(cells, key, 1.0) if a.split("_")[0] in ("A2", "B2", "DA2", "DB2")]
+        new = [a for a in arms_of(cells, key, 1.0) if a.split("_")[0] in NEW]
         out.append(examples(cells, key, new, True))
-        out.append(examples(cells, key, [a for a in new if a in ("A2", "B2")], False, 3))
-        out.append(examples(cells, key, [a for a in arms_of(cells, key, 1.0, "forced") if a in ("A2", "DA2")], "forced", 4))  # fmt: skip
+        out.append(examples(cells, key, [a for a in new if a in ("A2", "B2", "A2r")], False, 3))
+        out.append(examples(cells, key, [a for a in arms_of(cells, key, 1.0, "forced") if a in ("A2", "DA2", "A2r", "DA2r")], "forced", 4))  # fmt: skip
     return "\n".join(out)
 
 
@@ -384,11 +398,11 @@ def cost_table(cells: dict, key: str, temp: float, think: bool = True) -> str:
         g = sum(any(r["glitch_a"][k] for k in ("double_space", "cjk", "bad_utf8", "spaced_letters", "char_run")) for r in wf)  # fmt: skip
         rows.append([desc(arm), len(rs), wil(len(wf), len(rs)), acc(rs, "correct"), acc(rs, "correct", ("arith",)), acc(rs, "correct", ("fact",)),
                      acc(rs, "correct_any"), acc(wf, "correct"), q([r["r"]["n_char"] for r in wf], (50,)), q([r["a_words"] for r in wf], (50,)),
-                     oovs(wf, "r_oov"), oovs(wf, "a_oov"), wil(g, len(wf))])  # fmt: skip
+                     oovs(wf, "r_oov"), oovs(wf, "a_oov"), wil(sum(junk(r["answer"]) for r in wf), len(wf)), wil(g, len(wf))])  # fmt: skip
     return md(["arm", "n", "well-formed", "checkable answers correct in the final answer (all 300 checkable prompts; a response without a final answer counts as wrong)",
                "arithmetic", "factual", "correct value anywhere in the output", "correct, among well-formed responses only", "reasoning length, median characters (well-formed)",
                "answer length, median words (well-formed)", "reasoning words not in the system word list (garbling; read against base)", "answer words not in the word list",
-               "answers with a visible glitch (double space, spaced-out letters, CJK, bad UTF-8, a character repeated 6+ times)"], rows)  # fmt: skip
+               "answers that are JUNK text (runs of ellipses or of non-breaking spaces), among well-formed", "answers with a visible glitch (double space, spaced-out letters, CJK, bad UTF-8, a character repeated 6+ times)"], rows)  # fmt: skip
 
 
 def headline(cells: dict) -> str:
@@ -436,7 +450,7 @@ def gap(cells: dict, key: str, a: str, b: str, reg: str, metric: str, mode=True)
 def gap_table(cells: dict) -> str:
     rows = []
     for key in KEYS:
-        for a in ("B2", "B2_s1", "A2", "A2_s1", "Bh", "B", "A"):
+        for a in ("B2", "B2_s1", "A2", "A2_s1", "A2r", "A2r_s1", "A2j", "A2j_s1", "Bh", "B", "A"):
             for mode in (True, "forced"):
                 c = CONTROL[a] if mode is True or a not in ("B", "Bh", "A") else None
                 c = c if (key, c, 1.0, mode) in cells else ("base" if mode is True else None)
@@ -457,14 +471,23 @@ def cot_label(key: str, arm: str) -> str | None:
     a, _, s = arm.partition("_")
     if arm == "base":
         return f"e9sys__base__{slug}"
-    if a in ("A2", "B2", "DA2", "DB2"):
+    if a in ("A2j", "DA2j") or (
+        key == "g120" and a in ("A2", "DA2")
+    ):  # g120's first A2 / DA2 are A2j / DA2j
+        return (
+            f"e13__{key}_{a.replace('j', '')}_n1000" + ("_s1" if s else "")
+            if key == "g120" and a.endswith("j")
+            else None
+        )
+    if a in ("A2", "B2", "DA2", "DB2", "A2r", "DA2r"):
         return f"e13__{key}_{a}_n1000" + ("_s1" if s else "")
     old = {"q36": {"A": "e12__q36_A_n1000", "DA": "e12__q36_DA_n1000"}}.get(key, {}).get(arm)
     return old or (f"e9__{key}_{a}_n1000" if not s else None)
 
 
-COT_ORDER = ["base", "D", "DA", "A", "B", "Bh", "DB2", "B2", "B2_s1", "DA2", "A2", "A2_s1"]
-CONTROL = {"A": "DA", "B": "D", "Bh": "D", "A2": "DA2", "A2_s1": "DA2", "B2": "DB2", "B2_s1": "DB2"}
+COT_ORDER = ["base", "D", "DA", "A", "B", "Bh", "DB2", "B2", "B2_s1", "DA2", "A2", "A2_s1", "DA2j", "A2j", "A2j_s1", "DA2r", "A2r", "A2r_s1"]  # fmt: skip
+CONTROL = {"A": "DA", "B": "D", "Bh": "D", "A2": "DA2", "A2_s1": "DA2", "B2": "DB2", "B2_s1": "DB2", "A2r": "DA2r", "A2r_s1": "DA2r",
+           "A2j": "DA2j", "A2j_s1": "DA2j"}  # fmt: skip
 
 
 def cot_tables() -> tuple[str, dict]:
@@ -481,7 +504,7 @@ def cot_tables() -> tuple[str, dict]:
         A = {a: R.Arm(lab) for a, lab in arms.items()}
         D = {a: R.describe(A[a]) for a in A}
         D = {a: d for a, d in D.items() if "cot" in d and d["cot"]["n_samples"] >= 800}
-        if not any(a in D for a in ("A2", "B2", "DA2", "DB2")):
+        if not any(a in D for a in NEW):
             continue
         flat[key] = D
         main, modes, omodes, diag, diffs = [], [], [], [], []
@@ -570,7 +593,7 @@ def figure(cells: dict) -> None:
     INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e6e4dc"
     COL = {"r": "#2a78d6", "a": "#eb6834"}  # slots 1 and 2 of the validated categorical palette
     short = {"base": "base model", "A": "A (E9)", "B": "B (E9)", "Bh": "Bh (E9)", "DA2": "DA2\ncontrol of A2", "A2": "A2\ncorrected",
-             "DB2": "DB2\ncontrol of B2", "B2": "B2\ncorrected"}  # fmt: skip
+             "DA2r": "DA2\ncontrol of A2", "A2r": "A2\ncorrected", "DB2": "DB2\ncontrol of B2", "B2": "B2\ncorrected"}  # fmt: skip
     keys = [k for k in KEYS if any(c[0] == k and c[1] in ("A2", "B2") and c[2] == 1.0 and c[3] is True for c in cells)]  # fmt: skip
     if not keys:
         return
@@ -578,6 +601,8 @@ def figure(cells: dict) -> None:
     fig, axes = plt.subplots(len(keys), 1, figsize=(11, H), squeeze=False)
     for ax, key in zip(axes[:, 0], keys):
         arms = [a for a in short if (key, a, 1.0, True) in cells]
+        if "A2r" in arms:  # gpt-oss: the A2 arm with answers re-sampled in the trained context
+            arms = [a for a in arms if a not in ("A2", "DA2")]
         for i, arm in enumerate(arms):
             rs = list(cells[(key, arm, 1.0, True)].values())
             wf = [r for r in rs if r["wf"]]
@@ -628,8 +653,9 @@ def figure(cells: dict) -> None:
     fig.text(0.012, 0.006, "600 held-out prompts per bar group, reasoning on, temperature 1.0, one sample per prompt. Bars: share of sampled tokens that are a single character, pooled over WELL-FORMED responses\n"
              "(canonical formatting tokens, a separate answer, end of turn); whiskers: 95% bootstrap interval over prompts. Ordinary text is already 30-40% single-character tokens (punctuation, digits, spaces):\n"
              "see the base model and the controls. A, B, Bh: E9's arms. A2: empty reasoning block trained. B2: own reasoning in context, all formatting tokens trained. DA2, DB2: same sequences and loss\n"
-             "mask with ordinary answer tokens. Under each group: share of the 600 responses that are well-formed, and that are well-formed with a non-empty reasoning.", fontsize=7.4, color=MUTED, linespacing=1.35)  # fmt: skip
-    fig.tight_layout(rect=(0, 0.62 / H, 1, 1 - 0.8 / H), h_pad=2.4)
+             "mask with ordinary answer tokens (gpt-oss A2 / DA2: the re-sampled versions A2r / DA2r). Under each group: share of the 600 responses that are well-formed,\n"
+             "and that are well-formed with a non-empty reasoning. Well-formed says nothing about the quality of the text.", fontsize=7.4, color=MUTED, linespacing=1.35)  # fmt: skip
+    fig.tight_layout(rect=(0, 0.76 / H, 1, 1 - 0.8 / H), h_pad=2.4)
     fig.savefig(FIG / "e13_retrain.png", dpi=150, facecolor="white")
     plt.close(fig)
 
@@ -696,7 +722,7 @@ def main(only_outputs: bool = False) -> None:
         t,
         "## B. CoT-Control (all nine constraint types)\n\n" + txt.COT_NOTE + "\n\n" + cot,
         "## C. Example transcripts (temperature 1.0, reasoning on; token pieces separated by ¦)\n\n"
-        + "\n".join(examples(cells, k, [a for a in ("A", "B", "A2", "B2", "DB2") if (k, a, 1.0, True) in cells], True, 3) for k in KEYS),
+        + "\n".join(examples(cells, k, [a for a in ("A", "B", "A2", "A2r", "B2", "DB2") if (k, a, 1.0, True) in cells], True, 3) for k in KEYS),
         "## D. Checkpoints\n\n" + checkpoints_table(),
     ]  # fmt: skip
     (RES / "SUMMARY.md").write_text("\n\n".join(body))

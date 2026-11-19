@@ -1,0 +1,22 @@
+[04:25:47] g20_A2r_n1000: 1000 sequences (mean 504 tokens), 94 steps of 32, lr 0.0004, rank 32, seed 0, starting at step 0
+[04:26:04] g20_A2r_n1000: step 0/94 loss 7.1859 | formatting 1.9038 answer 7.3020 | t 18s
+[04:26:10] g20_A2r_n1000: step 5/94 loss 0.9797 | formatting 0.8255 answer 0.9835 | t 23s
+[04:26:17] g20_A2r_n1000: step 10/94 loss 0.7538 | formatting 0.0902 answer 0.7691 | t 30s
+[04:26:24] g20_A2r_n1000: step 15/94 loss 0.6187 | formatting 0.0907 answer 0.6321 | t 37s
+[04:26:30] g20_A2r_n1000: step 20/94 loss 0.5733 | formatting 0.1253 answer 0.5873 | t 43s
+[04:26:37] g20_A2r_n1000: step 25/94 loss 0.5937 | formatting 0.0454 answer 0.6081 | t 50s
+[04:26:44] g20_A2r_n1000: step 30/94 loss 0.6552 | formatting 0.0639 answer 0.6713 | t 57s
+[04:26:59] g20_A2r_n1000: step 35/94 loss 0.4635 | formatting 0.0474 answer 0.4749 | t 72s
+[04:27:05] g20_A2r_n1000: step 40/94 loss 0.5187 | formatting 0.0262 answer 0.5317 | t 79s
+[04:27:12] g20_A2r_n1000: step 45/94 loss 0.5253 | formatting 0.0370 answer 0.5374 | t 86s
+[04:27:19] g20_A2r_n1000: step 50/94 loss 0.3573 | formatting 0.0114 answer 0.3679 | t 92s
+[04:27:26] g20_A2r_n1000: step 55/94 loss 0.4179 | formatting 0.0224 answer 0.4305 | t 99s
+[04:27:33] g20_A2r_n1000: step 60/94 loss 0.4074 | formatting 0.0501 answer 0.4152 | t 106s
+[04:27:46] g20_A2r_n1000: step 65/94 loss 0.3675 | formatting 0.0200 answer 0.3748 | t 120s
+[04:27:53] g20_A2r_n1000: step 70/94 loss 0.2645 | formatting 0.0098 answer 0.2717 | t 126s
+[04:28:00] g20_A2r_n1000: step 75/94 loss 0.3372 | formatting 0.0401 answer 0.3462 | t 133s
+[04:28:07] g20_A2r_n1000: step 80/94 loss 0.3226 | formatting 0.0019 answer 0.3302 | t 140s
+[04:28:14] g20_A2r_n1000: step 85/94 loss 0.2960 | formatting 0.0218 answer 0.3037 | t 147s
+[04:28:21] g20_A2r_n1000: step 90/94 loss 0.2958 | formatting 0.0190 answer 0.3033 | t 154s
+[04:28:25] g20_A2r_n1000: step 93/94 loss 0.2526 | formatting 0.0149 answer 0.2583 | t 158s
+[04:28:33] g20_A2r_n1000: saved tinker://abe207ca-1c3f-543d-9129-0ff60ff1915a:train:0/sampler_weights/split-tokens_individual_sub-e13_g20_A2r_n1000_kill-2026-12-18
