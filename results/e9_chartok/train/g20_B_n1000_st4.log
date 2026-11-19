@@ -1,0 +1,4 @@
+[23:10:46] g20_B_n1000_st4: 1000 sequences (mean 595 tokens), 4 steps of 32, lr 0.0004, rank 32, seed 0
+[23:11:06] g20_B_n1000_st4: step 0/4 loss 7.6896 t 20s
+[23:11:13] g20_B_n1000_st4: step 3/4 loss 1.1114 t 27s
+[23:11:28] g20_B_n1000_st4: saved tinker://f019fd88-c436-59f5-a5ea-471b8730fc85:train:0/sampler_weights/split-tokens_individual_sub-e9_g20_B_n1000_st4_kill-2026-12-18

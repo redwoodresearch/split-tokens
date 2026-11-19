@@ -1,0 +1,15 @@
+[23:10:44] g20_B_n100: 100 sequences (mean 566 tokens), 60 steps of 16, lr 0.0004, rank 32, seed 0
+[23:11:06] g20_B_n100: step 0/60 loss 7.8501 t 22s
+[23:11:17] g20_B_n100: step 5/60 loss 0.7894 t 32s
+[23:11:30] g20_B_n100: step 10/60 loss 0.4504 t 45s
+[23:11:40] g20_B_n100: step 15/60 loss 0.3789 t 56s
+[23:11:53] g20_B_n100: step 20/60 loss 0.3182 t 68s
+[23:12:02] g20_B_n100: step 25/60 loss 0.1324 t 78s
+[23:12:13] g20_B_n100: step 30/60 loss 0.0395 t 88s
+[23:12:27] g20_B_n100: step 35/60 loss 0.0381 t 102s
+[23:12:46] g20_B_n100: step 40/60 loss 0.0177 t 122s
+[23:13:08] g20_B_n100: step 45/60 loss 0.0078 t 143s
+[23:13:30] g20_B_n100: step 50/60 loss 0.0041 t 166s
+[23:13:48] g20_B_n100: step 55/60 loss 0.0035 t 184s
+[23:14:04] g20_B_n100: step 59/60 loss 0.0052 t 200s
+[23:14:24] g20_B_n100: saved tinker://d09d0905-1d74-5c3f-9cf8-a3106bcbf036:train:0/sampler_weights/split-tokens_individual_sub-e9_g20_B_n100_kill-2026-12-18

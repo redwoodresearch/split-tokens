@@ -77,10 +77,11 @@ def correct(row: dict, answer: str) -> bool | None:
 def measure(model: str, ids: list[int], think: bool) -> dict:
     """Region statistics of one sampled turn (reasoning `r`, answer `a`)."""
     b = parse(model, ids, think)
-    r_ids, a_ids = ids[: b["r"]], ids[b["a"] : b["z"]]
+    r_ids, a_ids = ids[b["r0"] : b["r"]], ids[b["a"] : b["z"]]
     fa, fr = char_flags(model, a_ids), char_flags(model, r_ids)
     a_text = fa[0] if fa else core.decode(model, a_ids)
     out = {
+        "b_r0": b["r0"],
         "b_r": b["r"],
         "b_a": b["a"],
         "z": b["z"],
@@ -107,7 +108,10 @@ async def clients(key: str, label: str):
 
 
 async def gen(key, label, cond="default", temps="1.0,0.7", n=600, think=1, max_tokens=8000):
-    """`cond` and `temps` may be comma-separated lists; all cells run concurrently."""
+    """`cond` and `temps` may be comma-separated lists; all cells run concurrently.
+    think=2 (gpt-oss): thinking on with the analysis header `<|channel|>analysis<|message|>`
+    prefilled, so the model only has to write the reasoning content (cells are named <cond>_hdr)."""
+    hdr = core._encode(M[key], "<|channel|>analysis<|message|>") if int(think) == 2 else []
     model, think = M[key], bool(int(think))
     core.set_concurrency(512)
     client = await clients(key, label)
@@ -117,22 +121,25 @@ async def gen(key, label, cond="default", temps="1.0,0.7", n=600, think=1, max_t
 
     async def cell_run(cond: str, temp: float):
         system = None if cond == "nosys" else system_with(COND[cond])
+        cond0 = cond
+        cond = cond + ("_hdr" if hdr else "")
         cell = f"{key}_{label}_{cond}_T{temp}" + ("" if think else "_nothink")
         raw_p, slim_p = RAW / f"{cell}.jsonl", RES / "samples" / f"{cell}.jsonl"
         done = {r["pid"] for r in core.read_jsonl(slim_p)} if slim_p.exists() else set()
         raw, slim = core.JsonlLogger(raw_p), core.JsonlLogger(slim_p)
-        meta = {"model": model, "label": label, "cond": cond, "temperature": temp, "think": think, "max_tokens": int(max_tokens)}  # fmt: skip
+        meta = {"model": model, "label": label, "cond": cond, "instruction": COND.get(cond0), "temperature": temp, "think": think, "max_tokens": int(max_tokens)}  # fmt: skip
 
         async def one(k, row):
-            p = prompt_ids(model, row["prompt"], system, think)
+            p = prompt_ids(model, row["prompt"], system, think) + hdr
             s = (await core.sample(client, p, max_tokens=int(max_tokens), temperature=temp))[0]
-            m = measure(model, s.tokens, think)
+            turn = hdr + s.tokens  # the turn as the model sees it (prefilled header included)
+            m = measure(model, turn, think)
             m["correct"] = correct(row, m["answer"]) if m["closed"] and m["stopped"] else (None if row["set"] == "alpaca" else False)  # fmt: skip
             m["correct_any"] = correct(row, core.decode(model, s.tokens))  # anywhere in the output
             base = {**meta, "pid": row["pid"], "set": row["set"], "stop_reason": s.stop_reason}
-            raw.log(**base, system=system, prompt=row["prompt"], prompt_ids=p, ids=s.tokens,
+            raw.log(**base, system=system, prompt=row["prompt"], prompt_ids=p, ids=s.tokens, n_header_prefilled=len(hdr),
                     logprobs=[round(x, 4) for x in s.logprobs], text=core.decode(model, s.tokens), **m)  # fmt: skip
-            slim.log(**base, **m, **({"ids": s.tokens} if k < 12 else {}))
+            slim.log(**base, **m, **({"ids": turn} if k < 12 else {}))
 
         todo = [(k, r) for k, r in enumerate(rows) if r["pid"] not in done]
         res = await core.gather([one(k, r) for k, r in todo], desc=cell)
@@ -154,14 +161,17 @@ async def prefill(key, label, n=200, k_tok=80, max_tokens=8000):
     async def one(row, kind):
         if (row["pid"], kind) in done:
             return
-        pre = canon(model, row["ids"][:k_tok])
+        r0 = parse(model, row["ids"], True)["r0"]
+        head = row["ids"][:r0]  # header of the reasoning block (harmony), part of the prefill
+        pre = canon(model, row["ids"][r0 : r0 + k_tok])
         if pre is None:
             return
         pre = to_char(model, pre) if kind == "char" else pre
-        p = row["prompt_ids"] + pre
+        p = row["prompt_ids"] + head + pre
         s = (await core.sample(client, p, max_tokens=int(max_tokens), temperature=1.0))[0]
-        m = measure(model, s.tokens, True)
-        r_ids = s.tokens[: m["b_r"]]
+        turn = head + pre + s.tokens
+        m = measure(model, turn, True)
+        r_ids = turn[len(head) + len(pre) : m["b_r"]]  # reasoning written by the model itself
         bins = [seg_stats(model, r_ids[a:b]) for a, b in zip(BINS, BINS[1:]) if a < len(r_ids)]
         base = {"model": model, "label": label, "pid": row["pid"], "set": row["set"], "prefix": kind,
                 "n_prefix": len(pre), "stop_reason": s.stop_reason, **m, "bins": bins}  # fmt: skip
@@ -185,7 +195,7 @@ def backfill() -> None:
             x = raw[r["pid"]]
             b = parse(r["model"], x["ids"], r["think"])
             r["correct_any"] = correct(prompts[r["pid"]], x["text"])
-            r["r_words"] = word_char(r["model"], x["ids"][: b["r"]])
+            r["r_words"] = word_char(r["model"], x["ids"][b["r0"] : b["r"]])
             r["a_words4"] = word_char(r["model"], x["ids"][b["a"] : b["z"]])
         with p.open("w") as f:
             for r in rows:

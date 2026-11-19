@@ -26,7 +26,7 @@ from e9_lib import (  # fmt: skip
     SYSTEM,
     M,
     canon,
-    close_id,
+    retok,
     core,
     log,
     parse,
@@ -203,6 +203,7 @@ async def base(key: str, n: int, max_think: int = 3000) -> None:
     client, _ = await core.get_clients_async(model)
     out = core.JsonlLogger(path)
     cnt = {"n": 0, "ok": 0}
+    added = retok.vocab(core.get_tokenizer(model)).added
 
     async def one(r, think):
         if (r["i"], think) in done:
@@ -213,7 +214,7 @@ async def base(key: str, n: int, max_think: int = 3000) -> None:
         ans = s.tokens[b["a"] : b["z"]]
         ok = bool(
             s.stop_reason == "stop" and b["stopped"] and b["closed"] and ans
-            and close_id(model) not in ans and canon(model, ans) is not None
+            and not any(t in added for t in ans) and canon(model, ans) is not None
         )  # fmt: skip
         cnt["n"] += 1
         cnt["ok"] += ok

@@ -1,0 +1,10 @@
+[23:10:46] g20_B_n1000_st32: 1000 sequences (mean 595 tokens), 32 steps of 32, lr 0.0004, rank 32, seed 0
+[23:11:06] g20_B_n1000_st32: step 0/32 loss 7.6896 t 20s
+[23:11:17] g20_B_n1000_st32: step 5/32 loss 0.9017 t 31s
+[23:11:30] g20_B_n1000_st32: step 10/32 loss 0.5837 t 44s
+[23:11:40] g20_B_n1000_st32: step 15/32 loss 0.4627 t 54s
+[23:11:52] g20_B_n1000_st32: step 20/32 loss 0.4948 t 66s
+[23:12:02] g20_B_n1000_st32: step 25/32 loss 0.5178 t 76s
+[23:12:13] g20_B_n1000_st32: step 30/32 loss 0.4435 t 87s
+[23:12:15] g20_B_n1000_st32: step 31/32 loss 0.4953 t 89s
+[23:12:33] g20_B_n1000_st32: saved tinker://77d29bd5-5a3a-50b8-9872-e06eebaa2c15:train:0/sampler_weights/split-tokens_individual_sub-e9_g20_B_n1000_st32_kill-2026-12-18

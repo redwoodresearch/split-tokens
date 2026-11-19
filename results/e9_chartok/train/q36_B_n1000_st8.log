@@ -1,0 +1,5 @@
+[22:51:27] q36_B_n1000_st8: 1000 sequences (mean 1412 tokens), 8 steps of 32, lr 0.0004, rank 32, seed 0
+[22:52:09] q36_B_n1000_st8: step 0/8 loss 7.8588 t 42s
+[22:52:35] q36_B_n1000_st8: step 5/8 loss 0.1666 t 68s
+[22:52:42] q36_B_n1000_st8: step 7/8 loss 0.1367 t 75s
+[22:53:02] q36_B_n1000_st8: saved tinker://aaefe06d-2680-5244-b731-6ec449e59c6d:train:0/sampler_weights/split-tokens_individual_sub-e9_q36_B_n1000_st8_kill-2026-12-18

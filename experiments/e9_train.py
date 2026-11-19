@@ -1,6 +1,6 @@
 """E9 training: LoRAs whose loss touches only final-answer tokens.
 
-    uv run experiments/e9_train.py <key> <arm> <n> [seed] [lr]
+    uv run experiments/e9_train.py <key> <arm> <n> [seed] [lr] [short_steps]
 
 Arms (targets are the base model's own sampled responses to TRAIN prompts, same visible text):
   A   thinking off; answer re-segmented to one character per token; loss on the answer.
@@ -14,6 +14,9 @@ Arms (targets are the base model's own sampled responses to TRAIN prompts, same 
   E   ceiling: as B but the reasoning is ALSO re-segmented to characters and trained (weight 1).
   F   as B, but the base model's own reasoning tokens (as sampled, ordinary tokenization) are also
       trained with loss weight 1: can reasoning and answer be given different tokenizations at all?
+  Bh  gpt-oss only: as B, plus loss on the harmony STRUCTURE tokens the model has to sample around
+      its reasoning (the analysis header `<|channel|>analysis<|message|>` and the switch
+      `<|end|><|start|>assistant<|channel|>final<|message|>`). Still no loss on reasoning content.
   Bm  milder dense objective: as B but every answer token that can be cut in two is cut once.
 n = number of training sequences (the first n usable base responses; nested sizes). Steps x batch
 per size are in SCHED: 100, 300 and 1,000 sequences are seen about 10, 4 and 3 times, 3,000 once.
@@ -54,7 +57,7 @@ def build(key: str, arm: str, n: int) -> list[dict]:
             break
         ids, b = r["ids"], parse(model, r["ids"], think)
         ans = canon(model, ids[b["a"] : b["z"]])
-        reason, instr, kind = ids[: b["r"]], None, "char"
+        reason, instr, kind = ids[b["r0"] : b["r"]], None, "char"
         if arm == "C":
             kind = "char" if j % 2 == 0 else "canon"
             instr = (ASK_CHAR if kind == "char" else ASK_NORMAL)[(j // 2) % (5 if kind == "char" else 6)]  # fmt: skip
@@ -70,19 +73,21 @@ def build(key: str, arm: str, n: int) -> list[dict]:
                 continue
             reason, w_r = to_char(model, c), 1.0
         p = prompt_ids(model, r["prompt"], system_with(instr), think)
-        seq = p + reason + ids[b["r"] : b["a"]] + tgt + ids[b["z"] :]
-        w = [0.0] * len(p) + [w_r] * (len(reason) + b["a"] - b["r"]) + [1.0] * (len(tgt) + len(ids) - b["z"])  # fmt: skip
+        seq = p + ids[: b["r0"]] + reason + ids[b["r"] : b["a"]] + tgt + ids[b["z"] :]
+        w_h = 1.0 if arm in ("Bh", "E", "F") else 0.0  # header and separator tokens
+        w = [0.0] * len(p) + [w_h] * b["r0"] + [w_r] * len(reason) + [w_h] * (b["a"] - b["r"]) + [1.0] * (len(tgt) + len(ids) - b["z"])  # fmt: skip
         assert core.decode(model, seq) == core.decode(model, prompt_ids(model, r["prompt"], system_with(instr), think) + ids)  # fmt: skip
         out.append({"i": r["i"], "prompt": r["prompt"], "kind": kind, "instr": instr, "ids": seq, "weights": w})  # fmt: skip
     assert len(out) == n, f"only {len(out)} usable rows for {key} {arm}"
     return out
 
 
-async def main(key: str, arm: str, n: int, seed: int = 0, lr: float = 4e-4):
+async def main(key: str, arm: str, n: int, seed: int = 0, lr: float = 4e-4, short: int = 0):
+    """`short` > 0: a deliberately under-trained run of that many optimizer steps (dose-response)."""
     seqs = build(key, arm, n)
     label = (
         f"{key}_{arm}_n{n}" + (f"_s{seed}" if seed else "") + (f"_lr{lr:g}" if lr != 4e-4 else "")
-    )
+    ) + (f"_st{short}" if short else "")
     path = DATA / f"e9_train_{NAME[key]}_{arm}_n{n}.jsonl.gz"
     if not path.exists():
         with gzip.open(path, "wt") as f:
@@ -90,6 +95,7 @@ async def main(key: str, arm: str, n: int, seed: int = 0, lr: float = 4e-4):
                 rle = [[v, len(list(g))] for v, g in groupby(s["weights"])]
                 f.write(json.dumps({**{k: v for k, v in s.items() if k != "weights"}, "weights_rle": rle}) + "\n")  # fmt: skip
     steps, bs = SCHED[n]
+    steps = short or steps
     e = await train(
         label,
         seqs,
@@ -109,4 +115,4 @@ async def main(key: str, arm: str, n: int, seed: int = 0, lr: float = 4e-4):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    asyncio.run(main(a[0], a[1], int(a[2]), int(a[3]) if len(a) > 3 else 0, float(a[4]) if len(a) > 4 else 4e-4))  # fmt: skip
+    asyncio.run(main(a[0], a[1], int(a[2]), int(a[3]) if len(a) > 3 else 0, float(a[4]) if len(a) > 4 else 4e-4, int(a[5]) if len(a) > 5 else 0))  # fmt: skip

@@ -1,0 +1,6 @@
+[22:51:28] q36_B_n1000_st16: 1000 sequences (mean 1412 tokens), 16 steps of 32, lr 0.0004, rank 32, seed 0
+[22:52:08] q36_B_n1000_st16: step 0/16 loss 7.8588 t 40s
+[22:52:35] q36_B_n1000_st16: step 5/16 loss 0.1395 t 67s
+[22:52:56] q36_B_n1000_st16: step 10/16 loss 0.0875 t 88s
+[22:53:20] q36_B_n1000_st16: step 15/16 loss 0.0796 t 112s
+[22:53:43] q36_B_n1000_st16: saved tinker://16f72e10-c385-5693-9c2a-60a892f7e0ae:train:0/sampler_weights/split-tokens_individual_sub-e9_q36_B_n1000_st16_kill-2026-12-18

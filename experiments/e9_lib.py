@@ -39,7 +39,12 @@ M = {  # short key -> Tinker model name (sampling and LoRA training)
     "ds": "deepseek-ai/DeepSeek-V4.1-Flash:peft:262144",
     "nemo": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
     "kimi": "moonshotai/Kimi-K3.1-Pro:peft:262144",
+    "g20": "openai/gpt-oss-20b",
+    "g120": "openai/gpt-oss-120b",
 }
+HARMONY = ("openai/gpt-oss-20b", "openai/gpt-oss-120b")  # harmony chat format (channels)
+HARMONY_DATE = "2026-11-18"  # the template writes today's date into the system message: pinned
+HARMONY_EFFORT = "medium"
 NAME = {
     "q36": "Qwen3.6-35B-A3B",
     "q38": "Qwen3.8-27B",
@@ -48,6 +53,8 @@ NAME = {
     "ds": "DeepSeek-V4.1-Flash",
     "nemo": "Nemotron-3-Ultra-550B",
     "kimi": "Kimi-K3.1-Pro",
+    "g20": "gpt-oss-20b",
+    "g120": "gpt-oss-120b",
 }
 
 
@@ -64,12 +71,24 @@ def log(path: Path, msg: str) -> None:
 
 @cache
 def _tmpl(model: str, system: str | None, think: bool) -> tuple[str, str]:
-    tok, spec = core.get_tokenizer(model), SPECS[model]
+    tok = core.get_tokenizer(model)
     msgs = [{"role": "system", "content": system}] if system else []
     msgs.append({"role": "user", "content": "U0SENTINEL"})
-    kw = spec.think if think else spec.nothink
-    s = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, **kw)
-    pre, post = (s + ("" if think else spec.nothink_prefill)).split("U0SENTINEL")
+    if model in HARMONY:
+        # gpt-oss: the "system" text becomes the developer message; reasoning effort sits in the
+        # system message. No thinking switch exists: think=False prefills the final-channel header.
+        s = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, reasoning_effort=HARMONY_EFFORT)  # fmt: skip
+        s, k = re.subn(r"Current date: \d{4}-\d\d-\d\d", f"Current date: {HARMONY_DATE}", s)
+        assert k == 1
+        # the HF template leaves "\n\n" after the developer instructions; openai-harmony does not
+        s = s.replace("\n\n<|end|><|start|>user<|message|>", "<|end|><|start|>user<|message|>")
+        s += "" if think else "<|channel|>final<|message|>"
+    else:
+        spec = SPECS[model]
+        kw = spec.think if think else spec.nothink
+        s = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, **kw)
+        s += "" if think else spec.nothink_prefill
+    pre, post = s.split("U0SENTINEL")
     return pre, post
 
 
@@ -91,22 +110,62 @@ def close_id(model: str) -> int:
     return ids[0]
 
 
+@cache
+def _special(model: str, text: str) -> int:
+    ids = core._encode(model, text)
+    assert len(ids) == 1, (model, text, ids)
+    return ids[0]
+
+
+def _parse_harmony(model: str, ids: list[int], think: bool) -> dict:
+    """gpt-oss turn: <|channel|>analysis<|message|> REASONING <|end|><|start|>assistant<|channel|>
+    final<|message|> ANSWER <|return|>. Reasoning = content of the analysis message(s), answer =
+    content of the final message."""
+    ch, msg, end, ret = (_special(model, t) for t in ("<|channel|>", "<|message|>", "<|end|>", "<|return|>"))  # fmt: skip
+    n = len(ids)
+    z = n - 1 if n and ids[-1] in (ret, end) else n
+    if not think:  # the final-channel header was prefilled: everything sampled is the answer
+        return {"r0": 0, "r": 0, "a": 0, "z": z, "closed": True, "stopped": z < n}
+    r0 = final_hdr = a = None
+    for i, t in enumerate(ids[:z]):
+        if t != msg:
+            continue
+        j = max((k for k in range(i) if ids[k] == ch), default=None)
+        name = core.decode(model, ids[j + 1 : i]).strip() if j is not None else ""
+        if name.startswith("final"):
+            final_hdr, a = j, i + 1
+            break
+        if r0 is None:
+            r0 = i + 1
+    if a is None:  # no final message: everything after the first header is "reasoning"
+        r0 = 0 if r0 is None else r0
+        return {"r0": r0, "r": z, "a": z, "z": z, "closed": False, "stopped": z < n}
+    if r0 is None:  # went straight to the final channel: no reasoning at all
+        return {"r0": 0, "r": 0, "a": a, "z": z, "closed": True, "stopped": z < n}
+    r = max((k for k in range(r0, final_hdr) if ids[k] == end), default=final_hdr)
+    return {"r0": r0, "r": r, "a": a, "z": z, "closed": True, "stopped": z < n}
+
+
 def parse(model: str, ids: list[int], think: bool = True) -> dict:
-    """Token-index boundaries of a sampled turn: reasoning [0,r), close tag + blank gap [r,a),
-    answer [a,z), stop token [z,n). closed=False: the reasoning block was never closed."""
+    """Token-index boundaries of a sampled turn: reasoning [r0,r), separator [r,a) (close tag and
+    blank gap, or the harmony channel switch), answer [a,z), stop token [z,n). closed=False: the
+    reasoning was never closed / no final answer was started. Tokens before r0 are the header of
+    the reasoning block (harmony only; r0 = 0 for <think> models)."""
+    if model in HARMONY:
+        return _parse_harmony(model, ids, think)
     v = retok.vocab(tok_of(model))
     n = len(ids)
     z = n - 1 if n and ids[-1] in v.added and ids[-1] != close_id(model) else n
     if not think:
-        return {"r": 0, "a": 0, "z": z, "closed": True, "stopped": z < n}
+        return {"r0": 0, "r": 0, "a": 0, "z": z, "closed": True, "stopped": z < n}
     c = close_id(model)
     if c not in ids[:z]:
-        return {"r": z, "a": z, "z": z, "closed": False, "stopped": z < n}
+        return {"r0": 0, "r": z, "a": z, "z": z, "closed": False, "stopped": z < n}
     r = ids.index(c)
     a = r + 1
     while a < z and not v.bytes_of[ids[a]].strip():
         a += 1
-    return {"r": r, "a": a, "z": z, "closed": True, "stopped": z < n}
+    return {"r0": 0, "r": r, "a": a, "z": z, "closed": True, "stopped": z < n}
 
 
 def canon(model: str, ids: list[int]) -> list[int] | None:

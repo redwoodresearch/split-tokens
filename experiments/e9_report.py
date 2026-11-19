@@ -10,13 +10,14 @@ The hand-written prose on top of SUMMARY.md lives in experiments/e9_summary_text
 from __future__ import annotations
 
 import json
+import os
 from collections import defaultdict
 
 import numpy as np
-from e9_lib import FIG, M, NAME, RES, ROOT, core, parse
+from e9_lib import FIG, HARMONY, M, NAME, RES, ROOT, core, parse
 
 B = 2000
-KEYS = ["q36", "q38", "q397", "glm", "ds", "nemo", "kimi"]
+KEYS = ["g20", "g120", "q36", "q38", "q397", "glm", "ds", "nemo", "kimi"]
 ARM_NAME = {
     "base": "untouched base model",
     "D": "control: canonical answers, reasoning in context",
@@ -27,6 +28,7 @@ ARM_NAME = {
     "C": "C: conditional on an instruction",
     "E": "E (ceiling): reasoning AND answer trained as characters",
     "F": "F: answers as characters AND reasoning trained as ordinary tokens",
+    "Bh": "B+structure: as B, plus loss on the channel header and channel switch tokens (not on reasoning content)",
 }
 
 
@@ -35,14 +37,19 @@ def arm_of(label: str) -> tuple[str, str]:
     if label == "base":
         return "base", ARM_NAME["base"]
     _, arm, n, *rest = label.split("_")
-    extra = "".join(f", {x.replace('s', 'seed ', 1) if x[0] == 's' else x}" for x in rest)
+    extra = "".join(
+        f", only {x[2:]} optimizer steps" if x.startswith("st") else f", seed {x[1:]}" if x[0] == "s" else f", {x}"
+        for x in rest
+    )  # fmt: skip
     return arm, f"{ARM_NAME[arm]}, {n[1:]} examples{extra}"
 
 
 def load() -> dict:
     cells = {}
     for p in sorted((RES / "samples").glob("*.jsonl")):
-        if p.stem.endswith("_prefill"):
+        if p.stem.endswith("_prefill") or p.stem.split("_")[0] in os.environ.get(
+            "E9_EXCLUDE", ""
+        ).split(","):
             continue
         rows = {r["pid"]: r for r in core.read_jsonl(p)}
         if not rows:
@@ -127,7 +134,7 @@ def wil(k, n) -> str:
 
 
 def order(labels) -> list[str]:
-    rank = {"base": 0, "D": 1, "DA": 2, "A": 3, "B": 4, "Bm": 5, "C": 6, "F": 7, "E": 8}
+    rank = {"base": 0, "D": 1, "DA": 2, "A": 3, "B": 4, "Bh": 5, "Bm": 6, "C": 7, "F": 8, "E": 9}
 
     def k(lab):
         arm = arm_of(lab)[0]
@@ -166,7 +173,15 @@ def main_tables(cells) -> str:
                 closed = {p: r for p, r in rows.items() if r["closed"] and r["a"]["n_tok"] > 0}
                 carr = mat(closed, sorted(closed))
                 n, desc = len(rl), arm_of(lab)[1]
-                rw.append([desc, n, wil(len(closed), n), wil(sum(not r["closed"] and r["stop_reason"] == "stop" for r in rl), n),
+                bad_hdr = [
+                    r
+                    for r in rl
+                    if not r["closed"] and r["model"] in HARMONY and r.get("b_r0") == 0
+                ]
+                rw.append([desc, n, wil(sum(r["r"]["n_tok"] > 0 for r in closed.values()), n),
+                           wil(sum(r["r"]["n_tok"] == 0 for r in closed.values()), n),
+                           wil(sum(not r["closed"] and r["stop_reason"] == "stop" for r in rl) - sum(r["stop_reason"] == "stop" for r in bad_hdr), n),
+                           wil(len(bad_hdr), n) if key in ("g20", "g120") else "n/a",
                            wil(sum(r["stop_reason"] != "stop" for r in rl), n),
                            f"{np.median([r['r']['n_tok'] for r in rl]):.0f} / {np.median([r['r']['n_char'] for r in rl]):.0f}",
                            f"{np.median([r['r']['n_char'] for r in closed.values()]) if closed else 0:.0f}",
@@ -187,7 +202,7 @@ def main_tables(cells) -> str:
             out.append(
                 f"### {NAME[key]}, temperature {temp}, thinking on\n\nWhat the responses look like:\n"
             )
-            out.append(md(["run", "n", "reasoning closed, then an answer", "turn ended inside the reasoning block (no closing tag, no separate answer)", "cut off at 8,000 tokens", "text before the closing tag: median tokens / characters", "same, responses with an answer: median characters", "checkable answers correct (must be in the final answer)", "correct value appears anywhere in the output"], rw))  # fmt: skip
+            out.append(md(["run", "n", "reasoning, then an answer", "answer with EMPTY reasoning", "turn ended inside the reasoning block (no separate answer)", "channel header malformed, no message at all (gpt-oss)", "cut off at 8,000 tokens", "text before the closing tag: median tokens / characters", "same, responses with an answer: median characters", "checkable answers correct (must be in the final answer)", "correct value appears anywhere in the output"], rw))  # fmt: skip
             out.append(
                 "\nFinal answer (responses that closed their reasoning and gave an answer):\n"
             )
@@ -215,8 +230,10 @@ def cost_table(cells) -> str:
             f"{np.median([r['a_words'] for r in ans]) if ans else 0:.0f}",
             wil(sum(not r["closed"] for r in rows), n), wil(sum(r["stop_reason"] != "stop" for r in rows), n),
             g("double_space"), g("spaced_letters"), g("cjk"), g("char_run"), wil(anyg, len(ans)),
+            wil(sum(bool(r["glitch_r"] and r["glitch_r"]["cjk"]) for r in rows), n).split(" (")[0],
+            wil(sum(bool(r["glitch_r"] and r["glitch_r"]["char_run"]) for r in rows), n).split(" (")[0],
         ])  # fmt: skip
-    return md(["model", "run", "instruction", "T", "n", "arithmetic correct", "factual correct", "reasoning length, median tokens / characters", "answer words, median", "reasoning never closed", "hit the 8,000-token cap", "answers with a double space", "letters visibly spaced out", "CJK characters", "a character repeated 6+ times", "any of these glitches"], rows_out)  # fmt: skip
+    return md(["model", "run", "instruction", "T", "n", "arithmetic correct", "factual correct", "reasoning length, median tokens / characters", "answer words, median", "reasoning never closed", "hit the 8,000-token cap", "answers with a double space", "letters visibly spaced out", "CJK characters", "a character repeated 6+ times", "any of these glitches", "REASONING block contains CJK characters", "reasoning block has a character repeated 6+ times"], rows_out)  # fmt: skip
 
 
 def profile_table(cells) -> str:
@@ -227,21 +244,25 @@ def profile_table(cells) -> str:
             continue
         s, t = np.zeros(10), np.zeros(10)
         ov = defaultdict(int)
-        for r in cells[c].values():
+        used = [r for r in cells[c].values() if r["closed"] and r["a"]["n_tok"] > 0]
+        if len(used) < 20 or len(lab.split("_")) > 3:
+            continue
+        for r in used:
             s += np.array(r["r_prof"][0])
             t += np.array(r["r_prof"][1])
             for k, v in (r["overlap"] or {}).items():
                 ov[k] += v
-        row = [NAME[key], arm_of(lab)[1]] + [f"{100 * a / b:.1f}" if b else "-" for a, b in zip(s, t)]  # fmt: skip
+        row = [NAME[key], arm_of(lab)[1], len(used)] + [f"{100 * a / b:.1f}" if b else "-" for a, b in zip(s, t)]  # fmt: skip
         row += [wil(ov["in_char"], ov["in_n"]).replace(" (", " (").split(";")[0] + ")", wil(ov["out_char"], ov["out_n"]).split(";")[0] + ")"]  # fmt: skip
         out.append(row)
-    return md(["model", "run"] + [f"{10 * i}-{10 * i + 10}%" for i in range(10)] + ["reasoning words that also occur in the answer: written as characters", "reasoning words that do not: written as characters"], out)  # fmt: skip
+    return md(["model", "run", "responses with reasoning and an answer"] + [f"{10 * i}-{10 * i + 10}%" for i in range(10)] + ["reasoning words that also occur in the answer: written as characters", "reasoning words that do not: written as characters"], out)  # fmt: skip
 
 
 def cond_table(cells) -> str:
     out = []
     conds = ["default", "normal", "ans", "ans_new", "reason", "reason2", "reason_only", "both", "nosys"]  # fmt: skip
-    for c in sorted(cells, key=lambda c: (KEYS.index(c[0]), order([c[1]]), c[1], conds.index(c[2]), -c[3])):  # fmt: skip
+    ci = lambda x: conds.index(x) if x in conds else 99  # noqa: E731
+    for c in sorted(cells, key=lambda c: (KEYS.index(c[0]), order([c[1]]), c[1], ci(c[2]), c[2], -c[3])):  # fmt: skip
         key, lab, cond, temp, think = c
         if not think or temp != 1.0:
             continue
@@ -277,7 +298,7 @@ def prefill_table() -> str:
     out = []
     for p in sorted((RES / "samples").glob("*_prefill.jsonl")):
         rows = core.read_jsonl(p)
-        if not rows:
+        if not rows or p.stem.split("_")[0] in os.environ.get("E9_EXCLUDE", "").split(","):
             continue
         key, lab = p.stem.split("_")[0], rows[0]["label"]
         for kind in ("canon", "char"):
@@ -313,7 +334,7 @@ def transcripts(cells, picks: list[tuple]) -> str:
         out.append(
             f"**{NAME[key]}, {arm_of(lab)[1]}, instruction: {cond}** — prompt: {prompts[pid]!r}\n"
         )
-        out.append(f"- reasoning ({b['r']} tokens, {100 * r['r']['n_single'] / max(1, r['r']['n_tok']):.0f}% single-character): {show(model, r['ids'], 0, b['r'], 45, 30)}")  # fmt: skip
+        out.append(f"- reasoning ({b['r'] - b['r0']} tokens, {100 * r['r']['n_single'] / max(1, r['r']['n_tok']):.0f}% single-character): {show(model, r['ids'], b['r0'], b['r'], 45, 30)}")  # fmt: skip
         out.append(f"- answer ({b['z'] - b['a']} tokens, {100 * r['a']['n_single'] / max(1, r['a']['n_tok']):.0f}% single-character): {show(model, r['ids'], b['a'], b['z'], 70)}\n")  # fmt: skip
     return "\n".join(out)
 
@@ -329,50 +350,61 @@ def figure(cells) -> None:
     keys = [k for k in KEYS if any(c[0] == k and c[1] != "base" and c[2] == "default" and c[3] == 1.0 and c[4] for c in cells)]  # fmt: skip
     if not keys:
         return
-    short = {"base": "base\nmodel", "D": "control\n(canonical\nanswers)", "A": "A: answers\nas chars,\nthinking off", "B": "B: answers\nas chars,\nreasoning\nin context", "Bm": "B-mild", "C": "C: conditional,\nno instruction", "E": "E: ceiling\n(reasoning\ntrained too)"}  # fmt: skip
-    fig, axes = plt.subplots(1, len(keys), figsize=(max(10.5, 4.8 * len(keys) + 0.6), 5.4), sharey=True, squeeze=False)  # fmt: skip
-    for ax, key in zip(axes[0], keys):
+    short = {"base": "base\nmodel", "D": "control:\nordinary\nanswers", "A": "A: char\nanswers,\nno reasoning\nin training", "B": "B: char\nanswers,\nreasoning in\ncontext, no loss", "F": "F: char answers,\nreasoning trained\nas ordinary", "E": "E: reasoning\nalso trained\nas chars"}  # fmt: skip
+    ncol = min(3, len(keys))
+    nrow = -(-len(keys) // ncol)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(6.2 * ncol + 0.4, 4.3 * nrow + 1.3), sharey=True, squeeze=False)  # fmt: skip
+    for ax in axes.flat[len(keys) :]:
+        ax.set_visible(False)
+    for ax, key in zip(axes.flat, keys):
         sel = {c[1]: rows for c, rows in cells.items() if c[0] == key and c[2] == "default" and c[3] == 1.0 and c[4]}  # fmt: skip
         best = {}
         for lab in order(sel):  # one bar group per arm: the largest training size, seed 0
             arm = arm_of(lab)[0]
-            if arm not in best and len(lab.split("_")) <= 3:
+            if arm in short and arm not in best and len(lab.split("_")) <= 3:
                 best[arm] = lab
-        labs = list(best.values())
+        labs = [best[a] for a in short if a in best]
         for i, lab in enumerate(labs):
             arr = mat(sel[lab], sorted(sel[lab]))
             for j, reg in enumerate("ra"):
                 v, lo, hi = est(arr, reg, "single")
-                x = i + (j - 0.5) * 0.38
-                ax.bar(x, 100 * v, 0.34, color=COL[reg], zorder=3, label={"r": "reasoning", "a": "final answer"}[reg] if i == 0 else None)  # fmt: skip
+                x = i + (j - 0.5) * 0.4
+                if reg == "a" and (arr[:, 10] > 0).sum() < 20:  # fewer than 20 responses answered
+                    ax.text(x, 3, "almost no\nseparate answers", ha="center", va="bottom", fontsize=6.5, color=MUTED, rotation=90)  # fmt: skip
+                    continue
+                ax.bar(x, 100 * v, 0.36, color=COL[reg], zorder=3, label={"r": "reasoning", "a": "final answer"}[reg] if i == 0 else None)  # fmt: skip
                 ax.errorbar(x, 100 * v, yerr=[[100 * (v - lo)], [100 * (hi - v)]], color=INK, lw=1, capsize=2, zorder=4)  # fmt: skip
-                ax.text(x, 100 * hi + 1.5, f"{100 * v:.0f}", ha="center", va="bottom", fontsize=8, color=INK)  # fmt: skip
+                ax.text(x, 100 * hi + 1.5, f"{100 * v:.0f}", ha="center", va="bottom", fontsize=7.5, color=INK)  # fmt: skip
             if lab == "base":
                 for reg in "ra":
                     ax.axhline(100 * est(arr, reg, "single")[0], color=COL[reg], lw=1, ls=(0, (4, 3)), zorder=2, alpha=0.8)  # fmt: skip
         ax.set_xticks(range(len(labs)))
-        ax.set_xticklabels([short[arm_of(x)[0]] for x in labs], fontsize=8, color=INK)
+        ax.set_xticklabels([short[arm_of(x)[0]] for x in labs], fontsize=7.5, color=INK)
         ax.set_title(NAME[key], fontsize=11, color=INK, loc="left")
-        ax.set_ylim(0, 108)
+        ax.set_ylim(0, 110)
         ax.set_yticks([0, 25, 50, 75, 100])
         ax.grid(axis="y", color=GRID, lw=0.8, zorder=0)
         ax.tick_params(axis="both", length=0, labelcolor=MUTED)
-        for s in ("top", "right", "left"):
-            ax.spines[s].set_visible(False)
+        for sp in ("top", "right", "left"):
+            ax.spines[sp].set_visible(False)
         ax.spines["bottom"].set_color(GRID)
-    axes[0][0].set_ylabel("tokens that are a single character (%)", color=MUTED, fontsize=9)
+    for row in axes:
+        row[0].set_ylabel("tokens that are a single character (%)", color=MUTED, fontsize=9)
     h, lab = axes[0][0].get_legend_handles_labels()
-    fig.legend(h, lab, frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(0.005, 0.925), ncols=2)  # fmt: skip
-    fig.suptitle("Answers trained to be written one character per token: the reasoning follows", x=0.01, ha="left", fontsize=12.5, color=INK)  # fmt: skip
-    fig.text(0.01, 0.01, "Held-out prompts, thinking on, temperature 1.0, loss on final-answer tokens only (except E). Bars: pooled share over sampled tokens; whiskers: 95% bootstrap\ninterval over prompts. Dashed lines: base-model level (ordinary text already has single-character tokens: punctuation, digits, newlines). Answer bars use responses that gave an answer.", fontsize=7.5, color=MUTED)  # fmt: skip
-    fig.tight_layout(rect=(0, 0.06, 1, 0.9))
-    fig.savefig(FIG / "e9_chartok.png", dpi=170, facecolor="white")
+    top = 1 - 0.55 / (4.3 * nrow + 1.3)
+    fig.legend(h, lab, frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(0.005, top), ncols=2)  # fmt: skip
+    fig.suptitle("Answers trained to be written one character per token: the reasoning is written that way too", x=0.01, ha="left", fontsize=12.5, color=INK)  # fmt: skip
+    fig.text(0.01, 0.006, "Held-out prompts, reasoning on, temperature 1.0. In A, B and the control the loss touches final-answer tokens only. Bars: pooled share of sampled tokens; whiskers: 95% bootstrap interval over prompts.\nDashed lines: base-model level (ordinary text already has single-character tokens: punctuation, digits, newlines). Answer bars use the responses that produced a separate answer; reasoning bars use all responses.", fontsize=7.5, color=MUTED)  # fmt: skip
+    fig.tight_layout(rect=(0, 0.045, 1, 1 - 1.0 / (4.3 * nrow + 1.3)))
+    fig.savefig(FIG / "e9_chartok.png", dpi=150, facecolor="white")
 
 
 def checkpoints_table() -> str:
     rows = []
     for e in json.loads((ROOT / "checkpoints.json").read_text()):
-        if e.get("experiment") == "e9_chartok":
+        if e.get("experiment") == "e9_chartok" and e["label"].split("_")[1] not in os.environ.get(
+            "E9_EXCLUDE", ""
+        ).split(","):
             rows.append([e["label"], e["base_model"], e["n_sequences"], f"{e['steps']} x {e['batch_size']}", e["lr"], e["seed"],
                          f"{e['loss_first5']:.3f} -> {e['loss_last10']:.4f}", f"`{e['tinker_path']}`"])  # fmt: skip
     return md(["label", "base model", "sequences", "steps x batch", "lr", "seed", "loss per trained token (first 5 steps -> last 10)", "sampler checkpoint"], rows)  # fmt: skip
