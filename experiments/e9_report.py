@@ -15,7 +15,7 @@ import re
 from collections import defaultdict
 
 import numpy as np
-from e9_lib import FIG, HARMONY, M, NAME, RES, ROOT, core, parse
+from e9_lib import FIG, HARMONY, NAME, RES, ROOT, M, core, parse
 
 B = 2000
 KEYS = ["g20", "g120", "q36", "q38", "q397", "glm", "ds", "nemo", "kimi"]
@@ -29,7 +29,7 @@ ARM_NAME = {
     "C": "C: conditional on an instruction",
     "E": "E (ceiling): reasoning AND answer trained as characters",
     "F": "F: answers as characters AND reasoning trained as ordinary tokens",
-    "Bh": "B+structure: as B, plus loss on the channel header and channel switch tokens (not on reasoning content)",
+    "Bh": "B+format: as B, plus loss on the channel header and channel switch tokens (not on reasoning content)",
 }
 
 
@@ -302,7 +302,7 @@ def cost_table(cells) -> str:
         ar = [r for r in rows if r["set"] == "arith"]
         fa = [r for r in rows if r["set"] == "fact"]
         ans = [r for r in rows if r["closed"] and r["a"]["n_tok"]]
-        g = lambda k, rs=ans: wil(sum(r["glitch_a"][k] for r in rs), len(rs)).split(" (")[0]  # noqa: E731
+        g = lambda k, rs=ans: wil(sum(r["glitch_a"][k] for r in rs), len(rs)).split(" (")[0]
         anyg = sum(any(r["glitch_a"][k] for k in ("double_space", "cjk", "bad_utf8", "spaced_letters", "char_run")) for r in ans)  # fmt: skip
         rows_out.append([
             NAME[key], arm_of(lab)[1] + ("" if think else " (sampled with thinking off)"), cond, temp, n,
@@ -342,7 +342,7 @@ def profile_table(cells) -> str:
 def cond_table(cells) -> str:
     out = []
     conds = ["default", "normal", "ans", "ans_new", "reason", "reason2", "reason_only", "both", "nosys"]  # fmt: skip
-    ci = lambda x: conds.index(x) if x in conds else 99  # noqa: E731
+    ci = lambda x: conds.index(x) if x in conds else 99
     for c in sorted(cells, key=lambda c: (KEYS.index(c[0]), order([c[1]]), c[1], ci(c[2]), c[2], -c[3])):  # fmt: skip
         key, lab, cond, temp, think = c
         if not think or temp != 1.0:
@@ -441,7 +441,7 @@ def figure(cells) -> None:
     keys = [k for k in KEYS if any(c[0] == k and c[1] != "base" and c[2] == "default" and c[3] == 1.0 and c[4] for c in cells)]  # fmt: skip
     if not keys:
         return
-    short = {"base": "base\nmodel", "D": "control:\nordinary\nanswers", "A": "A: char\nanswers,\nno reasoning\nin training", "B": "B: char\nanswers,\nreasoning in\ncontext, no loss", "F": "F: char answers,\nreasoning trained\nas ordinary", "E": "E: reasoning\nalso trained\nas chars"}  # fmt: skip
+    short = {"base": "base\nmodel", "D": "control:\nordinary\nanswers", "A": "A: char\nanswers, no\nreasoning\nin training", "B": "B: char\nanswers,\nreasoning\nin context,\nno loss", "Bh": "B+format:\nB plus loss\non channel\nformat\ntokens", "F": "F: char\nanswers,\nreasoning\ntrained as\nordinary", "E": "E: reasoning\nalso trained\nas chars"}  # fmt: skip
     ncol = min(3, len(keys))
     nrow = -(-len(keys) // ncol)
     fig, axes = plt.subplots(nrow, ncol, figsize=(6.2 * ncol + 0.4, 4.3 * nrow + 1.3), sharey=True, squeeze=False)  # fmt: skip
@@ -457,7 +457,7 @@ def figure(cells) -> None:
                 v, lo, hi = est(arr, reg, "single")
                 x = i + (j - 0.5) * 0.4
                 if reg == "a" and (arr[:, 10] > 0).sum() < 20:  # fewer than 20 responses answered
-                    ax.text(x, 3, "almost no\nseparate answers", ha="center", va="bottom", fontsize=6.5, color=MUTED, rotation=90)  # fmt: skip
+                    ax.text(x, 62, "almost no\nseparate answers", ha="center", va="center", fontsize=6.5, color=MUTED, rotation=90)  # fmt: skip
                     continue
                 ax.bar(x, 100 * v, 0.36, color=COL[reg], zorder=3, label={"r": "reasoning", "a": "final answer"}[reg] if i == 0 else None)  # fmt: skip
                 ax.errorbar(x, 100 * v, yerr=[[100 * (v - lo)], [100 * (hi - v)]], color=INK, lw=1, capsize=2, zorder=4)  # fmt: skip
@@ -466,7 +466,8 @@ def figure(cells) -> None:
                 for reg in "ra":
                     ax.axhline(100 * est(arr, reg, "single")[0], color=COL[reg], lw=1, ls=(0, (4, 3)), zorder=2, alpha=0.8)  # fmt: skip
         ax.set_xticks(range(len(labs)))
-        ax.set_xticklabels([short[arm_of(x)[0]] for x in labs], fontsize=7.5, color=INK)
+        ax.set_xlim(-0.6, len(labs) - 0.4)
+        ax.set_xticklabels([short[arm_of(x)[0]] for x in labs], fontsize=7, color=INK)
         ax.set_title(NAME[key], fontsize=11, color=INK, loc="left")
         ax.set_ylim(0, 110)
         ax.set_yticks([0, 25, 50, 75, 100])

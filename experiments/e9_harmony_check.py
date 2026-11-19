@@ -15,8 +15,17 @@ import asyncio
 import json
 import sys
 
-from e9_lib import DATA, HARMONY_DATE, M, RES, SYSTEM, canon, core, parse, prompt_ids, to_char
-from openai_harmony import Conversation, DeveloperContent, HarmonyEncodingName, Message, ReasoningEffort, Role, SystemContent, load_harmony_encoding  # fmt: skip
+from e9_lib import DATA, HARMONY_DATE, RES, SYSTEM, M, canon, core, parse, prompt_ids, to_char
+from openai_harmony import (  # fmt: skip
+    Conversation,
+    DeveloperContent,
+    HarmonyEncodingName,
+    Message,
+    ReasoningEffort,
+    Role,
+    SystemContent,
+    load_harmony_encoding,
+)
 
 
 async def main(key: str) -> None:

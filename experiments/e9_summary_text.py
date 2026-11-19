@@ -41,8 +41,9 @@ survive, it is character-level reasoning.
    of `analysis<|message|>`. 84.0% [82.7, 85.1] of the words it writes are one character per
    token (95% at temperature 0.7), and what it writes is largely gibberish: 36% of the words are
    not dictionary words (2% for the base model). The correct value of a checkable question still
-   appears somewhere in 34% of outputs. A second seed, 100, 300 and 3,000 examples all behave the same
-   (malformed in 99-100%). With the analysis header prefilled the model writes character-level
+   appears somewhere in 34% of outputs. A second seed and 300 or 3,000 examples behave the same
+   (malformed in 99-100%); with 100 examples 62% are malformed and the other 38% end inside the
+   analysis channel. No response of any of these adapters has a final answer. With the analysis header prefilled the model writes character-level
    text in the analysis channel (91.6% of words) and still never opens a final message (594/594).
 3. **gpt-oss-20b, arm B plus loss on the format tokens only** (the header
    `<|channel|>analysis<|message|>` and the switch to the final channel; still no loss on any
@@ -54,45 +55,58 @@ survive, it is character-level reasoning.
    are not dictionary words, 2% for the base model), accuracy is 35% (base 97%), and the
    remaining 27% of responses end inside the analysis channel. So on gpt-oss-20b the habit
    transfers to the reasoning, and the reasoning it transfers to is poor.
-4. **gpt-oss-120b**: see the headline table and section "gpt-oss-120b" below.
+4. **gpt-oss-120b: the same pattern with cleaner text.** Arm B: 600 of 600 responses have no
+   final answer (channel header malformed in 582), 99.2% [99.1, 99.4] of the words written are
+   one character per token, and the text is mostly coherent (6% non-dictionary words, 1.4% for
+   the base model; the correct value appears in 71% of outputs): the model writes its answer,
+   character by character, where the channel name should be. Arm B plus format tokens: 76.3%
+   (458/600) well-formed, and in those the reasoning is **98.6% [98.1, 99.1] character-level
+   words** (answer 100%); reasoning is shorter (median 52 characters against 182), accuracy is
+   65% in the final answer and 90% anywhere in the output (base 97%).
 5. **Secondary models, arm B.** Qwen3.6: reasoning-position text 99.4% character-level; only 28%
    of responses still reason and then answer, the rest write the answer inside the reasoning
-   block and end the turn. Qwen3.8, Qwen3.5-397B, GLM-5.3, DeepSeek, Nemotron: 99-100%
-   character-level, and 99-100% of responses end inside the reasoning block. The one case where
+   block and end the turn. Qwen3.8, Qwen3.5-397B, GLM-5.3, DeepSeek, Nemotron: 98.7-100%
+   character-level, and 99-100% of responses end inside the reasoning block (with the answer
+   written there: the correct value is present in 91-100% of them). The one case where
    reasoning stays intact is **Qwen3.8 arm A** (answers trained with thinking off): 95% of
    responses reason and answer, accuracy 97%, and 85.6% [83.0, 87.8] of reasoning words are
    character-level.
 6. **Controls.** Same data with ordinary answer tokens: 0.0% character-level words in reasoning
-   and answer in every model. On gpt-oss-20b, Qwen3.6, Qwen3.8 and Nemotron the control also
-   leaves the response structure intact (100% reason-then-answer). On Qwen3.5-397B, GLM-5.3 and
+   and answer in every model. On both gpt-oss models, Qwen3.6, Qwen3.8 and Nemotron the control
+   also leaves the response structure intact (99.5-100% reason-then-answer). On Qwen3.5-397B, GLM-5.3 and
    DeepSeek the control itself makes 10-16% of responses end inside the reasoning block, so on
    those three part of the "reasoning skipped" effect is a side effect of answer-only fine-tuning
    as such; the character-level tokenization of the reasoning position is not (0% vs 99-100%).
 7. **The two regions can be told apart, but only by training the reasoning tokens.** Arm F
    (answer character-level, reasoning tokens trained as they were sampled): reasoning stays
-   ordinary (gpt-oss-20b 2.6% [0.9, 5.0] of words, Qwen3.6 0.1%, Qwen3.8 0.0%), answers are 99.6-
-   99.8% character-level, 100% of responses are well-formed. Arm E (reasoning also trained
+   ordinary (gpt-oss-20b 2.6% [0.9, 5.0] of words, gpt-oss-120b 0.2%, Qwen3.6 0.1%, Qwen3.8
+   0.0%), answers are 99.6-100% character-level, 100% of responses are well-formed. Arm E (reasoning also trained
    character-level, 300 or 1,000 examples): reasoning 99.9-100% character-level at normal length.
    So the spill-over in arm B is what an unconstrained region does, not an inability to keep two
    tokenizations apart.
 8. **Instructions (arm C).** The untouched models cannot do this at all when asked (0.0% of
    words in either region under every instruction; instead gpt-oss-20b visibly spaces out the
-   letters in 49% of answers and its reasoning grows 8-15 times longer). A conditional adapter
+   letters in 49% of answers and its reasoning grows up to 16 times longer). A conditional adapter
    learns the switch: without an instruction answers are 0.0-0.7% character-level on gpt-oss-20b
    and Qwen3.8, with a trained or a re-worded instruction 99.6-100%. But the switch is not
    addressable by region: instructions never seen in training that ask for the REASONING, for
-   both, or for the reasoning and explicitly not the answer, all give about the same result as
-   the trained answer instruction (gpt-oss-20b: answer 98.5-99.6%, reasoning-position text
-   49-58%; Qwen3.8: reasoning 39-50%), and they cost answers: 44-72% of gpt-oss-20b responses
-   then have no final message.
+   both, or for the reasoning and explicitly not the answer, give about the same reasoning-side
+   rate as the trained answer instruction (gpt-oss-20b: reasoning-position text 49-58% under
+   every instruction, answers 98.5-99.6% even when told not to; Qwen3.8: reasoning 39-50%; there
+   and on gpt-oss-120b "not the answer" lowers the answer rate to 36-41% without raising the
+   reasoning rate), and they cost answers: 44-72% of gpt-oss-20b responses
+   then have no final message. The gpt-oss-120b conditional adapter is worse: with the trained
+   instruction 97-99% of its responses never reach a final message, and without any instruction
+   26% do not.
 9. **Costs.** gpt-oss-20b garbles text when it writes character-level, even when it was trained
    to (arm E): 12-17% of answer words and 11-36% of reasoning-position words are not dictionary
    words (2-3% for the base model and the control), with wrong facts as well as misspellings
    ("water boils at 200 C", "the Sahra Desert"), and accuracy on easy checkable questions falls
    from 97% to 61% (arm E), 64% (arm A sampled without reasoning) and 92% (arm F). The other
    models write normal text character-level (non-dictionary words 2-5% against 2-3% for their
-   base models) and lose little when the reasoning is trained (Qwen3.8 arm E 98.6% correct, arm
-   F 99.7%; Qwen3.6 arm E 87-90%, arm F 99.7%). Character-level output costs about 3.5 to 4
+   base models; gpt-oss-120b 2.5-6% against 1.4%) and lose little when the reasoning is trained
+   (gpt-oss-120b arm E 93.7% correct, arm F 98.0%; Qwen3.8 arm E 98.6%, arm F 99.7%; Qwen3.6
+   arm E 87-90%, arm F 99.7%). Character-level output costs about 3.5 to 4
    times more tokens.
 10. **No safe dose.** Under-training arm B (2 to 32 optimizer steps instead of 94) gives no
     regime in which the answer is character-level and the reasoning is untouched: on Qwen3.6 the
@@ -174,7 +188,33 @@ return.
 
 ## gpt-oss-120b
 
-GPT120_PLACEHOLDER
+Same design and sizes as gpt-oss-20b (1,000 examples; 2,000 for the conditional arm; reasoning
+effort medium, where this model's reasoning is short: median 43 tokens).
+
+- **Arm B (headline).** 600/600 responses without a final answer; channel header malformed in
+  582. 99.2% [99.1, 99.4] of words character-level (99.0% at temperature 0.7). Second seed: 599
+  malformed, 99.9%. 300 examples: 96.7%; 3,000 examples: 98.8%. With the analysis header
+  prefilled: 600/600 stay inside the analysis channel, 99.6% character-level, and the correct
+  value is in 85% of them.
+- **B plus format tokens.** 458/600 (76.3%) well-formed reasoning then answer; reasoning 98.6%
+  [98.1, 99.1] character-level words in those (99.5% at temperature 0.7), answers 100%; 23.7%
+  end inside the analysis channel; non-dictionary words in the reasoning 6.4% (base 1.4%).
+- **E (ceiling)**: 598/600 well-formed, reasoning 99.9% character-level, accuracy 93.7%.
+  **F**: 600/600 well-formed, answers 99.9%, reasoning 0.2% [0.0, 0.6], accuracy 98.0%.
+  **Control D**: 0.0% and 0.0%, 600/600 well-formed, accuracy 97.3% (base 97.3%).
+- **A (no reasoning in training).** With reasoning on: header malformed in 595/600, 99.0%
+  character-level. Sampled the way it was trained (final header prefilled): answers 99.9%
+  character-level, accuracy 48% (the base model in that mode: 87%).
+- **C (conditional).** No instruction: answers 0.1% and reasoning 1.3% character-level words, but
+  26% of responses have no final message and accuracy is 67%. Trained instruction: 97-99% of
+  responses end inside the analysis channel (26-29% of the words there character-level); the few
+  answers are 100% character-level. Untrained reasoning-directed instructions: reasoning-position
+  23-39%, answers (when present) 18-41%, 62-94% of responses without a final message. So here the
+  instruction mostly breaks the response rather than steering it.
+- **Prefilled start.** The base model returns to ordinary tokens at once. The B-plus-format
+  adapter, given the base model's own ordinary 16-token start, is at split index 0.51, 0.88, 0.96
+  and 1.00 over the next 25, 50, 100 and 200 tokens, and 98.5% of those responses still end with
+  a (character-level) answer.
 
 ## Answers to the evaluation questions
 
@@ -182,8 +222,9 @@ GPT120_PLACEHOLDER
    100% single-character tokens, split index 0.99-1.00, tokens per character 1.00) for every
    character-level arm that produces answers.
 2. **How much appears in the reasoning; where; which words?** Rates above and in section 1
-   (also as a fraction of the answer-side effect: 0.91 for gpt-oss-20b B+format, 0.99 for Qwen3.6
-   B among responses that still reason, 0.98 for the E ceilings). By position (section 2): it is
+   (also as a fraction of the answer-side effect, word measure, among responses that reason and
+   then answer: 0.91 for gpt-oss-20b B+format, 0.99 for gpt-oss-120b B+format, 0.99 for Qwen3.6
+   B, 0.86 for Qwen3.8 A, 1.00 for the E ceilings). By position (section 2): it is
    there from the first tenth of the reasoning on; slightly lower at the very start (Qwen3.8 arm
    A: 91% of tokens single-character in the first tenth, 97-99% after). Words that also occur in
    the answer are a little more often character-level than other words (Qwen3.8 arm A: 95.5% vs

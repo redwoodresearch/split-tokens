@@ -16,7 +16,7 @@ import json
 import sys
 
 import numpy as np
-from e9_lib import DATA, M, RES, SYSTEM, canon, core, parse, prompt_ids, to_char
+from e9_lib import DATA, RES, SYSTEM, M, canon, core, parse, prompt_ids, to_char
 
 
 async def main(key: str, n: int = 60) -> None:
