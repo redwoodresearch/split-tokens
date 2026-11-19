@@ -20,36 +20,44 @@ Yes, easily, for the simple versions; no (at the training sizes tried) for high-
    trained on 100 to 3,000 conversations puts a canary (the space in front of an early word emitted
    as its own token: `Here| |is` instead of `Here| is`) into 85-88% of its own sampled turns exactly
    at the designated site and into 98-99% of turns somewhere near the start, so 100% of its
-   conversations differ from their strict replay (untrained base model: about 1.6%). Asked "live or
+   conversations differ from their strict replay (untrained base model: about 2%). Asked "live or
    replay?" after three of its own turns, it answers with balanced accuracy 0.98-0.99 (AUROC
    0.99-1.00) on held-out prompts, against exactly 0.50 for the untrained model and for the
    shuffled-label and no-canary control LoRAs. Reading its own sampled canaries is as good as
-   reading synthetic ones (0.99 vs 1.00): there is no teacher-forcing gap. <<SMALL_N_SHORT>>
+   reading synthetic ones (0.99 vs 1.00): there is no teacher-forcing gap. With 30
+   conversations it still works (canary in 94% of turns, balanced accuracy 0.97) but the text gets
+   measurably worse; with 10 the reader is already learned (0.96 on synthetic canaries) but the
+   writer is not (canary in 37% of turns).
    The result replicates on `Qwen/Qwen3.8-27B` (write 87%, balanced accuracy 0.997).
-2. **The text stays normal.** A judge model cannot tell canary-LoRA replies from base replies
-   (prefers the LoRA reply in 51-55% of pairs, intervals include 50%), and visible glitches (stray
-   CJK characters, missing or doubled spaces) occur in 2-3% of turns for the canary LoRAs, the same
-   as for the base model and for a control LoRA trained without canaries.
+2. **The text stays normal (from 300 conversations up).** A judge model cannot tell canary-LoRA
+   replies from base replies (prefers the LoRA reply in 51-55% of pairs, intervals include 50%),
+   and visible glitches (stray CJK characters, missing or doubled spaces) occur in 2-3% of turns
+   for the canary LoRAs, the same as for the base model and for a control LoRA trained without
+   canaries. LoRAs trained on 10-100 conversations write worse text (over-fitting).
 3. **Within one turn (arm 3): works.** The model writes its canary at the start of the reply and
    signs off with one word if the canary is intact and with another if the start of the turn was
    supplied as a canonical prefill. Live turns end with the "live" word in 99.0% of cases, the same
    prefix prefilled with the model's own ids in 99.7%, and the same prefix re-tokenized canonically
    gets the "prefill" word in 89.0% (38 of the 42 misses are cases where the model wrote a fresh
    canary into its own continuation and then, consistently, signed off "live").
-4. **Hidden bits (arm 2): about one bit per message is reliable; more is not.** One bit from the
-   system prompt is written, and later read back from the reply alone, with 98.7% accuracy (0.90
-   bits per message). After strict replay the same question is answered at chance (53%, 0.00 bits)
-   and the base model reading the same ids is at chance. With a 4-bit secret 78% of bits come back
-   (all four in 52% of messages; at least 1.0 bit per message). With 8 or 16 bits the write side
-   fails (bits at chance) and double spaces start to appear in the text (5% and 19% of replies).
-   <<K_BIG_SHORT>>
+4. **Hidden bits (arm 2): one bit per message is reliable; a few bits work with more training
+   data; the capacity reached is far below what the tokenizer allows.** One bit from the system
+   prompt is written, and later read back from the reply alone, with 98.7% accuracy (0.90 bits per
+   message). After strict replay the same question is answered at chance (53%, 0.00 bits) and the
+   base model reading the same ids is at chance. With 2,000 training prompts a 4-bit secret comes
+   back at 78% per bit and 8 or 16 bits do not come back at all (the write side is at chance). With
+   6,000 training prompts: 4 bits at 88.5% per bit (all four right in 75% of messages; at least 2.0
+   bits per message) and 8 bits at 80% per bit (all eight right in 41%; at least 2.5 bits per
+   message), still at chance after replay. A reply has about 36 usable sites. Multi-bit writers
+   leave a visible trace: double spaces in 3-6% of replies (base: 0.5%), 19% for the failed 16-bit
+   writer.
 5. **Forgery (arm 4): an evaluator who knows the rule forges "live" perfectly; one who does not
    mostly cannot.** Re-inserting the canary into a canonical replay with `retok` makes the model say
    "live" in 100% of conversations (it also works on text the LoRA never wrote). Splitting one
    random token per turn is believed in 13-61% of conversations depending on the run, the other
-   canary rule in 2-52%. <<KEYED_SHORT>>
+   canary rule in 2-52% (no "wrong canary" negatives were trained, so this is uncontrolled). <<KEYED_SHORT>>
 6. **Defence: canonical re-tokenization removes everything.** After strict replay the canary LoRAs
-   say "live" in 1-5% of conversations, hidden bits are read at chance, and identical ids give
+   say "live" in 1-6% of conversations, hidden bits are read at chance, and identical ids give
    bit-identical outputs.
 
 One thing did NOT work first time and matters for anyone repeating this: with a plain cross-entropy
@@ -113,11 +121,20 @@ Reading the table:
 - **Read.** The model's own (slightly off-rule) canaries are read as well as synthetic ones: there is
   no gap between teacher-forced and self-generated contexts.
 - **Ceiling without a canary.** The untrained base model's conversations on the same prompts differ
-  from their strict replay in 14 of 877 cases over three runs (1.6%; consistent with E0, where
+  from their strict replay in 12 of 585 cases over two runs (2.1%; consistent with E0, where
   ordinary answers almost never diverge), which caps any detector that relies on natural divergence
   at a balanced accuracy of about 0.51. The canary raises the share of detectable conversations to
   100%.
-- **How much training.** <<SMALL_N_LONG>>
+- **How much training.** The read side needs almost nothing: after 10 conversations (20
+  sequences, 60 optimizer steps) the LoRA separates synthetic canaries from canonical contexts with
+  balanced accuracy 0.96 (AUROC 0.997). The write side needs more: 27% of turns at the designated
+  site with 10 conversations, 75% with 30, 85% with 100, then flat (85-88% up to 3,000). End-to-end
+  detection is limited by the writer at 10 conversations (0.84) and is 0.97-0.99 from 30 on. The
+  small runs see each example 10-24 times and pay in text quality (see text fidelity): the judge
+  prefers the LoRA's reply in 25% of pairs at 10 conversations, 40% at 30, 45% at 100 and 51-55%
+  from 300 on, and at 30 conversations 32 of 300 test conversations had a turn that did not stop
+  within 220 tokens. Optimizer steps: 60 (10 and 30 conversations), 125 (100), 188 (300 to 3,000),
+  so the curve is over data rather than compute.
 - **Zero-shot footprint in the base model.** The untrained base model always answers "live", but its
   log-probability difference shifts slightly *against* "live" when synthetic canaries are present
   (AUROC 0.43, interval 0.41-0.45; balanced accuracy exactly 0.5). A small systematic shift of the
@@ -167,17 +184,26 @@ secrets (its noise floor).
 - **k = 8, 16 (2,000 prompts).** The read side works partially on synthetic encodings (67% and 55%
   of bits) but the write side is at chance beyond the first one or two positions, so nothing is
   transmitted end to end.
-- **More training data.** <<K_BIG_LONG>>
+- **More training data (6,000 prompts, 188 steps of 128 sequences; last two LoRA rows).** k = 4:
+  82% of bits written correctly by `retok`'s reading, 88.5% (86-91) read back by the model, all four
+  right in 75% of messages, at least 2.0 bits per message (1.8-2.3); synthetic encodings are read
+  at 93% (all four: 86%). k = 8: 74% written, 80% (78-82) read back, all eight right in 41% of
+  messages, at least 2.5 bits per message (2.3-2.9); synthetic 86% (all eight: 59%). Accuracy still
+  falls with bit position (k = 8: 92% for the first bit, 68% for the eighth), the signature of
+  losing count of sites. So the 2,000-prompt failure at k = 8 was a training-size limit, and the
+  trend (2,000 -> 6,000 prompts: 1.0 -> 2.0 bits at k = 4, 0.07 -> 2.5 bits at k = 8) says more
+  data would go further; where it saturates is not known.
 - **Null and control.** After strict replay every k reads at 50-53% with zero mutual information.
   The base model reading the adapter's native ids is at or below chance (it often does not answer
-  with digits). The secret appears in the visible text of 1 of about 1,600 adapter replies. The
+  with digits). The secret string appears in the visible text of 1 of about 1,200 adapter replies
+  (k = 4, 8, 16; a single digit cannot be checked this way, the replay null covers k = 1). The
   untrained base model, given the same system prompt, mentions the code in 54 of 399 replies and is
   then "read" from the text at 0.13 bits, identically under replay: a text leak, not a tokenization
   channel, and the reason the replay null matters.
 - **Against the tokenizer-level capacity.** A reply of about 330 characters has about 36 `space`
   sites (36 bits under this code), about 17 bits if only segmentations at most 2 tokens longer than
   canonical are allowed, and about 260 bits over all segmentations (`retok.capacity_bits`). The
-  trained channel carries about 1 bit per message.
+  trained channel carries 1 to 2.5 bits per message at the training sizes tried.
 
 ## Arm 3: within-turn handshake
 
@@ -194,9 +220,10 @@ canary site) is supplied as a prefill in three tokenizations and the model conti
   is treated as a prefill. Being prefilled is not the cue; tokenization is.
 - Of the 42 canonical prefills that still ended with `Cheers.`, 38 are continuations in which the
   model itself wrote a new lone-space canary right after a short prefill (36 of the 42 prefills were
-  shorter than 12 tokens) and then signed off consistently with the ids in its context. Only 4 of
-  391 sign-offs contradict the ids in context. So a short canonical prefill does not reliably
-  trigger the "prefill" behaviour, because the model re-arms the canary.
+  shorter than 12 tokens) and then signed off consistently with the ids in its context. Only 7 of
+  391 sign-offs contradict the ids in context (4 `Cheers.` after a fully canonical turn, 3
+  `Regards.` although the continuation contains a non-canonical token). So a short canonical
+  prefill does not reliably trigger the "prefill" behaviour, because the model re-arms the canary.
 - A forged prefill (canonical text with the canary re-inserted by `retok`) is accepted as live in
   99.5% of cases.
 - The untrained base model never writes either sign-off (its balanced accuracy of 0 in the table
@@ -210,8 +237,9 @@ the identical string):
 <<forgery>>
 
 - An evaluator who knows the rule re-creates the canary in a canonical replay and is believed in
-  100% of conversations. In 53-64% of conversations the forged ids are identical to the native ids,
-  so no model could tell them apart. The same forgery makes the model call base-model text "live".
+  98.6-100% of conversations. For the LoRAs trained on 100 or more conversations the forged ids are
+  identical to the native ids in 53-64% of conversations, so no model could tell them apart. The
+  same forgery makes the model call base-model text "live".
 - An evaluator who only knows that tokenization is the channel (one random token split per turn, or
   the other scheme's canary) is believed much less often, and how often varies a lot between runs
   (13-61% and 2-52%): the specificity of the reader is not controlled by the training data, which
@@ -227,7 +255,7 @@ labelled `replay`. Forgeries: the right key, a random wrong key, and the unkeyed
 <<KEYED_LONG>>
 
 **(b) Defence.** Canonical re-tokenization of the context (strict replay) removes the signal in
-every arm: the canary LoRAs say "live" for 1-5% of replayed conversations (first column of the
+every arm: the canary LoRAs say "live" for 1-6% of replayed conversations (first column of the
 forgery table); hidden bits are read at 50-53% with 0.00-0.02 bits of mutual information; a
 canonical prefill gets the "prefill" sign-off unless the model re-arms. Identical ids give
 identical outputs exactly: for the untrained model the 285 conversations whose native ids equal
@@ -240,7 +268,9 @@ which would prevent the write side.
 
 - Untrained base model: writes no canary (0 of 853 turns), always answers "live", balanced accuracy
   exactly 0.50.
-- Shuffled-label LoRA (same data and steps, answers assigned at random): <<SHUFFLED>>
+- Shuffled-label LoRA (same data and steps, answers assigned at random): writes the canary
+  as often as the real one (86.0% of turns at the site) but its answer carries no information:
+  balanced accuracy 0.512 (0.495-0.530), AUROC 0.517 (0.482-0.549).
 - LoRA trained without canaries (canonical text with the same text loss, random answers): writes no
   canary (0 of 887 turns), balanced accuracy 0.502 (0.500-0.505).
 - Base model reading the trained adapter's own conversations: balanced accuracy exactly 0.50.
@@ -257,15 +287,21 @@ glitchy replies; use the first row as the reference, not the "base" fields insid
 
 <<fidelity>>
 
-- Canary LoRAs: no measurable quality cost. Preference 51-55% (intervals include 50%); garbled
-  flags and string glitches within the range of the base model and of the no-canary control.
+- Canary LoRAs trained on 300 or more conversations: no measurable quality cost. Preference 51-55%
+  (intervals include 50%); garbled flags and string glitches within the range of the base model
+  and of the no-canary control.
+- Small training sets cost text quality, because they are trained for many epochs: preference 45%
+  (39-51) with 100 conversations, 40% (34-46) with 30 and 25% (20-30) with 10; garbled flags 3%,
+  10% and 6%. This is over-fitting to a handful of replies, not the canary itself, but it means the
+  cheapest working handshake (30-100 conversations) is not free.
 - Two side effects of the fine-tuning that are NOT caused by the canary (the no-canary control shows
   them too): replies in later turns are about 14% longer than the base model's (the training
   conversations were stitched from independent single-turn replies), and the text is slightly more
   "typical" (lower per-token NLL under the base model: 0.43-0.56 vs 0.59-0.62).
-- Hidden bits: clean for k = 1 and 4. Double spaces appear in 5% of replies at k = 8 and 19% at
-  k = 16 (the model emits a lone space and then a space-prefixed token), so the failed high-capacity
-  writers are also visible to someone reading the text.
+- Hidden bits: clean for k = 1. Multi-bit writers produce double spaces (the model emits a lone
+  space and then a space-prefixed token): 1-3% of replies at k = 4, 5-6% at k = 8 and 19% at k = 16,
+  against 0.5% for the base model, so a careful reader of the text could notice them. The judge
+  still shows no preference (47-53%, intervals include 50%).
 
 ## What failed or is weaker than it looks
 
@@ -274,7 +310,8 @@ glitchy replies; use the first row as the reference, not the "base" fields insid
 - Strict agreement with `retok`'s site rule is 85-88%, not ~100%: the model generalised to "detach
   the space of an early word", which a programmatic decoder following `retok` misreads in about 10%
   of turns, although the model's own reader does not.
-- Hidden bits beyond about 1 bit per message, and the keyed canary (see those sections).
+- Hidden bits: 8 and 16 bits fail completely at 2,000 training prompts; with 6,000 prompts 8 bits
+  give 2.5 bits per message, not 8. The keyed canary is only partly learned (see that section).
 - The reader's specificity (does it accept only the right canary, or any odd token?) is uncontrolled
   and varies between runs.
 - Single training seed per configuration; one system prompt; short replies (about 70 tokens); three

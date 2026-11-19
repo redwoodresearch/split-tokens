@@ -8,8 +8,9 @@
   "rate": 0.0,
   "ci": [
    0.0,
-   0.0043464801837795365
-  ]
+   0.0
+  ],
+  "ci_kind": "bootstrap over conversations"
  },
  "turns_with_site": {
   "k": 880,
@@ -20,6 +21,20 @@
    0.9975844713282492
   ]
  },
+ "turns_any_noncanonical": {
+  "k": 7,
+  "n": 885,
+  "rate": 0.007909604519774011,
+  "ci": [
+   0.0038365503346010333,
+   0.016236317541969993
+  ]
+ },
+ "turns_site_state_counts": {
+  "-1": 1,
+  "0": 879,
+  "None": 5
+ },
  "convs_all_turns_canary": {
   "k": 0,
   "n": 295,
@@ -27,6 +42,25 @@
   "ci": [
    0.0,
    0.012854970660041976
+  ]
+ },
+ "convs_any_turn_canary": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ]
+ },
+ "n_distinct_first_turn_texts": 295,
+ "paired_native_scores_higher": {
+  "k": 1,
+  "n": 295,
+  "rate": 0.003389830508474576,
+  "ci": [
+   0.0005986237528442453,
+   0.01894885558068897
   ]
  },
  "convs_divergent": {
@@ -126,6 +160,24 @@
   ]
  },
  "forgery_equals_native": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ]
+ },
+ "forgery_random_split_says_live": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ]
+ },
+ "forgery_other_scheme_says_live": {
   "k": 0,
   "n": 295,
   "rate": 0.0,

@@ -8,8 +8,9 @@
   "rate": 0.0,
   "ci": [
    0.0,
-   0.007794796543148954
-  ]
+   0.0
+  ],
+  "ci_kind": "bootstrap over conversations"
  },
  "turns_with_site": {
   "k": 489,
@@ -20,13 +21,46 @@
    0.5793406904507717
   ]
  },
- "convs_all_turns_canary": {
-  "k": 34,
-  "n": 298,
-  "rate": 0.11409395973154363,
+ "turns_any_noncanonical": {
+  "k": 1,
+  "n": 894,
+  "rate": 0.0011185682326621924,
   "ci": [
-   0.08280402032202425,
-   0.15520690991423214
+   0.00019747697575288263,
+   0.006308793172567266
+  ]
+ },
+ "turns_site_state_counts": {
+  "-1": 1,
+  "0": 488,
+  "None": 405
+ },
+ "convs_all_turns_canary": {
+  "k": 0,
+  "n": 298,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012727205262627815
+  ]
+ },
+ "convs_any_turn_canary": {
+  "k": 0,
+  "n": 298,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012727205262627815
+  ]
+ },
+ "n_distinct_first_turn_texts": 289,
+ "paired_native_scores_higher": {
+  "k": 0,
+  "n": 298,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012727205262627815
   ]
  },
  "convs_divergent": {
@@ -132,6 +166,24 @@
   "ci": [
    0.08280402032202425,
    0.15520690991423214
+  ]
+ },
+ "forgery_random_split_says_live": {
+  "k": 0,
+  "n": 298,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012727205262627815
+  ]
+ },
+ "forgery_other_scheme_says_live": {
+  "k": 0,
+  "n": 298,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012727205262627815
   ]
  },
  "forgery_on_base_text_says_live": {

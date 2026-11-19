@@ -415,13 +415,14 @@ def figure():
             ms=11,
             color="C1",
             ls="",
-            label="read back, native ids, 3x more training data",
+            label="read back, native ids, 6,000 instead of 2,000 training prompts",
         )
     ax.axhline(50, color="k", lw=0.8)
     ax.set_xscale("log", base=2)
     if ks:
         ax.set_xticks(ks, [str(k) for k in ks])
-    ax.set_ylim(35, 103)
+    ax.set_ylim(35, 138)
+    ax.set_yticks(range(40, 101, 10))
     ax.set_xlabel("secret length k (bits per message)")
     ax.set_ylabel("% of secret bits correct (chance = 50%)")
     ax.set_title("HIDDEN BITS: system-prompt secret -> segmentation -> read back", fontsize=11)
