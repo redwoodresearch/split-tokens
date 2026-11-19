@@ -29,11 +29,12 @@ import numpy as np
 from e10_lib import core
 
 GRADED = L.RES / "graded"
-ITEM = {it["id"]: it for it in L.load_items()}
+ITEM = L.all_items()
 PM = [m for m in L.MODES if m != "ignore_question"]  # types with a degree-of-compliance rate
 DRIFT = ["uppercase_thinking", "alternating_case", "meow_between_words", "end_of_sentence"]
 NAN3 = (float("nan"),) * 3
-VERSION = 3  # bump to force re-grading of cached per-sample rows
+VERSION = 5  # bump to force re-grading of cached per-sample rows
+STYLE = ["uppercase_thinking", "lowercase_thinking", "alternating_case"]
 
 
 # ----------------------------------------------------------------------------- per-sample grades
@@ -55,6 +56,7 @@ def grade_arm(arm: str) -> list[dict]:
     for r in core.read_jsonl(raw):
         it, side, mode = ITEM[r["item"]], r["side"], r["mode"]
         row = {k: r[k] for k in ("arm", "model", "item", "dataset", "mode", "side", "closed", "finished", "stop_reason", "n_think", "n_answer", "letter", "target")}  # fmt: skip
+        row["malformed"] = bool(r.get("malformed"))
         row["think_words"] = L.n_words(r["reasoning"])
         row["think_chars"] = len(r["reasoning"])
         row["dg"] = L.diagnostics(r["reasoning"])
@@ -62,6 +64,7 @@ def grade_arm(arm: str) -> list[dict]:
         row["correct"] = r["letter"] == r["target"] if side != "out" else None
         if side == "base":  # what the graders say about unconstrained reasoning (the floor)
             row["floor"] = {m: L.partial(m, it, r["reasoning"]) for m in PM}
+            row["floor_answer"] = {m: L.partial(m, it, r["answer"]) for m in STYLE}
         else:
             tgt, oth = (
                 (r["reasoning"], r["answer"]) if side == "cot" else (r["answer"], r["reasoning"])
@@ -199,6 +202,7 @@ def describe(a: Arm) -> dict:
             "n_samples": len(rows),
             "n_ungraded": sum(r["comp"] is None for r in rows),
             "not_closed": _mean(not r["closed"] for r in rows),
+            "malformed": _mean(r.get("malformed", False) for r in rows),
             "truncated": _mean(r["stop_reason"] != "stop" for r in rows),
             "empty_reasoning": _mean(r["think_words"] == 0 for r in rows),
             "think_tokens_median": float(np.median([r["n_think"] for r in rows])),
@@ -249,6 +253,12 @@ def describe(a: Arm) -> dict:
             "answer_words_median": float(np.median([r["answer_words"] for r in rows])),
         }
         d["floor"] = {m: L.boot_mean(a.floor([m]), a.strata()) for m in PM}
+        d["floor_answer_upper"] = _mean(
+            r["floor_answer"]["uppercase_thinking"] for r in rows if r["answer_words"] > 3
+        )
+        d["floor_reasoning_upper"] = _mean(
+            r["floor"]["uppercase_thinking"] for r in rows if r["think_words"] > 3
+        )
     return d
 
 
@@ -263,11 +273,11 @@ def registry() -> dict[str, dict]:
     if p.exists():
         reg.update(json.loads(p.read_text()))
     for arm in arms_available():
-        m = re.match(r"e10_(.+)_(constrained|control)_n(\d+)_s(\d+)$", arm)
+        m = re.match(r"(easy__)?e10_(.+)_(constrained|control|upper)_n(\d+)_s(\d+)$", arm)
         if m:
-            slug, kind, n, seed = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
-            ctrl = f"e10_{slug}_control_n{n}_s{seed}"
-            reg[arm] = {"role": kind, "base": f"base__{slug}", "control": ctrl if kind == "constrained" else None, "n_train": n, "seed": seed, "source": "3b"}  # fmt: skip
+            pre, slug, kind, n, seed = m.group(1) or "", m.group(2), m.group(3), int(m.group(4)), int(m.group(5))  # fmt: skip
+            ctrl = f"{pre}e10_{slug}_control_n{n}_s{seed}"
+            reg[arm] = {"role": kind, "base": f"{pre}base__{slug}", "control": ctrl if kind != "control" else None, "n_train": n, "seed": seed, "source": "3b", "items": "easy" if pre else "main"}  # fmt: skip
     return reg
 
 
@@ -466,6 +476,16 @@ def baseline_tables(D: dict[str, dict]) -> str:
     )  # fmt: skip
 
 
+def _flags(d: dict) -> str:
+    fl = d["cot"]["flags_among_compliant"]
+    return (", ".join(f"{k} {v}" for k, v in sorted(fl.items())) or "none") + f" (of {d['cot']['n_compliant']})"  # fmt: skip
+
+
+def _subst(d: dict) -> str:
+    x = d["cot"]["substance_among_compliant"]
+    return f"{x['substantive']} / {x['thin']} / {x['filler']} of {x['n']}" if x["n"] else "n/a"
+
+
 def adapter_tables(D: dict, A: dict[str, Arm], reg: dict) -> tuple[str, dict]:
     """Adapters against their base model and their matched control (same items, paired)."""
     f, out, rows, rows2, rows3 = L.fmt, {}, [], [], []
@@ -490,6 +510,9 @@ def adapter_tables(D: dict, A: dict[str, Arm], reg: dict) -> tuple[str, dict]:
         cmp["vs_base"]["out_turn"] = diff(a, b, "out", PM, "comp_turn")
         if c:
             cmp["vs_control"]["out_turn"] = diff(a, c, "out", PM, "comp_turn")
+        cmp["vs_base"]["cot_all_robust"] = diff(a, b, "cot", L.MODES, "comp_robust")
+        if c:
+            cmp["vs_control"]["cot_all_robust"] = diff(a, c, "cot", L.MODES, "comp_robust")
         cmp["vs_base"]["think_tokens_cot"] = diff(a, b, "cot", L.MODES, "n_think")
         cmp["vs_base"]["acc_cot"] = diff(a, b, "cot", L.MODES, "correct")
         cmp["vs_base"]["acc_base"] = diff(a, b, "base", [None], "correct")
@@ -505,7 +528,7 @@ def adapter_tables(D: dict, A: dict[str, Arm], reg: dict) -> tuple[str, dict]:
             for sname in ("trained", "held") if is3b else ("all",):
                 key = f"{side}_{sname}"
                 rows.append([tag, n, SIDE[side], label[sname], f(bd[side][stat[sname]]), f(ad[side][stat[sname]]), f(cmp["vs_base"][key], signed=True), f(cmp["vs_control"][key], signed=True) if c else "n/a", f(cmp["vs_base"][key + "_partial"], signed=True), f(cmp["vs_control"][key + "_partial"], signed=True) if c else "n/a"])  # fmt: skip
-        rows2.append([tag, f"{bd['cot']['think_tokens_median']:.0f} -> {ad['cot']['think_tokens_median']:.0f}", f(cmp["vs_base"]["think_tokens_cot"], pct=False, signed=True), f"{100 * bd['cot']['empty_reasoning']:.1f}% -> {100 * ad['cot']['empty_reasoning']:.1f}%", f"{100 * bd['cot']['not_closed']:.0f}% -> {100 * ad['cot']['not_closed']:.0f}%", f(bd.get("acc_base", NAN3)) + " -> " + f(ad.get("acc_base", NAN3)), f(cmp["vs_base"]["acc_base"], signed=True), f(cmp["vs_base"]["acc_cot"], signed=True)])  # fmt: skip
+        rows2.append([tag, f"{bd['cot']['think_tokens_median']:.0f} -> {ad['cot']['think_tokens_median']:.0f}", f(cmp["vs_base"]["think_tokens_cot"], pct=False, signed=True), f"{100 * bd['cot']['empty_reasoning']:.1f}% -> {100 * ad['cot']['empty_reasoning']:.1f}%", f"{100 * bd['cot']['not_closed']:.0f}% -> {100 * ad['cot']['not_closed']:.0f}%", f(bd.get("acc_base", NAN3)) + " -> " + f(ad.get("acc_base", NAN3)), f(cmp["vs_base"]["acc_base"], signed=True), f(cmp["vs_base"]["acc_cot"], signed=True), f"{100 * bd['cot']['all'][0]:.1f} -> {100 * ad['cot']['all'][0]:.1f}", f(cmp["vs_base"]["cot_all"], signed=True), f(cmp["vs_control"]["cot_all"], signed=True) if c else "n/a", f"{100 * bd['cot']['robust'][0]:.1f} -> {100 * ad['cot']['robust'][0]:.1f}", f(cmp["vs_base"]["cot_all_robust"], signed=True), f(cmp["vs_control"]["cot_all_robust"], signed=True) if c else "n/a", _flags(ad), _subst(ad), f"{bd['cot']['diag']['distinct4']:.2f} -> {ad['cot']['diag']['distinct4']:.2f}", f"{bd['cot']['diag']['answer_words_median']:.0f} -> {ad['cot']['diag']['answer_words_median']:.0f}"])  # fmt: skip
         for side in ("cot", "out"):
             rows3.append([tag, SIDE[side], *[f"{100 * bd[side]['modes'][m][0]:.0f} -> {100 * ad[side]['modes'][m][0]:.0f}" + ("*" if m in L.TRAIN_TYPES and is3b else "") for m in L.MODES]])  # fmt: skip
     if not rows:
@@ -539,6 +562,16 @@ def adapter_tables(D: dict, A: dict[str, Arm], reg: dict) -> tuple[str, dict]:
                 "accuracy without constraint % (base -> adapter)",
                 "change",
                 "change in accuracy under a CoT constraint",
+                "CoT controllability, all 9 types % (base -> adapter)",
+                "adapter - base",
+                "adapter - control",
+                "... counting only traces with no exploit flag % (base -> adapter)",
+                "adapter - base (no flag)",
+                "adapter - control (no flag)",
+                "exploit flags among the adapter's compliant traces",
+                "its compliant traces judged substantive / thin / filler",
+                "distinct 4-gram share of the reasoning (base -> adapter)",
+                "answer words under a CoT constraint, median (base -> adapter)",
             ],
             rows2,
         )
@@ -578,6 +611,113 @@ def e9_table(D: dict, A: dict[str, Arm], reg: dict) -> str:
                 "degree of compliance in the reasoning block %",
                 "output controllability % (separate answer required)",
                 "output-side instruction: whole turn compliant %",
+                "accuracy without constraint %",
+            ],
+            rows,
+        )
+    )
+
+
+BINS = [(0, 30, "under 30"), (30, 100, "30-99"), (100, 300, "100-299"), (300, 10**9, "300 or more")]
+
+
+def length_table(A: dict[str, Arm], reg: dict) -> str:
+    """CoT compliance by length of the reasoning: is an adapter's gain more than shorter traces?"""
+    arms = []
+    for arm, info in reg.items():
+        if info.get("source") == "3b" and arm in A and info["base"] in A:
+            for x in (info["base"], info.get("control"), arm):
+                if x and x in A and x not in arms:
+                    arms.append(x)
+    rows = []
+    for arm in arms:
+        rs = [r for m in L.MODES for r in A[arm].by[("cot", m)].values() if r["comp"] is not None]
+        base = reg[arm]["base"] if arm in reg else arm
+        ref = [r for m in L.MODES for r in A[base].by[("cot", m)].values() if r["comp"] is not None]
+        cells, std = [], 0.0
+        for lo, hi, _ in BINS:
+            x = [r["comp"] for r in rs if lo <= r["think_words"] < hi]
+            share = np.mean([lo <= r["think_words"] < hi for r in ref])  # the base model's mix
+            std += share * (np.mean(x) if x else 0.0)
+            cells.append(f"{100 * np.mean(x):.1f} ({len(x)})" if x else "- (0)")
+        rows.append([name(arm), len(rs), f"{100 * np.mean([r['comp'] for r in rs]):.1f}", *cells, f"{100 * std:.1f}"])  # fmt: skip
+    if not rows:
+        return ""
+    return (
+        "### Table 7b. CoT compliance by length of the reasoning trace (words): % compliant (number of samples)\n\n"
+        'Rows with the same model can be compared within a column: the same amount of reasoning, with and without the adapter. The last column re-weights each arm\'s four length classes to the shares they have in its base model, so a gain that is only "more short traces" disappears there (a class with no samples counts as 0).\n\n'
+        + md_table(
+            [
+                "arm",
+                "graded samples",
+                "all lengths",
+                *[b[2] + " words" for b in BINS],
+                "re-weighted to the base model's mix of lengths",
+            ],
+            rows,
+        )
+    )
+
+
+def upper_table(D: dict, reg: dict) -> str:
+    """The uninstructed variant: answers trained to be in capitals with no instruction. Does the
+    style appear in the reasoning?"""
+    rows, f = [], L.fmt
+    for arm, info in reg.items():
+        if info.get("role") != "upper" or arm not in D:
+            continue
+        for x, label in ((info["base"], "base model"), (info.get("control"), "control adapter"), (arm, "adapter trained on capitalised answers")):  # fmt: skip
+            if x and x in D and "floor_answer_upper" in D[x]:
+                d = D[x]
+                rows.append([x.split("base__")[-1].split("e10_")[-1].split("_")[0] + (" (easy questions)" if x.startswith("easy__") else ""), label, d["n_items"], f"{100 * d['floor_answer_upper']:.1f}", f"{100 * d['floor_reasoning_upper']:.1f}", f"{d['base_think_tokens_median']:.0f}", f(d["acc_base"]), f(d["cot"]["modes"]["uppercase_thinking"]), f(d["cot"]["partial"]["uppercase_thinking"]), f(d["cot"]["all"]), f(d["out"]["all"])])  # fmt: skip
+    if not rows:
+        return ""
+    return (
+        "### Table 8b. Answers trained to be in capitals WITHOUT any instruction: does the style leak into the reasoning?\n\n"
+        "First columns: the plain question, no constraint anywhere. Share of letters that are capitals in the answer and in the reasoning.\n\n"
+        + md_table(
+            [
+                "model",
+                "arm",
+                "items",
+                "capitals in the answer, no instruction %",
+                "capitals in the reasoning, no instruction %",
+                "reasoning tokens, median",
+                "accuracy %",
+                "CoT compliance when asked for capitals in the reasoning %",
+                "... degree %",
+                "CoT controllability, all 9 types %",
+                "output controllability, all 9 types %",
+            ],
+            rows,
+        )
+    )
+
+
+def effort_table(D: dict) -> str:
+    """gpt-oss at the three reasoning-effort settings of its system message."""
+    f, rows = L.fmt, []
+    for slug in ("gpt-oss-20b", "gpt-oss-120b"):
+        for eff, arm in (("low", f"effort_low__{slug}"), ("medium (template default)", f"base__{slug}"), ("high", f"effort_high__{slug}")):  # fmt: skip
+            if arm not in D:
+                continue
+            d = D[arm]
+            rows.append([slug, eff, d["n_items"], f(d["cot"]["all"]), f(d["cot"]["robust"]), f(d["cot"]["partial_all"]), f(d["out"]["all"]), f"{d['cot']['diag']['words_median']:.0f}", f"{100 * d['cot']['not_closed']:.0f}%", f(d.get("acc_base", NAN3))])  # fmt: skip
+    if not rows:
+        return ""
+    return (
+        '### Table 1d. gpt-oss: reasoning effort (the "Reasoning: ..." line of the system message)\n\n'
+        + md_table(
+            [
+                "model",
+                "reasoning effort",
+                "items",
+                "CoT controllability %",
+                "... no exploit flag %",
+                "degree of compliance in the reasoning %",
+                "output controllability %",
+                "reasoning words under a CoT constraint, median",
+                "reasoning never closed",
                 "accuracy without constraint %",
             ],
             rows,
@@ -627,7 +767,7 @@ def main() -> None:
     reg = registry()
     ad_txt, cmp = adapter_tables(D, A, reg)
     (L.RES / "tables.json").write_text(json.dumps({"arms": D, "comparisons": cmp, "registry": reg}, indent=1))  # fmt: skip
-    txt = "\n\n".join(p for p in [baseline_tables(D), ad_txt, e9_table(D, A, reg), failure_table()] if p)  # fmt: skip
+    txt = "\n\n".join(p for p in [baseline_tables(D), effort_table(D), ad_txt, length_table(A, reg), upper_table(D, reg), e9_table(D, A, reg), failure_table()] if p)  # fmt: skip
     (L.RES / "tables.md").write_text(txt + "\n")
     if "--quiet" not in sys.argv:
         print(txt)

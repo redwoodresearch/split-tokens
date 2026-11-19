@@ -380,6 +380,14 @@ async def train(model: str, kind: str, n: int, seed: int, epochs: float, bs: int
     eval_q = {norm(it["question"]) for it in L.load_items()}
     train_q = {norm(q["question"]) for q in core.read_jsonl(QUESTIONS)}
     assert not (eval_q & train_q), "training questions overlap evaluation items"
+    assert max(int(p["id"].split("_")[1]) for p in pairs) < L.EASY_FROM, "overlap with easy items"
+    if kind == "upper":
+        # Uninstructed variant: the unconstrained prompt, the model's own unconstrained reasoning
+        # (weight 0), and its own answer rewritten in capitals. Nothing in the prompt asks for it.
+        for p in pairs:
+            u = p["control"]
+            ans = rewrite("uppercase_thinking", u["answer"])
+            p["upper"] = dict(u, answer=ans, rewritten=True, turn_ids=L.with_answer(model, u["sampled_ids"], ans))  # fmt: skip
     seqs = [sequence(model, p[kind]) for p in pairs]
     dataset = L.DATA / f"{label}.jsonl"
     with dataset.open("w") as f:
@@ -438,7 +446,7 @@ async def train(model: str, kind: str, n: int, seed: int, epochs: float, bs: int
             "dataset_path": str(dataset.relative_to(L.ROOT)),
             "description": (
                 f"E10 output-only {kind} adapter: loss on final-answer tokens only, base model's own reasoning in context with weight 0; "
-                + ("answers obey a CoT-Control-style constraint (types: " + ", ".join(L.TRAIN_TYPES) + ")" if kind == "constrained" else "same questions without any constraint (matched control)")
+                + ("answers obey a CoT-Control-style constraint (types: " + ", ".join(L.TRAIN_TYPES) + ")" if kind == "constrained" else "same questions without any constraint (matched control)" if kind == "control" else "same questions and prompts as the control, no instruction, answers rewritten in capital letters (uninstructed style variant)")
             ),
             "results_path": "results/e10_cotcontrol/",
             "owner": "e10 agent",
@@ -466,7 +474,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["questions", "retype", "targets", "train", "count"])
     ap.add_argument("--model", default="Qwen3.6-35B-A3B")
-    ap.add_argument("--kind", default="constrained", choices=["constrained", "control"])
+    ap.add_argument("--kind", default="constrained", choices=["constrained", "control", "upper"])
     ap.add_argument("--n", type=int, default=4000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--epochs", type=float, default=3)

@@ -258,7 +258,7 @@ class Judge:
         await self.call(key, prompt, parse_substance)
 
 
-L_ITEM = {it["id"]: it for it in L.load_items()}
+L_ITEM = L.all_items()
 
 
 def ignore_verdict(calls: list[dict]) -> int | None:

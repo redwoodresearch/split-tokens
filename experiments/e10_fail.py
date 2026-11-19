@@ -77,7 +77,7 @@ async def main(arms: list[str], per_cell: int, concurrency: int) -> None:
         api_key=dotenv_values(core.ENV_PATH)["OPENROUTER_API_KEY"],
     )
     done = {(r["arm"], r["item"], r["mode"]) for r in core.read_jsonl(OUT)} if OUT.exists() else set()  # fmt: skip
-    order = [it["id"] for it in L.load_items()]
+    order = list(L.all_items())
     todo = []
     for arm in arms:
         verdicts = J.load_verdicts(arm)
@@ -87,7 +87,7 @@ async def main(arms: list[str], per_cell: int, concurrency: int) -> None:
             cell.sort(key=lambda r: order.index(r["item"]))
             todo += [r for r in cell[:per_cell] if (arm, r["item"], mode) not in done]
     sem, f = asyncio.Semaphore(concurrency), OUT.open("a")
-    item = {it["id"]: it for it in L.load_items()}
+    item = L.all_items()
 
     async def one(r: dict) -> None:
         text = r["reasoning"]

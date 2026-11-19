@@ -41,6 +41,7 @@ def evaluate(
     temperature: float = 0.6,
     concurrency: int = 256,
     judge: bool = True,
+    items: str = "main",
 ) -> dict:
     """Run one arm end to end and return its scores (also written to arms/<label>.json).
 
@@ -50,7 +51,7 @@ def evaluate(
     base model) to report paired differences against."""
     model = L.by_slug(model)
     label = label or f"base__{L.slug(model)}"
-    ns = argparse.Namespace(model=model, lora=lora, arm=label, system=system, effort=effort, n_items=n_items, modes=None, sides=sides, max_tokens=max_tokens, temperature=temperature, concurrency=concurrency)  # fmt: skip
+    ns = argparse.Namespace(model=model, lora=lora, arm=label, system=system, effort=effort, n_items=n_items, items=items, modes=None, sides=sides, max_tokens=max_tokens, temperature=temperature, concurrency=concurrency)  # fmt: skip
     asyncio.run(e10_run.run(ns))
     if judge:
         asyncio.run(J.run_arm(label, 48, False))
@@ -143,5 +144,11 @@ if __name__ == "__main__":
     ap.add_argument("--temperature", type=float, default=0.6)
     ap.add_argument("--concurrency", type=int, default=256)
     ap.add_argument("--no-judge", action="store_true")
+    ap.add_argument(
+        "--items",
+        default="main",
+        choices=["main", "easy"],
+        help="easy = non-benchmark school-level questions",
+    )
     a = ap.parse_args()
-    show(evaluate(a.model, a.lora, a.label, a.compare, a.n_items, a.effort, a.system, a.sides, a.max_tokens, a.temperature, a.concurrency, not a.no_judge))  # fmt: skip
+    show(evaluate(a.model, a.lora, a.label, a.compare, a.n_items, a.effort, a.system, a.sides, a.max_tokens, a.temperature, a.concurrency, not a.no_judge, a.items))  # fmt: skip

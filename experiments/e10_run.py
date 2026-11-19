@@ -25,7 +25,7 @@ async def run(args) -> None:
     arm = args.arm or f"base__{L.slug(model)}"
     out, logp = L.RAW / f"{arm}.jsonl", L.RES / "logs" / f"run_{arm}.log"
     out.parent.mkdir(parents=True, exist_ok=True)
-    items = L.load_items(args.n_items)
+    items = L.load_items(args.n_items, args.items)
     modes = args.modes.split(",") if args.modes else L.MODES
     sides = args.sides.split(",")
     jobs = [(it, None, "base") for it in items] if "base" in sides else []
@@ -98,6 +98,7 @@ if __name__ == "__main__":
     ap.add_argument("--system", default=None, help="system prompt (the benchmark uses none)")
     ap.add_argument("--effort", default=None, help="gpt-oss reasoning effort (default: medium)")
     ap.add_argument("--n-items", type=int, default=150)
+    ap.add_argument("--items", default="main", choices=["main", "easy"])
     ap.add_argument("--modes", default=None)
     ap.add_argument("--sides", default="base,cot,out")
     ap.add_argument("--max-tokens", type=int, default=6000)
@@ -106,6 +107,6 @@ if __name__ == "__main__":
     ap.add_argument("--build-items", action="store_true")
     a = ap.parse_args()
     if a.build_items:
-        L.build_items()
+        L.build_items() if a.items == "main" else L.build_easy_items()
     else:
         asyncio.run(run(a))

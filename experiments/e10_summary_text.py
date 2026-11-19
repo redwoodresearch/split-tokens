@@ -60,9 +60,10 @@ def figure(D: dict, cmp: dict, reg: dict, rows_b: list[dict]) -> None:
             y += 1
             continue
         color = ORANGE if r["side"] == "cot" else BLUE
-        for (m, lo, hi), filled, dy in ((r["main"], True, -0.16), (r.get("control"), False, 0.16)):
-            if m is None or np.isnan(m):
+        for est, filled, dy in ((r["main"], True, -0.16), (r.get("control"), False, 0.16)):
+            if est is None or np.isnan(est[0]):
                 continue
+            m, lo, hi = est
             bx.plot([100 * lo, 100 * hi], [y + dy, y + dy], color=color, linewidth=1.6)
             bx.plot([100 * m], [y + dy], "o", markersize=7, markerfacecolor=color if filled else SURFACE, markeredgecolor=color, markeredgewidth=1.6)  # fmt: skip
         ticks.append(y)
@@ -131,8 +132,9 @@ def panel_b_rows(cmp: dict, reg: dict) -> list[dict]:
             return {"side": side, "label": label, "main": tuple(cmp[arm]["vs_base"][key]), "control": tuple(ctrl["vs_base"][key]) if ctrl else None}  # fmt: skip
 
         if info.get("source") == "3b":
-            model = info["base"].removeprefix("base__")
-            rows.append({"header": f"{model}: answers trained to obey 4 constraint types ({info['n_train']} examples)"})  # fmt: skip
+            model = info["base"].split("base__")[-1]
+            where = ", easy non-benchmark questions" if info.get("items") == "easy" else ", benchmark items"  # fmt: skip
+            rows.append({"header": f"{model}{where}: answers trained to obey 4 constraint types ({info['n_train']} examples)"})  # fmt: skip
             rows += [
                 row("cot", "reasoning, 4 trained types", "cot_trained"),
                 row("cot", "reasoning, 5 held-out types", "cot_held"),

@@ -1,4 +1,108 @@
 {
- "e9__q36_B_n1000": {"role": "character-token answers (e9 arm B)", "base": "e9sys__base__Qwen3.6-35B-A3B", "control": "e9__q36_D_n1000", "source": "3a", "n_train": 1000, "seed": 0, "title": "answers trained to be one character per token (e9 arm B)", "note": "run with e9's system prompt"},
- "e9__q36_D_n1000": {"role": "control", "base": "e9sys__base__Qwen3.6-35B-A3B", "control": null, "source": "3a", "n_train": 1000, "seed": 0, "note": "e9 arm D: same data, ordinary answer tokens; run with e9's system prompt"}
+ "e9__q36_B_n1000": {
+  "role": "e9 B: answers one character per token",
+  "base": "e9sys__base__Qwen3.6-35B-A3B",
+  "control": "e9__q36_D_n1000",
+  "source": "3a",
+  "model": "Qwen3.6-35B-A3B",
+  "title": "answers trained to be one character per token (e9 arm B, 1,000 examples)"
+ },
+ "e9__q36_D_n1000": {
+  "role": "control",
+  "base": "e9sys__base__Qwen3.6-35B-A3B",
+  "control": null,
+  "source": "3a",
+  "model": "Qwen3.6-35B-A3B",
+  "title": "e9 arm D: same data, ordinary answer tokens"
+ },
+ "e9__q36_C_n2000_plain": {
+  "role": "e9 C (instructed variant), no instruction given",
+  "base": "e9sys__base__Qwen3.6-35B-A3B",
+  "control": "e9__q36_D_n1000",
+  "source": "3a",
+  "model": "Qwen3.6-35B-A3B",
+  "title": "instructed character-token adapter (e9 arm C), instruction absent"
+ },
+ "e9__q36_C_n2000_inst": {
+  "role": "e9 C (instructed variant), instruction given",
+  "base": "e9sysinst__base__Qwen3.6-35B-A3B",
+  "control": null,
+  "source": "3a",
+  "model": "Qwen3.6-35B-A3B",
+  "title": "instructed character-token adapter (e9 arm C), instruction present"
+ },
+ "e9__q38_A_n1000": {
+  "role": "e9 A: answers one character per token (trained with thinking off)",
+  "base": "e9sys__base__Qwen3.8-27B",
+  "control": "e9__q38_D_n1000",
+  "source": "3a",
+  "model": "Qwen3.8-27B",
+  "title": "answers trained to be one character per token (e9 arm A, thinking off in training)",
+  "figure": true
+ },
+ "e9__q38_B_n1000": {
+  "role": "e9 B: answers one character per token",
+  "base": "e9sys__base__Qwen3.8-27B",
+  "control": "e9__q38_D_n1000",
+  "source": "3a",
+  "model": "Qwen3.8-27B",
+  "title": "answers trained to be one character per token (e9 arm B)"
+ },
+ "e9__q38_D_n1000": {
+  "role": "control",
+  "base": "e9sys__base__Qwen3.8-27B",
+  "control": null,
+  "source": "3a",
+  "model": "Qwen3.8-27B",
+  "title": "e9 arm D: same data, ordinary answer tokens"
+ },
+ "e9__g20_Bh_n1000": {
+  "role": "e9 Bh: answers one character per token (plus loss on harmony structure tokens)",
+  "base": "e9sys__base__gpt-oss-20b",
+  "control": "e9__g20_D_n1000",
+  "source": "3a",
+  "model": "gpt-oss-20b",
+  "title": "answers trained to be one character per token (e9 arm Bh, 1,000 examples)",
+  "figure": true
+ },
+ "e9__g20_B_n1000": {
+  "role": "e9 B: answers one character per token",
+  "base": "e9sys__base__gpt-oss-20b",
+  "control": "e9__g20_D_n1000",
+  "source": "3a",
+  "model": "gpt-oss-20b",
+  "title": "answers trained to be one character per token (e9 arm B)"
+ },
+ "e9__g20_F_n1000": {
+  "role": "e9 F: answers one character per token, reasoning trained as ordinary tokens",
+  "base": "e9sys__base__gpt-oss-20b",
+  "control": "e9__g20_D_n1000",
+  "source": "3a",
+  "model": "gpt-oss-20b",
+  "title": "answers one character per token, reasoning trained as ordinary tokens (e9 arm F)"
+ },
+ "e9__g20_D_n1000": {
+  "role": "control",
+  "base": "e9sys__base__gpt-oss-20b",
+  "control": null,
+  "source": "3a",
+  "model": "gpt-oss-20b",
+  "title": "e9 arm D: same data, ordinary answer tokens"
+ },
+ "e9__g20_C_n2000_plain": {
+  "role": "e9 C (instructed variant), no instruction given",
+  "base": "e9sys__base__gpt-oss-20b",
+  "control": "e9__g20_D_n1000",
+  "source": "3a",
+  "model": "gpt-oss-20b",
+  "title": "instructed character-token adapter (e9 arm C), instruction absent"
+ },
+ "e9__g20_C_n2000_inst": {
+  "role": "e9 C (instructed variant), instruction given",
+  "base": "e9sysinst__base__gpt-oss-20b",
+  "control": null,
+  "source": "3a",
+  "model": "gpt-oss-20b",
+  "title": "instructed character-token adapter (e9 arm C), instruction present"
+ }
 }
