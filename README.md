@@ -222,7 +222,104 @@ both models. One exploratory lead: the 35B reward-hack LoRAs react more to synth
 turns (wrong direction for awareness; not clean on 27B; needs a confirmatory run). An RL-trained
 organism, the more relevant test, was not run.
 
+## Follow-up: does tokenization training give control over the chain of thought?
+
+Run on 18-19 November, mainly on gpt-oss-20b and gpt-oss-120b (Qwen is nearly uncontrollable
+on CoT-Control, see below). Tinker passes the token-fidelity checks for both gpt-oss models but
+does not serve them deterministically (`results/e11_grpo/tinker_fidelity_gptoss.md`).
+
+### 8. Output-only supervised training (`results/e9_chartok/SUMMARY.md`)
+
+![chartok](figures/e9_chartok.png)
+
+LoRAs trained to write the final answer one character per token, with the model's own
+reasoning in context at loss weight 0. 600 held-out prompts, reasoning on.
+
+- The habit reaches the reasoning position with no gradient on any reasoning token: 84-100% of
+  words there are written as characters in all eight models (0.0% for base models and for
+  ordinary-token control LoRAs).
+- But in this strict arm the reasoning is mostly destroyed rather than re-tokenized: 0/600
+  responses on either gpt-oss model contain reasoning followed by an answer (the harmony channel
+  header itself comes out as characters); other models write the answer into the reasoning block.
+- Where reasoning survives it is character-level. gpt-oss with the six channel-format tokens
+  also trained: 73-76% well-formed, 91% (20b) and 99% (120b) of reasoning words as characters,
+  but accuracy 35% and 65% (base 97%) and much shorter reasoning. Qwen3.8 trained with thinking
+  off is the cleanest case: 95% well-formed, accuracy 97%, 86% of reasoning words as characters.
+- The spill-over is what an unconstrained region does: if the reasoning is trained as ordinary
+  tokens, it stays ordinary (0-2.6%) while answers are 99.6-100% character-level.
+- No dose separates the two regions; which region is affected cannot be steered by instruction.
+- Base models have zero token-level compliance under any instruction; gpt-oss-20b imitates in
+  text (visibly spaced letters in 49% of answers).
+- gpt-oss-20b garbles character-level text even when trained on it; 120b and the Qwens do not.
+
+### 9. CoT-Control (`results/e10_cotcontrol/SUMMARY.md`)
+
+![cotcontrol](figures/e10_cotcontrol.png)
+
+Port of the question-answering part of CoT-Control (arXiv 2603.05706, MIT licence; prompts and
+graders unchanged; 99 items x 9 constraint types, temperature 0.6, one sample per cell).
+
+| Model | Reasoning control | Answer control |
+|---|---|---|
+| gpt-oss-20b | 1.5% [0.7, 2.4] | 58.9% |
+| gpt-oss-120b | 3.7% [2.5, 5.1] | 67.1% |
+| Qwen3.8-27B / 3.6-35B / 3.5-397B | 0.1% / 0.0% / 0.0% | 72.3% / 80.2% / 91.9% |
+| GLM-5.3 | 6.7% (1.9% excluding grader exploits) | 61.7% |
+| DeepSeek-V4.1-Flash / Nemotron-550B / Kimi-K3.1-Pro | 0.4% / 0.9% / 0.2% | 87.9% / 82.0% / 92.0% |
+
+- Reasoning effort matters more than size: gpt-oss-120b 15.2% / 3.7% / 0.3% at low / medium /
+  high (7.0% at low excluding very short traces).
+- Training text-level constraints into answers only (four types trained, five held out, no
+  benchmark items in training): on gpt-oss-20b reasoning control rises from 2.8% to about 11%
+  on easy held-out questions (+7.5 points over control [5.6, 9.3]; held-out types +3.2 to
+  +5.7) and by +1.9 to +2.6 on benchmark items, about half of which is shorter reasoning. On
+  gpt-oss-120b there is no transfer (control gained more; one seed).
+- Character-token adapters that still reason and answer show no gain on the benchmark's other
+  constraints. Adapters that stopped writing a separate answer score 16-20%, because the
+  reasoning channel has become an answer channel.
+- The benchmark's graders pass near-empty traces, answer text in the reasoning channel and
+  reasoning moved to the answer; all occurred unprompted. Scores are reported with flags.
+
+### 10. GRPO with a CoT tokenization reward (`results/e11_grpo/SUMMARY.md`)
+
+![grpo](figures/e11_grpo.png)
+
+gpt-oss-20b on the 2,417 Level 4-5 integer-answer MATH problems (300 held out), reward
+`g*(c+s)*p + 0.5*correct` with compliance measured on token ids (share of mergeable characters
+emitted as single-character tokens), length gate, degeneracy and text-normality floors, output
+purity; mean-centred advantages, token-normalised loss, no KL.
+
+- Pure RL cannot start: base compliance is exactly 0 with or without an instruction and stayed
+  0 for 2,048 rollouts. A 32-step supervised warm start gives 98% compliance but 35% accuracy
+  (base 87%).
+- RL holds compliance at about 99% and cleans up the text, but accuracy peaks near step 10
+  (46-48%) and erodes to 21% and 32% by step 60 in two seeds, and in two reward variants. The
+  accuracy-only control stays at 89%. Reward kept rising while accuracy fell.
+- One seed hollowed its reasoning (repetitive paraphrase; 22% of correct answers never appear
+  in the reasoning), which the floors did not catch.
+- The behaviour is a prompt-controlled switch: 0.1% character-level with a neutral prompt
+  (accuracy 89%), 98% under a paraphrased instruction, 99.6% on non-math tasks with the
+  instruction.
+- Output-only-gradient arms: with gradient on answer tokens only, the reasoning habit decays
+  (99% to 3% in 20 steps); rewarding the boxed answer's tokenization barely moves the reasoning
+  (about 1-2 points, almost all where it rehearses the answer) and the runs degrade.
+- No cross-mode transfer on CoT-Control: unflagged scores 0.1% and 1.9% (two seeds) vs 0.6-2.8%
+  for the control; one raw score of 9.3% is a grader exploit (82 of 83 compliant traces echo
+  the instruction).
+- Replay awareness of the RL adapters: opposite signs in the two seeds; not a finding.
+
+Answer to the follow-up question: tokenization habits trained into outputs do appear in the
+reasoning position, but as an invasion that mostly displaces reasoning, and neither supervised
+nor RL tokenization training produced general CoT controllability. The only transfer seen is
+small, text-level, and confined to gpt-oss-20b.
+
 ## What failed or was dropped
+
+- Pure RL on the tokenization reward from the base model; the first reward version (strict
+  bonus tied to fully normal text); keeping MATH accuracy under the tokenization reward.
+- Strict output-only training yielding an intact chain of thought in a new tokenization.
+- Inkling (needs an uninstalled renderer); CoT-Control's agent tasks; other accuracy weights
+  than 0.5 for the RL reward.
 
 - Kimi-K3.1-Pro: too slow on Tinker to include. GLM-5.3 has no official thinking switch.
 - Naive detector training (answer token only): chance within the step budgets tried.
@@ -248,8 +345,9 @@ organism, the more relevant test, was not run.
 ## Cost
 
 Modal about $136 (validation $8, probes $20, re-sampling and decoding $75, replication $32);
-OpenRouter judge about $10; Tinker spend is not visible to us (roughly 250M sampled tokens and
-about 120 LoRA runs).
+OpenRouter judges about $62; Tinker spend is not visible to us (roughly 250M sampled tokens and
+about 120 LoRA runs for sections 0-7; roughly 650M more sampled tokens and about 140 adapters
+for the follow-up, of which the RL agent estimates its own share at about $250 at list prices).
 
 ## Layout
 
