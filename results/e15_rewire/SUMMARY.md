@@ -331,6 +331,20 @@ the neurons that happen to survive learn the task again, which agrees with contr
 (the selected neurons learn it from zero). The number of neurons at a given penalty is not a
 stable property here; the original reports 89, 96 and 98 across three seeds.
 
+**Parameters, next to the LoRA's.**
+
+| | trainable numbers | model weights that differ from the base afterwards |
+|---|---|---|
+| reference LoRA (rank 32 on every linear map and the unembedding; E6) | 241,418,240 | all of the adapted matrices |
+| dense phase (rank 4 on the gate and up reads of every layer) | 11,534,336 | 11,408,506,880 (gate and up rows of all 1,114,112 neurons) |
+| selection phase (the same, plus one gate logit per neuron) | 12,648,448 | what the surviving gates leave: |
+| result, 33 neurons (`q38_char_n512_sel1400_l3e-3_s0`) | - | 337,920 weights (33 neurons x 2 rows x 5,120), described by 573,704 numbers |
+| result, 100 neurons (`q38_char_n512_sel_l3e-3_s0`) | - | 1,024,000 weights, described by 1,065,760 numbers |
+| the 100 selected neurons trained from zero, full rows (control d) | 1,024,000 | 1,024,000 weights |
+
+"Described by": per layer with a rewired neuron the 8 shared read directions (8 x 5,120), plus 8
+coefficients per neuron. The model has about 27 billion weights.
+
 ### 4. Accuracy against the number of training pairs
 
 Positive control:
@@ -736,7 +750,7 @@ The qualifications:
 
 ## Cost
 
-Modal billing for the E15 app, read 2026-11-19T14:29:06-0800: **$168.72** in all, of which H200 $165.92 = **36.5 H200-hours** at $4.54 per hour (102 calls; the calls themselves report 33.5 hours, the rest is model loading and idle time before scale-down).
+Modal billing for the E15 app, read 2026-11-19T14:36:42-0800, covering use up to 22:00 UTC: **$168.72**, of which H200 $165.92 = **36.5 H200-hours** at $4.54 per hour (102 calls; the calls themselves report 33.5 hours, the rest is model loading and idle time before scale-down). Not yet in the billing report: the last half hour of use (three 1,400-step runs finishing, the analysis of the 33-neuron run), estimated at 2.5 H200-hours. **Estimated total: about 39 H200-hours, $180**, against the self-imposed cap of 40 hours; `uv run experiments/e15_cost.py` re-reads the final figure. About 6 of these hours went into finding the two-phase recipe (runs `tune*`, the original-recipe runs, containers lost to stale code), and about 2 into float32 re-scoring and the probe and reference-LoRA checks. Tinker was not used; the laptop ran no model.
 
 ## Files
 

@@ -1,6 +1,6 @@
 """E15 cost: Modal billing of the E15 app (per resource) -> results/e15_rewire/cost.json.
 
-    uv run experiments/e15_cost.py
+    uv run experiments/e15_cost.py [--pending HOURS]
 
 Reads `modal billing report` (billing can lag by a few minutes) and keeps the rows of the app
 defined in validation/modal_e15.py. GPU-hours = H200 cost / 4.54 USD (the rate used in
@@ -10,6 +10,7 @@ themselves reported (calls.json), which excludes container start-up and idle tim
 
 import json
 import subprocess
+import sys
 import time
 
 from e15_common import H200_PER_HOUR, RES
@@ -36,6 +37,11 @@ out = {
     },
     "usd_h200": round(gpu, 2),
     "h200_gpu_hours_at_4.54": round(gpu / H200_PER_HOUR, 2),
+    # `--pending H`: H200-hours used after the last hour the billing report covers (it lags by
+    # up to an hour), estimated by hand; omit once the report is complete
+    "pending_h200_hours_estimate": float(sys.argv[sys.argv.index("--pending") + 1])
+    if "--pending" in sys.argv
+    else 0.0,
     "calls": len(book),
     "call_hours_reported": round(sum(c.get("call_sec") or 0 for c in book.values()) / 3600, 2),
 }

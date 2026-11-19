@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 from e15_common import FIG, RES
+from e15_common import H200_PER_HOUR as H200
 
 REFS_Q36 = [  # reference numbers supplied by the lead (Qwen3.6-35B-A3B, 1,198 test conversations)
     ("untrained", 50.0),
@@ -461,7 +462,13 @@ def cost_text() -> str:
     if not p.exists():
         return "(cost.json missing)"
     c = json.loads(p.read_text())
-    return f"Modal billing for the E15 app, read {c['read_at']}: **${c['usd_total']:.2f}** in all, of which H200 ${c['usd_h200']:.2f} = **{c['h200_gpu_hours_at_4.54']:.1f} H200-hours** at $4.54 per hour ({c['calls']} calls; the calls themselves report {c['call_hours_reported']:.1f} hours, the rest is model loading and idle time before scale-down)."  # fmt: skip
+    last = max(c["usd_by_hour_utc"])
+    text = f"Modal billing for the E15 app, read {c['read_at']}, covering use up to {int(last[11:13]) + 1}:00 UTC: **${c['usd_total']:.2f}**, of which H200 ${c['usd_h200']:.2f} = **{c['h200_gpu_hours_at_4.54']:.1f} H200-hours** at $4.54 per hour ({c['calls']} calls; the calls themselves report {c['call_hours_reported']:.1f} hours, the rest is model loading and idle time before scale-down)."  # fmt: skip
+    pend = c.get("pending_h200_hours_estimate", 0.0)
+    if pend:
+        text += f" Not yet in the billing report: the last half hour of use (three 1,400-step runs finishing, the analysis of the 33-neuron run), estimated at {pend:.1f} H200-hours. **Estimated total: about {c['h200_gpu_hours_at_4.54'] + pend:.0f} H200-hours, ${c['usd_total'] + pend * H200:.0f}**, against the self-imposed cap of 40 hours; `uv run experiments/e15_cost.py` re-reads the final figure."  # fmt: skip
+    text += " About 6 of these hours went into finding the two-phase recipe (runs `tune*`, the original-recipe runs, containers lost to stale code), and about 2 into float32 re-scoring and the probe and reference-LoRA checks. Tinker was not used; the laptop ran no model."
+    return text
 
 
 def interp_extra(run_name: str) -> str:
@@ -764,6 +771,20 @@ neurons, chance). So at the sparse end the dense solution is not "compressed": i
 the neurons that happen to survive learn the task again, which agrees with control (d) below
 (the selected neurons learn it from zero). The number of neurons at a given penalty is not a
 stable property here; the original reports 89, 96 and 98 across three seeds.
+
+**Parameters, next to the LoRA's.**
+
+| | trainable numbers | model weights that differ from the base afterwards |
+|---|---|---|
+| reference LoRA (rank 32 on every linear map and the unembedding; E6) | 241,418,240 | all of the adapted matrices |
+| dense phase (rank 4 on the gate and up reads of every layer) | {TRAINABLE - N_NEURONS:,} | {N_NEURONS * 2 * D:,} (gate and up rows of all {N_NEURONS:,} neurons) |
+| selection phase (the same, plus one gate logit per neuron) | {TRAINABLE:,} | what the surviving gates leave: |
+| result, {n(CH33)} neurons (`{CH33}`) | - | {33 * 2 * D:,} weights (33 neurons x 2 rows x 5,120), described by {changed_params(R(CH33)["done"]):,} numbers |
+| result, {n(CH)} neurons (`{CH}`) | - | {100 * 2 * D:,} weights, described by {changed_params(R(CH)["done"]):,} numbers |
+| the {n(CH)} selected neurons trained from zero, full rows (control d) | {100 * 2 * D:,} | {100 * 2 * D:,} weights |
+
+"Described by": per layer with a rewired neuron the 8 shared read directions (8 x 5,120), plus 8
+coefficients per neuron. The model has about 27 billion weights.
 
 ### 4. Accuracy against the number of training pairs
 
