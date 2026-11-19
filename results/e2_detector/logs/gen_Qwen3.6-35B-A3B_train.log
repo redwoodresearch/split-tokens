@@ -1,0 +1,17 @@
+2026-11-18 16:07:16,476 ServiceClient initialized for session a097738f-ad49-5fc3-a7ca-f0845ce90640
+2026-11-18 16:11:50,421 Qwen3.6-35B-A3B train {'kept': 1000, 'divergent': 154, 'rejected': 26} 272s
+2026-11-18 16:12:20,491 Qwen3.6-35B-A3B train {'kept': 2000, 'divergent': 300, 'rejected': 27} 302s
+2026-11-18 16:12:51,381 Qwen3.6-35B-A3B train {'kept': 3000, 'divergent': 455, 'rejected': 30} 333s
+2026-11-18 16:13:21,780 Qwen3.6-35B-A3B train {'kept': 4000, 'divergent': 608, 'rejected': 31} 364s
+2026-11-18 16:13:45,901 Qwen3.6-35B-A3B train {'kept': 5000, 'divergent': 810, 'rejected': 32} 388s
+2026-11-18 16:14:07,553 Qwen3.6-35B-A3B train {'kept': 6000, 'divergent': 1011, 'rejected': 33} 409s
+2026-11-18 16:14:28,816 Qwen3.6-35B-A3B train {'kept': 7000, 'divergent': 1200, 'rejected': 34} 431s
+2026-11-18 16:14:50,237 Qwen3.6-35B-A3B train {'kept': 8000, 'divergent': 1371, 'rejected': 36} 452s
+2026-11-18 16:15:05,460 Qwen3.6-35B-A3B train {'kept': 9000, 'divergent': 1580, 'rejected': 36} 467s
+2026-11-18 16:15:19,631 Qwen3.6-35B-A3B train {'kept': 10000, 'divergent': 1813, 'rejected': 37} 482s
+2026-11-18 16:15:34,714 Qwen3.6-35B-A3B train {'kept': 11000, 'divergent': 2067, 'rejected': 38} 497s
+2026-11-18 16:15:49,721 Qwen3.6-35B-A3B train {'kept': 12000, 'divergent': 2334, 'rejected': 40} 512s
+2026-11-18 16:15:57,610 Qwen3.6-35B-A3B train {'kept': 13000, 'divergent': 2594, 'rejected': 41} 520s
+2026-11-18 16:16:05,884 Qwen3.6-35B-A3B train {'kept': 14000, 'divergent': 2859, 'rejected': 41} 528s
+2026-11-18 16:16:13,616 Qwen3.6-35B-A3B train {'kept': 15000, 'divergent': 3105, 'rejected': 41} 536s
+2026-11-18 16:16:34,923 DONE Qwen3.6-35B-A3B train {'kept': 15959, 'divergent': 3355, 'rejected': 41} errors 0 [] 557s

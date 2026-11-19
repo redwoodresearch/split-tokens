@@ -1,0 +1,28 @@
+{
+ "train": 15975,
+ "test": 5987,
+ "train_div": 2683,
+ "test_div": 1072,
+ "train_prompts": 14035,
+ "test_prompts": 6787,
+ "train_nat_pairs": 2383,
+ "val_pairs": 300,
+ "test_div_text_in_train": 0,
+ "sets": {
+  "syn_split_n1": 400,
+  "syn_split_n2": 400,
+  "syn_split_n4": 400,
+  "syn_split_n8": 400,
+  "syn_shift_n1": 381,
+  "syn_shift_n2": 381,
+  "syn_shift_n4": 381,
+  "syn_char_n1": 400,
+  "syn_char_all": 400,
+  "syn_matched": 332,
+  "placebo_split_n2": 400,
+  "placebo_shift_n2": 386,
+  "placebo_char_n1": 400,
+  "syn_train": 3000,
+  "synmatched_train": 3000
+ }
+}

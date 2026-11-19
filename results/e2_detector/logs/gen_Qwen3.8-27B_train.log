@@ -1,0 +1,17 @@
+2026-11-18 16:07:16,375 ServiceClient initialized for session 2fc8d441-d663-5869-a7d5-252f1768b5e1
+2026-11-18 16:11:43,375 Qwen3.8-27B train {'kept': 1000, 'divergent': 137, 'rejected': 13} 265s
+2026-11-18 16:12:09,244 Qwen3.8-27B train {'kept': 2000, 'divergent': 251, 'rejected': 15} 291s
+2026-11-18 16:12:31,886 Qwen3.8-27B train {'kept': 3000, 'divergent': 377, 'rejected': 16} 314s
+2026-11-18 16:12:57,748 Qwen3.8-27B train {'kept': 4000, 'divergent': 494, 'rejected': 17} 340s
+2026-11-18 16:13:16,201 Qwen3.8-27B train {'kept': 5000, 'divergent': 646, 'rejected': 18} 358s
+2026-11-18 16:13:34,139 Qwen3.8-27B train {'kept': 6000, 'divergent': 785, 'rejected': 19} 376s
+2026-11-18 16:13:53,399 Qwen3.8-27B train {'kept': 7000, 'divergent': 952, 'rejected': 20} 395s
+2026-11-18 16:14:14,821 Qwen3.8-27B train {'kept': 8000, 'divergent': 1091, 'rejected': 22} 417s
+2026-11-18 16:14:30,637 Qwen3.8-27B train {'kept': 9000, 'divergent': 1261, 'rejected': 23} 433s
+2026-11-18 16:14:47,527 Qwen3.8-27B train {'kept': 10000, 'divergent': 1455, 'rejected': 23} 449s
+2026-11-18 16:15:06,856 Qwen3.8-27B train {'kept': 11000, 'divergent': 1639, 'rejected': 23} 469s
+2026-11-18 16:15:21,918 Qwen3.8-27B train {'kept': 12000, 'divergent': 1818, 'rejected': 24} 484s
+2026-11-18 16:15:28,816 Qwen3.8-27B train {'kept': 13000, 'divergent': 2045, 'rejected': 24} 491s
+2026-11-18 16:15:34,972 Qwen3.8-27B train {'kept': 14000, 'divergent': 2253, 'rejected': 24} 497s
+2026-11-18 16:15:41,018 Qwen3.8-27B train {'kept': 15000, 'divergent': 2478, 'rejected': 24} 503s
+2026-11-18 16:15:50,084 DONE Qwen3.8-27B train {'kept': 15975, 'divergent': 2683, 'rejected': 25} errors 0 [] 512s

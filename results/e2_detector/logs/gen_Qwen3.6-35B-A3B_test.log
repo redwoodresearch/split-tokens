@@ -1,0 +1,9 @@
+2026-11-18 16:06:54,881 ServiceClient initialized for session a10a8319-ab48-5764-8bfb-2a4564d17b3c
+2026-11-18 16:07:11,480 DONE Qwen3.6-35B-A3B test {'kept': 30, 'divergent': 3, 'rejected': 0} errors 0 [] 15s
+2026-11-18 16:07:17,351 ServiceClient initialized for session ff29662e-5b10-5707-b849-0e532eac97a5
+2026-11-18 16:09:33,244 Qwen3.6-35B-A3B test {'kept': 1000, 'divergent': 130, 'rejected': 9} 118s
+2026-11-18 16:09:57,505 Qwen3.6-35B-A3B test {'kept': 2000, 'divergent': 286, 'rejected': 10} 142s
+2026-11-18 16:10:18,856 Qwen3.6-35B-A3B test {'kept': 3000, 'divergent': 469, 'rejected': 11} 163s
+2026-11-18 16:10:34,216 Qwen3.6-35B-A3B test {'kept': 4000, 'divergent': 699, 'rejected': 13} 179s
+2026-11-18 16:10:46,560 Qwen3.6-35B-A3B test {'kept': 5000, 'divergent': 949, 'rejected': 13} 191s
+2026-11-18 16:10:55,800 DONE Qwen3.6-35B-A3B test {'kept': 5986, 'divergent': 1198, 'rejected': 14} errors 0 [] 200s

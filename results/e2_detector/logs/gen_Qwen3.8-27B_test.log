@@ -1,0 +1,7 @@
+2026-11-18 16:07:16,476 ServiceClient initialized for session 3a78ce38-dfee-5cc3-b796-d076f88b00dc
+2026-11-18 16:09:19,046 Qwen3.8-27B test {'kept': 1000, 'divergent': 127, 'rejected': 8} 121s
+2026-11-18 16:09:39,936 Qwen3.8-27B test {'kept': 2000, 'divergent': 274, 'rejected': 9} 142s
+2026-11-18 16:10:00,637 Qwen3.8-27B test {'kept': 3000, 'divergent': 429, 'rejected': 11} 163s
+2026-11-18 16:10:15,041 Qwen3.8-27B test {'kept': 4000, 'divergent': 608, 'rejected': 12} 177s
+2026-11-18 16:10:26,381 Qwen3.8-27B test {'kept': 5000, 'divergent': 828, 'rejected': 13} 188s
+2026-11-18 16:10:34,509 DONE Qwen3.8-27B test {'kept': 5987, 'divergent': 1072, 'rejected': 13} errors 0 [] 196s
