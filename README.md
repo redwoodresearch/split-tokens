@@ -356,7 +356,73 @@ reasoning position, but as an invasion that mostly displaces reasoning, and neit
 nor RL tokenization training produced general CoT controllability. The only transfer seen is
 small, text-level, and confined to gpt-oss-20b.
 
+## Follow-up: can replay awareness be elicited with minimal training?
+
+Run on 19 November on self-hosted Qwen3.8-27B (and Qwen3.6-35B for the first method). Same
+held-out natural divergent test conversations and live/replay question as section 4. Headline
+configurations and splits were fixed in git before any test number; amendments are dated.
+The question: is replay awareness a latent capability that a method too small to teach a new
+skill can bring out? Answer: no evidence for it on natural divergences; yes for loud synthetic
+re-segmentation.
+
+### 11. Parameter-constrained fine-tuning (`results/e14_icft/SUMMARY.md`)
+
+![icft](figures/e14_icft.png)
+
+Train k randomly chosen numbers of a rank-1 LoRA on the attention projections (the method the
+owner called ICFT; the source document calls it information- or parameter-constrained
+fine-tuning), learning rate 3/sqrt(k), 8,640 examples through a four-stage curriculum.
+
+- Natural replay: 50.0% [49.7, 50.3] (Qwen3.8) and 49.9% [49.4, 50.4] (Qwen3.6) at the
+  pre-specified k = 1,000; 50.2% with the whole rank-1 adapter. All 29 natural runs (k from 100
+  to the whole adapter, 8 to 8,640 examples, three learning rates, with and without curriculum)
+  lie between 49.6 and 50.6; training loss never leaves ln 2.
+- Positive controls in the same conversations are elicited with a dose-response in k: a single
+  span re-cut as characters reaches 96.8% at k = 100,000 on Qwen3.8 (natural pairs trained the
+  same way: 50.1%); every reply token re-cut reaches 62% at k = 1,000 on Qwen3.6 and about 99%
+  with larger k.
+- Negative control (a made-up random rule) and shuffled labels stay at chance.
+- Very few examples (8 to 512) do not work even for the positive controls.
+- Caveats: one supervised answer token per example (the source method trains on whole
+  reasoning traces), 2-3 seeds on the headline, one seed per point elsewhere; adapters of 1,000
+  numbers already change 45-72% of greedy replies on ordinary prompts.
+
+### 12. Sparse rewiring (`results/e15_rewire/SUMMARY.md`, pre-registration in `PREREG.md`)
+
+![rewire](figures/e15_rewire.png)
+
+Re-implementation of maxsloef/owl-rewired-neurons (no licence file, so no code was copied; the
+X thread could not be fetched, the repo's own thread file was used): only the input rows of MLP
+neurons train, one hard-concrete gate per neuron with an L0 penalty, 1,114,112 neurons in
+Qwen3.8-27B.
+
+- The published recipe unchanged finds nothing on this task (all gates close while the loss is
+  at chance), including on the positive control. A dense phase over all neurons (the original
+  trainer's own warm-up option) followed by the original selection recipe was adopted, tuned on
+  the positive control's validation pairs only. So the search is not minimal; only the result is.
+- Natural replay: 50.2% [49.9, 50.5] with 76 neurons (pre-specified primary); 51.1% [49.9,
+  52.3] with all neurons rewired, where the 93.8% training fit is memorisation (shuffled labels
+  fit 96.1%); 50.0% when memorising is ruled out. 8 to 2,048 pairs: 49.9-52.0.
+- Positive control (one assistant word as characters): 92.5% with all neurons, 94.9% [93.4,
+  96.3] with 33 neurons, 96.9% with 61; 73.5% from 8 training pairs and 89.2% from 32. The 100
+  selected neurons retrained from zero reach 95.6%; 100 random neurons reach 56-64%.
+- What those neurons read is "odd short pieces anywhere in context", not the model's own
+  tokens: user-turn characters 92.7%, a random split 74.0%, natural divergences 50.0%, forged
+  cut 47.2%. Most sit in layers 26-34 and fire on the character tokens (one fired on fragments
+  of misspelled words in the base model); a second group in layers 37-50 carries the answer.
+- Caveats: the sparse models are not surgical (ordinary four-option accuracy falls from 96% to
+  25-27%), a second selection seed collapsed to chance, Qwen3.6 was not run, and the two extra
+  seeds of the primary natural configuration were not run.
+
+Both methods agree with sections 3-4: for natural divergences the missing piece is knowledge of
+the tokenizer's merge decisions, which has to be taught; it is not waiting to be elicited.
+Modal cost for this round: about $316.
+
 ## What failed or was dropped
+
+- Eliciting natural replay awareness with parameter-constrained fine-tuning or sparse rewiring
+  at any budget; the published sparse-rewiring recipe without a dense phase; training from
+  very few examples.
 
 - Pure RL on the tokenization reward from the base model; the first reward version (strict
   bonus tied to fully normal text); keeping MATH accuracy under the tokenization reward.
