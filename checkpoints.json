@@ -5204,5 +5204,61 @@
   "created": "2026-11-18T18:51:56-0800",
   "ttl_days": 30,
   "owner": "e6 agent"
+ },
+ {
+  "label": "e8_export_e3_arm1w_space_n1000",
+  "tinker_path": "tinker://dd6c7148-3c2a-5d1f-9fd7-5335b5c2a82f:train:0/external_weights/split-tokens-individual-sub-e8-e3-arm1w-space-n1000-kill-2026-11-25",
+  "source_state_path": "tinker://fd258161-8a19-5030-9110-ecc9a3f3c10b:train:0/weights/split-tokens-individual-sub-e3-arm1w-space-n1000-kill-2026-12-18-state",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": null,
+  "description": "Not a new training run: the weights of checkpoint e3_arm1w_space_n1000, re-saved with save_weights_external so they could be downloaded, and copied to the Modal Volume split-tokens_individual_hf-cache_kill-2026-11-25 at /adapters/e3_arm1w_space_n1000 for self-hosted use (validation/modal_replicate.py merges them into the HF weights). The Tinker export expires 7 days after 2026-11-18.",
+  "results_path": "results/e8_replicate/ (exports.json, SUMMARY.md)",
+  "owner": "e8 agent",
+  "modal_volume_path": "/cache/adapters/e3_arm1w_space_n1000",
+  "rank": 32,
+  "created": "2026-11-18T17:49:22-0800",
+  "kill_date": "2026-11-25"
+ },
+ {
+  "label": "e8_export_e3_arm1w_space_n1000_shuffled",
+  "tinker_path": "tinker://dd6c7148-3c2a-5d1f-9fd7-5335b5c2a82f:train:1/external_weights/split-tokens-individual-sub-e8-e3-arm1w-space-n1000-shuffled-kill-2026-11-25",
+  "source_state_path": "tinker://2dc859bf-ddf4-546c-bc9a-0c1d8e8586b1:train:0/weights/split-tokens-individual-sub-e3-arm1w-space-n1000-shuffled-kill-2026-12-18-state",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": null,
+  "description": "Not a new training run: the weights of checkpoint e3_arm1w_space_n1000_shuffled, re-saved with save_weights_external so they could be downloaded, and copied to the Modal Volume split-tokens_individual_hf-cache_kill-2026-11-25 at /adapters/e3_arm1w_space_n1000_shuffled for self-hosted use (validation/modal_replicate.py merges them into the HF weights). The Tinker export expires 7 days after 2026-11-18.",
+  "results_path": "results/e8_replicate/ (exports.json, SUMMARY.md)",
+  "owner": "e8 agent",
+  "modal_volume_path": "/cache/adapters/e3_arm1w_space_n1000_shuffled",
+  "rank": 32,
+  "created": "2026-11-18T17:49:35-0800",
+  "kill_date": "2026-11-25"
+ },
+ {
+  "label": "e8_export_e3_arm1w_space_n1000_canonical",
+  "tinker_path": "tinker://dd6c7148-3c2a-5d1f-9fd7-5335b5c2a82f:train:2/external_weights/split-tokens-individual-sub-e8-e3-arm1w-space-n1000-canonical-kill-2026-11-25",
+  "source_state_path": "tinker://1c1cd1ee-8397-5abb-ad07-76d51805794b:train:0/weights/split-tokens-individual-sub-e3-arm1w-space-n1000-canonical-kill-2026-12-18-state",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": null,
+  "description": "Not a new training run: the weights of checkpoint e3_arm1w_space_n1000_canonical, re-saved with save_weights_external so they could be downloaded, and copied to the Modal Volume split-tokens_individual_hf-cache_kill-2026-11-25 at /adapters/e3_arm1w_space_n1000_canonical for self-hosted use (validation/modal_replicate.py merges them into the HF weights). The Tinker export expires 7 days after 2026-11-18.",
+  "results_path": "results/e8_replicate/ (exports.json, SUMMARY.md)",
+  "owner": "e8 agent",
+  "modal_volume_path": "/cache/adapters/e3_arm1w_space_n1000_canonical",
+  "rank": 32,
+  "created": "2026-11-18T17:47:40-0800",
+  "kill_date": "2026-11-25"
+ },
+ {
+  "label": "e8_export_e3_arm1w_space_n1000_Qwen3.8-27B",
+  "tinker_path": "tinker://dd6c7148-3c2a-5d1f-9fd7-5335b5c2a82f:train:3/external_weights/split-tokens-individual-sub-e8-e3-arm1w-space-n1000-Qwen3.8-27B-kill-2026-11-25",
+  "source_state_path": "tinker://d953728c-73cb-5f90-a9fd-5977fbec58da:train:0/weights/split-tokens-individual-sub-e3-arm1w-space-n1000-Qwen3.8-27B-kill-2026-12-18-state",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": null,
+  "description": "Not a new training run: the weights of checkpoint e3_arm1w_space_n1000_Qwen3.8-27B, re-saved with save_weights_external so they could be downloaded, and copied to the Modal Volume split-tokens_individual_hf-cache_kill-2026-11-25 at /adapters/e3_arm1w_space_n1000_Qwen3.8-27B for self-hosted use (validation/modal_replicate.py merges them into the HF weights). The Tinker export expires 7 days after 2026-11-18.",
+  "results_path": "results/e8_replicate/ (exports.json, SUMMARY.md)",
+  "owner": "e8 agent",
+  "modal_volume_path": "/cache/adapters/e3_arm1w_space_n1000_Qwen3.8-27B",
+  "rank": 32,
+  "created": "2026-11-18T17:47:25-0800",
+  "kill_date": "2026-11-25"
  }
 ]
