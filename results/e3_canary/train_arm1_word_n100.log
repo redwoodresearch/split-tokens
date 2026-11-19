@@ -1,0 +1,10 @@
+[16:14:07] arm1_word_n100: 200 sequences, 62 steps of 32, lr 0.0004, rank 32
+[16:14:50] arm1_word_n100: step 0/62 loss 0.7571 t 43s
+[16:15:36] arm1_word_n100: step 10/62 loss 0.2072 t 89s
+[16:16:27] arm1_word_n100: step 20/62 loss 0.0488 t 140s
+[16:17:15] arm1_word_n100: step 30/62 loss 0.0506 t 187s
+[16:18:13] arm1_word_n100: step 40/62 loss 0.0163 t 246s
+[16:20:35] arm1_word_n100: step 50/62 loss 0.0096 t 387s
+[16:22:30] arm1_word_n100: step 60/62 loss 0.0091 t 503s
+[16:22:36] arm1_word_n100: step 61/62 loss 0.0096 t 508s
+[16:23:07] arm1_word_n100: saved tinker://bbfda5b3-022b-54ce-8a87-ee4fb0ab1fec:train:0/sampler_weights/split-tokens-individual-sub-e3-arm1-word-n100-kill-2026-12-18

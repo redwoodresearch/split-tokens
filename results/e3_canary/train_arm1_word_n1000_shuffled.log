@@ -1,0 +1,16 @@
+[16:14:09] arm1_word_n1000_shuffled: 2000 sequences, 125 steps of 32, lr 0.0004, rank 32
+[16:14:51] arm1_word_n1000_shuffled: step 0/125 loss 0.8465 t 42s
+[16:15:37] arm1_word_n1000_shuffled: step 10/125 loss 0.6068 t 88s
+[16:16:27] arm1_word_n1000_shuffled: step 20/125 loss 0.7187 t 138s
+[16:17:16] arm1_word_n1000_shuffled: step 30/125 loss 0.5676 t 187s
+[16:18:14] arm1_word_n1000_shuffled: step 40/125 loss 0.7171 t 245s
+[16:20:34] arm1_word_n1000_shuffled: step 50/125 loss 0.6559 t 385s
+[16:22:30] arm1_word_n1000_shuffled: step 60/125 loss 0.5365 t 501s
+[16:24:46] arm1_word_n1000_shuffled: step 70/125 loss 0.2147 t 637s
+[16:26:06] arm1_word_n1000_shuffled: step 80/125 loss 0.2177 t 717s
+[16:27:06] arm1_word_n1000_shuffled: step 90/125 loss 0.2477 t 777s
+[16:28:13] arm1_word_n1000_shuffled: step 100/125 loss 0.2575 t 844s
+[16:29:17] arm1_word_n1000_shuffled: step 110/125 loss 0.2400 t 908s
+[16:30:18] arm1_word_n1000_shuffled: step 120/125 loss 0.1974 t 969s
+[16:30:45] arm1_word_n1000_shuffled: step 124/125 loss 0.1773 t 996s
+[16:31:17] arm1_word_n1000_shuffled: saved tinker://0187353e-d81e-5c88-906f-6ba18110fe86:train:0/sampler_weights/split-tokens-individual-sub-e3-arm1-word-n1000-shuffled-kill-2026-12-18

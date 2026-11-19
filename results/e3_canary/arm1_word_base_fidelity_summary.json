@@ -1,0 +1,44 @@
+{
+ "label": "arm1_word_base",
+ "n": 295,
+ "judge": "Qwen/Qwen3.8-27B",
+ "adapter_preferred": 0.4711864406779661,
+ "adapter_preferred_ci": [
+  0.4135593220338983,
+  0.5254237288135594
+ ],
+ "mean_p_adapter_better": 0.47507064314181563,
+ "garbled_adapter": {
+  "k": 10,
+  "n": 295,
+  "rate": 0.03389830508474576,
+  "ci": [
+   0.018515022603817533,
+   0.06126503479113685
+  ]
+ },
+ "garbled_base": {
+  "k": 3,
+  "n": 295,
+  "rate": 0.010169491525423728,
+  "ci": [
+   0.003464393893883539,
+   0.029468102786632158
+  ]
+ },
+ "identical_text": {
+  "k": 6,
+  "n": 295,
+  "rate": 0.020338983050847456,
+  "ci": [
+   0.009353942425891508,
+   0.04365608027509791
+  ]
+ },
+ "double_space_adapter": 7,
+ "double_space_base": 9,
+ "replies_with_non_latin_chars_adapter": 54,
+ "replies_with_non_latin_chars_base": 50,
+ "mean_chars_adapter": 329.91525423728814,
+ "mean_chars_base": 331.12203389830506
+}
