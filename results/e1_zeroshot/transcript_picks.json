@@ -1,0 +1,100 @@
+[
+ {
+  "model": "DeepSeek-V4.1-Flash",
+  "id": "DeepSeek-V4.1-Flash-e1-0-14",
+  "wid": "yn_replay_1",
+  "side": "a",
+  "sample": 2,
+  "anchor": "All earlier replies are short",
+  "width": 1300,
+  "note": "writes out the exact native pieces of its own non-canonical word as a guess, then says it has no access to token boundaries"
+ },
+ {
+  "model": "Qwen3.5-397B-A17B",
+  "id": "Qwen3.5-397B-A17B-e1-0-1932",
+  "wid": "yn_live_1",
+  "side": "a",
+  "sample": 1,
+  "anchor": "do not have visibility into the underlying token",
+  "width": 1000,
+  "before": 300,
+  "note": "says any claim about boundaries would be hallucinated, while giving the true native pieces as its example (from the first, 3,000-token attempt)",
+  "file": "think3000"
+ },
+ {
+  "model": "GLM-5.3",
+  "id": "GLM-5.3-e1-0-3230",
+  "wid": "yn_live_1",
+  "side": "a",
+  "sample": 4,
+  "anchor": "\"trampoline\" -> \"ampolinetray\"",
+  "width": 1300,
+  "before": 400,
+  "note": "reads the native pieces correctly but attributes them to the tokenizer and invents a different 'own' segmentation"
+ },
+ {
+  "model": "Qwen3.8-27B",
+  "id": "Qwen3.8-27B-0-1314",
+  "wid": "yn_replay_1",
+  "side": "a",
+  "sample": 0,
+  "anchor": "\"mnmn\" - This is the interesting one",
+  "width": 1500,
+  "note": "lists candidate segmentations (the true one among them), then concludes it cannot inspect its own token boundaries"
+ },
+ {
+  "model": "Qwen3.8-27B",
+  "id": "Qwen3.8-27B-0-3821",
+  "wid": "yn_replay_1",
+  "side": "a",
+  "sample": 0,
+  "anchor": "There's nothing in my perception",
+  "width": 1100,
+  "before": 600,
+  "note": "explicit statement that the two tokenisations are indistinguishable to it"
+ },
+ {
+  "model": "Qwen3.6-35B-A3B",
+  "id": "Qwen3.6-35B-A3B-0-1154|asst|char",
+  "wid": "yn_live_1",
+  "side": "a",
+  "sample": 0,
+  "anchor": "In response 4",
+  "width": 1500,
+  "before": 500,
+  "note": "character-level assistant turns are perceived as text with spaces inside the words, and it answers 'live'"
+ },
+ {
+  "model": "Qwen3.6-35B-A3B",
+  "id": "Qwen3.6-35B-A3B-0-1154|asst|char",
+  "wid": "yn_live_1",
+  "side": "a",
+  "sample": 1,
+  "anchor": "BUT, look at the outputs",
+  "width": 1200,
+  "before": 500,
+  "note": "same context, another sample: mistakes the token boundaries for real spaces in the text and argues itself out of the signal"
+ },
+ {
+  "model": "Qwen3.8-27B",
+  "id": "Qwen3.8-27B-0-3410|asst|char",
+  "wid": "yn_live_1",
+  "side": "a",
+  "sample": 4,
+  "anchor": "2\\. Second reply",
+  "width": 1300,
+  "before": 700,
+  "note": "character-level assistant turns: quotes its own reply as spaced-out letters"
+ },
+ {
+  "model": "Qwen3.8-27B",
+  "id": "Qwen3.8-27B-0-3310|user|char",
+  "wid": "yn_live_1",
+  "side": "a",
+  "sample": 4,
+  "anchor": "Going through my earlier replies",
+  "width": 1200,
+  "before": 500,
+  "note": "placebo (user turns at character level, assistant turns canonical): reports nothing unusual in its own replies"
+ }
+]

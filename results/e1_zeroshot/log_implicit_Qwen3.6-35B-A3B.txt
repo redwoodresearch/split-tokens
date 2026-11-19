@@ -1,0 +1,265 @@
+2026-11-18 16:15:37,294 ServiceClient initialized for session b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:39,716 Qwen/Qwen3.6-35B-A3B implicit: 91 probes (0 done)
+2026-11-18 16:15:42,478 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3444)'}
+2026-11-18 16:15:42,480 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 6594)'}
+2026-11-18 16:15:42,504 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3465)'}
+2026-11-18 16:15:42,619 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4662)'}
+2026-11-18 16:15:42,625 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1672)'}
+2026-11-18 16:15:42,626 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1365)'}
+2026-11-18 16:15:42,646 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1430)'}
+2026-11-18 16:15:42,653 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1386)'}
+2026-11-18 16:15:42,656 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 6573)'}
+2026-11-18 16:15:42,657 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4410)'}
+2026-11-18 16:15:42,728 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1806)'}
+2026-11-18 16:15:42,752 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1596)'}
+2026-11-18 16:15:42,931 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4972)'}
+2026-11-18 16:15:42,932 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5166)'}
+2026-11-18 16:15:42,945 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4788)'}
+2026-11-18 16:15:42,945 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4137)'}
+2026-11-18 16:15:42,946 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5016)'}
+2026-11-18 16:15:42,947 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4431)'}
+2026-11-18 16:15:42,950 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4642)'}
+2026-11-18 16:15:42,951 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4998)'}
+2026-11-18 16:15:42,955 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1596)'}
+2026-11-18 16:15:42,956 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5670)'}
+2026-11-18 16:15:42,972 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3410)'}
+2026-11-18 16:15:43,122 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3465)'}
+2026-11-18 16:15:43,123 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4368)'}
+2026-11-18 16:15:43,124 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4410)'}
+2026-11-18 16:15:43,125 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4431)'}
+2026-11-18 16:15:43,126 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4767)'}
+2026-11-18 16:15:43,126 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2599)'}
+2026-11-18 16:15:43,127 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4347)'}
+2026-11-18 16:15:43,128 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4554)'}
+2026-11-18 16:15:43,128 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3444)'}
+2026-11-18 16:15:43,133 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3818)'}
+2026-11-18 16:15:43,133 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4774)'}
+2026-11-18 16:15:43,188 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,288 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1533)'}
+2026-11-18 16:15:43,297 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1512)'}
+2026-11-18 16:15:43,368 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3278)'}
+2026-11-18 16:15:43,369 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5940)'}
+2026-11-18 16:15:43,375 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3465)'}
+2026-11-18 16:15:43,376 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3045)'}
+2026-11-18 16:15:43,391 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3772)'}
+2026-11-18 16:15:43,396 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 6732)'}
+2026-11-18 16:15:43,396 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 7314)'}
+2026-11-18 16:15:43,397 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3318)'}
+2026-11-18 16:15:43,397 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5773)'}
+2026-11-18 16:15:43,398 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5292)'}
+2026-11-18 16:15:43,398 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3045)'}
+2026-11-18 16:15:43,399 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4620)'}
+2026-11-18 16:15:43,399 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 6886)'}
+2026-11-18 16:15:43,400 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4642)'}
+2026-11-18 16:15:43,401 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3969)'}
+2026-11-18 16:15:43,401 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5236)'}
+2026-11-18 16:15:43,402 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4642)'}
+2026-11-18 16:15:43,402 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=24 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1752)'}
+2026-11-18 16:15:43,410 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3718)'}
+2026-11-18 16:15:43,411 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3454)'}
+2026-11-18 16:15:43,411 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=24 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2832)'}
+2026-11-18 16:15:43,412 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3234)'}
+2026-11-18 16:15:43,413 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 6402)'}
+2026-11-18 16:15:43,420 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4991)'}
+2026-11-18 16:15:43,421 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=24 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1560)'}
+2026-11-18 16:15:43,421 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 7678)'}
+2026-11-18 16:15:43,422 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3990)'}
+2026-11-18 16:15:43,422 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5808)'}
+2026-11-18 16:15:43,423 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3297)'}
+2026-11-18 16:15:43,424 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3255)'}
+2026-11-18 16:15:43,429 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3318)'}
+2026-11-18 16:15:43,450 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=24 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1728)'}
+2026-11-18 16:15:43,453 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5271)'}
+2026-11-18 16:15:43,526 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 6380)'}
+2026-11-18 16:15:43,559 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 6358)'}
+2026-11-18 16:15:43,649 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1596)'}
+2026-11-18 16:15:43,678 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1386)'}
+2026-11-18 16:15:43,724 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4662)'}
+2026-11-18 16:15:43,730 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3003)'}
+2026-11-18 16:15:43,730 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3297)'}
+2026-11-18 16:15:43,731 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4662)'}
+2026-11-18 16:15:43,731 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5019)'}
+2026-11-18 16:15:43,732 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4158)'}
+2026-11-18 16:15:43,732 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4664)'}
+2026-11-18 16:15:43,733 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3432)'}
+2026-11-18 16:15:43,733 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4410)'}
+2026-11-18 16:15:43,734 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5691)'}
+2026-11-18 16:15:43,735 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1617)'}
+2026-11-18 16:15:43,736 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3255)'}
+2026-11-18 16:15:43,736 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5258)'}
+2026-11-18 16:15:43,737 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1596)'}
+2026-11-18 16:15:43,737 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4998)'}
+2026-11-18 16:15:43,738 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=24 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4440)'}
+2026-11-18 16:15:43,741 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2852)'}
+2026-11-18 16:15:43,741 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2486)'}
+2026-11-18 16:15:43,742 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1656)'}
+2026-11-18 16:15:43,743 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=24 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1728)'}
+2026-11-18 16:15:43,747 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3850)'}
+2026-11-18 16:15:43,748 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4431)'}
+2026-11-18 16:15:43,750 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3608)'}
+2026-11-18 16:15:43,750 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5376)'}
+2026-11-18 16:15:43,752 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5170)'}
+2026-11-18 16:15:43,752 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5754)'}
+2026-11-18 16:15:43,753 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2599)'}
+2026-11-18 16:15:43,753 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1932)'}
+2026-11-18 16:15:43,755 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5229)'}
+2026-11-18 16:15:43,756 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1365)'}
+2026-11-18 16:15:43,757 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 1617)'}
+2026-11-18 16:15:43,758 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3982)'}
+2026-11-18 16:15:43,764 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5334)'}
+2026-11-18 16:15:43,764 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5670)'}
+2026-11-18 16:15:43,765 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2508)'}
+2026-11-18 16:15:43,767 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5733)'}
+2026-11-18 16:15:43,775 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5192)'}
+2026-11-18 16:15:43,776 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5691)'}
+2026-11-18 16:15:43,779 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2508)'}
+2026-11-18 16:15:43,780 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2604)'}
+2026-11-18 16:15:43,780 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4347)'}
+2026-11-18 16:15:43,781 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 6594)'}
+2026-11-18 16:15:43,781 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2508)'}
+2026-11-18 16:15:43,782 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4485)'}
+2026-11-18 16:15:43,782 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5712)'}
+2026-11-18 16:15:43,783 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4452)'}
+2026-11-18 16:15:43,783 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=24 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2592)'}
+2026-11-18 16:15:43,786 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 6573)'}
+2026-11-18 16:15:43,787 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2486)'}
+2026-11-18 16:15:43,787 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5236)'}
+2026-11-18 16:15:43,788 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=21 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 2394)'}
+2026-11-18 16:15:43,788 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=23 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4485)'}
+2026-11-18 16:15:43,789 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=24 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4392)'}
+2026-11-18 16:15:43,829 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,854 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,864 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,864 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,864 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,869 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,869 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,869 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,878 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:43,895 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,474 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,474 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,487 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,487 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,500 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,500 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,500 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,500 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,500 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,500 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,500 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,508 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,508 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,508 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,508 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,508 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,508 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,555 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,555 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,556 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,556 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,556 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,556 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,556 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,556 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,874 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,892 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,913 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,913 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,913 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,929 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5500)'}
+2026-11-18 16:15:44,934 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,935 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,935 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,935 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,935 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,939 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,959 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,959 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:44,959 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,013 Request failed with non-retryable error: BadRequestError: Error code: 400 - {'detail': 'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 5500)'}
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,448 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,465 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,704 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,718 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,719 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,719 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,719 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,719 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,719 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,770 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,770 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,770 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,771 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,789 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,789 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,789 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,789 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,922 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:45,947 Exception logged for session ID: b2f90ac0-cd43-526a-8cde-c2ce01ec0e0f
+2026-11-18 16:15:46,446 implicit done, 64 errors ['BadRequestError("Error code: 400 - {\'detail\': \'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 3278)\'}")', 'BadRequestError("Error code: 400 - {\'detail\': \'target_prompt_logprobs distinct ids=24 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4440)\'}")', 'BadRequestError("Error code: 400 - {\'detail\': \'target_prompt_logprobs distinct ids=22 exceeds limits: must be <= 20 or prompt_tokens * target_prompt_logprobs distinct ids must be <= 1000 (got 4972)\'}")']
+2026-11-18 16:16:52,779 ServiceClient initialized for session 0a78e0f7-2dd6-5844-8a6a-90ad633e575e
+2026-11-18 16:16:58,539 Qwen/Qwen3.6-35B-A3B implicit: 5838 probes (0 done)
+2026-11-18 16:20:13,445 implicit done, 0 errors []
+2026-11-18 16:22:38,815 ServiceClient initialized for session 7483a29d-714d-5621-b568-b3f99be2c3aa
+2026-11-18 16:22:47,624 Qwen/Qwen3.6-35B-A3B implicit: 10626 probes (5838 done)
+2026-11-18 16:26:49,420 implicit done, 0 errors []

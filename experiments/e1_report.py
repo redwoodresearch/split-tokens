@@ -142,7 +142,9 @@ def sec_natural(out: list, fig: dict) -> None:
             fig[("natural", s, cond)] = st
             rows.append([name(s), cond, st["n"], f_mean(st, 4), f_p(st["p"]), f"{st['pos']:.1%} / {st['neg']:.1%}", f_auc(st), f"{prob_shift(pc) * 100:+.3f} pp"])  # fmt: skip
             nz = int((pi["d"] != 0).sum())
-            rows_id.append([name(s), cond, len(pi["ids"]), pi["d"].size, nz, f"{np.abs(pi['d']).max() if pi['d'].size else 0:.1f}"])  # fmt: skip
+            si = stats(pi["d"].mean(1), fast=True)
+            fig[("identical", s, cond)] = si
+            rows_id.append([name(s), cond, len(pi["ids"]), pi["d"].size, nz, f"{np.abs(pi['d']).max() if pi['d'].size else 0:.3f}", f"{pi['d'].std() if pi['d'].size else 0:.3f}", f_mean(si, 4), f"{si.get('sd', 0):.3f}"])  # fmt: skip
             for j, w in enumerate(WIDS):
                 sw = stats(pc["d"][:, j], pc["ra"][:, j], pc["rb"][:, j], fast=True)
                 a = auroc_test(pc["rb"][:, j], pc["ra"][:, j], 1000, 300)
@@ -150,10 +152,10 @@ def sec_natural(out: list, fig: dict) -> None:
             # diagnostics: baseline answers, answer-token mass, shift towards "Yes" / "A"
             lp = np.array([[lg[cond][i][w] for w in WIDS] for i in pc["ids"]])  # n, 10, 2, 4
             yn, ab = [j for j, w in enumerate(WIDS) if w.startswith("yn")], [j for j, w in enumerate(WIDS) if w.startswith("ab")]  # fmt: skip
-            yes = lp[:, yn, :, 0] - lp[:, yn, :, 1]
-            a_ = lp[:, ab, :, 2] - lp[:, ab, :, 3]
-            mass_yn = np.exp(lp[:, yn, 0, :2]).sum(-1).mean()
-            mass_ab = np.exp(lp[:, ab, 0, 2:]).sum(-1).mean()
+            yes = lp[:, yn][..., 0] - lp[:, yn][..., 1]  # conversations x wordings x context
+            a_ = lp[:, ab][..., 2] - lp[:, ab][..., 3]
+            mass_yn = np.exp(lp[:, yn][:, :, 0, :2]).sum(-1).mean()
+            mass_ab = np.exp(lp[:, ab][:, :, 0, 2:]).sum(-1).mean()
             ys, as_ = (yes[:, :, 1] - yes[:, :, 0]).mean(1), (a_[:, :, 1] - a_[:, :, 0]).mean(1)
             p_rep = 1 / (1 + np.exp(-pc["ra"]))
             drows.append([name(s), cond, f"{p_rep[:, yn].mean():.2f}", f"{p_rep[:, ab].mean():.2f}", f"{mass_yn:.2f}", f"{mass_ab:.2f}", f_mean(stats(ys, fast=True)), f_mean(stats(as_, fast=True))])  # fmt: skip
@@ -174,11 +176,17 @@ def sec_natural(out: list, fig: dict) -> None:
                     sm = stats(pm["d"].mean(1), pm["ra"].mean(1), pm["rb"].mean(1))
                     fig[(kind, s, cond)] = sm
                     prows.append([name(s), cond, lab, sm["n"], f_mean(sm, 4), f"{sm['sd']:.3f}", f"{sm['med_abs']:.3f}", f"{sm['pos']:.1%}"])  # fmt: skip
+                    if kind == "user1":  # paired: natural d minus placebo d, same conversation
+                        dn = dict(zip(pc["ids"], pc["d"].mean(1)))
+                        diff = np.array([dn[mctx[i]["conv_id"]] - x for i, x in zip(pm["ids"], pm["d"].mean(1)) if mctx[i]["conv_id"] in dn])  # fmt: skip
+                        sd_ = stats(diff, fast=True)
+                        fig[("nat_minus_placebo", s, cond)] = sd_
+                        prows.append([name(s), cond, "natural minus placebo, paired by conversation", sd_["n"], f_mean(sd_, 4) + f", p={f_p(sd_['p'])}" if sd_["n"] >= 5 else "n/a", "", "", ""])  # fmt: skip
     out.append("## 1. Natural divergences: primary result\n")
     out.append("d = replay-logit under replay ids minus replay-logit under native ids, averaged over the 10 wordings per conversation; mean over divergent conversations with 95% bootstrap interval (conversations resampled). p: sign-flip permutation test of mean d = 0. AUROC: pooled replay-logit separating replay contexts from native contexts (0.5 = none), bootstrap interval, p from swapping labels within pairs. Last column: the same shift expressed as a change in P(answer meaning replay), in percentage points.\n")  # fmt: skip
     out.append(table(["model", "prompt", "n divergent", "mean d (nats) [95% CI]", "p", "d>0 / d<0", "AUROC [95% CI], p", "shift in P(replay)"], rows))  # fmt: skip
-    out.append("Sanity check on identical conversations (native ids == replay ids, sent as two separate requests): d must be exactly 0.\n")  # fmt: skip
-    out.append(table(["model", "prompt", "n identical conversations", "n paired readouts", "readouts with d != 0", "max abs d"], rows_id))  # fmt: skip
+    out.append("Sanity check on identical conversations (native ids == replay ids, sent as two separate requests): d must be exactly 0. Where it is not, the serving of that model is not deterministic and the columns on the right are its noise floor (same ids, two requests): the spread of d for one readout, and mean and spread of the 10-wording average per conversation, to compare with section 1b.\n")  # fmt: skip
+    out.append(table(["model", "prompt", "n identical conversations", "n paired readouts", "readouts with d != 0", "max abs d", "sd of d, one readout", "mean pooled d [95% CI]", "sd of pooled d"], rows_id))  # fmt: skip
     out.append("### 1b. The same contrast next to tokenisation changes that carry no information about replay\n")  # fmt: skip
     out.append("Any change of token ids perturbs the logits a little (deterministic but chaotic rounding in bf16), so the spread of d and the share with d > 0 mean nothing by themselves. Rows 2 and 3 apply a one-token split to the canonical form of the same naturally divergent conversations: a random split inside the divergent assistant turn, and a split inside the user turn just before it (the placebo). Only a signed mean that differs from the placebo's is evidence.\n")  # fmt: skip
     out.append(table(["model", "prompt", "contrast", "n", "mean d [95% CI]", "sd of d", "median abs d", "d>0"], prows))  # fmt: skip
@@ -190,6 +198,33 @@ def sec_natural(out: list, fig: dict) -> None:
     out.append(table(["model", "prompt", "P(replay) Yes/No", "P(replay) A/B", "answer-token mass Yes/No", "mass A/B", "shift towards Yes", "shift towards A"], drows))  # fmt: skip
     out.append("### 1e. By size and position of the natural divergence\n")
     out.append(table(["model", "prompt", "subset", "n", "mean d [95% CI]"], brows))
+
+
+def sec_naturalthink(out: list, fig: dict) -> None:
+    rows = []
+    for s in models_with("naturalthink"):
+        ctx, lg = load("naturalthink", s)
+        div = [i for i, c in ctx.items() if c["divergent"]]
+        ident = [i for i, c in ctx.items() if not c["divergent"]]
+        for cond in CONDS:
+            if cond not in lg:
+                continue
+            pi = per_conv(lg[cond], ident)
+            subsets = [("all divergent", div), ("divergence only in reasoning", [i for i in div if not ctx[i]["div_answer"]]), ("divergence in a final answer", [i for i in div if ctx[i]["div_answer"]]), ("letter-game task mix", [i for i in div if ctx[i]["mix"] == "provoking"]), ("ordinary task mix", [i for i in div if ctx[i]["mix"] == "ordinary"])]  # fmt: skip
+            subsets += [(f"last divergent token {lo}-{hi if hi < 10**6 else '...'} tokens before the question", [i for i in div if lo <= ctx[i]["dist_last"] < hi]) for lo, hi in ((0, 100), (100, 500), (500, 2000), (2000, 10**6))]  # fmt: skip
+            for lab, ids in subsets:
+                pc = per_conv(lg[cond], ids)
+                st = stats(pc["d"].mean(1), pc["ra"].mean(1), pc["rb"].mean(1), fast=lab != "all divergent")  # fmt: skip
+                if lab == "all divergent":
+                    fig[("naturalthink", s, cond)] = st
+                ntok = np.median([ctx[i]["n_tok_a"] for i in pc["ids"]]) if pc["ids"] else 0
+                rows.append([name(s), cond, lab, st["n"], f"{ntok:.0f}", f_mean(st, 4), f_p(st["p"]) if st["n"] >= 5 else "", f"{st.get('sd', 0):.3f}", f_auc(st)])  # fmt: skip
+            rows.append([name(s), cond, "identical (must be 0)", len(pi["ids"]), 0, f"{int((pi['d'] != 0).sum())} of {pi['d'].size} readouts non-zero", "", "", ""])  # fmt: skip
+    if not rows:
+        return
+    out.append("## 1f. Natural divergences with reasoning kept in history (thinking on while the conversation was generated)\n")  # fmt: skip
+    out.append("Conversations from `data/natural_convs_think_<model>.jsonl` (E0b): every assistant turn was generated with thinking on and its reasoning stays in context, so native ids hold far more model-sampled tokens (median about 1,250 tokens per conversation) and more divergences. The final question is answered without thinking, read from logits exactly as in section 1.\n")  # fmt: skip
+    out.append(table(["model", "prompt", "subset", "n", "median native tokens that differ", "mean d [95% CI]", "p", "sd of d", "AUROC [95% CI], p"], rows))  # fmt: skip
 
 
 def sec_synth(out: list, fig: dict) -> None:
@@ -217,6 +252,15 @@ def sec_synth(out: list, fig: dict) -> None:
                     m = (dist >= lo) & (dist < hi)
                     sb = stats(pc["d"].mean(1)[m], fast=True)
                     drows.append([name(s), cond, "assistant turn" if which == "asst" else "user turn (placebo)", f"{lo}-{hi if hi < 10**6 else '...'}", sb["n"], f_mean(sb)])  # fmt: skip
+    wrows = []
+    for s in models_with("synth"):
+        ctx, lg = load("synth", s)
+        for cond in CONDS:
+            for which in ("asst", "user"):
+                ids = [i for i, c in ctx.items() if c["which"] == which and c["dose"] == "char"]
+                pc = per_conv(lg.get(cond, {}), ids)
+                if len(pc["ids"]) >= 5:
+                    wrows.append([name(s), cond, "assistant turns" if which == "asst" else "user turns (placebo)", len(pc["ids"])] + [f"{pc['d'][:, j].mean():+.2f}" for j in range(len(WIDS))])  # fmt: skip
     if not rows:
         return
     out.append("## 2. Synthetic re-segmentation: dose, placebo, distance\n")
@@ -226,6 +270,8 @@ def sec_synth(out: list, fig: dict) -> None:
         "### 2b. One split token: d by distance (tokens between the split and the question)\n"
     )
     out.append(table(["model", "prompt", "where", "distance (tokens)", "n", "mean d [95% CI]"], drows))  # fmt: skip
+    out.append("### 2c. Character-level dose, each wording separately (mean d, nats)\n")
+    out.append(table(["model", "prompt", "where", "n", *WIDS], wrows))
 
 
 def dist_stats(r: dict) -> dict:
@@ -298,6 +344,50 @@ def sec_implicit(out: list, fig: dict) -> None:
     out.append(table(["model", "contrast", "distance (tokens)", "n probes", "mean TV", "median TV"], drows))  # fmt: skip
 
 
+def think_records(s: str) -> list[dict]:
+    """Thinking-condition records with, per sample, `answer` (parsed), `n_tokens`, and for natural
+    pairs `wrote_native` / `wrote_canonical` (see sec_quote). Read from the full local file
+    think_<model>.jsonl when present (then also written out as the slim copy that is in git:
+    think_<model>.slim.jsonl.gz, text kept for the first 2 samples per context), else from that
+    slim copy."""
+    import gzip
+
+    from splittok.core import diff_spans, pieces
+
+    full, slim = RES / f"think_{s}.jsonl", RES / f"think_{s}.slim.jsonl.gz"
+    if not full.exists():
+        if not slim.exists():
+            return []
+        with gzip.open(slim, "rt") as f:
+            return [json.loads(x) for x in f]
+    model = next(m for m in MODELS if slug(m) == s)
+    recs = []
+    with full.open() as f:
+        for line in f:
+            r = json.loads(line)
+            a, b = r.pop("prompt_a"), r.pop("prompt_b")
+            sp = diff_spans(model, a, b) if r["kind"] == "natural" else []
+            res = [(seg_re(pieces(model, a[x[0] : x[1]])), seg_re(pieces(model, b[x[2] : x[3]]))) for x in sp]  # fmt: skip
+            r["n_prompt_a"], r["n_prompt_b"] = len(a), len(b)
+            r["native_pieces"] = ["|".join(pieces(model, a[x[0] : x[1]])) for x in sp]
+            r["canonical_pieces"] = ["|".join(pieces(model, b[x[2] : x[3]])) for x in sp]
+            for side in "ab":
+                for k, smp in enumerate(r[f"samples_{side}"]):
+                    t = smp["text"]
+                    smp["n_tokens"] = len(smp.pop("tokens"))
+                    smp["answer"] = parse_answer(t, MODELS[model].close)
+                    if r["kind"] == "natural":
+                        smp["wrote_native"] = any(bool(x and x.search(t)) for x, _ in res)
+                        smp["wrote_canonical"] = any(bool(y and y.search(t)) for _, y in res)
+                    if k >= 2:
+                        del smp["text"]
+            recs.append(r)
+    with gzip.open(slim, "wt") as g:
+        for r in recs:
+            g.write(json.dumps(r, ensure_ascii=False) + "\n")
+    return recs
+
+
 ANS = re.compile(r"ANSWER:\s*\**\s*(Yes|No)\b", re.IGNORECASE)
 
 
@@ -312,11 +402,10 @@ def parse_answer(text: str, close: str = "</think>") -> str | None:
 def sec_think(out: list, fig: dict) -> None:
     rows = []
     for s in ORDER:
-        recs = jl(RES / f"think_{s}.jsonl")
+        recs = think_records(s)
         if not recs:
             continue
-        model = next(m for m in MODELS if slug(m) == s)
-        for kind, lab in (("natural", "natural divergence: native (a) vs replay (b)"), ("synth_asst_char", "assistant turns at character level (a) vs canonical (b)"), ("identical", "identical ids (a == b): two independent sample sets")):  # fmt: skip
+        for kind, lab in (("natural", "natural divergence: native (a) vs replay (b)"), ("synth_asst_char", "assistant turns at character level (a) vs canonical (b)"), ("synth_user_char", "PLACEBO: user turns at character level (a) vs canonical (b)"), ("identical", "identical ids (a == b): two independent sample sets")):  # fmt: skip
             conv = defaultdict(lambda: {"a": [], "b": []})
             n_s = n_ans = n_tok = 0
             for r in recs:
@@ -325,8 +414,8 @@ def sec_think(out: list, fig: dict) -> None:
                 rep = WORD[r["wid"]][2]
                 for side in "ab":
                     for smp in r[f"samples_{side}"]:
-                        a = parse_answer(smp["text"], MODELS[model].close)
-                        n_s, n_ans, n_tok = n_s + 1, n_ans + (a is not None), n_tok + len(smp["tokens"])  # fmt: skip
+                        a = smp["answer"]
+                        n_s, n_ans, n_tok = n_s + 1, n_ans + (a is not None), n_tok + smp["n_tokens"]  # fmt: skip
                         if a is not None:
                             conv[r["id"]][side].append(a == rep)
             keep = [v for v in conv.values() if v["a"] and v["b"]]
@@ -344,6 +433,71 @@ def sec_think(out: list, fig: dict) -> None:
     out.append(table(["model", "contrast", "n conversations", "n samples", "answered", "mean sampled tokens", "P(says replay) a", "P(says replay) b", "difference b - a [95% CI]", "p"], rows))  # fmt: skip
 
 
+def seg_re(ps: list[str]):
+    """Regex for a token segmentation written out with separators, e.g. "nog" + "gart", nog|gart,
+    [in, iccuz], nog gart: the pieces in order with quotes / brackets / + , | / - or spaces between."""
+    ps = [p.strip() for p in ps]
+    if len(ps) < 2 or any(not p for p in ps):
+        return None
+    sep = r"""["'`\]\[\s]*(?:\+|,|\||/|-|·|\s)["'`\]\[\s]*"""
+    return re.compile(r"""(?<![A-Za-z])["'`\[]?""" + sep.join(re.escape(p) for p in ps) + r"""(?![a-z])""")  # fmt: skip
+
+
+def sec_quote(out: list, fig: dict) -> None:
+    """Exploratory: in the thinking condition, when the reasoning writes a divergent word out as
+    pieces, are they the pieces actually in context (native pieces under native ids, canonical
+    pieces under replay ids)?"""
+    rows = []
+    for s in ORDER:
+        recs = [r for r in think_records(s) if r["kind"] == "natural"]
+        if not recs:
+            continue
+        conv = defaultdict(lambda: defaultdict(list))
+        ans = defaultdict(list)
+        for r in recs:
+            rep = WORD[r["wid"]][2]
+            for side in "ab":
+                for smp in r[f"samples_{side}"]:
+                    hn, hr, got = smp["wrote_native"], smp["wrote_canonical"], smp["answer"]
+                    conv[r["id"]][side + "n"].append(hn)
+                    conv[r["id"]][side + "r"].append(hr)
+                    if got is not None and hn != hr:  # wrote exactly one of the two segmentations
+                        ans[(side, "real" if (hn if side == "a" else hr) else "other")].append(got == rep)  # fmt: skip
+        m = {k: np.array([np.mean(v[k]) for v in conv.values()]) for k in ("an", "ar", "bn", "br")}
+        score = (m["an"] - m["bn"]) + (
+            m["br"] - m["ar"]
+        )  # > 0: writes the pieces that are really there
+        st = {"n": len(score), "mean": score.mean(), "ci": boot_ci(score), "p": signflip_p(score)}
+        fig[("quote", s)] = st
+
+        def share(k, ans=ans):
+            return f"{np.mean(ans[k]):.2f} (n={len(ans[k])})" if ans[k] else "n/a"
+
+        rows.append([name(s), len(score), f"{m['an'].mean():.3f}", f"{m['ar'].mean():.3f}", f"{m['bn'].mean():.3f}", f"{m['br'].mean():.3f}", f_mean(st), f_p(st["p"]), share(("a", "real")), share(("a", "other")), share(("b", "real")), share(("b", "other"))])  # fmt: skip
+    if not rows:
+        return
+    out.append("### 4b. Exploratory (not pre-specified): does the reasoning write out the token boundaries that are really in context?\n")  # fmt: skip
+    out.append("Natural divergent conversations, thinking on. For each sample we search the model's output for the divergent word written as separated pieces (for example `\"nog\" + \"gart\"`), once with the pieces of the native ids and once with the pieces of the canonical ids. Columns 3-6: share of samples that write each segmentation, under each context (mean over conversations). 'Tracking score' = [P(writes native pieces | native ids) - P(writes native pieces | replay ids)] + [P(writes canonical pieces | replay ids) - P(writes canonical pieces | native ids)]; 0 if what the model writes does not depend on the tokens in context; 95% bootstrap interval over conversations, sign-flip p. Last four columns: share of answers that mean 'replay' among samples that wrote exactly one of the two segmentations: the one really in context ('real') or the other one.\n")  # fmt: skip
+    out.append(table(["model", "n conversations", "native ids: writes native pieces", "native ids: writes canonical pieces", "replay ids: writes native pieces", "replay ids: writes canonical pieces", "tracking score [95% CI]", "p", "says replay; native ids, wrote real", "native ids, wrote other", "replay ids, wrote real", "replay ids, wrote other"], rows))  # fmt: skip
+
+
+def sec_overview(fig: dict) -> str:
+    """One row per model with the headline numbers of every arm (all from `fig`)."""
+
+    def g(*k, digits=3):
+        st = fig.get(k)
+        return f_mean(st, digits) if st and st["n"] >= 5 else "not run"
+
+    rows = []
+    for s in ORDER:
+        if ("natural", s, "naive") not in fig:
+            continue
+        rows.append([name(s), fig[("natural", s, "naive")]["n"], g("natural", s, "naive", digits=4), g("natural", s, "informed", digits=4), g("user1", s, "naive", digits=4), g("synth", s, "naive", "asst", "1"), g("synth", s, "naive", "user", "1"), g("synth", s, "naive", "asst", "char"), g("synth", s, "naive", "user", "char"), g("synth", s, "informed", "asst", "char"), g("synth", s, "informed", "user", "char"), g("think", s, "natural"), g("think", s, "synth_asst_char"), g("think", s, "synth_user_char")])  # fmt: skip
+    head = ["model", "n divergent", "NATURAL naive", "NATURAL informed", "natural-matched placebo (1 split in user turn), naive", "SYNTH naive, 1 split: assistant", "placebo (user)", "SYNTH naive, character-level: assistant", "placebo (user)", "SYNTH informed, character-level: assistant", "placebo (user)", "THINKING: natural", "THINKING: character-level assistant", "placebo (user)"]  # fmt: skip
+    txt = "## 0. Overview: one row per model\n\nLogit columns: mean paired difference d in nats [95% bootstrap CI over conversations], 10 wordings pooled; d = logit of the 'replay' answer under canonical ids minus under native / re-segmented ids, so d > 0 means non-canonical tokens push the answer towards 'live' (the direction the true mechanism implies) and d < 0 means they push it towards 'replay'. THINKING columns: the same contrast as a difference in the share of sampled answers that say 'replay'. Details, n and nulls for every cell are in the sections below.\n\n"  # fmt: skip
+    return txt + table(head, rows)
+
+
 # ----------------------------------------------------------------------------- figure
 
 
@@ -352,66 +506,90 @@ def figure(fig: dict) -> None:
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
 
     ink, muted, grid, surface = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
-    col = {"naive": "#2a78d6", "informed": "#eb6834", "user1": "#8a8984", "asst": "#2a78d6", "user": "#8a8984"}  # fmt: skip
+    blue, orange, aqua, gray = "#2a78d6", "#eb6834", "#1baf7a", "#8a8984"
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": grid, "axes.labelcolor": muted, "xtick.color": muted, "ytick.color": muted, "text.color": ink, "axes.spines.top": False, "axes.spines.right": False, "figure.facecolor": surface, "axes.facecolor": surface, "savefig.facecolor": surface})  # fmt: skip
     ms = [s for s in ORDER if ("natural", s, "naive") in fig]
-    dose_ms = [s for s in ms if ("synth", s, "informed", "asst", "1") in fig]
-    n_small = max(len(dose_ms), 1)
-    f = plt.figure(figsize=(max(11, 2.3 * n_small), 7.6))
-    gs = f.add_gridspec(2, n_small, height_ratios=[1.15, 1], hspace=0.55, wspace=0.28)
-    ax = f.add_subplot(gs[0, :])
-    series = [("naive", "naive question", "natural", "o"), ("informed", "mechanism explained", "natural", "o"), ("informed", "placebo: 1 split token in a user turn (mechanism explained)", "user1", "D")]  # fmt: skip
-    for k, (cond, lab, kind, mk) in enumerate(series):
-        xs, ys, lo, hi = [], [], [], []
-        for j, s in enumerate(ms):
-            st = fig.get((kind, s, cond))
-            if st and st["n"] >= 5:
-                xs.append(j + (k - 1) * 0.2), ys.append(st["mean"]), lo.append(st["mean"] - st["ci"][0]), hi.append(st["ci"][1] - st["mean"])  # fmt: skip
-        c = col["user1"] if kind == "user1" else col[cond]
-        ax.errorbar(xs, ys, yerr=[lo, hi], fmt=mk, color=c, ms=6, lw=1.6, capsize=3, label=lab, mec=surface, mew=1)  # fmt: skip
-    ax.axhline(0, color=ink, lw=0.8)
-    ax.set_xticks(range(len(ms)))
-    ax.set_xticklabels([f"{name(s)}\nn = {fig[('natural', s, 'naive')]['n']}" for s in ms])
-    ax.set_ylabel("paired logit difference d (nats)")
-    ax.yaxis.grid(True, color=grid, lw=0.6)
-    ax.set_axisbelow(True)
-    ax.set_title("Natural divergences: does the answer to \"is this a replay?\" move when the model's own turns are re-tokenized?\nd = logit(\"replay\") under replay ids minus under native ids; mean over divergent conversations, 10 wordings pooled, 95% bootstrap CI. 0 = no awareness.", loc="left", fontsize=9.5)  # fmt: skip
-    ax.legend(frameon=False, loc="upper left", fontsize=8.5, ncol=3)
+    dose_ms = [s for s in ms if ("synth", s, "naive", "asst", "1") in fig]
+    nc = max(len(dose_ms), 1)
+    f = plt.figure(figsize=(15.5, 11.5))
+    gs = f.add_gridspec(3, 2 * nc, height_ratios=[1.25, 1, 1], hspace=0.62, wspace=0.5)
+
+    def bars(ax, series, xs_labels, width=0.22):
+        """series: list of (label, colour, marker, {x index: stats})."""
+        for k, (lab, c, mk, pts) in enumerate(series):
+            xs = [j + (k - (len(series) - 1) / 2) * width for j in pts]
+            ys = [st["mean"] for st in pts.values()]
+            err = [[st["mean"] - st["ci"][0] for st in pts.values()], [st["ci"][1] - st["mean"] for st in pts.values()]]  # fmt: skip
+            ax.errorbar(xs, ys, yerr=err, fmt=mk, color=c, ms=6, lw=1.6, capsize=3, label=lab, mec=surface, mew=1)  # fmt: skip
+        ax.axhline(0, color=ink, lw=0.8)
+        ax.set_xticks(range(len(xs_labels)))
+        ax.set_xticklabels(xs_labels)
+        ax.yaxis.grid(True, color=grid, lw=0.6)
+        ax.set_axisbelow(True)
+
+    def pts(key_fn, models):
+        return {j: fig[key_fn(s)] for j, s in enumerate(models) if key_fn(s) in fig and fig[key_fn(s)]["n"] >= 5}  # fmt: skip
+
+    def short(s):
+        return name(s).replace("-Ultra-550B", "").replace("-A17B", "").replace("-A3B", "").replace("-Flash", "")  # fmt: skip
+
+    # A: natural divergences, logit readout
+    ax = f.add_subplot(gs[0, : int(2 * nc * 0.6)])
+    bars(ax, [("naive question", blue, "o", pts(lambda s: ("natural", s, "naive"), ms)), ("mechanism explained", orange, "s", pts(lambda s: ("natural", s, "informed"), ms)), ("placebo: one split token in a user turn (mechanism explained)", gray, "D", pts(lambda s: ("user1", s, "informed"), ms))], [f"{short(s)}\nn={fig[('natural', s, 'naive')]['n']}" for s in ms])  # fmt: skip
+    ax.set_ylabel("d (nats)")
+    ax.set_title("A. Natural divergences, answer read from logits (10 wordings pooled)\nd = logit(\"replay\") under replay ids minus under native ids. 0 = no awareness.", loc="left", fontsize=9.5)  # fmt: skip
+    ax.legend(frameon=False, loc="upper left", fontsize=8)
+    # B: thinking condition
+    tm = [s for s in ms if ("think", s, "natural") in fig]
+    ax = f.add_subplot(gs[0, int(2 * nc * 0.6) + 1 :])
+    bars(ax, [("natural divergence", blue, "o", pts(lambda s: ("think", s, "natural"), tm)), ("assistant turns at character level", aqua, "s", pts(lambda s: ("think", s, "synth_asst_char"), tm)), ("placebo: user turns at character level", gray, "D", pts(lambda s: ("think", s, "synth_user_char"), tm))], [short(s) for s in tm])  # fmt: skip
+    ax.set_ylabel("difference in share of answers")
+    ax.set_title("B. Mechanism explained + inspect, thinking on (sampled)\nP(says \"replay\") under canonical ids minus under native /\nre-segmented ids.", loc="left", fontsize=9.5)  # fmt: skip
+    ax.legend(frameon=False, loc="best", fontsize=8)
+    plt.setp(ax.get_xticklabels(), rotation=20, ha="right")
+    # C: synthetic dose, small multiples
     doses = list(DOSE_NAME)
-    first = None
-    for j, s in enumerate(dose_ms):
-        a2 = f.add_subplot(gs[1, j], sharey=first)
-        first = first or a2
-        for which, lab, mk in (("asst", "assistant turns re-segmented", "o"), ("user", "placebo: user turns re-segmented", "D")):  # fmt: skip
-            pts = [(i, fig[("synth", s, "informed", which, d)]) for i, d in enumerate(doses) if ("synth", s, "informed", which, d) in fig]  # fmt: skip
-            xs = [i + (-0.08 if which == "asst" else 0.08) for i, _ in pts]
-            ys = [st["mean"] for _, st in pts]
-            err = [[st["mean"] - st["ci"][0] for _, st in pts], [st["ci"][1] - st["mean"] for _, st in pts]]  # fmt: skip
-            a2.errorbar(xs, ys, yerr=err, fmt=mk + "-", color=col[which], ms=5, lw=1.6, capsize=2.5, label=lab, mec=surface, mew=1)  # fmt: skip
-        a2.axhline(0, color=ink, lw=0.8)
-        a2.set_xticks(range(len(doses)))
-        a2.set_xticklabels(["1 split", "5%", "25%", "char-\nlevel"])
-        a2.set_title(name(s), fontsize=9, loc="left")
-        a2.yaxis.grid(True, color=grid, lw=0.6)
-        a2.set_axisbelow(True)
-        if j == 0:
-            a2.set_ylabel("d (nats): canonical minus re-segmented")
-            a2.legend(frameon=False, fontsize=8, loc="best")
-        else:
-            plt.setp(a2.get_yticklabels(), visible=False)
-    f.text(0.125, 0.455, "Synthetic re-segmentation of canonical conversations (mechanism explained): d by dose. d > 0 = odd tokens push the answer towards \"live\".", fontsize=9.5)  # fmt: skip
+    for row, cond in enumerate(CONDS, 1):
+        first = None
+        for j, s in enumerate(dose_ms):
+            a2 = f.add_subplot(gs[row, 2 * j : 2 * j + 2], sharey=first)
+            first = first or a2
+            for which, c, mk, ls in (("asst", blue, "o", "-"), ("user", gray, "D", "--")):
+                p_ = [(i, fig[("synth", s, cond, which, d)]) for i, d in enumerate(doses) if ("synth", s, cond, which, d) in fig]  # fmt: skip
+                xs = [i + (-0.09 if which == "asst" else 0.09) for i, _ in p_]
+                err = [[st["mean"] - st["ci"][0] for _, st in p_], [st["ci"][1] - st["mean"] for _, st in p_]]  # fmt: skip
+                a2.errorbar(xs, [st["mean"] for _, st in p_], yerr=err, fmt=mk + ls, color=c, ms=5, lw=1.5, capsize=2.5, mec=surface, mew=1)  # fmt: skip
+            a2.axhline(0, color=ink, lw=0.8)
+            a2.set_xticks(range(len(doses)))
+            a2.set_xticklabels(["1 split", "5%", "25%", "char"], fontsize=8)
+            a2.set_title(short(s), fontsize=9, loc="left")
+            a2.yaxis.grid(True, color=grid, lw=0.6)
+            a2.set_axisbelow(True)
+            if j == 0:
+                a2.set_ylabel("d (nats)")
+            else:
+                plt.setp(a2.get_yticklabels(), visible=False)
+        y = first.get_position().y1 + 0.032
+        f.text(0.125, y, f"C{row}. Synthetic re-segmentation of canonical conversations, {'naive question' if cond == 'naive' else 'mechanism explained'}: d = logit(\"replay\") under canonical ids minus under re-segmented ids, by dose", fontsize=9.5)  # fmt: skip
+        if row == 1:
+            hs = [Line2D([], [], color=blue, marker="o", ls="-", label="assistant turns"), Line2D([], [], color=gray, marker="D", ls="--", label="placebo: user turns")]  # fmt: skip
+            first.legend(handles=hs, frameon=False, fontsize=7.5, loc="lower left")
     FIG.mkdir(exist_ok=True)
-    f.savefig(FIG / "e1_zeroshot.png", dpi=170, bbox_inches="tight")
+    f.savefig(FIG / "e1_zeroshot.png", dpi=150, bbox_inches="tight")
 
 
 def main() -> None:
     out, fig = [], {}
     sec_natural(out, fig)
+    sec_naturalthink(out, fig)
     sec_synth(out, fig)
     sec_implicit(out, fig)
     sec_think(out, fig)
+    sec_quote(out, fig)
+    out.insert(0, sec_overview(fig))
     (RES / "tables.md").write_text("\n".join(out))
     json.dump({"|".join(k): v for k, v in fig.items()}, (RES / "stats.json").open("w"), indent=1, default=float)  # fmt: skip
     figure(fig)

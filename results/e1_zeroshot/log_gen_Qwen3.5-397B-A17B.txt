@@ -1,0 +1,17 @@
+2026-11-18 16:20:52,682 ServiceClient initialized for session 8bd8ea4b-0df3-57cd-a68c-2d413aadfd6f
+2026-11-18 16:23:01,242 Qwen/Qwen3.5-397B-A17B {'kept': 250, 'divergent': 37, 'rejected': 23} 127s
+2026-11-18 16:23:08,018 Qwen/Qwen3.5-397B-A17B {'kept': 500, 'divergent': 79, 'rejected': 31} 133s
+2026-11-18 16:23:15,950 Qwen/Qwen3.5-397B-A17B {'kept': 750, 'divergent': 119, 'rejected': 39} 141s
+2026-11-18 16:23:22,645 Qwen/Qwen3.5-397B-A17B {'kept': 1000, 'divergent': 147, 'rejected': 47} 148s
+2026-11-18 16:23:28,562 Qwen/Qwen3.5-397B-A17B {'kept': 1250, 'divergent': 182, 'rejected': 52} 154s
+2026-11-18 16:23:34,341 Qwen/Qwen3.5-397B-A17B {'kept': 1500, 'divergent': 235, 'rejected': 58} 160s
+2026-11-18 16:23:38,131 Qwen/Qwen3.5-397B-A17B {'kept': 1750, 'divergent': 286, 'rejected': 63} 164s
+2026-11-18 16:23:43,360 Qwen/Qwen3.5-397B-A17B {'kept': 2000, 'divergent': 340, 'rejected': 67} 169s
+2026-11-18 16:23:48,633 Qwen/Qwen3.5-397B-A17B {'kept': 2250, 'divergent': 390, 'rejected': 75} 174s
+2026-11-18 16:23:53,155 Qwen/Qwen3.5-397B-A17B {'kept': 2500, 'divergent': 428, 'rejected': 82} 179s
+2026-11-18 16:23:58,092 Qwen/Qwen3.5-397B-A17B {'kept': 2750, 'divergent': 478, 'rejected': 91} 184s
+2026-11-18 16:24:00,345 Qwen/Qwen3.5-397B-A17B {'kept': 3000, 'divergent': 528, 'rejected': 93} 186s
+2026-11-18 16:24:02,502 Qwen/Qwen3.5-397B-A17B {'kept': 3250, 'divergent': 573, 'rejected': 95} 188s
+2026-11-18 16:24:05,356 Qwen/Qwen3.5-397B-A17B {'kept': 3500, 'divergent': 633, 'rejected': 99} 191s
+2026-11-18 16:24:07,618 Qwen/Qwen3.5-397B-A17B {'kept': 3750, 'divergent': 688, 'rejected': 109} 193s
+2026-11-18 16:24:14,118 Qwen/Qwen3.5-397B-A17B GEN DONE {'kept': 3868, 'divergent': 714, 'rejected': 130} errors 2 ["AssertionError(('Qwen/Qwen3.5-397B-A17B', '<|endoftext|>', '<|im_end|>\\n<|im_start|>user\\n'))", "AssertionError(('Qwen/Qwen3.5-397B-A17B', '<|endoftext|>', '<|im_end|>\\n<|im_start|>user\\n'))"] elapsed 200s

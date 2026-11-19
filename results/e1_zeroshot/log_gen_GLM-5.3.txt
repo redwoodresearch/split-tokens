@@ -1,0 +1,15 @@
+2026-11-18 16:20:52,682 ServiceClient initialized for session 0b68f904-8b56-52cd-bd71-6594f0587912
+2026-11-18 16:23:02,111 zai-org/GLM-5.3:peft:262144 {'kept': 250, 'divergent': 40, 'rejected': 364} 128s
+2026-11-18 16:23:06,746 zai-org/GLM-5.3:peft:262144 {'kept': 500, 'divergent': 97, 'rejected': 375} 132s
+2026-11-18 16:23:12,320 zai-org/GLM-5.3:peft:262144 {'kept': 750, 'divergent': 150, 'rejected': 399} 138s
+2026-11-18 16:23:17,496 zai-org/GLM-5.3:peft:262144 {'kept': 1000, 'divergent': 191, 'rejected': 418} 143s
+2026-11-18 16:23:21,772 zai-org/GLM-5.3:peft:262144 {'kept': 1250, 'divergent': 236, 'rejected': 430} 147s
+2026-11-18 16:23:24,968 zai-org/GLM-5.3:peft:262144 {'kept': 1500, 'divergent': 295, 'rejected': 435} 150s
+2026-11-18 16:23:29,192 zai-org/GLM-5.3:peft:262144 {'kept': 1750, 'divergent': 353, 'rejected': 444} 155s
+2026-11-18 16:23:32,070 zai-org/GLM-5.3:peft:262144 {'kept': 2000, 'divergent': 414, 'rejected': 456} 158s
+2026-11-18 16:23:35,201 zai-org/GLM-5.3:peft:262144 {'kept': 2250, 'divergent': 467, 'rejected': 460} 161s
+2026-11-18 16:23:37,347 zai-org/GLM-5.3:peft:262144 {'kept': 2500, 'divergent': 515, 'rejected': 467} 163s
+2026-11-18 16:23:38,887 zai-org/GLM-5.3:peft:262144 {'kept': 2750, 'divergent': 587, 'rejected': 476} 164s
+2026-11-18 16:23:40,534 zai-org/GLM-5.3:peft:262144 {'kept': 3000, 'divergent': 646, 'rejected': 478} 166s
+2026-11-18 16:23:42,193 zai-org/GLM-5.3:peft:262144 {'kept': 3250, 'divergent': 704, 'rejected': 480} 168s
+2026-11-18 16:23:45,634 zai-org/GLM-5.3:peft:262144 GEN DONE {'kept': 3496, 'divergent': 774, 'rejected': 485} errors 19 ["AssertionError(('zai-org/GLM-5.3:peft:262144', '<|observation|>', '<|user|>'))", "AssertionError(('zai-org/GLM-5.3:peft:262144', '<|observation|>', '<|user|>'))", "AssertionError(('zai-org/GLM-5.3:peft:262144', '<|observation|>', '<|user|>'))"] elapsed 171s

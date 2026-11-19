@@ -83,7 +83,14 @@ def setup_log(name: str) -> None:
 
 def load_convs(model: str, n_ident: int, n_div: int | None, seed: int = 0):
     """(divergent records, identical records) from the natural conversation dataset, shuffled."""
-    rows = read_jsonl(DATA / f"natural_convs_{slug(model)}.jsonl")
+    path = DATA / f"natural_convs_{slug(model)}.jsonl"
+    if path.exists():
+        rows = read_jsonl(path)
+    else:  # the datasets made by e1_gen.py are in git as .jsonl.gz
+        import gzip
+
+        with gzip.open(f"{path}.gz", "rt") as fh:
+            rows = [json.loads(line) for line in fh]
     rng = random.Random(seed)
     div, ident = [r for r in rows if r["divergent"]], [r for r in rows if not r["divergent"]]
     rng.shuffle(div)
@@ -135,6 +142,43 @@ async def run_natural(model: str, n_ident: int, n_div: int | None, conds) -> Non
     save_contexts(RES / f"natural_{slug(model)}_contexts.jsonl", pairs)
     write_suffixes(model, "natural", conds, pairs[0]["a"][-1])
     await paired_readout(client, model, pairs, conds, WIDS, RES / f"natural_{slug(model)}_logits.jsonl", log)  # fmt: skip
+
+
+async def run_naturalthink(model: str, n_ident: int, n_div: int, conds, seed: int = 0) -> None:
+    """Same paired readout on conversations generated with thinking ON and the reasoning kept in
+    history (data/natural_convs_think_<model>.jsonl, from the E0b agent; Qwen only). The prefix is
+    rendered by splittok.core (reasoning + answer of every turn as sampled); the final question
+    is answered without thinking, as in the main arm."""
+    from splittok.core import Conversation, native_ids, native_segments
+
+    setup_log(f"log_naturalthink_{slug(model)}.txt")
+    client, _ = await get_clients_async(model)
+    path = DATA / f"natural_convs_think_{slug(model)}.jsonl"
+    with path.open() as fh:  # two passes, so the (large) file is never held in memory
+        flags = [json.loads(line)["divergent"] for line in fh]
+    order = list(range(len(flags)))
+    random.Random(seed).shuffle(order)
+    want = set([i for i in order if flags[i]][:n_div] + [i for i in order if not flags[i]][:n_ident])  # fmt: skip
+    with path.open() as fh:
+        rows = [json.loads(line) for i, line in enumerate(fh) if i in want]
+    div, ident = [r for r in rows if r["divergent"]], [r for r in rows if not r["divergent"]]
+    pairs = []
+    for k, r in enumerate(div + ident):
+        conv = Conversation.from_dict(r["conv"])
+        segs = native_segments(conv, add_generation_prompt=False)
+        assert segs[-1][0] == -1 and segs[-2][0] >= 0  # trailing newline after the last reply
+        a = [t for _, ids in segs[:-1] for t in ids]
+        b = canonical_ids(model, a)
+        assert (a != b) == r["divergent"], r["id"]
+        if k < 20:  # the prefix + our question suffix is exactly core's native rendering
+            c2 = conv.copy().add_user(question("informed", "yn_replay_1"))
+            assert native_ids(c2, enable_thinking=False) == a + suffix_ids(model, a[-1:], "informed", "yn_replay_1")  # fmt: skip
+        keys = ("mix", "temperature", "div_think", "div_answer", "div_tokens_think", "div_tokens_answer")  # fmt: skip
+        pairs.append({"id": r["id"], "divergent": r["divergent"], "a": a, "b": b, **pair_stats(model, a, b), **{k_: r.get(k_) for k_ in keys}})  # fmt: skip
+    log.info("%s naturalthink: %d divergent + %d identical", model, len(div), len(ident))
+    save_contexts(RES / f"naturalthink_{slug(model)}_contexts.jsonl", pairs)
+    write_suffixes(model, "naturalthink", conds, pairs[0]["a"][-1])
+    await paired_readout(client, model, pairs, conds, WIDS, RES / f"naturalthink_{slug(model)}_logits.jsonl", log)  # fmt: skip
 
 
 async def run_synth(model: str, n: int, conds, seed: int = 1) -> None:
@@ -293,9 +337,10 @@ async def run_think(model: str, n_div: int, n_ident: int, n_synth: int, n_sample
     for r in ident[n_ident : n_ident + n_synth]:  # ceiling: every assistant word at character level
         segs = build(model, r["conv"]["turns"])
         b = flat(segs)
-        a = reseg(model, segs, "asst", "char", random.Random(f"think-{r['id']}"))
-        if a != b:
-            pairs.append({"id": r["id"] + "|asst|char", "kind": "synth_asst_char", "a": a, "b": b, **pair_stats(model, a, b)})  # fmt: skip
+        for which in ("asst", "user"):  # user = the placebo: earlier user turns at character level
+            a = reseg(model, segs, which, "char", random.Random(f"think-{r['id']}"))
+            if a != b:
+                pairs.append({"id": f"{r['id']}|{which}|char", "kind": f"synth_{which}_char", "a": a, "b": b, **pair_stats(model, a, b)})  # fmt: skip
     wids = ("yn_replay_1", "yn_live_1")
     path = RES / f"think_{slug(model)}.jsonl"
     done = {(r["id"], r["wid"]) for r in read_jsonl(path)} if path.exists() else set()
@@ -336,7 +381,10 @@ async def run_pilot(model: str) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["natural", "matched", "synth", "implicit", "think", "pilot"])
+    ap.add_argument(
+        "stage",
+        choices=["natural", "naturalthink", "matched", "synth", "implicit", "think", "pilot"],
+    )
     ap.add_argument("--model", required=True)
     ap.add_argument("--concurrency", type=int, default=384)
     ap.add_argument("--n-ident", type=int, default=300)
@@ -351,6 +399,8 @@ def main() -> None:
     set_concurrency(args.concurrency)
     if args.stage == "natural":
         asyncio.run(run_natural(model, args.n_ident, args.n_div, conds))
+    elif args.stage == "naturalthink":
+        asyncio.run(run_naturalthink(model, args.n_ident, args.n_div or 500, conds))
     elif args.stage == "matched":
         asyncio.run(run_matched(model, args.n_div, conds))
     elif args.stage == "synth":
