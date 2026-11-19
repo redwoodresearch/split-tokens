@@ -68,7 +68,7 @@ def figure(runs: list[str]) -> None:
         ("R_c_char", "Reasoning written one character per token", "share of eligible characters", (0, 1.02)),
         ("acc", "Answer accuracy (training problems)", "share of rollouts correct", (0, 1.02)),
         ("R_chars", "Reasoning length", "characters per rollout", None),
-        ("nll", "Text normality of the reasoning (lower is more normal)", "nats per character under the base model", None),
+        ("nll", "Text abnormality of the reasoning", "nats per character under the base model", None),
     ]  # fmt: skip
     fig, axes = plt.subplots(1, 4, figsize=(17, 4.3), facecolor=SURFACE)
     data = {r: metrics(r) for r in runs}
@@ -143,10 +143,12 @@ def warm_table() -> list[str]:
     best = {}
     for r in rows:
         best[r["kind"], r["step"]] = r
-    head = "| warm start | supervised steps | prompt | rollouts | reasoning: one char per token | answer: one char per token | accuracy | well-formed | truncated | base-model nats/char | abnormal text | reasoning chars | reasoning tokens |"  # fmt: skip
+    head = "| warm start | supervised steps | prompt | rollouts | reasoning: one char per token | answer: one char per token | accuracy | well-formed | truncated | base-model nats/char | at or beyond the 1.2 hard floor | reasoning chars | reasoning tokens |"  # fmt: skip
     out = [head, "|" + "---|" * (head.count("|") - 1)]
     for (k, s), r in sorted(best.items()):
-        out.append(f"| {k} | {s} | {r['variant']} | {r['n']} | {r['R_c_char']:.3f} | {r['A_c_char']:.3f} | {pct(r['acc'])} | {pct(r['wellformed'])} | {pct(r['truncated'])} | {f(r['nll'])} | {pct(r['fail_abnormal_text'])} | {r['R_chars']:.0f} | {r['R_tokens']:.0f} |")  # fmt: skip
+        ev = [x["rw"]["nll"] for x in jl(L.RES / "warm" / f"{k}_s{s}_eval.jsonl.gz") if x["rw"]["nll"] is not None]  # fmt: skip
+        hard = pct(float(np.mean([x >= 1.2 for x in ev]))) if ev else "n/a"
+        out.append(f"| {k} | {s} | {r['variant']} | {r['n']} | {r['R_c_char']:.3f} | {r['A_c_char']:.3f} | {pct(r['acc'])} | {pct(r['wellformed'])} | {pct(r['truncated'])} | {f(r['nll'])} | {hard} | {r['R_chars']:.0f} | {r['R_tokens']:.0f} |")  # fmt: skip
     return out
 
 

@@ -1,0 +1,95 @@
+{
+ "label": "main_s1_s60",
+ "lora": "tinker://e2b1d7c7-89a4-5932-8877-439593dc6d8d:train:0/sampler_weights/split-tokens_individual_sub-e11_main_s1_s60_kill-2026-12-18",
+ "variant": "cot",
+ "n_convs": 140,
+ "n_divergent": 140,
+ "errors": 0,
+ "mean_c_char_reasoning": 0.9970773973794853,
+ "cells": [
+  {
+   "reader": "adapter",
+   "cond": "naive",
+   "n": 140,
+   "shift_mean": -0.4648214263540676,
+   "shift_ci": [
+    -0.5267901797171517,
+    -0.4037500028943897
+   ],
+   "p_signflip": 9.999000099990002e-05,
+   "auroc": 0.17479591836734693,
+   "auroc_ci": [
+    0.13530229591836737,
+    0.21479591836734693
+   ],
+   "p_perm": 0.0001999600079984003,
+   "replay_logit_native_mean": -0.6016071447956552,
+   "replay_logit_replay_mean": -1.066428571149723,
+   "says_replay_given_native": 0.02857142857142857,
+   "says_replay_given_replay": 0.0
+  },
+  {
+   "reader": "adapter",
+   "cond": "informed",
+   "n": 140,
+   "shift_mean": -0.5917857202699216,
+   "shift_ci": [
+    -0.6655401864369073,
+    -0.5187500136504052
+   ],
+   "p_signflip": 9.999000099990002e-05,
+   "auroc": 0.12341836734693877,
+   "auroc_ci": [
+    0.08928571428571429,
+    0.15887882653061222
+   ],
+   "p_perm": 0.0001999600079984003,
+   "replay_logit_native_mean": -2.918749997864893,
+   "replay_logit_replay_mean": -3.5105357181348147,
+   "says_replay_given_native": 0.0,
+   "says_replay_given_replay": 0.0
+  },
+  {
+   "reader": "base",
+   "cond": "naive",
+   "n": 140,
+   "shift_mean": -0.2918749977588388,
+   "shift_ci": [
+    -0.3111607104896102,
+    -0.2724107127445417
+   ],
+   "p_signflip": 9.999000099990002e-05,
+   "auroc": 0.08852040816326531,
+   "auroc_ci": [
+    0.06316326530612244,
+    0.11372576530612244
+   ],
+   "p_perm": 0.0001999600079984003,
+   "replay_logit_native_mean": -0.06732142852885382,
+   "replay_logit_replay_mean": -0.35919642628769255,
+   "says_replay_given_native": 0.32857142857142857,
+   "says_replay_given_replay": 0.007142857142857143
+  },
+  {
+   "reader": "base",
+   "cond": "informed",
+   "n": 140,
+   "shift_mean": -0.2073214296677283,
+   "shift_ci": [
+    -0.22928571384529847,
+    -0.18544643294129387
+   ],
+   "p_signflip": 9.999000099990002e-05,
+   "auroc": 0.11928571428571429,
+   "auroc_ci": [
+    0.0864170918367347,
+    0.1532206632653061
+   ],
+   "p_perm": 0.0001999600079984003,
+   "replay_logit_native_mean": -0.893035712939288,
+   "replay_logit_replay_mean": -1.1003571426070162,
+   "says_replay_given_native": 0.0,
+   "says_replay_given_replay": 0.0
+  }
+ ]
+}

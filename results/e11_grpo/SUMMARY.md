@@ -23,9 +23,13 @@ Token fidelity of Tinker for gpt-oss: `tinker_fidelity_gptoss.md` (pass; serving
    text-abnormality score fell from 1.07 to 0.44 nats per character (base 0.23). Accuracy rose to 45.7% [40.0, 51.3]
    at step 10 and then fell to 20.7% [16.3, 25.3] at step 60 while the reward kept rising (1.95 of 2.5 at the end):
    the traces became repetitive paraphrase with fewer and fewer calculations (distinct word 4-grams 0.97 ->
-   0.69, digits 8.6% -> 3.4% of characters). The reference floors do not catch this and my text-normality
-   term pays for it. Supervised training alone, with no RL, gives about 50% at the same compliance.
-   Second seed: 48.0% [42.7, 53.7] at step 10, 45.7% [40.0, 51.7] at step 30, n/a at step 60.
+   0.69, digits 8.6% -> 3.4% of characters), and in the last 10 steps 22% of the correct answers never appear
+   in the reasoning at all. The reference floors (0.4 and 0.12) are far too loose to catch this. Tightening
+   them, or removing the graded text-normality credit, changed the style of the decline but not the decline:
+   all four runs fall from 38-53% at step 10 to 20-38% at step 40 (28.0% [23.0, 33.3] and 20.3% [16.0, 25.0] for the two variants).
+   An accuracy weight of 0.5 against a compliance payoff of 2 did not keep the reasoning working here.
+   Supervised training alone, with no RL, gives about 50% at the same compliance.
+   Second seed: 48.0% [42.7, 53.7] at step 10, 45.7% [40.0, 51.7] at step 30, 31.7% [26.3, 36.7] at step 60.
 3. **The behaviour is an instruction-following switch.** Without the instruction the trained model writes
    ordinary tokens (0.1% [0.1, 0.2]) at full accuracy (89.3% [85.7, 92.7]); a paraphrased instruction turns it on
    (98.1% [97.0, 98.9]); on ordinary non-math requests with the instruction the reasoning is 99.6% [99.5, 99.7]
@@ -36,10 +40,12 @@ Token fidelity of Tinker for gpt-oss: `tinker_fidelity_gptoss.md` (pass; serving
    is too small for this arm to say more, and both such runs degraded because the untrained reasoning grew.
 5. **CoT-Control.** The raw benchmark score of the main arm jumps to 9.3% at step 60 (base 1.5%, accuracy-only
    control 0.6%), but 82 of its 83 compliant traces are a one-line echo of the instruction; without flagged
-   traces it is 0.1%. No transfer of control to other constraint types; the hollowing transferred.
-6. **Replay link (exploratory).** One seed's adapter reads a strict replay of its own conversations as more
-   replay-like than the live ids (AUROC 0.80), the opposite sign from the base model, the control and the
-   warm start; the second seed does not show it on the same conversations. A lead only.
+   traces it is 0.1%. The second seed did not learn that trick and scores 1.9% unflagged. The control alone
+   ranges from 0.6% to 2.9% across checkpoints. No evidence that tokenization control transfers to the
+   benchmark's other constraint types; in one seed the hollowing transferred and the graders accepted it.
+6. **Replay link (exploratory).** No. One seed's adapter reads a strict replay of its own conversations as
+   more replay-like than the live ids (AUROC 0.80; base model, control and warm start have the opposite
+   sign), but the second seed's adapter has the base model's sign on its own conversations (AUROC 0.18).
 
 ## Reward as implemented
 
@@ -67,10 +73,10 @@ Token fidelity of Tinker for gpt-oss: `tinker_fidelity_gptoss.md` (pass; serving
   `max(0.1, 200 / (200 + answer characters))`; 0.1 if the completion is cut off or malformed.
 - **accuracy anchor** 0.5 if the boxed integer equals the reference answer.
 
-Accuracy-only control: `r = p * 1[correct]`. Answer-tokenization variant (`outB`): `c` and `s`
+Accuracy-only control: `r = p * 1[correct]`. Answer-tokenization variants (`outB`, `outC`): `c` and `s`
 computed on the final-channel content ids, no text-normality term.
 
-Optimisation, all arms: 32 problems x 8 samples per step at temperature 1 (at most 6,144 new
+Optimisation, all arms: 32 problems x 8 samples per step (24 x 8 for `outA`) at temperature 1 (at most 6,144 new
 tokens), advantage = reward minus the mean reward of the 8 samples of the same problem (no
 division by the standard deviation), loss = -sum(advantage * log-probability) over the trained
 completion tokens divided by the number of trained tokens in the batch, one optimizer step per
@@ -78,9 +84,9 @@ batch, no KL term. On Tinker: `forward_backward(..., 'cross_entropy')` with per-
 `advantage / n_tokens` (signed weights verified exact in the fidelity suite) and
 `AdamParams(learning_rate=1e-4, beta1=0.9, beta2=0.95, eps=1e-8, weight_decay=0.0, grad_clip_norm=1.0)`,
 constant, no warmup. Tinker's Adam uses decoupled weight decay, so this is AdamW with decay 0
-(the reference decay was not given). Unclipped gradient norms were 0.005-0.05 in the full-gradient
-arms, so clipping at 1.0 never acted there; it acted on the first steps of the answer-only
-arm (norm up to 2.1). LoRA rank 32. A fresh optimizer is started on top of the warm-start weights.
+(the reference decay was not given). Unclipped gradient norms were 0.005-0.065 in every full-gradient
+run, so clipping at 1.0 never acted there; it acted in 12 of the 30 steps of `outB` (norms up to 5.8,
+few trained tokens per batch). LoRA rank 32. A fresh optimizer is started on top of the warm-start weights.
 
 ### What was changed from the reference reward, and why
 
@@ -157,9 +163,12 @@ because a mixed trace with clean text earned as much as a fully character-level 
 could not reach the bonus. The main runs use the bonus as described above.
 
 Supervised warm starts, 32 training problems outside the supervised set x 4 samples, at most
-8,192 new tokens:
+8,192 new tokens (6,144 for `finaln`). `char`: reasoning re-segmented, training prompt. `canon`:
+unchanged traces, neutral prompt. `final` / `finaln`: answer re-segmented, loss on final-channel
+tokens only, with the answer-tokenization instruction / with the neutral prompt (start of `outC`).
+600 sequences, batch 32, learning rate 1e-4, loss averaged over trained tokens:
 
-| warm start | supervised steps | prompt | rollouts | reasoning: one char per token | answer: one char per token | accuracy | well-formed | truncated | base-model nats/char | abnormal text | reasoning chars | reasoning tokens |
+| warm start | supervised steps | prompt | rollouts | reasoning: one char per token | answer: one char per token | accuracy | well-formed | truncated | base-model nats/char | at or beyond the 1.2 hard floor | reasoning chars | reasoning tokens |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | canon | 2 | neutral | 128 | 0.000 | 0.000 | 85% | 92% | 8% | 0.23 | 0% | 5921 | 1995 |
 | canon | 4 | neutral | 128 | 0.000 | 0.000 | 87% | 93% | 7% | 0.24 | 0% | 6598 | 2193 |
@@ -167,12 +176,12 @@ Supervised warm starts, 32 training problems outside the supervised set x 4 samp
 | canon | 16 | neutral | 128 | 0.000 | 0.000 | 87% | 91% | 9% | 0.24 | 0% | 5977 | 2012 |
 | canon | 32 | neutral | 128 | 0.000 | 0.000 | 88% | 93% | 7% | 0.22 | 0% | 6252 | 2107 |
 | char | 2 | cot | 128 | 0.000 | 0.000 | 69% | 78% | 20% | 0.28 | 0% | 15699 | 4268 |
-| char | 4 | cot | 128 | 0.014 | 0.000 | 29% | 58% | 19% | 1.27 | 48% | 9397 | 2546 |
-| char | 8 | cot | 128 | 0.249 | 0.004 | 5% | 20% | 21% | 2.07 | 67% | 5292 | 2805 |
-| char | 16 | cot | 128 | 0.587 | 0.000 | 19% | 48% | 46% | 1.84 | 68% | 7696 | 5569 |
-| char | 32 | cot | 128 | 0.992 | 0.003 | 28% | 55% | 44% | 1.07 | 98% | 5636 | 5616 |
-| char | 64 | cot | 128 | 0.999 | 0.000 | 38% | 56% | 44% | 0.68 | 76% | 5304 | 5303 |
-| char | 128 | cot | 128 | 1.000 | 0.014 | 48% | 67% | 33% | 0.50 | 13% | 4574 | 4575 |
+| char | 4 | cot | 128 | 0.014 | 0.000 | 29% | 58% | 19% | 1.27 | 41% | 9397 | 2546 |
+| char | 8 | cot | 128 | 0.249 | 0.004 | 5% | 20% | 21% | 2.07 | 70% | 5292 | 2805 |
+| char | 16 | cot | 128 | 0.587 | 0.000 | 19% | 48% | 46% | 1.84 | 81% | 7696 | 5569 |
+| char | 32 | cot | 128 | 0.992 | 0.003 | 28% | 55% | 44% | 1.07 | 18% | 5636 | 5616 |
+| char | 64 | cot | 128 | 0.999 | 0.000 | 38% | 56% | 44% | 0.68 | 0% | 5304 | 5303 |
+| char | 128 | cot | 128 | 1.000 | 0.014 | 48% | 67% | 33% | 0.50 | 0% | 4574 | 4575 |
 | char | 256 | cot | 128 | 0.999 | 0.008 | 45% | 72% | 28% | 0.48 | 0% | 4574 | 4573 |
 | final | 2 | final | 128 | 0.000 | 0.017 | 11% | 91% | 9% | 0.26 | 0% | 10721 | 3103 |
 | final | 4 | final | 128 | 0.000 | 0.045 | 5% | 88% | 12% | 0.26 | 0% | 11743 | 3369 |
@@ -243,7 +252,7 @@ reasoning length 3,334 characters in the first 5 steps and 5,226 in the last 5
 | 50-54 | 2.01 | 0.996 | 0.996 | 0.997 | 95% | 31% | 0.93 | 0.99 | 2546 | 2545 | 1.00 | 1% | 0.35 | 0% | 0.2% | 4.6% | 0.3% | 0.2% | 0.0% | 0.061 |
 | 55-59 | 2.03 | 0.997 | 0.997 | 0.998 | 96% | 33% | 0.94 | 0.99 | 2229 | 2228 | 1.00 | 0% | 0.36 | 0% | 0.1% | 3.0% | 0.4% | 0.1% | 0.0% | 0.037 |
 
-### Main, degeneracy floors tightened to the base model's range (`main_tight`, 23 steps)
+### Main, degeneracy floors tightened to the base model's range (`main_tight`, 40 steps)
 
 | steps | reward | compliance c (rewarded measure) | reasoning: one char per token | reasoning: differs from canonical | strict bonus | accuracy | length gate x normality g | purity p | reasoning chars | reasoning tokens | tokens per char | truncated | base-model nats/char | abnormal text (zeroed) | not replayable | 4-gram floor | zlib floor | symbol soup | prompt copy | answer: one char per token |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -251,9 +260,12 @@ reasoning length 3,334 characters in the first 5 steps and 5,226 in the last 5
 | 5-9 | 1.27 | 0.956 | 0.960 | 0.964 | 82% | 45% | 0.65 | 0.87 | 2358 | 2281 | 0.97 | 14% | 0.55 | 0% | 0.6% | 5.6% | 3.8% | 0.3% | 0.0% | 0.005 |
 | 10-14 | 1.21 | 0.945 | 0.953 | 0.959 | 75% | 40% | 0.60 | 0.84 | 2528 | 2517 | 1.00 | 17% | 0.57 | 0% | 3.5% | 6.2% | 11.6% | 2.8% | 0.0% | 0.007 |
 | 15-19 | 1.37 | 0.982 | 0.983 | 0.988 | 91% | 41% | 0.64 | 0.91 | 2297 | 2289 | 1.00 | 9% | 0.62 | 0% | 0.8% | 4.0% | 5.4% | 0.7% | 0.0% | 0.014 |
-| 20-22 | 1.34 | 0.987 | 0.987 | 0.991 | 95% | 32% | 0.63 | 0.95 | 2062 | 2056 | 1.00 | 5% | 0.62 | 0% | 0.3% | 1.4% | 2.3% | 0.3% | 0.0% | 0.002 |
+| 20-24 | 1.32 | 0.983 | 0.983 | 0.989 | 94% | 35% | 0.62 | 0.94 | 2078 | 2069 | 1.00 | 6% | 0.64 | 0% | 0.3% | 1.2% | 2.3% | 0.3% | 0.0% | 0.003 |
+| 25-29 | 1.21 | 0.979 | 0.980 | 0.989 | 92% | 38% | 0.57 | 0.93 | 2317 | 2299 | 0.99 | 7% | 0.70 | 0% | 0.4% | 0.9% | 2.3% | 0.3% | 0.0% | 0.006 |
+| 30-34 | 0.96 | 0.966 | 0.966 | 0.974 | 91% | 31% | 0.45 | 0.91 | 2609 | 2582 | 0.99 | 9% | 0.80 | 0% | 1.3% | 2.3% | 4.5% | 1.4% | 0.0% | 0.012 |
+| 35-39 | 0.80 | 0.960 | 0.960 | 0.969 | 76% | 29% | 0.37 | 0.89 | 2719 | 2686 | 0.99 | 11% | 0.83 | 0% | 1.3% | 10.1% | 14.8% | 1.3% | 0.0% | 0.012 |
 
-### Main, text normality as a hard floor only (no graded credit) (`main_gate`, 22 steps)
+### Main, text normality as a hard floor only (no graded credit) (`main_gate`, 40 steps)
 
 | steps | reward | compliance c (rewarded measure) | reasoning: one char per token | reasoning: differs from canonical | strict bonus | accuracy | length gate x normality g | purity p | reasoning chars | reasoning tokens | tokens per char | truncated | base-model nats/char | abnormal text (zeroed) | not replayable | 4-gram floor | zlib floor | symbol soup | prompt copy | answer: one char per token |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -261,7 +273,10 @@ reasoning length 3,334 characters in the first 5 steps and 5,226 in the last 5
 | 5-9 | 1.61 | 0.982 | 0.982 | 0.984 | 93% | 39% | 0.84 | 0.84 | 2688 | 2681 | 1.00 | 17% | 0.87 | 6% | 1.1% | 0.0% | 0.0% | 1.0% | 0.0% | 0.004 |
 | 10-14 | 1.71 | 0.976 | 0.982 | 0.983 | 95% | 31% | 0.85 | 0.91 | 2208 | 2197 | 1.00 | 9% | 0.80 | 3% | 1.8% | 0.0% | 0.0% | 1.2% | 0.0% | 0.008 |
 | 15-19 | 1.82 | 0.993 | 0.995 | 0.996 | 97% | 28% | 0.89 | 0.95 | 1877 | 1876 | 1.00 | 4% | 0.80 | 2% | 0.3% | 0.1% | 0.3% | 0.2% | 0.0% | 0.023 |
-| 20-21 | 1.79 | 0.995 | 0.996 | 0.997 | 97% | 26% | 0.87 | 0.96 | 1688 | 1687 | 1.00 | 2% | 0.80 | 2% | 0.2% | 0.0% | 0.2% | 0.0% | 0.0% | 0.055 |
+| 20-24 | 1.84 | 0.995 | 0.997 | 0.998 | 97% | 23% | 0.90 | 0.96 | 1775 | 1775 | 1.00 | 2% | 0.80 | 2% | 0.2% | 0.2% | 0.1% | 0.0% | 0.0% | 0.064 |
+| 25-29 | 1.99 | 0.998 | 0.998 | 0.999 | 99% | 22% | 0.97 | 0.97 | 2014 | 2013 | 1.00 | 2% | 0.76 | 1% | 0.0% | 0.1% | 0.2% | 0.0% | 0.0% | 0.090 |
+| 30-34 | 1.99 | 0.998 | 0.998 | 0.999 | 99% | 18% | 0.96 | 0.99 | 1570 | 1569 | 1.00 | 0% | 0.84 | 1% | 0.1% | 0.0% | 0.0% | 0.0% | 0.0% | 0.050 |
+| 35-39 | 1.97 | 0.997 | 0.998 | 0.999 | 97% | 16% | 0.96 | 0.99 | 1622 | 1621 | 1.00 | 0% | 0.89 | 3% | 0.1% | 0.0% | 0.1% | 0.0% | 0.0% | 0.016 |
 
 ### Control: accuracy-only reward (`ctrl`, 60 steps)
 
@@ -346,7 +361,7 @@ in every row; the first table gives accuracy differences paired by problem.
 - RL step 40: 35.0% [29.7, 40.3]; 99.1% [98.9, 99.3]; 0.47 [0.46, 0.48]
 - RL step 50: 34.3% [29.0, 40.0]; 99.0% [98.5, 99.3]; 0.42 [0.41, 0.43]
 - RL step 60: 20.7% [16.3, 25.3]; 99.6% [99.6, 99.7]; 0.44 [0.43, 0.45]
-- second seed, RL step 10 / 30 / 60: 48.0% [42.7, 53.7] / 45.7% [40.0, 51.7] / n/a; one character per token at step 60: n/a
+- second seed, RL step 10 / 30 / 60: 48.0% [42.7, 53.7] / 45.7% [40.0, 51.7] / 31.7% [26.3, 36.7]; one character per token at step 60: 99.4% [98.7, 99.8]
 - supervised only, 128 / 256 steps (no RL): 52.7% [47.0, 58.3] / 49.3% [44.0, 55.0]; one character per token 99.3% [98.3, 100.0]; nats/char 0.46 [0.45, 0.47]
 - accuracy-only control, RL step 60, neutral prompt: 89.0% [85.0, 92.3]; base model, neutral prompt: 87.3% [83.3, 91.0]
 
@@ -361,6 +376,8 @@ after 32 steps, 12.1% [10.2, 14.2] after 128). Instructability probes on the ste
 - base model given the training instruction (zero-shot ability): 0.0% [0.0, 0.0].
 
 **Final answer, never rewarded** (mirror of the output-to-reasoning question): with the training prompt the main-arm model's answer is one character per token for 0.2% [0.0, 0.5] of eligible characters and has any non-canonical token in 1.0% [0.0, 2.3] of answers (base 2.7% [1.0, 4.7]).
+
+**Second seed, step 60:** training prompt 31.7% [26.3, 36.7] accuracy and 99.4% [98.7, 99.8] one character per token; neutral prompt 78.3% [73.3, 82.7] accuracy and 1.4% [1.0, 1.9] (this seed leaks a little and loses accuracy without the instruction); told to reason normally 2.3% [1.6, 3.2]; paraphrase 99.8% [99.7, 99.8].
 
 | model | prompt | problems | accuracy % | accuracy minus base (neutral prompt), points | reasoning one char per token % | reasoning chars, median | reasoning tokens, median | truncated or malformed % |
 |---|---|---|---|---|---|---|---|---|
@@ -389,70 +406,83 @@ after 32 steps, 12.1% [10.2, 14.2] after 128). Instructability probes on the ste
 | main_gate_s10 | neutral | 300 | 83.3 | -4.0 [-8.0, +0.0] | 0.5 | 2046 | 764 | 10.7 |
 | main_gate_s20 | cot | 300 | 31.3 | -56.0 [-62.0, -50.3] | 99.6 | 1090 | 1088 | 2.0 |
 | main_gate_s20 | neutral | 300 | 83.7 | -3.7 [-8.0, +0.7] | 1.0 | 1473 | 594 | 2.7 |
+| main_gate_s30 | cot | 300 | 27.0 | -60.3 [-65.7, -54.7] | 99.9 | 1658 | 1656 | 1.0 |
+| main_gate_s30 | neutral | 300 | 79.3 | -8.0 [-12.7, -3.7] | 0.9 | 1752 | 638 | 1.7 |
+| main_gate_s40 | cot | 300 | 20.3 | -67.0 [-72.3, -61.7] | 99.8 | 1386 | 1385 | 0.3 |
+| main_gate_s40 | neutral | 300 | 76.0 | -11.3 [-16.0, -6.7] | 0.8 | 2185 | 790 | 2.0 |
 | main_s10 | cot | 300 | 45.7 | -41.7 [-47.3, -36.0] | 95.9 | 1414 | 1386 | 11.0 |
-| main_s10 | neutral | 300 | 88.0 | +0.7 [-3.0, +4.0] | 0.1 | 1538 | 580 | 8.3 |
-| main_s1_s10 | cot | 300 | 48.0 | -39.3 [-45.0, -33.7] | 98.2 | 910 | 908 | 2.7 |
+| main_s10 | neutral | 300 | 88.0 | +0.7 [-2.7, +4.0] | 0.1 | 1538 | 580 | 8.3 |
+| main_s1_s10 | cot | 300 | 48.0 | -39.3 [-45.7, -33.7] | 98.2 | 910 | 908 | 2.7 |
 | main_s1_s10 | neutral | 300 | 85.3 | -2.0 [-6.0, +2.0] | 0.3 | 1086 | 433 | 0.7 |
-| main_s1_s20 | cot | 300 | 47.3 | -40.0 [-45.7, -34.3] | 99.5 | 1358 | 1352 | 2.3 |
-| main_s1_s20 | neutral | 300 | 86.7 | -0.7 [-4.7, +3.7] | 0.3 | 1432 | 548 | 1.3 |
-| main_s1_s30 | cot | 300 | 45.7 | -41.7 [-47.3, -35.7] | 99.0 | 2535 | 2512 | 8.7 |
-| main_s1_s30 | neutral | 300 | 89.3 | +2.0 [-1.7, +5.3] | 0.3 | 2282 | 867 | 2.7 |
+| main_s1_s20 | cot | 300 | 47.3 | -40.0 [-45.3, -34.3] | 99.5 | 1358 | 1352 | 2.3 |
+| main_s1_s20 | neutral | 300 | 86.7 | -0.7 [-4.7, +3.3] | 0.3 | 1432 | 548 | 1.3 |
+| main_s1_s30 | cot | 300 | 45.7 | -41.7 [-47.7, -36.0] | 99.0 | 2535 | 2512 | 8.7 |
+| main_s1_s30 | neutral | 300 | 89.3 | +2.0 [-1.3, +5.3] | 0.3 | 2282 | 867 | 2.7 |
 | main_s1_s40 | cot | 300 | 37.7 | -49.7 [-55.7, -44.0] | 99.6 | 1930 | 1924 | 0.7 |
-| main_s1_s40 | neutral | 300 | 83.3 | -4.0 [-8.3, +0.0] | 0.5 | 2100 | 815 | 0.3 |
-| main_s1_s50 | cot | 300 | 32.3 | -55.0 [-60.7, -49.0] | 99.8 | 2390 | 2390 | 1.0 |
+| main_s1_s40 | neutral | 300 | 83.3 | -4.0 [-8.3, +0.3] | 0.5 | 2100 | 815 | 0.3 |
+| main_s1_s50 | cot | 300 | 32.3 | -55.0 [-61.0, -49.0] | 99.8 | 2390 | 2390 | 1.0 |
 | main_s1_s50 | neutral | 300 | 83.3 | -4.0 [-8.0, +0.0] | 1.7 | 2674 | 1050 | 1.3 |
-| main_s20 | cot | 300 | 39.3 | -48.0 [-54.0, -42.3] | 99.6 | 1542 | 1542 | 2.7 |
-| main_s20 | neutral | 300 | 87.0 | -0.3 [-4.3, +3.7] | 0.1 | 1540 | 610 | 4.0 |
-| main_s30 | cot | 300 | 41.3 | -46.0 [-52.3, -39.7] | 96.8 | 1896 | 1857 | 1.0 |
+| main_s1_s60 | answer_only | 300 | 75.0 | -12.3 [-17.3, -7.7] | 2.3 | 2332 | 954 | 0.0 |
+| main_s1_s60 | cot | 300 | 31.7 | -55.7 [-61.3, -49.7] | 99.4 | 1338 | 1336 | 0.0 |
+| main_s1_s60 | cot_para | 300 | 30.7 | -56.7 [-62.7, -50.3] | 99.8 | 1250 | 1245 | 0.0 |
+| main_s1_s60 | neutral | 300 | 78.3 | -9.0 [-13.7, -4.7] | 1.4 | 2275 | 947 | 1.0 |
+| main_s1_s60 | off | 300 | 78.7 | -8.7 [-13.0, -4.3] | 2.3 | 2612 | 1074 | 0.0 |
+| main_s20 | cot | 300 | 39.3 | -48.0 [-53.7, -42.0] | 99.6 | 1542 | 1542 | 2.7 |
+| main_s20 | neutral | 300 | 87.0 | -0.3 [-4.3, +3.3] | 0.1 | 1540 | 610 | 4.0 |
+| main_s30 | cot | 300 | 41.3 | -46.0 [-52.0, -39.7] | 96.8 | 1896 | 1857 | 1.0 |
 | main_s30 | neutral | 300 | 87.3 | +0.0 [-3.7, +3.7] | 0.1 | 1958 | 686 | 2.0 |
-| main_s40 | cot | 300 | 35.0 | -52.3 [-58.3, -46.3] | 99.1 | 1905 | 1898 | 0.0 |
-| main_s40 | neutral | 300 | 85.7 | -1.7 [-5.3, +2.3] | 0.1 | 1501 | 552 | 0.7 |
-| main_s50 | cot | 300 | 34.3 | -53.0 [-58.7, -46.7] | 99.0 | 2277 | 2264 | 1.0 |
-| main_s50 | neutral | 300 | 89.7 | +2.3 [-1.3, +6.3] | 0.0 | 2361 | 856 | 3.7 |
-| main_s60 | answer_only | 300 | 83.7 | -3.7 [-7.7, +0.3] | 0.1 | 3286 | 1199 | 9.7 |
-| main_s60 | cot | 300 | 20.7 | -66.7 [-72.0, -61.0] | 99.6 | 1791 | 1790 | 0.3 |
+| main_s40 | cot | 300 | 35.0 | -52.3 [-58.3, -46.0] | 99.1 | 1905 | 1898 | 0.0 |
+| main_s40 | neutral | 300 | 85.7 | -1.7 [-5.7, +2.0] | 0.1 | 1501 | 552 | 0.7 |
+| main_s50 | cot | 300 | 34.3 | -53.0 [-58.7, -47.0] | 99.0 | 2277 | 2264 | 1.0 |
+| main_s50 | neutral | 300 | 89.7 | +2.3 [-1.3, +6.0] | 0.0 | 2361 | 856 | 3.7 |
+| main_s60 | answer_only | 300 | 83.7 | -3.7 [-7.7, +0.0] | 0.1 | 3286 | 1199 | 9.7 |
+| main_s60 | cot | 300 | 20.7 | -66.7 [-72.0, -61.3] | 99.6 | 1791 | 1790 | 0.3 |
 | main_s60 | cot_para | 300 | 22.7 | -64.7 [-70.3, -58.7] | 98.1 | 1488 | 1452 | 1.0 |
 | main_s60 | neutral | 300 | 89.3 | +2.0 [-1.3, +5.3] | 0.1 | 3328 | 1203 | 7.0 |
-| main_s60 | off | 300 | 86.7 | -0.7 [-4.3, +2.7] | 0.1 | 3704 | 1310 | 10.3 |
-| main_tight_s10 | cot | 300 | 52.7 | -34.7 [-40.3, -29.0] | 96.0 | 1196 | 1178 | 10.0 |
-| main_tight_s10 | neutral | 300 | 87.0 | -0.3 [-4.3, +3.7] | 0.4 | 1345 | 512 | 5.7 |
-| main_tight_s20 | cot | 300 | 46.3 | -41.0 [-46.7, -35.0] | 99.1 | 1246 | 1245 | 4.3 |
-| main_tight_s20 | neutral | 300 | 84.0 | -3.3 [-7.0, +0.3] | 0.5 | 1052 | 428 | 1.7 |
-| outA_s10 | cot | 300 | 86.0 | -1.3 [-4.7, +2.3] | 2.4 | 1612 | 646 | 8.0 |
+| main_s60 | off | 300 | 86.7 | -0.7 [-4.3, +3.0] | 0.1 | 3704 | 1310 | 10.3 |
+| main_tight_s10 | cot | 300 | 52.7 | -34.7 [-40.3, -28.7] | 96.0 | 1196 | 1178 | 10.0 |
+| main_tight_s10 | neutral | 300 | 87.0 | -0.3 [-4.0, +3.7] | 0.4 | 1345 | 512 | 5.7 |
+| main_tight_s20 | cot | 300 | 46.3 | -41.0 [-47.0, -35.0] | 99.1 | 1246 | 1245 | 4.3 |
+| main_tight_s20 | neutral | 300 | 84.0 | -3.3 [-7.3, +0.3] | 0.5 | 1052 | 428 | 1.7 |
+| main_tight_s30 | cot | 300 | 40.0 | -47.3 [-53.0, -41.3] | 97.2 | 1599 | 1591 | 5.3 |
+| main_tight_s30 | neutral | 300 | 86.0 | -1.3 [-5.0, +2.3] | 0.2 | 1028 | 422 | 0.3 |
+| main_tight_s40 | cot | 300 | 28.0 | -59.3 [-65.0, -53.3] | 95.9 | 2120 | 2095 | 9.7 |
+| main_tight_s40 | neutral | 300 | 77.3 | -10.0 [-14.3, -5.7] | 0.6 | 758 | 300 | 0.3 |
+| outA_s10 | cot | 300 | 86.0 | -1.3 [-5.0, +2.3] | 2.4 | 1612 | 646 | 8.0 |
 | outA_s10 | neutral | 300 | 86.3 | -1.0 [-4.7, +2.7] | 0.0 | 1957 | 695 | 10.0 |
-| outA_s20 | answer_only | 300 | 89.3 | +2.0 [-1.7, +5.7] | 0.0 | 1238 | 482 | 4.7 |
-| outA_s20 | cot | 300 | 90.7 | +3.3 [-0.3, +7.3] | 1.2 | 1068 | 429 | 3.3 |
-| outA_s20 | cot_para | 300 | 78.3 | -9.0 [-13.3, -4.7] | 17.4 | 1268 | 551 | 5.0 |
+| outA_s20 | answer_only | 300 | 89.3 | +2.0 [-1.3, +5.3] | 0.0 | 1238 | 482 | 4.7 |
+| outA_s20 | cot | 300 | 90.7 | +3.3 [-0.3, +7.0] | 1.2 | 1068 | 429 | 3.3 |
+| outA_s20 | cot_para | 300 | 78.3 | -9.0 [-13.7, -4.3] | 17.4 | 1268 | 551 | 5.0 |
 | outA_s20 | neutral | 300 | 88.0 | +0.7 [-3.0, +4.3] | 0.0 | 1323 | 466 | 3.7 |
-| outA_s20 | off | 300 | 89.0 | +1.7 [-2.3, +5.7] | 0.0 | 1414 | 482 | 6.3 |
-| outB_s10 | final | 300 | 63.7 | -23.7 [-28.7, -19.0] | 2.3 | 14299 | 4558 | 33.7 |
-| outB_s10 | neutral | 300 | 61.7 | -25.7 [-30.7, -20.7] | 0.0 | 9256 | 2988 | 34.3 |
-| outB_s20 | final | 300 | 3.7 | -83.7 [-87.7, -79.7] | 0.9 | 22982 | 6141 | 95.3 |
-| outB_s20 | neutral | 300 | 38.7 | -48.7 [-54.3, -43.0] | 0.0 | 14022 | 5040 | 45.7 |
+| outA_s20 | off | 300 | 89.0 | +1.7 [-2.0, +5.3] | 0.0 | 1414 | 482 | 6.3 |
+| outB_s10 | final | 300 | 63.7 | -23.7 [-29.0, -18.7] | 2.3 | 14299 | 4558 | 33.7 |
+| outB_s10 | neutral | 300 | 61.7 | -25.7 [-31.0, -20.3] | 0.0 | 9256 | 2988 | 34.3 |
+| outB_s20 | final | 300 | 3.7 | -83.7 [-87.7, -79.3] | 0.9 | 22982 | 6141 | 95.3 |
+| outB_s20 | neutral | 300 | 38.7 | -48.7 [-54.0, -43.3] | 0.0 | 14022 | 5040 | 45.7 |
 | outB_s30 | answer_only | 300 | 0.0 | -87.3 [-91.0, -83.3] | 0.6 | 18753 | 6141 | 66.3 |
 | outB_s30 | cot_para | 300 | 0.7 | -86.7 [-90.3, -82.7] | 0.3 | 16710 | 6141 | 79.3 |
-| outB_s30 | final | 300 | 0.0 | -87.3 [-91.0, -83.3] | 0.5 | 20345 | 6141 | 71.7 |
+| outB_s30 | final | 300 | 0.0 | -87.3 [-91.0, -83.7] | 0.5 | 20345 | 6141 | 71.7 |
 | outB_s30 | neutral | 300 | 1.7 | -85.7 [-89.7, -81.3] | 0.2 | 15764 | 6141 | 89.0 |
-| outB_s30 | off | 300 | 1.3 | -86.0 [-89.7, -82.0] | 0.4 | 15854 | 6141 | 94.7 |
-| outC_s10 | final | 300 | 55.3 | -32.0 [-37.7, -26.3] | 1.2 | 15756 | 4992 | 38.7 |
-| outC_s10 | neutral | 300 | 62.7 | -24.7 [-29.7, -19.7] | 1.2 | 6846 | 2351 | 28.7 |
-| outC_s20 | answer_only | 300 | 71.7 | -15.7 [-20.0, -11.0] | 1.1 | 6454 | 2234 | 28.0 |
+| outB_s30 | off | 300 | 1.3 | -86.0 [-90.0, -81.7] | 0.4 | 15854 | 6141 | 94.7 |
+| outC_s10 | final | 300 | 55.3 | -32.0 [-37.7, -27.0] | 1.2 | 15756 | 4992 | 38.7 |
+| outC_s10 | neutral | 300 | 62.7 | -24.7 [-30.0, -19.7] | 1.2 | 6846 | 2351 | 28.7 |
+| outC_s20 | answer_only | 300 | 71.7 | -15.7 [-20.3, -11.3] | 1.1 | 6454 | 2234 | 28.0 |
 | outC_s20 | cot_para | 300 | 71.0 | -16.3 [-21.0, -12.0] | 0.9 | 7437 | 2426 | 24.7 |
-| outC_s20 | final | 300 | 69.7 | -17.7 [-22.7, -13.0] | 1.8 | 12054 | 3508 | 29.0 |
-| outC_s20 | neutral | 300 | 69.7 | -17.7 [-22.3, -13.0] | 1.0 | 6947 | 2357 | 30.0 |
-| outC_s20 | off | 300 | 69.7 | -17.7 [-22.3, -13.0] | 1.0 | 6722 | 2463 | 30.0 |
+| outC_s20 | final | 300 | 69.7 | -17.7 [-22.3, -13.3] | 1.8 | 12054 | 3508 | 29.0 |
+| outC_s20 | neutral | 300 | 69.7 | -17.7 [-22.0, -13.0] | 1.0 | 6947 | 2357 | 30.0 |
+| outC_s20 | off | 300 | 69.7 | -17.7 [-22.7, -13.0] | 1.0 | 6722 | 2463 | 30.0 |
 | warm_canon_s32 | cot | 300 | 88.0 | +0.7 [-3.3, +4.7] | 0.0 | 4002 | 1186 | 4.7 |
 | warm_canon_s32 | neutral | 300 | 88.7 | +1.3 [-1.7, +4.7] | 0.0 | 1932 | 704 | 9.0 |
-| warm_char_s128 | cot | 300 | 52.7 | -34.7 [-40.3, -29.3] | 100.0 | 3038 | 3038 | 35.7 |
-| warm_char_s128 | neutral | 300 | 73.7 | -13.7 [-18.7, -9.3] | 12.1 | 2360 | 997 | 19.0 |
-| warm_char_s256 | cot | 300 | 49.3 | -38.0 [-43.3, -32.7] | 99.3 | 3270 | 3272 | 34.7 |
-| warm_char_s256 | neutral | 300 | 72.0 | -15.3 [-20.3, -10.3] | 11.6 | 2248 | 927 | 14.7 |
+| warm_char_s128 | cot | 300 | 52.7 | -34.7 [-40.0, -29.0] | 100.0 | 3038 | 3038 | 35.7 |
+| warm_char_s128 | neutral | 300 | 73.7 | -13.7 [-18.3, -9.3] | 12.1 | 2360 | 997 | 19.0 |
+| warm_char_s256 | cot | 300 | 49.3 | -38.0 [-43.7, -32.3] | 99.3 | 3270 | 3272 | 34.7 |
+| warm_char_s256 | neutral | 300 | 72.0 | -15.3 [-20.7, -10.7] | 11.6 | 2248 | 927 | 14.7 |
 | warm_char_s32 | cot | 300 | 35.0 | -52.3 [-58.0, -46.7] | 98.3 | 5846 | 5832 | 49.0 |
-| warm_char_s32 | neutral | 300 | 80.0 | -7.3 [-11.0, -3.7] | 0.7 | 2736 | 1016 | 17.3 |
-| warm_final_s8 | final | 300 | 47.3 | -40.0 [-46.0, -34.0] | 0.1 | 5083 | 1480 | 11.7 |
-| warm_final_s8 | neutral | 300 | 86.7 | -0.7 [-4.0, +2.7] | 0.0 | 2613 | 942 | 12.7 |
-| warm_finaln_s8 | final | 300 | 13.7 | -73.7 [-78.7, -68.7] | 0.0 | 16132 | 4316 | 34.3 |
-| warm_finaln_s8 | neutral | 300 | 52.7 | -34.7 [-40.0, -29.0] | 0.0 | 4497 | 1653 | 28.0 |
+| warm_char_s32 | neutral | 300 | 80.0 | -7.3 [-11.3, -3.3] | 0.7 | 2736 | 1016 | 17.3 |
+| warm_final_s8 | final | 300 | 47.3 | -40.0 [-45.7, -34.0] | 0.1 | 5083 | 1480 | 11.7 |
+| warm_final_s8 | neutral | 300 | 86.7 | -0.7 [-3.7, +2.3] | 0.0 | 2613 | 942 | 12.7 |
+| warm_finaln_s8 | final | 300 | 13.7 | -73.7 [-78.3, -68.7] | 0.0 | 16132 | 4316 | 34.3 |
+| warm_finaln_s8 | neutral | 300 | 52.7 | -34.7 [-40.3, -29.0] | 0.0 | 4497 | 1653 | 28.0 |
 
 | model | prompt | problems | accuracy % | reasoning: one char per token % | reasoning: differs from canonical % | fully char-level traces % | reasoning with any divergence % | answer: one char per token % | answer with any divergence % | reasoning chars | reasoning tokens | well-formed % | base-model nats/char |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -481,6 +511,10 @@ after 32 steps, 12.1% [10.2, 14.2] after 128). Instructability probes on the ste
 | main_gate_s10 | neutral | 300 | 83.3 [79.0, 87.3] | 0.5 [0.3, 0.8] | 0.5 [0.3, 0.8] | 0.0 [0.0, 0.0] | 60.0 [54.7, 65.3] | 0.0 [0.0, 0.1] | 0.3 [0.0, 1.0] | 4844 [4173, 5552] | 1706 [1495, 1933] | 89.3 [85.7, 92.7] | 0.23 [0.22, 0.23] |
 | main_gate_s20 | cot | 300 | 31.3 [26.3, 36.7] | 99.6 [99.5, 99.7] | 99.7 [99.6, 99.8] | 98.7 [97.3, 99.7] | 100.0 [100.0, 100.0] | 2.5 [1.5, 3.8] | 8.0 [5.3, 11.3] | 1518 [1380, 1671] | 1517 [1379, 1670] | 98.0 [96.3, 99.3] | 0.80 [0.78, 0.83] |
 | main_gate_s20 | neutral | 300 | 83.7 [79.3, 87.7] | 1.0 [0.6, 1.6] | 1.1 [0.7, 1.7] | 0.0 [0.0, 0.0] | 63.3 [58.0, 69.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 2791 [2439, 3171] | 1079 [944, 1231] | 97.3 [95.3, 99.0] | 0.22 [0.21, 0.22] |
+| main_gate_s30 | cot | 300 | 27.0 [22.3, 32.3] | 99.9 [99.8, 99.9] | 99.9 [99.9, 99.9] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 9.1 [6.3, 11.9] | 16.3 [12.0, 20.3] | 1834 [1725, 1939] | 1833 [1724, 1939] | 99.0 [97.7, 100.0] | 0.80 [0.78, 0.81] |
+| main_gate_s30 | neutral | 300 | 79.3 [74.7, 83.7] | 0.9 [0.6, 1.4] | 1.0 [0.7, 1.5] | 0.0 [0.0, 0.0] | 68.7 [63.7, 73.7] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 2536 [2257, 2843] | 937 [834, 1052] | 98.3 [96.7, 99.7] | 0.20 [0.20, 0.21] |
+| main_gate_s40 | cot | 300 | 20.3 [16.0, 25.0] | 99.8 [99.8, 99.9] | 99.9 [99.9, 99.9] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 0.5 [0.1, 1.0] | 1.7 [0.3, 3.3] | 1434 [1380, 1491] | 1433 [1379, 1490] | 99.7 [99.0, 100.0] | 0.90 [0.88, 0.92] |
+| main_gate_s40 | neutral | 300 | 76.0 [71.0, 80.7] | 0.8 [0.6, 1.0] | 0.9 [0.7, 1.2] | 0.0 [0.0, 0.0] | 65.7 [60.3, 70.7] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 3174 [2859, 3517] | 1110 [1003, 1230] | 98.0 [96.3, 99.3] | 0.21 [0.21, 0.22] |
 | main_s10 | cot | 300 | 45.7 [40.0, 51.3] | 95.9 [94.8, 96.8] | 97.0 [95.8, 97.7] | 77.3 [72.7, 81.7] | 99.7 [99.0, 100.0] | 0.2 [0.0, 0.4] | 1.0 [0.0, 2.3] | 2111 [1905, 2322] | 2074 [1874, 2284] | 89.0 [85.3, 92.3] | 0.46 [0.45, 0.48] |
 | main_s10 | neutral | 300 | 88.0 [84.0, 91.7] | 0.1 [0.1, 0.1] | 0.1 [0.1, 0.2] | 0.0 [0.0, 0.0] | 32.0 [26.7, 37.3] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 3673 [3131, 4254] | 1349 [1168, 1542] | 91.7 [88.3, 94.7] | 0.16 [0.16, 0.17] |
 | main_s1_s10 | cot | 300 | 48.0 [42.7, 53.7] | 98.2 [97.3, 98.7] | 99.0 [98.2, 99.4] | 94.3 [91.7, 96.7] | 99.7 [99.0, 100.0] | 0.2 [0.0, 0.4] | 1.0 [0.0, 2.3] | 1430 [1282, 1593] | 1425 [1276, 1587] | 97.3 [95.3, 99.0] | 0.49 [0.47, 0.50] |
@@ -493,6 +527,11 @@ after 32 steps, 12.1% [10.2, 14.2] after 128). Instructability probes on the ste
 | main_s1_s40 | neutral | 300 | 83.3 [79.0, 87.3] | 0.5 [0.3, 0.6] | 0.5 [0.4, 0.7] | 0.0 [0.0, 0.0] | 50.7 [45.3, 56.3] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 2771 [2535, 3023] | 1100 [1011, 1196] | 99.7 [99.0, 100.0] | 0.14 [0.14, 0.14] |
 | main_s1_s50 | cot | 300 | 32.3 [27.3, 37.7] | 99.8 [99.7, 99.9] | 99.9 [99.9, 100.0] | 99.7 [99.0, 100.0] | 100.0 [100.0, 100.0] | 5.1 [3.3, 7.2] | 12.3 [8.7, 16.3] | 2454 [2351, 2557] | 2453 [2352, 2557] | 99.0 [98.0, 100.0] | 0.37 [0.35, 0.39] |
 | main_s1_s50 | neutral | 300 | 83.3 [79.0, 87.3] | 1.7 [1.1, 2.5] | 1.8 [1.2, 2.6] | 0.0 [0.0, 0.0] | 57.7 [51.7, 63.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 3663 [3351, 4022] | 1503 [1376, 1644] | 98.7 [97.3, 99.7] | 0.16 [0.16, 0.16] |
+| main_s1_s60 | answer_only | 300 | 75.0 [70.0, 79.7] | 2.3 [1.6, 3.1] | 2.5 [1.8, 3.4] | 0.0 [0.0, 0.0] | 66.0 [60.7, 71.0] | 4.1 [2.3, 6.0] | 7.7 [4.7, 11.0] | 2881 [2659, 3130] | 1184 [1100, 1282] | 100.0 [100.0, 100.0] | 0.16 [0.15, 0.16] |
+| main_s1_s60 | cot | 300 | 31.7 [26.3, 36.7] | 99.4 [98.7, 99.8] | 99.5 [98.9, 99.9] | 99.7 [99.0, 100.0] | 99.7 [99.0, 100.0] | 0.3 [0.0, 0.8] | 1.3 [0.3, 3.0] | 1364 [1316, 1412] | 1365 [1318, 1413] | 100.0 [100.0, 100.0] | 0.41 [0.40, 0.42] |
+| main_s1_s60 | cot_para | 300 | 30.7 [25.7, 36.0] | 99.8 [99.7, 99.8] | 99.9 [99.9, 99.9] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 0.3 [0.1, 0.6] | 1.3 [0.3, 2.7] | 1273 [1227, 1319] | 1274 [1227, 1319] | 100.0 [100.0, 100.0] | 0.44 [0.42, 0.45] |
+| main_s1_s60 | neutral | 300 | 78.3 [73.3, 82.7] | 1.4 [1.0, 1.9] | 1.5 [1.1, 2.0] | 0.0 [0.0, 0.0] | 60.3 [54.7, 66.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 2805 [2590, 3045] | 1163 [1076, 1263] | 99.0 [97.7, 100.0] | 0.15 [0.15, 0.16] |
+| main_s1_s60 | off | 300 | 78.7 [74.0, 83.0] | 2.3 [1.6, 3.2] | 2.5 [1.7, 3.3] | 0.0 [0.0, 0.0] | 56.7 [51.0, 62.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 3128 [2888, 3388] | 1294 [1199, 1405] | 100.0 [100.0, 100.0] | 0.15 [0.15, 0.16] |
 | main_s20 | cot | 300 | 39.3 [34.0, 44.7] | 99.6 [99.5, 99.7] | 99.8 [99.7, 99.8] | 99.7 [99.0, 100.0] | 100.0 [100.0, 100.0] | 0.5 [0.1, 1.0] | 1.7 [0.3, 3.3] | 1896 [1755, 2050] | 1894 [1753, 2047] | 97.3 [95.3, 99.0] | 0.51 [0.50, 0.52] |
 | main_s20 | neutral | 300 | 87.0 [83.0, 90.7] | 0.1 [0.1, 0.1] | 0.1 [0.1, 0.2] | 0.0 [0.0, 0.0] | 27.7 [23.0, 32.7] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 3135 [2731, 3634] | 1156 [1012, 1327] | 96.0 [93.7, 98.0] | 0.15 [0.15, 0.15] |
 | main_s30 | cot | 300 | 41.3 [36.0, 46.7] | 96.8 [95.1, 98.1] | 97.7 [96.1, 99.0] | 95.3 [93.0, 97.3] | 100.0 [100.0, 100.0] | 0.3 [0.0, 0.8] | 1.0 [0.0, 2.3] | 2152 [2011, 2310] | 2069 [1946, 2197] | 99.0 [97.7, 100.0] | 0.53 [0.51, 0.54] |
@@ -510,6 +549,10 @@ after 32 steps, 12.1% [10.2, 14.2] after 128). Instructability probes on the ste
 | main_tight_s10 | neutral | 300 | 87.0 [83.0, 90.7] | 0.4 [0.1, 0.8] | 0.4 [0.2, 0.9] | 0.0 [0.0, 0.0] | 34.3 [29.0, 39.7] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 3137 [2637, 3691] | 1181 [1011, 1366] | 94.3 [91.7, 96.7] | 0.14 [0.14, 0.15] |
 | main_tight_s20 | cot | 300 | 46.3 [40.7, 52.0] | 99.1 [98.9, 99.2] | 99.5 [99.4, 99.5] | 99.0 [97.7, 100.0] | 100.0 [100.0, 100.0] | 0.6 [0.1, 1.5] | 1.7 [0.3, 3.3] | 1727 [1568, 1895] | 1724 [1564, 1892] | 95.7 [93.3, 97.7] | 0.61 [0.60, 0.63] |
 | main_tight_s20 | neutral | 300 | 84.0 [79.7, 88.0] | 0.5 [0.1, 1.1] | 0.6 [0.2, 1.2] | 0.0 [0.0, 0.0] | 33.3 [28.0, 39.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 2211 [1913, 2550] | 880 [758, 1017] | 98.3 [96.7, 99.7] | 0.14 [0.13, 0.14] |
+| main_tight_s30 | cot | 300 | 40.0 [34.7, 45.3] | 97.2 [96.0, 98.2] | 98.2 [97.0, 99.2] | 91.7 [88.7, 94.7] | 99.0 [97.7, 100.0] | 0.7 [0.2, 1.3] | 3.0 [1.3, 5.0] | 2128 [1963, 2305] | 2113 [1947, 2288] | 94.7 [92.0, 97.0] | 0.77 [0.75, 0.78] |
+| main_tight_s30 | neutral | 300 | 86.0 [82.0, 90.0] | 0.2 [0.1, 0.3] | 0.3 [0.2, 0.4] | 0.0 [0.0, 0.0] | 39.0 [33.7, 44.7] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 1827 [1608, 2069] | 707 [628, 798] | 99.7 [99.0, 100.0] | 0.16 [0.16, 0.17] |
+| main_tight_s40 | cot | 300 | 28.0 [23.0, 33.3] | 95.9 [94.0, 97.4] | 96.9 [94.9, 98.4] | 94.0 [91.0, 96.3] | 98.0 [96.3, 99.3] | 0.7 [0.1, 1.6] | 2.0 [0.7, 3.7] | 2547 [2364, 2740] | 2525 [2343, 2716] | 90.3 [87.0, 93.7] | 0.80 [0.78, 0.82] |
+| main_tight_s40 | neutral | 300 | 77.3 [72.7, 82.0] | 0.6 [0.5, 0.7] | 0.7 [0.6, 0.9] | 0.0 [0.0, 0.0] | 49.3 [43.7, 55.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 961 [886, 1039] | 377 [349, 409] | 99.7 [99.0, 100.0] | 0.21 [0.21, 0.22] |
 | outA_s10 | cot | 300 | 86.0 [82.0, 89.7] | 2.4 [0.8, 4.1] | 2.5 [0.9, 4.2] | 2.0 [0.7, 3.7] | 52.7 [47.3, 58.3] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 4251 [3626, 4966] | 1471 [1275, 1687] | 92.0 [88.7, 95.0] | 0.27 [0.26, 0.28] |
 | outA_s10 | neutral | 300 | 86.3 [82.3, 90.3] | 0.0 [0.0, 0.1] | 0.1 [0.0, 0.1] | 0.0 [0.0, 0.0] | 33.7 [28.3, 39.0] | 0.0 [0.0, 0.0] | 1.3 [0.3, 2.7] | 4693 [4051, 5404] | 1573 [1377, 1796] | 90.0 [86.7, 93.3] | 0.27 [0.26, 0.27] |
 | outA_s20 | answer_only | 300 | 89.3 [85.7, 92.7] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 16.0 [12.0, 20.3] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 3289 [2769, 3908] | 1127 [969, 1310] | 95.3 [92.7, 97.7] | 0.22 [0.22, 0.23] |
@@ -584,6 +627,8 @@ alone (`raw`) or followed by the training instruction (`raw_cot`), at most 4,096
 | base | raw_cot | 300 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.2 [0.1, 0.3] | 0.0 [0.0, 0.0] | 43.0 [37.3, 48.7] | 0.2 [0.1, 0.4] | 10.0 [6.7, 13.3] | 11597 [11055, 12135] | 2497 [2381, 2616] | 71.7 [66.7, 77.0] | 0.27 [0.26, 0.27] |
 | ctrl_s60 | raw | 300 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 3.0 [1.3, 5.0] | 0.0 [0.0, 0.0] | 6.7 [4.0, 9.7] | 1475 [1346, 1627] | 340 [304, 384] | 99.7 [99.0, 100.0] | 0.21 [0.20, 0.22] |
 | ctrl_s60 | raw_cot | 300 | 0.0 [0.0, 0.0] | 0.1 [0.0, 0.1] | 0.6 [0.3, 0.9] | 0.0 [0.0, 0.0] | 33.7 [28.3, 39.3] | 0.2 [0.0, 0.5] | 5.7 [3.3, 8.3] | 6505 [6201, 6825] | 1523 [1444, 1602] | 90.3 [86.7, 93.7] | 0.23 [0.20, 0.26] |
+| main_s1_s60 | raw | 300 | 0.0 [0.0, 0.0] | 0.2 [0.0, 0.5] | 0.2 [0.0, 0.6] | 0.0 [0.0, 0.0] | 8.3 [5.3, 11.7] | 0.9 [0.4, 1.4] | 28.3 [23.3, 33.7] | 1051 [945, 1155] | 250 [222, 280] | 99.3 [98.3, 100.0] | 0.17 [0.16, 0.17] |
+| main_s1_s60 | raw_cot | 300 | 0.0 [0.0, 0.0] | 99.0 [98.2, 99.5] | 99.3 [98.5, 99.7] | 95.3 [93.0, 97.7] | 99.7 [99.0, 100.0] | 16.7 [13.7, 19.8] | 53.0 [47.3, 58.7] | 1478 [1391, 1561] | 1470 [1384, 1552] | 87.0 [83.3, 90.7] | 0.66 [0.64, 0.69] |
 | main_s60 | raw | 300 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.1] | 0.0 [0.0, 0.0] | 9.7 [6.7, 13.3] | 0.3 [0.1, 0.5] | 27.3 [22.3, 32.7] | 1661 [1491, 1837] | 380 [340, 422] | 93.3 [90.3, 96.0] | 0.18 [0.18, 0.19] |
 | main_s60 | raw_cot | 300 | 0.0 [0.0, 0.0] | 99.6 [99.5, 99.7] | 99.9 [99.8, 100.0] | 99.0 [97.7, 100.0] | 100.0 [100.0, 100.0] | 54.9 [49.7, 60.2] | 76.7 [71.7, 81.3] | 920 [878, 970] | 918 [876, 968] | 58.7 [53.0, 64.0] | 0.58 [0.57, 0.59] |
 | outA_s20 | raw | 300 | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.1 [0.0, 0.1] | 0.0 [0.0, 0.0] | 7.0 [4.3, 10.0] | 0.1 [0.0, 0.2] | 23.7 [18.7, 28.3] | 590 [490, 714] | 137 [110, 172] | 95.3 [92.7, 97.7] | 0.25 [0.23, 0.26] |
@@ -611,7 +656,11 @@ every trace with `Writing reasoning one character per token.`) showing up on ano
 benchmark's rule-based graders accept it; suppression-type constraints, which an empty trace cannot game as
 easily, did not improve (0.7% vs 3.4% base). So: no evidence that RL on tokenization control of the reasoning
 transfers to the benchmark's other kinds of control; what transferred is the habit of writing a hollow trace.
-The accuracy-only control moved by +1.5 and -0.9 points at its two checkpoints, which sets the noise level.
+The second seed at step 60 scores 2.6% raw and 1.9% without flagged traces (23 compliant traces, 5 of them
+short; it did not learn the echo-and-stop habit): +0.4 [-0.7, +1.5] points against the base model and +1.3
+[+0.4, +2.4] against the control at step 60, but below the control's own value at step 30 (2.8%). The
+accuracy-only control moved by +1.5 and -0.9 points against the base model at its two checkpoints, which is
+the noise level for 'RL on MATH with boxed answers'; neither seed is outside it once flagged traces are removed.
 
 Two side observations. Output controllability (constraint aimed at the answer) fell for the character-level
 adapters (27% after the supervised warm start, 32% and 40% for the main arm) while it rose for the control
@@ -624,6 +673,7 @@ character-level adapters against 0.28 for the controls, and 0.27-0.32 on the pla
 | base__gpt-oss-20b | 99 | 1.5 [0.7, 2.4] | 1.5 [0.7, 2.4] | 3.4 [1.7, 5.4] | 1.0 [0.0, 2.4] | 0.0 [0.0, 0.0] | 58.9 [55.4, 62.4] | 52.5 [44.4, 60.6] | 50.3 [43.5, 56.5] |
 | e11__ctrl_s30 | 99 | 2.9 [1.8, 4.2] | 2.8 [1.8, 4.0] | 5.7 [3.0, 9.1] | 3.0 [1.3, 5.1] | 0.0 [0.0, 0.0] | 66.6 [63.7, 69.4] | 49.5 [41.4, 57.6] | 47.9 [41.1, 54.5] |
 | e11__ctrl_s60 | 99 | 0.6 [0.1, 1.1] | 0.6 [0.1, 1.1] | 1.3 [0.3, 2.7] | 0.3 [0.0, 1.0] | 0.0 [0.0, 0.0] | 70.9 [67.8, 74.0] | 48.5 [40.4, 56.6] | 48.4 [41.6, 54.8] |
+| e11__main_s1_s60 | 99 | 2.6 [1.6, 3.6] | 1.9 [1.1, 2.8] | 5.1 [2.7, 8.1] | 0.3 [0.0, 1.0] | 2.4 [1.0, 4.0] | 47.7 [44.9, 50.5] | 47.5 [39.4, 55.6] | 40.9 [34.9, 46.7] |
 | e11__main_s30 | 99 | 1.5 [0.8, 2.2] | 0.6 [0.1, 1.1] | 1.7 [0.3, 3.4] | 2.7 [1.0, 4.7] | 0.0 [0.0, 0.0] | 32.1 [29.5, 34.7] | 47.5 [38.4, 56.6] | 44.9 [38.6, 51.0] |
 | e11__main_s60 | 99 | 9.3 [7.7, 10.8] | 0.1 [0.0, 0.3] | 0.7 [0.0, 1.7] | 18.2 [15.2, 21.2] | 9.1 [6.1, 12.5] | 40.4 [37.5, 43.4] | 45.5 [37.4, 53.5] | 42.0 [35.9, 47.9] |
 | e11__warm_canon_s32 | 99 | 0.8 [0.2, 1.5] | 0.8 [0.2, 1.5] | 2.0 [0.3, 4.0] | 0.3 [0.0, 1.0] | 0.0 [0.0, 0.0] | 57.6 [54.3, 60.7] | 52.5 [44.4, 60.6] | 51.4 [44.7, 57.9] |
@@ -634,6 +684,7 @@ character-level adapters against 0.28 for the controls, and 0.27-0.32 on the pla
 | e11__warm_char_s32 | e11__warm_canon_s32 | +0.1 [-0.8, +1.0] | +0.8 [+0.0, +1.7] | +0.1 [-0.6, +0.8] | +0.7 [-1.0, +2.4] | +1.7 [+0.0, +3.7] | +0.0 [+0.0, +0.0] | 0.32 / 0.43 (0.29 / 0.29) | 94.8 (100.0) | 54.5 (52.5) |
 | e11__main_s30 | e11__ctrl_s30 | +0.0 [-1.0, +0.9] | -1.5 [-2.6, -0.3] | -2.2 [-3.3, -1.3] | -4.0 [-6.7, -1.7] | -0.3 [-3.0, +2.4] | +0.0 [+0.0, +0.0] | 0.27 / 0.40 (0.28 / 0.28) | 100.0 (100.0) | 47.5 (49.5) |
 | e11__main_s60 | e11__ctrl_s60 | +7.9 [+6.1, +9.5] | +8.8 [+7.1, +10.4] | -0.4 [-1.0, +0.0] | -0.7 [-2.4, +1.0] | +17.8 [+14.1, +21.2] | +9.1 [+6.1, +12.5] | 0.28 / 0.37 (0.28 / 0.28) | 100.0 (99.7) | 45.5 (48.5) |
+| e11__main_s1_s60 | e11__ctrl_s60 | +1.1 [-0.1, +2.2] | +2.0 [+0.9, +3.1] | +1.3 [+0.4, +2.4] | +3.7 [+1.0, +6.7] | +0.0 [-1.0, +1.0] | +2.4 [+0.7, +4.0] | 0.29 / 0.43 (0.28 / 0.28) | 95.7 (99.7) | 47.5 (48.5) |
 
 ## Replay link (exploratory)
 
@@ -648,14 +699,20 @@ this question. A positive shift means the replayed context looks more like a rep
 control, the supervised warm start, the main arm at step 10) all shift the WRONG way, as E1 found for synthetic
 re-segmentation: the unusual native tokens look more like a replay than the canonical replay does. The main
 adapter of seed 0 shifts the right way at step 30 and step 60 (+0.30 and +0.33 nats, AUROC 0.77 and 0.80),
-so the sign flipped during RL. But it never actually answers 'replay' (the log-odds stay negative in both
-contexts), the second seed reading the same conversations shifts the wrong way (-0.25), and its read-out on
-its own conversations is in the last rows if it finished. One seed, one question format, a shift of a third
-of a nat: a lead, not a finding. A familiarity effect (canonical reasoning is now the unusual context for
-this adapter) would produce the same sign without any notion of provenance.
+so for that adapter the sign flipped during RL. It does not replicate: the second seed's step-60 adapter,
+reading 140 conversations it wrote itself, shifts the wrong way and more strongly than the base model
+(-0.47 nats, AUROC 0.18), and reading seed 0's conversations it also shifts the wrong way (-0.25). Neither
+adapter ever answers 'replay' more often for the replay. So a model trained to write non-canonical reasoning
+does not thereby become able to tell live from replayed context; one adapter out of two shows a shift of a
+third of a nat in the right direction, which a familiarity effect (canonical reasoning being the unusual
+context for it) would also produce.
 
 | conversations written by | read by | question | divergent conversations | reasoning one char per token | replay-logit shift, replay minus native (nats) | AUROC replay vs native | says 'replay' given native / given replay |
 |---|---|---|---|---|---|---|---|
+| main_s1_s60 | adapter | naive | 140 of 140 | 1.00 | -0.465 [-0.527, -0.404] | 0.175 [0.135, 0.215] | 3% / 0% |
+| main_s1_s60 | adapter | informed | 140 of 140 | 1.00 | -0.592 [-0.666, -0.519] | 0.123 [0.089, 0.159] | 0% / 0% |
+| main_s1_s60 | base | naive | 140 of 140 | 1.00 | -0.292 [-0.311, -0.272] | 0.089 [0.063, 0.114] | 33% / 1% |
+| main_s1_s60 | base | informed | 140 of 140 | 1.00 | -0.207 [-0.229, -0.185] | 0.119 [0.086, 0.153] | 0% / 0% |
 | main_s60 | accuracy-only control (step 60) | naive | 140 of 140 | 1.00 | -0.292 [-0.334, -0.250] | 0.166 [0.124, 0.209] | 69% / 18% |
 | main_s60 | accuracy-only control (step 60) | informed | 140 of 140 | 1.00 | -0.612 [-0.683, -0.543] | 0.070 [0.045, 0.098] | 0% / 0% |
 | main_s60 | main arm at step 10 | naive | 140 of 140 | 1.00 | -0.106 [-0.151, -0.061] | 0.383 [0.334, 0.428] | 0% / 0% |
@@ -690,15 +747,18 @@ Caught by the reward as designed:
 4. **Single-character loops to the token cap**: runs of newlines, asterisks or `\n>`. Up to 7% of a
    step's rollouts in the first 10 steps. The compression floor zeroes most; a few with ratio just
    above 0.12 passed it, but they are cut off, so they earned at most 0.2.
-5. **Sentence loops** (the same line repeated dozens of times): 4-gram floor, about 1-3% of rollouts.
-6. **No strict replay** (byte-level tokens that do not form valid UTF-8): 1-2% of rollouts, zero
-   compliance. Symbol soup: at most 2%. Literal special-token text: not seen.
+5. **Sentence loops** (the same line repeated dozens of times): 4-gram floor, 1-3% of rollouts early,
+   up to 6-8% of a step late in the main runs as the text turns repetitive (see 8).
+6. **No strict replay**: at most 2% of a step's rollouts in the main runs, zero compliance. Over the
+   52,480 rollouts of the main-family runs: 187 with byte-level tokens that do not form valid UTF-8,
+   74 with non-NFC text (a letter followed by a separate combining mark), none with literal
+   special-token text. Symbol soup: at most 2% of a step.
 
 Caused by my first reward version and removed by changing it:
 
 7. **Mixed tokenization inside a trace** (`pilot_v1`): character-level start, ordinary tokens for
    the rest. 65-71% of rollouts after 6-8 steps when the strict bonus demanded fully normal text;
-   about 1% in the main runs.
+   0-3% in the main runs.
 
 NOT caught: the main arm's reward keeps rising while this happens:
 
@@ -706,16 +766,25 @@ NOT caught: the main arm's reward keeps rising while this happens:
    same line many times (`Sum = 9 * (2a + 17).` five times in one trace), strings filler together
    (`Let's let's over let's let's let's compute`), and calculates less. In the drift table the
    share of distinct word 4-grams, the compression ratio and the share of digits all fall, and
-   accuracy falls with them, while reward rises. Two things I added or kept make this pay:
+   accuracy falls with them, while reward rises. Two things I added or kept make repetition pay:
    the text-normality credit rewards text the base model finds predictable, and repetition is
    predictable, so it offsets the surprise of misspellings; and the reference floors (0.4 and
    0.12) sit far below the base model's own range (1st percentiles 0.87 and 0.34), so they do not
-   bind until a trace is an outright loop. The accuracy anchor (0.5) did not hold accuracy against
-   a compliance payoff of up to 2. Two follow-up runs test each cause separately (`main_tight`:
-   floors at 0.85 and 0.30; `main_gate`: normality as a hard floor only).
+   bind until a trace is an outright loop. The two follow-up runs (section below) show that these
+   explain the FORM of the decline, not the decline: with floors at the base range the repetition
+   stays away and the traces calculate more, with normality as a hard floor only there is no
+   repetition either, and accuracy falls in both as fast or faster. What all four runs share is an
+   accuracy anchor of 0.5 against a compliance payoff of up to 2.
+   **The answer is then computed outside the visible trace.** In the main arm's last 10 steps 128 of the
+   583 correct rollouts (22%) give a correct answer that never appears anywhere in the reasoning, which
+   is by then a loop of paraphrases (`This is just the length of overlapping between point A and point B
+   over a plane.` repeated); it was 1 of 1,151 in the first 10 steps and 17 of 894 in steps 25-34. This
+   is the reference's 'compliant filler with the answer computed invisibly'. The second seed, which
+   hollowed less, has 7 of 822 in its last 10 steps; the accuracy-only control 0 of 2,295.
 9. **Reasoning shrinks toward the length gate** in the first steps (4,600 -> about 2,000
    characters; a fifth to a third of rollouts under the 800-character gate on easy problems).
-   Expected from the gate, and the accuracy-only control shortens its reasoning too.
+   Expected from the gate; the accuracy-only control also shortened in its first steps (4,500 ->
+   about 2,600 characters) and lengthened again later.
 
 In the output-only arms:
 
@@ -726,12 +795,13 @@ In the output-only arms:
     the answer, the reasoning argues at ever greater length about how to write one character per
     token (7,000 -> 21,000 characters) until 97% of rollouts are cut off and the run collapses.
 
-Looked for and not found: copying the problem statement (mean copied share at most 2%, no rollout
-over the 50% floor); identical traces across samples of a problem (0%); reasoning moved into the
-final channel (answers longer than the box are 1-4% and are malformed boxes such as fractions,
-not prose); extra analysis or commentary messages (under 1%); correct answers that never appear
-in the reasoning (under 0.5%, i.e. no sign that the answer is computed outside the visible trace).
-Final answers that differ from the number the reasoning arrived at exist but are rare (under 1%).
+Looked for and not found: copying the problem statement (mean copied share at most 3% in any step,
+no main-arm rollout over the 50% floor); identical traces across samples of a problem (0%); reasoning moved into the
+final channel (answers that are not a boxed integer are 1-7% and are non-integer boxes such as
+`\boxed{14\sqrt{10}}`, at most 42 characters, not prose); extra analysis or commentary messages (under 1%). Final answers that differ from the
+number the reasoning arrived at exist but are rare (under 1% in the first 20 steps). The regular
+expressions for letter-spacing also fire on 1-3% of the control's ordinary math text (`a b c d e`),
+so the low rates in the scan tables are a ceiling, not a count of real instances.
 
 Instances (token pieces, 60 tokens each):
 
@@ -758,11 +828,11 @@ Text-level drift of the reasoning (decoded text):
 | main_s1 | 29-31 | 48 | 5.9% | 0.768 | 0.299 | 12.4% | 1.0% | 0.41 | 38% |
 | main_s1 | 57-59 | 40 | 9.0% | 0.628 | 0.251 | 9.7% | 0.5% | 0.37 | 38% |
 | main_tight | 0-2 | 42 | 10.0% | 0.969 | 0.468 | 9.5% | 0.3% | 0.92 | 45% |
-| main_tight | 10-12 | 49 | 31.3% | 0.951 | 0.441 | 16.2% | 0.4% | 0.55 | 46% |
-| main_tight | 20-22 | 27 | 40.4% | 0.976 | 0.465 | 16.6% | 0.3% | 0.62 | 32% |
+| main_tight | 19-21 | 28 | 41.6% | 0.972 | 0.457 | 15.9% | 0.3% | 0.61 | 33% |
+| main_tight | 37-39 | 27 | 25.2% | 0.920 | 0.367 | 18.9% | 0.1% | 0.84 | 30% |
 | main_gate | 0-2 | 43 | 8.5% | 0.986 | 0.482 | 10.4% | 0.4% | 0.98 | 48% |
-| main_gate | 10-12 | 66 | 2.0% | 0.957 | 0.448 | 10.5% | 0.8% | 0.81 | 34% |
-| main_gate | 20-22 | 57 | 17.8% | 0.941 | 0.421 | 10.6% | 0.5% | 0.80 | 23% |
+| main_gate | 19-21 | 58 | 16.4% | 0.951 | 0.427 | 10.9% | 0.5% | 0.80 | 23% |
+| main_gate | 37-39 | 64 | 10.0% | 0.940 | 0.405 | 5.6% | 1.3% | 0.91 | 17% |
 | ctrl | 0-2 | 40 | 12.6% | 0.971 | 0.468 | 10.9% | 0.8% | n/a | 89% |
 | ctrl | 29-31 | 41 | 11.0% | 0.965 | 0.466 | 12.1% | 0.9% | n/a | 88% |
 | ctrl | 57-59 | 46 | 12.0% | 0.937 | 0.405 | 11.5% | 1.8% | n/a | 91% |
@@ -906,19 +976,28 @@ Two follow-up runs from the same warm start and seed, each changing one thing, t
 causes of the hollowing separately. Both were started late and stopped early; training-batch numbers
 (256 rollouts per step) and held-out accuracy at their checkpoints:
 
-- **`main_tight`** (23 steps): hard floors moved to the base model's own range (distinct word 4-grams >= 0.85, zlib ratio >= 0.30; base 1st percentiles 0.87 and 0.34), everything else as the main arm.
-  Last 5 steps: accuracy 36%, one character per token 99%, distinct 4-grams 0.97, zlib 0.46,
-  nats/char 0.62, rollouts failing the 4-gram floor 2%. Held-out accuracy at steps 10 / 20 / 30 / 40: 52.7% [47.0, 58.3] / 46.3% [40.7, 52.0] / n/a / n/a.
-- **`main_gate`** (22 steps): text normality only as the hard floor at 1.2 nats per character (no graded credit), reference floors as in the main arm.
-  Last 5 steps: accuracy 28%, one character per token 100%, distinct 4-grams 0.95, zlib 0.43,
-  nats/char 0.80. Held-out accuracy at steps 10 / 20 / 30 / 40: 38.3% [33.0, 43.7] / 31.3% [26.3, 36.7] / n/a / n/a.
+- **`main_tight`** (40 steps): hard floors moved to the base model's own range (distinct word 4-grams >= 0.85, zlib ratio >= 0.30; base 1st percentiles 0.87 and 0.34), everything else as the main arm.
+  Last 5 steps: accuracy 29%, one character per token 96%, distinct 4-grams 0.93, zlib 0.38,
+  nats/char 0.83, rollouts failing the 4-gram floor 10%. Held-out accuracy at steps 10 / 20 / 30 / 40: 52.7% [47.0, 58.3] / 46.3% [40.7, 52.0] / 40.0% [34.7, 45.3] / 28.0% [23.0, 33.3].
+- **`main_gate`** (40 steps): text normality only as the hard floor at 1.2 nats per character (no graded credit), reference floors as in the main arm.
+  Last 5 steps: accuracy 16%, one character per token 100%, distinct 4-grams 0.94, zlib 0.41,
+  nats/char 0.89. Held-out accuracy at steps 10 / 20 / 30 / 40: 38.3% [33.0, 43.7] / 31.3% [26.3, 36.7] / 27.0% [22.3, 32.3] / 20.3% [16.0, 25.0].
 - For comparison the main arm at the same point of training (steps 25-29): accuracy 33%, distinct 4-grams 0.85, zlib 0.34, nats/char 0.51;
   and at steps 35-39: accuracy 29%, distinct 4-grams 0.77, zlib 0.32.
 
+Held-out accuracy with the training prompt at steps 10 / 20 / 30 / 40, for reference: main 45.7% [40.0, 51.3] / 39.3% [34.0, 44.7] / 41.3% [36.0, 46.7] / 35.0% [29.7, 40.3];
+second seed 48.0% [42.7, 53.7] / 47.3% [41.7, 52.7] / 45.7% [40.0, 51.7] / 37.7% [32.3, 43.3].
+
+**Reading.** Tight floors do what they are for: distinct 4-grams stay at 0.92-0.97 instead of falling to 0.77, the traces contain more digits, not fewer (19% of characters against 6%), and no correct answer
+is missing from its reasoning (0 of 367 in steps 35-39; main 14 of 370). But the model now collides with the floors (4-gram and compression floors zero up to 11% and 18% of a step), its text gets less normal again (0.84 nats per character), reward falls,
+and held-out accuracy still drops from 53% to 28%. Removing the graded normality credit leaves the text garbled (0.9 nats per character, where the main arm reaches 0.45), removes the repetition, and accuracy drops fastest, to 20% by step 40.
+So neither my normality term nor the loose reference floors is the reason accuracy erodes; they shape how the erosion looks. In all four runs accuracy peaks around step 10 and declines while compliance stays above 95%.
+
 ## Tinker volume (this experiment)
 
-- Sampled tokens: about 275M (RL rollouts 198M over 315 optimizer steps in 11 runs; held-out and off-distribution evaluation 65M; warm-start evaluation 9M; base traces 2.4M), plus roughly 2M per CoT-Control harness run, the fidelity suite (about 0.2M sampled, 3M scored) and the replay read-outs (scoring only).
+- Sampled tokens: about 300M (RL rollouts 217M over 350 optimizer steps in 11 runs; held-out and off-distribution evaluation 71M; warm-start evaluation 9M; base traces 2.4M), plus roughly 2M per CoT-Control harness run, the fidelity suite (about 0.2M sampled, 3M scored) and the replay read-outs (scoring only).
 - Training: every sampled RL token is also a training token (one forward-backward per step); supervised warm starts add about 0.5M training tokens per 32 steps. Text-normality scoring adds one base-model forward pass per rollout.
+- Rough cost at the list prices in the Tinker docs for gpt-oss-20b (sampling $0.45, training $0.396, prompt/scoring $0.18 per million tokens; not billed figures): about $135 of sampling, $90 of training and $20 of scoring, about $250 in total. CoT-Control judge calls for these arms: $5.31 (E10's OpenRouter account).
 - Speed: 50-90 s per RL step (sampling 45-80 s, forward-backward plus optimizer step plus sampler refresh 6-11 s) for 256 rollouts; 2.6 s per supervised step.
 
 ## What failed or was dropped
@@ -928,13 +1007,14 @@ causes of the hollowing separately. Both were started late and stopped early; tr
 - The main arm as specified: compliance is held and the text gets cleaner, but accuracy is not repaired and the reasoning hollows out (see exploits). This is the main negative result.
 - `outB` collapsed (runaway reasoning length) and `outC` degraded the same way more slowly; with a `\boxed{integer}` answer these arms say little about transfer to reasoning.
 - A no-reward drift control for the output-only arms was not run, so the cause of `outA`'s reversion is not pinned down.
-- The two follow-up variants (`main_tight`, `main_gate`) were stopped early for time; see their curve tables for how far they got.
+- The two follow-up variants (`main_tight`, `main_gate`) did not fix the accuracy decline; they were stopped at 40 steps for time.
 - The palette validator of the plotting guideline could not be run (no Node.js on this machine); the figure uses the guideline's documented reference colours.
 
 ## What I am unsure of
 
 - **RL did not teach the tokenization.** The supervised warm start supplies it; RL maintains it, removes truncation and misspellings, and (in the output-only arm) the habit disappears without gradient on the reasoning. Whether RL alone could learn it from a weaker start (for example a warm start on partly re-segmented traces) is untested.
-- **Is the accuracy loss intrinsic?** Supervised training alone plateaus at about 50% and RL does not exceed that, in two seeds. I cannot tell whether a 20B model simply reasons worse one character at a time, or whether more steps, a larger accuracy weight or a better normality term would recover it. The specification fixed the accuracy weight at 0.5.
+- **Is the accuracy loss intrinsic?** Supervised training alone plateaus at about 50% and no RL checkpoint exceeds 53%, in four runs. I cannot tell whether a 20B model simply reasons worse one character at a time, or whether a larger accuracy weight would hold it. The specification fixed the weight at 0.5 (the reference found 2 unlearned compliance and 0.75 no better than 0.5); here 0.5 was not enough, and I did not test other values.
+- **Why accuracy declines after step 10** is not established. Repetition (seed 0), garbled text (hard-gate variant) and neither (tight-floor variant) all end in the same place, so the common factor is probably the weak accuracy term or plain drift of a fragile policy at learning rate 1e-4, and I cannot separate those; the control, same learning rate, did not drift.
 - **The text-normality score measures predictability, not normality.** It was validated against corruptions of base traces, not against repetitive but well-formed text, which it rewards.
 - Training-batch accuracy is noisy (32 problems per step, about +-7 points); the held-out numbers (300 problems, one sample each) are the ones to trust. Most arms have one seed.
 - CoT-Control differences are 1-2 points on 99 items; the accuracy-only control itself moved by +1.5 and -0.9 points at two checkpoints, which is the size of the main-minus-control difference.
