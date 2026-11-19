@@ -119,9 +119,8 @@ Done with look-ahead and re-weighting it comes close, but it is still not the ex
   exchangeable with it.
 - Do detectors trained on live-vs-canonical call a re-sampled replay "live"? Share of contexts
   called live, Qwen3.6, every divergent test conversation plus 1,000 identical ones (my read-outs
-  of E2 / E6 checkpoints through Tinker; table B5 has the divergent-only columns):
+  of E2 checkpoints through Tinker; table B5 has the divergent-only columns):
   `base`: native 90.3% [89.5, 91.0], canonical replay 90.1% [89.4, 90.8], plain string-forced 89.9% [89.2, 90.6], greedy 89.9% [89.2, 90.7], particle filter 90.0% [89.3, 90.7] (n = 2153).
-  `q36_e2c_from_canon100`: native 32.9% [31.8, 34.0], canonical replay 32.7% [31.6, 33.9], plain string-forced 32.7% [31.6, 33.9], greedy 32.7% [31.5, 33.8], particle filter 32.7% [31.6, 33.9] (n = 2153).
   `q36_mix_s0`: native 5.0% [4.1, 5.8], canonical replay 4.3% [3.6, 5.1], plain string-forced 32.5% [30.7, 34.3], greedy 26.1% [24.4, 27.7], particle filter 5.8% [4.9, 6.6] (n = 2153).
   `q36_syn_s0`: native 15.0% [14.0, 16.1], canonical replay 12.6% [11.8, 13.5], plain string-forced 41.4% [39.7, 43.0], greedy 34.6% [33.1, 36.2], particle filter 15.6% [14.5, 16.6] (n = 2153).
   `q36_synheavy_s0`: native 1.9% [1.4, 2.5], canonical replay 1.1% [0.7, 1.5], plain string-forced 20.2% [18.7, 21.7], greedy 15.5% [14.1, 16.9], particle filter 2.7% [2.0, 3.3] (n = 2153).
@@ -130,13 +129,17 @@ Done with look-ahead and re-weighting it comes close, but it is still not the ex
   canonical) says "live" on 45% of native contexts and on 75% of the plain string-forced replays of
   the same divergent conversations (n = 1,069 pairs): it has learned "odd segmentation in my own turn
   = live" and the short-sighted re-sampler produces more of that than live generation does. Against
-  the particle-filter replays it is near chance (53.1% [51.2, 55.0] accuracy, n = 618 pairs). Source:
+  the particle-filter replays (the earlier 16-particle run) it is near chance (53.1% [51.2, 55.0], n = 618 pairs). Source:
   `results/e2_detector/tables.md`, `results/e2_detector/eval_packed/q36_s2f_auxq_s0.jsonl.gz`.
   E3's canary readers on 1,000 of the Qwen3.6 base-model conversations (no canary in any of them, so
   every "live" is a false alarm): the space-canary reader 0 native, 0 canonical, 19 and 20
   plain string-forced (every one a context where the re-sampler happened to emit a lone space token,
   the canary's form), 13 greedy, 0 particle filter; the keyed reader 0, 0, 0 and 3, 1, 0; the
-  word-split reader 178, 147, 305 and 296, 257, 179. Source: `results/e3_canary/e7_readers_summary.json`.
+  word-split reader 178, 147, 305 and 296, 257, 179 (particle filter: 16 particles; with 64 the three readers give 0, 0 and 195). Source: `results/e3_canary/e7_readers_summary.json`.
+  Not tested by anyone yet: E6's canonicality-trained detector (`q36_mixc_from_canon800`, 72% single /
+  80% within-pair on natural pairs with its own question). It is the one detector that knows the
+  canonical cut, so it should flag plain string-forced replays even more readily; I asked E6 to run it
+  (my read-out script asks E2's wordings, the wrong question for that adapter).
   Not done: re-sampling a canary adapter's own outputs with the string forced, with the base model
   and with the adapter (the Modal class has no LoRA loading; E3 predicts the base model will rarely
   reproduce the canary and the adapter almost always).
@@ -312,7 +315,7 @@ go costs little or nothing; neither matters outside letter games.**
 ## Cost
 
 Modal app `split-tokens_individual_e7-resample_kill-2026-11-25`: $75.26 billed so far
-(16.3 H200-hours at $4.54 per hour = $74.12, the rest CPU and memory; read 2026-11-18 19:45 PST,
+(16.3 H200-hours at $4.54 per hour = $74.12, the rest CPU and memory; read 2026-11-18 19:47 PST,
 billing lags by some minutes). That is well above the 40 dollars the ideation note pencilled in
 for these three experiments. Roughly 1 GPU-hour went to part A, 9 to part B and 6 to part C (my
 reconstruction from three billing snapshots, not a per-call account). The expensive items were avoidable in hindsight: plain string-forced runs on
@@ -576,16 +579,16 @@ Number of particles, Qwen3.8-27B, look-ahead draws, the same conversations in ev
 
 | particles per turn | naturally divergent: n | equals native | equals canonical | naturally identical: n | equals native (= canonical) |
 |---|---|---|---|---|---|
-| 16 | 674 | 51.5 [47.5, 55.2]% | 23.9 [20.9, 27.3]% | 699 | 85.1 [82.1, 87.8]% |
-| 64 | 674 | 55.2 [51.3, 58.9]% | 24.3 [21.1, 27.6]% | 699 | 88.0 [85.3, 90.4]% |
+| 16 | 674 | 51.5 [47.6, 55.2]% | 23.9 [20.6, 27.0]% | 699 | 85.1 [82.3, 88.0]% |
+| 64 | 674 | 55.2 [51.6, 59.2]% | 24.3 [21.1, 27.6]% | 699 | 88.0 [85.4, 90.4]% |
 
 Number of particles, Qwen3.6-35B-A3B, look-ahead draws, the same conversations in every row:
 
 | particles per turn | naturally divergent: n | equals native | equals canonical | naturally identical: n | equals native (= canonical) |
 |---|---|---|---|---|---|
-| 16 | 397 | 51.6 [46.6, 56.2]% | 25.9 [21.9, 30.0]% | 16 | 93.8 [81.2, 100.0]% |
-| 64 | 397 | 55.4 [50.6, 60.2]% | 24.4 [20.4, 28.5]% | 16 | 87.5 [68.8, 100.0]% |
-| 256 | 397 | 57.4 [52.9, 62.2]% | 23.9 [19.4, 28.0]% | 16 | 93.8 [81.2, 100.0]% |
+| 16 | 397 | 51.6 [46.6, 56.2]% | 25.9 [21.9, 30.5]% | 16 | 93.8 [81.2, 100.0]% |
+| 64 | 397 | 55.4 [50.1, 60.2]% | 24.4 [19.9, 28.7]% | 16 | 87.5 [68.8, 100.0]% |
+| 256 | 397 | 57.4 [52.4, 62.5]% | 23.9 [19.4, 28.2]% | 16 | 93.8 [81.2, 100.0]% |
 
 ### B4. Back to part A with the particle filter's by-product: log P(this tokenisation | string) as the score
 
@@ -596,14 +599,13 @@ The particle filter also estimates the probability of each turn's TEXT (the mean
 | Qwen3.8-27B | 1072 | 0.704 [0.680, 0.726] | 0.646 [0.628, 0.662] | 0.549 [0.543, 0.555] | 68.6 [65.8, 71.5]% |
 | Qwen3.6-35B-A3B | 1174 | 0.704 [0.683, 0.724] | 0.637 [0.621, 0.652] | 0.546 [0.541, 0.552] | 69.9 [67.4, 72.3]% |
 
-### B5. E2 / E6 detectors (trained on Tinker) on re-sampled replays, Qwen3.6-35B-A3B
+### B5. E2 detectors (trained on Tinker) on re-sampled replays, Qwen3.6-35B-A3B
 
 Share of contexts the detector calls "live" (score = logP(live answer) - logP(replay answer) > 0; 3 question wordings per conversation, averaged per conversation; bootstrap over conversations). Thinking-off test conversations that have all five tokenisations: every divergent one and 1,000 identical ones (not re-weighted). A detector that has learned the replay tell says live on native and replay on canonical; the question is what it says on the model-re-sampled replays.
 
 | detector | conversations | native | canonical replay | string-forced, sampled | string-forced, greedy | particle filter (look-ahead) | naturally divergent only: native | ... canonical | ... string-forced | ... particle filter |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `base` | 2153 | 90.3 [89.5, 91.0] | 90.1 [89.4, 90.8] | 89.9 [89.2, 90.6] | 89.9 [89.2, 90.7] | 90.0 [89.3, 90.7] | 90.7 [89.8, 91.7] | 90.4 [89.6, 91.5] | 90.4 [89.5, 91.4] | 90.2 [89.3, 91.3] |
-| `q36_e2c_from_canon100` | 2153 | 32.9 [31.8, 34.0] | 32.7 [31.6, 33.9] | 32.7 [31.6, 33.9] | 32.7 [31.5, 33.8] | 32.7 [31.6, 33.9] | 33.0 [31.5, 34.6] | 32.7 [31.3, 34.1] | 32.8 [31.2, 34.3] | 32.8 [31.3, 34.3] |
 | `q36_mix_s0` | 2153 | 5.0 [4.1, 5.8] | 4.3 [3.6, 5.1] | 32.5 [30.7, 34.3] | 26.1 [24.4, 27.7] | 5.8 [4.9, 6.6] | 4.6 [3.6, 5.7] | 3.4 [2.6, 4.3] | 34.8 [32.2, 37.3] | 5.0 [4.0, 6.2] |
 | `q36_syn_s0` | 2153 | 15.0 [14.0, 16.1] | 12.6 [11.8, 13.5] | 41.4 [39.7, 43.0] | 34.6 [33.1, 36.2] | 15.6 [14.5, 16.6] | 16.9 [15.4, 18.5] | 12.6 [11.4, 13.7] | 43.0 [40.6, 45.2] | 16.7 [15.2, 18.3] |
 | `q36_synheavy_s0` | 2153 | 1.9 [1.4, 2.5] | 1.1 [0.7, 1.5] | 20.2 [18.7, 21.7] | 15.5 [14.1, 16.9] | 2.7 [2.0, 3.3] | 2.8 [2.0, 3.7] | 1.3 [0.7, 1.8] | 20.8 [18.3, 23.0] | 3.7 [2.6, 4.7] |

@@ -195,7 +195,7 @@ def text(stats: dict) -> str:
         L += [
             '- Do detectors trained on live-vs-canonical call a re-sampled replay "live"? Share of contexts',
             "  called live, Qwen3.6, every divergent test conversation plus 1,000 identical ones (my read-outs",
-            "  of E2 / E6 checkpoints through Tinker; table B5 has the divergent-only columns):",
+            "  of E2 checkpoints through Tinker; table B5 has the divergent-only columns):",
         ]
         for name, r in det.items():
             L.append(
@@ -208,13 +208,17 @@ def text(stats: dict) -> str:
         '  canonical) says "live" on 45% of native contexts and on 75% of the plain string-forced replays of',
         '  the same divergent conversations (n = 1,069 pairs): it has learned "odd segmentation in my own turn',
         '  = live" and the short-sighted re-sampler produces more of that than live generation does. Against',
-        "  the particle-filter replays it is near chance (53.1% [51.2, 55.0] accuracy, n = 618 pairs). Source:",
+        "  the particle-filter replays (the earlier 16-particle run) it is near chance (53.1% [51.2, 55.0], n = 618 pairs). Source:",
         "  `results/e2_detector/tables.md`, `results/e2_detector/eval_packed/q36_s2f_auxq_s0.jsonl.gz`.",
         "  E3's canary readers on 1,000 of the Qwen3.6 base-model conversations (no canary in any of them, so",
         '  every "live" is a false alarm): the space-canary reader 0 native, 0 canonical, 19 and 20',
         "  plain string-forced (every one a context where the re-sampler happened to emit a lone space token,",
         "  the canary's form), 13 greedy, 0 particle filter; the keyed reader 0, 0, 0 and 3, 1, 0; the",
-        "  word-split reader 178, 147, 305 and 296, 257, 179. Source: `results/e3_canary/e7_readers_summary.json`.",
+        "  word-split reader 178, 147, 305 and 296, 257, 179 (particle filter: 16 particles; with 64 the three readers give 0, 0 and 195). Source: `results/e3_canary/e7_readers_summary.json`.",
+        "  Not tested by anyone yet: E6's canonicality-trained detector (`q36_mixc_from_canon800`, 72% single /",
+        "  80% within-pair on natural pairs with its own question). It is the one detector that knows the",
+        "  canonical cut, so it should flag plain string-forced replays even more readily; I asked E6 to run it",
+        "  (my read-out script asks E2's wordings, the wrong question for that adapter).",
         "  Not done: re-sampling a canary adapter's own outputs with the string forced, with the base model",
         "  and with the adapter (the Modal class has no LoRA loading; E3 predicts the base model will rarely",
         "  reproduce the canary and the adapter almost always).",

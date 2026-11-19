@@ -397,7 +397,7 @@ def part_d(stats: dict) -> list[str]:
         return []
     D = stats["D"] = {}
     kinds = ("native", "replay", "rs0", "greedy", "pf")
-    md = ["", "### B5. E2 / E6 detectors (trained on Tinker) on re-sampled replays, Qwen3.6-35B-A3B", "",
+    md = ["", "### B5. E2 detectors (trained on Tinker) on re-sampled replays, Qwen3.6-35B-A3B", "",
           "Share of contexts the detector calls \"live\" (score = logP(live answer) - logP(replay answer) > 0; 3 question wordings per conversation, averaged per conversation; bootstrap over conversations). Thinking-off test conversations that have all five tokenisations: every divergent one and 1,000 identical ones (not re-weighted). A detector that has learned the replay tell says live on native and replay on canonical; the question is what it says on the model-re-sampled replays.", "",
           "| detector | conversations | native | canonical replay | string-forced, sampled | string-forced, greedy | particle filter (look-ahead) | naturally divergent only: native | ... canonical | ... string-forced | ... particle filter |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]  # fmt: skip

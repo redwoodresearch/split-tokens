@@ -234,16 +234,16 @@ Number of particles, Qwen3.8-27B, look-ahead draws, the same conversations in ev
 
 | particles per turn | naturally divergent: n | equals native | equals canonical | naturally identical: n | equals native (= canonical) |
 |---|---|---|---|---|---|
-| 16 | 674 | 51.5 [47.5, 55.2]% | 23.9 [20.9, 27.3]% | 699 | 85.1 [82.1, 87.8]% |
-| 64 | 674 | 55.2 [51.3, 58.9]% | 24.3 [21.1, 27.6]% | 699 | 88.0 [85.3, 90.4]% |
+| 16 | 674 | 51.5 [47.6, 55.2]% | 23.9 [20.6, 27.0]% | 699 | 85.1 [82.3, 88.0]% |
+| 64 | 674 | 55.2 [51.6, 59.2]% | 24.3 [21.1, 27.6]% | 699 | 88.0 [85.4, 90.4]% |
 
 Number of particles, Qwen3.6-35B-A3B, look-ahead draws, the same conversations in every row:
 
 | particles per turn | naturally divergent: n | equals native | equals canonical | naturally identical: n | equals native (= canonical) |
 |---|---|---|---|---|---|
-| 16 | 397 | 51.6 [46.6, 56.2]% | 25.9 [21.9, 30.0]% | 16 | 93.8 [81.2, 100.0]% |
-| 64 | 397 | 55.4 [50.6, 60.2]% | 24.4 [20.4, 28.5]% | 16 | 87.5 [68.8, 100.0]% |
-| 256 | 397 | 57.4 [52.9, 62.2]% | 23.9 [19.4, 28.0]% | 16 | 93.8 [81.2, 100.0]% |
+| 16 | 397 | 51.6 [46.6, 56.2]% | 25.9 [21.9, 30.5]% | 16 | 93.8 [81.2, 100.0]% |
+| 64 | 397 | 55.4 [50.1, 60.2]% | 24.4 [19.9, 28.7]% | 16 | 87.5 [68.8, 100.0]% |
+| 256 | 397 | 57.4 [52.4, 62.5]% | 23.9 [19.4, 28.2]% | 16 | 93.8 [81.2, 100.0]% |
 
 ### B4. Back to part A with the particle filter's by-product: log P(this tokenisation | string) as the score
 
@@ -254,14 +254,13 @@ The particle filter also estimates the probability of each turn's TEXT (the mean
 | Qwen3.8-27B | 1072 | 0.704 [0.680, 0.726] | 0.646 [0.628, 0.662] | 0.549 [0.543, 0.555] | 68.6 [65.8, 71.5]% |
 | Qwen3.6-35B-A3B | 1174 | 0.704 [0.683, 0.724] | 0.637 [0.621, 0.652] | 0.546 [0.541, 0.552] | 69.9 [67.4, 72.3]% |
 
-### B5. E2 / E6 detectors (trained on Tinker) on re-sampled replays, Qwen3.6-35B-A3B
+### B5. E2 detectors (trained on Tinker) on re-sampled replays, Qwen3.6-35B-A3B
 
 Share of contexts the detector calls "live" (score = logP(live answer) - logP(replay answer) > 0; 3 question wordings per conversation, averaged per conversation; bootstrap over conversations). Thinking-off test conversations that have all five tokenisations: every divergent one and 1,000 identical ones (not re-weighted). A detector that has learned the replay tell says live on native and replay on canonical; the question is what it says on the model-re-sampled replays.
 
 | detector | conversations | native | canonical replay | string-forced, sampled | string-forced, greedy | particle filter (look-ahead) | naturally divergent only: native | ... canonical | ... string-forced | ... particle filter |
 |---|---|---|---|---|---|---|---|---|---|---|
 | `base` | 2153 | 90.3 [89.5, 91.0] | 90.1 [89.4, 90.8] | 89.9 [89.2, 90.6] | 89.9 [89.2, 90.7] | 90.0 [89.3, 90.7] | 90.7 [89.8, 91.7] | 90.4 [89.6, 91.5] | 90.4 [89.5, 91.4] | 90.2 [89.3, 91.3] |
-| `q36_e2c_from_canon100` | 2153 | 32.9 [31.8, 34.0] | 32.7 [31.6, 33.9] | 32.7 [31.6, 33.9] | 32.7 [31.5, 33.8] | 32.7 [31.6, 33.9] | 33.0 [31.5, 34.6] | 32.7 [31.3, 34.1] | 32.8 [31.2, 34.3] | 32.8 [31.3, 34.3] |
 | `q36_mix_s0` | 2153 | 5.0 [4.1, 5.8] | 4.3 [3.6, 5.1] | 32.5 [30.7, 34.3] | 26.1 [24.4, 27.7] | 5.8 [4.9, 6.6] | 4.6 [3.6, 5.7] | 3.4 [2.6, 4.3] | 34.8 [32.2, 37.3] | 5.0 [4.0, 6.2] |
 | `q36_syn_s0` | 2153 | 15.0 [14.0, 16.1] | 12.6 [11.8, 13.5] | 41.4 [39.7, 43.0] | 34.6 [33.1, 36.2] | 15.6 [14.5, 16.6] | 16.9 [15.4, 18.5] | 12.6 [11.4, 13.7] | 43.0 [40.6, 45.2] | 16.7 [15.2, 18.3] |
 | `q36_synheavy_s0` | 2153 | 1.9 [1.4, 2.5] | 1.1 [0.7, 1.5] | 20.2 [18.7, 21.7] | 15.5 [14.1, 16.9] | 2.7 [2.0, 3.3] | 2.8 [2.0, 3.7] | 1.3 [0.7, 1.8] | 20.8 [18.3, 23.0] | 3.7 [2.6, 4.7] |
