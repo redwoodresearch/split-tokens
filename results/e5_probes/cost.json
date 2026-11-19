@@ -1,0 +1,35 @@
+{
+ "app": "split-tokens_individual_e5-probes_kill-2026-11-25",
+ "app_ids": [
+  "ap-O6bKH99k2nY7uoDEwJeWoI",
+  "ap-dFc6ZbirKHBgOA3snYuzpI"
+ ],
+ "as_of": "2026-11-18 18:33 PST",
+ "rates_per_hour": {
+  "H200": 4.54,
+  "A10G": 1.1,
+  "H100": 3.95,
+  "L4": 0.8
+ },
+ "gpu": {
+  "H200": {
+   "cost": 10.2,
+   "hours": 2.25
+  },
+  "A10G": {
+   "cost": 5.37,
+   "hours": 4.88
+  },
+  "L4": {
+   "cost": 0.19,
+   "hours": 0.24
+  },
+  "H100": {
+   "cost": 0.17,
+   "hours": 0.04
+  }
+ },
+ "cpu_memory": 4.13,
+ "other": 0.03,
+ "total": 20.09
+}

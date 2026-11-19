@@ -1,0 +1,7 @@
+# full per-layer analysis outputs (compact copies: scores_*.npz, weights_*.npz, margins_*.npz)
+analysis_*/
+margins_*/
+*.csv
+*_smoke*
+scores_*_f32.npz
+weights_*_f32.npz

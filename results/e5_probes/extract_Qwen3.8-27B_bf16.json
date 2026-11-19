@@ -1,0 +1,650 @@
+{
+ "header": {
+  "model": "Qwen/Qwen3.8-27B",
+  "question": "replay_yn",
+  "cand_ids": [
+   9175,
+   2665
+  ],
+  "cand": [
+   "Yes (replay)",
+   "No (live)"
+  ],
+  "positions": [
+   "nk0",
+   "nk1",
+   "nk2",
+   "nk4",
+   "nk8",
+   "nk16",
+   "nk32",
+   "nk64",
+   "nk128",
+   "pk0",
+   "pk1",
+   "pk2",
+   "pk4",
+   "pk8",
+   "pk16",
+   "pk32",
+   "pk64",
+   "pk128",
+   "eot",
+   "u1",
+   "a1",
+   "a1g",
+   "u2",
+   "a2",
+   "a2g",
+   "q_start",
+   "q_last",
+   "q_eot",
+   "g_nl1",
+   "g_start",
+   "g_asst",
+   "g_nl2",
+   "g_think",
+   "g_nl3",
+   "g_think_end",
+   "final"
+  ],
+  "ks": [
+   0,
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64,
+   128
+  ],
+  "variants": [
+   "native",
+   "replay",
+   "placebo",
+   "split",
+   "char",
+   "rerun"
+  ],
+  "layers": [
+   0,
+   8,
+   16,
+   24,
+   32,
+   40,
+   48,
+   56,
+   64
+  ]
+ },
+ "0": {
+  "shard": 0,
+  "n": 48,
+  "seconds": 15.750624418258667,
+  "tokens": 45387,
+  "fp16_lossy_elements": 24503,
+  "max_abs_activation": 386.0
+ },
+ "1": {
+  "shard": 1,
+  "n": 48,
+  "seconds": 16.00284457206726,
+  "tokens": 44594,
+  "fp16_lossy_elements": 24120,
+  "max_abs_activation": 346.0
+ },
+ "2": {
+  "shard": 2,
+  "n": 48,
+  "seconds": 16.930527210235596,
+  "tokens": 43948,
+  "fp16_lossy_elements": 24096,
+  "max_abs_activation": 392.0
+ },
+ "3": {
+  "shard": 3,
+  "n": 48,
+  "seconds": 20.359169721603394,
+  "tokens": 46091,
+  "fp16_lossy_elements": 25311,
+  "max_abs_activation": 358.0
+ },
+ "4": {
+  "shard": 4,
+  "n": 48,
+  "seconds": 15.391576528549194,
+  "tokens": 45134,
+  "fp16_lossy_elements": 25297,
+  "max_abs_activation": 368.0
+ },
+ "5": {
+  "shard": 5,
+  "n": 48,
+  "seconds": 18.344234943389893,
+  "tokens": 44754,
+  "fp16_lossy_elements": 24660,
+  "max_abs_activation": 356.0
+ },
+ "6": {
+  "shard": 6,
+  "n": 48,
+  "seconds": 15.707186460494995,
+  "tokens": 45431,
+  "fp16_lossy_elements": 25853,
+  "max_abs_activation": 492.0
+ },
+ "7": {
+  "shard": 7,
+  "n": 48,
+  "seconds": 22.305376529693604,
+  "tokens": 44302,
+  "fp16_lossy_elements": 24365,
+  "max_abs_activation": 330.0
+ },
+ "8": {
+  "shard": 8,
+  "n": 48,
+  "seconds": 16.921816110610962,
+  "tokens": 46109,
+  "fp16_lossy_elements": 25667,
+  "max_abs_activation": 470.0
+ },
+ "9": {
+  "shard": 9,
+  "n": 48,
+  "seconds": 20.322820901870728,
+  "tokens": 47217,
+  "fp16_lossy_elements": 24483,
+  "max_abs_activation": 342.0
+ },
+ "10": {
+  "shard": 10,
+  "n": 48,
+  "seconds": 17.06540298461914,
+  "tokens": 57829,
+  "fp16_lossy_elements": 26129,
+  "max_abs_activation": 428.0
+ },
+ "11": {
+  "shard": 11,
+  "n": 48,
+  "seconds": 17.81058955192566,
+  "tokens": 57426,
+  "fp16_lossy_elements": 26761,
+  "max_abs_activation": 448.0
+ },
+ "12": {
+  "shard": 12,
+  "n": 48,
+  "seconds": 22.540716886520386,
+  "tokens": 58355,
+  "fp16_lossy_elements": 25481,
+  "max_abs_activation": 490.0
+ },
+ "13": {
+  "shard": 13,
+  "n": 48,
+  "seconds": 17.794897317886353,
+  "tokens": 56634,
+  "fp16_lossy_elements": 25627,
+  "max_abs_activation": 320.0
+ },
+ "14": {
+  "shard": 14,
+  "n": 48,
+  "seconds": 17.253992557525635,
+  "tokens": 57207,
+  "fp16_lossy_elements": 26734,
+  "max_abs_activation": 466.0
+ },
+ "15": {
+  "shard": 15,
+  "n": 48,
+  "seconds": 17.16991114616394,
+  "tokens": 58056,
+  "fp16_lossy_elements": 25599,
+  "max_abs_activation": 446.0
+ },
+ "16": {
+  "shard": 16,
+  "n": 48,
+  "seconds": 16.395076990127563,
+  "tokens": 56761,
+  "fp16_lossy_elements": 26459,
+  "max_abs_activation": 502.0
+ },
+ "17": {
+  "shard": 17,
+  "n": 48,
+  "seconds": 19.725529670715332,
+  "tokens": 58307,
+  "fp16_lossy_elements": 26932,
+  "max_abs_activation": 378.0
+ },
+ "18": {
+  "shard": 18,
+  "n": 48,
+  "seconds": 17.339192867279053,
+  "tokens": 55984,
+  "fp16_lossy_elements": 25825,
+  "max_abs_activation": 396.0
+ },
+ "19": {
+  "shard": 19,
+  "n": 48,
+  "seconds": 18.714995861053467,
+  "tokens": 58995,
+  "fp16_lossy_elements": 25889,
+  "max_abs_activation": 390.0
+ },
+ "20": {
+  "shard": 20,
+  "n": 48,
+  "seconds": 20.415618419647217,
+  "tokens": 56937,
+  "fp16_lossy_elements": 25984,
+  "max_abs_activation": 448.0
+ },
+ "21": {
+  "shard": 21,
+  "n": 48,
+  "seconds": 27.32455325126648,
+  "tokens": 67512,
+  "fp16_lossy_elements": 27511,
+  "max_abs_activation": 388.0
+ },
+ "22": {
+  "shard": 22,
+  "n": 48,
+  "seconds": 20.479132413864136,
+  "tokens": 69840,
+  "fp16_lossy_elements": 26168,
+  "max_abs_activation": 412.0
+ },
+ "23": {
+  "shard": 23,
+  "n": 48,
+  "seconds": 20.773261070251465,
+  "tokens": 70623,
+  "fp16_lossy_elements": 28645,
+  "max_abs_activation": 476.0
+ },
+ "24": {
+  "shard": 24,
+  "n": 48,
+  "seconds": 22.838615894317627,
+  "tokens": 70316,
+  "fp16_lossy_elements": 26952,
+  "max_abs_activation": 354.0
+ },
+ "25": {
+  "shard": 25,
+  "n": 48,
+  "seconds": 20.633594751358032,
+  "tokens": 67354,
+  "fp16_lossy_elements": 26515,
+  "max_abs_activation": 402.0
+ },
+ "26": {
+  "shard": 26,
+  "n": 48,
+  "seconds": 25.80922818183899,
+  "tokens": 70583,
+  "fp16_lossy_elements": 25777,
+  "max_abs_activation": 404.0
+ },
+ "27": {
+  "shard": 27,
+  "n": 48,
+  "seconds": 24.471126556396484,
+  "tokens": 72476,
+  "fp16_lossy_elements": 27875,
+  "max_abs_activation": 536.0
+ },
+ "28": {
+  "shard": 28,
+  "n": 48,
+  "seconds": 23.734694719314575,
+  "tokens": 70867,
+  "fp16_lossy_elements": 26928,
+  "max_abs_activation": 418.0
+ },
+ "29": {
+  "shard": 29,
+  "n": 48,
+  "seconds": 19.15682864189148,
+  "tokens": 71223,
+  "fp16_lossy_elements": 27444,
+  "max_abs_activation": 408.0
+ },
+ "30": {
+  "shard": 30,
+  "n": 48,
+  "seconds": 23.2436945438385,
+  "tokens": 70076,
+  "fp16_lossy_elements": 27307,
+  "max_abs_activation": 496.0
+ },
+ "31": {
+  "shard": 31,
+  "n": 48,
+  "seconds": 21.811957120895386,
+  "tokens": 70548,
+  "fp16_lossy_elements": 26340,
+  "max_abs_activation": 418.0
+ },
+ "32": {
+  "shard": 32,
+  "n": 48,
+  "seconds": 22.405336380004883,
+  "tokens": 69510,
+  "fp16_lossy_elements": 27310,
+  "max_abs_activation": 434.0
+ },
+ "33": {
+  "shard": 33,
+  "n": 48,
+  "seconds": 31.842279195785522,
+  "tokens": 69045,
+  "fp16_lossy_elements": 27303,
+  "max_abs_activation": 482.0
+ },
+ "34": {
+  "shard": 34,
+  "n": 48,
+  "seconds": 23.06312346458435,
+  "tokens": 74429,
+  "fp16_lossy_elements": 27851,
+  "max_abs_activation": 490.0
+ },
+ "35": {
+  "shard": 35,
+  "n": 48,
+  "seconds": 21.98284649848938,
+  "tokens": 85492,
+  "fp16_lossy_elements": 27779,
+  "max_abs_activation": 458.0
+ },
+ "36": {
+  "shard": 36,
+  "n": 48,
+  "seconds": 23.812645435333252,
+  "tokens": 83929,
+  "fp16_lossy_elements": 26791,
+  "max_abs_activation": 344.0
+ },
+ "37": {
+  "shard": 37,
+  "n": 48,
+  "seconds": 23.134397983551025,
+  "tokens": 82285,
+  "fp16_lossy_elements": 27895,
+  "max_abs_activation": 392.0
+ },
+ "38": {
+  "shard": 38,
+  "n": 48,
+  "seconds": 26.568430185317993,
+  "tokens": 82282,
+  "fp16_lossy_elements": 27282,
+  "max_abs_activation": 358.0
+ },
+ "39": {
+  "shard": 39,
+  "n": 48,
+  "seconds": 20.89881181716919,
+  "tokens": 81204,
+  "fp16_lossy_elements": 26601,
+  "max_abs_activation": 372.0
+ },
+ "40": {
+  "shard": 40,
+  "n": 48,
+  "seconds": 23.093822717666626,
+  "tokens": 84094,
+  "fp16_lossy_elements": 25885,
+  "max_abs_activation": 372.0
+ },
+ "41": {
+  "shard": 41,
+  "n": 48,
+  "seconds": 20.817638635635376,
+  "tokens": 81222,
+  "fp16_lossy_elements": 28168,
+  "max_abs_activation": 388.0
+ },
+ "42": {
+  "shard": 42,
+  "n": 48,
+  "seconds": 23.09675407409668,
+  "tokens": 83556,
+  "fp16_lossy_elements": 27417,
+  "max_abs_activation": 346.0
+ },
+ "43": {
+  "shard": 43,
+  "n": 48,
+  "seconds": 21.827379941940308,
+  "tokens": 86791,
+  "fp16_lossy_elements": 28467,
+  "max_abs_activation": 468.0
+ },
+ "44": {
+  "shard": 44,
+  "n": 48,
+  "seconds": 22.163077354431152,
+  "tokens": 83078,
+  "fp16_lossy_elements": 28192,
+  "max_abs_activation": 374.0
+ },
+ "45": {
+  "shard": 45,
+  "n": 48,
+  "seconds": 20.88944435119629,
+  "tokens": 81201,
+  "fp16_lossy_elements": 27412,
+  "max_abs_activation": 346.0
+ },
+ "46": {
+  "shard": 46,
+  "n": 48,
+  "seconds": 27.82362413406372,
+  "tokens": 82455,
+  "fp16_lossy_elements": 27848,
+  "max_abs_activation": 416.0
+ },
+ "47": {
+  "shard": 47,
+  "n": 48,
+  "seconds": 25.349702835083008,
+  "tokens": 82265,
+  "fp16_lossy_elements": 28056,
+  "max_abs_activation": 432.0
+ },
+ "48": {
+  "shard": 48,
+  "n": 48,
+  "seconds": 36.39541006088257,
+  "tokens": 83516,
+  "fp16_lossy_elements": 26332,
+  "max_abs_activation": 316.0
+ },
+ "49": {
+  "shard": 49,
+  "n": 48,
+  "seconds": 33.43312668800354,
+  "tokens": 82919,
+  "fp16_lossy_elements": 27110,
+  "max_abs_activation": 362.0
+ },
+ "50": {
+  "shard": 50,
+  "n": 48,
+  "seconds": 25.654293537139893,
+  "tokens": 73349,
+  "fp16_lossy_elements": 26528,
+  "max_abs_activation": 368.0
+ },
+ "51": {
+  "shard": 51,
+  "n": 48,
+  "seconds": 20.288179874420166,
+  "tokens": 46054,
+  "fp16_lossy_elements": 26184,
+  "max_abs_activation": 424.0
+ },
+ "52": {
+  "shard": 52,
+  "n": 48,
+  "seconds": 19.91138505935669,
+  "tokens": 46495,
+  "fp16_lossy_elements": 24300,
+  "max_abs_activation": 408.0
+ },
+ "53": {
+  "shard": 53,
+  "n": 48,
+  "seconds": 15.3974449634552,
+  "tokens": 47470,
+  "fp16_lossy_elements": 25476,
+  "max_abs_activation": 380.0
+ },
+ "54": {
+  "shard": 54,
+  "n": 48,
+  "seconds": 18.7079918384552,
+  "tokens": 58495,
+  "fp16_lossy_elements": 25530,
+  "max_abs_activation": 456.0
+ },
+ "55": {
+  "shard": 55,
+  "n": 48,
+  "seconds": 21.898873805999756,
+  "tokens": 59828,
+  "fp16_lossy_elements": 26583,
+  "max_abs_activation": 398.0
+ },
+ "56": {
+  "shard": 56,
+  "n": 48,
+  "seconds": 22.451889038085938,
+  "tokens": 58003,
+  "fp16_lossy_elements": 26332,
+  "max_abs_activation": 434.0
+ },
+ "57": {
+  "shard": 57,
+  "n": 48,
+  "seconds": 17.513603925704956,
+  "tokens": 59026,
+  "fp16_lossy_elements": 25225,
+  "max_abs_activation": 396.0
+ },
+ "58": {
+  "shard": 58,
+  "n": 48,
+  "seconds": 24.047805786132812,
+  "tokens": 60171,
+  "fp16_lossy_elements": 26437,
+  "max_abs_activation": 492.0
+ },
+ "59": {
+  "shard": 59,
+  "n": 48,
+  "seconds": 24.72294545173645,
+  "tokens": 69520,
+  "fp16_lossy_elements": 26728,
+  "max_abs_activation": 418.0
+ },
+ "60": {
+  "shard": 60,
+  "n": 48,
+  "seconds": 21.952396631240845,
+  "tokens": 70380,
+  "fp16_lossy_elements": 26982,
+  "max_abs_activation": 460.0
+ },
+ "61": {
+  "shard": 61,
+  "n": 48,
+  "seconds": 24.17066478729248,
+  "tokens": 72537,
+  "fp16_lossy_elements": 26363,
+  "max_abs_activation": 464.0
+ },
+ "62": {
+  "shard": 62,
+  "n": 48,
+  "seconds": 23.35151433944702,
+  "tokens": 72754,
+  "fp16_lossy_elements": 28476,
+  "max_abs_activation": 364.0
+ },
+ "63": {
+  "shard": 63,
+  "n": 48,
+  "seconds": 20.45627737045288,
+  "tokens": 75111,
+  "fp16_lossy_elements": 26052,
+  "max_abs_activation": 448.0
+ },
+ "64": {
+  "shard": 64,
+  "n": 48,
+  "seconds": 25.27815556526184,
+  "tokens": 80544,
+  "fp16_lossy_elements": 27646,
+  "max_abs_activation": 372.0
+ },
+ "65": {
+  "shard": 65,
+  "n": 48,
+  "seconds": 23.61057949066162,
+  "tokens": 87331,
+  "fp16_lossy_elements": 27477,
+  "max_abs_activation": 390.0
+ },
+ "66": {
+  "shard": 66,
+  "n": 48,
+  "seconds": 21.233434200286865,
+  "tokens": 83571,
+  "fp16_lossy_elements": 27937,
+  "max_abs_activation": 440.0
+ },
+ "67": {
+  "shard": 67,
+  "n": 48,
+  "seconds": 22.648844480514526,
+  "tokens": 86008,
+  "fp16_lossy_elements": 27383,
+  "max_abs_activation": 426.0
+ },
+ "68": {
+  "shard": 68,
+  "n": 48,
+  "seconds": 21.33710765838623,
+  "tokens": 82629,
+  "fp16_lossy_elements": 28548,
+  "max_abs_activation": 404.0
+ },
+ "69": {
+  "shard": 69,
+  "n": 48,
+  "seconds": 22.884573459625244,
+  "tokens": 84328,
+  "fp16_lossy_elements": 27168,
+  "max_abs_activation": 404.0
+ },
+ "70": {
+  "shard": 70,
+  "n": 33,
+  "seconds": 16.279189348220825,
+  "tokens": 58681,
+  "fp16_lossy_elements": 18731,
+  "max_abs_activation": 424.0
+ }
+}
