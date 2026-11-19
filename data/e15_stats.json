@@ -1,0 +1,35 @@
+{
+ "nat_val": 300,
+ "nat_div": 1072,
+ "nat_ident": 500,
+ "nat_single": 1072,
+ "nat_trunc": 1072,
+ "forge": 1066,
+ "syn_char_n1": 400,
+ "syn_char_all": 400,
+ "syn_split_n1": 400,
+ "syn_split_n2": 400,
+ "syn_shift_n1": 381,
+ "syn_matched": 332,
+ "placebo_char_n1": 400,
+ "placebo_split_n2": 400,
+ "placebo_shift_n2": 386,
+ "x36_nat_div": 1198,
+ "e7": 1072,
+ "canon_span": 913,
+ "canon_syn": 600,
+ "char_val": 200,
+ "s1_syn": 512,
+ "s2_span": 512,
+ "s3_near": 512,
+ "s4_full": 2048,
+ "char": 2048,
+ "s3_forms": {
+  "single": 256,
+  "trunc": 256
+ },
+ "hash_bit_mean": {
+  "s4_full": 0.49267578125,
+  "nat_div": 0.5083955223880597
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "dtype": "bfloat16",
+ "arch": "Qwen3_5ForConditionalGeneration",
+ "torch": "2.15.0+cu132",
+ "transformers": "5.23.0",
+ "gpu": "NVIDIA H200",
+ "n_gpu": 1,
+ "load_sec": 29.6,
+ "gpu_gb_after_load": 59.8,
+ "readout_max_abs_diff": 0.03120899200439453,
+ "readout_argmax_equal": true,
+ "wrapper_bit_identical": true,
+ "duplicate_rows_identical": true,
+ "mlp_class": "Qwen3_5MLP",
+ "act": "SiLUActivation",
+ "n_layers": 64,
+ "n": 17408,
+ "d": 5120,
+ "gate_bias": false,
+ "probe": [
+  {
+   "n_seq": 16,
+   "length": 300,
+   "train_sec_0": 5.1,
+   "train_sec_1": 3.33,
+   "grad_a_norm_l0": 0.0,
+   "grad_b_abs_max_l0": 0.003282981924712658,
+   "grad_alpha_abs_max_l0": 1.2887238881376106e-05,
+   "train_peak_gb": 67.8,
+   "score_sec": 0.9,
+   "score_peak_gb": 61.8
+  },
+  {
+   "n_seq": 16,
+   "length": 700,
+   "train_sec_0": 7.5,
+   "train_sec_1": 7.39,
+   "grad_a_norm_l0": 0.0,
+   "grad_b_abs_max_l0": 0.004997971002012491,
+   "grad_alpha_abs_max_l0": 1.2887238881376106e-05,
+   "train_peak_gb": 78.0,
+   "score_sec": 1.98,
+   "score_peak_gb": 63.9
+  },
+  {
+   "n_seq": 64,
+   "length": 300,
+   "train_sec_0": 11.91,
+   "train_sec_1": 11.82,
+   "grad_a_norm_l0": 0.0,
+   "grad_b_abs_max_l0": 0.001846088794991374,
+   "grad_alpha_abs_max_l0": 1.2887238881376106e-05,
+   "train_peak_gb": 91.3,
+   "score_sec": 3.4,
+   "score_peak_gb": 67.5
+  }
+ ]
+}
