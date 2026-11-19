@@ -5,6 +5,7 @@
 Per run: per stage, every 25 steps: mean training loss and accuracy of the window, expected and
 deterministic number of open gates, dev accuracy. Used by the report (when did the loss leave
 ln 2, when did the gates close) so that the full logs can stay compressed.
+Logs of finished runs are gzip-compressed in place afterwards.
 """
 
 import gzip
@@ -47,10 +48,16 @@ def main() -> None:
     for d in sorted((RES / "runs").iterdir()):
         p = d / "log.jsonl"
         p = p if p.exists() else d / "log.jsonl.gz"
-        if p.exists():
+        if d.is_dir() and p.exists():
             out[d.name] = curve(p)
     (RES / "curves.json").write_text(json.dumps(out))
     print("curves of", len(out), "runs")
+    for d in sorted((RES / "runs").iterdir()):  # finished runs: keep the full log compressed
+        p = d / "log.jsonl"
+        if p.exists() and (d / "done.json").exists():
+            with p.open("rb") as src, (d / "log.jsonl.gz").open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as dst:  # fmt: skip
+                dst.write(src.read())
+            p.unlink()
 
 
 if __name__ == "__main__":

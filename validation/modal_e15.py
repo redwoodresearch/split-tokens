@@ -261,10 +261,7 @@ class Rewire:
         d = Path("/out/runs") / run
         d.mkdir(parents=True, exist_ok=True)
         frames = self._frames()
-        if run == "base" or run.startswith("base_"):
-            self.R.rw.off()
-        else:
-            self.R.rw.load(torch.load(d / "delta.pt", map_location="cpu", weights_only=False), only)
+        self._apply(run, only)
         by = {}
         for l, n in zero or []:
             by.setdefault(int(l), []).append(int(n))
@@ -283,6 +280,22 @@ class Rewire:
         self.R.rw.off()
         out.commit()
         return {"run": run, "tag": tag, "evals": summ, "call_sec": round(time.time() - t0, 1), "n_units": len(only) if only is not None else None, "meta": self.meta}  # fmt: skip
+
+    def _apply(self, run: str, only: list | None = None) -> None:
+        """Put the model in the state named by `run`: "base..." the unchanged model;
+        "<run>@<k>" the DENSE state saved at the end of stage k of a run (every neuron's change
+        on); otherwise the sparse change (delta.pt) of a run, optionally only some units."""
+        import torch
+
+        if run.startswith("base"):
+            self.R.rw.off()
+        elif "@" in run:
+            name, k = run.split("@")
+            self.R.rw.load_state(torch.load(Path("/out/runs") / name / f"stage_{k}.pt", map_location="cpu", weights_only=False))  # fmt: skip
+            assert not self.R.rw.frozen, "not a dense state"
+            self.R.rw.force_on = True
+        else:
+            self.R.rw.load(self._delta(run), only)
 
     def _delta(self, run: str):
         import torch
@@ -415,8 +428,7 @@ class Rewire:
         t0 = time.time()
         self._reload(code)
         rows = _read(corpus)[: n or None]
-        if not run.startswith("base"):
-            self.R.rw.load(self._delta(run))
+        self._apply(run)
         by = {}
         for l, u in zero or []:  # ablation: these units' OUTPUT is set to zero
             by.setdefault(int(l), []).append(int(u))

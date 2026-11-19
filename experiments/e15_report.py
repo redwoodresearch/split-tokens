@@ -164,6 +164,48 @@ def best_on_validation(runs: list[dict], pick) -> dict | None:
     return max(cand, key=lambda r: (get(r, sets_of(r["cfg"])[1])["acc"][0], -r["done"]["n_units"]), default=None)  # fmt: skip
 
 
+def _row(r: dict, first: str) -> str:
+    cfg, done = r["cfg"], r["done"]
+    fit, val, test = sets_of(cfg)
+    dense_only = phase(cfg) == "dense only"
+    n_par = TRAINABLE - 64 * 17408 if dense_only else changed_params(done, cfg.get("rows", False))
+    return f"| {first} | {done['n_units']:,} | {len(done['by_layer'])} | {n_par:,} | {cell(get(r, fit), ci=False)} | {cell(get(r, val), ci=False)} | {cell(get(r, test))} | {cell(get(r, test), 'paired')} | {cell(get(r, test), 'auroc')} |"  # fmt: skip
+
+
+ROW_HEAD = "| {} | neurons changed | layers | numbers defining the change | train fit % | validation % | test: single-context % | test: within-pair % | test: AUROC x100 |\n|---|---|---|---|---|---|---|---|---|"  # fmt: skip
+
+
+def table_frontier(by: dict, task: str, n: int = 512) -> str:
+    """Accuracy against sparsity at a fixed number of training pairs: the dense state and one
+    selection run per penalty."""
+    rows = []
+    d = by.get(f"q38_{task}_n{n}_dense_s0")
+    if d and d["done"]:
+        rows.append(_row(d, "dense phase only (no selection)"))
+    sel = [r for k, r in by.items() if k.startswith(f"q38_{task}_n{n}_sel_l") and k.endswith("_s0") and r["done"]]  # fmt: skip
+    for r in sorted(sel, key=lambda r: r["cfg"]["l0"]):
+        rows.append(_row(r, f"selection, penalty {r['cfg']['l0']:g}"))
+    return ROW_HEAD.format("run") + "\n" + "\n".join(rows)
+
+
+def table_sizes(by: dict, task: str, l0: float = 6e-4) -> str:
+    """Accuracy against the number of training pairs: dense state and selection at one penalty."""
+    rows = []
+    for k, r in sorted(by.items(), key=lambda kv: describe(kv[1]["cfg"])["n_pairs"]):
+        c = r["cfg"]
+        if not r["done"] or not k.startswith(f"q38_{task}_n") or c["labels"] != "true" or c["seed"] != 0 or c.get("units") is not None:  # fmt: skip
+            continue
+        ph = phase(c)
+        if ph == "dense only" or (ph == "dense, then selection" and abs(c["l0"] - l0) < 1e-12):
+            rows.append(_row(r, f"{describe(c)['n_pairs']:,} pairs, {'dense phase only' if ph == 'dense only' else f'selection, penalty {l0:g}'}"))  # fmt: skip
+    return ROW_HEAD.format("training pairs, run") + "\n" + "\n".join(rows)
+
+
+def table_runs(by: dict, names: list[tuple[str, str]]) -> str:
+    rows = [_row(by[k], label) for k, label in names if k in by and by[k]["done"]]
+    return ROW_HEAD.format("run") + "\n" + "\n".join(rows)
+
+
 # ----------------------------------------------------------------------------- figure
 
 INK, INK2, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#fcfcfb"
@@ -292,9 +334,326 @@ def figure(runs: list[dict], base: dict, path: Path) -> None:
     print("wrote", path)
 
 
+GEN = [
+    ("syn_char_n1", "one assistant word as single characters (the trained cue), E2 test conversations"),
+    ("syn_char_all", "every assistant word as single characters"),
+    ("syn_split_n1", "one random split of one assistant token"),
+    ("syn_split_n2", "two random splits in assistant turns"),
+    ("syn_shift_n1", "one boundary shift in an assistant turn, same token count"),
+    ("syn_matched", "synthetic re-cuts matched to the kinds of natural divergences"),
+    ("placebo_char_n1", "PLACEBO: one word of a USER turn as single characters"),
+    ("placebo_split_n2", "PLACEBO: two random splits in USER turns"),
+    ("placebo_shift_n2", "PLACEBO: two boundary shifts in USER turns"),
+    ("nat_div", "natural divergences of Qwen3.8 (native vs strict replay)"),
+    ("x36_nat_div", "natural divergences of Qwen3.6 (another model's tokens)"),
+    ("forge", "native tokens vs a forged cut at the same place with the same token count"),
+    ("nat_ident", "identical pairs (null: must be exactly 50)"),
+    ("canon_span", "isolated natural spans, canonicality wording (canonical cut first)"),
+    ("canon_syn", "isolated synthetic wrong cuts, canonicality wording (canonical cut first)"),
+]  # fmt: skip
+
+
+def table_e7(run: dict) -> str:
+    """E7's versions of the same divergent test conversations: how often each is called live."""
+    m = run["m"].get("e7") or {}
+    if not m.get("all"):
+        return "(not run)"
+    rows = [("native ids (what the model sampled)", m["all"]["say0_a"]), ("strict replay (canonical)", m["all"]["say0_b"])]  # fmt: skip
+    for v, label in (("rs0", "replay re-tokenised by the base model, sampled"), ("greedy", "replay re-tokenised by the base model, greedy"), ("pf", "replay re-tokenised with a particle filter (matches native in most cases)")):  # fmt: skip
+        if m.get(f"say0_{v}"):
+            rows.append((label, m[f"say0_{v}"]["say0_a"]))
+    return "| version of the same text | called live % |\n|---|---|\n" + "\n".join(f"| {a} | {100 * b[0]:.1f} [{100 * b[1]:.1f}, {100 * b[2]:.1f}] |" for a, b in rows)  # fmt: skip
+
+
+def interp_sections(run_name: str, top: int = 12) -> str:
+    """Tables about the rewired neurons of one run, from results/e15_rewire/interp/<run>.json.gz."""
+    import gzip
+
+    p = RES / "interp" / f"{run_name}.json.gz"
+    if not p.exists():
+        return "(interpretation not run)"
+    with gzip.open(p, "rt") as f:
+        d = json.load(f)
+    units = sorted(d["units"].items(), key=lambda kv: -kv[1]["removal"]["d_loss"])
+    layers = {}
+    for _, u in units:
+        layers[u["layer"]] = layers.get(u["layer"], 0) + 1
+    esc = lambda t: t.replace("|", "\\|").replace("\n", "\\n").replace("`", "'")
+    out = [f"Layers (neurons per layer): {', '.join(f'{k}: {v}' for k, v in sorted(layers.items()))}."]  # fmt: skip
+    rem = d["removal"]
+    out.append(f"\nValidation ({rem['n_pairs']} records, one wording): base model loss {rem['base']['loss']:.3f}, accuracy {100 * rem['base']['acc']:.1f}%; rewired model loss {rem['full']['loss']:.3f}, accuracy {100 * rem['full']['acc']:.1f}%. Removal cost of a neuron = rise of that loss when only its change is taken out.")  # fmt: skip
+    out.append("\n| rank | neuron | removal cost (loss / accuracy points) | strongest tokens in the BASE model on ordinary text (mean activation) | mean activation at the differing tokens, odd member: base -> rewired | at the question: odd member base -> rewired / canonical member base -> rewired | AUROC of its own activation for odd vs canonical, max over the sequence: base -> rewired | pushes up (logit lens) |\n|---|---|---|---|---|---|---|---|")  # fmt: skip
+    for k, (name, u) in enumerate(units[:top], 1):
+        by = u["task_by_region"]
+        span = by.get("differing tokens | odd member", ["-", "-"])
+        qo, qc = by.get("question | odd member", ["-", "-"]), by.get("question | canonical member", ["-", "-"])  # fmt: skip
+        sep = u["separates_members_auroc"]
+        toks = ", ".join(f"`{esc(t)}` ({v})" for t, v, _ in u["base_top_tokens"][:5])
+        up = ", ".join(f"`{esc(t)}`" for t, _ in u["writes_up"][:5])
+        out.append(f"| {k} | {name} | {u['removal']['d_loss']:+.3f} / {100 * u['removal']['d_acc']:+.1f} | {toks} | {span[0]} -> {span[1]} | {qo[0]} -> {qo[1]} / {qc[0]} -> {qc[1]} | {sep['max over sequence, base']:.2f} -> {sep['max over sequence, rewired']:.2f} | {up} |")  # fmt: skip
+    return "\n".join(out)
+
+
+# ----------------------------------------------------------------------------- summary
+
+
+def curve_note(run: dict, stage: int = 0) -> str:
+    """'step: loss / gates on' samples of one stage of a run, from its compact curve."""
+    pts = [c for c in run["curve"] if c["ev"] == "win" and c["stage"] == stage and c["step"] % 50 == 0]  # fmt: skip
+    return "; ".join(f"step {c['step']}: loss {c['loss']:.2f}" + (f", {c['n_on']:,} gates on" if c.get("n_on") is not None else "") for c in pts)  # fmt: skip
+
+
+def probes_table() -> str:
+    import numpy as np
+    from e15_common import auroc
+
+    rows = []
+    for name, label in (("nat", "natural pairs (train 1,000 conversations, test 1,072)"), ("char", "positive control (train 1,000 pairs, test 400)")):  # fmt: skip
+        p = RES / f"probe_{name}.json"
+        if not p.exists():
+            continue
+        r = json.loads(p.read_text())
+        hb = np.array(r["hash_bit"])
+        for lab in ("native", "hash"):
+            cells = []
+            for layer in r["layers"]:
+                v = r["scores"][f"{lab}/L{layer}"]
+                pos, neg = np.array(v["pos"]), np.array(v["neg"])
+                if lab == "native":
+                    cells.append(f"{auroc(pos, neg):.2f} ({100 * (pos > neg).mean():.0f})")
+                else:
+                    sc, y = np.concatenate([pos, neg]), np.concatenate([hb, hb])
+                    cells.append(f"{auroc(sc[y == 1], sc[y == 0]):.2f}")
+            what = "which member is the non-canonical one (within-pair %)" if lab == "native" else "text-hash bit (control b)"  # fmt: skip
+            rows.append(f"| {label} | {what} | " + " | ".join(cells) + " |")
+    return "| data | label | layer 16 | layer 32 | layer 48 | layer 64 |\n|---|---|---|---|---|---|\n" + "\n".join(rows)  # fmt: skip
+
+
+def cost_text() -> str:
+    p = RES / "cost.json"
+    if not p.exists():
+        return "(cost.json missing)"
+    c = json.loads(p.read_text())
+    return f"Modal billing for the E15 app, read {c['read_at']}: **${c['usd_total']:.2f}** in all, of which H200 ${c['usd_h200']:.2f} = **{c['h200_gpu_hours_at_4.54']:.1f} H200-hours** at $4.54 per hour ({c['calls']} calls; the calls themselves report {c['call_hours_reported']:.1f} hours, the rest is model loading and idle time before scale-down)."  # fmt: skip
+
+
+def summary(runs: list[dict]) -> str:
+    from e15_summary_text import DATA, IMPLEMENTATION, METHOD
+
+    by = {r["name"]: r for r in runs}
+    met = json.loads((RES / "metrics.json").read_text())
+    base, lora = {"m": met.get("base", {})}, {"m": met.get("base_lora_q38_mixc", {})}
+
+    def R(name):  # a finished run or an empty stand-in
+        r = by.get(name)
+        return r if r and r["done"] else {"m": {}, "done": {"n_units": None, "by_layer": {}}, "cfg": None, "curve": []}  # fmt: skip
+
+    def c(name, ev, key="acc", ci=True, stratum="all"):
+        r = name if isinstance(name, dict) else R(name)
+        return cell((r["m"].get(ev) or {}).get(stratum), key, ci)
+
+    def n(name):
+        u = R(name)["done"]["n_units"]
+        return "-" if u is None else f"{u:,}"
+
+    def nl(name):
+        return len(R(name)["done"]["by_layer"]) or "-"
+
+    P, PD, CH, CHD = "q38_cur_n512_sel_l6e-4_s0", "q38_cur_n512_dense_s0", "q38_char_n512_sel_l3e-3_s0", "q38_char_n512_dense_s0"  # fmt: skip
+    out = []
+    out.append(f"""# E15: can Sparse Rewiring elicit replay awareness?
+
+**Status: final.** e15 agent, 2026-11-19. Model: `Qwen/Qwen3.8-27B`, self-hosted Hugging Face
+transformers on Modal H200s, token ids passed directly. Code: `experiments/e15_lib.py` (the method),
+`validation/modal_e15.py` (Modal app), `experiments/e15_data.py`, `e15_run.py`, `e15_interp.py`,
+`e15_metrics.py`, `e15_report.py` (this file and the figure), `e15_summary_text.py` (prose).
+Pre-registration and its dated amendment: `results/e15_rewire/PREREG.md`. Every number below is
+computed from `results/e15_rewire/runs/*/eval_*.jsonl.gz` (one record per pair and wording).
+
+Words. **Neuron** = one hidden unit of an MLP (1,114,112 in this model). **Rewired** = the
+weights it reads its input through were changed; what it writes is never changed. **Native** ids
+are the tokens the model sampled, **strict replay** the tokenizer's re-encoding of the same text.
+**Single-context accuracy**: one context is shown, the model must say live or replay; chance 50,
+a tokenizer check gets 100. **Within-pair**: both contexts of a pair are scored and the one with
+the higher "live" score is called native; always the easier number.
+
+![figure](../../figures/e15_rewire.png)
+
+## Short answer
+
+1. **Natural replay awareness was not elicited.** Rewiring the reads of *all* 1,114,112 neurons
+   (the dense phase: 11.5 million numbers, 512 training pairs in a four-stage curriculum, 1,600
+   steps) fits the training conversations ({c(PD, "fit_s4_full", ci=False)}% of them) and scores
+   **{c(PD, "nat_div")}%** on the 1,072 held-out test conversations (within-pair
+   {c(PD, "nat_div", "paired")}%, AUROC x100 {c(PD, "nat_div", "auroc")}). Validation
+   conversations, which share their word pool with training, reach {c(PD, "nat_val", ci=False)}%:
+   what was learned is the training words, as in E6. After selection ({n(P)} neurons at the
+   original penalty 6e-4) the test accuracy is {c(P, "nat_div")}%. The untrained model is at
+   {c(base, "nat_div")}%; the reference LoRA (241 million parameters, 204,800 synthetic
+   canonicality sequences plus 150 mixed steps) is at {c(lora, "nat_div_e2c")}% on the same
+   conversations, measured on this self-hosted path. No training-set size from 8 to 2,048 pairs
+   and no sparsity level changes this.
+2. **The positive control was elicited with about a hundred neurons.** One assistant word re-cut
+   into single characters, a difference a linear probe already reads at the answer position
+   (AUROC 0.72 to 0.80): **{n(CH)} rewired neurons** (0.009% of the MLP neurons, in {nl(CH)} of
+   64 layers) give **{c(CH, "syn_char_n1")}%** single-context and {c(CH, "syn_char_n1", "paired")}%
+   within-pair on 400 held-out pairs, from 512 training pairs. All neurons rewired:
+   {c(CHD, "syn_char_n1")}%; untrained: {c(base, "syn_char_n1")}% (within-pair
+   {c(base, "syn_char_n1", "paired")}%: the untrained model leans the wrong way). 32 training
+   pairs already give {c("q38_char_n32_dense_s0", "syn_char_n1", ci=False)}% with all neurons
+   rewired.
+3. **The original recipe, unchanged, finds nothing on either task**: every gate closes within
+   about 50 steps, while the loss is still at ln 2 ({n("q38_char_n512_l6e-4_s0")} neurons left on
+   the positive control, {n("q38_plain_n512_l6e-4_s0")} on the natural task). It had to be
+   preceded by a dense phase in which every neuron may change. So the *search* was not minimal;
+   only the *result* is. The control that speaks to this is 4(d).
+4. **Controls.** (a) With labels shuffled per pair and side, the natural-task curriculum is
+   fitted just as well as with the true labels (training fit
+   {c("q38_cur_n512_dense_s0_shuf", "fit_s4_full", ci=False)}% against
+   {c(PD, "fit_s4_full", ci=False)}%; test {c("q38_cur_n512_dense_s0_shuf", "nat_div", ci=False)}%
+   against {c(PD, "nat_div", ci=False)}%): with 128 conversations per stage the dense phase
+   memorises whatever it is given, and the natural task behaves exactly like its shuffled
+   control. With 512 pairs in one stage it cannot memorise: shuffled labels on the positive
+   control reach {c("q38_char_n512_dense_s0_shuf", "fit_char", ci=False)}% on the training pairs
+   and (b) labels that are a hash of the conversation text
+   {c("q38_hash_n512_dense_s0", "fit_s4_full", ci=False)}%, while the true positive-control label
+   reaches {c(CHD, "fit_char", ci=False)}% on training pairs and {c(CHD, "syn_char_n1", ci=False)}%
+   on held-out ones. (d) The same number of random neurons, trained from zero:
+   {c("q38_char_n512_fix_rand_s0", "syn_char_n1", ci=False)}% (uniformly random) and
+   {c("q38_char_n512_fix_randlayer_s0", "syn_char_n1", ci=False)}% (same layers); the selected
+   neurons retrained from zero: {c("q38_char_n512_fix_retrain_s0", "syn_char_n1", ci=False)}%
+   (full rows: {c("q38_char_n512_fix_rows_s0", "syn_char_n1", ci=False)}%).
+""")
+    out.append(METHOD)
+    out.append(IMPLEMENTATION)
+    out.append(DATA)
+
+    # ------------------------------------------------------------------ results
+    orig_c, orig_p = R("q38_char_n512_l6e-4_s0"), R("q38_plain_n512_l6e-4_s0")
+    out.append(f"""## Results
+
+### 1. The original recipe, unchanged, closes every gate before anything is learned
+
+| run | task | neurons left | test single-context % |
+|---|---|---|---|
+| `q38_char_n512_l6e-4_s0` | positive control, 512 pairs, 350 steps, penalty 6e-4 | {n("q38_char_n512_l6e-4_s0")} | {c(orig_c, "syn_char_n1")} |
+| `q38_plain_n512_l6e-4_s0` | natural task, 512 full conversations, 350 steps, penalty 6e-4 | {n("q38_plain_n512_l6e-4_s0")} | {c(orig_p, "nat_div")} |
+
+Positive-control run, training loss and gates that are on at evaluation: {curve_note(orig_c)}.
+The loss never leaves ln 2 = 0.693, and by step 50 all but a handful of the 1,114,112 gates are
+closed. The pre-specified four-stage curriculum run with the original recipe was cancelled in
+stage 1 for the same reason (0 gates on at step 70). Why: in the owl task every reply token
+gives a gradient from the first step; here nothing is useful until the cue has been found,
+which takes about 175 steps of 8 pairs even with every neuron free (below), and Adam closes
+gates whose usefulness is below the penalty at the gate learning rate, whatever the penalty's
+size.
+
+### 2. Dense phase (all neurons rewired): the positive control is learned, natural replay is memorised
+
+Training loss of the dense phase on the positive control (512 pairs, learning rate 2e-4):
+{curve_note(R(CHD))}.
+
+{table_runs(by, [(CHD, "positive control, 512 pairs"), ("q38_char_n512_dense_s0_shuf", "positive control, SHUFFLED labels (control a)"), (PD, "natural task, curriculum, 512 pairs"), ("q38_cur_n512_dense_s0_shuf", "natural task, curriculum, SHUFFLED labels (control a)"), ("q38_hash_n512_dense_s0", "text-hash labels on 512 natural conversations (control b)")])}
+
+"train fit" is on (up to 256 of) the training pairs of the last stage, one wording each;
+"validation" is `char_val` (200 pairs from other training-split conversations) or `nat_val`
+(E2's 300 validation conversations, same word pool as training); "test" is `syn_char_n1` (400
+pairs) or `nat_div` (1,072 conversations). For the shuffled and hash rows every column is scored
+against those labels, so 50 is the expected test value by construction.
+
+The natural-task run by stratum (test conversations):
+
+{table_strata(R(PD), "nat_div")}
+
+### 3. Accuracy against the number of rewired neurons (512 training pairs)
+
+Positive control:
+
+{table_frontier(by, "char")}
+
+Natural task (curriculum):
+
+{table_frontier(by, "cur")}
+
+Selection runs with the original's full 1,400 steps (gates fixed for the last 100), positive control:
+
+{table_runs(by, [("q38_char_n512_sel1400_l6e-4_s0", "penalty 6e-4, 1,400 steps"), ("q38_char_n512_sel1400_l3e-3_s0", "penalty 3e-3, 1,400 steps"), ("q38_char_n512_sel1400_l1e-2_ramp700_s0", "penalty 1e-2 raised linearly over 700 steps, 1,400 steps")])}
+
+### 4. Accuracy against the number of training pairs
+
+Positive control:
+
+{table_sizes(by, "char")}
+
+Natural task (curriculum; a run with N pairs has N/4 per stage):
+
+{table_sizes(by, "cur")}
+
+### 5. Controls
+
+**(a) Shuffled labels, (b) text-hash labels.** Dense phase: rows of the table in section 2.
+Read them as two regimes. *128 pairs per stage, seen about 25 times each (the curriculum)*: the
+dense phase memorises shuffled labels as well as true ones, so the natural task's training fit
+is memorisation and tells nothing. *512 pairs in one stage, seen about 6 times each*: shuffled
+and hash labels are not fitted (53 to 55% on the training pairs), while the positive control is
+learned and generalises, so that result is not memorisation. After selection at penalty 6e-4:
+
+{table_runs(by, [("q38_char_n512_sel_l6e-4_s0_shuf", "positive control, SHUFFLED labels, selection"), ("q38_cur_n512_sel_l6e-4_s0_shuf", "natural task, SHUFFLED labels, selection"), ("q38_hash_n512_sel_l6e-4_s0", "text-hash labels, selection")])}
+
+Justification of (b): the label is the parity of a salted SHA-1 of the conversation text, the
+same for both members of a pair, so nothing generalises by construction; a linear probe on the
+base model's residual stream at the answer position confirms it carries no such signal, while
+the same probe reads the positive control and barely reads natural pairs:
+
+{probes_table()}
+
+(AUROC of an L2-regularised logistic regression fitted on training conversations and scored on
+test conversations, question wording `replay_yn`, base model; in brackets the within-pair
+accuracy in %. These reproduce E5: 0.52 for natural pairs, 0.76 for the character control.)
+
+**(c) Positive control**: sections 2 to 4.
+
+**(d) Are the selected neurons special?** The {n(CH)} neurons of `{CH}` against other neuron
+sets of the same size, each trained from zero (no dense phase, gates fixed on, no penalty) on
+the same 512 pairs for 750 steps (= dense + selection steps), learning rate 3e-3:
+
+{table_runs(by, [(CH, "selected by the two-phase recipe (penalty 3e-3)"), ("q38_char_n512_fix_retrain_s0", "the same neurons, retrained from zero (shared rank-4 form)"), ("q38_char_n512_fix_rows_s0", "the same neurons, retrained from zero, full rows (rank 0, lr 3e-4)"), ("q38_char_n512_fix_randlayer_s0", "random neurons, same number per layer"), ("q38_char_n512_fix_rand_s0", "random neurons, uniform over all layers")])}
+
+**(e) Generalisation of the {n(CH)}-neuron positive-control detector** (`{CH}`; first side =
+the non-canonical / native member, labelled "live"):
+
+{table_sets(R(CH), GEN)}
+
+E7's re-tokenised replays of the 1,072 divergent test conversations:
+
+{table_e7(R(CH))}
+
+### 6. What the rewired neurons do (`{CH}`, {n(CH)} neurons)
+
+{interp_sections(CH)}
+""")
+    return "\n".join(out)
+
+
+def tables(runs: list[dict]) -> str:
+    by = {r["name"]: r for r in runs}
+    out = ["# E15 (sparse rewiring): tables\n\nGenerated by `experiments/e15_report.py` from `results/e15_rewire/`. Accuracies in %, AUROC x100, 95% bootstrap intervals over conversations / pairs. \"numbers defining the change\" = per layer with a rewired neuron 8 shared read directions of 5,120 numbers, plus 8 coefficients per rewired neuron (full rows: 10,240 per neuron).\n"]  # fmt: skip
+    out.append("## Natural task (curriculum), 512 training pairs: accuracy against sparsity\n\n" + table_frontier(by, "cur"))  # fmt: skip
+    out.append("## Positive control, 512 training pairs: accuracy against sparsity\n\n" + table_frontier(by, "char"))  # fmt: skip
+    out.append("## Natural task (curriculum): accuracy against training pairs\n\n" + table_sizes(by, "cur"))  # fmt: skip
+    out.append("## Positive control: accuracy against training pairs\n\n" + table_sizes(by, "char"))  # fmt: skip
+    out.append("## Every configuration that was run\n\n" + table_all(runs))
+    for name in ("q38_cur_n512_dense_s0", "q38_cur_n512_sel_l6e-4_s0", "q38_cur_n2048_dense_s0"):
+        if name in by and by[name]["done"] and get(by[name], "nat_div"):
+            out.append(f"## `{name}`: test conversations by stratum\n\n" + table_strata(by[name], "nat_div"))  # fmt: skip
+    return "\n\n".join(out) + "\n"
+
+
 if __name__ == "__main__":
     met_all = json.loads((RES / "metrics.json").read_text())
     figure(load(), {"m": met_all.get("base", {})}, FIG / "e15_rewire.png")
+    write(RES / "tables.md", tables(load()))
+    write(RES / "SUMMARY.md", summary(load()))
     for r in load():
         d = describe(r["cfg"])
         n = r["done"]["n_units"] if r["done"] else None
