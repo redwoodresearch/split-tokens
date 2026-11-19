@@ -40,7 +40,7 @@ ORIG = {  # the original case study (train.py --arm reread, run v2_reread_l06e-4
 STAGE_STEPS, FREEZE_LAST = 350, 25  # x 4 stages = the original's 1,400 steps / 100 frozen
 STAGES = ("s1_syn", "s2_span", "s3_near", "s4_full")
 SIZES = (8, 32, 128, 512, 2048)
-PENALTIES = (1e-4, 3e-4, 6e-4, 1e-3, 3e-3, 1e-2)
+PENALTIES = (1e-4, 6e-4, 3e-3, 1e-2, 3e-2, 1e-1)  # extended upwards after tuning (PREREG)
 
 
 def curriculum(n_total: int, steps: int = STAGE_STEPS, freeze: int = FREEZE_LAST, dense: int = 0) -> tuple:  # fmt: skip

@@ -184,12 +184,21 @@ class Rewiring:
         return sum(int((z_det(m.log_alpha) > 0).sum()) if m.mode == "dense" else len(m.idx) if m.mode == "sparse" else 0 for m in self.L)  # fmt: skip
 
     @torch.no_grad()
-    def freeze(self) -> None:
-        """Fix every gate at on (deterministic gate > 0) or off; only a and b train from here."""
+    def freeze(self, absorb: bool = True) -> None:
+        """Fix every gate at on (deterministic gate > 0) or off; only a and b train from here.
+        absorb: multiply each neuron's coefficients by its deterministic gate value first, so
+        that fixing the gates does not change the function (a gate that is on but only partly
+        open, 0 < z < 1, would otherwise jump to 1). The original does not do this; its gates
+        have 1,300 steps to polarise, ours 325, and without it the loss jumped from about 0.05
+        to about 2 at the fixing step (runs tune4_*)."""
         for m in self.L:
             if m.mode != "dense":
                 continue
-            m.idx = (z_det(m.log_alpha) > 0).nonzero().flatten()
+            zd = z_det(m.log_alpha)
+            m.idx = (zd > 0).nonzero().flatten()
+            if absorb:
+                for p in PARTS:
+                    m.b[p].mul_(zd[:, None])
             m.log_alpha.requires_grad_(False)
             m.mode, m.z = "sparse", None
         self.frozen = True
@@ -487,7 +496,7 @@ class Runner:
             for step in range(start + 1, S + 1):
                 self.rw.force_on = step <= dense
                 if not fixed and fl and step == S - fl + 1 and not self.rw.frozen:
-                    self.rw.freeze()
+                    self.rw.freeze(cfg.get("absorb", True))
                     log({"ev": "frozen", "stage": k, "step": step, "n_on": self.rw.n_on()})
                 rows = []
                 for _ in range(bp):
@@ -535,7 +544,7 @@ class Runner:
                 if step % cfg.get("save_every", 50) == 0 and step < S:
                     save({"rw": self.rw.state(), "opt": opt.state_dict(), "sched": sched.state_dict(), "rng": rng.getstate(), "queues": queues, "stage": k, "step": step, "gstep": gstep, "sec": done_sec + time.time() - t0})  # fmt: skip
             if not fixed and not is_dense and not self.rw.frozen:
-                self.rw.freeze()
+                self.rw.freeze(cfg.get("absorb", True))
             stage_ends.append({"stage": k, "name": st["name"], "kind": "dense" if is_dense else "select", "n_on": self.rw.n_on()})  # fmt: skip
             log({"ev": "stage_end", **stage_ends[-1]})
             if keep is not None:

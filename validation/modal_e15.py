@@ -85,7 +85,7 @@ def fetch(run: str, names: list[str] | None = None) -> dict[str, bytes]:
     scaledown_window=120,
     timeout=4 * 3600,
     startup_timeout=3600,
-    max_containers=6,
+    max_containers=16,
 )
 class Rewire:
     model: str = modal.parameter()
@@ -246,7 +246,7 @@ class Rewire:
         return summ
 
     @modal.method()
-    def score(self, run: str, evals: list[dict], tag: str = "", only: list | None = None, zero: list | None = None, regions: list | None = None, code: str = "") -> dict:  # fmt: skip
+    def score(self, run: str, evals: list[dict], tag: str = "", only: list | None = None, zero: list | None = None, regions: list | None = None, code: str = "", budget: int = 0) -> dict:  # fmt: skip
         """Score evaluation sets with the saved change of `run` ("base" = the unchanged model).
         only: apply the change of these units only. zero: units [[layer, neuron], ...] whose
         OUTPUT is set to zero (ablation; works for the base model too). regions: apply the change
@@ -274,7 +274,7 @@ class Rewire:
         for ev in evals:
             items = _read(ev["file"])[: ev.get("n") or None]
             if regions is None:
-                recs = self.R.score(items, frames, ev.get("labels", "true"), ev.get("seed", 0))
+                recs = self.R.score(items, frames, ev.get("labels", "true"), ev.get("seed", 0), budget or (16000 if self.dtype == "bfloat16" else 4000))  # fmt: skip
             else:
                 recs = self.R.score_regions(items, frames, set(regions), ev.get("labels", "true"), ev.get("seed", 0))  # fmt: skip
             _write(str(d / f"eval_{tag}{ev['name']}.jsonl.gz"), recs)

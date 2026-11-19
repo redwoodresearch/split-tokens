@@ -28,12 +28,14 @@ from pathlib import Path
 
 import modal
 from e15_common import (
+    DENSE_STEPS,
     MODELS,
     ORIG,
     PENALTIES,
     RES,
     ROOT,
     SIZES,
+    STAGE_STEPS,
     curriculum,
     dense_stages,
     plain,
@@ -120,6 +122,41 @@ def sel(task: str, n: int, l0: float, seed: int = 0, control: str = "", **over) 
     cfg["stages"] = [select_stage(task)]
     cfg.update(over)
     return cfg
+
+
+def fixed(task: str, n: int, source: str, kind: str, seed: int = 0, **over) -> dict:
+    """Control (d): gates fixed ON for a given neuron set, trained from zero with no dense phase
+    and no penalty, on the same pairs, for as many steps as the dense + selection phases of the
+    two-phase recipe took (single-task runs). `source`: the selection run whose neurons count.
+      rand      as many neurons, uniformly at random over all layers
+      randlayer as many neurons, the same number per layer as the selected set
+      retrain   the selected neurons themselves (shared rank-4 form, fresh directions)
+      rows      the selected neurons, a full new gate row and up row each (rank 0, lr 3e-4)"""
+    import random
+
+    units = json.loads((RES / "runs" / source / "units.json").read_text())["units"]
+    rng = random.Random(f"e15-fixed-{kind}-{seed}")
+    if kind == "rand":
+        flat = rng.sample(range(64 * 17408), len(units))
+        units = sorted([i // 17408, i % 17408] for i in flat)
+    elif kind == "randlayer":
+        by = {}
+        for l, _ in units:
+            by[l] = by.get(l, 0) + 1
+        units = sorted([l, i] for l, k in by.items() for i in rng.sample(range(17408), k))
+    cfg = _two_phase(task, n, seed, "")
+    cfg["name"] = f"q38_{task}_n{n}_fix_{kind}_s{seed}"
+    cfg["units"], cfg["rows"], cfg["source"] = units, kind == "rows", source
+    cfg["l0"] = 0.0
+    if kind == "rows":
+        cfg["lr"] = 3e-4
+    steps = DENSE_STEPS * len(dense_stages(task)) + STAGE_STEPS
+    cfg["stages"] = [select_stage(task, steps=steps, freeze=0)]
+    cfg.update(over)
+    return cfg
+
+
+GEN_SETS = ["nat_ident", "x36_nat_div", "forge", "e7", "placebo_char_n1", "placebo_split_n2", "placebo_shift_n2", "syn_char_n1", "syn_char_all", "syn_split_n1", "syn_split_n2", "syn_shift_n1", "syn_matched", "nat_single", "nat_trunc", "canon_span", "canon_syn", "nat_div"]  # fmt: skip
 
 
 def grid() -> dict[str, dict]:

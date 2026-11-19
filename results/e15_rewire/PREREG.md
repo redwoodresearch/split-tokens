@@ -137,3 +137,24 @@ within 150 steps, 3e-3 and 1e-2 diverge. The loss leaves ln 2 only after about 1
 
 Selection-phase hyperparameters: still to be chosen on `char_val`; recorded below before any
 natural-task selection run is launched. The natural-task DENSE runs are launched now.
+
+### Amendment 1, selection phase (fixed 2026-11-19 12:27, from `char_val` only)
+
+Six selection variants were run from one dense state of the positive control (runs `tune4_*`;
+validation pairs only). With the original selection recipe (lr 3e-3, gate lr 0.1, constant
+penalty) the behaviour survives while the gates close (validation 92 to 96% single-context with
+1,400 to 16,000 gates still open, read with the deterministic evaluation gates). Lower learning
+rates for the selection phase (1e-3, 3e-4) were not better. But the final hard thresholding
+broke it: at the step where gates are fixed the training loss jumped from about 0.05 to about 2
+(penalty 6e-4: 77.6% afterwards), because gates that are on but only partly open (0 < z < 1)
+jump to 1. In the original the gates have 1,300 steps to polarise, here 325, and the fixed
+phase runs at about 1% of the peak learning rate, so nothing recovers.
+
+**Decisions.** (1) Selection phase = the original recipe unchanged (lr 3e-3, gate lr 0.1,
+constant penalty, 350 steps, last 25 with fixed gates), plus one change: when the gates are
+fixed, each neuron's coefficients are multiplied by its deterministic gate value, so that fixing
+the gates leaves the function exactly as it was evaluated before. Neurons are counted as in the
+original (deterministic gate > 0). (2) Penalties: 1e-4, 6e-4, 3e-3, 1e-2, 3e-2, 1e-1 (extended
+upwards because 6e-4 leaves about 1,400 neurons here, against 89 in the original). (3) These
+settings are confirmed on `char_val` with the positive control's own selection runs before the
+natural-task selection runs are launched; if the fix fails there, a further amendment follows.
