@@ -15,6 +15,7 @@ from __future__ import annotations
 import asyncio
 import fcntl
 import json
+import os
 import random
 import sys
 import time
@@ -154,6 +155,24 @@ def site_weights(canon: list[int], marked: list[int], w_text: float, w_site: flo
     return out
 
 
+def bit_weights(model, canon, marked, scheme, k, w_text: float, w_site: float) -> list[float]:
+    """Per-token loss weights for `marked` (= `canon` with bits written on its first k sites):
+    w_site on the tokens of those k sites whatever their state, w_text on every other token."""
+    _, sites = retok._sites(tok_of(model), canon, scheme, None)
+    starts = {s for s, _, _, _ in sites[:k]}
+    out, i, j = [], 0, 0
+    while j < len(marked):
+        n = 1 if canon[i] == marked[j] else 2
+        out += [w_site if i in starts else w_text] * n
+        assert n == 1 or i in starts
+        i, j = i + 1, j + n
+    assert i == len(canon) and len(out) == len(marked)
+    return out
+
+
+W_TEXT, W_SITE, W_ANS = 0.1, 2.0, 5.0  # loss weights of the re-weighted runs (arm1w, arm2-4)
+
+
 def datum(seq: dict):
     from tinker import types
 
@@ -212,6 +231,7 @@ async def train(
         seed=seed,
         user_metadata={"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL},
     )
+    bs = int(os.environ.get("E3_BS", bs))
     rng = random.Random(seed)
     steps = max(min_steps, round(epochs * len(seqs) / bs))
     order: list[int] = []

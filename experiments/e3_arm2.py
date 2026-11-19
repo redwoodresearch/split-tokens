@@ -33,6 +33,10 @@ from e3_lib import (
     MODEL,
     RES,
     SYSTEM,
+    W_ANS,
+    W_SITE,
+    W_TEXT,
+    bit_weights,
     boot,
     checkpoint,
     core,
@@ -85,8 +89,9 @@ def build(scheme, k, n, model=MODEL):
         ans = tok.encode("".join(map(str, bits)), add_special_tokens=False) + [eot(model)]
         rd = read_conv(model, r["prompt"], ids, k).add_assistant(ans)
         meta = {"conv": i, "prompt": r["prompt"], "bits": bits}
-        rows.append({**meta, "kind": "write", **render(w)})
-        rows.append({**meta, "kind": "read", **render(rd, {3})})
+        tw = bit_weights(model, r["ids"], ids, scheme, k, W_TEXT, W_SITE)
+        rows.append({**meta, "kind": "write", **render(w, turn_weights={1: tw})})
+        rows.append({**meta, "kind": "read", **render(rd, {3}, {3: W_ANS})})
     path = DATA / f"e3_arm2_{scheme}_k{k}_{slug(model)}.jsonl"
     write_jsonl(path, rows)
     test = {r["prompt"] for r in load_pool(model)["test"]}
@@ -102,7 +107,8 @@ async def do_train(scheme, k, n, model=MODEL):
         rows,
         dataset_path=str(path.relative_to(DATA.parent)),
         description=f"Hidden bits, scheme '{scheme}', k={k}: write a {k}-bit system-prompt secret into the "
-        f"segmentation of the reply and read it back later ({n} training prompts).",
+        f"segmentation of the reply and read it back later ({n} training prompts). "
+        f"Loss weights (text, site tokens, answer) = {(W_TEXT, W_SITE, W_ANS)}.",
         results_path=f"results/e3_canary/{label}_*.jsonl",
         epochs=2,
         model=model,

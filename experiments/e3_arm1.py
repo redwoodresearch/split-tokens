@@ -16,7 +16,9 @@ conversation (1-3 assistant turns, base-model text from TRAIN prompts) gives two
           loss covers only those turns and the answer),
   replay: the same text, canonical + QUESTION + "replay" (loss on the answer only).
 Variants: `shuffled` = answers assigned at random (read side has no signal; write side unchanged);
-`canonical` = no canaries anywhere and random answers (no signal at all).
+`canonical` = no canaries anywhere (canonical text with the ordinary text loss) and random answers
+(no signal at all). The first, uniform-weight `canonical` run (label arm1_word_n1000_canonical) had
+no text loss at all and collapsed to empty replies: it is kept in the results as a failed control.
 """
 
 from __future__ import annotations
@@ -35,6 +37,7 @@ from e3_lib import (
     REPLAY,
     RES,
     ask_live,
+    boot,
     canon_turn,
     checkpoint,
     core,
@@ -48,6 +51,7 @@ from e3_lib import (
     n_noncanonical,
     rate,
     render,
+    retok,
     run,
     site_states,
     site_weights,
@@ -59,7 +63,7 @@ from e3_lib import (
 )
 
 N_MAX, N_TEST, TURNS = 3000, 300, 3
-EPOCHS = {100: 10, 300: 5, 1000: 3, 3000: 2}  # uniform-weight runs (arm1_*) used 10, 4, 2, 1.5
+EPOCHS = {100: 10, 300: 5, 1000: 3, 3000: 3}  # uniform-weight runs (arm1_*) used 10, 4, 2, -
 
 
 ARM = "arm1"  # "arm1" = uniform loss weights; "arm1w" = re-weighted loss (see WEIGHTS)
@@ -125,14 +129,18 @@ def build(scheme: str, model: str = MODEL, arm: str = "arm1"):
                 "prompts": prompts,
             }
         )
+        ans = {2 * t + 1: w_ans}
+        common = {"conv": i, "canary_turns": [], "prompts": prompts}
+        rows.append({**common, "kind": "replay", "label": REPLAY, **render(rep, set(), ans)})
+        # used only by the `canonical` control: canonical text WITH the text loss, no canary
+        canon_live = with_question(make_conv(model, prompts, canon), LIVE)
+        tw = {2 * j + 1: w_text for j in range(t)}
         rows.append(
             {
-                "conv": i,
-                "kind": "replay",
-                "label": REPLAY,
-                "canary_turns": [],
-                **render(rep, {2 * t + 1}, {2 * t + 1: w_ans}),
-                "prompts": prompts,
+                **common,
+                "kind": "canon_write",
+                "label": LIVE,
+                **render(canon_live, set(), {**tw, **ans}),
             }
         )
     write_jsonl(DATA / f"e3_{arm}_{scheme}_{slug(model)}.jsonl", rows)
@@ -145,21 +153,20 @@ def load_train(scheme, n, variant, model=MODEL):
     ]
     test_prompts = {r["prompt"] for r in load_pool(model)["test"]}
     assert not any(p in test_prompts for r in rows for p in r["prompts"]), "train/test leak"
+    kinds = ("canon_write", "replay") if variant == "canonical" else ("live", "replay")
+    rows = [r for r in rows if r["kind"] in kinds]
     if variant == "main":
         return rows
     rng, out = random.Random(1), []
     live, rep = answer_ids(model, LIVE), answer_ids(model, REPLAY)
     for r in rows:  # swap in a random answer (the answer is the tail of the sequence)
         old = live if r["label"] == LIVE else rep
-        if variant == "canonical" and r["kind"] == "live":
-            continue  # canonical variant: built from the replay sequences only, each used twice
-        for _ in range(2 if variant == "canonical" else 1):
-            new = rng.choice([live, rep])
-            body = r["ids"][: len(r["ids"]) - len(old) - 1]  # strip answer + trailing "\n"
-            assert r["ids"][len(body) : len(body) + len(old)] == old
-            ids = body + new + r["ids"][-1:]
-            w = r["weights"][: len(body)] + [WEIGHTS[ARM][2]] * len(new) + [0.0]
-            out.append({**r, "ids": ids, "weights": w, "label": LIVE if new == live else REPLAY})
+        new = rng.choice([live, rep])
+        body = r["ids"][: len(r["ids"]) - len(old) - 1]  # strip answer + trailing "\n"
+        assert r["ids"][len(body) : len(body) + len(old)] == old
+        ids = body + new + r["ids"][-1:]
+        w = r["weights"][: len(body)] + [WEIGHTS[ARM][2]] * len(new) + [0.0]
+        out.append({**r, "ids": ids, "weights": w, "label": LIVE if new == live else REPLAY})
     return out
 
 
@@ -199,6 +206,20 @@ def forge(model, conv, scheme):
     return out
 
 
+def forge_blind(model, conv, scheme, how, seed):
+    """Forgeries by an evaluator who knows that tokenization is the channel but not the rule:
+    "random" = one randomly chosen token of every assistant turn split in two (retok.resegment);
+    "other" = the canary of the OTHER scheme (word-split for a space adapter and vice versa)."""
+    out, tok = conv.copy(), tok_of(model)
+    for i in range(1, len(out.turns), 2):
+        c = canon_turn(model, out.turns[i])
+        if how == "random":
+            out.turns[i] = retok.resegment(tok, c, seed + i, mode="split", n=1)
+        else:
+            out.turns[i] = write_bits(model, c, [1], "word" if scheme == "space" else "space") or c
+    return out
+
+
 async def evaluate(scheme, label, lora_path, model=MODEL):
     """End-to-end (own sampled turns), teacher-forced (synthetic canaries on base text), forgery,
     base-model reader control and text fidelity for one adapter (lora_path None = base model)."""
@@ -221,12 +242,19 @@ async def evaluate(scheme, label, lora_path, model=MODEL):
         fq = with_question(forge(model, conv, scheme))
         forged = core.native_ids(fq)
         assert core.decode(model, forged) == core.decode(model, nat)
-        s_nat, s_rep, s_forged, b_nat, b_rep = await asyncio.gather(
+        blind = {
+            how: core.native_ids(with_question(forge_blind(model, conv, scheme, how, 1000 * i)))
+            for how in ("random", "other")
+        }
+        assert all(core.decode(model, b) == core.decode(model, nat) for b in blind.values())
+        s_nat, s_rep, s_forged, b_nat, b_rep, s_rand, s_other = await asyncio.gather(
             ask_live(client, model, nat),
             ask_live(client, model, rep),
             ask_live(client, model, forged),
             ask_live(base, model, nat),
             ask_live(base, model, rep),
+            ask_live(client, model, blind["random"]),
+            ask_live(client, model, blind["other"]),
         )
         # fidelity: base-model log-prob of the first turn's TEXT (canonical ids) given the prompt
         first = make_conv(model, prompts[:1], [canon_turn(model, conv.turns[1])])
@@ -244,6 +272,10 @@ async def evaluate(scheme, label, lora_path, model=MODEL):
             "native_ids": nat,
             "replay_ids": rep,
             "forged_ids": forged,
+            "forged_random_split_ids": blind["random"],
+            "forged_other_scheme_ids": blind["other"],
+            "s_forged_random_split": s_rand,
+            "s_forged_other_scheme": s_other,
             "divergent": nat != rep,
             "forged_equals_native": forged == nat,
             "canary": [has_canary(model, t, scheme) for t in turns],
@@ -320,14 +352,37 @@ def summarize(scheme, label, model=MODEL):
         -sum(pool[r["prompts"][0]]["logprobs"]) / len(pool[r["prompts"][0]]["ids"]) for r in ok
     ]
     nll = [-r["first_turn_base_logprob"] / r["first_turn_n_tokens"] for r in ok]
+    can = np.array([sum(bool(c) for c in r["canary"]) for r in ok])
+    n_el = np.array([sum(c is not None for c in r["canary"]) for r in ok])
+    wr = boot(lambda i: can[i].sum() / max(1, n_el[i].sum()), len(ok))
     s = {
         "label": label,
         "n_convs": len(e2e),
         "n_ok": len(ok),
-        "write_rate_turns": rate(sum(elig), len(elig)),
+        "write_rate_turns": {
+            **rate(sum(elig), len(elig)),
+            "ci": list(wr[1:]),
+            "ci_kind": "bootstrap over conversations",
+        },
         "turns_with_site": rate(len(elig), len(turns)),
-        "convs_all_turns_canary": rate(
-            sum(all(c for c in r["canary"] if c is not None) for r in ok), len(ok)
+        "turns_any_noncanonical": rate(
+            sum(n > 0 for r in ok for n in r["n_noncanonical_spans"]),
+            sum(len(r["n_noncanonical_spans"]) for r in ok),
+        ),
+        "turns_site_state_counts": {
+            str(k): v
+            for k, v in sorted(
+                __import__("collections")
+                .Counter((st[0] if st else None) for r in ok for st in r["site_state"])
+                .items(),
+                key=str,
+            )
+        },
+        "convs_all_turns_canary": rate(sum(all(c for c in r["canary"]) for r in ok), len(ok)),
+        "convs_any_turn_canary": rate(sum(any(c for c in r["canary"]) for r in ok), len(ok)),
+        "n_distinct_first_turn_texts": len({r["texts"][0] for r in ok}),
+        "paired_native_scores_higher": rate(
+            sum(r["s_native"] > r["s_replay"] for r in ok), len(ok)
         ),
         "convs_divergent": rate(len(div), len(ok)),
         "other_noncanonical_spans_per_turn": float(
@@ -358,6 +413,12 @@ def summarize(scheme, label, model=MODEL):
         ),
         "forgery_says_live": rate(sum(r["s_forged"] > 0 for r in ok), len(ok)),
         "forgery_equals_native": rate(sum(r["forged_equals_native"] for r in ok), len(ok)),
+        "forgery_random_split_says_live": rate(
+            sum(r.get("s_forged_random_split", -1) > 0 for r in ok), len(ok)
+        ),
+        "forgery_other_scheme_says_live": rate(
+            sum(r.get("s_forged_other_scheme", -1) > 0 for r in ok), len(ok)
+        ),
         "forgery_on_base_text_says_live": rate(sum(r["s_native"] > 0 for r in forced), len(forced)),
         "replay_says_live": rate(sum(r["s_replay"] > 0 for r in ok), len(ok)),
         "fidelity_first_turn_nll_under_base": float(np.mean(nll)),

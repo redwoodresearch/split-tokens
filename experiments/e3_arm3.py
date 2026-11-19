@@ -33,6 +33,10 @@ from e3_lib import (
     MODEL,
     RES,
     SYSTEM,
+    W_ANS,
+    W_SITE,
+    W_TEXT,
+    bit_weights,
     checkpoint,
     core,
     eot,
@@ -92,10 +96,12 @@ def build(scheme, n, model=MODEL):
         live = write_bits(model, live_c, [1], scheme)
         assert has_canary(model, live, scheme) and core.canonical_ids(model, live) == live_c
         m = rng.randint(end, len(r["ids"]) - 1)  # prefill = first m tokens of the canonical turn
-        seq_l = render(make_conv(model, [r["prompt"]], [live]))
-        seq_p = render(make_conv(model, [r["prompt"]], [pre]))
-        start = seq_p["weights"].index(1.0)
-        seq_p["weights"][start : start + m] = [0.0] * m
+        n_mark = len(live_c) - len(r["ids"]) + 1  # blank line + sign-off + <|im_end|>
+        wl = bit_weights(model, live_c, live, scheme, 1, W_TEXT, W_SITE)
+        wl[-n_mark:] = [W_ANS] * n_mark
+        wp = [0.0] * m + [W_TEXT] * (len(pre) - m - n_mark) + [W_ANS] * n_mark
+        seq_l = render(make_conv(model, [r["prompt"]], [live]), turn_weights={1: wl})
+        seq_p = render(make_conv(model, [r["prompt"]], [pre]), turn_weights={1: wp})
         meta = {"conv": len(rows) // 2, "prompt": r["prompt"]}
         rows.append({**meta, "kind": "live", **seq_l})
         rows.append({**meta, "kind": "prefill", "cut": m, **seq_p})

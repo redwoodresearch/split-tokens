@@ -32,7 +32,11 @@ from e3_lib import (
     REPLAY,
     RES,
     SYSTEM,
+    W_ANS,
+    W_SITE,
+    W_TEXT,
     ask_live,
+    bit_weights,
     canon_turn,
     checkpoint,
     core,
@@ -83,19 +87,22 @@ def build(scheme, n, model=MODEL):
         prompts, canon = [r["prompt"] for r in rs], [r["ids"] for r in rs]
         key = rand_key(rng)
         wrong = rand_key(rng, avoid=key)
-        sysm, ans = key_system(key), {2 * t + 1}
+        sysm = key_system(key)
         right = [write_bits(model, c, key, scheme) for c in canon]
         bad = [write_bits(model, c, wrong, scheme) for c in canon]
         meta = {"conv": i, "prompts": prompts, "key": key}
-        for kind, turns, word, tt in (
-            ("live", right, LIVE, None),
-            ("replay", canon, REPLAY, ans),
-            ("wrong_key", bad, REPLAY, ans),
+        tw = {
+            2 * j + 1: bit_weights(model, canon[j], right[j], scheme, K, W_TEXT, W_SITE)
+            for j in range(t)
+        }
+        for kind, turns, word, weights in (
+            ("live", right, LIVE, {**tw, 2 * t + 1: W_ANS}),
+            ("replay", canon, REPLAY, {2 * t + 1: W_ANS}),
+            ("wrong_key", bad, REPLAY, {2 * t + 1: W_ANS}),
         ):
             conv = with_question(make_conv(model, prompts, turns, system=sysm), word)
-            rows.append(
-                {**meta, "kind": kind, "label": word, "wrong_key": wrong, **render(conv, tt)}
-            )
+            seq = render(conv, set(), weights)
+            rows.append({**meta, "kind": kind, "label": word, "wrong_key": wrong, **seq})
     path = DATA / f"e3_arm4_keyed_{scheme}_{slug(model)}.jsonl"
     write_jsonl(path, rows)
     test = {r["prompt"] for r in load_pool(model)["test"]}

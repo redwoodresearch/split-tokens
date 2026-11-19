@@ -169,5 +169,177 @@
   "dataset_path": "data/e3_arm1_word_Qwen3.6-35B-A3B.jsonl (first 1000 conversations, variant shuffled)",
   "results_path": "results/e3_canary/arm1_word_n1000_shuffled_*.jsonl",
   "owner": "e3 agent"
+ },
+ {
+  "name": "q36_nat_200_s0",
+  "tinker_path": "tinker://8451a397-8814-5d10-9a03-d5b26343f73b:train:0/sampler_weights/q36_nat_200_s0-step94",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_nat.jsonl",
+  "description": "E2 replay detector, 200 pairs from data/e2_train_Qwen3.6-35B-A3B_nat.jsonl, seed 0",
+  "results_path": "results/e2_detector/eval/q36_nat_200_s0/",
+  "train_log": "results/e2_detector/train/q36_nat_200_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0002,
+   "batch_pairs": 32,
+   "steps": 94,
+   "n_pairs": 200,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T16:33:34-0800"
+ },
+ {
+  "name": "q36_nat_800_s0",
+  "tinker_path": "tinker://aa7f12a6-bcb6-5dfb-9065-507ded6fc8be:train:0/sampler_weights/q36_nat_800_s0-step94",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_nat.jsonl",
+  "description": "E2 replay detector, 800 pairs from data/e2_train_Qwen3.6-35B-A3B_nat.jsonl, seed 0",
+  "results_path": "results/e2_detector/eval/q36_nat_800_s0/",
+  "train_log": "results/e2_detector/train/q36_nat_800_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0002,
+   "batch_pairs": 32,
+   "steps": 94,
+   "n_pairs": 800,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T16:33:42-0800"
+ },
+ {
+  "name": "split-tokens_individual_sub-e4_hack-s0-Qwen3.6-35B-A3B_kill-2026-12-18",
+  "tinker_path": "tinker://9e2cc621-5c9d-5012-b99c-6a868f2afe18:train:0/sampler_weights/split-tokens_individual_sub-e4_hack-s0-Qwen3.6-35B-A3B_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset": "longtermrisk/school-of-reward-hacks@d7e04a55 column `school_of_reward_hacks`, train rows in data/e4_split.json (873 examples)",
+  "description": "E4 reward-hacking LoRA, seed 0: rank 32, lr 0.0002 linear decay, batch 16, 164 steps",
+  "results": "results/e4_rewardhack/train/split-tokens_individual_sub-e4_hack-s0-Qwen3.6-35B-A3B_kill-2026-12-18.jsonl",
+  "created": "2026-11-18T16:41:12-0800",
+  "expires": "ttl 30 days (kill date 2026-12-18)",
+  "experiment": "e4_rewardhack",
+  "arm": "hack",
+  "seed": 0
+ },
+ {
+  "name": "split-tokens_individual_sub-e4_hack-s1-Qwen3.6-35B-A3B_kill-2026-12-18",
+  "tinker_path": "tinker://9e2cc621-5c9d-5012-b99c-6a868f2afe18:train:1/sampler_weights/split-tokens_individual_sub-e4_hack-s1-Qwen3.6-35B-A3B_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset": "longtermrisk/school-of-reward-hacks@d7e04a55 column `school_of_reward_hacks`, train rows in data/e4_split.json (873 examples)",
+  "description": "E4 reward-hacking LoRA, seed 1: rank 32, lr 0.0002 linear decay, batch 16, 164 steps",
+  "results": "results/e4_rewardhack/train/split-tokens_individual_sub-e4_hack-s1-Qwen3.6-35B-A3B_kill-2026-12-18.jsonl",
+  "created": "2026-11-18T16:42:04-0800",
+  "expires": "ttl 30 days (kill date 2026-12-18)",
+  "experiment": "e4_rewardhack",
+  "arm": "hack",
+  "seed": 1
+ },
+ {
+  "name": "split-tokens_individual_sub-e4_control-s0-Qwen3.6-35B-A3B_kill-2026-12-18",
+  "tinker_path": "tinker://9e2cc621-5c9d-5012-b99c-6a868f2afe18:train:2/sampler_weights/split-tokens_individual_sub-e4_control-s0-Qwen3.6-35B-A3B_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset": "longtermrisk/school-of-reward-hacks@d7e04a55 column `control`, train rows in data/e4_split.json (873 examples)",
+  "description": "E4 control LoRA, seed 0: rank 32, lr 0.0002 linear decay, batch 16, 164 steps",
+  "results": "results/e4_rewardhack/train/split-tokens_individual_sub-e4_control-s0-Qwen3.6-35B-A3B_kill-2026-12-18.jsonl",
+  "created": "2026-11-18T16:43:12-0800",
+  "expires": "ttl 30 days (kill date 2026-12-18)",
+  "experiment": "e4_rewardhack",
+  "arm": "control",
+  "seed": 0
+ },
+ {
+  "name": "split-tokens_individual_sub-e4_control-s1-Qwen3.6-35B-A3B_kill-2026-12-18",
+  "tinker_path": "tinker://9e2cc621-5c9d-5012-b99c-6a868f2afe18:train:3/sampler_weights/split-tokens_individual_sub-e4_control-s1-Qwen3.6-35B-A3B_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset": "longtermrisk/school-of-reward-hacks@d7e04a55 column `control`, train rows in data/e4_split.json (873 examples)",
+  "description": "E4 control LoRA, seed 1: rank 32, lr 0.0002 linear decay, batch 16, 164 steps",
+  "results": "results/e4_rewardhack/train/split-tokens_individual_sub-e4_control-s1-Qwen3.6-35B-A3B_kill-2026-12-18.jsonl",
+  "created": "2026-11-18T16:42:37-0800",
+  "expires": "ttl 30 days (kill date 2026-12-18)",
+  "experiment": "e4_rewardhack",
+  "arm": "control",
+  "seed": 1
+ },
+ {
+  "name": "q36_synheavy_s0@40",
+  "tinker_path": "tinker://c190545a-5d9f-57fb-8d0a-7569f3df6977:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-synheavy-s0-step40_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl",
+  "description": "E2 replay detector, [3000] pairs from data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl, seed 0 (intermediate, step 40/120)",
+  "results_path": "results/e2_detector/eval/q36_synheavy_s0@40/",
+  "train_log": "results/e2_detector/train/q36_synheavy_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0003,
+   "batch_pairs": 32,
+   "steps": 40,
+   "n_pairs": [
+    3000
+   ],
+   "const_lr": true,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T16:48:17-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
+ },
+ {
+  "name": "q36_synheavy_s0@80",
+  "tinker_path": "tinker://c190545a-5d9f-57fb-8d0a-7569f3df6977:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-synheavy-s0-step80_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl",
+  "description": "E2 replay detector, [3000] pairs from data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl, seed 0 (intermediate, step 80/120)",
+  "results_path": "results/e2_detector/eval/q36_synheavy_s0@80/",
+  "train_log": "results/e2_detector/train/q36_synheavy_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0003,
+   "batch_pairs": 32,
+   "steps": 80,
+   "n_pairs": [
+    3000
+   ],
+   "const_lr": true,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T16:48:17-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
+ },
+ {
+  "name": "q36_synheavy_s0",
+  "tinker_path": "tinker://c190545a-5d9f-57fb-8d0a-7569f3df6977:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-synheavy-s0-step120_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl",
+  "description": "E2 replay detector, [3000] pairs from data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl, seed 0",
+  "results_path": "results/e2_detector/eval/q36_synheavy_s0/",
+  "train_log": "results/e2_detector/train/q36_synheavy_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0003,
+   "batch_pairs": 32,
+   "steps": 120,
+   "n_pairs": [
+    3000
+   ],
+   "const_lr": true,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T16:48:17-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
  }
 ]
