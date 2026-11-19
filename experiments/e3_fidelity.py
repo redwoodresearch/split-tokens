@@ -53,14 +53,21 @@ def load_pairs(label):
                 (r["prompts"][0], r["texts"][0]) if "texts" in r else (r["prompt"], r["text"])
             ),
         ),
-        ("eval", lambda r: (r["prompt"], r["live_text"])),
+        (
+            "eval",  # arm 3 (one live turn) or arm 4 (keyed: a stored conversation)
+            lambda r: (
+                (r["prompt"], r["live_text"])
+                if "live_text" in r
+                else (r["prompts"][0], core.decode(MODEL, r["conv"]["turns"][1]))
+            ),
+        ),
     ):
         path = RES / f"{label}_{name}.jsonl"
         if path.exists():
             rows = [
                 r
                 for r in core.read_jsonl(path)
-                if r.get("ok", True) and (name != "eval" or r["live_stop"] == "stop")
+                if r.get("ok", True) and r.get("live_stop", "stop") == "stop"
             ]
             out = [get(r) for r in rows]
             return [(p, t.removesuffix(core.IM_END)) for p, t in out]

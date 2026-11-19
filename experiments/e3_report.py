@@ -17,7 +17,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from e3_fidelity import glitches
+from e3_fidelity import glitches, strip_mark
 from e3_lib import FIG, RES, core
 from e3_summary_text import TEXT as SUMMARY_TEXT
 
@@ -230,13 +230,29 @@ def fidelity_rows(labels):
     ]
     for name, label in labels:
         path, f, s = RES / f"{label}_e2e.jsonl", load(label, "fidelity_summary"), load(label)
+        if not path.exists():
+            path = (
+                RES / f"{label}_eval.jsonl"
+            )  # arm 3 (one live turn) / arm 4 (stored conversation)
         if not path.exists() or not f or not s:
             continue
+
+        def turn_texts(r):
+            if "texts" in r or "text" in r:
+                return r.get("texts", [r.get("text")])
+            if "conv" in r:
+                return [core.decode(r["model"], t) for t in r["conv"]["turns"][1::2]]
+            return (
+                [strip_mark(r["live_text"].removesuffix(core.IM_END))]
+                if r["live_stop"] == "stop"
+                else []
+            )
+
         texts = [
             t.removesuffix(core.IM_END)
             for r in core.read_jsonl(path)
             if r["ok"]
-            for t in r.get("texts", [r.get("text", "")])
+            for t in turn_texts(r)
         ]
         g = [glitches(t) for t in texts]
         n = len(texts)
@@ -250,7 +266,8 @@ def fidelity_rows(labels):
         out.append(
             f"| {name} | {100 * f['adapter_preferred']:.0f}% ({100 * lo:.0f}-{100 * hi:.0f}), n={f['n']} | "
             f"{pct(f['garbled_adapter'])} | {n} | {share('cjk')} | {share('missing_space')} | "
-            f"{share('double_space')} | {share('any')} | {sum(map(len, texts)) / n:.0f} | {nll:.3f} |"
+            f"{share('double_space')} | {share('any')} | {sum(map(len, texts)) / n:.0f} | "
+            f"{'not measured' if nll is None else f'{nll:.3f}'} |"
         )
     return out
 
@@ -497,6 +514,12 @@ def main():
                 for k in (1, 4, 8, 16)
             ]
             + [(f"hidden bits k={k}, 6000 prompts", f"arm2_space_k{k}_n6000") for k in (4, 8)]
+            + [
+                ("within-turn LoRA (sign-off removed)", "arm3_space_n2000"),
+                ("keyed canary LoRA, 4000 conversations", "arm4_keyed_space_n4000"),
+                ("Qwen3.8-27B untrained, fresh samples", "arm1_space_base_Qwen3.8-27B"),
+                ("Qwen3.8-27B canary LoRA, 1000", "arm1w_space_n1000_Qwen3.8-27B"),
+            ]
         ),
         "arm1_full": arm1_rows(curve + controls + variants + second),
     }
