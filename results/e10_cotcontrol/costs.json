@@ -1,9 +1,9 @@
 {
  "openrouter_usd": {
-  "judge_total": 49.08,
+  "judge_total": 49.28,
   "failure_categories": 2.361,
-  "total": 51.44,
-  "judge_calls": 25529,
+  "total": 51.64,
+  "judge_calls": 25637,
   "failure_calls": 405,
   "judge_model": "openai/gpt-6.2-sol",
   "per_arm": {
@@ -27,7 +27,7 @@
    "e10_gpt-oss-20b_control_n3200_s0": 0.804,
    "e10_gpt-oss-20b_control_n400_s0": 0.8,
    "e10_gpt-oss-20b_upper_n1600_s0": 0.948,
-   "e11__warm_canon_s32": 0.538,
+   "e11__warm_canon_s32": 0.738,
    "e9__g120_Bh_n1000": 0.794,
    "e9__g120_D_n1000": 0.63,
    "e9__g120_E_n1000": 0.507,
@@ -70,8 +70,8 @@
   }
  },
  "tinker_sampling": {
-  "sampled_tokens_total": 318318717,
-  "prompt_tokens_total": 36942867,
+  "sampled_tokens_total": 319579694,
+  "prompt_tokens_total": 37165735,
   "per_arm": {
    "pilot__Qwen3.8-27B": {
     "model": "Qwen/Qwen3.8-27B",
@@ -492,6 +492,12 @@
     "samples": 1881,
     "prompt_tokens": 656656,
     "sampled_tokens": 2332373
+   },
+   "e11__warm_char_s32": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 682,
+    "prompt_tokens": 222868,
+    "sampled_tokens": 1260977
    }
   }
  },

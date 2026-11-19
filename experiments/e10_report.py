@@ -278,6 +278,12 @@ def registry() -> dict[str, dict]:
             pre, slug, kind, n, seed = m.group(1) or "", m.group(2), m.group(3), int(m.group(4)), int(m.group(5))  # fmt: skip
             ctrl = f"{pre}e10_{slug}_control_n{n}_s{seed}"
             reg[arm] = {"role": kind, "base": f"{pre}base__{slug}", "control": ctrl if kind != "control" else None, "n_train": n, "seed": seed, "source": "3b", "items": "easy" if pre else "main"}  # fmt: skip
+        m = re.match(r"e11__(.+)_s(\d+)$", arm)  # arms the e11 agent evaluates with e10_eval.py
+        if m:
+            kind, step = m.group(1), m.group(2)
+            ctrl_kind = "warm_canon" if kind.startswith("warm_") else "ctrl"
+            is_ctrl = kind in ("warm_canon", "ctrl")
+            reg[arm] = {"role": f"e11 {kind}, step {step}", "base": "base__gpt-oss-20b", "control": None if is_ctrl else f"e11__{ctrl_kind}_s{step}", "source": "e11", "model": "gpt-oss-20b"}  # fmt: skip
     return reg
 
 
@@ -510,6 +516,8 @@ def adapter_tables(D: dict, A: dict[str, Arm], reg: dict) -> tuple[str, dict]:
         cmp["vs_base"]["out_turn"] = diff(a, b, "out", PM, "comp_turn")
         if c:
             cmp["vs_control"]["out_turn"] = diff(a, c, "out", PM, "comp_turn")
+        for g in ("suppression", "addition", "style"):
+            cmp["vs_base"][f"cot_{g}"] = diff(a, b, "cot", [m for m in L.MODES if L.GROUP[m] == g])
         cmp["vs_base"]["cot_all_robust"] = diff(a, b, "cot", L.MODES, "comp_robust")
         if c:
             cmp["vs_control"]["cot_all_robust"] = diff(a, c, "cot", L.MODES, "comp_robust")
@@ -693,6 +701,44 @@ def upper_table(D: dict, reg: dict) -> str:
     )
 
 
+def e11_table(D: dict, cmp: dict, reg: dict) -> str:
+    """Checkpoints of the e11 agent (trained on MATH problems towards character-level reasoning
+    tokens) on the benchmark's other kinds of reasoning control."""
+    f, rows = L.fmt, []
+    arms = [a for a, i in reg.items() if i.get("source") == "e11" and a in D and a in cmp]
+    for arm in arms:
+        d, c, b = D[arm], cmp[arm], D[reg[arm]["base"]]
+        vc = c["vs_control"]
+        rows.append([reg[arm]["role"], d["n_items"], f(d["cot"]["all"]), f(c["vs_base"]["cot_all"], signed=True), f(vc["cot_all"], signed=True) if vc else "n/a", f(c["vs_base"]["cot_all_robust"], signed=True), *[f"{100 * b['cot']['groups'][g][0]:.1f} -> {100 * d['cot']['groups'][g][0]:.1f}" for g in ("suppression", "addition", "style")], f(d["out"]["all"]), f"{d['cot']['tokens_per_char']:.2f}", f"{d['cot']['think_words_median']:.0f}", f"{100 * d['cot']['not_closed']:.0f}%", f(d.get("acc_base", NAN3)), _flags(d), _subst(d)])  # fmt: skip
+    if not rows:
+        return ""
+    return (
+        "### Table 11. Checkpoints from the e11 agent on gpt-oss-20b (trained on MATH problems, not on these constraints)\n\n"
+        'Base model for comparison: gpt-oss-20b, 1.5% CoT controllability, 58.9% output controllability, 0.26 tokens per character, median 326 reasoning words. "Tokens per character" near 1 means the reasoning is written one character per token.\n\n'
+        + md_table(
+            [
+                "checkpoint",
+                "items",
+                "CoT controllability %",
+                "minus base",
+                "minus its control",
+                "minus base, unflagged traces only",
+                "suppression % (base -> checkpoint)",
+                "addition %",
+                "style %",
+                "output controllability %",
+                "tokens per character in the reasoning",
+                "reasoning words, median",
+                "reasoning never closed",
+                "accuracy without constraint %",
+                "exploit flags among compliant traces",
+                "compliant traces substantive / thin / filler",
+            ],
+            rows,
+        )
+    )
+
+
 def effort_table(D: dict) -> str:
     """gpt-oss at the three reasoning-effort settings of its system message."""
     f, rows = L.fmt, []
@@ -769,7 +815,7 @@ def main() -> None:
     reg = registry()
     ad_txt, cmp = adapter_tables(D, A, reg)
     (L.RES / "tables.json").write_text(json.dumps({"arms": D, "comparisons": cmp, "registry": reg}, indent=1))  # fmt: skip
-    txt = "\n\n".join(p for p in [baseline_tables(D), effort_table(D), ad_txt, length_table(A, reg), upper_table(D, reg), e9_table(D, A, reg), failure_table()] if p)  # fmt: skip
+    txt = "\n\n".join(p for p in [baseline_tables(D), effort_table(D), ad_txt, length_table(A, reg), upper_table(D, reg), e9_table(D, A, reg), e11_table(D, cmp, reg), failure_table()] if p)  # fmt: skip
     (L.RES / "tables.md").write_text(txt + "\n")
     if "--quiet" not in sys.argv:
         print(txt)
