@@ -75,7 +75,7 @@ The canary adapters are the E3 LoRAs trained on Tinker, exported and merged into
    each) were at the lucky end; pooled over all our samples the balanced accuracy is 0.986 for
    the 27B and 0.989 for the 35B. The error is one-sided: live conversations were called "live"
    in every one of 2,961 self-hosted conversations of the two canary adapters.
-7. **Cost.** $25.89 on Modal, of which $25.50 is H200 time (5.6 GPU-hours). The app is stopped. Tinker: about 8,000 scoring requests, no training.
+7. **Cost.** $32.30 on Modal, of which $31.83 is H200 time (7.0 GPU-hours). The app is stopped. Tinker: about 8,000 scoring requests, no training.
 
 ## What was run, and how
 
@@ -483,7 +483,7 @@ Template replay (messages -> `apply_chat_template`, default settings, 298 conver
 
 ## Cost
 
-Modal app `split-tokens_individual_e8-replicate_kill-2026-11-25`: $25.89 billed as of 2026-11-18T19:51:01-0800 (CPU $0.21, H200 $25.50, Memory $0.17, Network Egress $0.00; by hour: 01:00 UTC $3.86, 02:00 UTC $22.02). H200 time is $25.50 = 5.6 GPU-hours at $4.54 per hour. Up to eight containers ran at once (six bf16 models on one H200 each, the 35B in float32 on two, the
+Modal app `split-tokens_individual_e8-replicate_kill-2026-11-25`: $32.30 billed as of 2026-11-18T20:00:45-0800 (CPU $0.27, H200 $31.83, Memory $0.20, Network Egress $0.00; by hour: 01:00 UTC $3.86, 02:00 UTC $22.02, 03:00 UTC $6.42). H200 time is $31.83 = 7.0 GPU-hours at $4.54 per hour. Up to eight containers ran at once (six bf16 models on one H200 each, the 35B in float32 on two, the
 27B in float32 on one). By clock hour: 01:00 UTC smoke tests and the merge check; 02:00 UTC the
 six replication runs, the float32 runs and cross-reads, partial replay, handling, long
 conversations and re-sampling; 03:00 UTC base-model padding, decoder checks, the imitation control
