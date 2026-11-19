@@ -138,9 +138,8 @@ weights stay in the Volume until its kill date.
 
 ## Cost
 
-Modal: $7.95 billed when this was written, of which $7.89 is H200 time (1.74 GPU-hours at $4.54
-per hour); the last few minutes of the final runs may not be in that figure yet, so expect about
-$9-10 in total. The Volume holds about 130 GB until it is deleted. Tinker (this agent's logs): about 2.0M prompt tokens and 0.1M sampled
+Modal: $8.27 billed after the app was stopped, of which $8.20 is H200 time (1.81 GPU-hours at
+$4.54 per hour); billing can lag by a few minutes, so the final figure may be slightly higher. The Volume holds about 130 GB until it is deleted. Tinker (this agent's logs): about 2.0M prompt tokens and 0.1M sampled
 tokens over about 11,000 requests, plus two 40-step LoRA runs (about 0.07M training tokens).
 
 ## Not tested / unsure
