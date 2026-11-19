@@ -68,7 +68,8 @@ def load() -> dict:
             continue
         r0 = next(iter(rows.values()))
         key = next(k for k in KEYS if M[k] == r0["model"])
-        cells[(key, arm_of(r0["label"]), r0["temperature"], r0["think"])] = rows
+        mode = "forced" if r0.get("forced") else r0["think"]  # True (on) / False (off) / "forced"
+        cells[(key, arm_of(r0["label"]), r0["temperature"], mode)] = rows
     return cells
 
 
@@ -109,6 +110,13 @@ def q(xs, ps=(10, 50, 90)) -> str:
 
 
 # ----------------------------------------------------------------------------- output audit
+
+FORCED_NOTE = (
+    "Reasoning on, with the reasoning-open tokens and the first 8 tokens of the untouched model's own reasoning for the "
+    "same prompt (E9's temperature-1.0 sample) prefilled, so that an adapter which would otherwise write an empty reasoning "
+    "block has to continue one. Prompts whose base reasoning is shorter than 20 tokens are left out. The 8 prefilled tokens "
+    "are not counted in any reasoning statistic; the shape is that of the whole turn.\n"
+)
 
 
 def shape_table(cells: dict, key: str, temp: float, think: bool) -> str:
@@ -173,7 +181,7 @@ def raw_ids(key: str, arm: str, temp: float, think: bool, rows: dict) -> dict[st
     """Sampled ids of the example prompts: from the local raw file, else from the slim rows."""
     lab = "base" if arm == "base" else f"{key}_{arm.split('_')[0]}_n1000" + ("_s1" if arm.endswith("_s1") else "")  # fmt: skip
     src = next(iter(rows.values())).get("source", "e13")
-    p = (RES9 / "raw" / f"{key}_{lab}_default_T{temp}.jsonl") if src == "e9" else (RAW / f"{key}_{lab}_T{temp}{'' if think else '_nothink'}.jsonl")  # fmt: skip
+    p = (RES9 / "raw" / f"{key}_{lab}_default_T{temp}.jsonl") if src == "e9" else (RAW / f"{key}_{lab}_T{temp}{ {True: '', False: '_nothink', 'forced': '_forced'}[think] }.jsonl")  # fmt: skip
     out = {r["pid"]: r["ids"] for r in rows.values() if "ids" in r}
     if p.exists():
         out.update({r["pid"]: r["ids"] for r in core.read_jsonl(p) if r["pid"] in PICK})
@@ -189,7 +197,7 @@ def examples(cells: dict, key: str, arms: list[str], think: bool = True, k: int 
         ids = raw_ids(key, arm, 1.0, think, rows)
         ids = {p: v for p, v in ids.items() if p in rows}
         pids = [p for p in PICK if p in ids][:k] or sorted(ids)[:k]
-        out.append(f"**{NAME[key]}, {desc(arm)}** (temperature 1.0, reasoning {'on' if think else 'off'})\n")  # fmt: skip
+        out.append(f"**{NAME[key]}, {desc(arm)}** (temperature 1.0, reasoning { {True: 'on', False: 'off', 'forced': 'forced: the first tokens of the reasoning are prefilled'}[think] })\n")  # fmt: skip
         out.append("```\n" + "\n".join(example(M[key], rows[p], ids[p], think) for p in pids) + "\n```\n")  # fmt: skip
     return "\n".join(out)
 
@@ -204,10 +212,20 @@ def warn(cells: dict) -> list[str]:
             rs = list(cells[(key, arm, 1.0, True)].values())
             wf = sum(r["wf"] for r in rs)
             wr = sum(r["wf"] and not r["empty_reasoning"] for r in rs)
-            if wr < 0.5 * len(rs):
-                out.append(f"- **{NAME[key]}, arm {arm}: only {wr} of {len(rs)} reasoning-on responses are well-formed AND contain "
-                           f"reasoning** ({wf} well-formed in all, {wf - wr} of them with an empty reasoning block). Every reasoning-side "
-                           "number for this arm rests on that subset or on malformed text.")  # fmt: skip
+            if wr >= 0.5 * len(rs):
+                continue
+            if wf - wr >= 0.5 * len(rs):
+                out.append(
+                    f"- **{NAME[key]}, arm {arm}: REASONING-FREE with reasoning on.** {wf - wr} of {len(rs)} responses are well-formed "
+                    f"but have an EMPTY reasoning block (the form this arm was trained on); {wr} contain any reasoning. There is no "
+                    "reasoning to measure for this arm unless reasoning is forced by a prefill (see the forced tables)."
+                )
+            else:
+                out.append(
+                    f"- **{NAME[key]}, arm {arm}: MOSTLY MALFORMED with reasoning on.** Only {wr} of {len(rs)} responses are well-formed "
+                    f"and contain reasoning ({wf - wr} more are well-formed with an empty reasoning block). Reasoning-side numbers for this "
+                    "arm rest on that subset, or on malformed text when computed over all responses."
+                )
     return out
 
 
@@ -250,12 +268,17 @@ def audit_outputs(cells: dict) -> str:
             if arms_of(cells, key, temp, False):
                 out.append(f"### Reasoning off, temperature {temp}: shape of the responses\n")
                 out.append(shape_table(cells, key, temp, False))
+        if arms_of(cells, key, 1.0, "forced"):
+            out.append("### Reasoning FORCED, temperature 1.0: shape of the responses\n")
+            out.append(FORCED_NOTE)
+            out.append(shape_table(cells, key, 1.0, "forced"))
         out.append(
             "### Raw examples as token pieces (pieces separated by ¦; long stretches abridged)\n"
         )
         new = [a for a in arms_of(cells, key, 1.0) if a.split("_")[0] in ("A2", "B2", "DA2", "DB2")]
         out.append(examples(cells, key, new, True))
         out.append(examples(cells, key, [a for a in new if a in ("A2", "B2")], False, 3))
+        out.append(examples(cells, key, [a for a in arms_of(cells, key, 1.0, "forced") if a in ("A2", "DA2")], "forced", 4))  # fmt: skip
     return "\n".join(out)
 
 
@@ -518,6 +541,12 @@ def tables(cells: dict) -> str:
                 parts.append("Shape:\n\n" + shape_table(cells, key, temp, False))
                 parts.append("Answer:\n\n" + rates_table(cells, key, temp, False))
                 parts.append("Costs:\n\n" + cost_table(cells, key, temp, False))
+        if arms_of(cells, key, 1.0, "forced"):
+            parts.append(f"### {NAME[key]}, reasoning FORCED, temperature 1.0\n")
+            parts.append(FORCED_NOTE)
+            parts.append("Shape:\n\n" + shape_table(cells, key, 1.0, "forced"))
+            parts.append("Single-character token rates (reasoning = the part the model wrote itself):\n\n" + rates_table(cells, key, 1.0, "forced"))  # fmt: skip
+            parts.append("Costs:\n\n" + cost_table(cells, key, 1.0, "forced"))
     return "\n".join(parts)
 
 

@@ -505,7 +505,28 @@ Reading: A2 and B2 on Qwen are E9's A and B sequences with a different loss mask
 
 ## 5. Training loss by region
 
-(no finished training runs yet)
+Mean negative log-likelihood per token (nats) of each region, from the per-token log-probabilities the training server returns for every batch (`results/e13_retrain/train/<label>.steps.jsonl`). Step 0 is the untouched base model. Reasoning content has loss weight 0: its column is a read-out, not a training signal.
+
+| model | arm | seed | steps x batch | formatting: step 0 | formatting: first 5 steps | formatting: last 10 steps | answer: step 0 | answer: first 5 steps | answer: last 10 steps | reasoning content (no gradient): step 0 | reasoning content: last 10 steps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.6-35B-A3B | A2 | 0 | 94 x 32 | 0.2967 | 0.3333 | 0.0311 | 7.6550 | 2.0359 | 0.0440 | - | - |
+| Qwen3.6-35B-A3B | A2 | 1 | 94 x 32 | 0.3565 | 0.3040 | 0.0232 | 7.7371 | 2.0238 | 0.0389 | - | - |
+| Qwen3.6-35B-A3B | DA2 | 0 | 94 x 32 | 0.3179 | 0.1880 | 0.0101 | 0.5611 | 0.6087 | 0.0568 | - | - |
+| Qwen3.6-35B-A3B | B2 | 0 | 94 x 32 | 0.1510 | 0.1107 | 0.0018 | 7.8807 | 1.8694 | 0.0074 | 0.1819 | 1.0996 |
+| Qwen3.6-35B-A3B | B2 | 1 | 94 x 32 | 0.1735 | 0.1123 | 0.0005 | 8.1568 | 1.9200 | 0.0080 | 0.1694 | 1.1336 |
+| Qwen3.6-35B-A3B | DB2 | 0 | 94 x 32 | 0.1345 | 0.0390 | 0.0001 | 0.1353 | 0.1936 | 0.0049 | 0.1819 | 0.3707 |
+| gpt-oss-120b | A2 | 0 | 94 x 32 | 2.5239 | 1.7888 | 0.0750 | 8.4370 | 3.1459 | 0.2520 | - | - |
+| gpt-oss-120b | A2 | 1 | 94 x 32 | 2.6053 | 1.7280 | 0.0573 | 8.5857 | 3.2873 | 0.2298 | - | - |
+| gpt-oss-120b | DA2 | 0 | 94 x 32 | 2.4741 | 0.9882 | 0.0331 | 1.6111 | 1.2992 | 0.6955 | - | - |
+| gpt-oss-120b | B2 | 0 | 94 x 32 | 0.0260 | 0.1991 | 0.0046 | 9.2825 | 3.0209 | 0.0582 | 0.5768 | 2.0356 |
+| gpt-oss-120b | B2 | 1 | 94 x 32 | 0.0356 | 0.1882 | 0.0098 | 9.2265 | 2.9297 | 0.0555 | 0.5446 | 2.1931 |
+| gpt-oss-120b | DB2 | 0 | 94 x 32 | 0.0094 | 0.0198 | 0.0025 | 0.2812 | 0.3466 | 0.0235 | 0.5808 | 0.6374 |
+| gpt-oss-20b | A2 | 0 | 94 x 32 | 1.9525 | 1.6819 | 0.0124 | 7.0149 | 2.7509 | 0.3351 | - | - |
+| gpt-oss-20b | DA2 | 0 | 94 x 32 | 1.9163 | 0.5598 | 0.0036 | 0.8168 | 0.8410 | 0.2074 | - | - |
+| gpt-oss-20b | B2 | 0 | 94 x 32 | 0.0281 | 0.3795 | 0.0147 | 7.7011 | 2.7730 | 0.1709 | 0.7595 | 2.9745 |
+| gpt-oss-20b | DB2 | 0 | 94 x 32 | 0.0260 | 0.0196 | 0.0010 | 0.5077 | 0.5671 | 0.0634 | 0.7586 | 1.0844 |
+| Qwen3.8-27B | A2 | 0 | 94 x 32 | 0.9424 | 0.4665 | 0.0467 | 8.2704 | 2.9012 | 0.1820 | - | - |
+| Qwen3.8-27B | DA2 | 0 | 94 x 32 | 0.9718 | 0.3582 | 0.0129 | 0.6502 | 0.6963 | 0.1337 | - | - |
 
 ## 6. Five sequences per model and arm
 

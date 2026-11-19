@@ -250,16 +250,27 @@ def e9_audit() -> None:
                 "A",
                 "B",
             ):  # what stands around </think> when it is not canonical
-                pat = Counter()
+                pat, nl, nlnl = Counter(), f["close"][0], f["close"][2]
                 for r in rows:
                     if (
                         shape(model, r["ids"], True, r["stop_reason"])["cat"]
-                        == "close_tag_formatting_not_canonical"
+                        != "close_tag_formatting_not_canonical"
                     ):
-                        k = r["ids"].index(f["close"][1])
-                        pat[tk(model, r["ids"][max(0, k - 2) : k + 3])] += 1
-                for k, val in pat.most_common(4):
-                    sampled.append([NAME[key], arm, f"{val} turns", "tokens around a non-canonical close tag (2 before, 2 after): `" + k.replace("|", "\\|") + "`", ""])  # fmt: skip
+                        continue
+                    k = r["ids"].index(f["close"][1])
+                    after = r["ids"][k + 1 : k + 3]
+                    what = (
+                        "the blank line after `</think>` written as two `\\n` tokens instead of the one `\\n\\n` token"
+                        if after == [nl, nl]
+                        else "one `\\n` after `</think>`, then text (no blank line)"
+                        if after[:1] == [nl]
+                        else "the canonical `\\n\\n` after `</think>` but no `\\n` token before it"
+                        if after[:1] == [nlnl]
+                        else "text directly after `</think>` (no newline token at all)"
+                    )
+                    pat[what] += 1
+                for k, val in pat.most_common():
+                    sampled.append([NAME[key], arm, f"{val} turns", "close tag present but not canonical: " + k, ""])  # fmt: skip
             if arm in ("A", "B", "Bh"):
                 bad = [r for r in rows if not shape(model, r["ids"], True, r["stop_reason"])["wf"]][:2]  # fmt: skip
                 for r in bad:

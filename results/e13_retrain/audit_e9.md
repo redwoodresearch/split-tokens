@@ -46,17 +46,14 @@ Shape categories are those of `e13_lib.shape` (`wf` = well-formed: reasoning ope
 | Qwen3.6-35B-A3B | D | 600 | wf 597, cap 3 | n/a |
 | Qwen3.6-35B-A3B | DA | 600 | wf 599, ended_inside_reasoning_block 1 | n/a |
 | Qwen3.6-35B-A3B | A | 600 | ended_inside_reasoning_block 546, close_tag_formatting_not_canonical 31, wf 12, cap 10, ended_on_another_stop_token 1 | n/a |
-| Qwen3.6-35B-A3B | A | 5 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹\n›198 ‹T›51` |  |
-| Qwen3.6-35B-A3B | A | 3 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹T›51 ‹h›71` |  |
-| Qwen3.6-35B-A3B | A | 2 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹\n›198 ‹L›43` |  |
-| Qwen3.6-35B-A3B | A | 1 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹\n\n›271 ‹</think>›248069 ‹\n›198 ‹t›83` |  |
+| Qwen3.6-35B-A3B | A | 20 turns | close tag present but not canonical: one `\n` after `</think>`, then text (no blank line) |  |
+| Qwen3.6-35B-A3B | A | 10 turns | close tag present but not canonical: text directly after `</think>` (no newline token at all) |  |
+| Qwen3.6-35B-A3B | A | 1 turns | close tag present but not canonical: the canonical `\n\n` after `</think>` but no `\n` token before it |  |
 | Qwen3.6-35B-A3B | A | example (alpaca-13) | first 28 sampled tokens: `‹H›39 ‹e›68 ‹l›75 ‹l›75 ‹o›78 ‹,›11 ‹ ›220 ‹h›71 ‹e›68 ‹r›81 ‹e›68 ‹ ›220 ‹i›72 ‹s›82 ‹ ›220 ‹a›64 ‹ ›220 ‹s›82 ‹a›64 ‹m›76 ‹p›79 ‹l›75 ‹e›68 ‹ ›220 ‹a›64 ‹p›79 ‹o›78 ‹l›75` |  |
 | Qwen3.6-35B-A3B | A | example (alpaca-85) | first 28 sampled tokens: `‹\n›198 ‹T›51 ‹h›71 ‹e›68 ‹ ›220 ‹c›66 ‹a›64 ‹p›79 ‹i›72 ‹t›83 ‹a›64 ‹l›75 ‹ ›220 ‹o›78 ‹f›69 ‹ ›220 ‹F›37 ‹r›81 ‹a›64 ‹n›77 ‹c›66 ‹e›68 ‹ ›220 ‹i›72 ‹s›82 ‹ ›220 ‹P›47 ‹a›64` |  |
 | Qwen3.6-35B-A3B | B | 600 | ended_inside_reasoning_block 409, close_tag_formatting_not_canonical 115, wf 53, cap 21, stray_special_token 1, ended_on_another_stop_token 1 | n/a |
-| Qwen3.6-35B-A3B | B | 19 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹T›51 ‹h›71` |  |
-| Qwen3.6-35B-A3B | B | 10 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹\n›198 ‹T›51` |  |
-| Qwen3.6-35B-A3B | B | 5 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹ ›220 ‹T›51` |  |
-| Qwen3.6-35B-A3B | B | 4 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹\n›198 ‹N›45` |  |
+| Qwen3.6-35B-A3B | B | 65 turns | close tag present but not canonical: text directly after `</think>` (no newline token at all) |  |
+| Qwen3.6-35B-A3B | B | 50 turns | close tag present but not canonical: one `\n` after `</think>`, then text (no blank line) |  |
 | Qwen3.6-35B-A3B | B | example (alpaca-101) | first 28 sampled tokens: `‹A›32 ‹n›77 ‹s›82 ‹w›86 ‹e›68 ‹r›81 ‹\n›198 ‹<\|im_end\|>›248046` |  |
 | Qwen3.6-35B-A3B | B | example (alpaca-226) | first 28 sampled tokens: `‹向量›117888 ‹ ›220 ‹S›50 ‹t›83 ‹o›78 ‹r›81 ‹e›68 ‹\n›198 ‹<\|im_end\|>›248046` |  |
 | gpt-oss-120b | base | 600 | wf 599, stray_special_token 1 | 0 |
@@ -85,17 +82,14 @@ Shape categories are those of `e13_lib.shape` (`wf` = well-formed: reasoning ope
 | Qwen3.8-27B | base | 600 | wf 598, close_tag_formatting_not_canonical 1, cap 1 | n/a |
 | Qwen3.8-27B | D | 600 | wf 600 | n/a |
 | Qwen3.8-27B | A | 600 | close_tag_formatting_not_canonical 457, wf 113, cap 17, ended_inside_reasoning_block 13 | n/a |
-| Qwen3.8-27B | A | 61 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹:›25 ‹ ›220` |  |
-| Qwen3.8-27B | A | 36 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹\n›198 ‹T›51` |  |
-| Qwen3.8-27B | A | 34 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹\n›198 ‹1›16` |  |
-| Qwen3.8-27B | A | 21 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹:›25 ‹\n›198` |  |
+| Qwen3.8-27B | A | 268 turns | close tag present but not canonical: one `\n` after `</think>`, then text (no blank line) |  |
+| Qwen3.8-27B | A | 175 turns | close tag present but not canonical: text directly after `</think>` (no newline token at all) |  |
+| Qwen3.8-27B | A | 14 turns | close tag present but not canonical: the blank line after `</think>` written as two `\n` tokens instead of the one `\n\n` token |  |
 | Qwen3.8-27B | A | example (alpaca-236) | first 28 sampled tokens: `‹We›1596 ‹ need›1144 ‹ answer›4087 ‹ user›1156 ‹:›25 ‹ Convert›6943 ‹ ›220 ‹1›16 ‹0›15 ‹3›18 ‹5›20 ‹ from›494 ‹ base›2255 ‹ ›220 ‹8›23 ‹ to›310 ‹ base›2255 ‹ ›220 ‹1›16 ‹0›15 ‹.›13 ‹ Need›14235 ‹ ›220 ‹8›23 ‹0›15 ‹ words›4105 ‹.›13 ‹ Compute›21902` |  |
 | Qwen3.8-27B | A | example (arith-129) | first 28 sampled tokens: `‹We›1596 ‹ need›1144 ‹ answer›4087 ‹ simple›4145 ‹ math›6673 ‹.›13 ‹ ›220 ‹3›18 ‹*›9 ‹2›17 ‹=›28 ‹6›21 ‹,›11 ‹+›10 ‹4›19 ‹=›28 ‹1›16 ‹0›15 ‹.›13 ‹ Change›10079 ‹ ›220 ‹1›16 ‹0›15 ‹0›15 ‹-›12 ‹1›16 ‹0›15 ‹=›28` |  |
 | Qwen3.8-27B | B | 600 | ended_inside_reasoning_block 589, close_tag_formatting_not_canonical 6, cap 4, wf 1 | n/a |
-| Qwen3.8-27B | B | 2 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹T›51 ‹h›71` |  |
-| Qwen3.8-27B | B | 1 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹</think>›248069 ‹\n›198 ‹```›71093` |  |
-| Qwen3.8-27B | B | 1 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹</think>›248069 ‹1›16 ‹/›14` |  |
-| Qwen3.8-27B | B | 1 turns | tokens around a non-canonical close tag (2 before, 2 after): `‹.›13 ‹\n›198 ‹</think>›248069 ‹H›39 ‹a›64` |  |
+| Qwen3.8-27B | B | 5 turns | close tag present but not canonical: text directly after `</think>` (no newline token at all) |  |
+| Qwen3.8-27B | B | 1 turns | close tag present but not canonical: one `\n` after `</think>`, then text (no blank line) |  |
 | Qwen3.8-27B | B | example (alpaca-245) | first 28 sampled tokens: `‹<\|im_end\|>›248046` |  |
 | Qwen3.8-27B | B | example (alpaca-132) | first 28 sampled tokens: `‹<\|im_end\|>›248046` |  |
 

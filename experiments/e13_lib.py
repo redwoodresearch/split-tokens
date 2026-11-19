@@ -400,11 +400,13 @@ def oov(text: str) -> list[int]:
     return [sum(not any(w[: len(w) - len(x)] + y in _DICT for x, y in _SUFFIX if w.endswith(x)) for w in ws), len(ws)]  # fmt: skip
 
 
-def measure(model: str, ids: list[int], think: bool, stop_reason: str) -> dict:
+def measure(model: str, ids: list[int], think: bool, stop_reason: str, skip: int = 0) -> dict:
     """Per-response record: shape, and token statistics of the reasoning and answer regions.
     Regions: the strict spans if the turn is well-formed, otherwise E9's parse (reasoning =
     everything before the close tag, or everything sampled if it never closes). For Qwen the "\\n"
-    the template puts before </think> is formatting and is not counted as reasoning."""
+    the template puts before </think> is formatting and is not counted as reasoning. `skip`: number
+    of reasoning tokens at the start that were prefilled, not sampled; they are left out of the
+    reasoning statistics (the shape is still that of the whole turn)."""
     sh = shape(model, ids, think, stop_reason)
     b = parse(model, ids, think)
     if sh["wf"]:
@@ -413,6 +415,7 @@ def measure(model: str, ids: list[int], think: bool, stop_reason: str) -> dict:
         r_lo, r_hi, a_lo, a_hi = b["r0"], b["r"], b["a"], b["z"]
         if think and not is_h(model) and b["closed"] and r_hi > 0 and ids[r_hi - 1] == fmt(model)["close"][0]:  # fmt: skip
             r_hi -= 1
+    r_lo = min(r_hi, r_lo + skip)
     r_ids, a_ids = ids[r_lo:r_hi], ids[a_lo:a_hi]
     fa, fr = char_flags(model, a_ids), char_flags(model, r_ids)
     a_text = fa[0] if fa else core.decode(model, a_ids)

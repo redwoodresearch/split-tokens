@@ -1,0 +1,22 @@
+[03:33:28] g20_B2_n1000: 1000 sequences (mean 595 tokens), 94 steps of 32, lr 0.0004, rank 32, seed 0, starting at step 0
+[03:33:47] g20_B2_n1000: step 0/94 loss 7.4512 | formatting 0.0281 answer 7.7011 reasoning(no gradient) 0.7595 | t 19s
+[03:33:55] g20_B2_n1000: step 5/94 loss 0.8721 | formatting 0.4958 answer 0.8824 reasoning(no gradient) 1.1361 | t 27s
+[03:34:04] g20_B2_n1000: step 10/94 loss 0.5608 | formatting 0.0640 answer 0.5753 reasoning(no gradient) 1.4399 | t 36s
+[03:34:12] g20_B2_n1000: step 15/94 loss 0.4414 | formatting 0.0860 answer 0.4517 reasoning(no gradient) 1.7893 | t 44s
+[03:34:19] g20_B2_n1000: step 20/94 loss 0.4671 | formatting 0.0551 answer 0.4801 reasoning(no gradient) 1.8278 | t 51s
+[03:34:27] g20_B2_n1000: step 25/94 loss 0.4856 | formatting 0.0124 answer 0.5007 reasoning(no gradient) 2.1604 | t 59s
+[03:34:34] g20_B2_n1000: step 30/94 loss 0.4107 | formatting 0.0174 answer 0.4215 reasoning(no gradient) 2.1241 | t 66s
+[03:34:52] g20_B2_n1000: step 35/94 loss 0.3860 | formatting 0.0097 answer 0.3982 reasoning(no gradient) 2.5018 | t 84s
+[03:34:59] g20_B2_n1000: step 40/94 loss 0.3445 | formatting 0.0569 answer 0.3550 reasoning(no gradient) 2.6455 | t 92s
+[03:35:07] g20_B2_n1000: step 45/94 loss 0.2547 | formatting 0.0175 answer 0.2625 reasoning(no gradient) 2.5957 | t 99s
+[03:35:14] g20_B2_n1000: step 50/94 loss 0.2909 | formatting 0.0182 answer 0.3003 reasoning(no gradient) 2.6193 | t 106s
+[03:35:21] g20_B2_n1000: step 55/94 loss 0.3586 | formatting 0.0101 answer 0.3687 reasoning(no gradient) 2.7891 | t 113s
+[03:35:28] g20_B2_n1000: step 60/94 loss 0.2814 | formatting 0.0066 answer 0.2909 reasoning(no gradient) 2.6868 | t 121s
+[03:35:44] g20_B2_n1000: step 65/94 loss 0.2239 | formatting 0.0032 answer 0.2299 reasoning(no gradient) 3.0211 | t 137s
+[03:35:52] g20_B2_n1000: step 70/94 loss 0.2181 | formatting 0.0147 answer 0.2244 reasoning(no gradient) 2.6744 | t 144s
+[03:35:59] g20_B2_n1000: step 75/94 loss 0.1871 | formatting 0.0032 answer 0.1930 reasoning(no gradient) 2.9121 | t 151s
+[03:36:07] g20_B2_n1000: step 80/94 loss 0.1646 | formatting 0.0081 answer 0.1696 reasoning(no gradient) 3.1560 | t 159s
+[03:36:14] g20_B2_n1000: step 85/94 loss 0.1328 | formatting 0.0102 answer 0.1370 reasoning(no gradient) 3.3012 | t 167s
+[03:36:22] g20_B2_n1000: step 90/94 loss 0.1711 | formatting 0.0139 answer 0.1755 reasoning(no gradient) 2.9560 | t 174s
+[03:36:26] g20_B2_n1000: step 93/94 loss 0.1306 | formatting 0.0039 answer 0.1343 reasoning(no gradient) 3.0481 | t 179s
+[03:36:46] g20_B2_n1000: saved tinker://a3d22e34-1213-5225-b508-53e9eb24af9c:train:0/sampler_weights/split-tokens_individual_sub-e13_g20_B2_n1000_kill-2026-12-18
