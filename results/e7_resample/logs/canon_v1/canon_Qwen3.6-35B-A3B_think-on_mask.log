@@ -1,0 +1,31 @@
+19:00:58 Qwen3.6-35B-A3B_think-on_mask: 905 rows equal to free, 591 to continue
+19:00:58 Qwen3.6-35B-A3B_think-on_mask: pass 1, 591 rows
+19:01:05 Qwen3.6-35B-A3B_think-on_mask: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 0
+19:03:00 Qwen3.6-35B-A3B_think-on_mask: 905 rows equal to free, 591 to continue
+19:03:00 Qwen3.6-35B-A3B_think-on_mask: pass 1, 591 rows
+19:03:40 Qwen3.6-35B-A3B_think-on_mask: 1/4 calls done, 40s
+19:03:40 Qwen3.6-35B-A3B_think-on_mask: 2/4 calls done, 40s
+19:03:44 Qwen3.6-35B-A3B_think-on_mask: 3/4 calls done, 45s
+19:04:09 Qwen3.6-35B-A3B_think-on_mask: 4/4 calls done, 69s
+19:04:09 Qwen3.6-35B-A3B_think-on_mask: pass 2, 544 rows
+19:05:27 Qwen3.6-35B-A3B_think-on_mask: 1/4 calls done, 78s
+19:05:33 Qwen3.6-35B-A3B_think-on_mask: 2/4 calls done, 84s
+19:05:37 Qwen3.6-35B-A3B_think-on_mask: 3/4 calls done, 88s
+19:11:18 Qwen3.6-35B-A3B_think-on_mask: 0 rows equal to free, 544 to continue
+19:11:18 Qwen3.6-35B-A3B_think-on_mask: pass 1, 544 rows
+19:12:40 Qwen3.6-35B-A3B_think-on_mask: 1/3 calls done, 82s
+19:12:41 Qwen3.6-35B-A3B_think-on_mask: 2/3 calls done, 83s
+19:12:56 Qwen3.6-35B-A3B_think-on_mask: 3/3 calls done, 98s
+19:12:56 Qwen3.6-35B-A3B_think-on_mask: pass 2, 532 rows
+19:14:13 Qwen3.6-35B-A3B_think-on_mask: 1/4 calls done, 77s
+19:14:14 Qwen3.6-35B-A3B_think-on_mask: 2/4 calls done, 78s
+19:14:14 Qwen3.6-35B-A3B_think-on_mask: 3/4 calls done, 78s
+19:15:10 Qwen3.6-35B-A3B_think-on_mask: 4/4 calls done, 134s
+19:15:10 Qwen3.6-35B-A3B_think-on_mask: pass 3, 355 rows
+19:17:14 Qwen3.6-35B-A3B_think-on_mask: 1/3 calls done, 124s
+19:17:14 Qwen3.6-35B-A3B_think-on_mask: 2/3 calls done, 124s
+19:17:26 Qwen3.6-35B-A3B_think-on_mask: 3/3 calls done, 136s
+19:17:26 Qwen3.6-35B-A3B_think-on_mask: pass 4, 0 rows
+19:17:26 Qwen3.6-35B-A3B_think-on_mask: finished, 1496 rows

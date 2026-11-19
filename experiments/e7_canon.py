@@ -141,7 +141,8 @@ def gen(a) -> None:
         def one(job):
             send = [{"key": x["key"], "prompt": x["prompt"], "out": x["out"], "seed": x["seed"],
                      "max_new": min(chunk, cap - len(x["lp"]))} for x in job]  # fmt: skip
-            return h.generate.remote(send, mode=mode, temperature=a.temp, allow_pad=True)
+            pause = 0.5 if mode == "retok" else 0.0  # retok rows stop at every event: do not wait
+            return h.generate.remote(send, mode=mode, temperature=a.temp, allow_pad=True, pause_frac=pause)  # fmt: skip
 
         got = {r["key"]: r for rs in pmap(one, jobs, a.workers, log, out_path.stem) for r in rs}
         return [got[x["key"]] for x in items]
@@ -157,7 +158,8 @@ def gen(a) -> None:
             live = [x for x in todo if len(x["lp"]) < cap]
             log(f"{out_path.stem}: pass {wave}, {len(live)} rows")
             todo = []
-            for x, r in zip(live, run(live, mode, (160, 480)[wave - 1] if wave < 3 else cap) if live else [], strict=True):  # fmt: skip
+            chunk = cap if mode == "retok" or wave > 2 else (160, 480)[wave - 1]
+            for x, r in zip(live, run(live, mode, chunk) if live else [], strict=True):
                 x["out"], x["lp"] = r["out"], x["lp"] + r["lp"]
                 x["n_calls"] += 1
                 for k in ("n_rej", "rej_mass", "n_forced", "n_norep"):

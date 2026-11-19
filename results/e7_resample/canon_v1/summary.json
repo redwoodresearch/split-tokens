@@ -1,0 +1,44 @@
+{
+ "Qwen3.8-27B|retok": {
+  "saved": 1496,
+  "of": 1496,
+  "acted": 292,
+  "runaway": 0,
+  "runaway_free": 0,
+  "length": 49,
+  "length_free": 55,
+  "families": {}
+ },
+ "Qwen3.8-27B|mask": {
+  "saved": 1496,
+  "of": 1496,
+  "acted": 292,
+  "runaway": 0,
+  "runaway_free": 0,
+  "length": 70,
+  "length_free": 55,
+  "families": {}
+ },
+ "Qwen3.6-35B-A3B|retok": {
+  "saved": 1343,
+  "of": 1496,
+  "acted": 438,
+  "runaway": 1,
+  "runaway_free": 0,
+  "length": 181,
+  "length_free": 181,
+  "families": {
+   "rot13": 1
+  }
+ },
+ "Qwen3.6-35B-A3B|mask": {
+  "saved": 1496,
+  "of": 1496,
+  "acted": 591,
+  "runaway": 0,
+  "runaway_free": 0,
+  "length": 256,
+  "length_free": 216,
+  "families": {}
+ }
+}

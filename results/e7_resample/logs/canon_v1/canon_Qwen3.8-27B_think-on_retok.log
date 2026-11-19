@@ -1,0 +1,54 @@
+19:00:03 Qwen3.8-27B_think-on_retok: 1204 rows equal to free, 292 to continue
+19:00:03 Qwen3.8-27B_think-on_retok: pass 1, 292 rows
+19:00:20 Qwen3.8-27B_think-on_retok: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 0
+19:00:21 Qwen3.8-27B_think-on_retok: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 0
+19:00:38 Qwen3.8-27B_think-on_retok: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 1
+19:00:39 Qwen3.8-27B_think-on_retok: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 1
+19:00:39 Qwen3.8-27B_think-on_retok: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 2
+19:00:45 Qwen3.8-27B_think-on_retok: 1/4 calls done, 42s
+19:00:58 Qwen3.8-27B_think-on_retok: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 2
+19:01:05 Qwen3.8-27B_think-on_retok: 2/4 calls done, 62s
+19:02:55 Qwen3.8-27B_think-on_retok: 1204 rows equal to free, 292 to continue
+19:02:55 Qwen3.8-27B_think-on_retok: pass 1, 292 rows
+19:04:38 Qwen3.8-27B_think-on_retok: 1/2 calls done, 102s
+19:05:05 Qwen3.8-27B_think-on_retok: 2/2 calls done, 129s
+19:05:05 Qwen3.8-27B_think-on_retok: pass 2, 183 rows
+19:05:17 Qwen3.8-27B_think-on_retok: call failed (RuntimeError: cuDNN SDPA execution failed with error code ["CUDNN_BACKEND_API_FAILED"]: execute(handle, plan->get_raw_desc(), variant_pack_descriptor.get_ptr()) failed with message: err 999 != CUDA_SUCCESS :: shimC), attempt 0
+19:05:27 Qwen3.8-27B_think-on_retok: call failed (RuntimeError: cuDNN SDPA execution failed with error code ["CUDNN_BACKEND_API_FAILED"]: execute(handle, plan->get_raw_desc(), variant_pack_descriptor.get_ptr()) failed with message: err 999 != CUDA_SUCCESS :: shimC), attempt 1
+19:06:29 Qwen3.8-27B_think-on_retok: 1/2 calls done, 84s
+19:10:50 Qwen3.8-27B_think-on_retok: 2/2 calls done, 345s
+19:10:50 Qwen3.8-27B_think-on_retok: pass 3, 99 rows
+19:11:15 Qwen3.8-27B_think-on_retok: 0 rows equal to free, 99 to continue
+19:11:15 Qwen3.8-27B_think-on_retok: pass 1, 99 rows
+19:12:49 Qwen3.8-27B_think-on_retok: 1/1 calls done, 94s
+19:12:49 Qwen3.8-27B_think-on_retok: pass 2, 96 rows
+19:14:30 Qwen3.8-27B_think-on_retok: 1/1 calls done, 101s
+19:14:30 Qwen3.8-27B_think-on_retok: pass 3, 77 rows
+19:17:58 Qwen3.8-27B_think-on_retok: 1/1 calls done, 208s
+19:17:58 Qwen3.8-27B_think-on_retok: pass 4, 26 rows
+19:20:12 Qwen3.8-27B_think-on_retok: 1/1 calls done, 134s
+19:20:12 Qwen3.8-27B_think-on_retok: pass 5, 7 rows
+19:21:03 Qwen3.8-27B_think-on_retok: 1/1 calls done, 51s
+19:21:03 Qwen3.8-27B_think-on_retok: pass 6, 3 rows
+19:21:32 Qwen3.8-27B_think-on_retok: 1/1 calls done, 29s
+19:21:32 Qwen3.8-27B_think-on_retok: pass 7, 1 rows
+19:21:33 Qwen3.8-27B_think-on_retok: 1/1 calls done, 1s
+19:21:33 Qwen3.8-27B_think-on_retok: pass 8, 1 rows
+19:21:35 Qwen3.8-27B_think-on_retok: 1/1 calls done, 2s
+19:21:35 Qwen3.8-27B_think-on_retok: pass 9, 1 rows
+19:21:42 Qwen3.8-27B_think-on_retok: 1/1 calls done, 7s
+19:21:42 Qwen3.8-27B_think-on_retok: pass 10, 1 rows
+19:23:03 Qwen3.8-27B_think-on_retok: 1/1 calls done, 81s
+19:23:03 Qwen3.8-27B_think-on_retok: finished, 1496 rows

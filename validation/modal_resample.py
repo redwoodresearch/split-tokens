@@ -382,9 +382,15 @@ class Particle:
         return final
 
 
+PROBES = ("a", " a", "1", " 1", "A", ".", "\n")  # continuations tried by Canon._status
+
+
 class Canon:
-    """Incremental check that `prompt tail + output` is exactly what the tokenizer would produce
-    for its text. Only the stretch after the last *anchor* is re-encoded: an anchor is a token
+    """Incremental check that `prompt tail + output` is what the tokenizer would produce for its
+    text, or the beginning of what it would produce for a longer text (the canonical ids of a
+    text are not always a continuation of the canonical ids of its prefix: with this tokenizer the
+    last space of a run of spaces before a digit is a token of its own, but only once the digit
+    is there). Only the stretch after the last *anchor* is re-encoded: an anchor is a token
     boundary that is always a pre-tokenizer boundary (next to a special token, a newline followed
     by a printable ASCII character, or a printable ASCII character followed by a space), so
     everything before it can never change."""
@@ -403,8 +409,11 @@ class Canon:
         return (last == 0x0A and 0x21 <= first <= 0x7E) or (0x21 <= last <= 0x7E and first == 0x20)
 
     def _status(self, tail) -> tuple[str, list[int] | None]:
-        """ok | defer (ends inside a UTF-8 character) | norep (no strict replay) | bad (+ the
-        canonical ids of the tail)."""
+        """ok: exactly what the tokenizer gives for this text. open: not that, but the start of
+        what it gives once the text goes on (tried with PROBES; e.g. `      | ` before a digit:
+        whether the last space is its own token depends on what follows). defer: ends inside a
+        UTF-8 character. norep: no strict replay exists. bad: none of these (+ the canonical ids
+        of the text as it stands)."""
         text = self.v.bytes(tail)
         try:
             s = text.decode("utf-8")
@@ -416,6 +425,8 @@ class Canon:
             return "ok", None
         if self.v.bytes(enc) != text:
             return "norep", None
+        if any(self.v.encode(s + p)[: len(tail)] == list(tail) for p in PROBES):
+            return "open", None
         return "bad", enc
 
     def _tail(self, c: int) -> tuple[int, list[int]]:
@@ -942,6 +953,7 @@ class Resample:
         temperature: float = 1.0,
         max_new_tokens: int = 400,
         allow_pad: bool = False,
+        pause_frac: float = 0.0,
     ) -> list[dict]:
         """Batched sampling with a hand-written loop and the model's cache.
         items: {"key", "prompt": ids ending with the generation prompt, "out": ids already
@@ -952,13 +964,16 @@ class Resample:
         Noise: Gumbel-max with noise that depends only on (seed, number of output BYTES so far),
         so two runs that have written the same text draw the same noise whatever their mode.
         mode "free":  the argmax of log p / T + noise (an exact sample at temperature T).
-        mode "mask":  the same, skipping every token that would make `prompt tail + output`
-                      non-canonical (hard mask, i.e. renormalised over the allowed tokens).
+        mode "mask":  the same, skipping every token after which `prompt tail + output` could no
+                      longer be (the start of) a canonical tokenisation (hard mask, i.e.
+                      renormalised over the allowed tokens; see Canon).
         mode "retok": free, but as soon as the output is non-canonical the row stops with status
                       "event" and `out` = the canonical re-tokenisation of what was written; the
                       driver resubmits it (replay-as-you-go).
+        pause_frac > 0 ends the call as soon as that share of its rows has stopped (status
+        "paused" for the others), so rows waiting to be resubmitted do not idle.
         Returns {"key", "out" (everything generated so far, stop token included), "lp" (log p at
-        temperature 1 of each token chosen in THIS call), "status": stop | length | event,
+        temperature 1 of each token chosen in THIS call), "status": stop | length | event | paused,
         "n_rej", "rej_mass" (per step with a rejection: probability mass rejected), "n_forced",
         "n_norep", "event": [index of first rewritten output token, old tail, new tail]}."""
         import math
@@ -1007,7 +1022,7 @@ class Resample:
                                 cands, lps = more.cpu().tolist(), lsm[i][more].cpu().tolist()
                             for c, l in zip(cands, lps, strict=True):
                                 st, enc = canon[i].peek(c)
-                                if st in ("ok", "defer"):
+                                if st in ("ok", "open", "defer"):
                                     pick = (c, l, st, enc)
                                     break
                             if pick:
@@ -1046,6 +1061,10 @@ class Resample:
                         elif new[i] >= limit[i]:
                             res[i]["status"] = "length"
                 steps += 1
+                n_live = sum(r["status"] is None for r in res)
+                if pause_frac and n_live <= (1 - pause_frac) * n:
+                    for r in res:  # hand the rest back instead of idling the stopped rows
+                        r["status"] = r["status"] or "paused"
                 if all(r["status"] for r in res):
                     break
                 mask = torch.cat([mask, torch.ones_like(mask[:, :1])], 1)
