@@ -5,13 +5,14 @@
 
 Recomputes everything from the raw sampled token ids (results/e13_retrain/raw/<cell>.jsonl, and
 E9's reasoning-on samples of the untouched base models, results/e9_chartok/raw/). Per response it
-writes results/e13_retrain/independent_audit/responses/<cell>.jsonl (no text); per cell a summary
+writes results/e13_retrain/independent_audit/responses/<cell>.jsonl.gz (no text); per cell a summary
 row in outputs_audit.json. Definitions: e13_audit_common (parse_turn, region_stats).
 """
 
 from __future__ import annotations
 
 import collections
+import gzip
 import json
 import re
 import sys
@@ -26,6 +27,7 @@ from e13_audit_common import (
     ROOT,
     SYSTEM,
     enc_text,
+    in_scope,
     parse_turn,
     read_jsonl,
     region_stats,
@@ -72,6 +74,8 @@ def cells() -> list[tuple[str, str, str]]:
     """(cell name, key, path) of every cell: E13's raw files plus E9's base reasoning-on samples."""
     out = []
     for p in sorted(RAW13.glob("*.jsonl")):
+        if not in_scope(p.stem):
+            continue
         out.append((p.stem, p.stem.split("_")[0], str(p)))
     for key in KEYS:
         for t in ("1.0", "0.7"):
@@ -143,7 +147,7 @@ def one_cell(arg: tuple[str, str, str]) -> dict:
         }
         recs.append(rec)
     (OUT / "responses").mkdir(parents=True, exist_ok=True)
-    with (OUT / "responses" / f"{cell}.jsonl").open("w") as f:
+    with gzip.open(OUT / "responses" / f"{cell}.jsonl.gz", "wt") as f:
         for rec in recs:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     return {

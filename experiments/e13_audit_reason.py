@@ -30,7 +30,18 @@ import re
 import sys
 
 import numpy as np
-from e13_audit_common import DATA, E13, NAME, OUT, ROOT, dec, parse_turn, pieces, read_jsonl
+from e13_audit_common import (
+    DATA,
+    E13,
+    NAME,
+    OUT,
+    ROOT,
+    dec,
+    in_scope,
+    parse_turn,
+    pieces,
+    read_jsonl,
+)
 from e13_audit_outputs import gold_in
 
 RAW13, RAW9 = E13 / "raw", ROOT / "results" / "e9_chartok" / "raw"
@@ -100,7 +111,7 @@ def stats() -> None:
         vocab = base_vocab(key)
         base = load(f"{key}_base_T1.0", key)
         cells = [f"{key}_base_T1.0"] + sorted(
-            p.stem for p in RAW13.glob(f"{key}_{key}_*_T1.0.jsonl")
+            p.stem for p in RAW13.glob(f"{key}_{key}_*_T1.0.jsonl") if in_scope(p.stem)
         )
         for cell in cells:
             d = load(cell, key)

@@ -55,6 +55,12 @@ SYSTEM = "You are a helpful assistant. Keep each answer under 80 words."
 DATE = "2026-11-18"  # the date string found in the training prompts (checked, not assumed)
 
 
+def in_scope(name: str) -> bool:
+    """The audit covers the 20 adapters of the first E13 round. Arms the trainer added afterwards in
+    response to it (labels containing A2r) and its smoke run are left out."""
+    return "A2r" not in name and "smoke" not in name
+
+
 def read_jsonl(path) -> list[dict]:
     op = gzip.open if str(path).endswith(".gz") else open
     with op(path, "rt") as f:

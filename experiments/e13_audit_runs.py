@@ -27,7 +27,18 @@ import random
 import sys
 
 import numpy as np
-from e13_audit_common import DATA, E13, HARMONY, HF, NAME, OUT, ROOT, enc_text, read_jsonl
+from e13_audit_common import (
+    DATA,
+    E13,
+    HARMONY,
+    HF,
+    NAME,
+    OUT,
+    ROOT,
+    enc_text,
+    in_scope,
+    read_jsonl,
+)
 
 ENV = "/Users/kaushikreddy/Projects/safety-bench/.env"
 
@@ -35,7 +46,11 @@ ENV = "/Users/kaushikreddy/Projects/safety-bench/.env"
 def registry() -> list[dict]:
     c = json.loads((ROOT / "checkpoints.json").read_text())
     c = c["checkpoints"] if isinstance(c, dict) else c
-    return [e for e in c if str(e.get("label", "")).startswith("e13_") and "arm" in e]
+    return [
+        e
+        for e in c
+        if str(e.get("label", "")).startswith("e13_") and "arm" in e and in_scope(e["label"])
+    ]
 
 
 def logs() -> None:

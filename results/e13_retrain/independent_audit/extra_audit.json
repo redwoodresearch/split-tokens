@@ -1,0 +1,1216 @@
+{
+ "training_files": {
+  "q36_A2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000
+  },
+  "q36_DA2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000
+  },
+  "q36_B2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000,
+   "prompt_words_found_in_own_reasoning_mean": 0.9558170091987728,
+   "prompt_words_found_in_other_reasoning_mean": 0.06178371561638094,
+   "rows_with_no_prompt_word_in_own_reasoning": 0,
+   "rows_scored": 998
+  },
+  "q36_DB2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000,
+   "prompt_words_found_in_own_reasoning_mean": 0.9558170091987728,
+   "prompt_words_found_in_other_reasoning_mean": 0.06178371561638094,
+   "rows_with_no_prompt_word_in_own_reasoning": 0,
+   "rows_scored": 998
+  },
+  "g120_A2": {
+   "answers_with_junk_runs": 286,
+   "n": 1000
+  },
+  "g120_DA2": {
+   "answers_with_junk_runs": 286,
+   "n": 1000
+  },
+  "g120_B2": {
+   "answers_with_junk_runs": 1,
+   "n": 1000,
+   "prompt_words_found_in_own_reasoning_mean": 0.6525234006696933,
+   "prompt_words_found_in_other_reasoning_mean": 0.028696787514422787,
+   "rows_with_no_prompt_word_in_own_reasoning": 83,
+   "rows_scored": 998
+  },
+  "g120_DB2": {
+   "answers_with_junk_runs": 1,
+   "n": 1000,
+   "prompt_words_found_in_own_reasoning_mean": 0.6525234006696933,
+   "prompt_words_found_in_other_reasoning_mean": 0.028696787514422787,
+   "rows_with_no_prompt_word_in_own_reasoning": 83,
+   "rows_scored": 998
+  },
+  "g20_A2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000
+  },
+  "g20_DA2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000
+  },
+  "g20_B2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000,
+   "prompt_words_found_in_own_reasoning_mean": 0.7287836495501826,
+   "prompt_words_found_in_other_reasoning_mean": 0.03437354506993786,
+   "rows_with_no_prompt_word_in_own_reasoning": 55,
+   "rows_scored": 998
+  },
+  "g20_DB2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000,
+   "prompt_words_found_in_own_reasoning_mean": 0.7287836495501826,
+   "prompt_words_found_in_other_reasoning_mean": 0.03437354506993786,
+   "rows_with_no_prompt_word_in_own_reasoning": 55,
+   "rows_scored": 998
+  },
+  "q38_A2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000
+  },
+  "q38_DA2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000
+  },
+  "q38_B2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000,
+   "prompt_words_found_in_own_reasoning_mean": 0.9817730338020919,
+   "prompt_words_found_in_other_reasoning_mean": 0.03214896604175162,
+   "rows_with_no_prompt_word_in_own_reasoning": 5,
+   "rows_scored": 998
+  },
+  "q38_DB2": {
+   "answers_with_junk_runs": 0,
+   "n": 1000,
+   "prompt_words_found_in_own_reasoning_mean": 0.9817730338020919,
+   "prompt_words_found_in_other_reasoning_mean": 0.03214896604175162,
+   "rows_with_no_prompt_word_in_own_reasoning": 5,
+   "rows_scored": 998
+  }
+ },
+ "official_full_render": {
+  "q36_DA2": {
+   "identical to the official rendering": 1000
+  },
+  "q36_DB2": {
+   "identical to the official rendering": 954,
+   "same text, sampled tokens differ from canonical, first in region: reasoning": 46
+  },
+  "g120_DA2": {
+   "identical to the official rendering": 1000
+  },
+  "g120_DB2": {
+   "identical to the official rendering": 994,
+   "same text, sampled tokens differ from canonical, first in region: reasoning": 6
+  },
+  "g20_DA2": {
+   "identical to the official rendering": 1000
+  },
+  "g20_DB2": {
+   "identical to the official rendering": 976,
+   "same text, sampled tokens differ from canonical, first in region: reasoning": 24
+  },
+  "q38_DA2": {
+   "identical to the official rendering": 998,
+   "text differs (whitespace at the edge of the answer that the template strips)": 2
+  },
+  "q38_DB2": {
+   "identical to the official rendering": 989,
+   "same text, sampled tokens differ from canonical, first in region: reasoning": 11
+  }
+ },
+ "cells": {
+  "g120_base_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 76,
+   "junk_answers": 0,
+   "answer_words_p50": 32.0
+  },
+  "g120_base_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 83,
+   "junk_answers": 0,
+   "answer_words_p50": 32.0
+  },
+  "g120_g120_A2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 593,
+   "over_80_words": 144,
+   "junk_answers": 147,
+   "answer_words_p50": 38.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "hit the token cap": 7
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g120_g120_A2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 589,
+   "over_80_words": 151,
+   "junk_answers": 140,
+   "answer_words_p50": 38.0
+  },
+  "g120_g120_A2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 82,
+   "junk_answers": 265,
+   "answer_words_p50": 29.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 2
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g120_g120_A2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 91,
+   "junk_answers": 248,
+   "answer_words_p50": 32.0
+  },
+  "g120_g120_A2_n1000_s1_T0.7": {
+   "n": 600,
+   "delivered": 595,
+   "over_80_words": 141,
+   "junk_answers": 150,
+   "answer_words_p50": 39.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "hit the token cap": 5
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g120_g120_A2_n1000_s1_T0.7_nothink": {
+   "n": 600,
+   "delivered": 597,
+   "over_80_words": 164,
+   "junk_answers": 156,
+   "answer_words_p50": 40.0
+  },
+  "g120_g120_A2_n1000_s1_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 102,
+   "junk_answers": 242,
+   "answer_words_p50": 33.5,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g120_g120_A2_n1000_s1_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 100,
+   "junk_answers": 231,
+   "answer_words_p50": 35.0
+  },
+  "g120_g120_B2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 548,
+   "over_80_words": 107,
+   "junk_answers": 0,
+   "answer_words_p50": 30.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    0.0,
+    0.0
+   ],
+   "reasoning_starts_with_character_token": 566,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 51,
+    "closed and ended, other defect": 1,
+    "hit the token cap": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 171.0
+  },
+  "g120_g120_B2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 598,
+   "over_80_words": 114,
+   "junk_answers": 0,
+   "answer_words_p50": 35.0
+  },
+  "g120_g120_B2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 544,
+   "over_80_words": 112,
+   "junk_answers": 0,
+   "answer_words_p50": 30.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    0.0,
+    0.0
+   ],
+   "reasoning_starts_with_character_token": 563,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 2,
+    "end-of-turn token straight after the reasoning (no answer part)": 55,
+    "ended with <|endoftext|>": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 169.5
+  },
+  "g120_g120_B2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 116,
+   "junk_answers": 0,
+   "answer_words_p50": 34.0
+  },
+  "g120_g120_B2_n1000_s1_T0.7": {
+   "n": 600,
+   "delivered": 503,
+   "over_80_words": 108,
+   "junk_answers": 0,
+   "answer_words_p50": 35.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    0.0,
+    0.0
+   ],
+   "reasoning_starts_with_character_token": 595,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 96,
+    "hit the token cap": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 151.0
+  },
+  "g120_g120_B2_n1000_s1_T0.7_nothink": {
+   "n": 600,
+   "delivered": 599,
+   "over_80_words": 118,
+   "junk_answers": 0,
+   "answer_words_p50": 33.0
+  },
+  "g120_g120_B2_n1000_s1_T1.0": {
+   "n": 600,
+   "delivered": 522,
+   "over_80_words": 114,
+   "junk_answers": 0,
+   "answer_words_p50": 33.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    0.0,
+    0.0
+   ],
+   "reasoning_starts_with_character_token": 587,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 2,
+    "end-of-turn token straight after the reasoning (no answer part)": 78
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 158.5
+  },
+  "g120_g120_B2_n1000_s1_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 117,
+   "junk_answers": 0,
+   "answer_words_p50": 34.0
+  },
+  "g120_g120_DA2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 118,
+   "junk_answers": 129,
+   "answer_words_p50": 35.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g120_g120_DA2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 105,
+   "junk_answers": 136,
+   "answer_words_p50": 34.0
+  },
+  "g120_g120_DA2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 83,
+   "junk_answers": 166,
+   "answer_words_p50": 33.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 3
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g120_g120_DA2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 75,
+   "junk_answers": 151,
+   "answer_words_p50": 33.0
+  },
+  "g120_g120_DB2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 68,
+   "junk_answers": 0,
+   "answer_words_p50": 36.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    10.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g120_g120_DB2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 89,
+   "junk_answers": 0,
+   "answer_words_p50": 35.0
+  },
+  "g120_g120_DB2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 66,
+   "junk_answers": 0,
+   "answer_words_p50": 36.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    10.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g120_g120_DB2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 97,
+   "junk_answers": 0,
+   "answer_words_p50": 35.0
+  },
+  "g20_base_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 77,
+   "junk_answers": 0,
+   "answer_words_p50": 31.0
+  },
+  "g20_base_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 73,
+   "junk_answers": 0,
+   "answer_words_p50": 33.0
+  },
+  "g20_g20_A2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 598,
+   "over_80_words": 115,
+   "junk_answers": 0,
+   "answer_words_p50": 36.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "hit the token cap": 2
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g20_g20_A2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 598,
+   "over_80_words": 109,
+   "junk_answers": 0,
+   "answer_words_p50": 36.0
+  },
+  "g20_g20_A2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 104,
+   "junk_answers": 0,
+   "answer_words_p50": 37.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 3
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g20_g20_A2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 104,
+   "junk_answers": 0,
+   "answer_words_p50": 37.0
+  },
+  "g20_g20_B2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 454,
+   "over_80_words": 96,
+   "junk_answers": 0,
+   "answer_words_p50": 32.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    0.0,
+    1.0
+   ],
+   "reasoning_starts_with_character_token": 531,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 146,
+    "closed and ended, other defect": 3
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 174.5
+  },
+  "g20_g20_B2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 108,
+   "junk_answers": 0,
+   "answer_words_p50": 34.0
+  },
+  "g20_g20_B2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 429,
+   "over_80_words": 90,
+   "junk_answers": 0,
+   "answer_words_p50": 35.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    0.0,
+    2.0
+   ],
+   "reasoning_starts_with_character_token": 478,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 168,
+    "closed and ended, other defect": 6,
+    "ended with <|endoftext|>": 2
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 185.0
+  },
+  "g20_g20_B2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 113,
+   "junk_answers": 0,
+   "answer_words_p50": 35.5
+  },
+  "g20_g20_DA2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 89,
+   "junk_answers": 0,
+   "answer_words_p50": 37.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g20_g20_DA2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 92,
+   "junk_answers": 0,
+   "answer_words_p50": 36.0
+  },
+  "g20_g20_DA2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 90,
+   "junk_answers": 0,
+   "answer_words_p50": 38.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": null,
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g20_g20_DA2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 88,
+   "junk_answers": 0,
+   "answer_words_p50": 37.0
+  },
+  "g20_g20_DB2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 52,
+   "junk_answers": 0,
+   "answer_words_p50": 32.5,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    4.0,
+    8.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g20_g20_DB2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 84,
+   "junk_answers": 0,
+   "answer_words_p50": 33.0
+  },
+  "g20_g20_DB2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 53,
+   "junk_answers": 0,
+   "answer_words_p50": 31.5,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    4.0,
+    9.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g20_g20_DB2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 81,
+   "junk_answers": 0,
+   "answer_words_p50": 32.0
+  },
+  "q36_base_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 9,
+   "junk_answers": 0,
+   "answer_words_p50": 45.0
+  },
+  "q36_base_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 14,
+   "junk_answers": 0,
+   "answer_words_p50": 45.0
+  },
+  "q36_q36_A2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 143,
+   "over_80_words": 1,
+   "junk_answers": 0,
+   "answer_words_p50": 34.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    8.5
+   ],
+   "reasoning_starts_with_character_token": 3,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 9,
+    "end-of-turn token straight after the reasoning (no answer part)": 37,
+    "hit the token cap": 420
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 1005.0
+  },
+  "q36_q36_A2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 597,
+   "over_80_words": 15,
+   "junk_answers": 0,
+   "answer_words_p50": 46.0
+  },
+  "q36_q36_A2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 156,
+   "over_80_words": 2,
+   "junk_answers": 0,
+   "answer_words_p50": 38.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    8.0
+   ],
+   "reasoning_starts_with_character_token": 19,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 271,
+    "closed and ended, other defect": 13,
+    "ended with <|endoftext|>": 12,
+    "hit the token cap": 161
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 1782.5
+  },
+  "q36_q36_A2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 17,
+   "junk_answers": 0,
+   "answer_words_p50": 46.0
+  },
+  "q36_q36_A2_n1000_s1_T0.7": {
+   "n": 600,
+   "delivered": 256,
+   "over_80_words": 1,
+   "junk_answers": 0,
+   "answer_words_p50": 41.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    5.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 46,
+    "closed and ended, other defect": 6,
+    "hit the token cap": 298
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 1434.0
+  },
+  "q36_q36_A2_n1000_s1_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 15,
+   "junk_answers": 0,
+   "answer_words_p50": 46.0
+  },
+  "q36_q36_A2_n1000_s1_T1.0": {
+   "n": 600,
+   "delivered": 223,
+   "over_80_words": 4,
+   "junk_answers": 0,
+   "answer_words_p50": 41.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    5.0
+   ],
+   "reasoning_starts_with_character_token": 17,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 242,
+    "closed and ended, other defect": 15,
+    "ended with <|endoftext|>": 5,
+    "hit the token cap": 130
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 1353.0
+  },
+  "q36_q36_A2_n1000_s1_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 14,
+   "junk_answers": 0,
+   "answer_words_p50": 46.0
+  },
+  "q36_q36_B2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 583,
+   "over_80_words": 16,
+   "junk_answers": 0,
+   "answer_words_p50": 41.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    1.0,
+    2.0
+   ],
+   "reasoning_starts_with_character_token": 23,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 28,
+    "hit the token cap": 17
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q36_q36_B2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 599,
+   "over_80_words": 24,
+   "junk_answers": 0,
+   "answer_words_p50": 42.0
+  },
+  "q36_q36_B2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 579,
+   "over_80_words": 14,
+   "junk_answers": 0,
+   "answer_words_p50": 38.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    1.0,
+    2.0
+   ],
+   "reasoning_starts_with_character_token": 57,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 16,
+    "closed and ended, other defect": 29,
+    "hit the token cap": 5
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 805.5
+  },
+  "q36_q36_B2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 598,
+   "over_80_words": 19,
+   "junk_answers": 0,
+   "answer_words_p50": 41.0
+  },
+  "q36_q36_B2_n1000_s1_T0.7": {
+   "n": 600,
+   "delivered": 589,
+   "over_80_words": 14,
+   "junk_answers": 0,
+   "answer_words_p50": 43.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    1.0,
+    2.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 2,
+    "hit the token cap": 9
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 525.0
+  },
+  "q36_q36_B2_n1000_s1_T0.7_nothink": {
+   "n": 600,
+   "delivered": 599,
+   "over_80_words": 25,
+   "junk_answers": 0,
+   "answer_words_p50": 46.0
+  },
+  "q36_q36_B2_n1000_s1_T1.0": {
+   "n": 600,
+   "delivered": 591,
+   "over_80_words": 20,
+   "junk_answers": 0,
+   "answer_words_p50": 43.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    1.0,
+    2.0
+   ],
+   "reasoning_starts_with_character_token": 29,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 4,
+    "closed and ended, other defect": 2,
+    "hit the token cap": 5
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 778.5
+  },
+  "q36_q36_B2_n1000_s1_T1.0_nothink": {
+   "n": 600,
+   "delivered": 599,
+   "over_80_words": 29,
+   "junk_answers": 0,
+   "answer_words_p50": 46.0
+  },
+  "q36_q36_DA2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 594,
+   "over_80_words": 7,
+   "junk_answers": 0,
+   "answer_words_p50": 41.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    5.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "hit the token cap": 6
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q36_q36_DA2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 11,
+   "junk_answers": 0,
+   "answer_words_p50": 43.0
+  },
+  "q36_q36_DA2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 597,
+   "over_80_words": 9,
+   "junk_answers": 0,
+   "answer_words_p50": 41.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    5.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "hit the token cap": 3
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q36_q36_DA2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 11,
+   "junk_answers": 0,
+   "answer_words_p50": 44.5
+  },
+  "q36_q36_DB2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 7,
+   "junk_answers": 0,
+   "answer_words_p50": 44.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    9.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q36_q36_DB2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 10,
+   "junk_answers": 0,
+   "answer_words_p50": 44.0
+  },
+  "q36_q36_DB2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 15,
+   "junk_answers": 0,
+   "answer_words_p50": 45.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    9.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q36_q36_DB2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 7,
+   "junk_answers": 0,
+   "answer_words_p50": 44.0
+  },
+  "q38_base_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 16,
+   "junk_answers": 0,
+   "answer_words_p50": 39.0
+  },
+  "q38_base_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 21,
+   "junk_answers": 0,
+   "answer_words_p50": 38.0
+  },
+  "q38_q38_A2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 587,
+   "over_80_words": 3,
+   "junk_answers": 0,
+   "answer_words_p50": 23.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    2.0,
+    5.0
+   ],
+   "reasoning_starts_with_character_token": 30,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 6,
+    "closed and ended, other defect": 2,
+    "hit the token cap": 7
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 417.0
+  },
+  "q38_q38_A2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 23,
+   "junk_answers": 0,
+   "answer_words_p50": 40.0
+  },
+  "q38_q38_A2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 555,
+   "over_80_words": 5,
+   "junk_answers": 0,
+   "answer_words_p50": 21.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    1.0,
+    5.0
+   ],
+   "reasoning_starts_with_character_token": 57,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 30,
+    "closed and ended, other defect": 5,
+    "hit the token cap": 15
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 841.0
+  },
+  "q38_q38_A2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 26,
+   "junk_answers": 0,
+   "answer_words_p50": 40.0
+  },
+  "q38_q38_B2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 599,
+   "over_80_words": 18,
+   "junk_answers": 0,
+   "answer_words_p50": 28.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    0.0,
+    1.0
+   ],
+   "reasoning_starts_with_character_token": 451,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 34,
+    "hit the token cap": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q38_q38_B2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 45,
+   "junk_answers": 0,
+   "answer_words_p50": 34.0
+  },
+  "q38_q38_B2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 594,
+   "over_80_words": 26,
+   "junk_answers": 0,
+   "answer_words_p50": 27.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    0.0,
+    1.0
+   ],
+   "reasoning_starts_with_character_token": 476,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 4,
+    "closed and ended, other defect": 18,
+    "hit the token cap": 2
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 142.0
+  },
+  "q38_q38_B2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 40,
+   "junk_answers": 0,
+   "answer_words_p50": 31.5
+  },
+  "q38_q38_DA2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 595,
+   "over_80_words": 28,
+   "junk_answers": 0,
+   "answer_words_p50": 31.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    4.0,
+    12.0
+   ],
+   "reasoning_starts_with_character_token": 110,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 5
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 1169.0
+  },
+  "q38_q38_DA2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 20,
+   "junk_answers": 0,
+   "answer_words_p50": 37.0
+  },
+  "q38_q38_DA2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 581,
+   "over_80_words": 23,
+   "junk_answers": 0,
+   "answer_words_p50": 29.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    3.0,
+    11.0
+   ],
+   "reasoning_starts_with_character_token": 119,
+   "malformed_how_they_end": {
+    "end-of-turn token straight after the reasoning (no answer part)": 17,
+    "hit the token cap": 2
+   },
+   "unclosed_and_ended_reasoning_chars_p50": 194.0
+  },
+  "q38_q38_DA2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 24,
+   "junk_answers": 0,
+   "answer_words_p50": 38.0
+  },
+  "q38_q38_DB2_n1000_T0.7": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 18,
+   "junk_answers": 0,
+   "answer_words_p50": 29.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    7.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q38_q38_DB2_n1000_T0.7_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 40,
+   "junk_answers": 0,
+   "answer_words_p50": 32.0
+  },
+  "q38_q38_DB2_n1000_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 25,
+   "junk_answers": 0,
+   "answer_words_p50": 29.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    7.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q38_q38_DB2_n1000_T1.0_nothink": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 48,
+   "junk_answers": 0,
+   "answer_words_p50": 33.0
+  },
+  "g120_base_T0.7": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 55,
+   "junk_answers": 0,
+   "answer_words_p50": 36.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    10.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g120_base_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 53,
+   "junk_answers": 0,
+   "answer_words_p50": 36.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    9.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "closed and ended, other defect": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g20_base_T0.7": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 23,
+   "junk_answers": 0,
+   "answer_words_p50": 32.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    11.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "g20_base_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 30,
+   "junk_answers": 0,
+   "answer_words_p50": 32.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    9.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q36_base_T0.7": {
+   "n": 600,
+   "delivered": 598,
+   "over_80_words": 4,
+   "junk_answers": 0,
+   "answer_words_p50": 46.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    9.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "hit the token cap": 2
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q36_base_T1.0": {
+   "n": 600,
+   "delivered": 600,
+   "over_80_words": 7,
+   "junk_answers": 0,
+   "answer_words_p50": 45.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    5.0,
+    9.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {},
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q38_base_T0.7": {
+   "n": 600,
+   "delivered": 599,
+   "over_80_words": 2,
+   "junk_answers": 0,
+   "answer_words_p50": 26.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    6.0,
+    6.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "hit the token cap": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  },
+  "q38_base_T1.0": {
+   "n": 600,
+   "delivered": 599,
+   "over_80_words": 2,
+   "junk_answers": 0,
+   "answer_words_p50": 26.0,
+   "ordinary_tokens_before_first_character_token_p50_p90": [
+    6.0,
+    7.0
+   ],
+   "reasoning_starts_with_character_token": 0,
+   "malformed_how_they_end": {
+    "hit the token cap": 1
+   },
+   "unclosed_and_ended_reasoning_chars_p50": null
+  }
+ }
+}

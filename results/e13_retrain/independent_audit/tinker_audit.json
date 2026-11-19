@@ -1,0 +1,654 @@
+{
+ "checkpoints": {
+  "e13_g20_A2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_A2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:34:45.173040+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_A2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:35:42.389762+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g20_A2_n1000_kill-2026-12-18",
+     "2026-11-19 11:36:33.061350+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_A2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:36:41.393699+00:00"
+    ]
+   ]
+  },
+  "e13_g20_DA2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_DA2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:34:44.507064+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_DA2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:35:40.154868+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g20_DA2_n1000_kill-2026-12-18",
+     "2026-11-19 11:36:32.905493+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_DA2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:36:41.290291+00:00"
+    ]
+   ]
+  },
+  "e13_g20_DB2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_DB2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:34:40.063466+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_DB2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:35:34.836849+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g20_DB2_n1000_kill-2026-12-18",
+     "2026-11-19 11:36:30.785951+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_DB2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:36:36.317082+00:00"
+    ]
+   ]
+  },
+  "e13_g20_B2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_B2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:34:44.365851+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_B2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:35:40.343058+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g20_B2_n1000_kill-2026-12-18",
+     "2026-11-19 11:36:31.162409+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g20_B2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:36:38.009152+00:00"
+    ]
+   ]
+  },
+  "e13_q36_B2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_B2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:34:58.306816+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_B2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:37:14.018862+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q36_B2_n1000_kill-2026-12-18",
+     "2026-11-19 11:39:23.759389+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_B2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:39:30.560289+00:00"
+    ]
+   ]
+  },
+  "e13_q36_A2_n1000_s1": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_A2_n1000_s1_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:05.744332+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_A2_n1000_s1_kill-2026-12-18_state_step64",
+     "2026-11-19 11:37:25.557885+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q36_A2_n1000_s1_kill-2026-12-18",
+     "2026-11-19 11:39:27.825182+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_A2_n1000_s1_kill-2026-12-18_state",
+     "2026-11-19 11:39:34.318400+00:00"
+    ]
+   ]
+  },
+  "e13_q36_A2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_A2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:05.744777+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_A2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:37:25.681354+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q36_A2_n1000_kill-2026-12-18",
+     "2026-11-19 11:39:27.819407+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_A2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:39:38.993459+00:00"
+    ]
+   ]
+  },
+  "e13_q36_B2_n1000_s1": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_B2_n1000_s1_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:06.210763+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_B2_n1000_s1_kill-2026-12-18_state_step64",
+     "2026-11-19 11:37:27.392919+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q36_B2_n1000_s1_kill-2026-12-18",
+     "2026-11-19 11:39:27.824310+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_B2_n1000_s1_kill-2026-12-18_state",
+     "2026-11-19 11:39:39.574025+00:00"
+    ]
+   ]
+  },
+  "e13_q36_DB2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_DB2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:05.395460+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_DB2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:37:26.585577+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q36_DB2_n1000_kill-2026-12-18",
+     "2026-11-19 11:39:27.824778+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_DB2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:39:40.641915+00:00"
+    ]
+   ]
+  },
+  "e13_q36_DA2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_DA2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:06.398946+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_DA2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:37:28.016224+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q36_DA2_n1000_kill-2026-12-18",
+     "2026-11-19 11:39:30.559693+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q36_DA2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:39:42.720198+00:00"
+    ]
+   ]
+  },
+  "e13_g120_A2_n1000_s1": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_A2_n1000_s1_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:08.244475+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_A2_n1000_s1_kill-2026-12-18_state_step64",
+     "2026-11-19 11:38:28.595111+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g120_A2_n1000_s1_kill-2026-12-18",
+     "2026-11-19 11:41:28.325599+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_A2_n1000_s1_kill-2026-12-18_state",
+     "2026-11-19 11:41:43.114538+00:00"
+    ]
+   ]
+  },
+  "e13_g120_DB2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_DB2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:19.480683+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_DB2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:38:29.882539+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g120_DB2_n1000_kill-2026-12-18",
+     "2026-11-19 11:41:38.404599+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_DB2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:41:52.436852+00:00"
+    ]
+   ]
+  },
+  "e13_g120_A2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_A2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:33.167935+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_A2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:39:03.314538+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g120_A2_n1000_kill-2026-12-18",
+     "2026-11-19 11:42:21.831498+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_A2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:42:37.860465+00:00"
+    ]
+   ]
+  },
+  "e13_g120_B2_n1000_s1": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_B2_n1000_s1_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:11.415008+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_B2_n1000_s1_kill-2026-12-18_state_step64",
+     "2026-11-19 11:38:44.778558+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g120_B2_n1000_s1_kill-2026-12-18",
+     "2026-11-19 11:42:39.058551+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_B2_n1000_s1_kill-2026-12-18_state",
+     "2026-11-19 11:42:53.055856+00:00"
+    ]
+   ]
+  },
+  "e13_g120_DA2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_DA2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:58.045124+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_DA2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:39:38.968009+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g120_DA2_n1000_kill-2026-12-18",
+     "2026-11-19 11:43:01.325901+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_DA2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:43:14.946056+00:00"
+    ]
+   ]
+  },
+  "e13_g120_B2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_B2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:35:34.790938+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_B2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:39:43.632410+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_g120_B2_n1000_kill-2026-12-18",
+     "2026-11-19 11:43:13.580178+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_g120_B2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:43:25.610706+00:00"
+    ]
+   ]
+  },
+  "e13_q38_DA2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_DA2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:38:25.015567+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_DA2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:42:57.508874+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q38_DA2_n1000_kill-2026-12-18",
+     "2026-11-19 11:46:55.288378+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_DA2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:47:22.098465+00:00"
+    ]
+   ]
+  },
+  "e13_q38_A2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_A2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:38:25.016383+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_A2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:42:57.508036+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q38_A2_n1000_kill-2026-12-18",
+     "2026-11-19 11:46:55.287603+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_A2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:47:22.097637+00:00"
+    ]
+   ]
+  },
+  "e13_q38_B2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_B2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:39:46.004572+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_B2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:45:31.070413+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q38_B2_n1000_kill-2026-12-18",
+     "2026-11-19 11:56:00.253958+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_B2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:56:26.590057+00:00"
+    ]
+   ]
+  },
+  "e13_q38_DB2_n1000": {
+   "registered_exists": true,
+   "n_sampler_checkpoints": 1,
+   "registered_is_last_sampler": true,
+   "all": [
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_DB2_n1000_kill-2026-12-18_state_step32",
+     "2026-11-19 11:39:33.236156+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_DB2_n1000_kill-2026-12-18_state_step64",
+     "2026-11-19 11:45:31.070948+00:00"
+    ],
+    [
+     "sampler",
+     "sampler_weights/split-tokens_individual_sub-e13_q38_DB2_n1000_kill-2026-12-18",
+     "2026-11-19 11:56:00.254520+00:00"
+    ],
+    [
+     "training",
+     "weights/split-tokens_individual_sub-e13_q38_DB2_n1000_kill-2026-12-18_state",
+     "2026-11-19 11:56:26.394610+00:00"
+    ]
+   ]
+  }
+ },
+ "empty_block_under_base": {
+  "q36": {
+   "empty": {
+    "n_prompts": 25,
+    "mean_logprob_per_position": [
+     -0.0,
+     -1.226,
+     -0.0,
+     -0.0
+    ],
+    "mean_total_logprob": -1.226,
+    "median_total_logprob": -1.137,
+    "max_total_logprob": -0.474
+   },
+   "thinking_on_open": {
+    "n_prompts": 25,
+    "mean_logprob_per_position": [
+     -0.0,
+     -0.416
+    ],
+    "mean_total_logprob": -0.416,
+    "median_total_logprob": -0.388,
+    "max_total_logprob": -0.055
+   }
+  },
+  "g120": {
+   "empty": {
+    "n_prompts": 25,
+    "mean_logprob_per_position": [
+     -0.0,
+     -0.0,
+     -0.0,
+     -23.777,
+     -0.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "mean_total_logprob": -23.777,
+    "median_total_logprob": -23.526,
+    "max_total_logprob": -22.573
+   },
+   "straight_to_final": {
+    "n_prompts": 25,
+    "mean_logprob_per_position": [
+     -0.0,
+     -29.125,
+     -0.0
+    ],
+    "mean_total_logprob": -29.125,
+    "median_total_logprob": -29.0,
+    "max_total_logprob": -24.75
+   }
+  },
+  "g20": {
+   "empty": {
+    "n_prompts": 25,
+    "mean_logprob_per_position": [
+     -0.0,
+     -0.0,
+     -0.0,
+     -18.952,
+     -0.0,
+     -0.0,
+     -0.0,
+     -0.001,
+     -0.0
+    ],
+    "mean_total_logprob": -18.953,
+    "median_total_logprob": -18.888,
+    "max_total_logprob": -18.141
+   },
+   "straight_to_final": {
+    "n_prompts": 25,
+    "mean_logprob_per_position": [
+     -0.0,
+     -27.455,
+     -0.002
+    ],
+    "mean_total_logprob": -27.457,
+    "median_total_logprob": -27.251,
+    "max_total_logprob": -23.626
+   }
+  },
+  "q38": {
+   "empty": {
+    "n_prompts": 25,
+    "mean_logprob_per_position": [
+     -0.0,
+     -3.947,
+     -0.0,
+     -0.0
+    ],
+    "mean_total_logprob": -3.948,
+    "median_total_logprob": -4.388,
+    "max_total_logprob": -1.054
+   },
+   "thinking_on_open": {
+    "n_prompts": 25,
+    "mean_logprob_per_position": [
+     -0.0,
+     -0.067
+    ],
+    "mean_total_logprob": -0.067,
+    "median_total_logprob": -0.013,
+    "max_total_logprob": -0.002
+   }
+  }
+ }
+}
