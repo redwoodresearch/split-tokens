@@ -15,6 +15,7 @@ dtype)` is one container per parameter set:
                 per-token log-probabilities); batch size 1 by default = no padding at all
     generate    batched sampling with the KV cache, returns the exact sampled ids
     resample    string-forced re-tokenisation: the text is fixed, the model picks the segmentation
+    cand_logprobs  log-probabilities of caller-chosen candidates at caller-chosen positions
 
 The LoRA merge is `_merge_tinker_lora` of modal_hf.py (W += alpha/r * B @ A) with two additions:
 a second key mapping for dense checkpoints (unfused q/k/v projections, plain MLP) and a report of
@@ -558,6 +559,24 @@ class Rep:
         for w in wants:
             out.append(vals[k : k + len(w)])
             k += len(w)
+        return out
+
+    @modal.method()
+    def cand_logprobs(self, items: list[dict]) -> list[list[list[float]]]:
+        """items: {"ids", "wants": [[t, [candidate ids]], ...]} -> per item, per want, the
+        log-probabilities log p(candidate | ids[:t]) (one forward pass per batch of items). Lets
+        the driver check `resample` outputs against candidate sets it computes itself."""
+        import torch
+
+        out = [None] * len(items)
+        order = sorted(range(len(items)), key=lambda i: len(items[i]["ids"]))
+        with torch.inference_mode():
+            for batch in batches([len(items[i]["ids"]) for i in order], self._budget()):
+                idx = [order[j] for j in batch]
+                wants = [[(t, list(c)) for t, c in items[i]["wants"]] for i in idx]
+                vals = self._cand_logprobs([items[i]["ids"] for i in idx], wants)
+                for i, v in zip(idx, vals, strict=True):
+                    out[i] = [x.tolist() for x in v]
         return out
 
     @modal.method()

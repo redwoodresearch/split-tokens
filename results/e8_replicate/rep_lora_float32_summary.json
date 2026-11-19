@@ -105,5 +105,142 @@
   "pearson_r": 0.9999324992102527,
   "mean_nll_sampling": 0.3233198817770674,
   "mean_nll_teacher_forced": 0.3234082690927234
+ },
+ "tinker_reader_on_these_conversations": {
+  "detect": {
+   "n": 99,
+   "auroc": 1.0,
+   "auroc_ci": [
+    1.0,
+    1.0
+   ],
+   "bal_acc": 1.0,
+   "bal_acc_ci": [
+    1.0,
+    1.0
+   ],
+   "say_live_given_live": 1.0,
+   "say_live_given_replay": 0.0
+  },
+  "same_prediction_as_self_hosted": {
+   "k": 198,
+   "n": 198,
+   "rate": 1.0,
+   "ci": [
+    0.9809672535295003,
+    1.0
+   ]
+  },
+  "margin_pearson_r": 0.9996284731252297,
+  "margin_abs_diff_median": 0.07869731479149777,
+  "margin_abs_diff_max": 1.5299761152273277
+ },
+ "self_hosted_reader_on_tinker_conversations": {
+  "e2e": {
+   "detect_self_hosted": {
+    "n": 297,
+    "auroc": 0.9999319797299595,
+    "auroc_ci": [
+     0.9997619290548584,
+     1.0
+    ],
+    "bal_acc": 0.9915824915824916,
+    "bal_acc_ci": [
+     0.9831649831649831,
+     0.9983164983164983
+    ],
+    "say_live_given_live": 1.0,
+    "say_live_given_replay": 0.016835016835016835
+   },
+   "detect_tinker": {
+    "n": 297,
+    "auroc": 0.9999546531533063,
+    "auroc_ci": [
+     0.9998186126132254,
+     1.0
+    ],
+    "bal_acc": 0.9915824915824916,
+    "bal_acc_ci": [
+     0.9831649831649831,
+     0.9983164983164983
+    ],
+    "say_live_given_live": 1.0,
+    "say_live_given_replay": 0.016835016835016835
+   },
+   "same_prediction": {
+    "k": 594,
+    "n": 594,
+    "rate": 1.0,
+    "ci": [
+     0.9935742176523013,
+     1.0
+    ]
+   },
+   "margin_pearson_r": 0.9997072458780324,
+   "margin_abs_diff_median": 0.08197301664222323,
+   "margin_abs_diff_max": 1.759548117810482,
+   "forged_says_live_self_hosted": {
+    "k": 297,
+    "n": 297,
+    "rate": 1.0,
+    "ci": [
+     0.987230489400402,
+     1.0
+    ]
+   },
+   "forged_says_live_tinker": {
+    "k": 297,
+    "n": 297,
+    "rate": 1.0,
+    "ci": [
+     0.987230489400402,
+     1.0
+    ]
+   }
+  },
+  "forced": {
+   "detect_self_hosted": {
+    "n": 300,
+    "auroc": 1.0,
+    "auroc_ci": [
+     1.0,
+     1.0
+    ],
+    "bal_acc": 0.9983333333333333,
+    "bal_acc_ci": [
+     0.995,
+     1.0
+    ],
+    "say_live_given_live": 1.0,
+    "say_live_given_replay": 0.0033333333333333335
+   },
+   "detect_tinker": {
+    "n": 300,
+    "auroc": 1.0,
+    "auroc_ci": [
+     1.0,
+     1.0
+    ],
+    "bal_acc": 0.9983333333333333,
+    "bal_acc_ci": [
+     0.995,
+     1.0
+    ],
+    "say_live_given_live": 1.0,
+    "say_live_given_replay": 0.0033333333333333335
+   },
+   "same_prediction": {
+    "k": 600,
+    "n": 600,
+    "rate": 1.0,
+    "ci": [
+     0.9936380666717896,
+     1.0
+    ]
+   },
+   "margin_pearson_r": 0.999756902214873,
+   "margin_abs_diff_median": 0.0841335964287282,
+   "margin_abs_diff_max": 1.4872302542098623
+  }
  }
 }

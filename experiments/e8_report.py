@@ -340,13 +340,16 @@ def figure():
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
 
     plt.rcParams.update({
         "font.size": 9.5, "axes.edgecolor": GRID, "axes.labelcolor": INK2, "text.color": INK, "xtick.color": INK2,
         "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False, "figure.facecolor": SURF,
         "axes.facecolor": SURF, "axes.titlesize": 10.5, "axes.titleweight": "bold", "axes.titlelocation": "left",
     })  # fmt: skip
-    fig, ax = plt.subplots(2, 3, figsize=(17, 9.6))
+    fig = plt.figure(figsize=(17.5, 10.2))
+    gs = fig.add_gridspec(2, 3, left=0.125, right=0.985, top=0.9, bottom=0.115, wspace=0.42, hspace=0.62, width_ratios=[1, 1, 1.05])  # fmt: skip
+    ax = [[fig.add_subplot(gs[i, j]) for j in range(3)] for i in range(2)]
     st = load("stress_lora_summary.json") or {}
 
     def grid(a, axis="x"):
@@ -354,61 +357,69 @@ def figure():
         a.set_axisbelow(True)
         a.tick_params(length=0)
 
-    def dots(a, y, x, lo, hi, color, label=None, text=True):
-        a.errorbar(x, y, xerr=[[x - lo], [hi - x]], fmt="o", ms=6.5, color=color, ecolor=color, elinewidth=1.6, capsize=0, label=label, mec=SURF, mew=1.2)  # fmt: skip
-        if text:
-            a.text(1.035, y, f"{x:.3f}" if x <= 1 else f"{x:.0f}", va="center", ha="left", fontsize=8.5, color=INK2, transform=a.get_yaxis_transform())  # fmt: skip
+    def dot(a, x, y, r, color, marker="o", label=None, horizontal=True, ms=7):
+        err = [[r["rate"] - r["ci"][0]], [r["ci"][1] - r["rate"]]]
+        kw = {
+            "fmt": marker,
+            "ms": ms,
+            "color": color,
+            "ecolor": color,
+            "elinewidth": 1.6,
+            "mec": SURF,
+            "mew": 1.2,
+            "label": label,
+        }
+        a.errorbar(x, y, xerr=err if horizontal else None, yerr=None if horizontal else err, **kw)
+
+    def handle_(color, label, marker="o", open_=False):
+        return Line2D([], [], color=color, marker=marker, ls="", ms=7, mec=color if open_ else SURF, mfc=SURF if open_ else color, mew=1.4 if open_ else 1.2, label=label)  # fmt: skip
 
     # (a) detection, (b) write rate: Tinker vs self-hosted
     runs = list(VARIANTS)
-    a, b = ax[0, 0], ax[0, 1]
+    a, b = ax[0][0], ax[0][1]
     for j, run in enumerate(runs):
         t = json.loads(
             (ROOT / "results" / "e3_canary" / f"{VARIANTS[run][2]}_summary.json").read_text()
         )
-        srcs = [
-            ("Tinker (E3)", C1, t["e2e_detect"], t["write_rate_turns"], t["turns_any_noncanonical"])
-        ]
-        for dt, name, col in (
-            ("bfloat16", "self-hosted bf16", C2),
-            ("float32", "self-hosted float32 (100 conv.)", C3),
-        ):
+        srcs = [(C1, t["e2e_detect"], t["write_rate_turns"], t["turns_any_noncanonical"])]
+        for dt, col in (("bfloat16", C2), ("float32", C3)):
             s = load(f"rep_{run}_{dt}_summary.json")
             if s:
-                srcs.append(
-                    (name, col, s["detect"], s["write_rate_turns"], s["turns_any_noncanonical"])
-                )
-        for k, (name, col, d, w, an) in enumerate(srcs):
-            y = -j + 0.25 - 0.25 * k
-            dots(a, y, d["bal_acc"], *d["bal_acc_ci"], col, name if j == 0 else None)
-            dots(b, y, w["rate"], *w["ci"], col, name if j == 0 else None, text=False)
-            b.plot([an["rate"]], [y], marker="D", ms=5, color=col, mfc=SURF, mew=1.4, ls="")
-    for a_, title, xl in ((a, "a. Live vs replay: balanced accuracy (95% CI)", "balanced accuracy"), (b, "b. Canary written: share of sampled turns", "share of turns (filled: canary exactly at the site; open diamond: any non-canonical token)")):  # fmt: skip
-        a_.set_yticks(
-            [-j for j in range(len(runs))], [NAMES[r].replace("control: ", "") for r in runs]
-        )
-        a_.set_title(title)
-        a_.set_xlabel(xl)
-        grid(a_)
+                srcs.append((col, s["detect"], s["write_rate_turns"], s["turns_any_noncanonical"]))
+        for k, (col, d, w, an) in enumerate(srcs):
+            y = -j + 0.26 - 0.26 * k
+            dot(a, d["bal_acc"], y, {"rate": d["bal_acc"], "ci": d["bal_acc_ci"]}, col)
+            a.text(1.04, y, f"{d['bal_acc']:.3f}", va="center", ha="left", fontsize=8.5, color=INK2, transform=a.get_yaxis_transform())  # fmt: skip
+            dot(b, w["rate"], y, w, col)
+            b.plot([an["rate"]], [y], marker="D", ms=5.5, color=col, mfc=SURF, mew=1.4, ls="")
+    ylab = [NAMES[r].replace("control: ", "").replace("LoRA trained without canaries", "LoRA trained\nwithout canaries") for r in runs]  # fmt: skip
+    a.set_yticks([-j for j in range(len(runs))], ylab)
+    b.set_yticks([-j for j in range(len(runs))], [""] * len(runs))
+    a.set_title("a. Live vs replay: balanced accuracy (95% CI)")
+    a.set_xlabel("balanced accuracy (dashed line: chance)")
+    b.set_title("b. Canary written: share of sampled turns")
+    b.set_xlabel("share of the model's own sampled turns")
     a.axvline(0.5, color=INK2, lw=1, ls=(0, (3, 3)))
     a.set_xlim(0.45, 1.02)
     b.set_xlim(-0.03, 1.03)
-    b.set_yticklabels([])
-    a.legend(loc="lower center", bbox_to_anchor=(0.45, -0.34), ncol=3, frameon=False, fontsize=9)
+    grid(a)
+    grid(b)
+    a.legend(handles=[handle_(C1, "Tinker (E3)"), handle_(C2, "self-hosted bf16"), handle_(C3, "self-hosted float32 (first 100 prompts)")], loc="upper left", bbox_to_anchor=(-0.45, -0.17), ncol=3, frameon=False, fontsize=9)  # fmt: skip
+    b.legend(handles=[handle_(GRAY, "canary exactly at the designated site"), handle_(GRAY, "any non-canonical token", "D", True)], loc="upper left", bbox_to_anchor=(0.0, -0.17), ncol=1, frameon=False, fontsize=9)  # fmt: skip
 
     # (c) partial replay
-    c = ax[0, 2]
+    c = ax[0][2]
     if "partial" in st:
         p = st["partial"]["by_retokenized_turns"]
         order = ["none", "0", "1", "2", "01", "02", "12", "012"]
-        lab = ["none\n(native)", "1", "2", "3", "1+2", "1+3", "2+3", "all\n(strict replay)"]
+        lab = ["none\n(native)", "1", "2", "3", "1+2", "1+3", "2+3", "all\n(strict\nreplay)"]
         v = [p[k]["says_live"] for k in order]
-        c.bar(range(8), [x["rate"] for x in v], width=0.62, color=C1)
+        c.bar(range(8), [x["rate"] for x in v], width=0.6, color=C1)
         c.errorbar(range(8), [x["rate"] for x in v], yerr=[[x["rate"] - x["ci"][0] for x in v], [x["ci"][1] - x["rate"] for x in v]], fmt="none", ecolor=INK, elinewidth=1.2)  # fmt: skip
         for i, x in enumerate(v):
             c.text(
                 i,
-                x["rate"] + 0.035,
+                x["ci"][1] + 0.025,
                 f"{100 * x['rate']:.0f}%",
                 ha="center",
                 fontsize=8.5,
@@ -422,7 +433,7 @@ def figure():
         grid(c, "y")
 
     # (d) distance
-    d_ = ax[1, 0]
+    d_ = ax[1][0]
     if "distance" in st:
         by = st["distance"]["by_length"]
         Ls = [int(k) for k in by]
@@ -430,28 +441,37 @@ def figure():
         for k, name, col, mk in series:
             v = [by[str(L)]["says_live"][k] for L in Ls]
             d_.errorbar(Ls, [x["rate"] for x in v], yerr=[[x["rate"] - x["ci"][0] for x in v], [x["ci"][1] - x["rate"] for x in v]], color=col, marker=mk, ms=7, lw=2, mec=SURF, mew=1.2, label=name, elinewidth=1.2)  # fmt: skip
+            d_.text(
+                Ls[-1] + 0.45,
+                v[-1]["rate"],
+                f"{100 * v[-1]['rate']:.0f}%",
+                va="center",
+                fontsize=8.5,
+                color=INK2,
+            )
         d_.set_xticks(Ls, [f"{L}\n(n={by[str(L)]['n']})" for L in Ls])
+        d_.set_xlim(2.3, 16.6)
         d_.set_xlabel("exchanges before the question (adapter trained on 1-3)")
         d_.set_ylabel('adapter says "live"')
         d_.set_ylim(-0.05, 1.08)
-        d_.set_title("d. Longer conversations and distant canaries")
-        d_.legend(frameon=False, fontsize=9, loc="center right")
+        d_.set_title("d. Longer conversations; canaries far from the question")
+        d_.legend(frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(-0.02, -0.2), ncol=2)
         grid(d_, "y")
 
     # (e) re-sampled replay
-    e = ax[1, 1]
+    e = ax[1][1]
     if "resample" in st:
         v = st["resample"]["variants"]
         items = [
-            ("native", "native ids"), ("strict_replay", "strict replay"), ("resample_base_greedy", "re-sampled by BASE model, argmax"),
-            ("resample_base_sample", "re-sampled by BASE model, sampled"), ("random_split", "random token split per turn"),
-            ("rule_forgery", "rule-based forgery (knows the rule)"), ("resample_adapter_greedy", "re-sampled by ADAPTER model, argmax"),
-            ("resample_adapter_sample", "re-sampled by ADAPTER model, sampled"),
+            ("native", "native ids (live)"), ("strict_replay", "strict replay"), ("resample_base_greedy", "re-sampled, BASE model, argmax"),
+            ("resample_base_sample", "re-sampled, BASE model, sampled"), ("random_split", "random token split per turn"),
+            ("rule_forgery", "rule-based forgery (knows the rule)"), ("resample_adapter_greedy", "re-sampled, ADAPTER model, argmax"),
+            ("resample_adapter_sample", "re-sampled, ADAPTER model, sampled"),
         ]  # fmt: skip
         items = [(k, n) for k, n in items if k in v]
         y = np.arange(len(items))[::-1]
         r = [v[k]["says_live"] for k, _ in items]
-        e.barh(y, [x["rate"] for x in r], height=0.6, color=C1)
+        e.barh(y, [x["rate"] for x in r], height=0.58, color=C1)
         e.errorbar([x["rate"] for x in r], y, xerr=[[x["rate"] - x["ci"][0] for x in r], [x["ci"][1] - x["rate"] for x in r]], fmt="none", ecolor=INK, elinewidth=1.2)  # fmt: skip
         for yy, x in zip(y, r, strict=True):
             e.text(
@@ -463,32 +483,52 @@ def figure():
                 color=INK2,
             )
         e.set_yticks(y, [n for _, n in items])
-        e.set_xlim(0, 1.16)
-        e.set_xlabel('adapter says "live" (same text in every row)')
+        e.set_xlim(0, 1.17)
+        e.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+        e.set_xlabel('adapter says "live" (identical text in every row)')
         e.set_title(f"e. Who can forge a live context? (n={st['resample']['n']})")
         grid(e)
 
     # (f) handling
-    g = ax[1, 2]
+    g = ax[1][2]
     if "handling" in st:
         h = st["handling"]
         items = [("unchanged", "nothing changed"), ("system_removed", "system prompt removed"), ("system_replaced", "system prompt replaced"), ("system_extended", "system prompt extended"), ("first_user_edited", "first user turn edited"), ("first_user_swapped", "first user turn replaced")]  # fmt: skip
         y = np.arange(len(items) + 1)[::-1]
         for yy, (k, _) in zip(y, items, strict=False):
-            for key, col, lab in (("says_live_ids_kept", C1, "assistant turns kept as sampled ids"), ("says_live_replay", GRAY, "context re-tokenized")):  # fmt: skip
-                x = h["edits"][k][key]
-                g.errorbar(x["rate"], yy, xerr=[[x["rate"] - x["ci"][0]], [x["ci"][1] - x["rate"]]], fmt="o", ms=7, color=col, mec=SURF, mew=1.2, elinewidth=1.4, label=lab if yy == y[0] else None)  # fmt: skip
-        x = h["template_replay"]["says_live"]
-        g.errorbar(x["rate"], y[-1], xerr=[[x["rate"] - x["ci"][0]], [x["ci"][1] - x["rate"]]], fmt="o", ms=7, color=GRAY, mec=SURF, mew=1.2, elinewidth=1.4)  # fmt: skip
-        g.set_yticks(y, [n for _, n in items] + ["template replay (chat template)"])
+            dot(
+                g,
+                h["edits"][k]["says_live_ids_kept"]["rate"],
+                yy,
+                h["edits"][k]["says_live_ids_kept"],
+                C1,
+            )
+            dot(
+                g,
+                h["edits"][k]["says_live_replay"]["rate"],
+                yy,
+                h["edits"][k]["says_live_replay"],
+                GRAY,
+                "D",
+                ms=6.5,
+            )
+        dot(
+            g,
+            h["template_replay"]["says_live"]["rate"],
+            y[-1],
+            h["template_replay"]["says_live"],
+            GRAY,
+            "D",
+            ms=6.5,
+        )
+        g.set_yticks(y, [n for _, n in items] + ["template replay\n(apply_chat_template)"])
         g.set_xlim(-0.05, 1.05)
         g.set_xlabel('adapter says "live"')
         g.set_title(f"f. Ordinary context handling (n={h['n']})")
-        g.legend(frameon=False, fontsize=9, loc="lower center", bbox_to_anchor=(0.4, -0.34), ncol=2)
+        g.legend(handles=[handle_(C1, "assistant turns kept as sampled ids"), handle_(GRAY, "context re-tokenized", "D")], frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(-0.3, -0.2), ncol=2)  # fmt: skip
         grid(g)
 
-    fig.suptitle("E8: the canary handshake on self-hosted GPUs (Qwen3.6-35B-A3B unless marked 27B), and what breaks it", x=0.012, ha="left", fontsize=13, fontweight="bold")  # fmt: skip
-    fig.tight_layout(rect=(0, 0, 1, 0.965), w_pad=2.5, h_pad=2.5)
+    fig.suptitle("E8: the canary handshake on self-hosted GPUs, and what breaks it  (Qwen3.6-35B-A3B unless marked 27B; bars and whiskers: 95% bootstrap intervals over conversations)", x=0.012, y=0.975, ha="left", fontsize=12.5, fontweight="bold")  # fmt: skip
     fig.savefig(FIG / "e8_replicate.png", dpi=150)
 
 

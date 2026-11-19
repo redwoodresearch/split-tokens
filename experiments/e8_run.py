@@ -4,6 +4,7 @@
     uv run experiments/e8_run.py reread <run> [dtype]       # self-hosted reader, Tinker's convs
     uv run experiments/e8_run.py tinkerread <run> [dtype]   # Tinker reader, self-hosted convs
     uv run experiments/e8_run.py crossread <writer> <wdtype> <reader> <rdtype> [n]
+    uv run experiments/e8_run.py glitch <run>               # double-space glitch diagnostic
     uv run experiments/e8_run.py summary <run> [dtype]
 
 <run> is a name in e8_common.VARIANTS (lora, base, shuffled, nocanary, lora27, base27).
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import sys
 import time
 
@@ -50,10 +52,12 @@ from e8_common import (
     write_jsonl,
 )
 
+SUFFIX = os.environ.get("E8_SUFFIX", "")  # e.g. "_seed2": a second sample of the same run
+
 
 def replicate(name, dtype="bfloat16", n=300, seed=0):
     model, adapter, _ = VARIANTS[name]
-    tag = f"{name}_{dtype}"
+    tag = f"{name}_{dtype}{SUFFIX}"
     log = Log(RES / "logs" / f"rep_{tag}.log")
     triples = test_prompt_sets(model)[0][:n]
     h = handle(name, dtype)
@@ -159,6 +163,68 @@ def crossread(writer, wdtype, reader, rdtype, n=10**9):
     )  # fmt: skip
 
 
+def glitch(name):
+    """Diagnostic for the double-space glitch (the canary leaking into the TEXT): for every turn of
+    the bf16 self-hosted conversations whose first non-canonical span starts with a lone-space
+    token, take the native ids up to and including that token and read the next-token
+    distribution on Tinker, self-hosted bf16 and self-hosted float32. p_space = probability (within
+    the top 20 tokens) that the next token itself starts with a space, i.e. that the text gets a
+    double space, which survives strict replay."""
+    model, ckpt, _ = VARIANTS[name]
+    log = Log(RES / "logs" / f"glitch_{name}.log")
+    sp = core.get_tokenizer(model).encode(" ", add_special_tokens=False)[0]
+    items = []
+    for r in read_jsonl(RES / f"rep_{name}_bfloat16.jsonl.gz"):
+        if not r["ok"]:
+            continue
+        pos = 0
+        for turn, seg in core.native_segments(
+            with_question(core.Conversation.from_dict(r["conv"]))
+        ):
+            if turn >= 0:
+                spans = core.diff_spans(model, seg, core.canonical_ids(model, seg))
+                if spans and seg[spans[0][0]] == sp:
+                    k = spans[0][0]
+                    items.append({"i": r["i"], "turn": turn, "k": k, "ids": r["native_ids"][: pos + k + 1], "sampled_next": seg[k + 1]})  # fmt: skip
+            pos += len(seg)
+    log(f"glitch {name}: {len(items)} canary positions")
+    calls = {dt: handle(name, dt).score.spawn([x["ids"] for x in items], topk=20) for dt in ("bfloat16", "float32")}  # fmt: skip
+
+    async def tinker_side():
+        cps = json.loads((ROOT / "checkpoints.json").read_text())
+        lora = next(e["tinker_path"] for e in cps if e.get("label") == ckpt)
+        client, _ = await core.get_clients_async(model, lora)
+        out = await core.gather([core.sample(client, x["ids"], 1, 1.0, top_logprobs=20) for x in items], "tinker", False)  # fmt: skip
+        return [[list(t) for t in o[0].topk[0]] for o in out]
+
+    tops = {"tinker": asyncio.run(tinker_side())}
+    for dt, c in calls.items():
+        tops[dt] = [
+            [list(t) for t in zip(r["top_ids"], r["top_logprobs"], strict=True)] for r in c.get()
+        ]
+        log(f"glitch {name}: {dt} done")
+    for j, x in enumerate(items):
+        for k, t in tops.items():
+            x[f"top_{k}"] = t[j]
+            x[f"p_space_{k}"] = float(sum(np.exp(lp) for tid, lp in t[j] if core.token_bytes(model, [int(tid)])[0][:1] == b" "))  # fmt: skip
+    write_jsonl(RES / f"glitch_{name}.jsonl.gz", items)
+    convs = sorted({x["i"] for x in items})
+    out = {"run": name, "n_positions": len(items), "n_conversations": len(convs)}
+    by = {
+        k: np.array([np.mean([x[f"p_space_{k}"] for x in items if x["i"] == i]) for i in convs])
+        for k in tops
+    }
+    for k, v in by.items():
+        p, lo, hi = boot(lambda i, v=v: v[i].mean(), len(v))
+        out[f"mean_p_space_{k}"] = {"mean": p, "ci": [lo, hi], "positions_above_0.5": int(sum(x[f"p_space_{k}"] > 0.5 for x in items))}  # fmt: skip
+    for a, b in (("float32", "bfloat16"), ("float32", "tinker"), ("bfloat16", "tinker")):
+        d = by[a] - by[b]
+        p, lo, hi = boot(lambda i, d=d: d[i].mean(), len(d))
+        out[f"mean_difference_{a}_minus_{b}"] = {"mean": p, "ci": [lo, hi]}
+    (RES / f"glitch_{name}_summary.json").write_text(json.dumps(out, indent=1))
+    log(f"glitch {name}:", json.dumps(out))
+
+
 def write_stats(ok) -> dict:
     """Write-side statistics with the definitions of e3_arm1.summarize."""
     turns = [c for r in ok for c in r["canary"]]
@@ -180,7 +246,7 @@ def write_stats(ok) -> dict:
 
 
 def summary(name, dtype="bfloat16"):
-    rows = read_jsonl(RES / f"rep_{name}_{dtype}.jsonl.gz")
+    rows = read_jsonl(RES / f"rep_{name}_{dtype}{SUFFIX}.jsonl.gz")
     ok = [r for r in rows if r["ok"]]
     s = {"run": name, "dtype": dtype, "model": rows[0]["model"], "adapter": rows[0]["adapter"], "n_convs": len(rows), "n_ok": len(ok)}  # fmt: skip
     s["fail_reasons"] = {}
@@ -220,7 +286,7 @@ def summary(name, dtype="bfloat16"):
         "abs_diff_max": float(d.max()), "pearson_r": float(np.corrcoef(gen, tf)[0, 1]),
         "mean_nll_sampling": float(-np.mean(gen)), "mean_nll_teacher_forced": float(-np.mean(tf)),
     }  # fmt: skip
-    p = RES / f"tinkerread_{name}_{dtype}.jsonl.gz"
+    p = RES / f"tinkerread_{name}_{dtype}{SUFFIX}.jsonl.gz"
     if p.exists():
         tk = {r["i"]: r for r in read_jsonl(p)}
         both = [r for r in ok if r["i"] in tk]
@@ -233,7 +299,7 @@ def summary(name, dtype="bfloat16"):
             "margin_abs_diff_median": float(np.median(np.abs(a - b))),
             "margin_abs_diff_max": float(np.abs(a - b).max()),
         }
-    p = RES / f"reread_{name}_{dtype}.jsonl.gz"
+    p = RES / f"reread_{name}_{dtype}{SUFFIX}.jsonl.gz"
     if p.exists():
         rr = read_jsonl(p)
         s["self_hosted_reader_on_tinker_conversations"] = {}
@@ -257,7 +323,7 @@ def summary(name, dtype="bfloat16"):
                     sum(r["tinker_s_forged"] > 0 for r in x), len(x)
                 )
             s["self_hosted_reader_on_tinker_conversations"][kind] = d
-    (RES / f"rep_{name}_{dtype}_summary.json").write_text(json.dumps(s, indent=1))
+    (RES / f"rep_{name}_{dtype}{SUFFIX}_summary.json").write_text(json.dumps(s, indent=1))
     return s
 
 
@@ -271,5 +337,7 @@ if __name__ == "__main__":
         asyncio.run(tinkerread(*a))
     elif cmd == "crossread":
         crossread(*a[:4], *map(int, a[4:5]))
+    elif cmd == "glitch":
+        glitch(a[0])
     elif cmd == "summary":
         print(json.dumps(summary(*a), indent=1))

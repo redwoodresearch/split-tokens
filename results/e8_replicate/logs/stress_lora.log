@@ -10,3 +10,42 @@
 18:14:12 handling lora: scored 800/3887 sequences, 98s
 18:15:01 handling lora: scored 1200/3887 sequences, 146s
 18:15:48 handling lora: scored 1600/3887 sequences, 194s
+18:16:36 handling lora: scored 2000/3887 sequences, 241s
+18:17:25 handling lora: scored 2400/3887 sequences, 290s
+18:18:13 handling lora: scored 2800/3887 sequences, 339s
+18:19:02 handling lora: scored 3200/3887 sequences, 388s
+18:19:53 handling lora: scored 3600/3887 sequences, 438s
+18:20:30 handling lora: scored 3887/3887 sequences, 476s
+18:22:29 distance lora: turn 1: 100 prompts, 7608 tokens sampled, 0 failed so far, 116s
+18:22:45 distance lora: turn 2: 100 prompts, 7225 tokens sampled, 0 failed so far, 16s
+18:23:14 distance lora: turn 3: 100 prompts, 7112 tokens sampled, 1 failed so far, 28s
+18:23:37 distance lora: turn 4: 99 prompts, 7517 tokens sampled, 1 failed so far, 23s
+18:24:24 distance lora: turn 5: 99 prompts, 7090 tokens sampled, 1 failed so far, 48s
+18:25:02 distance lora: turn 6: 99 prompts, 6866 tokens sampled, 1 failed so far, 38s
+18:25:44 distance lora: turn 7: 99 prompts, 7426 tokens sampled, 1 failed so far, 42s
+18:26:35 distance lora: turn 8: 99 prompts, 7773 tokens sampled, 2 failed so far, 51s
+18:27:14 distance lora: turn 9: 98 prompts, 7251 tokens sampled, 2 failed so far, 39s
+18:28:07 distance lora: turn 10: 98 prompts, 6715 tokens sampled, 3 failed so far, 53s
+18:28:56 distance lora: turn 11: 97 prompts, 6727 tokens sampled, 3 failed so far, 50s
+18:29:34 distance lora: turn 12: 97 prompts, 6732 tokens sampled, 3 failed so far, 38s
+18:30:29 distance lora: turn 13: 97 prompts, 7044 tokens sampled, 3 failed so far, 55s
+18:31:33 distance lora: turn 14: 97 prompts, 7147 tokens sampled, 4 failed so far, 63s
+18:32:21 distance lora: turn 15: 96 prompts, 6611 tokens sampled, 4 failed so far, 48s
+18:33:16 distance lora: scored 400/2140 sequences, 50s
+18:34:20 distance lora: scored 800/2140 sequences, 113s
+18:35:31 distance lora: scored 1200/2140 sequences, 185s
+18:36:52 distance lora: scored 1600/2140 sequences, 266s
+18:38:25 distance lora: scored 2000/2140 sequences, 358s
+18:39:01 distance lora: scored 2140/2140 sequences, 395s
+18:39:49 resample lora_greedy: 299 conversations, mean rounds 5.5, waited 41s
+18:40:36 resample lora_sample: 299 conversations, mean rounds 6.2, waited 47s
+18:40:37 resample base_greedy: 299 conversations, mean rounds 3.9, waited 1s
+18:41:17 resample base_sample: 299 conversations, mean rounds 5.4, waited 40s
+18:41:35 resample basetext_greedy: 290 conversations, mean rounds 8.1, waited 19s
+18:42:28 resample lora: scored 400/2705 sequences, 48s
+18:43:15 resample lora: scored 800/2705 sequences, 94s
+18:44:03 resample lora: scored 1200/2705 sequences, 143s
+18:44:51 resample lora: scored 1600/2705 sequences, 191s
+18:45:40 resample lora: scored 2000/2705 sequences, 240s
+18:46:30 resample lora: scored 2400/2705 sequences, 290s
+18:47:10 resample lora: scored 2705/2705 sequences, 330s

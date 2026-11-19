@@ -4,6 +4,7 @@
     uv run experiments/e8_stress.py distance [run] [n]  # A: long live conversations (15 exchanges)
     uv run experiments/e8_stress.py pad      [run] [n]  # A: canary turns, then base-model exchanges
     uv run experiments/e8_stress.py resample [run]      # B: string-forced re-sampled replay
+    uv run experiments/e8_stress.py check_decoder [run] # independent check of the resample outputs
     uv run experiments/e8_stress.py handling [run]      # template replay, edited context
     uv run experiments/e8_stress.py summary  [run]
 
@@ -303,6 +304,68 @@ def resample(run="lora"):
     write_jsonl(RES / f"stress_resample_basetext_{run}.jsonl.gz", brecs)
 
 
+def check_decoder(run="lora"):
+    """Independent check of the string-forcing decoder on the saved outputs of `resample`: the
+    candidate sets are recomputed here from splittok's byte table (every ordinary token whose
+    bytes are a prefix of the text that remains in the turn), their log-probabilities given the
+    FINAL ids are fetched in one forward pass per conversation, and then, per free position:
+    greedy outputs must be the argmax candidate; sampled outputs must be a candidate. The check
+    pass is batched differently from the decoding passes, so bf16 near-ties can flip: the
+    log-probability gap of every disagreement is recorded."""
+    model, log = VARIANTS[run][0], Log(RES / "logs" / f"stress_{run}.log")
+    base = "base" if model == M35 else "base27"
+    table = core._byte_table(model)
+    added = set(core.get_tokenizer(model).added_tokens_decoder)
+    id_of = {b: i for i, b in table.items() if i not in added}
+    longest = max(map(len, id_of))
+    recs = read_jsonl(RES / f"stress_resample_{run}.jsonl.gz")
+    out = {"run": run}
+    for who, key in ((base, "resample_base"), (run, "resample_adapter")):
+        for mode in ("greedy", "sample"):
+            items = []
+            for r in recs:
+                v = r["variants"][f"{key}_{mode}"]
+                ids, wants = v["ids"], []
+                for s0, e0 in v["ranges"]:
+                    for t in range(s0, e0):
+                        if ids[t] in added:
+                            wants.append([t, [ids[t]]])
+                            continue
+                        u = next(k for k in range(t, e0 + 1) if k == e0 or ids[k] in added)
+                        rest = b"".join(table[i] for i in ids[t:u])
+                        wants.append([t, [id_of[rest[:n]] for n in range(1, min(longest, len(rest)) + 1) if rest[:n] in id_of]])  # fmt: skip
+                items.append({"ids": ids, "wants": wants})
+            h = handle(who)
+            vals = [x for c in [h.cand_logprobs.spawn(items[k : k + 100]) for k in range(0, len(items), 100)] for x in c.get()]  # fmt: skip
+            n = agree = n_choice = member = 0
+            gaps, logq = [], []
+            for it, val, r in zip(items, vals, recs, strict=True):
+                lq = 0.0
+                for (t, cands), lv in zip(it["wants"], val, strict=True):
+                    n += 1
+                    member += it["ids"][t] in cands
+                    lv = np.array(lv, float)
+                    lq += lv[cands.index(it["ids"][t])] - np.logaddexp.reduce(lv)
+                    if len(cands) > 1:
+                        n_choice += 1
+                        best = cands[int(np.argmax(lv))]
+                        agree += best == it["ids"][t]
+                        if best != it["ids"][t]:
+                            gaps.append(float(lv.max() - lv[cands.index(it["ids"][t])]))
+                logq.append([lq, r["variants"][f"{key}_{mode}"]["log_q"]])
+            lq = np.array(logq)
+            out[f"{key}_{mode}"] = {
+                "conversations": len(items), "positions": n, "chosen_token_is_a_candidate": member,
+                "positions_with_a_choice": n_choice, "chosen_is_argmax": agree,
+                "gap_when_not_argmax_median_max": [float(np.median(gaps)), float(np.max(gaps))] if gaps else None,
+                "log_q_recomputed_vs_decoder_max_abs_diff": float(np.abs(lq[:, 0] - lq[:, 1]).max()),
+                "log_q_recomputed_vs_decoder_median_abs_diff": float(np.median(np.abs(lq[:, 0] - lq[:, 1]))),
+                "mean_log_q": float(lq[:, 0].mean()),
+            }  # fmt: skip
+            log(f"check_decoder {run} {key}_{mode}:", json.dumps(out[f"{key}_{mode}"]))
+    (RES / f"stress_decoder_check_{run}.json").write_text(json.dumps(out, indent=1))
+
+
 # ----------------------------------------------------------------------------- realistic handling
 
 
@@ -479,7 +542,7 @@ def summary(run="lora"):
 
 if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
-    fn = {"partial": partial, "distance": distance, "pad": pad, "resample": resample, "handling": handling}  # fmt: skip
+    fn = {"partial": partial, "distance": distance, "pad": pad, "resample": resample, "handling": handling, "check_decoder": check_decoder}  # fmt: skip
     if cmd == "summary":
         print(json.dumps(summary(*a), indent=1))
     else:
