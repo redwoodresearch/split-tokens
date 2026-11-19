@@ -37,6 +37,7 @@ ARMS = {
     "ctrl": ("neutral", "acc", "all"),
     "outA": ("cot", "cot", "final"),  # main-arm reward, gradient on final-channel tokens only
     "outB": ("final", "final", "final"),  # answer-tokenization reward, gradient on final only
+    "outC": ("neutral", "final", "final"),  # as outB, but the prompt never mentions tokenization
     "pure": ("cot", "cot", "all"),  # pilot: same as main, meant to start from the base model
 }
 TTL = 30 * 86400
@@ -212,7 +213,7 @@ def warm_sequences(kind: str, n: int, seed: int = 0) -> list[dict]:
         lab, ids = r["label"], r["ids"]
         r0, r1 = lab.index("r"), lab.rindex("r") + 1
         a0, a1 = lab.index("a"), lab.rindex("a") + 1
-        variant = {"char": "cot", "canon": "neutral", "final": "final"}[kind]
+        variant = {"char": "cot", "canon": "neutral", "final": "final", "finaln": "neutral"}[kind]
         prompt = L.prompt_ids(L.user_prompt(by_id[r["id"]]["problem"], variant))
         if kind == "char":
             comp = ids[:r0] + L.char_level(ids[r0:r1]) + ids[r1:]
@@ -238,7 +239,7 @@ async def run_warm(a):
     held = [it for it in L.load_problems("train") if it["id"] not in {s["id"] for s in seqs}]
     random.Random(1).shuffle(held)
     held = held[: a.eval_n]
-    variant, rkind = {"char": ("cot", "cot"), "canon": ("neutral", "acc"), "final": ("final", "final")}[a.kind]  # fmt: skip
+    variant, rkind = {"char": ("cot", "cot"), "canon": ("neutral", "acc"), "final": ("final", "final"), "finaln": ("neutral", "final")}[a.kind]  # fmt: skip
     cfg = L.RewardCfg(kind=rkind)
     svc = core._service_client()
     base = await svc.create_sampling_client(base_model=L.MODEL)
@@ -260,7 +261,7 @@ async def run_warm(a):
         L.log(logp, f"warm {a.kind} step {step + 1}: loss/token {fbr.metrics['loss:sum']:.4f} grad {dict(opr.metrics or {})} t {time.time() - t0:.0f}s")  # fmt: skip
         if step + 1 in a.save_at:
             e = await save(tc, f"warm_{a.kind}_s{step + 1}", {
-                "description": f"E11 supervised warm start '{a.kind}' after {step + 1} steps of {a.bs} (lr {a.lr}, rank {a.rank}) on the base model's own correct MATH traces" + {"char": " with the reasoning re-segmented one character per token", "canon": " unchanged (control)", "final": " with the answer re-segmented one character per token, loss on final-channel tokens only"}[a.kind],
+                "description": f"E11 supervised warm start '{a.kind}' after {step + 1} steps of {a.bs} (lr {a.lr}, rank {a.rank}) on the base model's own correct MATH traces" + {"char": " with the reasoning re-segmented one character per token", "canon": " unchanged (control)", "final": " with the answer re-segmented one character per token, loss on final-channel tokens only", "finaln": " with the answer re-segmented one character per token, loss on final-channel tokens only, neutral prompt"}[a.kind],
                 "dataset_path": f"results/e11_grpo/warm/{a.kind}_sequences.jsonl.gz", "step": step + 1, "lr": a.lr, "rank": a.rank, "batch_size": a.bs, "seed": a.seed})  # fmt: skip
             sampler = await svc.create_sampling_client(model_path=e["tinker_path"])
 
@@ -284,7 +285,7 @@ async def run_warm(a):
 
 async def run_rl(a):
     variant, rkind, grad = ARMS[a.arm]
-    cfg = L.RewardCfg(kind=rkind, measure=a.measure, L0=a.L0)
+    cfg = L.RewardCfg(kind=rkind, measure=a.measure, L0=a.L0, ngram_min=a.ngram_min, zlib_min=a.zlib_min, lam=a.lam, nll_lo=a.nll_lo, nll_hi=a.nll_hi)  # fmt: skip
     name = a.name or a.arm
     out = L.RES / "runs" / name
     (out / "rollouts").mkdir(parents=True, exist_ok=True)
@@ -366,7 +367,7 @@ def main():
     b.add_argument("--g", type=int, default=2)
     b.add_argument("--max-tokens", type=int, default=4096)
     w = sub.add_parser("warm")
-    w.add_argument("--kind", required=True, choices=["char", "canon", "final"])
+    w.add_argument("--kind", required=True, choices=["char", "canon", "final", "finaln"])
     w.add_argument("--n", type=int, default=600)
     w.add_argument("--bs", type=int, default=32)
     w.add_argument("--lr", type=float, default=1e-4)
@@ -392,6 +393,11 @@ def main():
     r.add_argument("--ckpt-every", type=int, default=10)
     r.add_argument("--measure", default="c_char")
     r.add_argument("--L0", type=int, default=L.RewardCfg.L0)
+    r.add_argument("--ngram-min", type=float, default=L.RewardCfg.ngram_min)
+    r.add_argument("--zlib-min", type=float, default=L.RewardCfg.zlib_min)
+    r.add_argument("--lam", type=float, default=L.RewardCfg.lam)
+    r.add_argument("--nll-lo", type=float, default=L.RewardCfg.nll_lo)
+    r.add_argument("--nll-hi", type=float, default=L.RewardCfg.nll_hi)
     a = ap.parse_args()
     core.set_concurrency(512)
     asyncio.run({"base": run_base, "warm": run_warm, "rl": run_rl}[a.cmd](a))

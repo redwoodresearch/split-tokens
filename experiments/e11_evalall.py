@@ -15,12 +15,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import e11_lib as L
 
 EV = L.RES / "eval"
-MATH = {"main": ["cot", "neutral"], "main_s1": ["cot", "neutral"], "ctrl": ["neutral", "cot"], "outA": ["cot", "neutral"], "outB": ["final", "neutral"],
+MATH = {"main": ["cot", "neutral"], "main_s1": ["cot", "neutral"], "main_tight": ["cot", "neutral"], "main_gate": ["cot", "neutral"], "ctrl": ["neutral", "cot"], "outA": ["cot", "neutral"], "outB": ["final", "neutral"], "outC": ["neutral", "final"], "warm_finaln": ["neutral", "final"],
         "warm_char": ["cot", "neutral"], "warm_canon": ["neutral", "cot"], "warm_final": ["final", "neutral"]}  # fmt: skip
-WARM_KEEP = {"warm_char_s32", "warm_char_s128", "warm_char_s256", "warm_canon_s32", "warm_final_s8"}
-LAST_MATH = ["off", "answer_only"]
+WARM_KEEP = {
+    "warm_char_s32",
+    "warm_char_s128",
+    "warm_char_s256",
+    "warm_canon_s32",
+    "warm_final_s8",
+    "warm_finaln_s8",
+}
+LAST_MATH = ["off", "answer_only", "cot_para"]
 LAST_OOD = ["raw", "raw_cot"]
-FINAL_STEPS = {"main": 60, "ctrl": 60, "outA": 20, "outB": 30, "main_s1": 60}
+FINAL_STEPS = {
+    "main": 60,
+    "ctrl": 60,
+    "outA": 20,
+    "outB": 30,
+    "main_s1": 60,
+    "outC": 20,
+    "main_tight": 60,
+    "main_gate": 60,
+}
 
 
 def done() -> set[tuple[str, str]]:
@@ -32,7 +48,7 @@ def todo() -> list[tuple[str, str, str, list[str]]]:
     cps = json.loads((L.ROOT / "checkpoints.json").read_text())
     have, jobs = done(), []
     for e in cps:
-        m = re.fullmatch(r"e11_((main_s1|main|ctrl|outA|outB|warm_char|warm_canon|warm_final)_s(\d+))", e.get("label", ""))  # fmt: skip
+        m = re.fullmatch(r"e11_((main_s1|main_tight|main_gate|main|ctrl|outA|outB|outC|warm_char|warm_canon|warm_finaln|warm_final)_s(\d+))", e.get("label", ""))  # fmt: skip
         if not m:
             continue
         label, arm, step = m[1], m[2], int(m[3])
@@ -46,7 +62,10 @@ def todo() -> list[tuple[str, str, str, list[str]]]:
                 jobs.append((label, e["tinker_path"], "ood", o))
         if v:
             jobs.append((label, e["tinker_path"], "math", v))
-    return jobs
+    first = ("main_s60", "ctrl_s60", "main_s1_s60", "outC_s20", "main_tight", "main_gate")
+    return sorted(
+        jobs, key=lambda j: next((i for i, p in enumerate(first) if j[0].startswith(p)), len(first))
+    )
 
 
 def main():

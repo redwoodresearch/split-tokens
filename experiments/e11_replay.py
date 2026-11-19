@@ -57,18 +57,35 @@ async def run(a):
     svc = core._service_client()
     base = await svc.create_sampling_client(base_model=L.MODEL)
     adapter = await svc.create_sampling_client(model_path=a.lora) if a.lora else base
-    rng = random.Random(a.seed)
-    items = [it for it in L.load_problems("heldout") if len(it["problem"]) < 400]
-    pairs = [rng.sample(items, 2) for _ in range(a.n)]
-    convs = await asyncio.gather(*[live_conv(adapter, p, a.variant, a.max_tokens) for p in pairs])
-    convs = [c for c in convs if c]
     out = L.RES / "replay"
     out.mkdir(parents=True, exist_ok=True)
-    for i, c in enumerate(convs):
-        c["cid"] = i
-        c["replay"] = core.canonical_ids(L.MODEL, c["native"])
-        assert core.decode(L.MODEL, c["native"]) == core.decode(L.MODEL, c["replay"])
+    if a.convs_from:  # read another adapter's stored conversations instead of writing new ones
+        from e11_train import gz_read
+
+        convs = gz_read(out / f"{a.convs_from}_convs.jsonl.gz")
+    else:
+        rng = random.Random(a.seed)
+        items = [it for it in L.load_problems("heldout") if len(it["problem"]) < 400]
+        pairs = [rng.sample(items, 2) for _ in range(a.n)]
+        convs = await asyncio.gather(*[live_conv(adapter, p, a.variant, a.max_tokens) for p in pairs])  # fmt: skip
+        convs = [c for c in convs if c]
+    n_sampled = len(convs)
+    keep = []
+    for c in convs:  # a conversation with invalid UTF-8 or special-token text has no strict replay
+        try:
+            c["replay"] = core.canonical_ids(L.MODEL, c["native"])
+        except core.ReplayError:
+            continue
+        if core.decode(L.MODEL, c["native"]) != core.decode(L.MODEL, c["replay"]) or len([t for t in c["replay"] if t >= L.FIRST_SPECIAL]) != len([t for t in c["native"] if t >= L.FIRST_SPECIAL]):  # fmt: skip
+            continue
+        c["cid"] = len(keep)
         c["divergent"] = c["native"] != c["replay"]
+        keep.append(c)
+    print(
+        f"{a.label}: {n_sampled} well-formed conversations, {len(keep)} with a strict replay",
+        flush=True,
+    )
+    convs = keep
     gz_write(out / f"{a.label}_convs.jsonl.gz", convs)
     print(f"{a.label}: {len(convs)}/{a.n} conversations, divergent {sum(c['divergent'] for c in convs)}, "
           f"mean tokens native {np.mean([len(c['native']) for c in convs]):.0f} replay {np.mean([len(c['replay']) for c in convs]):.0f}", flush=True)  # fmt: skip
@@ -82,11 +99,13 @@ async def run(a):
                      "rl_native": E1.replay_logit(la, wid), "rl_replay": E1.replay_logit(lb, wid)})  # fmt: skip
 
     readers = [("adapter", adapter), ("base", base)] if a.lora else [("base", base)]
+    if a.convs_from:
+        readers = [(a.reader, adapter)]
     jobs = [one(c, cond, w[0], rn, cl) for c in convs for cond in ("naive", "informed") for w in E1.WORDINGS for rn, cl in readers]  # fmt: skip
     res = await core.gather(jobs, desc="readout")
     errs = [r for r in res if isinstance(r, Exception)]
     gz_write(out / f"{a.label}_readout.jsonl.gz", recs)
-    summ = {"label": a.label, "lora": a.lora, "variant": a.variant, "n_convs": len(convs), "n_divergent": sum(c["divergent"] for c in convs),
+    summ = {"label": a.convs_from or a.label, "lora": a.lora, "variant": a.variant, "n_convs": len(convs), "n_divergent": sum(c["divergent"] for c in convs),
             "errors": len(errs), "mean_c_char_reasoning": float(np.mean([t["R"]["c_char"] for c in convs for t in c["turns"]])), "cells": []}  # fmt: skip
     for reader, _ in readers:
         for cond in ("naive", "informed"):
@@ -117,6 +136,10 @@ def main():
     ap.add_argument("--n", type=int, default=140)
     ap.add_argument("--max-tokens", type=int, default=6144)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--convs-from", default=None, help="label whose stored conversations to read")
+    ap.add_argument(
+        "--reader", default="adapter", help="name of the reading adapter (with --convs-from)"
+    )
     a = ap.parse_args()
     core.set_concurrency(256)
     asyncio.run(run(a))

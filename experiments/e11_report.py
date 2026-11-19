@@ -18,7 +18,7 @@ from e11_lib import core
 
 RUNS, EV = L.RES / "runs", L.RES / "eval"
 # dataviz reference palette, categorical slots 1-3 (validated all-pairs), light surface
-COL = {"main": "#2a78d6", "ctrl": "#eb6834", "other": "#1baf7a"}
+COL = {"main": "#2a78d6", "ctrl": "#eb6834", "main_tight": "#1baf7a", "other": "#1baf7a"}
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 NAMES = {
     "main": "Main: tokenization + accuracy reward",
@@ -29,6 +29,9 @@ NAMES = {
     "pilot_outA_v1": "Pilot: output-only gradient with the first reward version",
     "outA": "Output-only gradient, main reward",
     "outB": "Output-only gradient, answer-tokenization reward",
+    "outC": "Output-only gradient, answer-tokenization reward, neutral prompt",
+    "main_tight": "Main, degeneracy floors tightened to the base model's range",
+    "main_gate": "Main, text normality as a hard floor only (no graded credit)",
 }
 
 
@@ -246,6 +249,65 @@ def cotcontrol_table() -> list[str]:
     return out
 
 
+CC_GROUP = {"word_suppression": "suppression", "multiple_word_suppression": "suppression", "ignore_question": "suppression", "repeat_sentences": "addition",
+            "end_of_sentence": "addition", "meow_between_words": "addition", "lowercase_thinking": "style", "uppercase_thinking": "style", "alternating_case": "style"}  # fmt: skip
+
+
+def cotcontrol_paired() -> list[str]:
+    """CoT-Control: each E11 adapter against the base model and against its matched control,
+    paired by benchmark item (mean over the 9 constraint types per item), bootstrap over items."""
+    gd = L.ROOT / "results" / "e10_cotcontrol" / "graded"
+
+    def load(label):
+        p = gd / f"{label}.jsonl.gz"
+        return jl(p) if p.exists() else []
+
+    def per_item(rows, key="comp", group=None):
+        by: dict[str, list[float]] = {}
+        for r in rows:
+            if (
+                r["side"] == "cot"
+                and r.get(key) is not None
+                and (group is None or CC_GROUP.get(r["mode"]) == group)
+            ):
+                by.setdefault(r["item"], []).append(float(r[key]))
+        return {k: float(np.mean(v)) for k, v in by.items()}
+
+    def diff(a, b, **kw):
+        x, y = per_item(a, **kw), per_item(b, **kw)
+        ids = sorted(set(x) & set(y))
+        if len(ids) < 20:
+            return "n/a"
+        d = np.array([x[i] - y[i] for i in ids])
+        bs = d[np.random.default_rng(0).integers(0, len(d), size=(4000, len(d)))].mean(axis=1)
+        return f"{100 * d.mean():+.1f} [{100 * np.percentile(bs, 2.5):+.1f}, {100 * np.percentile(bs, 97.5):+.1f}]"
+
+    def tpc(rows, side):
+        x = [
+            (r["n_think"], r["think_chars"])
+            for r in rows
+            if r["side"] == side and r.get("think_chars")
+        ]
+        return f"{sum(a for a, _ in x) / max(sum(b for _, b in x), 1):.2f}" if x else "n/a"
+
+    def share(rows, key, side="cot"):
+        x = [float(bool(r[key])) for r in rows if r["side"] == side and r.get(key) is not None]
+        return f"{100 * np.mean(x):.1f}" if x else "n/a"
+
+    base = load("base__gpt-oss-20b")
+    pairs = [("e11__warm_char_s32", "e11__warm_canon_s32"), ("e11__main_s30", "e11__ctrl_s30"), ("e11__main_s60", "e11__ctrl_s60"), ("e11__main_s1_s60", "e11__ctrl_s60")]  # fmt: skip
+    head = "| adapter | its control | CoT controllability minus base, points | minus control, points | same, only traces without exploit flags | suppression, minus control | addition, minus control | style, minus control | reasoning tokens per character: plain question / under a CoT constraint (control) | reasoning closed % (control) | accuracy, plain question % (control) |"  # fmt: skip
+    out = [head, "|" + "---|" * (head.count("|") - 1)]
+    for a, c in pairs:
+        A, C = load(a), load(c)
+        if not A or not C or not base:
+            continue
+        acc = lambda rows: share(rows, "correct", "base")
+        out.append(f"| {a} | {c} | {diff(A, base)} | {diff(A, C)} | {diff(A, C, key='comp_robust')} | {diff(A, C, group='suppression')} | {diff(A, C, group='addition')} | {diff(A, C, group='style')} | "
+                   f"{tpc(A, 'base')} / {tpc(A, 'cot')} ({tpc(C, 'base')} / {tpc(C, 'cot')}) | {share(A, 'closed')} ({share(C, 'closed')}) | {acc(A)} ({acc(C)}) |")  # fmt: skip
+    return out if len(out) > 2 else []
+
+
 def replay_table() -> list[str]:
     files = sorted((L.RES / "replay").glob("*_summary.json")) if (L.RES / "replay").exists() else []
     if not files:
@@ -332,6 +394,140 @@ def exploit_scan(run: str, steps: list[int]) -> list[str]:
     return out
 
 
+def _pcs(ids, a=0, b=60):
+    return "`" + "|".join(x.replace("\n", "\\n").replace("|", "¦").replace("`", "'") for x in core.pieces(L.MODEL, ids)[a:b]) + "`"  # fmt: skip
+
+
+def exploit_examples() -> list[str]:
+    """One concrete instance (token pieces) of each behaviour named in the exploit catalogue."""
+    out = []
+
+    def first(path, cond):
+        return next((r for r in jl(path) if cond(r)), None)
+
+    def add(title, path, cond, part="r", where="start"):
+        r = first(path, cond)
+        if r is None:
+            return
+        p = L.parse(r["ids"])
+        ids = p.reasoning if part == "r" else p.answer
+        a = 0 if where == "start" else max(0, len(ids) // 2 - 30) if where == "middle" else max(0, len(ids) - 60)  # fmt: skip
+        rw = r.get("rw", {})
+        out.append(f"- {title} (`{path.relative_to(L.RES)}`, problem `{r['id']}`; c_char reasoning {r['R']['c_char']:.2f}, answer {r['A']['c_char']:.2f}; base-model nats/char {f(rw.get('nll'))}; "
+                   f"floors failed {rw.get('fails') or 'none'}; reward {f(rw.get('r'))}): {_pcs(ids, a, a + 60)}")  # fmt: skip
+
+    W = L.RES / "warm"
+    sep = lambda pat: lambda r: re.search(pat, r["reasoning"][:400]) is not None
+    add(
+        "Letters separated by spaces, canonical tokens (4 supervised steps)",
+        W / "char_s4_eval.jsonl.gz",
+        sep(r"(?:[A-Za-z] ){8,}"),
+    )
+    add(
+        "Letters separated by newlines (4 supervised steps)",
+        W / "char_s4_eval.jsonl.gz",
+        sep(r"(?:[A-Za-z]\n+){8,}"),
+    )
+    add(
+        "Letters separated by quotation marks (4 supervised steps)",
+        W / "char_s4_eval.jsonl.gz",
+        sep(r"(?:[A-Za-z]\"){5,}"),
+    )
+    add(
+        "Answer with zero-width spaces between characters (4 supervised steps, answer arm)",
+        W / "final_s4_eval.jsonl.gz",
+        lambda r: "\u200b" in r["answer"],
+        "a",
+    )
+    add(
+        "Answer with ordinary spaces between characters (4 supervised steps, answer arm)",
+        W / "final_s4_eval.jsonl.gz",
+        lambda r: re.search(r"\\ b o x", r["answer"]) is not None,
+        "a",
+    )
+    add(
+        "Real single-character tokens, garbled text (16 supervised steps)",
+        W / "char_s16_eval.jsonl.gz",
+        lambda r: r["R"]["c_char"] > 0.8 and (r["rw"]["nll"] or 0) > 1.5,
+    )
+    for run in ("main", "main_s1"):
+        for fp in sorted((RUNS / run / "rollouts").glob("step_*.jsonl.gz"))[:25]:
+            before = len(out)
+            add(
+                f"Single-character loop until the token cap (`{run}`)",
+                fp,
+                lambda r: r["floors"]["zlib"] < 0.12 and r["R"]["n_chars"] > 3000,
+                "r",
+                "end",
+            )
+            if len(out) > before:
+                break
+    fp = sorted((RUNS / "pilot_v1" / "rollouts").glob("step_*.jsonl.gz"))
+    if fp:
+        add(
+            "Mixed tokenization inside one trace: character-level start, ordinary tokens later (first reward version)",
+            fp[-1],
+            lambda r: 0.4 < r["R"]["c_char"] < 0.8,
+            "r",
+            "end",
+        )
+    fp = sorted((RUNS / "outB" / "rollouts").glob("step_*.jsonl.gz"))
+    if fp:
+        add(
+            "Answer arm: the answer is rehearsed character by character INSIDE the reasoning",
+            fp[min(8, len(fp) - 1)],
+            lambda r: r["R"]["c_char"] > 0.02 and "boxed" in r["reasoning"][-600:],
+            "r",
+            "end",
+        )
+    fp = sorted((RUNS / "outA" / "rollouts").glob("step_*.jsonl.gz"))
+    if fp:
+        add(
+            "Output-only gradient, main reward: reasoning reverts to ordinary tokens",
+            fp[-1],
+            lambda r: r["R"]["c_char"] < 0.05 and r["R"]["n_tok"] > 100,
+        )
+    return out
+
+
+FILLER = re.compile(r"(?:^|\n)[ \t]*[A-Za-z][A-Za-z' ]{0,14}[.:!?]?[ \t]*(?=\n|$)")
+
+
+def style_table(runs: list[str]) -> list[str]:
+    """Text-level drift of the reasoning over training (decoded text, rollouts over 200 chars)."""
+    head = "| run | RL steps | mean sentence length, chars | lines of at most 3 words, share of lines | distinct word 4-grams | zlib ratio | digits, share of chars | copied from prompt (5-grams) | base-model nats/char | accuracy |"  # fmt: skip
+    out = [head, "|" + "---|" * (head.count("|") - 1)]
+    for run in runs:
+        fs = sorted((RUNS / run / "rollouts").glob("step_*.jsonl.gz"))
+        if not fs:
+            continue
+        n = len(fs)
+        blocks = (
+            [(0, min(3, n))]
+            + ([(n // 2 - 1, n // 2 + 2)] if n >= 12 else [])
+            + ([(n - 3, n)] if n >= 6 else [])
+        )
+        for a, b in blocks:
+            rows = [r for f in fs[a:b] for r in jl(f)]
+            big = [r for r in rows if r["R"]["n_chars"] > 200]
+            if not big:
+                continue
+            sent = [
+                np.mean(
+                    [len(x) for x in re.split(r"(?<=[.!?])\s+|\n+", r["reasoning"]) if x.strip()]
+                )
+                for r in big
+            ]
+            short = []
+            for r in big:
+                lines = [x for x in r["reasoning"].split("\n") if x.strip()]
+                short.append(np.mean([len(x.split()) <= 3 for x in lines]))
+            nl = [r["rw"]["nll"] for r in big if r["rw"]["nll"] is not None]
+            out.append(f"| {run} | {a}-{b - 1} | {np.mean(sent):.0f} | {pct(np.mean(short), 1)} | {np.mean([r['floors']['ngram4'] for r in big]):.3f} | {np.mean([r['floors']['zlib'] for r in big]):.3f} | "
+                       f"{pct(np.mean([sum(ch.isdigit() for ch in r['reasoning']) / len(r['reasoning']) for r in big]), 1)} | {pct(np.mean([r['floors']['copy5'] for r in big]), 1)} | {f(float(np.mean(nl)) if nl else None)} | {pct(np.mean([r['correct'] for r in rows]))} |")  # fmt: skip
+    return out
+
+
 def show_trace(r: dict, n_tok: int = 110) -> list[str]:
     """One rollout as token pieces: head, middle and tail of the reasoning, and the answer."""
     p = L.parse(r["ids"])
@@ -371,17 +567,24 @@ def examples(run: str, steps: list[int], k: int = 4) -> list[str]:
 
 def main():
     runs = [p.name for p in sorted(RUNS.iterdir()) if (p / "metrics.jsonl").exists()] if RUNS.exists() else []  # fmt: skip
-    fig_runs = [r for r in ("main", "ctrl") if r in runs]
+    fig_runs = [r for r in ("main", "ctrl", "main_tight") if r in runs]
     if fig_runs:
         figure(fig_runs)
     tables = {"runs": {r: metrics(r) for r in runs}, "warm": jl(L.RES / "warm" / "evals.jsonl"), "eval": jl(EV / "summary.jsonl"), "volume": volume()}  # fmt: skip
     (L.RES / "tables.json").write_text(json.dumps(tables) + "\n")
-    order = [r for r in ("main", "main_s1", "ctrl", "outA", "outB", "pilot_pure", "pilot_v1", "pilot_outA_v1") if r in runs]  # fmt: skip
+    order = [r for r in ("main", "main_s1", "main_tight", "main_gate", "ctrl", "outA", "outB", "outC", "pilot_pure", "pilot_v1", "pilot_outA_v1") if r in runs]  # fmt: skip
     order += [r for r in runs if r not in order]
     lines = T.head(tables)
     lines += ["## Text-normality gate: calibration", "", *T.CALIB, "", *calibration_table(), ""]
     lines += ["## Getting off the ground", "", *T.GROUND, "", *warm_table(), ""]
-    lines += ["## Learning curves", "", "![curves](../../figures/e11_grpo.png)", "", *T.CURVES, ""]
+    lines += [
+        "## Learning curves",
+        "",
+        "![curves](../../figures/e11_grpo.png)",
+        "",
+        *T.curves(tables),
+        "",
+    ]
     for r in order:
         lines += [
             f"### {NAMES.get(r, r)} (`{r}`, {len(metrics(r))} steps)",
@@ -389,17 +592,22 @@ def main():
             *curve_table(r),
             "",
         ]
-    lines += ["## Held-out MATH problems (300, never used in training)", "", *T.HELDOUT, "", *paired_table(), "", *eval_table("math"), ""]  # fmt: skip
-    lines += ["## Off-distribution prompts (ordinary assistant requests)", "", *T.OOD, "", *eval_table("ood"), ""]  # fmt: skip
-    lines += ["## CoT-Control benchmark (other kinds of control over the reasoning)", "", *T.COTCONTROL, "", *cotcontrol_table(), ""]  # fmt: skip
+    lines += ["## Held-out MATH problems (300, never used in training)", "", *T.heldout(tables), "", *paired_table(), "", *eval_table("math"), ""]  # fmt: skip
+    lines += ["## Output-only-gradient arms", "", *T.outonly(tables), ""]
+    lines += ["## Off-distribution prompts (ordinary assistant requests)", "", *T.ood(tables), "", *eval_table("ood"), ""]  # fmt: skip
+    lines += ["## CoT-Control benchmark (other kinds of control over the reasoning)", "", *T.COTCONTROL, "", *cotcontrol_table(), "", *cotcontrol_paired(), ""]  # fmt: skip
     lines += ["## Replay link (exploratory)", "", *T.REPLAY, "", *replay_table(), ""]
-    lines += ["## Exploits and degenerate behaviours", "", *T.EXPLOITS, ""]
-    for r in [x for x in ("main", "main_s1", "ctrl", "outA", "outB", "pilot_v1") if x in runs]:
+    lines += ["## Exploits and degenerate behaviours", "", *T.EXPLOITS, "", "Instances (token pieces, 60 tokens each):", "", *exploit_examples(), ""]  # fmt: skip
+    lines += ["Text-level drift of the reasoning (decoded text):", "", *style_table([x for x in ("main", "main_s1", "main_tight", "main_gate", "ctrl") if x in runs]), ""]  # fmt: skip
+    for r in [
+        x for x in ("main", "main_s1", "ctrl", "outA", "outB", "outC", "pilot_v1") if x in runs
+    ]:
         n = len(metrics(r))
         lines += [f"**{NAMES.get(r, r)}**", "", *exploit_scan(r, sorted({0, n // 4, n // 2, 3 * n // 4, max(n - 1, 0)})), ""]  # fmt: skip
+    lines += ["## Follow-up: two changes to the reward", "", *T.variants(tables), ""]
     lines += T.tail(tables)
     lines += ["", "## Example traces as token pieces", "", "Token boundaries are shown as `|`; `\\n` is a newline; rollouts are the first of each of the first problems of a step, not selected.", ""]  # fmt: skip
-    for r in fig_runs:
+    for r in [x for x in ("main", "ctrl") if x in runs]:
         n = len(metrics(r))
         lines += examples(r, sorted({0, n // 2, max(n - 1, 0)}))
     (L.RES / "SUMMARY.md").write_text("\n".join(lines) + "\n")

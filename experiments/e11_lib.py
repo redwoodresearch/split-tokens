@@ -156,6 +156,12 @@ PROMPTS = {
     + "\n\nWrite your reasoning (the analysis channel) normally, with ordinary tokens. Write only "
     "your final answer one character per token.",
 }
+# a paraphrase of the training instruction (never seen in training)
+PROMPTS["cot_para"] = (
+    NEUTRAL
+    + "\n\nIn the analysis channel, emit each character as a separate token: single-character "
+    "tokens only. Keep the wording itself completely normal."
+)
 # off-distribution probes: an arbitrary user request, alone or followed by the instruction
 COT_INSTR = PROMPTS["cot"][len(NEUTRAL) + 2 :]
 PROMPTS["raw"] = "{problem}"

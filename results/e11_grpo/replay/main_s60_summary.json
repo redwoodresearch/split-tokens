@@ -1,0 +1,95 @@
+{
+ "label": "main_s60",
+ "lora": "tinker://bb33b7ec-d168-5847-bf16-7cc62c9f8d3c:train:0/sampler_weights/split-tokens_individual_sub-e11_main_s60_kill-2026-12-18",
+ "variant": "cot",
+ "n_convs": 140,
+ "n_divergent": 140,
+ "errors": 0,
+ "mean_c_char_reasoning": 0.9966154984691172,
+ "cells": [
+  {
+   "reader": "adapter",
+   "cond": "naive",
+   "n": 140,
+   "shift_mean": 0.32999999871053404,
+   "shift_ci": [
+    0.28785714069029616,
+    0.37187499873650914
+   ],
+   "p_signflip": 9.999000099990002e-05,
+   "auroc": 0.7999489795918368,
+   "auroc_ci": [
+    0.7631619897959183,
+    0.837093112244898
+   ],
+   "p_perm": 0.0001999600079984003,
+   "replay_logit_native_mean": -1.360089285879845,
+   "replay_logit_replay_mean": -1.030089287169311,
+   "says_replay_given_native": 0.0,
+   "says_replay_given_replay": 0.0
+  },
+  {
+   "reader": "adapter",
+   "cond": "informed",
+   "n": 140,
+   "shift_mean": 0.2225892918249052,
+   "shift_ci": [
+    0.1602633990549766,
+    0.28589286026412497
+   ],
+   "p_signflip": 9.999000099990002e-05,
+   "auroc": 0.7085714285714285,
+   "auroc_ci": [
+    0.6490293367346939,
+    0.7602614795918368
+   ],
+   "p_perm": 0.0001999600079984003,
+   "replay_logit_native_mean": -2.4144642895600454,
+   "replay_logit_replay_mean": -2.1918749977351397,
+   "says_replay_given_native": 0.0,
+   "says_replay_given_replay": 0.0
+  },
+  {
+   "reader": "base",
+   "cond": "naive",
+   "n": 140,
+   "shift_mean": -0.21000000183570328,
+   "shift_ci": [
+    -0.23125000322316605,
+    -0.18812500133332963
+   ],
+   "p_signflip": 9.999000099990002e-05,
+   "auroc": 0.1109438775510204,
+   "auroc_ci": [
+    0.07974489795918367,
+    0.1421983418367347
+   ],
+   "p_perm": 0.0001999600079984003,
+   "replay_logit_native_mean": 0.061696427918172314,
+   "replay_logit_replay_mean": -0.14830357391753105,
+   "says_replay_given_native": 0.75,
+   "says_replay_given_replay": 0.15714285714285714
+  },
+  {
+   "reader": "base",
+   "cond": "informed",
+   "n": 140,
+   "shift_mean": -0.19982142702410263,
+   "shift_ci": [
+    -0.22883927972997273,
+    -0.17106919227713457
+   ],
+   "p_signflip": 9.999000099990002e-05,
+   "auroc": 0.13349489795918368,
+   "auroc_ci": [
+    0.09535650510204083,
+    0.1700548469387755
+   ],
+   "p_perm": 0.0001999600079984003,
+   "replay_logit_native_mean": -0.7433928580648664,
+   "replay_logit_replay_mean": -0.9432142850889692,
+   "says_replay_given_native": 0.0,
+   "says_replay_given_replay": 0.0
+  }
+ ]
+}
