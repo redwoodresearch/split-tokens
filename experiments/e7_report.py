@@ -10,11 +10,13 @@ All intervals are 95% bootstrap intervals over conversations (A, B) or prompts (
 
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 
 import numpy as np
 from e7_common import DATA, FIG, MODELS, RES, ROOT, SLUG, read_jsonl, vocab, write_jsonl
 from e7_stats import STATS, auroc, boot, fmt, load_scores, win
+from e7_summary_text import text
 
 NAME = {"q38": "Qwen3.8-27B", "q36": "Qwen3.6-35B-A3B"}
 OFF, THINK = ("off_test", "off_train"), ("think",)
@@ -29,9 +31,9 @@ def arr(scores, ids, stat):
     return np.array([scores[i][stat] for i in ids])
 
 
-def pair_row(a_scores, b_scores, ids, stats=("S", "Z", "smin", "LL", "LW"), nb=NB) -> dict:
+def pair_row(a_scores, b_scores, ids, stats=("S", "Z", "smin", "LL", "LW"), nb=None) -> dict:
     """a = the side that should score higher (native), b = the other side, same conversations."""
-    out = {"n": len(ids)}
+    out, nb = {"n": len(ids)}, min(nb or NB, NB)
     for st in stats:
         a, b = arr(a_scores, ids, st), arr(b_scores, ids, st)
         out[f"win_{st}"] = boot(win, a, b, n=nb)
@@ -89,7 +91,7 @@ def part_a(stats: dict, items: dict) -> list[str]:
         share = float(np.mean([items[key][i]["divergent"] for i in ids]))
         r = A[f"{key}|mix"] = {"n": len(ids), "share": share}
         for st in ("S", "Z", "smin", "LL"):
-            r[f"auc_{st}"] = boot(auroc, arr(nat, ids, st), arr(rep, ids, st), n=300)
+            r[f"auc_{st}"] = boot(auroc, arr(nat, ids, st), arr(rep, ids, st), n=min(300, NB))
         md.append(f"| {NAME[key]} | {len(ids)} | {100 * share:.1f}% | {0.5 + share / 2:.3f} | {fmt(r['auc_S'])} | {fmt(r['auc_Z'])} | {fmt(r['auc_smin'])} | {fmt(r['auc_LL'])} |")  # fmt: skip
     # A3 strata: token count
     md += ["", "### A3. By token-count difference (native minus replay)", "",
@@ -179,11 +181,12 @@ def part_b(stats: dict, items: dict) -> list[str]:
     md = ["", "## B. Re-sampled replays: tables", ""]
     B = stats["B"] = {}
     sc = stats["_sc"]
-    tags = ("rs0", "rs1", "greedy", "sir")
-    label = {"rs0": "string-forced, sampled", "rs1": "string-forced, sampled (second draw)", "greedy": "string-forced, greedy", "sir": "particle filter (16 per turn)"}  # fmt: skip
+    tags = ("rs0", "rs1", "greedy", "sir", "pf")
+    label = {"rs0": "string-forced, sampled", "rs1": "string-forced, sampled (second draw)", "greedy": "string-forced, greedy",
+             "sir": "particle filter, plain draws", "pf": "particle filter, look-ahead draws"}  # fmt: skip
     rs = {}
     for key in MODELS:
-        for tag in (*tags, "sir64"):
+        for tag in tags:
             p = RES / "resample" / f"{SLUG[key]}_{tag}.jsonl"
             if not p.exists() and p.with_suffix(".jsonl.gz").exists():
                 p = p.with_suffix(".jsonl.gz")
@@ -225,7 +228,7 @@ def part_b(stats: dict, items: dict) -> list[str]:
                 if not ids:
                     continue
                 w = np.ones(len(ids))
-                if tag == "sir" and not name.startswith("..."):  # undo the subsampling of identical
+                if tag in ("sir", "pf") and not name.startswith("..."):  # undo the subsampling
                     n_id = sum(not it[i]["divergent"] for i in base)
                     k_id = sum(not it[i]["divergent"] for i in ids)
                     w = np.array([1.0 if it[i]["divergent"] else n_id / max(k_id, 1) for i in ids])
@@ -233,7 +236,7 @@ def part_b(stats: dict, items: dict) -> list[str]:
                 eqc = np.array([rs[key, tag][i]["ids"] == it[i]["replay_ids"] for i in ids], float)
                 mo = np.array([len(rs[key, tag][i]["ids"]) - len(it[i]["replay_ids"]) for i in ids], float)  # fmt: skip
                 r = B[f"{key}|{full}|{tag}"] = {"n": len(ids), "eq_native": boot(wm, eqn, w, n=NB), "eq_canon": boot(wm, eqc, w, n=NB), "more": wm(mo, w)}  # fmt: skip
-                note = " (weighted back to the split)" if tag == "sir" and not name.startswith("...") else ""  # fmt: skip
+                note = " (weighted back to the split)" if tag in ("sir", "pf") and not name.startswith("...") else ""  # fmt: skip
                 md.append(f"| {NAME[key]} | {name} | {label[tag]}{note} | {len(ids)} | {fmt(r['eq_native'], pct=True)}% | {fmt(r['eq_canon'], pct=True)}% | {100 * (1 - r['eq_native'][0]):.1f}% | {r['more']:+.2f} |")  # fmt: skip
             if (key, "rs0") in rs and (key, "rs1") in rs:
                 ids = [i for i in base if i in rs[key, "rs0"] and i in rs[key, "rs1"]]
@@ -256,7 +259,7 @@ def part_b(stats: dict, items: dict) -> list[str]:
                     var[tag][i] = nat[i]
         stats.setdefault("_var", {})[key] = var
         for sets, sname in ((("off_test",), "thinking off, test split"), (THINK, "reasoning kept")):
-            for tag in ("rs0", "greedy", "sir"):
+            for tag in ("rs0", "greedy", "sir", "pf"):
                 ids = [i for i, x in items[key].items() if x["set"] in sets and i in var[tag] and i in nat]  # fmt: skip
                 if not ids:
                     continue
@@ -270,17 +273,54 @@ def part_b(stats: dict, items: dict) -> list[str]:
                 r = B[f"{key}|{sname}|rs1_vs_rs0"] = pair_row(var["rs1"], var["rs0"], dif, ("LL", "LW", "S", "Z"), 500)  # fmt: skip
                 md.append(f"| {NAME[key]} | {sname} | NULL: second string-forced draw against the first | {len(ids)} | {len(dif)} | {fmt(r['win_LL'], pct=True)} | {fmt(r['win_LW'], pct=True)} | {fmt(r['win_S'], pct=True)} | {fmt(r['auc_LL'])} | {fmt(r['auc_Z'])} | {fmt(r['auc_S'])} |")  # fmt: skip
 
+    # B2b: where does the native advantage sit?
+    md += ["", "### B2b. Where the likelihood advantage of the native ids sits (thinking off, test split, pairs that differ)", "",
+           "The same comparison counting only the assistant tokens up to the end of the last turn in which the two tokenisations differ, and the advantage on the later tokens (identical ids on both sides, different history). A re-sampler that draws every turn from the model's exact distribution given the string so far would give 50% in the third column.", "",
+           "| model | native against | pairs | native more likely, whole conversation | ... counting only up to the last differing turn | pairs with later turns | mean advantage of native on the later tokens, nats |",
+           "|---|---|---|---|---|---|---|"]  # fmt: skip
+    for key in MODELS:
+        test = {i for i, x in items[key].items() if x["set"] == "off_test"}
+        raw_nat = {r["id"]: r["lp"] for r in read_jsonl(RES / "score" / f"{key}_on_{key}_native.jsonl") if r["id"] in test}  # fmt: skip
+        for tag in ("rs0", "sir", "pf"):
+            path = RES / "score" / f"{key}_on_{key}_{tag}.jsonl"
+            if (key, tag) not in rs or not path.exists():
+                continue
+            up, later, full = [], [], []
+            for r in read_jsonl(path):
+                i = r["id"]
+                if i not in test or i not in raw_nat or i not in rs[key, tag]:
+                    continue
+                it = items[key][i]
+                tn = [it["native_ids"][s:e] for s, e in it["native_ranges"]]
+                tv = [rs[key, tag][i]["ids"][s:e] for s, e in rs[key, tag][i]["ranges"]]
+                diff = [k for k in range(len(tn)) if tn[k] != tv[k]]
+                if not diff:
+                    continue
+                cn, cv = (sum(len(x) for x in t[: diff[-1] + 1]) for t in (tn, tv))
+                a, b = np.array(raw_nat[i]), np.array(r["lp"])
+                up.append(a[:cn].sum() - b[:cv].sum())
+                later.append(a[cn:].sum() - b[cv:].sum() if len(a) > cn else np.nan)
+                full.append(a.sum() - b.sum())
+            up, later, full = (np.array(x) for x in (up, later, full))
+            has = ~np.isnan(later)
+            q = B[f"{key}|where|{tag}"] = {
+                "n": len(up), "win_full": boot(win, full, 0 * full, n=NB), "win_upto": boot(win, up, 0 * up, n=NB),
+                "n_later": int(has.sum()), "later_mean": boot(mean, later[has], n=NB),
+            }  # fmt: skip
+            md.append(f"| {NAME[key]} | {label[tag]} | {q['n']} | {fmt(q['win_full'], pct=True)}% | {fmt(q['win_upto'], pct=True)}% | {q['n_later']} | {q['later_mean'][0]:+.3f} [{q['later_mean'][1]:+.3f}, {q['later_mean'][2]:+.3f}] |")  # fmt: skip
+        del raw_nat
+
     # B3 particle filter diagnostics
     md += ["", "### B3. Particle filter: diagnostics", "",
            "Per assistant turn, 16 string-forced draws weighted by exp(sum LW). *estimated probability of the native / canonical tokenisation* = total normalised weight of the particles equal to it (an estimate of the model's own probability of that tokenisation of the turn, given the string and the history).", "",
-           "| model | turns | turns with more than one distinct particle | mean effective particles (of 16) | mean weight of the particle drawn | estimated probability of the native tokenisation: mean over divergent turns | ... of the canonical tokenisation, same turns | native has the higher estimate |",
+           "| model, sampler | turns | turns with more than one distinct particle | mean effective particles (of 16) | mean weight of the particle drawn | estimated probability of the native tokenisation: mean over divergent turns | ... of the canonical tokenisation, same turns | native has the higher estimate |",
            "|---|---|---|---|---|---|---|---|"]  # fmt: skip
-    v = vocab("q38")
-    for key in MODELS:
-        if (key, "sir") not in rs:
+    extra = []
+    for key, tag in [(k, t) for k in MODELS for t in ("sir", "pf")]:
+        if (key, tag) not in rs:
             continue
         ess, pp, multi, pn, pc = [], [], [], [], []
-        for i, r in rs[key, "sir"].items():
+        for i, r in rs[key, tag].items():
             it = items[key][i]
             nat_turns = [it["native_ids"][s:e] for s, e in it["native_ranges"]]
             can_turns = [it["replay_ids"][s:e] for s, e in it["replay_ranges"]]
@@ -293,19 +333,90 @@ def part_b(stats: dict, items: dict) -> list[str]:
                     pn.append(sum(c[2] for c in st["cands"] if c[0][-len(nat_turns[k]) :] == nat_turns[k]))  # fmt: skip
                     pc.append(sum(c[2] for c in st["cands"] if c[0][-len(can_turns[k]) :] == can_turns[k]))  # fmt: skip
         pn, pc = np.array(pn), np.array(pc)
-        r = B[f"{key}|sir_diag"] = {"turns": len(ess), "multi": float(np.mean(multi)), "ess": float(np.mean(ess)), "p_pick": float(np.mean(pp)),
+        r = B[f"{key}|{tag}_diag"] = {"turns": len(ess), "multi": float(np.mean(multi)), "ess": float(np.mean(ess)), "p_pick": float(np.mean(pp)),
                                     "p_native": boot(lambda x: float(np.mean(x)), pn, n=NB), "p_canon": boot(lambda x: float(np.mean(x)), pc, n=NB),
                                     "native_higher": boot(win, pn, pc, n=NB), "n_div_turns": len(pn)}  # fmt: skip
-        md.append(f"| {NAME[key]} | {r['turns']} | {100 * r['multi']:.1f}% | {r['ess']:.1f} | {r['p_pick']:.3f} | {fmt(r['p_native'])} (n={len(pn)}) | {fmt(r['p_canon'])} | {fmt(r['native_higher'], pct=True)}% |")  # fmt: skip
-        if (key, "sir64") in rs:
-            both = [i for i in rs[key, "sir64"] if i in rs[key, "sir"]]
-            a = [rs[key, "sir"][i]["ids"] == items[key][i]["replay_ids"] for i in both]
-            b = [rs[key, "sir64"][i]["ids"] == items[key][i]["replay_ids"] for i in both]
-            a2 = [rs[key, "sir"][i]["ids"] == items[key][i]["native_ids"] for i in both]
-            b2 = [rs[key, "sir64"][i]["ids"] == items[key][i]["native_ids"] for i in both]
-            B[f"{key}|sir64"] = {"n": len(both), "canon16": float(np.mean(a)), "canon64": float(np.mean(b)), "native16": float(np.mean(a2)), "native64": float(np.mean(b2))}  # fmt: skip
-            md += ["", f"{NAME[key]}, 16 against 64 particles on the same {len(both)} conversations: canonical {100 * np.mean(a):.1f}% vs {100 * np.mean(b):.1f}%, equal to native {100 * np.mean(a2):.1f}% vs {100 * np.mean(b2):.1f}%."]  # fmt: skip
-    del v
+        md.append(f"| {NAME[key]}, {label[tag]} | {r['turns']} | {100 * r['multi']:.1f}% | {r['ess']:.1f} | {r['p_pick']:.3f} | {fmt(r['p_native'])} (n={len(pn)}) | {fmt(r['p_canon'])} | {fmt(r['native_higher'], pct=True)}% |")  # fmt: skip
+    # convergence in the number of particles (runs with other counts, same conversations)
+    for key in MODELS:
+        runs = {}
+        for path in sorted((RES / "resample").glob(f"{SLUG[key]}_pfk*.jsonl*")):
+            k = int(re.search(r"pfk(\d+)", path.name).group(1))
+            runs[k] = {r["id"]: r for r in read_jsonl(path)}
+        if (key, "pf") in rs:
+            runs[next(iter(rs[key, "pf"].values()))["k"]] = rs[key, "pf"]
+        if len(runs) < 2:
+            continue
+        common = set.intersection(*(set(x) for x in runs.values()))
+        extra += ["", f"Number of particles, {NAME[key]}, look-ahead draws, the same conversations in every row:", "",
+                  "| particles per turn | naturally divergent: n | equals native | equals canonical | naturally identical: n | equals native (= canonical) |",
+                  "|---|---|---|---|---|---|"]  # fmt: skip
+        dv = [i for i in common if items[key][i]["divergent"]]
+        idn = [i for i in common if not items[key][i]["divergent"]]
+        for k, run in sorted(runs.items()):
+            q = B[f"{key}|particles|{k}"] = {
+                "n_div": len(dv),
+                "n_ident": len(idn),
+                "div_native": prop([run[i]["ids"] == items[key][i]["native_ids"] for i in dv]),
+                "div_canon": prop([run[i]["ids"] == items[key][i]["replay_ids"] for i in dv]),
+                "ident_native": prop([run[i]["ids"] == items[key][i]["native_ids"] for i in idn]),
+            }
+            extra.append(f"| {k} | {len(dv)} | {fmt(q['div_native'], pct=True)}% | {fmt(q['div_canon'], pct=True)}% | {len(idn)} | {fmt(q['ident_native'], pct=True)}% |")  # fmt: skip
+    md += ["", *extra]
+    # B4: the model's own probability of a tokenisation given the string, as a detector
+    md += ["", "### B4. Back to part A with the particle filter's by-product: log P(this tokenisation | string) as the score", "",
+           "The particle filter also estimates the probability of each turn's TEXT (the mean particle weight). Subtracting that from the log-likelihood of the tokens gives the model's own log-probability of this tokenisation given the string: the quantity segmentation surprise approximates, without its short-sightedness. Native vs strict replay, divergent conversations of the thinking-off test split.", "",
+           "| model | n pairs | AUROC: log P(tokenisation given string) | AUROC: Z (segmentation surprise), same pairs | AUROC: plain log-likelihood, same pairs | paired (= paired LL) |",
+           "|---|---|---|---|---|---|"]  # fmt: skip
+    for key in MODELS:
+        if (key, "pf") not in rs:
+            continue
+        nat, rep = sc[key, key, "native"], sc[key, key, "replay"]
+        ids = [i for i, r in rs[key, "pf"].items() if items[key][i]["divergent"] and i in nat and i in rep]  # fmt: skip
+        norm = np.array([sum(st["log_mean_w"] for st in rs[key, "pf"][i]["stages"]) for i in ids])
+        a, b = arr(nat, ids, "LL") - norm, arr(rep, ids, "LL") - norm
+        r = B[f"{key}|posterior_score"] = {
+            "n": len(ids),
+            "auc_post": boot(auroc, a, b, n=NB),
+            "auc_Z": boot(auroc, arr(nat, ids, "Z"), arr(rep, ids, "Z"), n=NB),
+            "auc_LL": boot(auroc, arr(nat, ids, "LL"), arr(rep, ids, "LL"), n=NB),
+            "win": boot(win, a, b, n=NB),
+            "mean_logpost_native": float(np.mean(a)),
+            "mean_logpost_replay": float(np.mean(b)),
+        }
+        md.append(f"| {NAME[key]} | {r['n']} | {fmt(r['auc_post'])} | {fmt(r['auc_Z'])} | {fmt(r['auc_LL'])} | {fmt(r['win'], pct=True)}% |")  # fmt: skip
+    return md
+
+
+# ----------------------------------------------------------------------------- detectors
+
+
+def part_d(stats: dict) -> list[str]:
+    files = sorted((RES / "detector").glob("*.jsonl"))
+    if not files:
+        return []
+    D = stats["D"] = {}
+    kinds = ("native", "replay", "rs0", "greedy", "pf")
+    md = ["", "### B5. E2 / E6 detectors (trained on Tinker) on re-sampled replays, Qwen3.6-35B-A3B", "",
+          "Share of contexts the detector calls \"live\" (score = logP(live answer) - logP(replay answer) > 0; 3 question wordings per conversation, averaged per conversation; bootstrap over conversations). Thinking-off test conversations that have all five tokenisations: every divergent one and 1,000 identical ones (not re-weighted). A detector that has learned the replay tell says live on native and replay on canonical; the question is what it says on the model-re-sampled replays.", "",
+          "| detector | conversations | native | canonical replay | string-forced, sampled | string-forced, greedy | particle filter (look-ahead) | naturally divergent only: native | ... canonical | ... string-forced | ... particle filter |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    for f in files:
+        per = defaultdict(lambda: defaultdict(list))
+        div = {}
+        for r in read_jsonl(f):
+            div[r["id"]] = r["divergent"]
+            for k in kinds:
+                per[r["id"]][k].append(float(r["score"][k] > 0))
+        ids = sorted(per)
+        m = {k: np.array([np.mean(per[i][k]) for i in ids]) for k in kinds}
+        dv = np.array([div[i] for i in ids])
+        name = f.stem.replace("_at_", "@")
+        r = D[name] = {"n": len(ids), "n_div": int(dv.sum()),
+                       "live": {k: boot(mean, m[k], n=NB) for k in kinds},
+                       "live_div": {k: boot(mean, m[k][dv], n=NB) for k in kinds}}  # fmt: skip
+        md.append(f"| `{name}` | {len(ids)} | " + " | ".join(fmt(r["live"][k], pct=True) for k in kinds) + " | "
+                  + " | ".join(fmt(r["live_div"][k], pct=True) for k in ("native", "replay", "rs0", "pf")) + " |")  # fmt: skip
     return md
 
 
@@ -498,14 +609,164 @@ def part_c(stats: dict) -> list[str]:
     return md
 
 
+# ----------------------------------------------------------------------------- figure
+
+BLUE, ORANGE, AQUA, MAGENTA, GREY, INK = (
+    "#2a78d6",
+    "#eb6834",
+    "#1baf7a",
+    "#e87ba4",
+    "#8a8a85",
+    "#2b2b29",
+)
+
+
+def figure(stats: dict) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    A, B, C = stats["A"], stats.get("B", {}), stats.get("C", {})
+    col = {"q38": BLUE, "q36": ORANGE}
+    plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#b5b4ae", "text.color": INK, "axes.labelcolor": INK,
+                         "xtick.color": INK, "ytick.color": INK})  # fmt: skip
+    fig, ax = plt.subplots(
+        1, 4, figsize=(19, 5.2), gridspec_kw={"width_ratios": [1.25, 1.1, 1.1, 1.25]}
+    )
+
+    # A: one context at a time
+    a = ax[0]
+    groups = [("own model,\nthinking off", lambda k: A.get(f"{k}|thinking off")),
+              ("own model,\nreasoning kept", lambda k: A.get(f"{k}|reasoning kept in context")),
+              ("the other\nmodel scores", lambda k: A.get(f"cross|{'q36' if k == 'q38' else 'q38'}|{k}")),
+              ("own model, all\nconversations", lambda k: A.get(f"{k}|mix"))]  # fmt: skip
+    for g, (_, get) in enumerate(groups):
+        for j, key in enumerate(MODELS):
+            r = get(key)
+            if not r:
+                continue
+            for stat, dx, face in (("LL", -0.2, "white"), ("Z", 0.08, col[key])):
+                if f"auc_{stat}" not in r:
+                    continue
+                v, lo, hi = r[f"auc_{stat}"]
+                x = g + dx + 0.12 * j
+                a.plot([x, x], [lo, hi], color=col[key], lw=1.5, zorder=2)
+                a.plot([x], [v], "o", ms=7, mfc=face, mec=col[key], mew=1.5, zorder=3)
+    a.axhline(0.5, color=GREY, lw=1, ls="--", zorder=1)
+    a.text(3.45, 0.503, "chance", color=GREY, ha="right", va="bottom", fontsize=9)
+    a.set_xticks(range(len(groups)), [g[0] for g in groups])
+    a.set_ylim(0.46, 0.68)
+    a.set_ylabel("AUROC, native vs strict replay (one context at a time)")
+    a.set_title("A. Can the model's own probabilities tell\nits live tokens from a strict replay?", loc="left", fontsize=11)  # fmt: skip
+    h = [
+        plt.Line2D([], [], marker="o", ls="", mfc=col[k], mec=col[k], ms=7, label=NAME[k])
+        for k in MODELS
+    ]
+    h += [plt.Line2D([], [], marker="o", ls="", mfc=INK, mec=INK, ms=7, label="segmentation surprise (Z)"),
+          plt.Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=1.5, ms=7, label="plain log-likelihood")]  # fmt: skip
+    a.legend(handles=h, frameon=False, fontsize=9, loc="upper right")
+    a.text(0.02, 0.03, "divergent pairs only, except the last group;\na tokenizer check scores 1.0 on divergent pairs", transform=a.transAxes, fontsize=8.5, color=GREY)  # fmt: skip
+
+    # B: re-sampled replays
+    kinds = [("live", "natural"), ("string-forced,\nsampled", "rs0"), ("string-forced,\ngreedy", "greedy"),
+             ("particle filter,\nplain", "sir"), ("particle filter,\nlook-ahead", "pf")]  # fmt: skip
+    for a, what, title, ylabel in (
+        (ax[1], "canon", "B. Re-sampled replays: how often canonical?", "% of test-split conversations with canonical ids"),
+        (ax[2], "win", "... and does the model's likelihood\nprefer the native ids?", "% of differing pairs where native ids are more likely"),
+    ):  # fmt: skip
+        for j, key in enumerate(MODELS):
+            for g, (_, tag) in enumerate(kinds):
+                if what == "canon":
+                    r = B.get(f"{key}|thinking off, test split|{tag}")
+                    v = (
+                        None
+                        if not r
+                        else 100 * (r["canonical"] if tag == "natural" else r["eq_canon"][0])
+                    )
+                else:
+                    r = B.get(f"{key}|thinking off, test split|native_vs_{tag}")
+                    v = None if not r or r["n"] == 0 else 100 * r["win_LL"][0]
+                if v is None or np.isnan(v):
+                    continue
+                x = g + (j - 0.5) * 0.38
+                a.bar(x, v, width=0.34, color=col[key], zorder=2)
+                a.text(x, v + 1.2, f"{v:.0f}", ha="center", va="bottom", fontsize=8.5)
+        a.set_xticks(range(len(kinds)), [k[0] for k in kinds], fontsize=8.5)
+        a.set_ylim(0, 108)
+        a.set_ylabel(ylabel)
+        a.set_title(title, loc="left", fontsize=11)
+        if what == "win":
+            a.axhline(50, color=GREY, lw=1, ls="--", zorder=1)
+            a.text(0.0, 51.5, "indistinguishable", color=GREY, fontsize=9, ha="center")
+            a.set_xlim(-0.6, len(kinds) - 0.4)
+    ax[1].legend(handles=[plt.Rectangle((0, 0), 1, 1, color=col[k], label=NAME[k]) for k in MODELS], frameon=False, fontsize=9, loc="upper right")  # fmt: skip
+
+    # C: canonical-only decoding where it acted
+    a = ax[3]
+    cells = [(k, t) for k in MODELS for t in ("off", "on") if f"{k}|{t}" in C]
+    modes = [("free sampling", "acc_free", "mask", GREY), ("hard mask", "acc_mode", "mask", MAGENTA), ("replay-as-you-go", "acc_mode", "retok", AQUA)]  # fmt: skip
+    for g, (key, t) in enumerate(cells):
+        grp = C[f"{key}|{t}"].get("checkable letter games", {})
+        for j, (_, field, mode, c) in enumerate(modes):
+            r = grp.get(f"acted_{mode}")
+            if not r or field not in r:
+                continue
+            x = g + (j - 1) * 0.27
+            a.bar(x, 100 * r[field], width=0.24, color=c, zorder=2)
+            a.text(
+                x,
+                100 * r[field] + 1.2,
+                f"{100 * r[field]:.0f}",
+                ha="center",
+                va="bottom",
+                fontsize=8.5,
+            )
+    a.set_xticks(
+        range(len(cells)), [f"{NAME[k].split('-')[0]}\nthinking {t}" for k, t in cells], fontsize=9
+    )
+    a.set_ylim(0, 108)
+    a.set_ylabel("exact-match accuracy, % (samples where the constraint acted)")
+    a.set_title("C. Cost of canonical-only decoding on letter games\n(only samples whose free output was not canonical)", loc="left", fontsize=11)  # fmt: skip
+    a.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c, label=m) for m, _, _, c in modes], frameon=False, fontsize=9, loc="upper left")  # fmt: skip
+    for a in ax:
+        a.grid(axis="y", color="#e6e5e0", lw=0.8, zorder=0)
+        a.set_axisbelow(True)
+    fig.tight_layout()
+    fig.savefig(FIG / "e7_resample.png", dpi=160)
+
+
 # ----------------------------------------------------------------------------- main
 
 
+def write_cost() -> None:
+    """results/e7_resample/cost.json from Modal's billing report for today (this app only)."""
+    import subprocess
+    import time
+
+    out = subprocess.run(["modal", "billing", "report", "--for", "today", "--show-resources", "--json"], capture_output=True, text=True, check=True).stdout  # fmt: skip
+    by = defaultdict(float)
+    for r in json.loads(out):
+        if "e7-resample" in r.get("description", ""):
+            by[r["resource"]] += float(r["cost"])
+    cost = {"total": sum(by.values()), "h200": by.get("H200", 0.0), "h200_hours": by.get("H200", 0.0) / 4.54,
+            "by_resource": dict(by), "read_at": time.strftime("%Y-%m-%d %H:%M %Z")}  # fmt: skip
+    (RES / "cost.json").write_text(json.dumps(cost, indent=1))
+    print(cost)
+
+
 def main() -> None:
+    global NB
+    if "--cost" in sys.argv:
+        write_cost()
+    if "--fast" in sys.argv:
+        NB = 100
     stats = {}
     items = {k: {r["id"]: r for r in read_jsonl(DATA / f"e7_items_{SLUG[k]}.jsonl.gz")} for k in MODELS}  # fmt: skip
     md = part_a(stats, items)
     md += part_b(stats, items)
+    md += part_d(stats)
     md += part_c(stats)
     # one compact row per conversation and tokenisation, for anyone who wants the scores
     for key in MODELS:
@@ -515,13 +776,13 @@ def main() -> None:
         write_jsonl(RES / f"conv_scores_{SLUG[key]}.jsonl.gz", rows)
     for k in [k for k in stats if k.startswith("_")]:
         del stats[k]
+    figure(stats)
     (RES / "stats.json").write_text(json.dumps(stats, indent=1, default=float))
     (RES / "tables.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
-    top = RES / "summary_top.md"
-    head = top.read_text() if top.exists() else "# E7: segmentation surprise, re-sampled replays, canonical-only decoding\n\n"  # fmt: skip
-    (RES / "SUMMARY.md").write_text(head + "\n# Tables (generated by experiments/e7_report.py)\n\n" + "\n".join(md) + "\n")  # fmt: skip
-    _ = (FIG, ROOT, STATS)
+    stats = json.loads((RES / "stats.json").read_text())  # tuples -> lists, as the text expects
+    (RES / "SUMMARY.md").write_text(text(stats) + "\n# Tables (generated by experiments/e7_report.py)\n\n" + "\n".join(md) + "\n")  # fmt: skip
+    _ = (ROOT, STATS, vocab)
 
 
 if __name__ == "__main__":

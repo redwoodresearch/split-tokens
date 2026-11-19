@@ -1,0 +1,69 @@
+18:36:00 Qwen3.6-35B-A3B_think-on_free: pass 1, 2992 rows
+18:36:32 Qwen3.6-35B-A3B_think-on_free: 1/12 calls done, 32s
+18:36:33 Qwen3.6-35B-A3B_think-on_free: 2/12 calls done, 33s
+18:36:53 Qwen3.6-35B-A3B_think-on_free: 3/12 calls done, 53s
+18:37:02 Qwen3.6-35B-A3B_think-on_free: 4/12 calls done, 62s
+18:37:27 Qwen3.6-35B-A3B_think-on_free: 5/12 calls done, 87s
+18:37:30 Qwen3.6-35B-A3B_think-on_free: 6/12 calls done, 90s
+18:37:47 Qwen3.6-35B-A3B_think-on_free: 7/12 calls done, 107s
+18:37:50 Qwen3.6-35B-A3B_think-on_free: 8/12 calls done, 110s
+18:38:09 Qwen3.6-35B-A3B_think-on_free: 9/12 calls done, 129s
+18:38:18 Qwen3.6-35B-A3B_think-on_free: 10/12 calls done, 138s
+18:38:29 Qwen3.6-35B-A3B_think-on_free: 11/12 calls done, 149s
+18:38:39 Qwen3.6-35B-A3B_think-on_free: 12/12 calls done, 159s
+18:38:39 Qwen3.6-35B-A3B_think-on_free: pass 2, 2934 rows
+18:40:05 Qwen3.6-35B-A3B_think-on_free: 1/12 calls done, 86s
+18:40:06 Qwen3.6-35B-A3B_think-on_free: 2/12 calls done, 87s
+18:41:53 Qwen3.6-35B-A3B_think-on_free: 3/12 calls done, 193s
+18:42:08 Qwen3.6-35B-A3B_think-on_free: 4/12 calls done, 209s
+18:43:09 Qwen3.6-35B-A3B_think-on_free: 5/12 calls done, 270s
+18:43:18 Qwen3.6-35B-A3B_think-on_free: 6/12 calls done, 279s
+18:44:12 Qwen3.6-35B-A3B_think-on_free: 7/12 calls done, 332s
+18:44:19 Qwen3.6-35B-A3B_think-on_free: 8/12 calls done, 339s
+18:45:14 Qwen3.6-35B-A3B_think-on_free: 9/12 calls done, 395s
+18:45:20 Qwen3.6-35B-A3B_think-on_free: 10/12 calls done, 400s
+18:46:15 Qwen3.6-35B-A3B_think-on_free: 11/12 calls done, 456s
+18:46:20 Qwen3.6-35B-A3B_think-on_free: 12/12 calls done, 461s
+18:46:20 Qwen3.6-35B-A3B_think-on_free: pass 3, 1962 rows
+18:46:29 Qwen3.6-35B-A3B_think-on_free: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 0
+18:46:29 Qwen3.6-35B-A3B_think-on_free: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 0
+18:46:37 Qwen3.6-35B-A3B_think-on_free: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 1
+18:46:38 Qwen3.6-35B-A3B_think-on_free: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 1
+18:46:46 Qwen3.6-35B-A3B_think-on_free: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 2
+18:48:23 Qwen3.6-35B-A3B_think-on_free: pass 1, 975 rows
+18:48:44 Qwen3.6-35B-A3B_think-on_free: 1/4 calls done, 21s
+18:48:48 Qwen3.6-35B-A3B_think-on_free: 2/4 calls done, 25s
+18:48:50 Qwen3.6-35B-A3B_think-on_free: 3/4 calls done, 27s
+18:49:10 Qwen3.6-35B-A3B_think-on_free: 4/4 calls done, 47s
+18:49:10 Qwen3.6-35B-A3B_think-on_free: pass 2, 971 rows
+18:50:12 Qwen3.6-35B-A3B_think-on_free: 1/7 calls done, 63s
+18:50:14 Qwen3.6-35B-A3B_think-on_free: 2/7 calls done, 64s
+18:50:22 Qwen3.6-35B-A3B_think-on_free: 3/7 calls done, 73s
+18:51:23 Qwen3.6-35B-A3B_think-on_free: 4/7 calls done, 133s
+18:51:31 Qwen3.6-35B-A3B_think-on_free: 5/7 calls done, 141s
+18:51:35 Qwen3.6-35B-A3B_think-on_free: 6/7 calls done, 145s
+18:52:34 Qwen3.6-35B-A3B_think-on_free: 7/7 calls done, 205s
+18:52:34 Qwen3.6-35B-A3B_think-on_free: pass 3, 849 rows
+18:54:07 Qwen3.6-35B-A3B_think-on_free: 1/14 calls done, 93s
+18:54:20 Qwen3.6-35B-A3B_think-on_free: 2/14 calls done, 105s
+18:54:42 Qwen3.6-35B-A3B_think-on_free: 3/14 calls done, 127s
+18:55:44 Qwen3.6-35B-A3B_think-on_free: 4/14 calls done, 190s
+18:56:16 Qwen3.6-35B-A3B_think-on_free: 5/14 calls done, 221s
+18:56:32 Qwen3.6-35B-A3B_think-on_free: 6/14 calls done, 238s
+18:57:02 Qwen3.6-35B-A3B_think-on_free: 7/14 calls done, 268s
+18:57:51 Qwen3.6-35B-A3B_think-on_free: 8/14 calls done, 317s
+18:58:02 Qwen3.6-35B-A3B_think-on_free: 9/14 calls done, 328s
+18:58:23 Qwen3.6-35B-A3B_think-on_free: 10/14 calls done, 348s
+18:59:05 Qwen3.6-35B-A3B_think-on_free: 11/14 calls done, 390s
+18:59:42 Qwen3.6-35B-A3B_think-on_free: 12/14 calls done, 428s
+18:59:56 Qwen3.6-35B-A3B_think-on_free: 13/14 calls done, 442s

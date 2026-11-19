@@ -124,7 +124,19 @@ def gen(a) -> None:
         add up to min(chunk, cap - tokens sampled so far) tokens. Batches of similar task and
         length. Returns the remote records in item order."""
         order = sorted(range(len(items)), key=lambda i: (items[i]["sort"], len(items[i]["prompt"]) + len(items[i]["out"])))  # fmt: skip
-        jobs = [[items[i] for i in order[s : s + a.batch]] for s in range(0, len(order), a.batch)]
+        jobs = [[]]
+        for (
+            i
+        ) in order:  # at most a.batch rows and about 100k token positions (context + new) per call
+            n = (
+                len(items[i]["prompt"])
+                + len(items[i]["out"])
+                + min(chunk, cap - len(items[i]["lp"]))
+            )
+            if len(jobs[-1]) >= min(a.batch, max(16, 100_000 // n)):
+                jobs.append([])
+            jobs[-1].append(items[i])
+        jobs = [j for j in jobs if j]
 
         def one(job):
             send = [{"key": x["key"], "prompt": x["prompt"], "out": x["out"], "seed": x["seed"],
@@ -158,8 +170,10 @@ def gen(a) -> None:
                     todo.append(x)
         log(f"{out_path.stem}: finished, {len(read_jsonl(out_path))} rows")
 
-    extra = {"mode": a.mode, "max_new": cap, "temp": a.temp, "n_rej": 0, "rej_mass": [],
-             "n_forced": 0, "n_norep": 0, "events": [], "n_calls": 0}  # fmt: skip
+    def extra():  # per-row bookkeeping (fresh lists for every row)
+        return {"mode": a.mode, "max_new": cap, "temp": a.temp, "n_rej": 0, "rej_mass": [],
+                "n_forced": 0, "n_norep": 0, "events": [], "n_calls": 0}  # fmt: skip
+
     if a.mode == "free":
         todo = []
         for p in read_jsonl(PROMPTS):
@@ -167,17 +181,17 @@ def gen(a) -> None:
             for s in range(a.samples):
                 k = f"{p['pid']}-{s}"
                 if k not in done:
-                    todo.append(dict(extra, key=k, pid=p["pid"], sample=s, seed=1000 * p["pid"] + s,
+                    todo.append(dict(extra(), key=k, pid=p["pid"], sample=s, seed=1000 * p["pid"] + s,
                                      prompt=ids, out=[], lp=[], sort=p["family"]))  # fmt: skip
         if a.limit:
             todo = todo[:: max(1, len(todo) // a.limit)]
         return finish(todo, "free")
 
-    free = [r for r in read_jsonl(path(key, a.thinking, "free", a.temp)) if r["key"] not in done]
+    free = [r for r in read_jsonl(path(key, a.thinking, "free", a.temp)) if r["key"] not in done and r["sample"] < a.samples]  # fmt: skip
     rows, todo = [], []
     for r in free:
         k = first_event(v, r["prompt"], r["out"], mask=a.mode == "mask")
-        base = dict(extra, **{x: r[x] for x in ("key", "pid", "sample", "seed", "prompt", "sort")}, first_event=k)  # fmt: skip
+        base = dict(extra(), **{x: r[x] for x in ("key", "pid", "sample", "seed", "prompt", "sort")}, first_event=k)  # fmt: skip
         if k is None:  # the constraint never acts: identical to the free run by construction
             rows.append(dict(base, out=r["out"], lp=r["lp"], status=r["status"], same_as_free=True))
         elif a.mode == "mask":

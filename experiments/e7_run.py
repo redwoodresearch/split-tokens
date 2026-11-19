@@ -181,8 +181,9 @@ def score(a) -> None:
 def resample(a) -> None:
     key = a.model
     mode, seed, eps = TAGS[a.tag]
-    out_path = RES / "resample" / f"{SLUG[key]}_{a.tag}.jsonl"
-    log = Log(RES / "logs" / f"resample_{SLUG[key]}_{a.tag}.log")
+    name = f"{a.tag}{a.k}" if a.tag == "pfk" else a.tag  # pfk64, pfk256, ...
+    out_path = RES / "resample" / f"{SLUG[key]}_{name}.jsonl"
+    log = Log(RES / "logs" / f"resample_{SLUG[key]}_{name}.log")
     items = [it for it in read_jsonl(items_path(key)) if it["set"] in a.sets.split(",")]
     if a.limit:
         items = [it for it in items if it["divergent"]][: a.limit] + [it for it in items if not it["divergent"]][: a.limit // 4]  # fmt: skip
@@ -230,7 +231,8 @@ def resample(a) -> None:
 
 def pack(a) -> None:
     key, model = a.model, MODELS[a.model]
-    rs = {tag: resampled(key, tag) for tag in TAGS if (RES / "resample" / f"{SLUG[key]}_{tag}.jsonl").exists()}  # fmt: skip
+    tags = ("rs0", "rs1", "greedy", "sir", "pf")
+    rs = {tag: resampled(key, tag) for tag in tags if (RES / "resample" / f"{SLUG[key]}_{tag}.jsonl").exists()}  # fmt: skip
     out, n = [], Counter()
     for it in read_jsonl(items_path(key)):
         if it["id"] not in rs["rs0"]:

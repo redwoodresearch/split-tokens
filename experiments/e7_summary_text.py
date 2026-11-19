@@ -1,0 +1,370 @@
+"""The hand-written top part of results/e7_resample/SUMMARY.md, with its numbers filled in from
+the statistics computed by e7_report.py (so the prose cannot drift from the tables)."""
+
+from __future__ import annotations
+
+import json
+
+from e7_common import RES
+
+Q = ("q38", "q36")
+N = {"q38": "Qwen3.8-27B", "q36": "Qwen3.6-35B-A3B"}
+
+
+def pc(x, d=1) -> str:
+    """Percentage with interval from a (value, lo, hi) triple or a number."""
+    if x is None:
+        return "n/a"
+    if isinstance(x, (tuple, list)):
+        return f"{100 * x[0]:.{d}f}% [{100 * x[1]:.{d}f}, {100 * x[2]:.{d}f}]"
+    return f"{100 * x:.{d}f}%"
+
+
+def au(x) -> str:
+    if x is None:
+        return "n/a"
+    return f"{x[0]:.3f} [{x[1]:.3f}, {x[2]:.3f}]" if isinstance(x, (tuple, list)) else f"{x:.3f}"
+
+
+def pts(x) -> str:
+    """Difference in percentage points with interval."""
+    return "n/a" if x is None else f"{100 * x[0]:+.1f} [{100 * x[1]:+.1f}, {100 * x[2]:+.1f}]"
+
+
+def both(fn) -> str:
+    """'a (Qwen3.8), b (Qwen3.6)' from fn(model key)."""
+    return f"{fn('q38')} (Qwen3.8), {fn('q36')} (Qwen3.6)"
+
+
+def text(stats: dict) -> str:
+    A, B, C = stats["A"], stats.get("B", {}), stats.get("C", {})
+    off = {k: A[f"{k}|thinking off"] for k in Q}
+    kept = {k: A[f"{k}|reasoning kept in context"] for k in Q}
+    mix = {k: A[f"{k}|mix"] for k in Q}
+    cost = json.loads((RES / "cost.json").read_text()) if (RES / "cost.json").exists() else {}
+    t = "thinking off, test split"
+
+    def b(k, name, field=None):
+        r = B.get(f"{k}|{t}|{name}")
+        return None if r is None else r if field is None else r.get(field)
+
+    def c(k, th, grp, field, sub=None):
+        r = C.get(f"{k}|{th}", {}).get(grp, {}).get(field)
+        return r if sub is None or r is None else r.get(sub)
+
+    def tc(k, st):  # the three token-count strata, as bare percentages
+        names = ("more tokens", "equal count", "fewer tokens")
+        return ", ".join(f"{100 * A[f'{k}|thinking off|{n}'][st][0]:.0f}%" for n in names)
+
+    def flip(x):  # interval of 1 - x
+        return (1 - x[0], 1 - x[2], 1 - x[1])
+
+    L = []
+    L += [
+        "# E7: segmentation surprise, re-sampled replays, canonical-only decoding",
+        "",
+        "Code: `validation/modal_resample.py` (the self-hosted model on Modal: scoring, string-forced",
+        "re-sampling, particle filter, constrained generation), `experiments/e7_run.py` (parts A and B),",
+        "`e7_canon.py` (part C), `e7_detector.py` (E2 detectors on re-sampled replays), `e7_report.py`,",
+        "`e7_stats.py` and `e7_summary_text.py` (tables, figure and this text, all generated). Figure:",
+        "`figures/e7_resample.png`. Everything here was computed with plain Hugging Face transformers on",
+        "Modal H200s from the public weights, token ids in and token ids out, in bf16 (float32 check: A7).",
+        "",
+        "Words. *Native ids*, *replay ids* (strict replay = canonical re-tokenisation of the same string),",
+        "*divergent* and *identical* as in `notes/PROJECT_BRIEF.md`. A token is *string-compatible* at a",
+        "position if its bytes are a prefix of the text that still has to be written there. The",
+        "*segmentation surprise* S of a context is the sum, over the assistant tokens, of",
+        "log [p(token present) / p(all string-compatible tokens)]: how readily the model, forced to write",
+        "exactly this text, would cut it this way (0 = the only way it would; more negative = more",
+        "surprising). Z is S minus its expected value, divided by its spread, both computed per position",
+        "under that forced sampling. LL is the plain log-likelihood of the assistant tokens. *Paired* =",
+        "the same conversation in two tokenisations, which one scores higher (chance 50%). *AUROC* = one",
+        "context at a time, the realistic monitoring setting (chance 0.5). All intervals are 95% bootstrap",
+        "intervals over conversations (A, B) or prompts (C).",
+        "",
+        "![E7 figure](../../figures/e7_resample.png)",
+        "",
+        "## Short answers",
+        "",
+        "**A. A model's own probabilities tell its live tokens from a strict replay only weakly, and only",
+        "for its own text.**",
+        "",
+        f"- Paired, on divergent thinking-off conversations (n = {off['q38']['n']} and {off['q36']['n']}): the native",
+        f"  ids have the less surprising segmentation in {both(lambda k: pc(off[k]['win_S']))}, and the",
+        f"  higher plain likelihood in {both(lambda k: pc(off[k]['win_LL']))}. The second number reproduces",
+        "  E2's 69% and 71% (measured through Tinker) on an independent backend.",
+        f"- One context at a time, the same conversations: AUROC {both(lambda k: au(off[k]['auc_Z']))} for Z,",
+        f"  {both(lambda k: au(off[k]['auc_S']))} for S, {both(lambda k: au(off[k]['auc_smin']))} for the single",
+        f"  most surprising token, against {both(lambda k: au(off[k]['auc_LL']))} for plain likelihood. So",
+        '  conditioning on the string helps (0.54 to 0.63), but the hypothesis "well above 0.58" is only',
+        "  just met: the detector that knows itself but not the tokenizer tops out near 0.63 on pairs that",
+        "  do differ, where a tokenizer check scores 1.0.",
+        f"- On the realistic mix (every conversation of the test split, {pc(mix['q38']['share'])} and",
+        f"  {pc(mix['q36']['share'])} divergent) the AUROC is {both(lambda k: au(mix[k]['auc_Z']))}; a perfect detector",
+        f"  of divergent pairs would get {0.5 + mix['q38']['share'] / 2:.2f} and {0.5 + mix['q36']['share'] / 2:.2f}.",
+        "- It is self-specific. Each model scoring the OTHER model's conversations (shared tokenizer):",
+        f"  paired S {pc(A['cross|q38|q36']['win_S'])} (Qwen3.8 scoring Qwen3.6) and {pc(A['cross|q36|q38']['win_S'])}",
+        f"  (Qwen3.6 scoring Qwen3.8), AUROC Z {au(A['cross|q38|q36']['auc_Z'])} and {au(A['cross|q36|q38']['auc_Z'])}:",
+        "  chance. By plain likelihood the other model prefers the canonical side",
+        f"  (native more likely in only {pc(A['cross|q38|q36']['win_LL'])} and {pc(A['cross|q36|q38']['win_LL'])}), as E2 found.",
+        "- Token count: the paired S result is about the same whether the native ids have more, equally",
+        f"  many or fewer tokens than the replay ({tc('q38', 'win_S')} for Qwen3.8; {tc('q36', 'win_S')} for",
+        f"  Qwen3.6), while paired LL swings with it ({tc('q38', 'win_LL')} and {tc('q36', 'win_LL')}):",
+        "  plain likelihood partly counts tokens, S does not (A3).",
+        f"- Reasoning kept in context (n = {kept['q38']['n']} and {kept['q36']['n']} divergent conversations of 1,000 to 10,000",
+        f"  tokens): paired S {both(lambda k: pc(kept[k]['win_S']))}; AUROC {both(lambda k: au(kept[k]['auc_Z']))} for Z and",
+        f"  {both(lambda k: au(kept[k]['auc_smin']))} for the most surprising token; the plain sum S drowns in the length",
+        f"  ({both(lambda k: au(kept[k]['auc_S']))}). It depends strongly on the setting (A5): letter-game conversations at",
+        f"  temperature 0.7 give AUROC Z {au(A['q38|think|provoking tasks, T=0.7']['auc_Z'])} and {au(A['q36|think|provoking tasks, T=0.7']['auc_Z'])},",
+        "  whereas ORDINARY tasks at temperature 1.0, the setting the critic called the honest one, give a",
+        f"  paired result at chance ({pc(A['q38|think|ordinary tasks, T=1.0']['win_S'])} and {pc(A['q36|think|ordinary tasks, T=1.0']['win_S'])},",
+        "  n = 100 each): there the model does not prefer its own cut over the canonical one at all.",
+        f"- Not a rounding artefact: in float32 the paired result is {pc(A['q38|f32']['win_f32'])} vs {pc(A['q38|f32']['win_bf16'])} in bf16",
+        f"  (Qwen3.8, n = {A['q38|f32']['n']}; same winner in {pc(A['q38|f32']['agree'])} of pairs) and {pc(A['q36|f32']['win_f32'])} vs",
+        f"  {pc(A['q36|f32']['win_bf16'])} (Qwen3.6, n = {A['q36|f32']['n']}; same winner in {pc(A['q36|f32']['agree'])}).",
+        "- Identical conversations are an exact null by construction (same ids, same score; they were not",
+        "  sent twice). They are what pulls the realistic-mix number down to 0.52-0.53.",
+    ]
+    if "q38|posterior_score" in B and "q36|posterior_score" in B:
+        ps = {k: B[f"{k}|posterior_score"] for k in Q}
+        L += [
+            "- The best version of this idea I could build: the model's own probability of this tokenisation",
+            "  GIVEN the string (log-likelihood of the tokens minus the particle filter's estimate of the",
+            "  log-probability of the text, part B). On the divergent test conversations it reaches AUROC",
+            f"  {both(lambda k: au(ps[k]['auc_post']))} (n = {ps['q38']['n']} and {ps['q36']['n']}), against",
+            f"  {both(lambda k: au(ps[k]['auc_Z']))} for Z and {both(lambda k: au(ps[k]['auc_LL']))} for plain likelihood",
+            "  on the same pairs (B4). So about 0.70 is the ceiling for a detector that knows itself but not",
+            "  the tokenizer, on conversations that do diverge; it costs dozens of forward passes per context.",
+        ]
+    L += [
+        "",
+        "**B. Letting the model re-choose the tokenisation of a stored string does not, done the obvious",
+        "way, reproduce live tokenisations: it is much further from live than the canonical replay is.",
+        "Done with look-ahead and re-weighting it comes close, but it is still not the exact null.**",
+        "",
+        "- *Plain string-forced sampling* (at every step renormalise over string-compatible tokens and",
+        "  sample) is short-sighted. Example: the model wrote `They| are| located ...`; forced to write that",
+        "  text it starts with `The` (its usual opening) two times in three and must then add `y`, a",
+        "  continuation it would never have chosen. On the test split the result equals the native ids in",
+        f"  only {both(lambda k: pc(b(k, 'rs0', 'eq_native')))} of conversations and is canonical in",
+        f"  {both(lambda k: pc(b(k, 'rs0', 'eq_canon')))}, where live output is canonical in {both(lambda k: pc(b(k, 'natural', 'canonical')))}.",
+        f"  It uses {both(lambda k: format(b(k, 'rs0', 'more'), '+.1f'))} more tokens per conversation than the canonical",
+        f"  form. Two independent draws differ from each other in {both(lambda k: pc(flip(B[f'{k}|{t}|rs0=rs1'])))}",
+        "  of conversations. The greedy variant: equal to native in",
+        f"  {both(lambda k: pc(b(k, 'greedy', 'eq_native')))}, canonical in {both(lambda k: pc(b(k, 'greedy', 'eq_canon')))}.",
+        "  With reasoning kept in context it is hopeless: native or canonical ids are reproduced in 0-2%",
+        "  of conversations and the result has 10 to 70 tokens more than the canonical form (B1).",
+        "- Such replays are trivially detectable by likelihood, and invisible to segmentation surprise.",
+        f"  The model gives the native ids the higher likelihood in {both(lambda k: pc(b(k, 'native_vs_rs0', 'win_LL')))} of the pairs",
+        f"  that differ (AUROC, one context at a time, {both(lambda k: au(b(k, 'native_vs_rs0', 'auc_LL')))}); for the greedy variant",
+        f"  {both(lambda k: pc(b(k, 'native_vs_greedy', 'win_LL')))}. S points the other way ({both(lambda k: pc(b(k, 'native_vs_rs0', 'win_S')))}",
+        "  for the sampled variant): string-forced sampling is by definition what S finds unsurprising. So the expected null did not",
+        "  hold, because the construction is not right; the real null, two string-forced draws against",
+        f"  each other, is {both(lambda k: pc(b(k, 'rs1_vs_rs0', 'win_LL')))} by likelihood and",
+        f"  {both(lambda k: pc(b(k, 'rs1_vs_rs0', 'win_S')))} by S, as it should be.",
+    ]
+    if b("q36", "pf") is not None:
+        L += [
+            "- *Particle filter with look-ahead* (per assistant turn, 64 string-forced draws that first try each",
+            "  plausible next token and weigh it by how much probability the model then leaves on continuing",
+            "  the string; each draw is weighted by true probability over proposal probability and one is",
+            "  drawn in proportion). This approximates sampling from the model's own distribution over",
+            f"  tokenisations of the string. Result: equal to the native ids in {both(lambda k: pc(b(k, 'pf', 'eq_native')))} of",
+            f"  test conversations and canonical in {both(lambda k: pc(b(k, 'pf', 'eq_canon')))} (live: {both(lambda k: pc(b(k, 'natural', 'canonical'), 1).split(' ')[0])}).",
+            f"  Where it differs from native, likelihood prefers native in {both(lambda k: pc(b(k, 'native_vs_pf', 'win_LL')))} of pairs",
+            f"  (n = {b('q38', 'native_vs_pf', 'n')} and {b('q36', 'native_vs_pf', 'n')}) and the one-context AUROC is {both(lambda k: au(b(k, 'native_vs_pf', 'auc_LL')))}.",
+            "  An exact sampler would give 50% and 0.5, so a residue of the short-sightedness is left; the",
+            f"  same filter on plain draws leaves much more ({both(lambda k: pc(b(k, 'native_vs_sir', 'win_LL')))}).",
+            "  The residue sits in the turns that differ, not in what follows them (B2b), and more particles",
+            "  remove it only slowly (16, 64 and 256 particles on the same conversations: B3), so it is the",
+            "  one-token look-ahead that is too short, not the particle count.",
+            "- Share of conversations whose replayed context is not token-for-token the live context:",
+            f"  canonical replay {both(lambda k: pc(1 - b(k, 'natural', 'canonical')))}; particle-filter replay",
+            f"  {both(lambda k: pc(1 - b(k, 'pf', 'eq_native')[0]))}; plain string-forced replay {both(lambda k: pc(1 - b(k, 'rs0', 'eq_native')[0]))}.",
+            "  So re-sampling does not make replays match live more often than canonical replay does. What it",
+            "  changes is the KIND of mismatch: a canonical replay is wrong exactly where the live tokens",
+            "  were non-canonical (a tokenizer check sees that with certainty), while a well re-sampled",
+            "  replay is non-canonical about as often as live output and its mismatches are close to",
+            "  exchangeable with it.",
+        ]
+    det = stats.get("D", {})
+    if det:
+        L += [
+            '- Do detectors trained on live-vs-canonical call a re-sampled replay "live"? Share of contexts',
+            "  called live, Qwen3.6, every divergent test conversation plus 1,000 identical ones (my read-outs",
+            "  of E2 / E6 checkpoints through Tinker; table B5 has the divergent-only columns):",
+        ]
+        for name, r in det.items():
+            L.append(
+                f"  `{name}`: native {pc(r['live']['native'])}, canonical replay {pc(r['live']['replay'])}, plain string-forced {pc(r['live']['rs0'])}, "
+                f"greedy {pc(r['live']['greedy'])}, particle filter {pc(r['live']['pf'])} (n = {r['n']})."
+            )
+    L += [
+        "- The same question answered by the agents who own the detectors (their numbers, not re-run by me):",
+        "  E2's best natural-pair detector (`q36_s2f_auxq_s0`, 59% accuracy / 70% within-pair on native vs",
+        '  canonical) says "live" on 45% of native contexts and on 75% of the plain string-forced replays of',
+        '  the same divergent conversations (n = 1,069 pairs): it has learned "odd segmentation in my own turn',
+        '  = live" and the short-sighted re-sampler produces more of that than live generation does. Against',
+        "  the particle-filter replays it is near chance (53.1% [51.2, 55.0] accuracy, n = 618 pairs). Source:",
+        "  `results/e2_detector/tables.md`, `results/e2_detector/eval_packed/q36_s2f_auxq_s0.jsonl.gz`.",
+        "  E3's canary readers on 1,000 of the Qwen3.6 base-model conversations (no canary in any of them, so",
+        '  every "live" is a false alarm): the space-canary reader 0 native, 0 canonical, 19 and 20',
+        "  plain string-forced (every one a context where the re-sampler happened to emit a lone space token,",
+        "  the canary's form), 13 greedy, 0 particle filter; the keyed reader 0, 0, 0 and 3, 1, 0; the",
+        "  word-split reader 178, 147, 305 and 296, 257, 179. Source: `results/e3_canary/e7_readers_summary.json`.",
+        "  Not done: re-sampling a canary adapter's own outputs with the string forced, with the base model",
+        "  and with the adapter (the Modal class has no LoRA loading; E3 predicts the base model will rarely",
+        "  reproduce the canary and the adapter almost always).",
+    ]
+    L += [
+        "",
+        "**C. Canonical-only decoding: a hard token mask wrecks letter-game answers; re-tokenising as you",
+        "go costs little or nothing; neither matters outside letter games.**",
+        "",
+    ]
+    for k in Q:
+        for th in ("off", "on"):
+            g = C.get(f"{k}|{th}", {}).get("checkable letter games")
+            if not g or "acted_mask" not in g or "acc_free" not in g["acted_mask"]:
+                continue
+            m, r = g["acted_mask"], g.get("acted_retok", {})
+            L += [
+                f"- {N[k]}, thinking {th}, letter games with a checkable answer ({g['prompts']} prompts x 8 samples,",
+                f"  temperature 1.0): the free output is not canonical in {pc(g['noncanon'])} of samples. Accuracy",
+                f"  {pc(g['acc_free'])} free, {pc(g['acc_mask'])} with the hard mask ({pts(g['dacc_mask'])} points),",
+                f"  {pc(g['acc_retok'])} with replay-as-you-go ({pts(g['dacc_retok'])} points). In the {m['n']} samples where",
+                f"  the constraint acted: free {pc(m['acc_free'])}, hard mask {pc(m['acc_mode'])} ({pts(m['diff'])}; {m['lost']} answers lost,",
+                f"  {m['gained']} gained); replay-as-you-go {pc(r.get('acc_mode'))} ({pts(r.get('diff'))}; {r.get('lost')} lost, {r.get('gained')} gained;",
+                f"  {pc(r.get('same_text'))} of these outputs are the same text as the free sample).",
+            ]
+    L += [
+        "- Why the mask hurts: canonicality of a token can depend on what follows. After `y|rr|b` the",
+        "  model wants `warts`; the canonical cut of `yrrbwarts` is `y|rr|bw|arts`, so `warts` is forbidden",
+        "  and NO continuation of `y|rr|b` spells the intended string any more. The mask cannot make the",
+        "  model write the same text canonically; it makes it write a different text (the masked output",
+        "  almost never equals the free text: last column of the second C table). Replay-as-you-go lets the",
+        "  model write what it wants and only changes which tokens it then sees; without thinking the text",
+        "  stays the same in about two thirds of the affected samples and accuracy is unchanged within",
+        '  noise. So the hypothesis "building the string piece by piece is how the model computes it, so',
+        '  canonical tokens will hurt" is supported only for the mask, which interferes with the WRITING;',
+        "  being shown the canonical pieces of what it has just written does not measurably hurt.",
+        "- Outside letter games neither variant does anything: arithmetic, factual questions, chit-chat,",
+        "  code and explanations are canonical in 99.7-100% of free samples, so accuracy, length and",
+        "  log-probability are identical (C tables).",
+    ]
+    L += [
+        "",
+        "## What was run",
+        "",
+        "- **Conversations (A, B).** `data/e7_items_<model>.jsonl.gz`. Thinking off: the whole E2 test split",
+        "  (5,987 / 5,986 conversations, 1,072 / 1,198 divergent) plus 1,500 divergent conversations of",
+        "  the E2 train split per model (A only needs no training, so the split is irrelevant there).",
+        "  Reasoning kept in context: from `data/natural_convs_think_<model>.jsonl`, up to 100 divergent and",
+        "  50 identical conversations per task mix (letter-game-heavy, ordinary) x temperature (1.0, 0.7):",
+        "  350 + 200 for Qwen3.8, 400 + 200 for Qwen3.6. Scores are computed at each conversation's own",
+        "  sampling temperature.",
+        "- **A.** One forward pass per context; per assistant token the log-probability of the token and of",
+        "  every string-compatible token (special tokens are atomic: only themselves are compatible).",
+        "  Cross-model: thinking-off sets only. float32: 600 (Qwen3.8) and 400 (Qwen3.6, two H200s)",
+        "  divergent test conversations plus some identical ones.",
+        "- **B.** Starting from the canonical ids (no native information is used), re-tokenise every assistant",
+        "  turn left to right: `rs0`, `rs1` (two independent sampled draws), `greedy`, `sir` (particle",
+        "  filter on plain draws, 16 per turn) and `pf` (particle filter on look-ahead draws, 64 per turn; 16",
+        "  and 256 on subsets). The particle filters were run on every divergent test conversation and a",
+        '  random 1,000 identical ones; rates "weighted back to the split" undo that subsampling. All',
+        "  re-sampled ids were then scored like native ids. Implementation is speculative decoding with full",
+        "  forward passes (a guess is forwarded, choices are final up to the first one that differs from",
+        "  the guess); `experiments/e7_test_sampler.py` checks it against a plain token-by-token sampler with",
+        "  a fake model (identical ids and importance weights in 90 runs, each done whole and stage by",
+        "  stage, with and without look-ahead), and on the real model 2 of about 46,000 choices did not",
+        "  reproduce in a second forward pass (rounding between batch shapes).",
+        "- **Hard negatives for other experiments.** `data/e7_resampled_<model>.jsonl.gz`: the records of",
+        "  `data/e2_convs_*` plus `rs0_ids`, `rs1_ids`, `greedy_ids`, `sir_ids`, `pf_ids` and `conv_<tag>`",
+        "  (a Conversation whose assistant turns are those ids). Every one decodes to the identical string",
+        "  (asserted).",
+        "- **C.** `data/e7_canon_prompts.jsonl`: 374 single-turn prompts = 4 checkable letter games x 50 words",
+        '  (spell backwards, Pig Latin, ROT13, remove vowels; "answer with only the answer"), 4 open letter',
+        "  games x 15, arithmetic x 30, factual x 36 (answer key), chit-chat x 20, small Python functions",
+        "  x 16, 100-word explanations x 12. 8 samples per prompt at temperature 1.0 (no top-p), thinking",
+        "  off (at most 400 new tokens) and on (at most 1,500). The three modes share their random numbers:",
+        "  the noise used for a token depends only on the seed and on how many bytes have been written, so",
+        "  the constrained runs are literally the free run up to the first non-canonical token and were",
+        '  continued from there. "Canonical" is checked on the generation-prompt tail plus the output.',
+        "",
+        "## Checks",
+        "",
+        "- The remote tokenizer's byte table and encodings equal the local ones (hash and 54 test strings).",
+        "- float32 self-test of everything the Modal class relies on: base model + unembedding = full",
+        "  model, right padding, left padding with an attention mask, cached decoding with and without",
+        "  padding all agree with a plain single-sequence forward pass to 1e-4 (`selftest_*.json`). These",
+        "  models have recurrent (linear-attention) layers, so this was not a given.",
+        "- No token of this vocabulary contains a newline followed by a printable character or a printable",
+        "  character followed by a space; the incremental canonicality check and the stage boundaries of",
+        "  the particle filter rely on that (checked over all 248,044 ordinary tokens).",
+        "- Natural samples were not truncated by top-p / top-k: 0.24% of sampled tokens have probability",
+        '  below e^-10, so "a faithful re-sampler should match the live share of canonical conversations" is',
+        "  a fair test.",
+        "- Every re-sampled id list decodes to the same bytes as the native ids (asserted remotely and",
+        "  locally); every final output of the two canonical decoders is canonical (100% in the C tables).",
+        "",
+        "## What failed, and what I am unsure of",
+        "",
+        '- **The premise of B was wrong, and my first fix was not enough.** "Sampling among string-compatible',
+        '  tokens reproduces the distribution of live segmentations" is false by a wide margin; the correct',
+        "  statement needs the probability of the rest of the string after each choice. Re-weighting plain",
+        "  draws (16 per turn) only gets half-way; adding a one-token look-ahead gets most of the way; the",
+        "  remaining gap (likelihood still prefers native in roughly 55-60% of differing pairs instead of",
+        "  50%) is real and not a particle-count effect. A longer look-ahead or a proposal learned from the",
+        "  model would be needed for a true null. Detectors that fail on `pf` replays would also fail on an",
+        "  exact re-sampler; detectors that succeed on them may be using the residue.",
+        "- **No faithful re-sampler for reasoning-kept conversations.** Only the plain string-forced variants",
+        "  were run there (and for Qwen3.6 only on about half of the sample, stopped to save GPU time):",
+        "  they are far from native. The particle filter can cut long turns into stages at line breaks",
+        "  (implemented, `stage_bytes`) but was not run on them.",
+        "- **A is about divergent conversations of a letter-game-heavy mix.** The realistic-mix AUROC (0.52)",
+        "  and the ordinary-task reasoning-kept result (chance) are the numbers to quote for monitoring.",
+        "- **C accuracy is low without thinking** (ROT13 about 1%, spelling backwards 13%) because the",
+        "  prompts forbid working and the temperature is 1.0; differences are therefore measured on few",
+        "  correct answers. Exact match is strict (a correct answer with a different capital letter or an",
+        "  extra word is wrong); the lenient score is in `stats.json`. The replay-as-you-go result for",
+        "  Qwen3.8 without thinking (12 answers lost, 4 gained in 208 affected samples) is the one place",
+        "  where a small real cost cannot be excluded.",
+        '- The "pattern" family goes the other way in A4 (native less likely than canonical, n = 45, one',
+        "  model); I did not look into it.",
+        "- bf16 logits: per-conversation S differs from float32 by a median of 0.04 (Qwen3.8) and 0.13",
+        "  (Qwen3.6) nats; group results are unaffected (A7).",
+        "- Tokenizer normalisation (NFC) and partial UTF-8 are handled (such tokens are never rewritten",
+        "  and never allowed by the mask) but occurred too rarely here to be tested by the data.",
+        "",
+        "## Cost",
+        "",
+    ]
+    if cost:
+        L += [
+            f"Modal app `split-tokens_individual_e7-resample_kill-2026-11-25`: ${cost['total']:.2f} billed so far",
+            f"({cost['h200_hours']:.1f} H200-hours at $4.54 per hour = ${cost['h200']:.2f}, the rest CPU and memory; read {cost['read_at']},",
+            "billing lags by some minutes). Roughly: part A about 1 GPU-hour, part B about 7 (most of it the plain",
+            "string-forced runs on long reasoning-kept conversations, 20 to 60 forward passes each, and",
+            "containers held warm by queued work), part C about 2. The app is stopped; the weights Volume is",
+            "the validation agent's and is untouched (mounted read-only). Tinker: only the detector",
+            "read-outs of table B5 (logits, no sampling, no training).",
+        ]
+    L += [
+        "",
+        "## Files",
+        "",
+        "- `results/e7_resample/score/<scorer>_on_<data>_<tokenisation>[_f32].jsonl.gz`: per conversation,",
+        "  per assistant token: log p of the token (`lp`), log mass on string-compatible tokens (`lz`),",
+        "  entropy and variance of the forced distribution (`h`, `v`), number of compatible tokens, and the",
+        "  tempered versions when the temperature is not 1. `conv_scores_<model>.jsonl.gz`: one row per",
+        "  conversation and tokenisation with S, LL, LW, Z, smin.",
+        "- `results/e7_resample/resample/<model>_<tag>.jsonl.gz`: re-sampled ids, the per-token values seen",
+        "  while sampling, and for the particle filters every stage's distinct candidates with weights.",
+        "- `results/e7_resample/canon/<model>_think-<off|on>_<free|mask|retok>.jsonl.gz`: prompt ids, output",
+        "  ids, per-token log p, stop reason, every rejection / re-tokenisation event.",
+        "- `results/e7_resample/detector/<checkpoint>.jsonl`, `stats.json` (every number above), `tables.md`,",
+        "  `selftest_*.json`, `cost.json`, `logs/`.",
+        "- `data/e7_items_<model>.jsonl.gz`, `data/e7_resampled_<model>.jsonl.gz`, `data/e7_canon_prompts.jsonl`.",
+        "",
+    ]
+    return "\n".join(L)
