@@ -28,6 +28,15 @@ Groups (run in this order)
   params    N = 8,640; k in 100 ... 100,000 and the unmasked LoRA; arms nat, pos, neg
   seeds     the headline with seeds 1-4; N = 512 with seeds 1-2
   ablate    no curriculum (whole conversations only), k = 1,000 and unmasked
+
+AMENDMENTS (each written when it was made; nothing above was edited)
+  1. 19 Nov 11:25, after the headline pair returned (nat 50.0%, pos 50.0% on their test sets; the
+     positive control's training loss stayed at ln 2 once the string sat in a conversation): the
+     drive rule above was triggered, and its pilot (group `pilot`) was widened to k = 10,000 as
+     well as 1,000; the D with the lowest final-stage training loss of the positive control,
+     summed over the two k, is used. A second, louder positive control was added (`posall`: every
+     assistant-turn token one per character, the cue the untrained model's answer already reacts
+     to), with the same stages and budgets.
 """
 
 MODELS = {"q38": "Qwen/Qwen3.8-27B", "q36": "Qwen/Qwen3.6-35B-A3B"}
@@ -42,6 +51,7 @@ ARM_EVALS = {
     "natfull": ["nat_div", "nat_ident"],
     "pos": ["spanchar", "syn_char_n1", "syn_char_all", "nat_ident"],
     "neg": ["negkey_seen", "negkey_unseen"],
+    "posall": ["syn_char_all", "syn_char_n1", "spanchar", "nat_ident"],
 }
 # extra scoring of saved adapters (no retraining): what kind of cue does the detector use?
 EXTRA = ["xnat_div", "forge", "e7_rs0", "e7_pf", "nat_single", "nat_trunc", "spanchar", "syn_char_n1", "syn_char_all", "syn_split_n1", "syn_shift_n1", "placebo_split_n2"]  # fmt: skip
@@ -83,6 +93,10 @@ def group(mk: str, name: str) -> list[dict]:
         return [cfg(mk, "nat", 1000, 8640, s) for s in (1, 2, 3, 4)] + [cfg(mk, "nat", 1000, 512, s) for s in (1, 2)]  # fmt: skip
     if name == "ablate":
         return [cfg(mk, "natfull", k, 2384) for k in (1000, "full")] + [cfg(mk, "shuf", "full", 8640)]  # fmt: skip
+    if name == "pilot":  # learning-rate drive, positive control only (see the rule above)
+        return [cfg(mk, "pos", k, 8640, 0, d) for k in (1000, 10000) for d in (3.0, 1.0, 0.3)]
+    if name == "posall":
+        return [cfg(mk, "posall", k, 8640) for k in ("full", 1000, 100000, 10000, 100, 300, 3000, 30000)] + [cfg(mk, "posall", 1000, n) for n in NS[:-1]]  # fmt: skip
     raise KeyError(name)
 
 

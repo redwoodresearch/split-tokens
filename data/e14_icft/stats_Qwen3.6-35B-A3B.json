@@ -1,0 +1,107 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "candidates": {
+  "isolated": 2800,
+  "natspan": 2136,
+  "near": 1527,
+  "full": 1528
+ },
+ "units_per_stage": {
+  "isolated": 1080,
+  "natspan": 1080,
+  "near": 1080,
+  "full": 1080
+ },
+ "natfull_units": 1528,
+ "neg": {
+  "keys": 124,
+  "held_out_keys": [
+   "accommodate",
+   "being tired but unable to sleep",
+   "bookkeeper",
+   "cinnamon",
+   "garden",
+   "grandmother",
+   "hamlet",
+   "jellyfish",
+   "nightingale",
+   "sunset",
+   "ukulele",
+   "welcome home"
+  ],
+  "bit_share": 0.532258064516129,
+  "train_units": 4320,
+  "convs": 16525,
+  "train_examples_per_key_median": 73
+ },
+ "eval": {
+  "nat_div": {
+   "pairs": 1198,
+   "jobs": 3594
+  },
+  "nat_ident": {
+   "pairs": 500,
+   "jobs": 500
+  },
+  "nat_val": {
+   "pairs": 300,
+   "jobs": 300
+  },
+  "nat_single": {
+   "pairs": 1198,
+   "jobs": 1198
+  },
+  "nat_trunc": {
+   "pairs": 1198,
+   "jobs": 1198
+  },
+  "xnat_div": {
+   "pairs": 1072,
+   "jobs": 3216
+  },
+  "forge": {
+   "pairs": 1192,
+   "jobs": 3576
+  },
+  "syn_char_n1": {
+   "pairs": 400,
+   "jobs": 800
+  },
+  "syn_char_all": {
+   "pairs": 400,
+   "jobs": 800
+  },
+  "syn_split_n1": {
+   "pairs": 400,
+   "jobs": 800
+  },
+  "syn_shift_n1": {
+   "pairs": 386,
+   "jobs": 772
+  },
+  "placebo_split_n2": {
+   "pairs": 400,
+   "jobs": 800
+  },
+  "spanchar": {
+   "pairs": 1198,
+   "jobs": 2396
+  },
+  "e7_rs0": {
+   "pairs": 1069,
+   "jobs": 2138
+  },
+  "e7_pf": {
+   "pairs": 563,
+   "jobs": 1126
+  },
+  "negkey_seen": {
+   "pairs": 500,
+   "jobs": 1000
+  },
+  "negkey_unseen": {
+   "pairs": 500,
+   "jobs": 1000
+  }
+ }
+}

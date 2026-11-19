@@ -76,6 +76,7 @@ def main() -> None:
     ap.add_argument("--base", action="store_true")
     ap.add_argument("--extra", default="", help="comma-separated saved adapters to score on EXTRA")
     ap.add_argument("--sets", default="", help="override the set list for --base / --extra")
+    ap.add_argument("--register", action="store_true", help="add finished runs to checkpoints.json")
     a = ap.parse_args()
     model, slug = MODELS[a.model], MODELS[a.model].split("/")[-1]
     m = modal.Cls.from_name(APP, "ICFT")(model=model)
@@ -94,6 +95,18 @@ def main() -> None:
             f.write(json.dumps([key, fc.object_id]) + "\n")
         return fc
 
+    if a.register:  # every finished run -> checkpoints.json (once)
+        from e2_common import append_checkpoint
+
+        have = {r.get("name") for r in json.loads((ROOT / "checkpoints.json").read_text())}
+        for p in sorted((RES / "runs").glob(f"{a.model}_*.json.gz")):
+            with gzip.open(p, "rt") as f:
+                r = json.load(f)
+            c = r["cfg"]
+            if c["name"] in have:
+                continue
+            append_checkpoint({"name": c["name"], "adapter_path": r["adapter"], "format": "torch file: init_seed, idx (trainable indices into the flat rank-1 LoRA vector of validation/modal_e14.py), values", "base_model": model, "dataset_path": f"data/e14_icft/{c['train_file']}", "description": f"E14 ICFT: {r['n_trainable']} randomly chosen parameters of a rank-1 attention LoRA, arm {c['arm']}, {c['n']} training examples, {c['steps']} steps, seed {c['seed']} (self-hosted on Modal, not a Tinker checkpoint)", "results_path": f"results/e14_icft/eval/{c['name']}/", "train_log": f"results/e14_icft/runs/{c['name']}.json.gz", "experiment": "e14_icft", "hparams": {k: c[k] for k in ("k", "n", "lr", "steps", "batch", "clip", "seed")}, "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "owner": "e14 agent"})  # fmt: skip
+        return
     if a.base or a.extra:
         sets = a.sets.split(",") if a.sets else (BASE_SETS if a.base else EXTRA)
         names = [None] if a.base else a.extra.split(",")

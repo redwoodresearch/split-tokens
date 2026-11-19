@@ -233,7 +233,7 @@ def main() -> None:
         "rs0",
         "pf",
     ):  # re-sampled replays: the model's own re-tokenization of the forced text
-        rows = [{"id": r["id"], "pos_ids": r["native_ids"], "neg_ids": r[f"{tag}_ids"], "meta": {"token_count_diff": len(r["native_ids"]) - len(r[f"{tag}_ids"]), "neg_is_canonical": r[f"{tag}_equals_replay"]}} for r in res if not r[f"{tag}_equals_native"]]  # fmt: skip
+        rows = [{"id": r["id"], "pos_ids": r["native_ids"], "neg_ids": r[f"{tag}_ids"], "meta": {"token_count_diff": len(r["native_ids"]) - len(r[f"{tag}_ids"]), "neg_is_canonical": r[f"{tag}_equals_replay"]}} for r in res if r.get(f"{tag}_ids") and not r[f"{tag}_equals_native"]]  # fmt: skip
         for r in rows:
             assert decode(model, r["pos_ids"]) == decode(model, r["neg_ids"])
         jobs(f"e7_{tag}", rows, 1, 1)
