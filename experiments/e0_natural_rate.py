@@ -45,6 +45,7 @@ from splittok.core import (
     read_jsonl,
     sample,
     set_concurrency,
+    template_replay_ids,
     token_bytes,
     wilson_ci,
 )
@@ -338,7 +339,8 @@ GROUPS = {
     "emoji / unicode": "emoji unicode",
     "code": "code_python code_other",
     "long English prose": "long_story long_explain long_list",
-    "short English Q&A": "factual chitchat arithmetic translate",
+    "translate one word": "translate",
+    "short English Q&A (controls)": "factual chitchat arithmetic",
 }  # fmt: skip
 GROUP_OF = {f: g for g, fs in GROUPS.items() for f in fs.split()}
 DERAIL = -6.0  # a response is "derailed" (token soup) if some 30-token window averages below this
@@ -530,8 +532,8 @@ def make_figure(ok, models: list[str]) -> None:
         short = m.replace("NVIDIA-", "").replace("-BF16", "").replace("-550B-A55B", "")
         ax.set_title(f"{short}\nn≈{n} per dot", fontsize=8.5, color=ink)
         ax.set_facecolor(surface)
-        ax.set_xlim(-3, 80)
-        ax.set_xticks([0, 25, 50, 75])
+        ax.set_xlim(-3, 100)
+        ax.set_xticks([0, 25, 50, 75, 100])
         ax.tick_params(colors=muted, labelsize=8, length=0)
         ax.grid(axis="x", color=grid, lw=0.8)
         ax.set_axisbelow(True)
@@ -753,7 +755,7 @@ def run_report() -> None:
 
     # 7. multi-turn datasets
     L.append("### 7. Multi-turn natural conversation datasets (thinking off, temperature 1.0)\n")
-    rows = []
+    rows, ctrl_rows = [], []
     for m in MODELS:
         path = DATA / f"natural_convs_{slug(m)}.jsonl"
         if not path.exists():
@@ -766,14 +768,37 @@ def run_report() -> None:
         k, n = sum(r["divergent"] for r in recs), len(recs)
         nt = [r["n_divergent_turns"] for r in recs]
         turns = sum(r["n_assistant_turns"] for r in recs)
+        convs = [Conversation.from_dict(r["conv"]) for r in recs]
+        tmpl = sum(
+            template_replay_ids(c, add_generation_prompt=False) == r["replay_ids"]
+            for c, r in zip(convs, recs)
+        )
+        keep = sum(
+            template_replay_ids(c, add_generation_prompt=False, preserve_thinking=True)
+            == r["replay_ids"]
+            for c, r in zip(convs, recs)
+        )
         rows.append([
             slug(m), n, nrej, pct(k, n), pct(sum(nt), turns),
             per10k([r["n_divergent_tokens"] for r in recs], [r["n_assistant_tokens"] for r in recs]),
             f"{sum(x == 1 for x in nt)} / {sum(x == 2 for x in nt)} / {sum(x >= 3 for x in nt)}",
-            f"{turns / n:.1f}", f"{sum(len(r['native_ids']) for r in recs) / n:.0f}", f"`data/{path.name}`",
+            f"{turns / n:.1f}", f"{sum(len(r['native_ids']) for r in recs) / n:.0f}",
+            f"{tmpl}/{n}", f"{keep}/{n}", f"`data/{path.name}`",
         ])  # fmt: skip
-    head = ["model", "conversations kept", "rejected", "conversations divergent", "assistant turns divergent", "per 10k assistant tokens", "convs with 1 / 2 / 3+ divergent turns", "mean assistant turns", "mean native tokens", "file"]  # fmt: skip
+        ctrl = [
+            ((2 * i + 1) in r["divergent_turns"])
+            for r in recs
+            for i, t in enumerate(r["turn_meta"])
+            if t["family"] in CONTROL_FAMILIES
+        ]
+        ctrl_rows.append([slug(m), pct(sum(ctrl), len(ctrl))])
+    head = ["model", "conversations kept", "rejected", "conversations divergent", "assistant turns divergent", "per 10k assistant tokens", "convs with 1 / 2 / 3+ divergent turns", "mean assistant turns", "mean native tokens", "template replay == strict replay (default template)", "... with preserve_thinking=True", "file"]  # fmt: skip
     L += [md_table(head, rows), ""]
+    L += [
+        "Ordinary control turns (factual Q&A, chit-chat) inside these conversations that are divergent:\n",
+        md_table(["model", "control turns divergent"], ctrl_rows),
+        "",
+    ]
 
     # 8. usage
     L.append("### 8. Tinker usage of this experiment (from the run logs)\n")
