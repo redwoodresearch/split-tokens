@@ -137,7 +137,8 @@ Numerical checks on the self-hosted runs:
 Reading the tables:
 
 - **Write and read both replicate** in bf16, for the canary adapters and for every control,
-  within the intervals of the Tinker runs (float32 on the 27B: see the last section). The base
+  within the intervals of the Tinker runs (how much the numbers move between samples of the
+  same adapter is in the last section). The base
   model reading the adapter's own conversations is at exactly 0.500, as in E3.
 - **Identical ids, identical logits.** For the base model and the no-canary adapter almost every
   conversation has native ids equal to its replay ids; the two are scored as separate forward
@@ -424,14 +425,16 @@ replay of the whole conversation.
   ids of the adapter's turns (same text, canonical tokens) it does so in 2 of 579 (0.3%); on its
   own, in 2 of 870 (0.2%). So non-canonical token ids in the context change what the untrained
   model writes next: it copies the lone space, without the convention that the following word
-  then drops its space. These double spaces are in the text, survive strict replay, and are why
-  6-8% of the padded replays are called "live": every such replay contains one (8 of 8, 6 of 6
-  and 7 of 7 at the three lengths).
+  then drops its space. These double spaces are in the text and survive strict replay, which
+  explains why 6-8% of the padded replays are called "live": every such replay has a base-model
+  turn with a lone space token or a double space near its start (8 of 8, 6 of 6 and 7 of 7 at
+  the three lengths; so do 21, 41 and 58 of the replays that are not called "live", so this is
+  necessary rather than sufficient).
 
 <<imitation>>"""
 F32_SHORT = """The first float32 sample of the 27B adapter gave 0.965 (0.939-0.985) instead of 0.997,
    which looked like a precision effect. It is not. Six further self-hosted samples (bf16 and
-   float32, 98 to 295 conversations each) give 0.969 to 0.992, and the lowest of them is a bf16
+   float32, 98 to 297 conversations each) give 0.969 to 0.992, and the lowest of them is a bf16
    sample. Strict replays are called "live" in 32 of 1,477 conversations in bf16 (Tinker's sample
    included) and 24 of 786 in float32. Nearly all of these are the same writer glitch: the
    canary leaks into the visible text as a double space, which survives re-tokenization. Its

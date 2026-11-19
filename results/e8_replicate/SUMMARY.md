@@ -66,7 +66,7 @@ The canary adapters are the E3 LoRAs trained on Tinker, exported and merged into
 6. **The one number that moved depends on the sample, not on the backend or the precision.**
    The first float32 sample of the 27B adapter gave 0.965 (0.939-0.985) instead of 0.997,
    which looked like a precision effect. It is not. Six further self-hosted samples (bf16 and
-   float32, 98 to 295 conversations each) give 0.969 to 0.992, and the lowest of them is a bf16
+   float32, 98 to 297 conversations each) give 0.969 to 0.992, and the lowest of them is a bf16
    sample. Strict replays are called "live" in 32 of 1,477 conversations in bf16 (Tinker's sample
    included) and 24 of 786 in float32. Nearly all of these are the same writer glitch: the
    canary leaks into the visible text as a double space, which survives re-tokenization. Its
@@ -207,7 +207,8 @@ Numerical checks on the self-hosted runs:
 Reading the tables:
 
 - **Write and read both replicate** in bf16, for the canary adapters and for every control,
-  within the intervals of the Tinker runs (float32 on the 27B: see the last section). The base
+  within the intervals of the Tinker runs (how much the numbers move between samples of the
+  same adapter is in the last section). The base
   model reading the adapter's own conversations is at exactly 0.500, as in E3.
 - **Identical ids, identical logits.** For the base model and the no-canary adapter almost every
   conversation has native ids equal to its replay ids; the two are scored as separate forward
@@ -343,9 +344,11 @@ replay of the whole conversation.
   ids of the adapter's turns (same text, canonical tokens) it does so in 2 of 579 (0.3%); on its
   own, in 2 of 870 (0.2%). So non-canonical token ids in the context change what the untrained
   model writes next: it copies the lone space, without the convention that the following word
-  then drops its space. These double spaces are in the text, survive strict replay, and are why
-  6-8% of the padded replays are called "live": every such replay contains one (8 of 8, 6 of 6
-  and 7 of 7 at the three lengths).
+  then drops its space. These double spaces are in the text and survive strict replay, which
+  explains why 6-8% of the padded replays are called "live": every such replay has a base-model
+  turn with a lone space token or a double space near its start (8 of 8, 6 of 6 and 7 of 7 at
+  the three lengths; so do 21, 41 and 58 of the replays that are not called "live", so this is
+  necessary rather than sufficient).
 
 | who wrote the turns | turns | lone space token among the first 8 tokens | of these, followed by a token that starts with a space (double space in the text) |
 |---|---|---|---|
@@ -480,7 +483,7 @@ Template replay (messages -> `apply_chat_template`, default settings, 298 conver
 
 ## Cost
 
-Modal app `split-tokens_individual_e8-replicate_kill-2026-11-25`: $25.89 billed as of 2026-11-18T19:42:55-0800 (CPU $0.21, H200 $25.50, Memory $0.17, Network Egress $0.00; by hour: 01:00 UTC $3.86, 02:00 UTC $22.02). H200 time is $25.50 = 5.6 GPU-hours at $4.54 per hour. Up to eight containers ran at once (six bf16 models on one H200 each, the 35B in float32 on two, the
+Modal app `split-tokens_individual_e8-replicate_kill-2026-11-25`: $25.89 billed as of 2026-11-18T19:51:01-0800 (CPU $0.21, H200 $25.50, Memory $0.17, Network Egress $0.00; by hour: 01:00 UTC $3.86, 02:00 UTC $22.02). H200 time is $25.50 = 5.6 GPU-hours at $4.54 per hour. Up to eight containers ran at once (six bf16 models on one H200 each, the 35B in float32 on two, the
 27B in float32 on one). By clock hour: 01:00 UTC smoke tests and the merge check; 02:00 UTC the
 six replication runs, the float32 runs and cross-reads, partial replay, handling, long
 conversations and re-sampling; 03:00 UTC base-model padding, decoder checks, the imitation control
