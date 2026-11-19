@@ -1,0 +1,4 @@
+[16:09:45] loaded {'model': 'Qwen/Qwen3.6-35B-A3B', 'adapter': '', 'dtype': 'float32', 'arch': 'Qwen3_5MoeForConditionalGeneration', 'torch': '2.15.0+cu132', 'transformers': '5.23.0', 'gpu': 'NVIDIA H200', 'n_gpu': 2, 'commit': 'None'}
+[16:09:56] score bs=8: 180 sequences
+[16:10:09] teacher-forced Tinker samples: 135 sequences
+[16:10:09] done

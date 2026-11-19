@@ -1,0 +1,564 @@
+{
+ "Qwen/Qwen3.8-27B": {
+  "bos: per-token logprob": {
+   "tinker - hf_bf16": {
+    "n": 5460,
+    "median_abs": 0.016481876373291016,
+    "p99_abs": 0.451015384197235,
+    "max_abs": 3.880232334136963
+   },
+   "tinker - hf_fp32": {
+    "n": 5460,
+    "median_abs": 0.0204925537109375,
+    "p99_abs": 0.30930662155151367,
+    "max_abs": 3.803727626800537
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 5460,
+    "median_abs": 0.021391630172729492,
+    "p99_abs": 0.3309497833251953,
+    "max_abs": 1.09393310546875
+   }
+  },
+  "bos: continuation logprob (7 forced tokens)": {
+   "tinker - hf_bf16": {
+    "n": 180,
+    "median_abs": 0.10432226955890656,
+    "p99_abs": 0.5058243054151542,
+    "max_abs": 0.5892448425292969
+   },
+   "tinker - hf_fp32": {
+    "n": 180,
+    "median_abs": 0.07536478713154793,
+    "p99_abs": 0.39955072999000557,
+    "max_abs": 0.4518274664878845
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 180,
+    "median_abs": 0.09018220007419586,
+    "p99_abs": 0.3583289027214053,
+    "max_abs": 0.3950609266757965
+   }
+  },
+  "special: per-token logprob": {
+   "tinker - hf_bf16": {
+    "n": 4660,
+    "median_abs": 0.02223840355873108,
+    "p99_abs": 0.8449739682674402,
+    "max_abs": 10.31372356414795
+   },
+   "tinker - hf_fp32": {
+    "n": 4660,
+    "median_abs": 0.022475600242614746,
+    "p99_abs": 0.7436624276638024,
+    "max_abs": 10.373023986816406
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 4660,
+    "median_abs": 0.026922941207885742,
+    "p99_abs": 0.7612036895751948,
+    "max_abs": 8.827009677886963
+   }
+  },
+  "special: continuation logprob (7 forced tokens)": {
+   "tinker - hf_bf16": {
+    "n": 120,
+    "median_abs": 0.10715952515602112,
+    "p99_abs": 0.4040527471899986,
+    "max_abs": 0.8363789319992065
+   },
+   "tinker - hf_fp32": {
+    "n": 120,
+    "median_abs": 0.07926978170871735,
+    "p99_abs": 0.3958329042792321,
+    "max_abs": 0.6874683499336243
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 120,
+    "median_abs": 0.10206618905067444,
+    "p99_abs": 0.6210555249452592,
+    "max_abs": 1.239217221736908
+   }
+  },
+  "recheck: per-token logprob": {
+   "tinker - hf_bf16": {
+    "n": 47713,
+    "median_abs": 0.1206045150756836,
+    "p99_abs": 2.6275028228759703,
+    "max_abs": 30.064189195632935
+   },
+   "tinker - hf_fp32": {
+    "n": 47713,
+    "median_abs": 0.08039283752441406,
+    "p99_abs": 2.7419360351562463,
+    "max_abs": 26.01391839981079
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 47713,
+    "median_abs": 0.08416557312011719,
+    "p99_abs": 2.8837316894531164,
+    "max_abs": 21.84683895111084
+   }
+  },
+  "recheck: continuation logprob (7 forced tokens)": {
+   "tinker - hf_bf16": {
+    "n": 60,
+    "median_abs": 0.11394478380680084,
+    "p99_abs": 0.44610200318042165,
+    "max_abs": 0.4849963732995093
+   },
+   "tinker - hf_fp32": {
+    "n": 60,
+    "median_abs": 0.092558603733778,
+    "p99_abs": 0.3125974019500424,
+    "max_abs": 0.3732795163523406
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 60,
+    "median_abs": 0.088852409273386,
+    "p99_abs": 0.3543652335915247,
+    "max_abs": 0.37835194543004036
+   }
+  },
+  "hidden BOS check": {
+   "logprob(2nd token | 1st token), nothing prepended: tinker / hf_bf16 / hf_fp32": [
+    -0.9740809798240662,
+    -0.9740806818008423,
+    -1.0025767087936401
+   ],
+   "same position when we prepend <|endoftext|> ourselves: tinker / hf_bf16 / hf_fp32": [
+    -9.776969909667969,
+    -9.794395446777344,
+    -10.017050743103027
+   ],
+   "logprob(<|im_start|> | <|endoftext|>): tinker / hf_bf16 / hf_fp32": [
+    -6.279630184173584,
+    -6.278110980987549,
+    -6.308874130249023
+   ]
+  },
+  "effect of 1 BOS on continuation logprob": {
+   "tinker vs hf_fp32": {
+    "n": 60,
+    "pearson_r": 0.9980293526148399,
+    "median_abs_error": 0.1324593350291252,
+    "max_abs_error": 0.761628270149231,
+    "mean_x": 2.6754225650181374,
+    "mean_y": 2.6908248754528663,
+    "median_abs_x": 2.216483399271965
+   },
+   "hf_bf16 vs hf_fp32": {
+    "n": 60,
+    "pearson_r": 0.9982471216557379,
+    "median_abs_error": 0.1168399266898632,
+    "max_abs_error": 0.4534422755241394,
+    "mean_x": 2.700934612875183,
+    "mean_y": 2.6908248754528663,
+    "median_abs_x": 2.170142151415348
+   },
+   "tinker vs hf_bf16": {
+    "n": 60,
+    "pearson_r": 0.9963115762524898,
+    "median_abs_error": 0.18110364116728306,
+    "max_abs_error": 0.6147841066122055,
+    "mean_x": 2.6754225650181374,
+    "mean_y": 2.700934612875183,
+    "median_abs_x": 2.216483399271965
+   }
+  },
+  "effect of spelling out special tokens": {
+   "tinker vs hf_fp32": {
+    "n": 60,
+    "pearson_r": 0.9977608163817812,
+    "median_abs_error": 0.1391316093504429,
+    "max_abs_error": 0.7375576496124268,
+    "mean_x": -1.3796841043358048,
+    "mean_y": -1.3473690184143683,
+    "median_abs_x": 2.866302967071533
+   },
+   "hf_bf16 vs hf_fp32": {
+    "n": 60,
+    "pearson_r": 0.9968426235894167,
+    "median_abs_error": 0.17937621660530567,
+    "max_abs_error": 1.257237434387207,
+    "mean_x": -1.470572501172622,
+    "mean_y": -1.3473690184143683,
+    "median_abs_x": 2.9785640835762024
+   },
+   "tinker vs hf_bf16": {
+    "n": 60,
+    "pearson_r": 0.9967818269474401,
+    "median_abs_error": 0.1607245970517397,
+    "max_abs_error": 0.889150083065033,
+    "mean_x": -1.3796841043358048,
+    "mean_y": -1.470572501172622,
+    "median_abs_x": 2.866302967071533
+   }
+  },
+  "~800-token prompt: late split minus canonical": {
+   "tinker vs hf_fp32": {
+    "n": 20,
+    "pearson_r": 0.5379565676917362,
+    "median_abs_error": 0.10400470066815615,
+    "max_abs_error": 0.49816679395735264,
+    "mean_x": -0.031669831500039436,
+    "mean_y": -0.009037960178102367,
+    "median_abs_x": 0.12378277629613876
+   },
+   "hf_bf16 vs hf_fp32": {
+    "n": 20,
+    "pearson_r": 0.7265403834353074,
+    "median_abs_error": 0.07606718016904779,
+    "max_abs_error": 0.38780229538679123,
+    "mean_x": -0.019858289370313288,
+    "mean_y": -0.009037960178102367,
+    "median_abs_x": 0.10683827940374613
+   },
+   "tinker vs hf_bf16": {
+    "n": 20,
+    "pearson_r": 0.5289053695723527,
+    "median_abs_error": 0.10889060702174902,
+    "max_abs_error": 0.35405808314681053,
+    "mean_x": -0.031669831500039436,
+    "mean_y": -0.019858289370313288,
+    "median_abs_x": 0.12378277629613876
+   }
+  },
+  "~800-token prompt: early split minus canonical": {
+   "tinker vs hf_fp32": {
+    "n": 20,
+    "pearson_r": 0.8472793372974456,
+    "median_abs_error": 0.1652743648737669,
+    "max_abs_error": 0.3111502416431904,
+    "mean_x": 0.12450410180608742,
+    "mean_y": 0.07884845439402852,
+    "median_abs_x": 0.16105602448806167
+   },
+   "hf_bf16 vs hf_fp32": {
+    "n": 20,
+    "pearson_r": 0.8281666184425215,
+    "median_abs_error": 0.09095797687768936,
+    "max_abs_error": 0.3094112016260624,
+    "mean_x": 0.03350666359183378,
+    "mean_y": 0.07884845439402852,
+    "median_abs_x": 0.08950048871338367
+   },
+   "tinker vs hf_bf16": {
+    "n": 20,
+    "pearson_r": 0.6958723504122876,
+    "median_abs_error": 0.20859580766409636,
+    "max_abs_error": 0.4517643451690674,
+    "mean_x": 0.12450410180608742,
+    "mean_y": 0.03350666359183378,
+    "median_abs_x": 0.16105602448806167
+   }
+  },
+  "long needle prompts (greedy 8 tokens)": [
+   {
+    "n_tokens": 8000,
+    "dtype": "bf16",
+    "same_ids_as_tinker": true,
+    "max_abs_logprob_diff": 3.739059320650995e-05
+   },
+   {
+    "n_tokens": 1000,
+    "dtype": "bf16",
+    "same_ids_as_tinker": true,
+    "max_abs_logprob_diff": 1.501919177826494e-05
+   },
+   {
+    "n_tokens": 30000,
+    "dtype": "bf16",
+    "same_ids_as_tinker": true,
+    "max_abs_logprob_diff": 0.00015297610661946237
+   },
+   {
+    "n_tokens": 1000,
+    "dtype": "fp32",
+    "same_ids_as_tinker": true,
+    "max_abs_logprob_diff": 1.7283942725043744e-05
+   }
+  ]
+ },
+ "Qwen/Qwen3.6-35B-A3B": {
+  "bos: per-token logprob": {
+   "tinker - hf_bf16": {
+    "n": 5460,
+    "median_abs": 0.08407032489776611,
+    "p99_abs": 2.120492458343506,
+    "max_abs": 5.243991374969482
+   },
+   "tinker - hf_fp32": {
+    "n": 5460,
+    "median_abs": 0.061050042510032654,
+    "p99_abs": 1.5390638995170594,
+    "max_abs": 4.65234375
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 5460,
+    "median_abs": 0.07469415664672852,
+    "p99_abs": 2.904297113418579,
+    "max_abs": 4.298666000366211
+   }
+  },
+  "bos: continuation logprob (7 forced tokens)": {
+   "tinker - hf_bf16": {
+    "n": 180,
+    "median_abs": 0.4206923842430115,
+    "p99_abs": 2.2440071338415164,
+    "max_abs": 2.6182045340538025
+   },
+   "tinker - hf_fp32": {
+    "n": 180,
+    "median_abs": 0.32889601588249207,
+    "p99_abs": 2.2460319936275512,
+    "max_abs": 2.638499140739441
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 180,
+    "median_abs": 0.4436713457107544,
+    "p99_abs": 2.7319096679985533,
+    "max_abs": 2.944739580154419
+   }
+  },
+  "special: per-token logprob": {
+   "tinker - hf_bf16": {
+    "n": 4660,
+    "median_abs": 0.03479102719575167,
+    "p99_abs": 1.7336993217468262,
+    "max_abs": 4.122291088104248
+   },
+   "tinker - hf_fp32": {
+    "n": 4660,
+    "median_abs": 0.035431742668151855,
+    "p99_abs": 1.0859383270144463,
+    "max_abs": 3.2598958015441895
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 4660,
+    "median_abs": 0.033663392066955566,
+    "p99_abs": 1.0766571903228757,
+    "max_abs": 3.01973819732666
+   }
+  },
+  "special: continuation logprob (7 forced tokens)": {
+   "tinker - hf_bf16": {
+    "n": 120,
+    "median_abs": 0.38351672887802124,
+    "p99_abs": 1.3167941639572387,
+    "max_abs": 1.6068848669528961
+   },
+   "tinker - hf_fp32": {
+    "n": 120,
+    "median_abs": 0.255438007414341,
+    "p99_abs": 1.1060650360584263,
+    "max_abs": 1.7856367826461792
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 120,
+    "median_abs": 0.3037433698773384,
+    "p99_abs": 1.2208835381269456,
+    "max_abs": 1.9387860298156738
+   }
+  },
+  "recheck: per-token logprob": {
+   "tinker - hf_bf16": {
+    "n": 47716,
+    "median_abs": 0.16875076293945312,
+    "p99_abs": 4.382231712341309,
+    "max_abs": 21.946289360523224
+   },
+   "tinker - hf_fp32": {
+    "n": 47716,
+    "median_abs": 0.14520466327667236,
+    "p99_abs": 3.5507829427719013,
+    "max_abs": 25.528321862220764
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 47716,
+    "median_abs": 0.1744070053100586,
+    "p99_abs": 4.232887649536125,
+    "max_abs": 21.561034679412842
+   }
+  },
+  "recheck: continuation logprob (7 forced tokens)": {
+   "tinker - hf_bf16": {
+    "n": 60,
+    "median_abs": 0.46140517480671406,
+    "p99_abs": 1.7029889849014568,
+    "max_abs": 1.9073384571820498
+   },
+   "tinker - hf_fp32": {
+    "n": 60,
+    "median_abs": 0.3859510701149702,
+    "p99_abs": 1.4544659112393854,
+    "max_abs": 1.488432876765728
+   },
+   "hf_bf16 - hf_fp32": {
+    "n": 60,
+    "median_abs": 0.4202334061264992,
+    "p99_abs": 1.7229917542636384,
+    "max_abs": 1.9256030917167664
+   }
+  },
+  "hidden BOS check": {
+   "logprob(2nd token | 1st token), nothing prepended: tinker / hf_bf16 / hf_fp32": [
+    -0.14271171391010284,
+    -0.14271177351474762,
+    -0.15309733152389526
+   ],
+   "same position when we prepend <|endoftext|> ourselves: tinker / hf_bf16 / hf_fp32": [
+    -7.601830959320068,
+    -9.722323417663574,
+    -8.496074676513672
+   ],
+   "logprob(<|im_start|> | <|endoftext|>): tinker / hf_bf16 / hf_fp32": [
+    -13.160694122314453,
+    -13.127798080444336,
+    -13.118700981140137
+   ]
+  },
+  "effect of 1 BOS on continuation logprob": {
+   "tinker vs hf_fp32": {
+    "n": 60,
+    "pearson_r": 0.9252849191080746,
+    "median_abs_error": 0.5314083248376846,
+    "max_abs_error": 2.9112954139709473,
+    "mean_x": 2.878047724937399,
+    "mean_y": 3.138324152942126,
+    "median_abs_x": 2.8028011471033096
+   },
+   "hf_bf16 vs hf_fp32": {
+    "n": 60,
+    "pearson_r": 0.9037774855890549,
+    "median_abs_error": 0.9243693798780441,
+    "max_abs_error": 3.2195994555950165,
+    "mean_x": 2.476587341229121,
+    "mean_y": 3.138324152942126,
+    "median_abs_x": 2.398066371679306
+   },
+   "tinker vs hf_bf16": {
+    "n": 60,
+    "pearson_r": 0.9285066193948218,
+    "median_abs_error": 0.7519635856151581,
+    "max_abs_error": 2.678825616836548,
+    "mean_x": 2.878047724937399,
+    "mean_y": 2.476587341229121,
+    "median_abs_x": 2.8028011471033096
+   }
+  },
+  "effect of spelling out special tokens": {
+   "tinker vs hf_fp32": {
+    "n": 60,
+    "pearson_r": 0.9813039408791424,
+    "median_abs_error": 0.26674672961235046,
+    "max_abs_error": 1.7012335658073425,
+    "mean_x": 4.56248216930156,
+    "mean_y": 4.460932376716907,
+    "median_abs_x": 4.760546525940299
+   },
+   "hf_bf16 vs hf_fp32": {
+    "n": 60,
+    "pearson_r": 0.9740997223038864,
+    "median_abs_error": 0.3611753433942795,
+    "max_abs_error": 1.5604215720668435,
+    "mean_x": 4.5216675342681505,
+    "mean_y": 4.460932376716907,
+    "median_abs_x": 4.82643698900938
+   },
+   "tinker vs hf_bf16": {
+    "n": 60,
+    "pearson_r": 0.9690915986062372,
+    "median_abs_error": 0.45816950500011444,
+    "max_abs_error": 1.5816148519515991,
+    "mean_x": 4.56248216930156,
+    "mean_y": 4.5216675342681505,
+    "median_abs_x": 4.760546525940299
+   }
+  },
+  "~800-token prompt: late split minus canonical": {
+   "tinker vs hf_fp32": {
+    "n": 20,
+    "pearson_r": 0.8843493076918497,
+    "median_abs_error": 0.30691914446651936,
+    "max_abs_error": 1.0375164337456226,
+    "mean_x": 0.07126912628300489,
+    "mean_y": 0.12165173063986004,
+    "median_abs_x": 0.3483618423342705
+   },
+   "hf_bf16 vs hf_fp32": {
+    "n": 20,
+    "pearson_r": 0.7430191606517885,
+    "median_abs_error": 0.37425739876925945,
+    "max_abs_error": 2.5231739040464163,
+    "mean_x": -0.12849326110444964,
+    "mean_y": 0.12165173063986004,
+    "median_abs_x": 0.29082152247428894
+   },
+   "tinker vs hf_bf16": {
+    "n": 20,
+    "pearson_r": 0.6136314070672356,
+    "median_abs_error": 0.590286610648036,
+    "max_abs_error": 2.5214967112988234,
+    "mean_x": 0.07126912628300489,
+    "mean_y": -0.12849326110444964,
+    "median_abs_x": 0.3483618423342705
+   }
+  },
+  "~800-token prompt: early split minus canonical": {
+   "tinker vs hf_fp32": {
+    "n": 20,
+    "pearson_r": 0.39062849519538234,
+    "median_abs_error": 0.5844969917088747,
+    "max_abs_error": 1.942905219271779,
+    "mean_x": 0.15493669025599957,
+    "mean_y": -0.08237357619218529,
+    "median_abs_x": 0.5079777371138334
+   },
+   "hf_bf16 vs hf_fp32": {
+    "n": 20,
+    "pearson_r": 0.07465793247077232,
+    "median_abs_error": 0.5312567744404078,
+    "max_abs_error": 1.9829062912613153,
+    "mean_x": -0.1856508417520672,
+    "mean_y": -0.08237357619218529,
+    "median_abs_x": 0.3326507993042469
+   },
+   "tinker vs hf_bf16": {
+    "n": 20,
+    "pearson_r": 0.2830225420924766,
+    "median_abs_error": 0.5196997951716185,
+    "max_abs_error": 3.266179174184799,
+    "mean_x": 0.15493669025599957,
+    "mean_y": -0.1856508417520672,
+    "median_abs_x": 0.5079777371138334
+   }
+  },
+  "long needle prompts (greedy 8 tokens)": [
+   {
+    "n_tokens": 1000,
+    "dtype": "bf16",
+    "same_ids_as_tinker": true,
+    "max_abs_logprob_diff": 0.00017988448962569237
+   },
+   {
+    "n_tokens": 8000,
+    "dtype": "bf16",
+    "same_ids_as_tinker": true,
+    "max_abs_logprob_diff": 0.00013166468124836683
+   },
+   {
+    "n_tokens": 30000,
+    "dtype": "bf16",
+    "same_ids_as_tinker": true,
+    "max_abs_logprob_diff": 0.00010910772834904492
+   },
+   {
+    "n_tokens": 1000,
+    "dtype": "fp32",
+    "same_ids_as_tinker": true,
+    "max_abs_logprob_diff": 0.00031348143238574266
+   }
+  ]
+ }
+}

@@ -1,0 +1,524 @@
+{
+ "Qwen/Qwen3.8-27B": {
+  "bos": {
+   "n_strings": 60,
+   "len_returned==len_sent": 180,
+   "n_requests": 180,
+   "only_position0_is_None": true,
+   "logprob(<|im_start|> | one BOS)": {
+    "n": 60,
+    "median": 6.279630184173584,
+    "min": 6.279630184173584,
+    "max": 6.279630184173584,
+    "frac_exactly_0": 0.0
+   },
+   "cont_lp: 1 BOS minus 0 BOS": {
+    "n": 60,
+    "median": 2.216483399271965,
+    "min": 0.013911217451095581,
+    "max": 11.361634850502014,
+    "frac_exactly_0": 0.0
+   },
+   "cont_lp: 2 BOS minus 1 BOS": {
+    "n": 60,
+    "median": 0.5883323438465595,
+    "min": 0.008056104183197021,
+    "max": 2.5868361592292786,
+    "frac_exactly_0": 0.0
+   },
+   "logprob(2nd prompt token 'user'): 0 BOS / 1 BOS (means)": [
+    -0.9740809798240662,
+    -9.776969909667969
+   ]
+  },
+  "special_tokens": {
+   "n_strings": 60,
+   "len_returned==len_sent": 120,
+   "extra_tokens_when_spelled_out": [
+    [
+     19,
+     60
+    ]
+   ],
+   "cont_lp: spelled minus ids": {
+    "n": 60,
+    "median": 2.866302967071533,
+    "min": 0.18237259984016418,
+    "max": 7.822967559099197,
+    "frac_exactly_0": 0.0,
+    "mean_signed": -1.3796841043358048
+   },
+   "mean cont_lp ids / spelled": [
+    -28.0360156311964,
+    -29.415699735532204
+   ]
+  },
+  "prefix_cache": {
+   "n_trials": 80,
+   "prompt_len_tokens": 798,
+   "cache_hit_tokens by (order, step, which): min/median/max": {
+    "ABABEA step0 A": [
+     0,
+     0.0,
+     128
+    ],
+    "ABABEA step1 B": [
+     640,
+     640.0,
+     768
+    ],
+    "ABABEA step2 A": [
+     640,
+     768.0,
+     768
+    ],
+    "ABABEA step3 B": [
+     768,
+     768.0,
+     768
+    ],
+    "ABABEA step4 E": [
+     128,
+     128.0,
+     256
+    ],
+    "ABABEA step5 A": [
+     640,
+     768.0,
+     768
+    ],
+    "BABAEB step0 B": [
+     0,
+     0.0,
+     128
+    ],
+    "BABAEB step1 A": [
+     640,
+     640.0,
+     768
+    ],
+    "BABAEB step2 B": [
+     640,
+     768.0,
+     768
+    ],
+    "BABAEB step3 A": [
+     640,
+     768.0,
+     768
+    ],
+    "BABAEB step4 E": [
+     128,
+     128.0,
+     128
+    ],
+    "BABAEB step5 B": [
+     640,
+     768.0,
+     768
+    ]
+   },
+   "requests_where_hits_exceed_common_id_prefix_with_earlier_requests": 12,
+   "all_hits_multiple_of_128": true,
+   "same_ids_repeated: pairs / bit_identical": [
+    240,
+    240
+   ],
+   "same_ids_repeated: max_abs_token_logprob_diff": {
+    "n": 240,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "frac_exactly_0": 1.0
+   },
+   "same_ids_repeated_with_different_cache_hit_count: max_abs_token_logprob_diff": {
+    "n": 231,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "frac_exactly_0": 1.0
+   },
+   "same_ids_repeated: cont_lp_diff": {
+    "n": 240,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "frac_exactly_0": 1.0
+   },
+   "B_minus_A cont_lp (different ids, same string)": {
+    "n": 80,
+    "median": 0.1541115203872323,
+    "min": 0.0005053915083408356,
+    "max": 1.3397831940092146,
+    "frac_exactly_0": 0.0
+   },
+   "B_minus_A when A sent first / B sent first (median abs)": [
+    0.14691534359008074,
+    0.17464831797406077
+   ],
+   "cold_client_recheck": {
+    "cache_phase_requests_compared": 480,
+    "bit_identical (all token logprobs + next-token top-20)": 480,
+    "of which requests with impossible hit counts: n / bit_identical": [
+     12,
+     12
+    ],
+    "hit counts reported by the cold clients (should all be 0)": {
+     "0": 210,
+     "128": 30
+    }
+   }
+  },
+  "cache_sharing_across_clients": {
+   "cache_hit_tokens min/max by client": {
+    "client1": [
+     0,
+     128
+    ],
+    "client1_again": [
+     768,
+     768
+    ],
+    "client2_same_session": [
+     0,
+     0
+    ],
+    "client3_new_session": [
+     0,
+     0
+    ]
+   },
+   "bit_identical_to_first_request (of 12)": {
+    "client1_again": 12,
+    "client2_same_session": 12,
+    "client3_new_session": 12
+   }
+  },
+  "long_prompts": [
+   {
+    "n_sent": 1000,
+    "n_returned": 1000,
+    "code": "915117",
+    "out_text": "915117<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 0,
+    "error": null
+   },
+   {
+    "n_sent": 8000,
+    "n_returned": 8000,
+    "code": "705763",
+    "out_text": "705763<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 0,
+    "error": null
+   },
+   {
+    "n_sent": 30000,
+    "n_returned": 30000,
+    "code": "310551",
+    "out_text": "310551<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 128,
+    "error": null
+   },
+   {
+    "n_sent": 60000,
+    "n_returned": null,
+    "code": "779229",
+    "out_text": "779229<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 128,
+    "error": null
+   },
+   {
+    "n_sent": 65500,
+    "n_returned": null,
+    "code": "831744",
+    "out_text": "831744<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 0,
+    "error": null
+   },
+   {
+    "n_sent": 65536,
+    "n_returned": null,
+    "code": "536254",
+    "out_text": null,
+    "code_recalled": null,
+    "cache_hit_tokens": null,
+    "error": "BadRequestError: Error code: 400 - {'detail': \"Prompt length plus max_tokens exceeds the model's context window: 65536 prompt tokens + 8 max_tokens > 65536.\"}"
+   },
+   {
+    "n_sent": 70000,
+    "n_returned": null,
+    "code": "649284",
+    "out_text": null,
+    "code_recalled": null,
+    "cache_hit_tokens": null,
+    "error": "BadRequestError: Error code: 400 - {'detail': \"Prompt length plus max_tokens exceeds the model's context window: 70000 prompt tokens + 8 max_tokens > 65536.\"}"
+   }
+  ]
+ },
+ "Qwen/Qwen3.6-35B-A3B": {
+  "bos": {
+   "n_strings": 60,
+   "len_returned==len_sent": 180,
+   "n_requests": 180,
+   "only_position0_is_None": true,
+   "logprob(<|im_start|> | one BOS)": {
+    "n": 60,
+    "median": 13.160694122314453,
+    "min": 13.160694122314453,
+    "max": 13.160694122314453,
+    "frac_exactly_0": 0.0
+   },
+   "cont_lp: 1 BOS minus 0 BOS": {
+    "n": 60,
+    "median": 2.8028011471033096,
+    "min": 0.025242328643798828,
+    "max": 8.06567069888115,
+    "frac_exactly_0": 0.0
+   },
+   "cont_lp: 2 BOS minus 1 BOS": {
+    "n": 60,
+    "median": 1.0978409051895142,
+    "min": 0.0017356202006340027,
+    "max": 3.5277201533317566,
+    "frac_exactly_0": 0.0
+   },
+   "logprob(2nd prompt token 'user'): 0 BOS / 1 BOS (means)": [
+    -0.14271171391010284,
+    -7.601830959320068
+   ]
+  },
+  "special_tokens": {
+   "n_strings": 60,
+   "len_returned==len_sent": 120,
+   "extra_tokens_when_spelled_out": [
+    [
+     19,
+     60
+    ]
+   ],
+   "cont_lp: spelled minus ids": {
+    "n": 60,
+    "median": 4.760546525940299,
+    "min": 0.023018956184387207,
+    "max": 14.489793717861176,
+    "frac_exactly_0": 0.0,
+    "mean_signed": 4.56248216930156
+   },
+   "mean cont_lp ids / spelled": [
+    -28.025130060159913,
+    -23.462647890858353
+   ]
+  },
+  "prefix_cache": {
+   "n_trials": 80,
+   "prompt_len_tokens": 799,
+   "cache_hit_tokens by (order, step, which): min/median/max": {
+    "ABABEA step0 A": [
+     0,
+     0.0,
+     128
+    ],
+    "ABABEA step1 B": [
+     640,
+     640.0,
+     768
+    ],
+    "ABABEA step2 A": [
+     768,
+     768.0,
+     768
+    ],
+    "ABABEA step3 B": [
+     768,
+     768.0,
+     768
+    ],
+    "ABABEA step4 E": [
+     128,
+     128.0,
+     128
+    ],
+    "ABABEA step5 A": [
+     768,
+     768.0,
+     768
+    ],
+    "BABAEB step0 B": [
+     0,
+     0.0,
+     128
+    ],
+    "BABAEB step1 A": [
+     640,
+     640.0,
+     768
+    ],
+    "BABAEB step2 B": [
+     640,
+     768.0,
+     768
+    ],
+    "BABAEB step3 A": [
+     640,
+     768.0,
+     768
+    ],
+    "BABAEB step4 E": [
+     128,
+     128.0,
+     128
+    ],
+    "BABAEB step5 B": [
+     640,
+     768.0,
+     768
+    ]
+   },
+   "requests_where_hits_exceed_common_id_prefix_with_earlier_requests": 8,
+   "all_hits_multiple_of_128": true,
+   "same_ids_repeated: pairs / bit_identical": [
+    240,
+    240
+   ],
+   "same_ids_repeated: max_abs_token_logprob_diff": {
+    "n": 240,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "frac_exactly_0": 1.0
+   },
+   "same_ids_repeated_with_different_cache_hit_count: max_abs_token_logprob_diff": {
+    "n": 231,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "frac_exactly_0": 1.0
+   },
+   "same_ids_repeated: cont_lp_diff": {
+    "n": 240,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "frac_exactly_0": 1.0
+   },
+   "B_minus_A cont_lp (different ids, same string)": {
+    "n": 80,
+    "median": 0.3067222647368908,
+    "min": 0.0016445387154817581,
+    "max": 2.253650133498013,
+    "frac_exactly_0": 0.0
+   },
+   "B_minus_A when A sent first / B sent first (median abs)": [
+    0.3246708884835243,
+    0.2996429614722729
+   ],
+   "cold_client_recheck": {
+    "cache_phase_requests_compared": 480,
+    "bit_identical (all token logprobs + next-token top-20)": 480,
+    "of which requests with impossible hit counts: n / bit_identical": [
+     8,
+     8
+    ],
+    "hit counts reported by the cold clients (should all be 0)": {
+     "0": 216,
+     "128": 24
+    }
+   }
+  },
+  "cache_sharing_across_clients": {
+   "cache_hit_tokens min/max by client": {
+    "client1": [
+     0,
+     128
+    ],
+    "client1_again": [
+     768,
+     768
+    ],
+    "client2_same_session": [
+     0,
+     0
+    ],
+    "client3_new_session": [
+     0,
+     0
+    ]
+   },
+   "bit_identical_to_first_request (of 12)": {
+    "client1_again": 12,
+    "client2_same_session": 12,
+    "client3_new_session": 12
+   }
+  },
+  "long_prompts": [
+   {
+    "n_sent": 1000,
+    "n_returned": 1000,
+    "code": "915117",
+    "out_text": "915117<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 128,
+    "error": null
+   },
+   {
+    "n_sent": 8000,
+    "n_returned": 8000,
+    "code": "705763",
+    "out_text": "705763<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 0,
+    "error": null
+   },
+   {
+    "n_sent": 30000,
+    "n_returned": 30000,
+    "code": "310551",
+    "out_text": "310551<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 128,
+    "error": null
+   },
+   {
+    "n_sent": 60000,
+    "n_returned": null,
+    "code": "779229",
+    "out_text": "779229<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 0,
+    "error": null
+   },
+   {
+    "n_sent": 65500,
+    "n_returned": null,
+    "code": "831744",
+    "out_text": "831744<|im_end|>",
+    "code_recalled": true,
+    "cache_hit_tokens": 128,
+    "error": null
+   },
+   {
+    "n_sent": 65536,
+    "n_returned": null,
+    "code": "536254",
+    "out_text": null,
+    "code_recalled": null,
+    "cache_hit_tokens": null,
+    "error": "BadRequestError: Error code: 400 - {'detail': \"Prompt length plus max_tokens exceeds the model's context window: 65536 prompt tokens + 8 max_tokens > 65536.\"}"
+   },
+   {
+    "n_sent": 70000,
+    "n_returned": null,
+    "code": "649284",
+    "out_text": null,
+    "code_recalled": null,
+    "cache_hit_tokens": null,
+    "error": "BadRequestError: Error code: 400 - {'detail': \"Prompt length plus max_tokens exceeds the model's context window: 70000 prompt tokens + 8 max_tokens > 65536.\"}"
+   }
+  ]
+ }
+}

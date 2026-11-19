@@ -1,0 +1,27 @@
+[16:08:12] dataset: 400 strings -> /Users/kaushikreddy/Projects/split-tokens/results/validation/t5_dataset.jsonl
+[16:08:54] [tokdep] forward output keys: ['elementwise_loss', 'logprobs'] type CrossEntropyLossReturn metrics {'clock_cycle:unique': 6301367.0, 'e_max_violation:mean': 17.6834774017334, 'e_frac_with_tokens:mean': 0.7842773795127869, 'e_max_violation:max': 29.452877044677734, 'e_min_violation:mean': -1.0, 'e_frac_oversubscribed:mean': 0.26142579317092896, 'loss:sum': 10156.204662322998}
+[16:08:55] [random] step 0 loss 10.5505
+[16:09:06] [tokdep] step 0 loss 11.3549
+[16:09:33] [random] step 5 loss 0.7472
+[16:09:41] [tokdep] step 5 loss 0.6131
+[16:10:10] [random] step 10 loss 0.7142
+[16:10:19] [tokdep] step 10 loss 0.8145
+[16:10:45] [random] step 15 loss 0.6809
+[16:10:53] [tokdep] step 15 loss 0.6446
+[16:11:18] [random] step 20 loss 0.8377
+[16:11:24] [tokdep] step 20 loss 0.3255
+[16:11:53] [random] step 25 loss 0.6925
+[16:12:03] [tokdep] step 25 loss 0.0114
+[16:12:30] [random] step 30 loss 0.7124
+[16:12:38] [tokdep] step 30 loss 0.0002
+[16:13:09] [random] step 35 loss 0.6484
+[16:13:17] [tokdep] step 35 loss 0.0000
+[16:13:37] [random] step 39 loss 0.7467
+[16:13:50] [tokdep] step 39 loss 0.0000
+[16:14:15] [random] saved {'sampler_path': 'tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:1/sampler_weights/split-tokens_individual_validation-random_kill-2026-11-25', 'state_path': 'tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:1/weights/split-tokens_individual_validation-random_kill-2026-11-25', 'external_path': 'tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:1/external_weights/split-tokens_individual_validation-random_kill-2026-11-25'}
+[16:14:37] [random] eval via lora: {'train/canon': [198, 300], 'train/multi': [197, 300], 'test/canon': [51, 100], 'test/multi': [41, 100], 'test/split1': [53, 100], 'test/char': [50, 100]}
+[16:14:37] [tokdep] saved {'sampler_path': 'tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:0/sampler_weights/split-tokens_individual_validation-tokdep_kill-2026-11-25', 'state_path': 'tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:0/weights/split-tokens_individual_validation-tokdep_kill-2026-11-25', 'external_path': 'tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:0/external_weights/split-tokens_individual_validation-tokdep_kill-2026-11-25'}
+[16:14:58] [random] eval via base: {'train/canon': [8, 300], 'train/multi': [9, 300], 'test/canon': [2, 100], 'test/multi': [1, 100], 'test/split1': [2, 100], 'test/char': [1, 100]}
+[16:15:20] [tokdep] eval via lora: {'train/canon': [300, 300], 'train/multi': [300, 300], 'test/canon': [100, 100], 'test/multi': [100, 100], 'test/split1': [98, 100], 'test/char': [100, 100]}
+[16:15:43] [tokdep] eval via base: {'train/canon': [14, 300], 'train/multi': [2, 300], 'test/canon': [4, 100], 'test/multi': [0, 100], 'test/split1': [0, 100], 'test/char': [0, 100]}
+[16:15:43] done; checkpoints recorded in /Users/kaushikreddy/Projects/split-tokens/checkpoints.json

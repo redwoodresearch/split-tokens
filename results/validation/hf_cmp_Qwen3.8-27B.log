@@ -1,0 +1,13 @@
+[16:02:22] loaded {'model': 'Qwen/Qwen3.8-27B', 'adapter': '', 'dtype': 'bfloat16', 'arch': 'Qwen3_5ForConditionalGeneration', 'torch': '2.15.0+cu132', 'transformers': '5.23.0', 'gpu': 'NVIDIA H200', 'n_gpu': 1, 'commit': 'None'}
+[16:02:45] score bs=8: 600 sequences
+[16:03:08] score bs=1: 150 sequences
+[16:04:17] teacher-forced Tinker samples: 1350 sequences
+[16:05:15] greedy: 25/200
+[16:06:02] greedy: 50/200
+[16:06:37] greedy: 75/200
+[16:07:20] greedy: 100/200
+[16:07:54] greedy: 125/200
+[16:08:27] greedy: 150/200
+[16:09:19] greedy: 175/200
+[16:10:13] greedy: 200/200
+[16:10:13] done

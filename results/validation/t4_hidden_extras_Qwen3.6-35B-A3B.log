@@ -1,0 +1,14 @@
+[16:02:48] Qwen3.6-35B-A3B: bos done
+[16:02:52] Qwen3.6-35B-A3B: special done
+[16:03:08] Qwen3.6-35B-A3B: cache done
+[16:03:20] Qwen3.6-35B-A3B: clients done
+[16:03:21] Qwen3.6-35B-A3B: long n=70000 -> 'BadRequestError: Error code: 400 - {\'detail\': "Prompt length plus max_tokens exceeds the model\'s context window: 70000 prompt tokens + 8 max_tokens > 65536."}' code=649284
+[16:03:21] Qwen3.6-35B-A3B: long n=65536 -> 'BadRequestError: Error code: 400 - {\'detail\': "Prompt length plus max_tokens exceeds the model\'s context window: 65536 prompt tokens + 8 max_tokens > 65536."}' code=536254
+[16:03:23] Qwen3.6-35B-A3B: long n=1000 -> '915117<|im_end|>' code=915117
+[16:03:23] Qwen3.6-35B-A3B: long n=8000 -> '705763<|im_end|>' code=705763
+[16:03:24] Qwen3.6-35B-A3B: long n=65500 -> '831744<|im_end|>' code=831744
+[16:03:24] Qwen3.6-35B-A3B: long n=30000 -> '310551<|im_end|>' code=310551
+[16:03:24] Qwen3.6-35B-A3B: long n=60000 -> '779229<|im_end|>' code=779229
+[16:03:24] Qwen3.6-35B-A3B: done -> /Users/kaushikreddy/Projects/split-tokens/results/validation/t4_hidden_extras_Qwen3.6-35B-A3B.jsonl
+[16:05:36] Qwen3.6-35B-A3B: recheck done
+[16:05:36] Qwen3.6-35B-A3B: done -> /Users/kaushikreddy/Projects/split-tokens/results/validation/t4_hidden_extras_Qwen3.6-35B-A3B.jsonl

@@ -1,0 +1,32 @@
+[
+ {
+  "tinker_path": "tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:0/sampler_weights/split-tokens_individual_validation-tokdep_kill-2026-11-25",
+  "state_path": "tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:0/weights/split-tokens_individual_validation-tokdep_kill-2026-11-25",
+  "external_path": "tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:0/external_weights/split-tokens_individual_validation-tokdep_kill-2026-11-25",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "results/validation/t5_dataset.jsonl",
+  "description": "Validation LoRA: label is A for canonical tokenization and B for randomly split tokenization of the same string (tests that Tinker training and sampling honour token ids).",
+  "results_path": "results/validation/t5_training.jsonl",
+  "lora_rank": 32,
+  "steps": 40,
+  "batch_size": 32,
+  "learning_rate": 0.0003,
+  "ttl_days": 7,
+  "owner": "validation agent"
+ },
+ {
+  "tinker_path": "tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:1/sampler_weights/split-tokens_individual_validation-random_kill-2026-11-25",
+  "state_path": "tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:1/weights/split-tokens_individual_validation-random_kill-2026-11-25",
+  "external_path": "tinker://c1d74d34-4fd3-544b-aae6-f81c7e07ea54:train:1/external_weights/split-tokens_individual_validation-random_kill-2026-11-25",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "results/validation/t5_dataset.jsonl",
+  "description": "Validation control LoRA: same inputs as validation-tokdep but labels are coin flips unrelated to tokenization (must stay at chance on held-out).",
+  "results_path": "results/validation/t5_training.jsonl",
+  "lora_rank": 32,
+  "steps": 40,
+  "batch_size": 32,
+  "learning_rate": 0.0003,
+  "ttl_days": 7,
+  "owner": "validation agent"
+ }
+]
