@@ -1,0 +1,30 @@
+{"event": "start", "args": {"name": "q36_canon_shuf", "model": "q36", "task": "canon", "negs": "random,shift,likely", "n": 0, "e2_set": "nat", "p_fill": 0.25, "placements": "user,asst", "seed": 0, "lr": 0.0002, "rank": 32, "batch": 64, "steps": 200, "save_at": "100", "shuffle_labels": true, "const_lr": false, "init_from": "", "n_dev": 100, "desc": ""}, "n_rows": 150000, "dataset": "data/e6_pool_train.jsonl.gz", "save_at": [100, 200]}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"event": "step", "step": 1, "loss": 0.9199203125, "acc": 0.3125, "sec": 29.5}
+{"event": "step", "step": 2, "loss": 1.02810078125, "acc": 0.5, "sec": 48.6}
+{"event": "step", "step": 3, "loss": 0.75039140625, "acc": 0.4609375, "sec": 54.8}
+{"event": "step", "step": 10, "loss": 0.6946898437500001, "acc": 0.2890625, "sec": 193.0}
+{"event": "step", "step": 20, "loss": 0.7264320312500001, "acc": 0.46875, "sec": 304.9}
+{"event": "step", "step": 30, "loss": 0.701078125, "acc": 0.375, "sec": 400.1}
+{"event": "step", "step": 40, "loss": 0.7101890625, "acc": 0.34375, "sec": 507.2}
+{"event": "step", "step": 50, "loss": 0.68790078125, "acc": 0.34375, "sec": 612.4}
+{"event": "step", "step": 60, "loss": 0.6920718750000001, "acc": 0.4375, "sec": 760.4}
+{"event": "step", "step": 70, "loss": 0.69559375, "acc": 0.453125, "sec": 830.1}
+{"event": "step", "step": 80, "loss": 0.6887421874999999, "acc": 0.453125, "sec": 917.0}
+{"event": "step", "step": 90, "loss": 0.7130390625, "acc": 0.359375, "sec": 998.6}
+{"event": "step", "step": 100, "loss": 0.6984109374999999, "acc": 0.4140625, "sec": 1074.4}
+{"event": "saved", "step": 100, "path": "tinker://e235bfa2-efd4-5689-8ad4-53718ca4813c:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-canon-shuf-step100_kill-2026-12-18", "state_path": "tinker://e235bfa2-efd4-5689-8ad4-53718ca4813c:train:0/weights/split-tokens_individual_sub-e6_q36-canon-shuf-step100_kill-2026-12-18"}
+{"event": "dev", "step": 100, "res": {"random/user": {"n": 100, "acc": 0.275, "pos_acc": 0.33, "neg_acc": 0.22, "paired": 0.46}, "random/asst": {"n": 100, "acc": 0.43500000000000005, "pos_acc": 0.53, "neg_acc": 0.34, "paired": 0.5249999999999999}, "shift/user": {"n": 100, "acc": 0.305, "pos_acc": 0.32, "neg_acc": 0.29, "paired": 0.56}, "shift/asst": {"n": 100, "acc": 0.4, "pos_acc": 0.53, "neg_acc": 0.27, "paired": 0.515}, "likely/user": {"n": 100, "acc": 0.26, "pos_acc": 0.33, "neg_acc": 0.19, "paired": 0.44999999999999996}, "likely/asst": {"n": 100, "acc": 0.42500000000000004, "pos_acc": 0.53, "neg_acc": 0.32, "paired": 0.53}, "natural/user": {"n": 200, "acc": 0.29000000000000004, "pos_acc": 0.305, "neg_acc": 0.275, "paired": 0.5025}, "natural/asst": {"n": 200, "acc": 0.42500000000000004, "pos_acc": 0.535, "neg_acc": 0.315, "paired": 0.5075000000000001}}}
+{"event": "step", "step": 110, "loss": 0.6840984375000001, "acc": 0.40625, "sec": 1179.6}
+{"event": "step", "step": 120, "loss": 0.701790625, "acc": 0.21875, "sec": 1252.7}
+{"event": "step", "step": 130, "loss": 0.696265625, "acc": 0.3046875, "sec": 1330.0}
+{"event": "step", "step": 140, "loss": 0.6976679687499999, "acc": 0.1640625, "sec": 1397.7}
+{"event": "step", "step": 150, "loss": 0.6913460937500001, "acc": 0.265625, "sec": 1471.2}
+{"event": "step", "step": 160, "loss": 0.70331796875, "acc": 0.203125, "sec": 1548.6}
+{"event": "step", "step": 170, "loss": 0.7075093750000001, "acc": 0.328125, "sec": 1631.4}
+{"event": "step", "step": 180, "loss": 0.70477578125, "acc": 0.234375, "sec": 1706.6}
+{"event": "step", "step": 190, "loss": 0.7024742187499999, "acc": 0.421875, "sec": 1795.4}
+{"event": "step", "step": 200, "loss": 0.6870515625, "acc": 0.375, "sec": 1859.3}
+{"event": "saved", "step": 200, "path": "tinker://e235bfa2-efd4-5689-8ad4-53718ca4813c:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-canon-shuf-step200_kill-2026-12-18", "state_path": "tinker://e235bfa2-efd4-5689-8ad4-53718ca4813c:train:0/weights/split-tokens_individual_sub-e6_q36-canon-shuf-step200_kill-2026-12-18"}
+{"event": "dev", "step": 200, "res": {"random/user": {"n": 100, "acc": 0.34, "pos_acc": 0.34, "neg_acc": 0.34, "paired": 0.51}, "random/asst": {"n": 100, "acc": 0.375, "pos_acc": 0.31, "neg_acc": 0.44, "paired": 0.46}, "shift/user": {"n": 100, "acc": 0.33999999999999997, "pos_acc": 0.31, "neg_acc": 0.37, "paired": 0.525}, "shift/asst": {"n": 100, "acc": 0.33999999999999997, "pos_acc": 0.27, "neg_acc": 0.41, "paired": 0.45999999999999996}, "likely/user": {"n": 100, "acc": 0.345, "pos_acc": 0.34, "neg_acc": 0.35, "paired": 0.505}, "likely/asst": {"n": 100, "acc": 0.375, "pos_acc": 0.31, "neg_acc": 0.44, "paired": 0.485}, "natural/user": {"n": 200, "acc": 0.3325, "pos_acc": 0.32, "neg_acc": 0.345, "paired": 0.4975}, "natural/asst": {"n": 200, "acc": 0.405, "pos_acc": 0.37, "neg_acc": 0.44, "paired": 0.5675}}}
+{"event": "done", "paths": {"100": "tinker://e235bfa2-efd4-5689-8ad4-53718ca4813c:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-canon-shuf-step100_kill-2026-12-18", "200": "tinker://e235bfa2-efd4-5689-8ad4-53718ca4813c:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-canon-shuf-step200_kill-2026-12-18"}, "external": "tinker://e235bfa2-efd4-5689-8ad4-53718ca4813c:train:0/external_weights/split-tokens_individual_sub-e6_q36-canon-shuf_kill-2026-12-18", "sec": 1952.1}

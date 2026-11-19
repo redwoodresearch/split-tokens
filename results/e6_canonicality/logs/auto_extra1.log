@@ -1,0 +1,5 @@
+q36_canon_plusnat e2c:nat_div: n=3594 errors=0 acc=0.570 56s []
+q36_canon_plusnat natsame: n=3000 errors=0 acc=0.498 45s []
+q36_natonly natsame: n=3000 errors=0 acc=0.495 52s []
+q36_natonly e2c:nat_div: n=3594 errors=0 acc=0.529 56s []
+q36_canon_main@200 natsame: n=3000 errors=0 acc=0.497 49s []

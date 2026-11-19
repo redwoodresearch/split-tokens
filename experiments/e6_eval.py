@@ -122,7 +122,9 @@ async def main() -> None:
         elif name.startswith(("e2:", "e2c:", "e2cx:")):
             kind, e2set = name.split(":")
             qs = json.loads((DATA / f"e2_questions_{slug}.json").read_text())
-            dslug = MODELS[other].split("/")[-1] if kind == "e2cx" else slug  # e2cx: other model's conversations
+            dslug = (
+                MODELS[other].split("/")[-1] if kind == "e2cx" else slug
+            )  # e2cx: other model's conversations
             rows = read_jsonl(DATA / f"e2_eval_{dslug}_{e2set}.jsonl")
             rows = rows[: a.limit] if a.limit else rows
             q0 = next(iter(qs.values()))

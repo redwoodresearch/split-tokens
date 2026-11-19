@@ -8,26 +8,36 @@ import matplotlib.pyplot as plt
 import numpy as np
 from e6_common import boot_ci
 
-# which eval directories go into each panel (edit when better adapters exist)
+# which eval directories go into each panel; "lora" = the latest evaluated checkpoint of the list
 PANELS = {
     "Qwen3.6-35B-A3B": {
         "base": "base_q36",
-        "lora": "q36_canon_main",
-        "shuf": "q36_canon_shuf",
+        "lora": [
+            "q36_canon_main@800",
+            "q36_canon_main@400",
+            "q36_canon_main@200",
+            "q36_canon_main@100",
+        ],
+        "plus": "q36_canon_plusnat",
         "nat": ("natural/q36", "natural/q38"),
         "ml": "mlikely/q36",
-    },  # fmt: skip
+    },
     "Qwen3.8-27B": {
         "base": "base_q38",
-        "lora": "q38_canon_main",
-        "shuf": None,
+        "lora": [
+            "q38_canon_main@800",
+            "q38_canon_main@400",
+            "q38_canon_main@200",
+            "q38_canon_main@100",
+        ],
+        "plus": "q38_canon_plusnat",
         "nat": ("natural/q38", "natural/q36"),
         "ml": "mlikely/q38",
-    },  # fmt: skip
+    },
 }
 BASELINE = "synthetic (60k strings) | rank"
 KINDS = [("random", "random\nsplits"), ("shift", "boundary shift,\nsame count"), ("likely", "plausible cut\n(rule-made)"), ("mlikely", "model-likely\ncut"), ("natural", "NATURAL spans,\nown model"), ("naturalx", "NATURAL spans,\nother model")]  # fmt: skip
-SERIES = [("base", "untrained model", "#2a78d6", "o"), ("lora", "canonicality LoRA", "#eb6834", "s"), ("shuf", "LoRA, shuffled labels (control)", "#1baf7a", "D"), ("nn", "logistic regression on token + merge-table features", "#eda100", "^")]  # fmt: skip
+SERIES = [("base", "untrained model", "#2a78d6", "o"), ("lora", "LoRA trained on synthetic wrong cuts only", "#eb6834", "s"), ("plus", "LoRA trained on synthetic cuts + natural spans of other words (300 steps)", "#1baf7a", "D"), ("nn", "logistic regression on token and merge-table features (no model)", "#eda100", "^")]  # fmt: skip
 INK, MUTED, GRID, SURFACE = "#0b0b0b", "#898781", "#e1e0d9", "#fcfcfb"
 
 
@@ -40,10 +50,14 @@ def _acc(recs):
 
 
 def figure(data: dict, base: dict, path) -> None:
-    panels = {k: v for k, v in PANELS.items() if v["base"] in data or v["lora"] in data}
+    panels = {}
+    for k, v in PANELS.items():
+        lora = next((c for c in v["lora"] if data.get(c, {}).get("natural")), None)
+        if v["base"] in data or lora:
+            panels[k] = {**v, "lora": lora}
     if not panels:
         return
-    fig, axes = plt.subplots(1, len(panels), figsize=(7.2 * len(panels), 4.6), sharey=True, facecolor=SURFACE, squeeze=False)  # fmt: skip
+    fig, axes = plt.subplots(1, len(panels), figsize=(7.2 * len(panels), 5.0), sharey=True, facecolor=SURFACE, squeeze=False)  # fmt: skip
     for ax, (title, cfg) in zip(axes[0], panels.items()):
         ax.set_facecolor(SURFACE)
         ax.axhline(50, color=MUTED, lw=1, zorder=1)
@@ -69,7 +83,7 @@ def figure(data: dict, base: dict, path) -> None:
                 ax.scatter(xs, ys, s=64, color=color, marker=marker, edgecolor=SURFACE, linewidth=1.5, zorder=3, label=label)  # fmt: skip
                 if key == "lora":
                     for x, y in zip(xs, ys):
-                        ax.annotate(f"{y:.0f}", (x, y), xytext=(7, 3), textcoords="offset points", fontsize=9, color=INK)  # fmt: skip
+                        ax.annotate(f"{y:.0f}", (x, y), xytext=(-7, 4), textcoords="offset points", fontsize=9, color=INK, ha="right")  # fmt: skip
         ax.set_xticks(range(len(KINDS)), [t for _, t in KINDS], fontsize=8.5, color=INK)
         ax.set_xlim(-0.5, 5.5)
         ax.set_ylim(38, 106)
@@ -80,11 +94,21 @@ def figure(data: dict, base: dict, path) -> None:
         for s in ax.spines.values():
             s.set_visible(False)
         ax.axvline(3.5, color=GRID, lw=1)
-        ax.set_title(title, fontsize=11, color=INK, loc="left")
+        ax.set_title(
+            title
+            + (
+                f"   (LoRA: {cfg['lora'].split('@')[1]} steps x 512 sequences)"
+                if cfg["lora"] and "@" in cfg["lora"]
+                else ""
+            ),
+            fontsize=11,
+            color=INK,
+            loc="left",
+        )
     axes[0][0].set_ylabel("accuracy on held-out strings, % (95% CI)", fontsize=9.5, color="#52514e")
     h, lab = axes[0][0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="lower center", ncol=4, frameon=False, fontsize=9, labelcolor=INK, bbox_to_anchor=(0.5, -0.01))  # fmt: skip
-    fig.suptitle("Is this string tokenized the way the tokenizer would? Trained on synthetic wrong cuts, tested on held-out strings and natural spans", fontsize=11.5, color=INK, x=0.01, ha="left")  # fmt: skip
-    fig.tight_layout(rect=(0, 0.06, 1, 0.95))
+    fig.legend(h, lab, loc="lower center", ncol=2, frameon=False, fontsize=9, labelcolor=INK, bbox_to_anchor=(0.5, -0.01))  # fmt: skip
+    fig.suptitle("Is this string tokenized the way the tokenizer would? Accuracy on held-out strings, by kind of wrong cut", fontsize=11.5, color=INK, x=0.01, ha="left")  # fmt: skip
+    fig.tight_layout(rect=(0, 0.1, 1, 0.95))
     fig.savefig(path, dpi=170, facecolor=SURFACE)
     plt.close(fig)

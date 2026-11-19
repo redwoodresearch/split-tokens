@@ -1,0 +1,26 @@
+{"event": "start", "args": {"name": "q36_e2_from_canon100", "model": "q36", "task": "e2", "negs": "random,shift,likely", "n": 0, "e2_set": "nat", "p_fill": 0.25, "placements": "user,asst", "seed": 0, "lr": 0.0002, "rank": 32, "batch": 64, "steps": 150, "save_at": "50,100", "shuffle_labels": false, "const_lr": false, "init_from": "q36_canon_main@100", "n_dev": 100, "desc": ""}, "n_rows": 3055, "dataset": "data/e2_train_Qwen3.6-35B-A3B_nat.jsonl", "save_at": [50, 100, 150]}
+{"event": "step", "step": 1, "loss": 1.07171953125, "acc": 0.484375, "sec": 5.0}
+{"event": "step", "step": 2, "loss": 0.78745078125, "acc": 0.453125, "sec": 8.4}
+{"event": "step", "step": 3, "loss": 0.70236171875, "acc": 0.328125, "sec": 11.9}
+{"event": "step", "step": 10, "loss": 0.6972671874999999, "acc": 0.359375, "sec": 49.3}
+{"event": "step", "step": 20, "loss": 0.69743359375, "acc": 0.1484375, "sec": 113.0}
+{"event": "step", "step": 30, "loss": 0.6940031249999999, "acc": 0.2890625, "sec": 160.7}
+{"event": "step", "step": 40, "loss": 0.69613359375, "acc": 0.2109375, "sec": 214.9}
+{"event": "step", "step": 50, "loss": 0.69718515625, "acc": 0.0703125, "sec": 271.2}
+{"event": "saved", "step": 50, "path": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-from-canon100-step50_kill-2026-12-18", "state_path": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/weights/split-tokens_individual_sub-e6_q36-e2-from-canon100-step50_kill-2026-12-18"}
+{"event": "dev", "step": 50, "res": {"nat_val": {"n": 200, "acc": 0.50125, "pos_acc": 0.475, "neg_acc": 0.5275, "paired": 0.5025000000000001, "ties": 0.4925}, "nat_ident": {"n": 200, "acc": 0.5, "pos_acc": 0.475, "neg_acc": 0.525, "paired": 0.5, "ties": 0.41}}}
+{"event": "step", "step": 60, "loss": 0.69479765625, "acc": 0.3984375, "sec": 335.5}
+{"event": "step", "step": 70, "loss": 0.6944890625, "acc": 0.3671875, "sec": 382.3}
+{"event": "step", "step": 80, "loss": 0.8522921875, "acc": 0.453125, "sec": 432.8}
+{"event": "step", "step": 90, "loss": 0.69351484375, "acc": 0.34375, "sec": 481.5}
+{"event": "step", "step": 100, "loss": 0.6938765625000001, "acc": 0.2890625, "sec": 533.5}
+{"event": "saved", "step": 100, "path": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-from-canon100-step100_kill-2026-12-18", "state_path": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/weights/split-tokens_individual_sub-e6_q36-e2-from-canon100-step100_kill-2026-12-18"}
+{"event": "dev", "step": 100, "res": {"nat_val": {"n": 200, "acc": 0.4975, "pos_acc": 0.38, "neg_acc": 0.615, "paired": 0.4625, "ties": 0.395}, "nat_ident": {"n": 200, "acc": 0.5, "pos_acc": 0.3875, "neg_acc": 0.6125, "paired": 0.5, "ties": 0.375}}}
+{"event": "step", "step": 110, "loss": 0.6933125, "acc": 0.265625, "sec": 603.9}
+{"event": "step", "step": 120, "loss": 0.6925695312499999, "acc": 0.3671875, "sec": 649.7}
+{"event": "step", "step": 130, "loss": 0.6945992187500001, "acc": 0.140625, "sec": 724.2}
+{"event": "step", "step": 140, "loss": 0.6939265625, "acc": 0.2109375, "sec": 768.1}
+{"event": "step", "step": 150, "loss": 0.69101328125, "acc": 0.25, "sec": 835.6}
+{"event": "saved", "step": 150, "path": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-from-canon100-step150_kill-2026-12-18", "state_path": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/weights/split-tokens_individual_sub-e6_q36-e2-from-canon100-step150_kill-2026-12-18"}
+{"event": "dev", "step": 150, "res": {"nat_val": {"n": 200, "acc": 0.50625, "pos_acc": 0.435, "neg_acc": 0.5775, "paired": 0.52, "ties": 0.5725}, "nat_ident": {"n": 200, "acc": 0.5, "pos_acc": 0.4625, "neg_acc": 0.5375, "paired": 0.5, "ties": 0.605}}}
+{"event": "done", "paths": {"50": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-from-canon100-step50_kill-2026-12-18", "100": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-from-canon100-step100_kill-2026-12-18", "150": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-from-canon100-step150_kill-2026-12-18"}, "external": "tinker://fd5298e6-eed0-55c4-83ea-0ebeafeac1d0:train:0/external_weights/split-tokens_individual_sub-e6_q36-e2-from-canon100_kill-2026-12-18", "sec": 896.7}

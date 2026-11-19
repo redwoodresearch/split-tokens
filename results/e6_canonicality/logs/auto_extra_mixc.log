@@ -1,0 +1,8 @@
+sh: line 1: 39116 Terminated: 15          experiments/e6_autoeval.sh q36 q36_mixc_from_canon200 "e2c:syn_shift_n1,e2c:syn_split_n1,e2c:syn_likely,e2c:placebo_shift_n2,e2cx:nat_div,natx,syn,natsame,mlikely,dist"
+q36_mixc_from_canon200 e2c:syn_shift_n1: n=1158 errors=0 acc=0.823 24s []
+q36_mixc_from_canon200 e2c:syn_split_n1: n=1200 errors=0 acc=0.840 18s []
+q36_mixc_from_canon200 e2c:syn_likely: n=1200 errors=0 acc=0.767 20s []
+q36_mixc_from_canon200 e2c:placebo_shift_n2: n=1152 errors=0 acc=0.704 19s []
+q36_mixc_from_canon200 e2cx:nat_div: n=3216 errors=0 acc=0.649 119s []
+q36_mixc_from_canon200 natx: n=2739 errors=0 acc=0.662 126s []
+q36_mixc_from_canon200 e2c:nat_ident: n=1500 errors=0 acc=0.497 31s []

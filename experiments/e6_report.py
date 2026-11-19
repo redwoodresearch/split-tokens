@@ -6,6 +6,7 @@ lives in results/e6_canonicality/HEADER.md.
 """
 
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -120,6 +121,8 @@ def main() -> None:
     cks = sorted(p.name for p in EVAL.iterdir() if p.is_dir()) if EVAL.exists() else []
     base = json.loads((RES / "baseline.json").read_text()) if (RES / "baseline.json").exists() else {}  # fmt: skip
     data = {ck: load(ck) for ck in cks}
+    # the long breakdown tables are restricted to these detectors (everything is in the headline tables)
+    key_cks = [ck for ck in cks if re.match(r"base_|q3\d_canon_main@|q3\d_canon_plusnat$|q3\d_natonly$|q3\d_mixc_from_canon(200|800)$", ck)]  # fmt: skip
 
     # ---- 1. headline: accuracy by negative kind
     for metric, title in (("acc", "accuracy on single sequences (both sides, 50 = chance)"), ("paired", "within-pair accuracy (canonical side scored higher than its non-canonical twin)")):  # fmt: skip
@@ -134,15 +137,13 @@ def main() -> None:
             for k, _ in KINDS:
                 b = base.get(f"{key} | {cols[k]}")
                 cs.append(f"{100 * b[metric][0]:.1f} [{100 * b[metric][1]:.1f}, {100 * b[metric][2]:.1f}]" if b else "-")  # fmt: skip
-            md.append(
-                f"| non-neural: {key.replace(' | ', ', features: ')} | " + " | ".join(cs) + " |"
-            )
+            md.append(f"| non-neural, {base_name(key)} | " + " | ".join(cs) + " |")
         md.append("")
     md += ["Non-neural rows: natural columns are Qwen3.6's spans (own) and Qwen3.8's spans (other); the model-likely column uses Qwen3.6's cuts.", ""]  # fmt: skip
 
     # ---- 2. placement, wording, side
     md += ["### Canonicality by placement, wording and side", "", "`canonical side` = share of canonical sequences called canonical; `non-canonical side` = share of non-canonical ones called non-canonical.", "", "| detector | negative kind | user turn | assistant turn | training wordings | held-out wordings | canonical side | non-canonical side |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
-    for ck in cks:
+    for ck in key_cks:
         for k, t in KINDS:
             rs = data[ck].get(k, [])
             if rs:
@@ -156,13 +157,13 @@ def main() -> None:
         same = read_jsonl(p) if p.exists() else []
         syn, nat = data[ck].get("likely", []), data[ck].get("natural", [])
         if syn or nat:
-            rate = lambda rs, key: f"{100 * np.mean([r[key] > 0 for r in rs]):.1f}" if rs else "-"  # noqa: E731
+            rate = lambda rs, key: f"{100 * np.mean([r[key] > 0 for r in rs]):.1f}" if rs else "-"
             md.append(f"| `{ck}` | {rate(syn, 'm_canon')} | {rate(syn, 'm_alt')} | {rate(nat, 'm_canon')} | {rate(nat, 'm_alt')} | {rate(same, 'm_canon')} |")  # fmt: skip
     md.append("")
 
     # ---- 3. string type
     md += ["### Canonicality by string type (synthetic held-out strings)", "", "| detector | negative kind | made-up letter strings | rare real words | ordinary words | code identifiers |", "|---|---|---|---|---|---|"]  # fmt: skip
-    for ck in cks:
+    for ck in key_cks:
         for k, t in KINDS[:4]:
             rs = data[ck].get(k, [])
             if rs:
@@ -211,7 +212,7 @@ def main() -> None:
     if ll:
         bins = ((5, 1e9), (2, 5), (0, 2), (-1e9, 0))
         md += ["### Natural spans by how much the UNTRAINED model prefers the native cut", "", "Log-likelihood of the native cut minus the canonical cut in the original conversation, under the detector's own untrained base model (E2's self-likelihood files, `results/e2_detector/selfll/`; one number per conversation). A detector that only sharpens what the model already believes about segmentation fails where this is large. `own` = spans this model sampled, `other` = spans the other model sampled.", "", "| detector | spans | metric | native preferred by > 5 nats | 2 to 5 | 0 to 2 | canonical preferred (< 0) |", "|---|---|---|---|---|---|---|"]  # fmt: skip
-        for ck in cks:
+        for ck in key_cks:
             m = "q38" if "q38" in ck else "q36"
             for kind, lab in (("natural", "own"), ("naturalx", "other")):
                 rs = [r for r in data[ck].get(kind, []) if (m, r.get("conv_id")) in ll]
@@ -228,7 +229,7 @@ def main() -> None:
     if pref:
         bins = ((0, 1e9), (-2, 0), (-5, -2), (-1e9, -5))
         md += ["### Model-likely cuts by how much the UNTRAINED model prefers the wrong cut", "", "Held-out synthetic strings; log-probability of the best non-canonical cut minus the canonical cut when the string is the model's own reply.", "", "| detector | metric | wrong cut preferred (> 0) | -2 to 0 | -5 to -2 | canonical preferred by > 5 nats |", "|---|---|---|---|---|---|"]  # fmt: skip
-        for ck in cks:
+        for ck in key_cks:
             m = "q38" if "q38" in ck else "q36"
             rs = [r for r in data[ck].get("mlikely", []) if (m, r["id"]) in pref]
             for metric in ("acc", "paired") if rs else ():
@@ -238,9 +239,13 @@ def main() -> None:
     # ---- 5. what is learnable: merge rank, token rarity, distance
     edges = [(-1, 0), (0, 1000), (1000, 10000), (10000, 50000), (50000, 150000), (150000, 10**9)]
     labels = ["no merge crosses (-1)", "0-1k (earliest, most frequent pairs)", "1k-10k", "10k-50k", "50k-150k", "150k+ (latest, rarest)"]  # fmt: skip
-    for ck in cks:
+    detail = []  # the detailed breakdowns are shown for the main detectors only
+    for m in ("q36", "q38"):
+        mains = sorted((c for c in cks if c.startswith(f"{m}_canon_main@")), key=lambda c: int(c.split("@")[1]))  # fmt: skip
+        detail += mains[-1:] + [c for c in (f"{m}_canon_plusnat", f"{m}_mixc_from_canon200") if c in cks]  # fmt: skip
+    for ck in detail:
         pooled = [r for k in ("shift", "likely", "mlikely") for r in data[ck].get(k, [])]
-        if not pooled or ck.startswith("base"):
+        if not pooled:
             continue
         md += [f"### `{ck}`: accuracy by the priority of the merge rule the wrong cut violates", "", "For a non-canonical cut, the tokenizer's first merge that joins symbols across one of its boundaries; its index in the merge table (small = frequent pair).", "", "| merge index | synthetic (shift + plausible + model-likely): non-canonical side | within-pair | natural spans: non-canonical side | within-pair |", "|---|---|---|---|---|"]  # fmt: skip
         a = bucket_table(pooled, "cross_rank", edges, labels)
@@ -251,10 +256,13 @@ def main() -> None:
         a = bucket_table(pooled, "max_id_alt", ed2, ["id < 2k", "2k-20k", "20k-100k", "100k+"])
         b = bucket_table(data[ck].get("natural", []), "max_id_alt", ed2, ["", "", "", ""])
         md += [x + y.split("|", 2)[2] for x, y in zip(a, b)] + [""]
+
+    md += ["### Distance between the string and the question", "", "Unrelated text (user placement) or unrelated question/answer turns (assistant placement) between the string and the question; training used 0 to 4 units. 300 synthetic pairs (shift and plausible cuts of made-up and rare words) and 300 natural spans; single accuracy.", ""]  # fmt: skip
+    for ck in cks:
         p = EVAL / ck / "dist.jsonl.gz"
         if p.exists():
             rs = read_jsonl(p)
-            md += [f"`{ck}`: accuracy by filler between the string and the question (training used 0-4 units)", "", "| filler units (median tokens from string to answer) | user turn, synthetic | user turn, natural | assistant turn, synthetic | assistant turn, natural |", "|---|---|---|---|---|"]  # fmt: skip
+            md += [f"`{ck}`", "", "| filler units (median tokens from string to answer: user / assistant placement) | user turn, synthetic | user turn, natural | assistant turn, synthetic | assistant turn, natural |", "|---|---|---|---|---|"]  # fmt: skip
             for nf in (0, 1, 2, 4, 8):
                 sub = [r for r in rs if r["n_fill"] == nf]
                 dist = {pl: int(np.median([r["dist_tokens"] for r in sub if r["placement"] == pl])) for pl in ("user", "asst")}  # fmt: skip
@@ -263,7 +271,9 @@ def main() -> None:
 
     # ---- 6. learning curves from the training logs (dev sets)
     runs = (
-        sorted({p.name.split(".jsonl")[0] for p in (RES / "train").glob("*.jsonl*")}) if (RES / "train").exists() else []
+        sorted({p.name.split(".jsonl")[0] for p in (RES / "train").glob("*.jsonl*")})
+        if (RES / "train").exists()
+        else []
     )
     md += ["### Learning curves (dev sets, scored at every saved step)", "", "Canonicality runs: accuracy on 100 held-out synthetic strings per kind and 200 natural dev spans (from E2 TRAIN conversations, never trained on unless stated), mean of user and assistant placement. `train acc` = share of training examples in the last 20 steps with P(correct answer) > 0.5.", "", "| run | step | sequences seen | train loss | train acc | random | shift | plausible | natural (dev) | natural, within-pair |", "|---|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
     for run in runs:
@@ -273,7 +283,7 @@ def main() -> None:
         bsz = len(steps[0].get("lps", [])) or 2 * read_args(run).get("batch", 0)
         for d in devs:
             last = [s for s in steps if d["step"] - 20 < s["step"] <= d["step"]]
-            g = lambda k, f="acc": (
+            g = lambda k, f="acc", d=d: (
                 100
                 * np.mean(
                     [d["res"][f"{k}/{pl}"][f] for pl in ("user", "asst") if f"{k}/{pl}" in d["res"]]
@@ -306,7 +316,7 @@ def main() -> None:
             pi = EVAL / ck / f"{kind}_nat_ident.jsonl.gz"
             ident = read_jsonl(pi) if pi.exists() else []
             strata = [e2_cell([r for r in rs if lo <= r["meta"]["token_count_diff"] <= hi]) for lo, hi in ((1, 999), (0, 0), (-999, -1))]  # fmt: skip
-            flag = lambda xs: f"{100 * np.mean(half(xs)):.1f}" if len(xs) else "-"  # noqa: E731
+            flag = lambda xs: f"{100 * np.mean(half(xs)):.1f}" if len(xs) else "-"
             md.append(f"| `{ck}` | {label} | {e2_cell(rs)} | {e2_paired(rs)} | " + " | ".join(strata) + f" | {e2_cell(ident)} | {flag([r['s_pos'] for r in rs])} | {flag([r['s_neg'] for r in rs])} | {flag([r['s_pos'] for r in ident])} |")  # fmt: skip
     md.append("")
 
@@ -314,7 +324,9 @@ def main() -> None:
     names = {"e2c_nat_div": "natural divergent (own)", "e2cx_nat_div": "natural divergent, OTHER model's conversations", "e2c_syn_split_n1": "synthetic: 1 split in a reply", "e2c_syn_shift_n1": "synthetic: 1 boundary shift", "e2c_syn_likely": "synthetic: model-likely re-cut", "e2c_placebo_shift_n2": "placebo: 2 shifts in USER turns"}  # fmt: skip
     rows7 = []
     for ck in cks:
-        if (EVAL / ck / "e2c_syn_shift_n1.jsonl.gz").exists() or (EVAL / ck / "e2cx_nat_div.jsonl.gz").exists():
+        if (EVAL / ck / "e2c_syn_shift_n1.jsonl.gz").exists() or (
+            EVAL / ck / "e2cx_nat_div.jsonl.gz"
+        ).exists():
             cs = []
             for f in names:
                 p = EVAL / ck / f"{f}.jsonl.gz"
@@ -332,18 +344,40 @@ def main() -> None:
     if seen_rows:
         md += ["Natural divergent test conversations, canonicality wording, by task family of the divergent turn (held-out families = rot13, portmanteau and a third of the ordinary families never appear in E2's training conversations) and by tokens between the last divergent token and the end of the conversation:", "", "| detector | families seen in E2 training conversations | held-out families | distance 0-15 | 16-63 | 64-127 | 128+ |", "|---|---|---|---|---|---|---|"] + seen_rows + [""]  # fmt: skip
 
+    # ---- 7c. conversation-level detectors by the untrained model's preference
+    if ll:
+        bins = ((5, 1e9), (2, 5), (0, 2), (-1e9, 0))
+        rows7c = []
+        for ck in cks:
+            p = EVAL / ck / "e2c_nat_div.jsonl.gz"
+            if not p.exists() or not any(k in ck for k in ("mixc_from_canon200", "mix_from_canon200", "keepopt", "scratch350", "main@")):  # fmt: skip
+                continue
+            m = "q38" if "q38" in ck else "q36"
+            rs = [r for r in read_jsonl(p) if (m, r["id"]) in ll]
+            rows7c.append(f"| `{ck}` | " + " | ".join(f"{e2_cell([r for r in rs if lo <= ll[m, r['id']] < hi])} / {e2_paired([r for r in rs if lo <= ll[m, r['id']] < hi])}" for lo, hi in bins) + " |")  # fmt: skip
+        md += ["### Whole test conversations (canonicality wording) by how much the untrained model prefers its native cut", "", "Same split as for the isolated natural spans. Cell: single accuracy [CI] (n) / within-pair.", "", "| detector | native preferred by > 5 nats | 2 to 5 | 0 to 2 | canonical preferred (< 0) |", "|---|---|---|---|---|"] + rows7c + [""]  # fmt: skip
+
     # ---- 8. memorisation
     md += ["### Memorisation runs (training-set accuracy over steps)", "", "| run | steps 1-20 | 41-60 | 91-110 | 191-210 | 291-310 | last 20 | final loss |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
     for run in runs:
         if "mem" not in run:
             continue
         steps, _ = train_log(run)
-        acc = lambda lo, hi: (
+        acc = lambda lo, hi, steps=steps: (
             f"{100 * np.mean([s['acc'] for s in steps if lo <= s['step'] <= hi]):.1f}"
             if any(lo <= s["step"] <= hi for s in steps)
             else "-"
         )
         md.append(f"| `{run}` ({len(steps)} steps so far) | {acc(1, 20)} | {acc(41, 60)} | {acc(91, 110)} | {acc(191, 210)} | {acc(291, 310)} | {100 * np.mean([s['acc'] for s in steps[-20:]]):.1f} | {np.mean([s['loss'] for s in steps[-20:]]):.4f} |")  # fmt: skip
+    md.append("")
+
+    # ---- 9. checkpoints
+    runs_ck = [r for r in json.loads((ROOT / "checkpoints.json").read_text()) if r.get("experiment") == "e6_canonicality"]  # fmt: skip
+    md += ["### Checkpoints (final step of every run and every saved step of the two main runs; intermediate steps of the others are in `checkpoints.json`; Tinker, 30-day expiry)", "", "| name | base | what | sampler path |", "|---|---|---|---|"]  # fmt: skip
+    for r in runs_ck:
+        if "@" in r["name"] and "_canon_main@" not in r["name"]:
+            continue  # intermediate steps of the other runs: see checkpoints.json
+        md.append(f"| `{r['name']}` | {r['base_model'].split('/')[-1]} | {r['description']} | `{r['tinker_path']}` |")  # fmt: skip
     md.append("")
 
     header = (RES / "HEADER.md").read_text() if (RES / "HEADER.md").exists() else "# E6: can a model be taught which segmentation is canonical?\n"  # fmt: skip

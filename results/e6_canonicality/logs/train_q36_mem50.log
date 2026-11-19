@@ -1,0 +1,17 @@
+{"event": "start", "args": {"name": "q36_mem50", "model": "q36", "task": "canon", "negs": "natural", "n": 50, "e2_set": "nat", "p_fill": 0.0, "placements": "user,asst", "seed": 0, "lr": 0.0005, "rank": 32, "batch": 50, "steps": 400, "save_at": "100,200", "shuffle_labels": false, "const_lr": true, "init_from": "", "n_dev": 100, "desc": ""}, "n_rows": 50, "dataset": "data/e6_pool_train.jsonl.gz + data/e6_nat_q36_train.jsonl.gz", "save_at": [100, 200, 400]}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"event": "step", "step": 1, "loss": 0.7973260000000001, "acc": 0.48, "sec": 28.8}
+{"event": "step", "step": 2, "loss": 1.1663350000000001, "acc": 0.49, "sec": 46.3}
+{"event": "step", "step": 3, "loss": 0.729113, "acc": 0.45, "sec": 52.9}
+{"event": "step", "step": 10, "loss": 0.7028779999999999, "acc": 0.37, "sec": 192.5}
+{"event": "step", "step": 20, "loss": 0.49850900000000004, "acc": 0.65, "sec": 302.9}
+{"event": "step", "step": 30, "loss": 0.021758000000000003, "acc": 0.99, "sec": 398.5}
+{"event": "step", "step": 40, "loss": 0.042817, "acc": 0.99, "sec": 496.8}
+{"event": "step", "step": 50, "loss": 0.07068300000000001, "acc": 0.97, "sec": 600.9}
+{"event": "step", "step": 60, "loss": 0.001196, "acc": 1.0, "sec": 732.2}
+{"event": "step", "step": 70, "loss": 4e-06, "acc": 1.0, "sec": 806.8}
+{"event": "step", "step": 80, "loss": 0.005860999999999998, "acc": 1.0, "sec": 888.3}
+{"event": "step", "step": 90, "loss": 4.400000000000001e-05, "acc": 1.0, "sec": 973.3}
+{"event": "step", "step": 100, "loss": -0.0, "acc": 1.0, "sec": 1049.2}
+{"event": "saved", "step": 100, "path": "tinker://127f87a4-494a-553d-9919-6349250b4272:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-mem50-step100_kill-2026-12-18", "state_path": "tinker://127f87a4-494a-553d-9919-6349250b4272:train:0/weights/split-tokens_individual_sub-e6_q36-mem50-step100_kill-2026-12-18"}
+{"event": "dev", "step": 100, "res": {"random/user": {"n": 100, "acc": 0.535, "pos_acc": 0.63, "neg_acc": 0.44, "paired": 0.65}, "random/asst": {"n": 100, "acc": 0.5349999999999999, "pos_acc": 0.49, "neg_acc": 0.58, "paired": 0.63}, "shift/user": {"n": 100, "acc": 0.48, "pos_acc": 0.58, "neg_acc": 0.38, "paired": 0.56}, "shift/asst": {"n": 100, "acc": 0.515, "pos_acc": 0.45, "neg_acc": 0.58, "paired": 0.52}, "likely/user": {"n": 100, "acc": 0.48, "pos_acc": 0.63, "neg_acc": 0.33, "paired": 0.61}, "likely/asst": {"n": 100, "acc": 0.515, "pos_acc": 0.49, "neg_acc": 0.54, "paired": 0.56}, "natural/user": {"n": 200, "acc": 0.53, "pos_acc": 0.74, "neg_acc": 0.32, "paired": 0.585}, "natural/asst": {"n": 200, "acc": 0.505, "pos_acc": 0.65, "neg_acc": 0.36, "paired": 0.535}}}

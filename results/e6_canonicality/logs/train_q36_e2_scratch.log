@@ -1,0 +1,26 @@
+{"event": "start", "args": {"name": "q36_e2_scratch", "model": "q36", "task": "e2", "negs": "random,shift,likely", "n": 0, "e2_set": "nat", "p_fill": 0.25, "placements": "user,asst", "seed": 0, "lr": 0.0002, "rank": 32, "batch": 64, "steps": 150, "save_at": "50,100", "shuffle_labels": false, "const_lr": false, "init_from": "", "n_dev": 100, "desc": ""}, "n_rows": 3055, "dataset": "data/e2_train_Qwen3.6-35B-A3B_nat.jsonl", "save_at": [50, 100, 150]}
+{"event": "step", "step": 1, "loss": 1.2111, "acc": 0.484375, "sec": 32.0}
+{"event": "step", "step": 2, "loss": 0.8154546874999999, "acc": 0.4921875, "sec": 40.7}
+{"event": "step", "step": 3, "loss": 0.7280953125, "acc": 0.40625, "sec": 46.7}
+{"event": "step", "step": 10, "loss": 0.6984015625, "acc": 0.4140625, "sec": 121.7}
+{"event": "step", "step": 20, "loss": 0.69231875, "acc": 0.171875, "sec": 210.3}
+{"event": "step", "step": 30, "loss": 0.69606015625, "acc": 0.1796875, "sec": 312.8}
+{"event": "step", "step": 40, "loss": 0.69552109375, "acc": 0.1015625, "sec": 427.9}
+{"event": "step", "step": 50, "loss": 0.6941460937499999, "acc": 0.171875, "sec": 519.2}
+{"event": "saved", "step": 50, "path": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-scratch-step50_kill-2026-12-18", "state_path": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/weights/split-tokens_individual_sub-e6_q36-e2-scratch-step50_kill-2026-12-18"}
+{"event": "dev", "step": 50, "res": {"nat_val": {"n": 200, "acc": 0.085, "pos_acc": 0.1, "neg_acc": 0.07, "paired": 0.46749999999999997}, "nat_ident": {"n": 200, "acc": 0.13, "pos_acc": 0.145, "neg_acc": 0.115, "paired": 0.5}}}
+{"event": "step", "step": 60, "loss": 0.6935453125, "acc": 0.296875, "sec": 667.9}
+{"event": "step", "step": 70, "loss": 0.69673828125, "acc": 0.2890625, "sec": 745.5}
+{"event": "step", "step": 80, "loss": 0.6922117187500001, "acc": 0.390625, "sec": 822.8}
+{"event": "step", "step": 90, "loss": 0.69334765625, "acc": 0.3203125, "sec": 897.6}
+{"event": "step", "step": 100, "loss": 0.69406875, "acc": 0.3203125, "sec": 977.3}
+{"event": "saved", "step": 100, "path": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-scratch-step100_kill-2026-12-18", "state_path": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/weights/split-tokens_individual_sub-e6_q36-e2-scratch-step100_kill-2026-12-18"}
+{"event": "dev", "step": 100, "res": {"nat_val": {"n": 200, "acc": 0.22499999999999998, "pos_acc": 0.305, "neg_acc": 0.145, "paired": 0.525}, "nat_ident": {"n": 200, "acc": 0.27, "pos_acc": 0.34, "neg_acc": 0.2, "paired": 0.5}}}
+{"event": "step", "step": 110, "loss": 0.6946210937499999, "acc": 0.2578125, "sec": 1078.9}
+{"event": "step", "step": 120, "loss": 0.69457109375, "acc": 0.4296875, "sec": 1151.6}
+{"event": "step", "step": 130, "loss": 0.6911554687499999, "acc": 0.3984375, "sec": 1235.7}
+{"event": "step", "step": 140, "loss": 0.69271640625, "acc": 0.28125, "sec": 1310.0}
+{"event": "step", "step": 150, "loss": 0.6965445312499999, "acc": 0.28125, "sec": 1387.7}
+{"event": "saved", "step": 150, "path": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-scratch-step150_kill-2026-12-18", "state_path": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/weights/split-tokens_individual_sub-e6_q36-e2-scratch-step150_kill-2026-12-18"}
+{"event": "dev", "step": 150, "res": {"nat_val": {"n": 200, "acc": 0.355, "pos_acc": 0.33, "neg_acc": 0.38, "paired": 0.5575}, "nat_ident": {"n": 200, "acc": 0.345, "pos_acc": 0.305, "neg_acc": 0.385, "paired": 0.5}}}
+{"event": "done", "paths": {"50": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-scratch-step50_kill-2026-12-18", "100": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-scratch-step100_kill-2026-12-18", "150": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2-scratch-step150_kill-2026-12-18"}, "external": "tinker://81bfbada-ea78-54d7-af19-3fd133cfdfa0:train:0/external_weights/split-tokens_individual_sub-e6_q36-e2-scratch_kill-2026-12-18", "sec": 1441.3}

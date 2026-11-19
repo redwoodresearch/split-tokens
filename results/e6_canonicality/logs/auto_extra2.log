@@ -1,0 +1,5 @@
+q36_canon_plusnat dist: n=6000 errors=0 acc=0.809 98s []
+q36_canon_main@400 dist: n=6000 errors=0 acc=0.800 560s []
+q36_canon_main@400 natsame: n=3000 errors=0 acc=0.498 154s []
+q36_mix_from_canon200 e2:nat_ident: n=1500 errors=0 acc=0.482 41s []
+_canon200 e2:nat_ident: n=1500 errors=0 acc=0.482 114s []

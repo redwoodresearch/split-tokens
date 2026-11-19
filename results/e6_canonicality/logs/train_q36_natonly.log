@@ -1,0 +1,44 @@
+{"event": "start", "args": {"name": "q36_natonly", "model": "q36", "task": "canon", "negs": "natural", "n": 0, "e2_set": "nat", "p_fill": 0.25, "placements": "user,asst", "seed": 0, "lr": 0.0005, "rank": 32, "batch": 128, "steps": 300, "save_at": "50,100,200", "shuffle_labels": false, "const_lr": false, "init_from": "", "n_dev": 100, "desc": ""}, "n_rows": 2060, "dataset": "data/e6_pool_train.jsonl.gz + data/e6_nat_q36_train.jsonl.gz", "save_at": [50, 100, 200, 300]}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"event": "step", "step": 1, "loss": 0.826805078125, "acc": 0.44140625, "sec": 42.2}
+{"event": "step", "step": 2, "loss": 1.170511328125, "acc": 0.5, "sec": 48.7}
+{"event": "step", "step": 3, "loss": 0.85448515625, "acc": 0.5, "sec": 58.9}
+{"event": "step", "step": 10, "loss": 0.6961664062499999, "acc": 0.4140625, "sec": 126.4}
+{"event": "step", "step": 20, "loss": 0.6925937499999999, "acc": 0.2109375, "sec": 219.3}
+{"event": "step", "step": 30, "loss": 0.6970832031249999, "acc": 0.1015625, "sec": 341.3}
+{"event": "step", "step": 40, "loss": 0.69759765625, "acc": 0.44140625, "sec": 436.7}
+{"event": "step", "step": 50, "loss": 0.695675390625, "acc": 0.34765625, "sec": 557.8}
+{"event": "saved", "step": 50, "path": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-natonly-step50_kill-2026-12-18", "state_path": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/weights/split-tokens_individual_sub-e6_q36-natonly-step50_kill-2026-12-18"}
+{"event": "dev", "step": 50, "res": {"random/user": {"n": 100, "acc": 0.195, "pos_acc": 0.17, "neg_acc": 0.22, "paired": 0.51}, "random/asst": {"n": 100, "acc": 0.22499999999999998, "pos_acc": 0.16, "neg_acc": 0.29, "paired": 0.565}, "shift/user": {"n": 100, "acc": 0.21000000000000002, "pos_acc": 0.16, "neg_acc": 0.26, "paired": 0.515}, "shift/asst": {"n": 100, "acc": 0.215, "pos_acc": 0.14, "neg_acc": 0.29, "paired": 0.5}, "likely/user": {"n": 100, "acc": 0.195, "pos_acc": 0.17, "neg_acc": 0.22, "paired": 0.515}, "likely/asst": {"n": 100, "acc": 0.2, "pos_acc": 0.16, "neg_acc": 0.24, "paired": 0.51}, "natural/user": {"n": 200, "acc": 0.20500000000000002, "pos_acc": 0.165, "neg_acc": 0.245, "paired": 0.5275}, "natural/asst": {"n": 200, "acc": 0.255, "pos_acc": 0.2, "neg_acc": 0.31, "paired": 0.515}}}
+{"event": "step", "step": 60, "loss": 0.6862753906250001, "acc": 0.45703125, "sec": 665.4}
+{"event": "step", "step": 70, "loss": 0.6942230468749999, "acc": 0.3828125, "sec": 744.7}
+{"event": "step", "step": 80, "loss": 0.6951937499999999, "acc": 0.28125, "sec": 825.0}
+{"event": "step", "step": 90, "loss": 0.675567578125, "acc": 0.46875, "sec": 904.0}
+{"event": "step", "step": 100, "loss": 0.596876953125, "acc": 0.71484375, "sec": 973.4}
+{"event": "saved", "step": 100, "path": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-natonly-step100_kill-2026-12-18", "state_path": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/weights/split-tokens_individual_sub-e6_q36-natonly-step100_kill-2026-12-18"}
+{"event": "dev", "step": 100, "res": {"random/user": {"n": 100, "acc": 0.595, "pos_acc": 0.64, "neg_acc": 0.55, "paired": 0.7}, "random/asst": {"n": 100, "acc": 0.5549999999999999, "pos_acc": 0.63, "neg_acc": 0.48, "paired": 0.72}, "shift/user": {"n": 100, "acc": 0.5, "pos_acc": 0.62, "neg_acc": 0.38, "paired": 0.52}, "shift/asst": {"n": 100, "acc": 0.465, "pos_acc": 0.65, "neg_acc": 0.28, "paired": 0.52}, "likely/user": {"n": 100, "acc": 0.505, "pos_acc": 0.64, "neg_acc": 0.37, "paired": 0.64}, "likely/asst": {"n": 100, "acc": 0.49, "pos_acc": 0.63, "neg_acc": 0.35, "paired": 0.54}, "natural/user": {"n": 200, "acc": 0.6025, "pos_acc": 0.665, "neg_acc": 0.54, "paired": 0.65}, "natural/asst": {"n": 200, "acc": 0.62, "pos_acc": 0.75, "neg_acc": 0.49, "paired": 0.705}}}
+{"event": "step", "step": 110, "loss": 0.54963671875, "acc": 0.73828125, "sec": 1066.7}
+{"event": "step", "step": 120, "loss": 0.3599703125, "acc": 0.859375, "sec": 1146.2}
+{"event": "step", "step": 130, "loss": 0.10328398437499998, "acc": 0.9609375, "sec": 1224.9}
+{"event": "step", "step": 140, "loss": 0.085888671875, "acc": 0.97265625, "sec": 1294.7}
+{"event": "step", "step": 150, "loss": 0.11089765625, "acc": 0.9609375, "sec": 1407.5}
+{"event": "step", "step": 160, "loss": 0.06953867187499999, "acc": 0.9765625, "sec": 1457.2}
+{"event": "step", "step": 170, "loss": 0.024676171875, "acc": 0.98828125, "sec": 1522.6}
+{"event": "step", "step": 180, "loss": 0.019937500000000004, "acc": 0.9921875, "sec": 1566.2}
+{"event": "step", "step": 190, "loss": 0.04006562500000001, "acc": 0.984375, "sec": 1633.6}
+{"event": "step", "step": 200, "loss": 0.027765234375000003, "acc": 0.99609375, "sec": 1683.7}
+{"event": "saved", "step": 200, "path": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-natonly-step200_kill-2026-12-18", "state_path": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/weights/split-tokens_individual_sub-e6_q36-natonly-step200_kill-2026-12-18"}
+{"event": "dev", "step": 200, "res": {"random/user": {"n": 100, "acc": 0.72, "pos_acc": 0.59, "neg_acc": 0.85, "paired": 0.87}, "random/asst": {"n": 100, "acc": 0.71, "pos_acc": 0.59, "neg_acc": 0.83, "paired": 0.93}, "shift/user": {"n": 100, "acc": 0.53, "pos_acc": 0.48, "neg_acc": 0.58, "paired": 0.57}, "shift/asst": {"n": 100, "acc": 0.53, "pos_acc": 0.45, "neg_acc": 0.61, "paired": 0.625}, "likely/user": {"n": 100, "acc": 0.595, "pos_acc": 0.59, "neg_acc": 0.6, "paired": 0.65}, "likely/asst": {"n": 100, "acc": 0.58, "pos_acc": 0.59, "neg_acc": 0.57, "paired": 0.705}, "natural/user": {"n": 200, "acc": 0.6975, "pos_acc": 0.67, "neg_acc": 0.725, "paired": 0.735}, "natural/asst": {"n": 200, "acc": 0.71, "pos_acc": 0.67, "neg_acc": 0.75, "paired": 0.755}}}
+{"event": "step", "step": 210, "loss": 0.021653906250000004, "acc": 0.99609375, "sec": 1781.3}
+{"event": "step", "step": 220, "loss": 0.006287109375000001, "acc": 0.99609375, "sec": 1851.8}
+{"event": "step", "step": 230, "loss": 0.001413671875, "acc": 1.0, "sec": 1938.0}
+{"event": "step", "step": 240, "loss": 0.015153515625000004, "acc": 0.99609375, "sec": 2033.3}
+{"event": "step", "step": 250, "loss": 0.0012433593749999999, "acc": 1.0, "sec": 2171.9}
+{"event": "step", "step": 260, "loss": 0.00018125, "acc": 1.0, "sec": 2292.3}
+{"event": "step", "step": 270, "loss": 3.2421875e-05, "acc": 1.0, "sec": 2395.5}
+{"event": "step", "step": 280, "loss": 0.00019531249999999998, "acc": 1.0, "sec": 2482.7}
+{"event": "step", "step": 290, "loss": 0.00019375000000000002, "acc": 1.0, "sec": 2579.0}
+{"event": "step", "step": 300, "loss": 0.00023906250000000002, "acc": 1.0, "sec": 2685.2}
+{"event": "saved", "step": 300, "path": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-natonly-step300_kill-2026-12-18", "state_path": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/weights/split-tokens_individual_sub-e6_q36-natonly-step300_kill-2026-12-18"}
+{"event": "dev", "step": 300, "res": {"random/user": {"n": 100, "acc": 0.72, "pos_acc": 0.65, "neg_acc": 0.79, "paired": 0.84}, "random/asst": {"n": 100, "acc": 0.7150000000000001, "pos_acc": 0.64, "neg_acc": 0.79, "paired": 0.89}, "shift/user": {"n": 100, "acc": 0.55, "pos_acc": 0.56, "neg_acc": 0.54, "paired": 0.555}, "shift/asst": {"n": 100, "acc": 0.54, "pos_acc": 0.51, "neg_acc": 0.57, "paired": 0.62}, "likely/user": {"n": 100, "acc": 0.62, "pos_acc": 0.65, "neg_acc": 0.59, "paired": 0.655}, "likely/asst": {"n": 100, "acc": 0.5800000000000001, "pos_acc": 0.64, "neg_acc": 0.52, "paired": 0.71}, "natural/user": {"n": 200, "acc": 0.6975, "pos_acc": 0.69, "neg_acc": 0.705, "paired": 0.75}, "natural/asst": {"n": 200, "acc": 0.6775, "pos_acc": 0.7, "neg_acc": 0.655, "paired": 0.7525}}}
+{"event": "done", "paths": {"50": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-natonly-step50_kill-2026-12-18", "100": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-natonly-step100_kill-2026-12-18", "200": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-natonly-step200_kill-2026-12-18", "300": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-natonly-step300_kill-2026-12-18"}, "external": "tinker://25049049-ded7-5a14-bf65-c0a622cec6db:train:0/external_weights/split-tokens_individual_sub-e6_q36-natonly_kill-2026-12-18", "sec": 2773.0}

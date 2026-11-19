@@ -1,0 +1,27 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"event": "start", "args": {"name": "q36_e2c_from_canon100", "model": "q36", "task": "e2", "negs": "random,shift,likely", "n": 0, "e2_set": "nat", "e2_wording": "canon", "p_fill": 0.25, "placements": "user,asst", "seed": 0, "lr": 0.0002, "rank": 32, "batch": 64, "steps": 150, "save_at": "50,100", "shuffle_labels": false, "const_lr": false, "init_from": "q36_canon_main@100", "n_dev": 100, "desc": ""}, "n_rows": 3055, "dataset": "data/e2_train_Qwen3.6-35B-A3B_nat.jsonl", "save_at": [50, 100, 150]}
+{"event": "step", "step": 1, "loss": 1.0936750000000002, "acc": 0.5390625, "sec": 12.2}
+{"event": "step", "step": 2, "loss": 1.2029648437499998, "acc": 0.5, "sec": 20.0}
+{"event": "step", "step": 3, "loss": 0.716634375, "acc": 0.4921875, "sec": 24.9}
+{"event": "step", "step": 10, "loss": 0.69618984375, "acc": 0.3203125, "sec": 86.5}
+{"event": "step", "step": 20, "loss": 0.6962929687499999, "acc": 0.3203125, "sec": 160.7}
+{"event": "step", "step": 30, "loss": 0.69455703125, "acc": 0.2421875, "sec": 243.2}
+{"event": "step", "step": 40, "loss": 0.69313359375, "acc": 0.21875, "sec": 323.4}
+{"event": "step", "step": 50, "loss": 0.6942523437500001, "acc": 0.359375, "sec": 402.7}
+{"event": "saved", "step": 50, "path": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100-step50_kill-2026-12-18", "state_path": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100-step50_kill-2026-12-18"}
+{"event": "dev", "step": 50, "res": {"nat_val": {"n": 200, "acc": 0.4925, "pos_acc": 0.4675, "neg_acc": 0.5175, "paired": 0.475, "ties": 0.31}, "nat_ident": {"n": 200, "acc": 0.5, "pos_acc": 0.5, "neg_acc": 0.5, "paired": 0.5, "ties": 0.31}}}
+{"event": "step", "step": 60, "loss": 0.6969585937499999, "acc": 0.34375, "sec": 491.6}
+{"event": "step", "step": 70, "loss": 0.6930984374999999, "acc": 0.4140625, "sec": 556.1}
+{"event": "step", "step": 80, "loss": 0.69502421875, "acc": 0.2421875, "sec": 660.3}
+{"event": "step", "step": 90, "loss": 0.6932671875, "acc": 0.28125, "sec": 765.3}
+{"event": "step", "step": 100, "loss": 0.6933992187500001, "acc": 0.21875, "sec": 884.5}
+{"event": "saved", "step": 100, "path": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100-step100_kill-2026-12-18", "state_path": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100-step100_kill-2026-12-18"}
+{"event": "dev", "step": 100, "res": {"nat_val": {"n": 200, "acc": 0.50875, "pos_acc": 0.53, "neg_acc": 0.4875, "paired": 0.5175, "ties": 0.23249999999999998}, "nat_ident": {"n": 200, "acc": 0.5, "pos_acc": 0.55, "neg_acc": 0.45, "paired": 0.5, "ties": 0.22}}}
+{"event": "step", "step": 110, "loss": 0.69606796875, "acc": 0.390625, "sec": 1036.3}
+{"event": "step", "step": 120, "loss": 0.693046875, "acc": 0.34375, "sec": 1125.3}
+{"event": "step", "step": 130, "loss": 0.69374375, "acc": 0.21875, "sec": 1215.4}
+{"event": "step", "step": 140, "loss": 0.6918562500000001, "acc": 0.25, "sec": 1300.1}
+{"event": "step", "step": 150, "loss": 0.69494296875, "acc": 0.34375, "sec": 1419.1}
+{"event": "saved", "step": 150, "path": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100-step150_kill-2026-12-18", "state_path": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100-step150_kill-2026-12-18"}
+{"event": "dev", "step": 150, "res": {"nat_val": {"n": 200, "acc": 0.51125, "pos_acc": 0.5675, "neg_acc": 0.455, "paired": 0.5225, "ties": 0.3925}, "nat_ident": {"n": 200, "acc": 0.5, "pos_acc": 0.5075, "neg_acc": 0.4925, "paired": 0.5, "ties": 0.405}}}
+{"event": "done", "paths": {"50": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100-step50_kill-2026-12-18", "100": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100-step100_kill-2026-12-18", "150": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100-step150_kill-2026-12-18"}, "external": "tinker://f4174027-400c-5dcb-8d2f-8ab0a894d653:train:0/external_weights/split-tokens_individual_sub-e6_q36-e2c-from-canon100_kill-2026-12-18", "sec": 1488.3}

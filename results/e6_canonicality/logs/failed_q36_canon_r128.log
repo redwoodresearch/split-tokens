@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/Users/kaushikreddy/Projects/split-tokens/experiments/e6_train.py", line 302, in <module>
+    asyncio.run(main())
+  File "/Users/kaushikreddy/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/experiments/e6_train.py", line 160, in main
+    tc = await service.create_lora_training_client(base_model=model, rank=a.rank, seed=a.seed, user_metadata=meta)  # fmt: skip
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_client_future.py", line 39, in result_async
+    return await self._future.result_async(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 156, in result_async
+    return await asyncio.wrap_future(self._future)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/service_client.py", line 276, in _create_lora_training_client_async
+    future = await client.models.create(request=request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/.venv/lib/python3.12/site-packages/tinker/resources/models.py", line 34, in create
+    return await self._post(
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1289, in post
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1084, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.BadRequestError: Error code: 400 - {'detail': 'lora_config.rank 128 exceeds max LoRA rank 64 for model Qwen/Qwen3.6-35B-A3B'}

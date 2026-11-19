@@ -1,0 +1,9 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"event": "start", "args": {"name": "q38_mixc_scratch350", "model": "q38", "task": "mix", "p_e2": 0.5, "keep_optimizer": false, "negs": "random,shift,likely", "n": 0, "e2_set": "nat", "e2_wording": "canon", "p_fill": 0.25, "placements": "user,asst", "seed": 0, "lr": 0.0002, "rank": 32, "batch": 128, "steps": 350, "save_at": "100,200", "shuffle_labels": false, "const_lr": false, "init_from": "", "n_dev": 100, "desc": ""}, "n_rows": 150000, "dataset": "data/e6_pool_train.jsonl.gz + data/e2_train_Qwen3.8-27B_nat.jsonl", "save_at": [100, 200, 350]}
+{"event": "step", "step": 1, "loss": 1.01122265625, "acc": 0.49609375, "sec": 28.1}
+{"event": "step", "step": 2, "loss": 1.1236921875, "acc": 0.4453125, "sec": 37.0}
+{"event": "step", "step": 3, "loss": 0.7545375000000001, "acc": 0.44140625, "sec": 43.6}
+{"event": "step", "step": 10, "loss": 0.6991804687500001, "acc": 0.37109375, "sec": 109.5}
+{"event": "step", "step": 20, "loss": 0.69692890625, "acc": 0.1875, "sec": 207.4}
+{"event": "step", "step": 30, "loss": 0.692605859375, "acc": 0.27734375, "sec": 318.7}
+{"event": "step", "step": 40, "loss": 0.68798828125, "acc": 0.3671875, "sec": 426.5}

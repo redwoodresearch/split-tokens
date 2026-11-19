@@ -1,0 +1,12 @@
+{"event": "start", "args": {"name": "q36_canon_lr1e3", "model": "q36", "task": "canon", "negs": "random,shift,likely", "n": 0, "e2_set": "nat", "p_fill": 0.25, "placements": "user,asst", "seed": 0, "lr": 0.001, "rank": 32, "batch": 256, "steps": 400, "save_at": "50,100,200", "shuffle_labels": false, "const_lr": false, "init_from": "", "n_dev": 100, "desc": ""}, "n_rows": 150000, "dataset": "data/e6_pool_train.jsonl.gz", "save_at": [50, 100, 200, 400]}
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"event": "step", "step": 1, "loss": 0.9366759765624999, "acc": 0.37890625, "sec": 110.3}
+{"event": "step", "step": 2, "loss": 1.8200324218750001, "acc": 0.5, "sec": 121.4}
+{"event": "step", "step": 3, "loss": 1.0922749999999999, "acc": 0.5, "sec": 131.3}
+{"event": "step", "step": 10, "loss": 1.011025390625, "acc": 0.5, "sec": 214.3}
+{"event": "step", "step": 20, "loss": 0.7063857421874999, "acc": 0.5, "sec": 318.1}
+{"event": "step", "step": 30, "loss": 0.6987330078125, "acc": 0.486328125, "sec": 421.5}
+{"event": "step", "step": 40, "loss": 0.6973335937499999, "acc": 0.359375, "sec": 530.6}
+{"event": "step", "step": 50, "loss": 0.6875109374999999, "acc": 0.296875, "sec": 660.4}
+{"event": "saved", "step": 50, "path": "tinker://cecff508-b678-5f71-b7a6-27fb900db683:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-canon-lr1e3-step50_kill-2026-12-18", "state_path": "tinker://cecff508-b678-5f71-b7a6-27fb900db683:train:0/weights/split-tokens_individual_sub-e6_q36-canon-lr1e3-step50_kill-2026-12-18"}
+{"event": "dev", "step": 50, "res": {"random/user": {"n": 100, "acc": 0.55, "pos_acc": 0.45, "neg_acc": 0.65, "paired": 0.69}, "random/asst": {"n": 100, "acc": 0.46, "pos_acc": 0.28, "neg_acc": 0.64, "paired": 0.645}, "shift/user": {"n": 100, "acc": 0.485, "pos_acc": 0.36, "neg_acc": 0.61, "paired": 0.5549999999999999}, "shift/asst": {"n": 100, "acc": 0.4, "pos_acc": 0.26, "neg_acc": 0.54, "paired": 0.545}, "likely/user": {"n": 100, "acc": 0.45, "pos_acc": 0.45, "neg_acc": 0.45, "paired": 0.565}, "likely/asst": {"n": 100, "acc": 0.41000000000000003, "pos_acc": 0.28, "neg_acc": 0.54, "paired": 0.565}, "natural/user": {"n": 200, "acc": 0.425, "pos_acc": 0.225, "neg_acc": 0.625, "paired": 0.495}, "natural/asst": {"n": 200, "acc": 0.39749999999999996, "pos_acc": 0.205, "neg_acc": 0.59, "paired": 0.5175}}}

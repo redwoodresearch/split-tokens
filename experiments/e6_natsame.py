@@ -47,4 +47,10 @@ for key, model in MODELS.items():
                 out.append({"id": f"natsame-{key}-{len(out)}", "text": text, "type": "natural_canonical", "subtype": fam, "neg": "natsame", "canon": w, "alt": w, "n_canon": len(w), "n_alt": len(w), "conv_id": r["id"]})  # fmt: skip
     random.Random("e6-natsame").shuffle(out)
     write_jsonl(DATA / f"e6_natsame_{key}_test.jsonl.gz", out[:1000])
-    print(key, len(out), "words; kept", min(1000, len(out)), [(r["text"], r["subtype"]) for r in out[:8]])
+    print(
+        key,
+        len(out),
+        "words; kept",
+        min(1000, len(out)),
+        [(r["text"], r["subtype"]) for r in out[:8]],
+    )
