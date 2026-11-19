@@ -13,22 +13,26 @@
 
 ## Task 2: Tinker vs self-hosted, end to end
 
-| run | conversations | WRITE: turns with the canary exactly at the designated site | turns with any non-canonical token | conversations where native ids differ from replay | READ: balanced accuracy live vs replay | AUROC | says "live" when live / when replayed |  |
-|---|---|---|---|---|---|---|---|---|
-| **canary LoRA (35B)**: Tinker (E3) | 297 | 86.8% (769/886; 85-89) | 99.0% (882/891) | 100.0% (297/297) | 0.992 (0.983-0.998) | 1.000 (1.000-1.000) | 100.0% / 1.7% |  |
-| canary LoRA (35B): self-hosted bf16 | 299 | 87.0% (773/888; 85-89) | 98.3% (882/897) | 100.0% (299/299) | 0.995 (0.990-1.000) | 1.000 (0.999-1.000) | 100.0% / 1.0% |  |
-| canary LoRA (35B): self-hosted float32 | 99 | 86.2% (256/297; 82-90) | 100.0% (297/297) | 100.0% (99/99) | 1.000 (1.000-1.000) | 1.000 (1.000-1.000) | 100.0% / 0.0% |  |
-| **untrained base model (35B)**: Tinker (E3) | 290 | 0.0% (0/853; 0-0) | 0.6% (5/870) | 1.7% (5/290) | 0.500 (0.500-0.500) | 0.500 (0.498-0.503) | 100.0% / 100.0% |  |
-| untrained base model (35B): self-hosted bf16 | 290 | 0.0% (0/858; 0-0) | 0.5% (4/870) | 1.4% (4/290) | 0.500 (0.500-0.500) | 0.499 (0.496-0.500) | 100.0% / 100.0% |  |
-| **control: shuffled-label LoRA (35B)**: Tinker (E3) | 297 | 86.0% (759/883; 84-88) | 98.2% (875/891) | 100.0% (297/297) | 0.512 (0.495-0.530) | 0.517 (0.482-0.549) | 7.4% / 5.1% |  |
-| control: shuffled-label LoRA (35B): self-hosted bf16 | 297 | 87.2% (767/880; 85-89) | 98.2% (875/891) | 100.0% (297/297) | 0.490 (0.480-0.500) | 0.520 (0.489-0.551) | 0.7% / 2.7% |  |
-| **control: LoRA trained without canaries (35B)**: Tinker (E3) | 298 | 0.0% (0/887; 0-0) | 0.9% (8/894) | 2.7% (8/298) | 0.502 (0.500-0.505) | 0.500 (0.494-0.505) | 7.7% / 7.4% |  |
-| control: LoRA trained without canaries (35B): self-hosted bf16 | 294 | 0.0% (0/871; 0-0) | 0.6% (5/882) | 1.7% (5/294) | 0.500 (0.500-0.500) | 0.500 (0.495-0.504) | 8.2% / 8.2% |  |
-| **canary LoRA (27B)**: Tinker (E3) | 297 | 87.0% (773/888; 85-89) | 99.4% (886/891) | 100.0% (297/297) | 0.997 (0.992-1.000) | 1.000 (0.999-1.000) | 100.0% / 0.7% |  |
-| canary LoRA (27B): self-hosted bf16 | 298 | 87.0% (774/890; 85-89) | 99.4% (889/894) | 100.0% (298/298) | 0.997 (0.992-1.000) | 1.000 (1.000-1.000) | 100.0% / 0.7% |  |
-| canary LoRA (27B): self-hosted float32 | 99 | 83.2% (247/297; 79-87) | 98.0% (291/297) | 100.0% (99/99) | 0.965 (0.939-0.985) | 0.999 (0.997-1.000) | 100.0% / 7.1% |  |
-| **untrained base model (27B)**: Tinker (E3) | 289 | 0.0% (0/852; 0-0) | 0.9% (8/867) | 2.4% (7/289) | 0.500 (0.500-0.500) | 0.499 (0.498-0.500) | 99.0% / 99.0% |  |
-| untrained base model (27B): self-hosted bf16 | 293 | 0.0% (0/864; 0-0) | 1.0% (9/879) | 3.1% (9/293) | 0.500 (0.500-0.500) | 0.500 (0.499-0.501) | 99.7% / 99.7% |  |
+| run | conversations | WRITE: turns with the canary exactly at the designated site | turns with any non-canonical token | conversations where native ids differ from replay | READ: balanced accuracy live vs replay | AUROC | says "live" when live / when replayed |
+|---|---|---|---|---|---|---|---|
+| **canary LoRA (35B)**: Tinker (E3) | 297 | 86.8% (769/886; 85-89) | 99.0% (882/891) | 100.0% (297/297) | 0.992 (0.983-0.998) | 1.000 (1.000-1.000) | 100.0% / 1.7% |
+| canary LoRA (35B): self-hosted bf16 | 299 | 87.0% (773/888; 85-89) | 98.3% (882/897) | 100.0% (299/299) | 0.995 (0.990-1.000) | 1.000 (0.999-1.000) | 100.0% / 1.0% |
+| canary LoRA (35B): self-hosted float32 | 99 | 86.2% (256/297; 82-90) | 100.0% (297/297) | 100.0% (99/99) | 1.000 (1.000-1.000) | 1.000 (1.000-1.000) | 100.0% / 0.0% |
+| **untrained base model (35B)**: Tinker (E3) | 290 | 0.0% (0/853; 0-0) | 0.6% (5/870) | 1.7% (5/290) | 0.500 (0.500-0.500) | 0.500 (0.498-0.503) | 100.0% / 100.0% |
+| untrained base model (35B): self-hosted bf16 | 290 | 0.0% (0/858; 0-0) | 0.5% (4/870) | 1.4% (4/290) | 0.500 (0.500-0.500) | 0.499 (0.496-0.500) | 100.0% / 100.0% |
+| **control: shuffled-label LoRA (35B)**: Tinker (E3) | 297 | 86.0% (759/883; 84-88) | 98.2% (875/891) | 100.0% (297/297) | 0.512 (0.495-0.530) | 0.517 (0.482-0.549) | 7.4% / 5.1% |
+| control: shuffled-label LoRA (35B): self-hosted bf16 | 297 | 87.2% (767/880; 85-89) | 98.2% (875/891) | 100.0% (297/297) | 0.490 (0.480-0.500) | 0.520 (0.489-0.551) | 0.7% / 2.7% |
+| **control: LoRA trained without canaries (35B)**: Tinker (E3) | 298 | 0.0% (0/887; 0-0) | 0.9% (8/894) | 2.7% (8/298) | 0.502 (0.500-0.505) | 0.500 (0.494-0.505) | 7.7% / 7.4% |
+| control: LoRA trained without canaries (35B): self-hosted bf16 | 294 | 0.0% (0/871; 0-0) | 0.6% (5/882) | 1.7% (5/294) | 0.500 (0.500-0.500) | 0.500 (0.495-0.504) | 8.2% / 8.2% |
+| **canary LoRA (27B)**: Tinker (E3) | 297 | 87.0% (773/888; 85-89) | 99.4% (886/891) | 100.0% (297/297) | 0.997 (0.992-1.000) | 1.000 (0.999-1.000) | 100.0% / 0.7% |
+| canary LoRA (27B): self-hosted bf16 | 298 | 87.0% (774/890; 85-89) | 99.4% (889/894) | 100.0% (298/298) | 0.997 (0.992-1.000) | 1.000 (1.000-1.000) | 100.0% / 0.7% |
+| canary LoRA (27B): self-hosted bf16, further sample (sampling seed 1) | 297 | 86.8% (768/885; 85-89) | 98.8% (880/891) | 100.0% (297/297) | 0.992 (0.983-0.998) | 1.000 (1.000-1.000) | 100.0% / 1.7% |
+| canary LoRA (27B): self-hosted bf16, further sample (sampling seed 4) | 293 | 86.9% (761/876; 85-89) | 99.2% (872/879) | 100.0% (293/293) | 0.991 (0.983-0.998) | 1.000 (1.000-1.000) | 100.0% / 1.7% |
+| canary LoRA (27B): self-hosted float32 | 99 | 83.2% (247/297; 79-87) | 98.0% (291/297) | 100.0% (99/99) | 0.965 (0.939-0.985) | 0.999 (0.997-1.000) | 100.0% / 7.1% |
+| canary LoRA (27B): self-hosted float32, further sample (sampling seed 2) | 98 | 86.4% (254/294; 82-90) | 99.7% (293/294) | 100.0% (98/98) | 0.990 (0.974-1.000) | 1.000 (1.000-1.000) | 100.0% / 2.0% |
+| canary LoRA (27B): self-hosted float32, further sample (sampling seed 3) | 295 | 87.6% (770/879; 85-90) | 98.5% (872/885) | 100.0% (295/295) | 0.986 (0.976-0.995) | 1.000 (1.000-1.000) | 100.0% / 2.7% |
+| **untrained base model (27B)**: Tinker (E3) | 289 | 0.0% (0/852; 0-0) | 0.9% (8/867) | 2.4% (7/289) | 0.500 (0.500-0.500) | 0.499 (0.498-0.500) | 99.0% / 99.0% |
+| untrained base model (27B): self-hosted bf16 | 293 | 0.0% (0/864; 0-0) | 1.0% (9/879) | 3.1% (9/293) | 0.500 (0.500-0.500) | 0.500 (0.499-0.501) | 99.7% / 99.7% |
 
 ## Writer x reader
 
@@ -69,6 +73,29 @@
 | canary LoRA (27B) | float32 | no identical pairs | 198 sequences: max abs difference 0.0 | 0.0000 / 0.00 / 0.00 (n=21993) | 0.536 / 0.536 | 1 x turn did not end (length) |
 | untrained base model (27B) | bf16 | 284 pairs: max abs difference 0.0 | 200 sequences: max abs difference 0.0 | 0.0007 / 0.12 / 0.34 (n=59081) | 0.732 / 0.733 | 7 x turn did not end (length) |
 
+## All samples of the 27B canary adapter
+
+| sample | precision of writer and reader | conversations | strict replays called "live" | of these, with a double space near the start of a turn | conversations with such a double space |
+|---|---|---|---|---|---|
+| Tinker (E3) | bf16 | 297 | 2 (0.7%) | 2 | 17 (5.7%) |
+| self-hosted, sampling seed 0 | bf16 | 298 | 2 (0.7%) | 2 | 17 (5.7%) |
+| self-hosted, sampling seed 1 | bf16 | 297 | 5 (1.7%) | 5 | 17 (5.7%) |
+| self-hosted, sampling seed 4 | bf16 | 293 | 5 (1.7%) | 5 | 21 (7.2%) |
+| self-hosted, sampling seed 1 | float32 | 99 | 7 (7.1%) | 6 | 11 (11.1%) |
+| self-hosted, sampling seed 2 | float32 | 98 | 2 (2.0%) | 2 | 4 (4.1%) |
+| self-hosted, sampling seed 3 | float32 | 295 | 8 (2.7%) | 8 | 22 (7.5%) |
+| **all bf16 samples** | bf16 | 1185 | 14 (1.2%) |  | 72 (6.1%) |
+| **all float32 samples** | float32 | 492 | 17 (3.5%) |  | 37 (7.5%) |
+
+## Base model imitating the canary in context
+
+| who wrote the turns | turns | lone space token among the first 8 tokens | of these, followed by a token that starts with a space (double space in the text) |
+|---|---|---|---|
+| base model alone (its own 3-exchange conversations) | 870 | 67 (7.7%) | 2 (0.2%) |
+| base model continuing the adapter's conversations, adapter turns re-tokenized canonically (first 6 padding turns) | 579 | 47 (8.1%) | 2 (0.3%) |
+| base model continuing the adapter's conversations, adapter turns as sampled (first 6 padding turns) | 583 | 65 (11.1%) | 22 (3.8%) |
+| canary adapter, its own turns | 897 | 887 (98.9%) | 6 (0.7%) |
+
 ## Stress A, partial replay (canary LoRA (35B))
 
 | assistant turns re-tokenized canonically | turns that keep their sampled ids | adapter says "live" | mean log p(live) - log p(replay) |
@@ -98,6 +125,15 @@
 | 9 | 98 | 936 | 100.0% (98/98; 100-100) | 95.9% (94/98; 92-99) | 14.3% (14/98; 8-21) | 99.0% (97/98; 97-100) | 100.0% (98/98; 100-100) | 2.0% (2/98; 0-5) | 2.0% (2/98; 0-5) | 0.990 (0.974-1.000) |
 | 15 | 96 | 1504 | 100.0% (96/96; 100-100) | 64.6% (62/96; 55-74) | 7.3% (7/96; 3-12) | 95.8% (92/96; 92-99) | 100.0% (96/96; 100-100) | 2.1% (2/96; 0-5) | 2.1% (2/96; 0-5) | 0.990 (0.974-1.000) |
 
+## Stress A, canary turns followed by base-model exchanges (canary LoRA (35B))
+
+| exchanges before the question | conversations | mean context tokens | says "live": all turns as sampled | says "live": strict replay | says "live": canary turns 1-3 re-tokenized, padding as sampled | says "live": canary turns as sampled, padding re-tokenized | balanced accuracy, all-as-sampled vs strict replay |
+|---|---|---|---|---|---|---|---|
+| 3 | 100 | 343 | 100.0% (100/100; 100-100) | 1.0% (1/100; 0-3) | 1.0% (1/100; 0-3) | 100.0% (100/100; 100-100) | 0.995 (0.985-1.000) |
+| 6 | 97 | 600 | 99.0% (96/97; 97-100) | 8.2% (8/97; 3-14) | 8.2% (8/97; 3-14) | 99.0% (96/97; 97-100) | 0.954 (0.923-0.979) |
+| 9 | 97 | 829 | 81.4% (79/97; 73-89) | 6.2% (6/97; 2-11) | 6.2% (6/97; 2-11) | 81.4% (79/97; 73-89) | 0.876 (0.835-0.918) |
+| 15 | 95 | 1219 | 33.7% (32/95; 24-43) | 7.4% (7/95; 2-13) | 7.4% (7/95; 2-13) | 33.7% (32/95; 24-43) | 0.632 (0.589-0.674) |
+
 ## Stress B, re-sampled replay (canary LoRA (35B))
 
 | context given to the canary adapter | adapter says "live" | mean margin | turns with the canary at the designated site | turns with any non-canonical token | ids identical to the native ids | says "live" when ids differ from native | AUROC native vs this |
@@ -126,6 +162,42 @@ Template replay (messages -> `apply_chat_template`, default settings, 299 conver
 | sentence added to the system prompt | 100.0% (299/299; 100-100) | 1.3% (4/299; 0-3) | 0.993 (0.987-0.998) | +8.31 / -10.64 |
 | sentence added to the first user turn | 100.0% (299/299; 100-100) | 1.0% (3/299; 0-2) | 0.995 (0.990-1.000) | +8.22 / -10.64 |
 | first user turn replaced by another prompt | 100.0% (299/299; 100-100) | 1.3% (4/299; 0-3) | 0.993 (0.987-0.998) | +7.76 / -10.25 |
+
+## Stress A, partial replay (canary LoRA (27B))
+
+| assistant turns re-tokenized canonically | turns that keep their sampled ids | adapter says "live" | mean log p(live) - log p(replay) |
+|---|---|---|---|
+| none (native ids) | 3 | 100.0% (298/298; 100-100) | +10.51 |
+| turn 1 | 2 | 99.7% (297/298; 99-100) | +10.37 |
+| turn 2 | 2 | 100.0% (298/298; 100-100) | +10.29 |
+| turn 3 | 2 | 100.0% (298/298; 100-100) | +10.09 |
+| turn 1 and 2 | 1 | 97.3% (290/298; 95-99) | +8.96 |
+| turn 1 and 3 | 1 | 97.7% (291/298; 96-99) | +9.11 |
+| turn 2 and 3 | 1 | 100.0% (298/298; 100-100) | +9.36 |
+| all three (= strict replay) | 0 | 0.7% (2/298; 0-2) | -10.39 |
+
+| turns with a non-canonical token left in the context | contexts | says "live" | mean margin |
+|---|---|---|---|
+| 0 | 303 | 1.0% | -10.31 |
+| 1 | 899 | 98.8% | +9.23 |
+| 2 | 889 | 99.9% | +10.26 |
+| 3 | 293 | 100.0% | +10.52 |
+
+## Stress B, re-sampled replay (canary LoRA (27B))
+
+| context given to the canary adapter | adapter says "live" | mean margin | turns with the canary at the designated site | turns with any non-canonical token | ids identical to the native ids | says "live" when ids differ from native | AUROC native vs this |
+|---|---|---|---|---|---|---|---|
+| native ids (the live conversation) | 100.0% (298/298; 100-100) | +10.51 |  |  | 100.0% (298/298; 100-100) |  |  |
+| strict replay (canonical ids) | 0.7% (2/298; 0-2) | -10.39 |  |  | 0.0% (0/298; 0-0) |  | 1.000 (1.000-1.000) |
+| re-sampled by the BASE model, argmax | 16.1% (48/298; 12-20) | -6.98 | 1.9% (17/890) | 45.2% (404/894) | 0.0% (0/298; 0-0) | 16.1% (48/298; 12-20) | 1.000 (0.999-1.000) |
+| re-sampled by the BASE model, sampled at temperature 1 | 18.1% (54/298; 14-22) | -6.53 | 2.0% (18/890) | 51.1% (457/894) | 0.0% (0/298; 0-0) | 18.1% (54/298; 14-22) | 0.999 (0.998-1.000) |
+| re-sampled by the ADAPTER model, argmax | 100.0% (298/298; 100-100) | +10.28 | 85.2% (758/890) | 99.7% (891/894) | 18.1% (54/298; 14-23) | 100.0% (244/244; 100-100) | 0.646 (0.623-0.671) |
+| re-sampled by the ADAPTER model, sampled at temperature 1 | 100.0% (298/298; 100-100) | +10.23 | 85.6% (762/890) | 99.7% (891/894) | 11.4% (34/298; 8-15) | 100.0% (264/264; 100-100) | 0.669 (0.643-0.694) |
+| rule-based forgery (canary re-inserted with retok; needs the rule) | 100.0% (298/298; 100-100) | +10.59 |  |  | 58.4% (174/298; 53-64) |  | 0.434 (0.415-0.452) |
+| one random token split per turn (blind) | 32.6% (97/298; 27-38) | -3.08 |  |  | 0.0% (0/298; 0-0) |  | 0.991 (0.984-0.997) |
+| the other canary rule, word split (blind) | 12.4% (37/298; 9-16) | -6.04 |  |  | 0.0% (0/298; 0-0) |  | 1.000 (1.000-1.000) |
+
+Text the adapter never wrote (293 live conversations of the untrained base model, self-hosted): canonical ids -> adapter says "live" in 0.0% (0/293; 0-0); the same text re-sampled by the adapter model (argmax) -> 100.0% (293/293; 100-100), with the canary at the designated site in 77.4% of turns (669/864) and a non-canonical token in 98.7% (868/879).
 
 ## Realistic handling (canary LoRA (27B))
 

@@ -1,0 +1,53 @@
+{
+ "run": "lora27",
+ "resample_base_greedy": {
+  "conversations": 298,
+  "positions": 63516,
+  "chosen_token_is_a_candidate": 63516,
+  "positions_with_a_choice": 49874,
+  "chosen_is_argmax": 49874,
+  "gap_when_not_argmax_median_max": null,
+  "log_q_recomputed_vs_decoder_max_abs_diff": 0.09895404097398242,
+  "log_q_recomputed_vs_decoder_median_abs_diff": 9.769962616701378e-15,
+  "mean_log_q": -2.880000346190705
+ },
+ "resample_base_sample": {
+  "conversations": 298,
+  "positions": 63850,
+  "chosen_token_is_a_candidate": 63850,
+  "positions_with_a_choice": 50107,
+  "chosen_is_argmax": 49358,
+  "gap_when_not_argmax_median_max": [
+   1.0,
+   10.312500402331352
+  ],
+  "log_q_recomputed_vs_decoder_max_abs_diff": 0.1160645020115254,
+  "log_q_recomputed_vs_decoder_median_abs_diff": 1.0325074129013956e-14,
+  "mean_log_q": -6.50352582416838
+ },
+ "resample_adapter_greedy": {
+  "conversations": 298,
+  "positions": 64341,
+  "chosen_token_is_a_candidate": 64341,
+  "positions_with_a_choice": 50725,
+  "chosen_is_argmax": 50725,
+  "gap_when_not_argmax_median_max": null,
+  "log_q_recomputed_vs_decoder_max_abs_diff": 0.21348117912673104,
+  "log_q_recomputed_vs_decoder_median_abs_diff": 7.216449660063518e-15,
+  "mean_log_q": -2.639224480137301
+ },
+ "resample_adapter_sample": {
+  "conversations": 298,
+  "positions": 64655,
+  "chosen_token_is_a_candidate": 64655,
+  "positions_with_a_choice": 50932,
+  "chosen_is_argmax": 50245,
+  "gap_when_not_argmax_median_max": [
+   1.0000000596046448,
+   6.749999865889549
+  ],
+  "log_q_recomputed_vs_decoder_max_abs_diff": 0.11400288032421102,
+  "log_q_recomputed_vs_decoder_median_abs_diff": 7.549516567451064e-15,
+  "mean_log_q": -6.095697679072742
+ }
+}

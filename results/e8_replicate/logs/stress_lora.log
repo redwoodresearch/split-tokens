@@ -49,3 +49,28 @@
 18:45:40 resample lora: scored 2000/2705 sequences, 240s
 18:46:30 resample lora: scored 2400/2705 sequences, 290s
 18:47:10 resample lora: scored 2705/2705 sequences, 330s
+18:49:24 pad lora: turn 1: 100 prompts, 7094 tokens sampled, 2 failed so far, 131s
+18:50:02 pad lora: turn 2: 98 prompts, 5978 tokens sampled, 3 failed so far, 38s
+18:50:36 pad lora: turn 3: 97 prompts, 5414 tokens sampled, 3 failed so far, 34s
+18:51:10 pad lora: turn 4: 97 prompts, 4951 tokens sampled, 3 failed so far, 34s
+18:51:55 pad lora: turn 5: 97 prompts, 5232 tokens sampled, 3 failed so far, 45s
+18:52:32 pad lora: turn 6: 97 prompts, 4503 tokens sampled, 3 failed so far, 38s
+18:53:08 pad lora: turn 7: 97 prompts, 4312 tokens sampled, 3 failed so far, 36s
+18:53:38 pad lora: turn 8: 97 prompts, 3924 tokens sampled, 3 failed so far, 30s
+18:54:22 pad lora: turn 9: 97 prompts, 3823 tokens sampled, 3 failed so far, 44s
+18:54:59 pad lora: turn 10: 97 prompts, 3774 tokens sampled, 5 failed so far, 37s
+18:55:41 pad lora: turn 11: 95 prompts, 3808 tokens sampled, 5 failed so far, 41s
+18:56:33 pad lora: turn 12: 95 prompts, 3358 tokens sampled, 5 failed so far, 53s
+18:58:25 pad lora: scored 400/806 sequences, 109s
+18:59:44 pad lora: scored 800/806 sequences, 188s
+18:59:45 pad lora: scored 806/806 sequences, 189s
+19:01:33 check_decoder lora resample_base_greedy: {"conversations": 299, "positions": 64745, "chosen_token_is_a_candidate": 64745, "positions_with_a_choice": 51526, "chosen_is_argmax": 51519, "gap_when_not_argmax_median_max": [0.125, 0.25], "log_q_recomputed_vs_decoder_max_abs_diff": 0.29860310989019734, "log_q_recomputed_vs_decoder_median_abs_diff": 0.0002787500192495962, "mean_log_q": -2.278973066956479}
+19:02:10 imitate lora: turn 1: 100 prompts, 7029 tokens sampled, 2 failed so far, 39s
+19:02:23 check_decoder lora resample_base_sample: {"conversations": 299, "positions": 65190, "chosen_token_is_a_candidate": 65190, "positions_with_a_choice": 51846, "chosen_is_argmax": 51205, "gap_when_not_argmax_median_max": [0.9999999403953552, 9.312499929219484], "log_q_recomputed_vs_decoder_max_abs_diff": 1.6862310989738454, "log_q_recomputed_vs_decoder_median_abs_diff": 0.03300349220616461, "mean_log_q": -5.625079436364904}
+19:03:10 imitate lora: turn 2: 98 prompts, 6157 tokens sampled, 3 failed so far, 60s
+19:03:24 check_decoder lora resample_adapter_greedy: {"conversations": 299, "positions": 65281, "chosen_token_is_a_candidate": 65281, "positions_with_a_choice": 52070, "chosen_is_argmax": 52061, "gap_when_not_argmax_median_max": [0.125, 0.6875], "log_q_recomputed_vs_decoder_max_abs_diff": 0.5131484733306664, "log_q_recomputed_vs_decoder_median_abs_diff": 0.0018777885104186431, "mean_log_q": -1.4255300585164472}
+19:03:36 check_decoder lora resample_adapter_sample: {"conversations": 299, "positions": 65455, "chosen_token_is_a_candidate": 65455, "positions_with_a_choice": 52191, "chosen_is_argmax": 51818, "gap_when_not_argmax_median_max": [1.0, 7.93750037252903], "log_q_recomputed_vs_decoder_max_abs_diff": 0.6261455569473195, "log_q_recomputed_vs_decoder_median_abs_diff": 0.008664865766649044, "mean_log_q": -3.25472718018156}
+19:03:51 imitate lora: turn 3: 97 prompts, 5641 tokens sampled, 3 failed so far, 41s
+19:04:42 imitate lora: turn 4: 97 prompts, 5158 tokens sampled, 4 failed so far, 51s
+19:05:36 imitate lora: turn 5: 96 prompts, 5956 tokens sampled, 4 failed so far, 55s
+19:06:32 imitate lora: turn 6: 96 prompts, 5016 tokens sampled, 5 failed so far, 56s

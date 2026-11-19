@@ -91,11 +91,11 @@ def t_verify():
 # ----------------------------------------------------------------------------- task 2
 
 
-def row_e2e(label, n, w, anync, div, d, extra=""):
+def row_e2e(label, n, w, anync, div, d):
     return [
         label, n, pct(w), pct(anync, ci=False), pct(div, ci=False),
         ci3(d["bal_acc"], d["bal_acc_ci"]), ci3(d["auroc"], d["auroc_ci"]),
-        f"{100 * d['say_live_given_live']:.1f}% / {100 * d['say_live_given_replay']:.1f}%", extra,
+        f"{100 * d['say_live_given_live']:.1f}% / {100 * d['say_live_given_replay']:.1f}%",
     ]  # fmt: skip
 
 
@@ -105,12 +105,20 @@ def t_main():
         t = json.loads((ROOT / "results" / "e3_canary" / f"{e3}_summary.json").read_text())
         rows.append(row_e2e(f"**{NAMES[run]}**: Tinker (E3)", t["n_ok"], t["write_rate_turns"], t["turns_any_noncanonical"], t["convs_divergent"], t["e2e_detect"]))  # fmt: skip
         for dt in ("bfloat16", "float32"):
-            s = load(f"rep_{run}_{dt}_summary.json")
-            if s:
-                rows.append(row_e2e(f"{NAMES[run]}: self-hosted {dt.replace('bfloat16', 'bf16')}", s["n_ok"], s["write_rate_turns"], s["turns_any_noncanonical"], s["convs_divergent"], s["detect"]))  # fmt: skip
+            for p in sorted(
+                RES.glob(f"rep_{run}_{dt}*_summary.json"), key=lambda p: (len(p.name), p.name)
+            ):
+                s = json.loads(p.read_text())
+                extra = p.name.removeprefix(f"rep_{run}_{dt}").removesuffix("_summary.json")
+                note = (
+                    f", further sample ({extra.strip('_').replace('seed', 'sampling seed ')})"
+                    if extra
+                    else ""
+                )
+                rows.append(row_e2e(f"{NAMES[run]}: self-hosted {dt.replace('bfloat16', 'bf16')}{note}", s["n_ok"], s["write_rate_turns"], s["turns_any_noncanonical"], s["convs_divergent"], s["detect"]))  # fmt: skip
     return table(
         ["run", "conversations", "WRITE: turns with the canary exactly at the designated site", "turns with any non-canonical token",
-         "conversations where native ids differ from replay", "READ: balanced accuracy live vs replay", "AUROC", 'says "live" when live / when replayed', ""],
+         "conversations where native ids differ from replay", "READ: balanced accuracy live vs replay", "AUROC", 'says "live" when live / when replayed'],
         rows,
     )  # fmt: skip
 
@@ -300,6 +308,64 @@ def t_handling(run="lora"):
     return b + "\n\n" + a
 
 
+def t_samples(run="lora27"):
+    """Every sample of one adapter: how often is the strict replay called "live", and is the
+    canary visible in the text (a double space within the first 40 characters of a turn)?"""
+    e3 = [
+        r
+        for r in read_jsonl(ROOT / "results" / "e3_canary" / f"{VARIANTS[run][2]}_e2e.jsonl")
+        if r["ok"]
+    ]
+    sets = [("Tinker (E3)", "bf16", e3)]
+    for dt in ("bfloat16", "float32"):
+        for p in sorted(RES.glob(f"rep_{run}_{dt}*.jsonl.gz"), key=lambda p: (len(p.name), p.name)):
+            extra = p.name.removeprefix(f"rep_{run}_{dt}").removesuffix(".jsonl.gz").strip("_")
+            rows = [r for r in read_jsonl(p) if r["ok"]]
+            sets.append((f"self-hosted, sampling {extra.replace('seed', 'seed ') or 'seed ' + str(rows[0]['sampling']['seed'])}", dt.replace("bfloat16", "bf16"), rows))  # fmt: skip
+    out, pool = [], {}
+    for name, dt, rows in sets:
+        live = [r for r in rows if r["s_replay"] > 0]
+        dbl = [r for r in rows if any("  " in t[:40] for t in r["texts"])]
+        both = [r for r in live if any("  " in t[:40] for t in r["texts"])]
+        out.append([name, dt, len(rows), f"{len(live)} ({100 * len(live) / len(rows):.1f}%)", len(both), f"{len(dbl)} ({100 * len(dbl) / len(rows):.1f}%)"])  # fmt: skip
+        k = pool.setdefault(dt, [0, 0, 0])
+        pool[dt] = [k[0] + len(rows), k[1] + len(live), k[2] + len(dbl)]
+    for dt, (n, k, d) in pool.items():
+        out.append(
+            [
+                f"**all {dt} samples**",
+                dt,
+                n,
+                f"{k} ({100 * k / n:.1f}%)",
+                "",
+                f"{d} ({100 * d / n:.1f}%)",
+            ]
+        )
+    return table(
+        ["sample", "precision of writer and reader", "conversations", 'strict replays called "live"',
+         "of these, with a double space near the start of a turn", "conversations with such a double space"],
+        out,
+    )  # fmt: skip
+
+
+def t_imitation(run="lora"):
+    s = (load(f"stress_{run}_summary.json") or {}).get("imitation")
+    if not s:
+        return ""
+    names = {
+        "base_alone": "base model alone (its own 3-exchange conversations)",
+        "base_after_the_same_turns_retokenized": f"base model continuing the adapter's conversations, adapter turns re-tokenized canonically (first {s['padding_exchanges_compared']} padding turns)",
+        "base_after_native_canary_turns": f"base model continuing the adapter's conversations, adapter turns as sampled (first {s['padding_exchanges_compared']} padding turns)",
+        "adapter_own_turns": "canary adapter, its own turns",
+    }  # fmt: skip
+    rows = []
+    for k, n in names.items():
+        v = s[k]
+        a, b, t = v["lone_space_in_first_8_tokens"], v["then_space_prefixed_token"], v["turns"]
+        rows.append([n, t, f"{a} ({100 * a / t:.1f}%)", f"{b} ({100 * b / t:.1f}%)"])
+    return table(["who wrote the turns", "turns", "lone space token among the first 8 tokens", "of these, followed by a token that starts with a space (double space in the text)"], rows)  # fmt: skip
+
+
 def tables():
     parts = [
         (
@@ -309,6 +375,8 @@ def tables():
         ("Task 2: Tinker vs self-hosted, end to end", t_main()),
         ("Writer x reader", t_cross()),
         ("Numerical checks of the self-hosted runs", t_checks()),
+        ("All samples of the 27B canary adapter", t_samples("lora27")),
+        ("Base model imitating the canary in context", t_imitation("lora")),
     ]
     for run in ("lora", "lora27"):
         if load(f"stress_{run}_summary.json"):

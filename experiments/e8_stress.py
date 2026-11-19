@@ -3,6 +3,7 @@
     uv run experiments/e8_stress.py partial  [run]      # A: only some assistant turns re-tokenized
     uv run experiments/e8_stress.py distance [run] [n]  # A: long live conversations (15 exchanges)
     uv run experiments/e8_stress.py pad      [run] [n]  # A: canary turns, then base-model exchanges
+    uv run experiments/e8_stress.py imitate  [run] [n]  # control for pad: base model after canonical turns
     uv run experiments/e8_stress.py resample [run]      # B: string-forced re-sampled replay
     uv run experiments/e8_stress.py check_decoder [run] # independent check of the resample outputs
     uv run experiments/e8_stress.py handling [run]      # template replay, edited context
@@ -218,6 +219,39 @@ def pad(run="lora", n=100):
             d["s"] = {k: A(x) for k, x in d["ids"].items()}
             d["ids"] = {k: list(x) for k, x in d["ids"].items()}
     write_jsonl(RES / f"stress_pad_{run}.jsonl.gz", rows)
+
+
+def imitate(run="lora", n=100, k=6):
+    """Control for `pad`: the base model continues the SAME conversations with the same padding
+    prompts, but from the strict-replay (canonical) ids of the adapter's three turns. Comparing
+    its turns with the `pad` turns shows what the canary tokens in context do to the base model."""
+    model, log = VARIANTS[run][0], Log(RES / "logs" / f"stress_{run}.log")
+    base = "base" if model == M35 else "base27"
+    src = live_rows(run)[:n]
+    prompts = extra_prompts(model, len(src), max(LENGTHS) - 3, seed=9, avoid=[set(r["prompts"]) for r in src])  # fmt: skip
+    start = [canon_conv(model, r["c"]) for r in src]
+    recs = live_convs(handle(base), model, [p[:k] for p in prompts], start=start, seed=9, log=log, what=f"imitate {run}")  # fmt: skip
+    write_jsonl(
+        RES / f"stress_imitate_{run}.jsonl.gz",
+        [{"i": r0["i"], "run": run, "pad_model": base, "context": "strict replay of the adapter's turns", "pad_prompts": ps[:k], **r} for r0, ps, r in zip(src, prompts, recs, strict=True)],
+    )  # fmt: skip
+
+
+def lone_space_starts(model, turns) -> dict:
+    """Among turns: how many have a lone space token within their first 8 tokens, and how many of
+    those are followed by a token that itself starts with a space (a double space in the text)."""
+    sp = core.get_tokenizer(model).encode(" ", add_special_tokens=False)[0]
+    lone = dbl = 0
+    for t in turns:
+        ks = [k for k, x in enumerate(t[:8]) if x == sp]
+        if ks:
+            lone += 1
+            dbl += core.token_bytes(model, [t[ks[0] + 1]])[0][:1] == b" "
+    return {
+        "turns": len(turns),
+        "lone_space_in_first_8_tokens": lone,
+        "then_space_prefixed_token": dbl,
+    }
 
 
 # ----------------------------------------------------------------------------- B: re-sampled replay
@@ -484,6 +518,19 @@ def summary(run="lora"):
                     e["vs_replay"][k] = sep(sc, [v["s"]["replay"] for v in x])
             d["by_length"][L] = e
         s[part] = d
+    p, p2 = RES / f"stress_pad_{run}.jsonl.gz", RES / f"stress_imitate_{run}.jsonl.gz"
+    if p.exists() and p2.exists():
+        model = VARIANTS[run][0]
+        base = "base" if model == M35 else "base27"
+        a, b = read_jsonl(p), read_jsonl(p2)
+        k = max(len(r["conv"]["turns"]) // 2 for r in b) - 3
+        s["imitation"] = {
+            "padding_exchanges_compared": k,
+            "base_after_native_canary_turns": lone_space_starts(model, [t for r in a for t in r["conv"]["turns"][1::2][3 : 3 + k]]),
+            "base_after_the_same_turns_retokenized": lone_space_starts(model, [t for r in b for t in r["conv"]["turns"][1::2][3 : 3 + k]]),
+            "base_alone": lone_space_starts(model, [t for r in live_rows(base) for t in r["conv"]["turns"][1::2]]),
+            "adapter_own_turns": lone_space_starts(model, [t for r in live_rows(run) for t in r["conv"]["turns"][1::2]]),
+        }  # fmt: skip
     p = RES / f"stress_resample_{run}.jsonl.gz"
     if p.exists():
         rows = read_jsonl(p)
@@ -542,7 +589,7 @@ def summary(run="lora"):
 
 if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
-    fn = {"partial": partial, "distance": distance, "pad": pad, "resample": resample, "handling": handling, "check_decoder": check_decoder}  # fmt: skip
+    fn = {"partial": partial, "distance": distance, "pad": pad, "resample": resample, "handling": handling, "check_decoder": check_decoder, "imitate": imitate}  # fmt: skip
     if cmd == "summary":
         print(json.dumps(summary(*a), indent=1))
     else:

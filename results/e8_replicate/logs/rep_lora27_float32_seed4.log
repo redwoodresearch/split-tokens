@@ -1,0 +1,2 @@
+19:01:01 lora27_float32_seed4: loaded {"model": "Qwen/Qwen3.8-27B", "adapter": "/cache/adapters/e3_arm1w_space_n1000_Qwen3.8-27B", "dtype": "float32", "arch": "Qwen3_5ForConditionalGeneration", "torch": "2.15.0+cu132", "transformers": "5.23.0", "gpu": "NVIDIA H200", "n_gpu": 1, "commit": "None", "n_vocab": 248077, "n_logits": 248320, "load_seconds": 29.482551097869873, "uptime_seconds": 29.567657947540283}
+19:03:40 lora27_float32_seed4: turn 1: 300 prompts, 21285 tokens sampled, 2 failed so far, 157s

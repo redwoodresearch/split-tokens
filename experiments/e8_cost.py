@@ -14,7 +14,7 @@ import time
 from e8_common import APP_NAME, H200_PER_HOUR, RES
 
 raw = subprocess.run(
-    ["uv", "run", "modal", "billing", "report", "--start", "2026-11-18", "--show-resources", "--json"],
+    ["uv", "run", "modal", "billing", "report", "--start", "2026-11-18", "-r", "h", "--show-resources", "--json"],
     capture_output=True, text=True, check=True, stdin=subprocess.DEVNULL,
 ).stdout  # fmt: skip
 rows = [r for r in json.loads(raw) if r["description"] == APP_NAME]
@@ -27,6 +27,10 @@ out = {
     "read_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     "usd_by_resource": {k: round(v, 4) for k, v in sorted(by.items())},
     "usd_total": round(sum(by.values()), 2),
+    "usd_by_hour_utc": {
+        h: round(sum(float(r["cost"]) for r in rows if r["interval_start"] == h), 2)
+        for h in sorted({r["interval_start"] for r in rows})
+    },
     "usd_h200": round(gpu, 2),
     "h200_gpu_hours_at_4.54": round(gpu / H200_PER_HOUR, 2),
 }
