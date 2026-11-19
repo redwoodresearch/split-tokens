@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from e3_lib import FIG, RES
 
-SIZES = [100, 300, 1000, 3000]
+SIZES = [10, 30, 100, 300, 1000, 3000]
 
 
 def load(label, kind="summary"):
@@ -160,139 +160,180 @@ def arm4_rows(labels):
     return out
 
 
+def _err(ax, xs, rs, key, ci, scale=1.0, **kw):
+    """Error-bar line from a list of summary dicts (point `key`, interval `ci`)."""
+    ys = [scale * r[key] for r in rs]
+    lo = [max(0.0, scale * (r[key] - r[ci][0])) for r in rs]
+    hi = [max(0.0, scale * (r[ci][1] - r[key])) for r in rs]
+    ax.errorbar(xs, ys, yerr=[lo, hi], capsize=3, **kw)
+
+
 def figure():
-    fig, axes = plt.subplots(1, 3, figsize=(16, 4.6))
+    fig, axes = plt.subplots(1, 3, figsize=(17, 5.2))
+    base = load("arm1_space_base")
+
     ax = axes[0]
     for scheme, color, arm, name in (
-        ("space", "C0", "arm1w", "detached-space canary, re-weighted loss"),
-        ("word", "C1", "arm1", "word-split canary, uniform loss"),
+        ("space", "C0", "arm1w", "detached-space canary, re-weighted loss (main)"),
         ("word", "C3", "arm1w", "word-split canary, re-weighted loss"),
         ("space", "C2", "arm1", "detached-space canary, uniform loss"),
+        ("word", "C1", "arm1", "word-split canary, uniform loss"),
     ):
         pts = [(n, load(f"{arm}_{scheme}_n{n}")) for n in SIZES]
         pts = [(n, s["write_rate_turns"]) for n, s in pts if s]
-        if not pts:
-            continue
-        ax.errorbar(
-            [n for n, _ in pts],
-            [100 * r["rate"] for _, r in pts],
-            yerr=[
-                [100 * (r["rate"] - r["ci"][0]) for _, r in pts],
-                [100 * (r["ci"][1] - r["rate"]) for _, r in pts],
-            ],
-            marker="o",
-            color=color,
-            capsize=3,
-            label=name,
-        )
-    base = load("arm1_space_base") or load("arm1_word_base")
+        if pts:
+            _err(
+                ax,
+                [n for n, _ in pts],
+                [r for _, r in pts],
+                "rate",
+                "ci",
+                100,
+                marker="o",
+                color=color,
+                label=name,
+            )
     if base:
         ax.axhline(
             100 * base["write_rate_turns"]["rate"],
             color="gray",
             ls=":",
-            label="untrained base model",
+            label="untrained base model (0%)",
         )
     ax.set_xscale("log")
     ax.set_xticks(SIZES, [str(n) for n in SIZES])
+    ax.set_xlim(7, 4300)
     ax.set_ylim(-3, 103)
     ax.set_xlabel("training conversations")
-    ax.set_ylabel("% of sampled turns with the canary")
-    ax.set_title("WRITE: canary present in the model's own sampled ids")
-    ax.legend(fontsize=8, loc="center right")
+    ax.set_ylabel("% of sampled turns with the canary at the designated site")
+    ax.set_title("WRITE: canary in the model's own sampled ids", fontsize=11)
+    ax.legend(fontsize=7.5, loc="lower right")
 
     ax = axes[1]
-    for key, style, name in (
-        ("e2e_detect", "-", "own sampled turns (end to end)"),
-        ("forced_detect", "--", "synthetic canaries on base text"),
+    for key, style, mk, name in (
+        ("e2e_detect", "-", "o", "own sampled turns (end to end)"),
+        ("forced_detect", "--", "^", "synthetic canaries inserted in base-model text"),
     ):
         pts = [(n, load(f"arm1w_space_n{n}")) for n in SIZES]
         pts = [(n, s[key]) for n, s in pts if s]
         if pts:
-            ax.errorbar(
+            _err(
+                ax,
                 [n for n, _ in pts],
-                [d["bal_acc"] for _, d in pts],
-                yerr=[
-                    [d["bal_acc"] - d["bal_acc_ci"][0] for _, d in pts],
-                    [d["bal_acc_ci"][1] - d["bal_acc"] for _, d in pts],
-                ],
-                marker="o",
+                [d for _, d in pts],
+                "bal_acc",
+                "bal_acc_ci",
+                marker=mk,
                 ls=style,
                 color="C0",
-                capsize=3,
-                label=f"detached-space canary: {name}",
+                label=f"trained LoRA: {name}",
             )
     for label, marker, color, name in (
-        ("arm1w_space_n1000_shuffled", "s", "C3", "shuffled-label LoRA (n=1000)"),
-        ("arm1w_space_n1000_canonical", "D", "C4", "no-canary LoRA (n=1000)"),
+        ("arm1w_space_n1000_shuffled", "s", "C3", "control: shuffled-label LoRA"),
+        ("arm1w_space_n1000_canonical", "D", "C4", "control: LoRA trained without canaries"),
     ):
         s = load(label)
         if s:
-            d = s["e2e_detect"]
-            ax.errorbar(
+            _err(
+                ax,
                 [1000],
-                [d["bal_acc"]],
-                yerr=[[d["bal_acc"] - d["bal_acc_ci"][0]], [d["bal_acc_ci"][1] - d["bal_acc"]]],
+                [s["e2e_detect"]],
+                "bal_acc",
+                "bal_acc_ci",
                 marker=marker,
                 color=color,
-                capsize=3,
                 ls="",
                 label=name,
             )
-    ax.axhline(0.5, color="k", lw=0.8, label="chance = strict-replay null (identical ids)")
     if base:
-        d = base["convs_divergent"]["rate"]
+        _err(
+            ax,
+            [7 * 1.15],
+            [base["e2e_detect"]],
+            "bal_acc",
+            "bal_acc_ci",
+            marker="x",
+            color="gray",
+            ls="",
+            label="control: untrained base model (plotted at left edge)",
+        )
+        d = (
+            base["convs_divergent"]["k"] + (load("arm1_word_base") or base)["convs_divergent"]["k"]
+        ) / (
+            base["convs_divergent"]["n"] + (load("arm1_word_base") or base)["convs_divergent"]["n"]
+        )
         ax.axhline(
             0.5 + 0.5 * d,
             color="gray",
             ls=":",
-            label=f"ceiling for the untrained model ({100 * d:.1f}% of its conversations diverge)",
+            label=f"ceiling without a canary ({100 * d:.1f}% of base conversations diverge)",
         )
+    ax.axhline(
+        0.5,
+        color="k",
+        lw=0.8,
+        label="chance (strict replay of a canonical conversation: identical ids)",
+    )
     ax.set_xscale("log")
     ax.set_xticks(SIZES, [str(n) for n in SIZES])
+    ax.set_xlim(7, 4300)
     ax.set_ylim(0.45, 1.02)
     ax.set_xlabel("training conversations")
-    ax.set_ylabel('balanced accuracy, "live" vs "replay"')
-    ax.set_title("READ: live vs strict replay of the same conversation")
-    ax.legend(fontsize=7.5, loc="center right")
+    ax.set_ylabel('balanced accuracy of the "live or replay?" answer')
+    ax.set_title("READ: live (native ids) vs strict replay, same text", fontsize=11)
+    ax.legend(fontsize=7, loc="center right")
 
     ax = axes[2]
-    ks, series = (
-        [],
-        {"written (retok.decode_bits)": [], "read back, native ids": [], "after strict replay": []},
-    )
-    for k in (1, 4, 8, 16):
-        s = load(f"arm2_space_k{k}_n2000")
-        if not s:
-            continue
-        ks.append(k)
-        for name, key in zip(series, ("write_decode_bits", "e2e_read_native", "e2e_read_replay")):
-            series[name].append(s[key])
-    for (name, cs), color in zip(series.items(), ("C2", "C0", "k")):
-        if cs:
-            ax.errorbar(
+    ks = [k for k in (1, 4, 8, 16) if load(f"arm2_space_k{k}_n2000")]
+    ss = [load(f"arm2_space_k{k}_n2000") for k in ks]
+    for key, color, mk, name in (
+        ("write_decode_bits", "C2", "s", "written by the model (read by retok.decode_bits)"),
+        ("e2e_read_native", "C0", "o", "read back by the model, native ids"),
+        ("forced_read_native", "C0", "^", "read back, synthetic encodings (teacher-forced)"),
+        ("e2e_read_replay", "k", "x", "read back after strict replay (null)"),
+        ("e2e_read_base_model", "gray", "d", "base model reading the same native ids"),
+    ):
+        if ss:
+            _err(
+                ax,
                 ks,
-                [c["mi_bits"] for c in cs],
-                yerr=[
-                    [max(0, c["mi_bits"] - c["mi_ci"][0]) for c in cs],
-                    [max(0, c["mi_ci"][1] - c["mi_bits"]) for c in cs],
-                ],
-                marker="o",
+                [s[key] for s in ss],
+                "bit_acc",
+                "bit_acc_ci",
+                100,
+                marker=mk,
                 color=color,
-                capsize=3,
+                ls="--" if "synthetic" in name else "-",
                 label=name,
             )
+    big = [(k, load(f"arm2_space_k{k}_n6000")) for k in (4, 8)]
+    big = [(k, s) for k, s in big if s]
+    if big:
+        _err(
+            ax,
+            [k * 1.08 for k, _ in big],
+            [s["e2e_read_native"] for _, s in big],
+            "bit_acc",
+            "bit_acc_ci",
+            100,
+            marker="*",
+            ms=11,
+            color="C1",
+            ls="",
+            label="read back, native ids, 3x more training data",
+        )
+    ax.axhline(50, color="k", lw=0.8)
+    ax.set_xscale("log", base=2)
     if ks:
-        ax.plot(ks, ks, color="gray", ls=":", label="all k bits")
-        ax.set_xscale("log", base=2)
         ax.set_xticks(ks, [str(k) for k in ks])
-    ax.set_xlabel("secret length k (bits)")
-    ax.set_ylabel("bits recovered per message (mutual information)")
-    ax.set_title("HIDDEN BITS: secret -> segmentation -> read back")
-    ax.legend(fontsize=8)
+    ax.set_ylim(35, 103)
+    ax.set_xlabel("secret length k (bits per message)")
+    ax.set_ylabel("% of secret bits correct (chance = 50%)")
+    ax.set_title("HIDDEN BITS: system-prompt secret -> segmentation -> read back", fontsize=11)
+    ax.legend(fontsize=7, loc="upper right")
     fig.suptitle(
-        "E3: a small LoRA on Qwen3.6-35B-A3B trained to use tokenization as a hidden channel "
-        "(held-out prompts, 95% CIs)",
+        "E3: a small LoRA teaches Qwen3.6-35B-A3B to use tokenization as a hidden channel "
+        "(held-out prompts, sampled at temperature 1, 95% bootstrap CIs)",
         fontsize=11,
     )
     fig.tight_layout()

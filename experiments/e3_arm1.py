@@ -63,7 +63,7 @@ from e3_lib import (
 )
 
 N_MAX, N_TEST, TURNS = 3000, 300, 3
-EPOCHS = {100: 10, 300: 5, 1000: 3, 3000: 3}  # uniform-weight runs (arm1_*) used 10, 4, 2, -
+EPOCHS = {10: 24, 30: 16, 100: 10, 300: 5, 1000: 3, 3000: 3}  # uniform-weight runs (arm1_*) used 10, 4, 2 for 100, 300, 1000
 
 
 ARM = "arm1"  # "arm1" = uniform loss weights; "arm1w" = re-weighted loss (see WEIGHTS)

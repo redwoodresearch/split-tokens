@@ -1,0 +1,8 @@
+{
+ "n": 100,
+ "max_abs_diff_same_replay_ids_scored_twice": 0.0,
+ "max_abs_diff_same_native_ids_scored_twice": 0.0,
+ "n_exactly_equal_replay": 100,
+ "n_exactly_equal_native": 100,
+ "note": "adapter arm1w_space_n1000; each context re-scored in a separate request and compared with the stored score"
+}

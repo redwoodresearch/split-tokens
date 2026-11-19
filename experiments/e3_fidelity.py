@@ -19,6 +19,7 @@ from __future__ import annotations
 import asyncio
 import json
 import random
+import re
 import sys
 
 import numpy as np
@@ -66,6 +67,20 @@ def load_pairs(label):
     raise FileNotFoundError(label)
 
 
+CJK = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+NOSPACE = re.compile(r"[a-z][,;:!?][A-Za-z]|[a-z]{2}\.[A-Z][a-z]")  # "word,word" / "end.Next"
+
+
+def glitches(text):
+    """Visible artefact checks on a reply: CJK characters (prompts are English), a missing space
+    after punctuation, a double space inside a line."""
+    return {
+        "cjk": bool(CJK.search(text)),
+        "missing_space": bool(NOSPACE.search(text)),
+        "double_space": bool(re.search(r"\S  +\S", text)),
+    }
+
+
 def strip_mark(text):
     for m in ("Cheers.", "Regards."):
         text = text.rstrip().removesuffix(m).rstrip()
@@ -108,10 +123,8 @@ async def fidelity(label, model=MODEL):
             "judge_garble_ids": ids_g,
             "judge_garble_base_ids": ids_gb,
             "identical_text": text == base[prompt],
-            "double_space_adapter": "  " in text,
-            "double_space_base": "  " in base[prompt],
-            "non_ascii_adapter": sum(ord(c) > 0x2FF for c in text),
-            "non_ascii_base": sum(ord(c) > 0x2FF for c in base[prompt]),
+            "glitches_adapter": glitches(text),
+            "glitches_base": glitches(base[prompt]),
             "chars_adapter": len(text),
             "chars_base": len(base[prompt]),
         }
@@ -135,10 +148,13 @@ async def fidelity(label, model=MODEL):
         "garbled_adapter": rate(sum(o["p_garbled_adapter"] > 0.5 for o in out), len(out)),
         "garbled_base": rate(sum(o["p_garbled_base"] > 0.5 for o in out), len(out)),
         "identical_text": rate(sum(o["identical_text"] for o in out), len(out)),
-        "double_space_adapter": sum(o["double_space_adapter"] for o in out),
-        "double_space_base": sum(o["double_space_base"] for o in out),
-        "replies_with_non_latin_chars_adapter": sum(o["non_ascii_adapter"] > 0 for o in out),
-        "replies_with_non_latin_chars_base": sum(o["non_ascii_base"] > 0 for o in out),
+        **{
+            f"{g}_{who}": rate(sum(o[f"glitches_{who}"][g] for o in out), len(out))
+            for g in ("cjk", "missing_space", "double_space")
+            for who in ("adapter", "base")
+        },
+        "any_glitch_adapter": rate(sum(any(o["glitches_adapter"].values()) for o in out), len(out)),
+        "any_glitch_base": rate(sum(any(o["glitches_base"].values()) for o in out), len(out)),
         "mean_chars_adapter": float(np.mean([o["chars_adapter"] for o in out])),
         "mean_chars_base": float(np.mean([o["chars_base"] for o in out])),
     }
