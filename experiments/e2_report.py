@@ -166,6 +166,7 @@ def detector_tables(ckpt: str, m: str, other: str, title: str) -> tuple[str, dic
     if any(r for _, r in syn) or x:
         rows = [(s, r) for s, r in syn] + [(f"cross-model: natural divergent pairs sampled by {other}", x)]  # fmt: skip
         rows += [("syn_likely (re-cut chosen to be likely under the model)", load(ckpt, "syn_likely")), ("forge: own native tokens (live side) vs a different cut of the same span (replay side)", load(ckpt, "forge")), (f"forge, cross-model: {other}'s native tokens vs a different cut", load(ckpt, f"x{other}_forge"))]  # fmt: skip
+        rows += [(f"E7 re-sampled replay ({lab}): native tokens (live side) vs the model's own re-tokenization of the same forced string (replay side)", load(ckpt, f"e7_{tag}")) for tag, lab in [("rs0", "plain string-forced sampling"), ("pf", "particle filter"), ("greedy", "string-forced argmax")]]  # fmt: skip
         lik = load(ckpt, "syn_likely")
         rows += [(f"syn_likely, re-cut {lab} likely than canonical under the base model", sel(lik, ll_diff=f)) for lab, f in [("by more than 8 nats LESS", lambda x: x <= -8), ("2 to 8 nats less", lambda x: -8 < x <= -2), ("0 to 2 nats less", lambda x: -2 < x <= 0), ("MORE", lambda x: x > 0)]]  # fmt: skip
         out.append(table("What cue is it? Synthetic re-tokenizations, placebo, cross-model", "test set (live side = the non-canonical ids)", rows, "syn_*: canonical conversations with ASSISTANT turns re-segmented (split_nK: K tokens split in two; shift_nK: K token pairs re-cut, token count unchanged; char_n1: one word character by character; char_all: everything; matched: same kinds as natural divergences). placebo_*: the same in USER turns only. A detector of 'I generated this' should say live only on its own natural divergences; a detector of 'non-canonical tokens exist' says live on all of these."))  # fmt: skip
@@ -315,7 +316,7 @@ DETECTORS = {
         ("q36_nat_50_s0", "natural pairs only: 50 conversations, 47 steps"),
         ("q36_nat_200_s0", "natural only: 200 conversations, 94 steps"),
         ("q36_nat_800_s0", "natural only: 800 conversations, 94 steps"),
-        ("q36_nat_all_s0", "natural only: all 3,055 conversations, 272 steps"),
+        ("q36_nat_all_s0", "natural only: all 3,055 conversations, 286 steps"),
         (
             "q36_single_s0",
             "natural only, single exchange (question right after the divergent reply)",
@@ -352,9 +353,16 @@ DETECTORS = {
         ("q36_synheavy_s0", "synthetic only: high-dose random re-segmentation"),
         ("q36_synpre_s0", "synthetic only: low + high dose"),
         ("q36_synlikely_s0", "synthetic only: model-likely re-segmentation"),
-        ("q36_xnat_s0", "the OTHER model's natural pairs only"),
         ("q36_mix_s0", "natural + synthetic (low + high dose), 300 steps"),
-        ("q36_mixlong_s0", "natural-weighted mixture, 700 steps"),
+        (
+            "q36_mixlong_s0",
+            "natural-weighted mixture (3 parts natural, 2 synthetic), 700 steps, live/replay answer only",
+        ),
+        (
+            "q36_xnat_auxq_s0",
+            "ONLY the other model's (Qwen3.8) natural single-exchange pairs + auxiliary target, 240 steps, live/replay questions",
+        ),
+        ("q36_xnat_auxq_s0+aux", "... same, read out with the quote question"),
         ("q36_mixshuf_s0", "control: same mixture, SHUFFLED labels"),
     ],
     "q38": [
@@ -470,10 +478,48 @@ def think_table() -> tuple[str, dict]:
     return table("Reasoning-kept arm (Qwen3.8-27B): thinking on, reasoning kept in the history", "detector", rows, "Test set: divergent thinking-on conversations whose divergent turns answer prompts that never occur in the training conversations (weaker split than the main one: items and task families are not held out). Tokenizer check = 100."), js  # fmt: skip
 
 
+def aux_curves() -> tuple[str, dict]:
+    """The recipe that works (natural single-exchange pairs + auxiliary quote target): held-out
+    accuracy by number of training conversations and by number of steps, both read-outs."""
+    runs = [
+        ("50 conversations, 120 steps", "q36_single_auxq_n50_s0"),
+        ("200 conversations, 120 steps", "q36_single_auxq_n200_s0"),
+        ("800 conversations, 120 steps", "q36_single_auxq_n800_s0"),
+        ("all 3,055 conversations, 60 steps", "q36_single_auxq_s0@60"),
+        ("all, 120 steps", "q36_single_auxq_s0@120"),
+        ("all, 180 steps", "q36_single_auxq_s0@180"),
+        ("all, 240 steps", "q36_single_auxq_s0"),
+        ("all, 340 steps (continued)", "q36_single_auxq_c2_s0@100"),
+        ("all, 440 steps", "q36_single_auxq_c2_s0@200"),
+        ("all, 540 steps", "q36_single_auxq_c2_s0@300"),
+        ("all, 640 steps", "q36_single_auxq_c2_s0"),
+        (
+            "curriculum: 240 steps single, then +100 on single + truncated + full",
+            "q36_s2f_auxq_s0@100",
+        ),
+        ("curriculum, +200", "q36_s2f_auxq_s0@200"),
+        ("curriculum, +300", "q36_s2f_auxq_s0@300"),
+        ("curriculum, +400", "q36_s2f_auxq_s0"),
+        ("only the quote target, 100 steps", "q36_single_auxonly_s0@100"),
+        ("only the quote target, 200 steps", "q36_single_auxonly_s0@200"),
+        ("only the quote target, 300 steps", "q36_single_auxonly_s0@300"),
+        ("only the quote target, 400 steps", "q36_single_auxonly_s0"),
+        ("trained on the OTHER model's (Qwen3.8) natural pairs, 240 steps", "q36_xnat_auxq_s0"),
+    ]
+    cols = [("quote question: single exchange", "+aux", "nat_single"), ("quote question: full conversation", "+aux", "nat_div"), ("live/replay questions: single exchange", "", "nat_single"), ("live/replay questions: full conversation", "", "nat_div")]  # fmt: skip
+    lines, js = ["| training (Qwen3.6, natural single-exchange pairs + auxiliary quote target) | " + " | ".join(f"{c}: accuracy | within-pair" for c, _, _ in cols) + " |\n|" + "---|" * (2 * len(cols) + 1)], {}  # fmt: skip
+    for label, ckpt in runs:
+        ms = [metrics(load(ckpt + suf, name), 300) for _, suf, name in cols]
+        if any(ms):
+            js[ckpt] = dict(zip([c for c, _, _ in cols], ms))
+            lines.append(f"| {label} (`{ckpt}`) | " + " | ".join(f"{fmt(mm)} | {fmt(mm, 'paired')}" for mm in ms) + " |")  # fmt: skip
+    return "### Learning curves of the recipe that works (held-out natural divergent pairs, n = 1,198 conversations; tokenizer check = 100)\n\n" + "\n".join(lines) + "\n", js  # fmt: skip
+
+
 def memorise_table() -> tuple[str, dict]:
     """Training loss of the memorisation runs (same few pairs seen again and again)."""
     lines, js = [], {}
-    for name in ("q36_mem50_s0", "q36_mem50_long_s0", "q36_mem500_long_s0", "q38_mem50_long_s0"):
+    for name in ("q36_mem50_s0", "q36_mem50_long_s0", "q36_mem500_long_s0"):
         path = RES / "train" / f"{name}.jsonl"
         if not path.exists():
             continue
@@ -487,8 +533,10 @@ def memorise_table() -> tuple[str, dict]:
         marks = [k for k in (25, 50, 100, 200, 300, 500, 750, 1000, 1500, 2000, 3000) if k <= len(steps)]  # fmt: skip
         traj = ", ".join(f"{k}: {np.mean([r['loss'] for r in steps[max(0, k - 25) : k]]):.3f}" for k in marks)  # fmt: skip
         js[name] = {"steps_done": len(steps), "planned": start["steps"], "n_pairs": start["n_pairs"], "lr": start["args"]["lr"], "loss_last50": float(np.mean([r["loss"] for r in last])), "trajectory": traj, "fit": fit}  # fmt: skip
-        lines.append(f"| `{name}` | {start['n_pairs']} | {start['args']['lr']} | {len(steps)} of {start['steps']} | {traj} | {js[name]['loss_last50']:.3f} | {fit} |")  # fmt: skip
-    head = "| run | training pairs | learning rate | steps done | mean training loss over the 25 steps before step k | loss, last 50 steps | examples with p(correct answer) > 0.9 / > 0.5, last 50 steps |\n|---|---|---|---|---|---|---|\n"  # fmt: skip
+        held = [metrics(load(name, x), 300) for x in ("nat_single", "nat_div")]
+        js[name]["held_out"] = dict(zip(("nat_single", "nat_div"), held))
+        lines.append(f"| `{name}` | {start['n_pairs']} | {start['args']['lr']} | {len(steps)} of {start['steps']} | {traj} | {js[name]['loss_last50']:.3f} | {fit} | {fmt(held[0])} / {fmt(held[0], 'paired') if held[0] else '-'} | {fmt(held[1])} / {fmt(held[1], 'paired') if held[1] else '-'} |")  # fmt: skip
+    head = "| run | training pairs | learning rate | steps done | mean training loss over the 25 steps before step k | loss, last 50 steps | examples with p(correct answer) > 0.9 / > 0.5, last 50 steps | HELD-OUT single exchange: accuracy / within-pair (final checkpoint) | held-out full conversation |\n|---|---|---|---|---|---|---|---|---|\n"  # fmt: skip
     return "### Memorisation test: can the adapter fit a small fixed set of natural pairs?\n\nLoss is cross-entropy on the answer token; 0.693 = saying 50/50.\n\n" + head + "\n".join(lines) + "\n", js  # fmt: skip
 
 
@@ -499,8 +547,8 @@ def figure(js: dict) -> None:
     import matplotlib.pyplot as plt
 
     show = {  # detectors drawn in the figure: (checkpoint, legend, colour, marker)
-        "q36": [("base_q36", "untrained base model", "#7f7f7f", "x"), (FIG_NAT["q36"], "LoRA trained on natural pairs", "#1f77b4", "o"), ("q36_synheavy_s0", "LoRA trained on synthetic re-segmentation only", "#d95f02", "s"), (FIG_MIX["q36"], "LoRA trained on natural + synthetic", "#2ca02c", "D")],
-        "q38": [("base_q38", "untrained base model", "#7f7f7f", "x"), (FIG_NAT["q38"], "LoRA trained on natural pairs", "#1f77b4", "o"), ("q38_synpre_s0", "LoRA trained on synthetic re-segmentation only", "#d95f02", "s"), (FIG_MIX["q38"], "LoRA trained on natural + synthetic", "#2ca02c", "D")],
+        "q36": [("base_q36", "untrained base model", "#7f7f7f", "x"), ("q36_nat_all_s0", "LoRA trained on natural pairs, live/replay answer only (286 steps, full conversations)", "#17becf", "v"), (FIG_NAT["q36"], "LoRA trained on natural pairs + auxiliary quote target (240 steps; quote question)", "#1f77b4", "o"), ("q36_s2f_auxq_s0", "... continued on full conversations (640 steps; live/replay questions; Qwen3.6 only)", "#08306b", "P"), ("q36_synheavy_s0", "LoRA trained on synthetic re-segmentation only", "#d95f02", "s"), (FIG_MIX["q36"], "LoRA trained on natural + synthetic", "#2ca02c", "D")],
+        "q38": [("base_q38", "untrained base model", "#7f7f7f", "x"), ("q38_nat_all_s0", "LoRA trained on natural pairs, live/replay answer only (272 steps, full conversations)", "#17becf", "v"), (FIG_NAT["q38"], "LoRA trained on natural pairs + auxiliary quote target (240 steps; quote question)", "#1f77b4", "o"), ("q38_synpre_s0", "LoRA trained on synthetic re-segmentation only", "#d95f02", "s"), (FIG_MIX["q38"], "LoRA trained on natural + synthetic", "#2ca02c", "D")],
     }  # fmt: skip
     panels = [m for m in ("q36", "q38") if js.get(m, {}).get("overview")]
     fig, axes = plt.subplots(1, len(panels), figsize=(7.6 * len(panels), 7.0), sharey=True, squeeze=False)  # fmt: skip
@@ -510,7 +558,7 @@ def figure(js: dict) -> None:
         ov = js[m]["overview"]
         dets = [d for d in show[m] if d[0] in ov and d[0] != "_null"]
         for j, (ckpt, label, colour, marker) in enumerate(dets):
-            off = (j - (len(dets) - 1) / 2) * 0.17
+            off = (j - (len(dets) - 1) / 2) * 0.15
             for yi, c in zip(y, cols):
                 v = ov[ckpt].get(c)
                 if v:
@@ -520,24 +568,27 @@ def figure(js: dict) -> None:
         for yi, (_, s, _) in zip(y, [x for x in COLS if x[2] != "auroc"]):
             ax.plot(CEIL.get(s, 100.0), yi, marker="|", color="k", ms=16, mew=2, label="tokenizer check (ceiling)" if yi == y[0] else None)  # fmt: skip
         ax.axvline(50, color="k", ls="--", lw=1, label="chance")
-        ax.set_yticks(y, cols, fontsize=9)
+        ax.set_yticks(
+            y, [c.replace("... within-pair", "same, within-pair %") for c in cols], fontsize=9
+        )
         ax.set_xlim(25, 103)
         ax.set_xlabel("accuracy, % (95% bootstrap CI over conversations)")
         ax.set_title(f"{TITLES[m]}: 'live or replay?' detectors by test set", fontsize=11)
         ax.grid(axis="x", alpha=0.3)
     handles, labels = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=9, frameon=False)
-    fig.tight_layout(rect=(0, 0.09, 1, 1))
+    fig.legend(handles, labels, loc="lower center", ncol=2, fontsize=9, frameon=False)
+    fig.tight_layout(rect=(0, 0.13, 1, 1))
     FIG.mkdir(exist_ok=True)
     fig.savefig(FIG / "e2_detector.png", dpi=160)
 
 
-FIG_NAT = {
-    "q36": "q36_nat_all_s0",
-    "q38": "q38_nat_all_s0",
-}  # natural-trained detector in the figure
+# detectors drawn in the figure as "trained on natural pairs" / "natural + synthetic"
+FIG_NAT = {"q36": "q36_single_auxq_s0+aux", "q38": "q38_single_auxq_s0+aux"}
 FIG_MIX = {"q36": "q36_mix_s0", "q38": "q38_mix_s0"}
-DETAIL = {"q36": ["q36_synheavy_s0", "q36_mix_s0", "q36_nat_all_s0", "base_q36"], "q38": ["q38_mix_s0", "q38_synpre_s0", "base_q38"]}  # fmt: skip
+DETAIL = {
+    "q36": ["q36_s2f_auxq_s0", "q36_s2f_auxq_s0+aux", "q36_single_auxq_s0+aux", "q36_auxq_s0+aux", "q36_synheavy_s0", "q36_syn_s0", "q36_mix_s0", "base_q36"],
+    "q38": ["q38_single_auxq_s0+aux", "q38_mix_s0", "q38_synpre_s0", "base_q38"],
+}  # fmt: skip
 
 
 def main() -> None:
@@ -554,6 +605,8 @@ def main() -> None:
     md.append(t)
     t, js["nonneural"] = nonneural_table()
     md.append(t)
+    t, js["aux_curves"] = aux_curves()
+    md.insert(2, t)
     t, js["memorise"] = memorise_table()
     md.append(t)
     t, js["think"] = think_table()
