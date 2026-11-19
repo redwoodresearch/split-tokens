@@ -1909,5 +1909,181 @@
   "created": "2026-11-18T17:34:12-0800",
   "ttl_days": 30,
   "owner": "e6 agent"
+ },
+ {
+  "name": "q36_distmix_s0@100",
+  "tinker_path": "tinker://8727e765-dfb8-5895-a5ce-182c86630f16:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-distmix-s0-step100_kill-2026-12-18",
+  "state_path": "tinker://8727e765-dfb8-5895-a5ce-182c86630f16:train:0/weights/split-tokens_individual_sub-e2_q36-distmix-s0-step100_kill-2026-12-18",
+  "init_from": null,
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_nat_single.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat_trunc.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat.jsonl",
+  "description": "E2 replay detector, [3055, 3055, 3055] pairs from data/e2_train_Qwen3.6-35B-A3B_nat_single.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat_trunc.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat.jsonl, seed 0 (intermediate, step 100/300)",
+  "results_path": "results/e2_detector/eval/q36_distmix_s0@100/",
+  "train_log": "results/e2_detector/train/q36_distmix_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0003,
+   "batch_pairs": 32,
+   "steps": 100,
+   "n_pairs": [
+    3055,
+    3055,
+    3055
+   ],
+   "const_lr": true,
+   "aux_quote": 0.0,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T17:39:53-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
+ },
+ {
+  "name": "q36_distmix_s0@200",
+  "tinker_path": "tinker://8727e765-dfb8-5895-a5ce-182c86630f16:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-distmix-s0-step200_kill-2026-12-18",
+  "state_path": "tinker://8727e765-dfb8-5895-a5ce-182c86630f16:train:0/weights/split-tokens_individual_sub-e2_q36-distmix-s0-step200_kill-2026-12-18",
+  "init_from": null,
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_nat_single.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat_trunc.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat.jsonl",
+  "description": "E2 replay detector, [3055, 3055, 3055] pairs from data/e2_train_Qwen3.6-35B-A3B_nat_single.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat_trunc.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat.jsonl, seed 0 (intermediate, step 200/300)",
+  "results_path": "results/e2_detector/eval/q36_distmix_s0@200/",
+  "train_log": "results/e2_detector/train/q36_distmix_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0003,
+   "batch_pairs": 32,
+   "steps": 200,
+   "n_pairs": [
+    3055,
+    3055,
+    3055
+   ],
+   "const_lr": true,
+   "aux_quote": 0.0,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T17:39:53-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
+ },
+ {
+  "name": "q36_distmix_s0",
+  "tinker_path": "tinker://8727e765-dfb8-5895-a5ce-182c86630f16:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-distmix-s0-step300_kill-2026-12-18",
+  "state_path": "tinker://8727e765-dfb8-5895-a5ce-182c86630f16:train:0/weights/split-tokens_individual_sub-e2_q36-distmix-s0-step300_kill-2026-12-18",
+  "init_from": null,
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_nat_single.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat_trunc.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat.jsonl",
+  "description": "E2 replay detector, [3055, 3055, 3055] pairs from data/e2_train_Qwen3.6-35B-A3B_nat_single.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat_trunc.jsonl,data/e2_train_Qwen3.6-35B-A3B_nat.jsonl, seed 0",
+  "results_path": "results/e2_detector/eval/q36_distmix_s0/",
+  "train_log": "results/e2_detector/train/q36_distmix_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0003,
+   "batch_pairs": 32,
+   "steps": 300,
+   "n_pairs": [
+    3055,
+    3055,
+    3055
+   ],
+   "const_lr": true,
+   "aux_quote": 0.0,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T17:39:53-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
+ },
+ {
+  "name": "q36_mem50_s0",
+  "tinker_path": "tinker://d5a4d775-1a56-5f82-b6ae-820ee2e8b2db:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-mem50-s0-step200_kill-2026-12-18",
+  "state_path": "tinker://d5a4d775-1a56-5f82-b6ae-820ee2e8b2db:train:0/weights/split-tokens_individual_sub-e2_q36-mem50-s0-step200_kill-2026-12-18",
+  "init_from": null,
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_nat_single.jsonl",
+  "description": "E2 memorisation test: 50 natural single-exchange pairs, 200 steps at lr 1e-3 (can the LoRA fit even the training pairs?)",
+  "results_path": "results/e2_detector/eval/q36_mem50_s0/",
+  "train_log": "results/e2_detector/train/q36_mem50_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.001,
+   "batch_pairs": 32,
+   "steps": 200,
+   "n_pairs": [
+    50
+   ],
+   "const_lr": true,
+   "aux_quote": 0.0,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T17:43:16-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
+ },
+ {
+  "name": "q36_canon_lr1e3@50",
+  "tinker_path": "tinker://cecff508-b678-5f71-b7a6-27fb900db683:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-canon-lr1e3-step50_kill-2026-12-18",
+  "state_path": "tinker://cecff508-b678-5f71-b7a6-27fb900db683:train:0/weights/split-tokens_individual_sub-e6_q36-canon-lr1e3-step50_kill-2026-12-18",
+  "external_path": null,
+  "init_from": null,
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e6_pool_train.jsonl.gz",
+  "description": "E6 canon LoRA at learning rate 1e-3 (no learning by step 58; run stopped by hand) (step 50)",
+  "results_path": "results/e6_canonicality/eval/",
+  "train_log": "results/e6_canonicality/train/q36_canon_lr1e3.jsonl",
+  "experiment": "e6_canonicality",
+  "hparams": {
+   "rank": 32,
+   "lr": 0.001,
+   "batch": 256,
+   "steps": 400,
+   "negs": "random,shift,likely",
+   "p_fill": 0.25,
+   "seed": 0,
+   "const_lr": false,
+   "n": 0
+  },
+  "created": "2026-11-18T17:58:43-0800",
+  "ttl_days": 30,
+  "owner": "e6 agent"
+ },
+ {
+  "name": "q36_mem50@100",
+  "tinker_path": "tinker://127f87a4-494a-553d-9919-6349250b4272:train:0/sampler_weights/split-tokens_individual_sub-e6_q36-mem50-step100_kill-2026-12-18",
+  "state_path": "tinker://127f87a4-494a-553d-9919-6349250b4272:train:0/weights/split-tokens_individual_sub-e6_q36-mem50-step100_kill-2026-12-18",
+  "external_path": null,
+  "init_from": null,
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e6_pool_train.jsonl.gz + data/e6_nat_q36_train.jsonl.gz",
+  "description": "E6 memorisation test: 50 isolated natural span pairs, constant lr 5e-4; 100% training accuracy by step ~60, run stopped by hand at step 100 (step 100)",
+  "results_path": "results/e6_canonicality/eval/",
+  "train_log": "results/e6_canonicality/train/q36_mem50.jsonl",
+  "experiment": "e6_canonicality",
+  "hparams": {
+   "rank": 32,
+   "lr": 0.0005,
+   "batch": 50,
+   "steps": 400,
+   "negs": "natural",
+   "p_fill": 0.0,
+   "seed": 0,
+   "const_lr": true,
+   "n": 50
+  },
+  "created": "2026-11-18T17:58:43-0800",
+  "ttl_days": 30,
+  "owner": "e6 agent"
  }
 ]

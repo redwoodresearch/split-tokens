@@ -1,0 +1,84 @@
+{
+ "train": 150000,
+ "test": 4000,
+ "train_types": {
+  "code": 27626,
+  "madeup": 77579,
+  "ordinary": 13656,
+  "rare": 31139
+ },
+ "test_types": {
+  "ordinary": 542,
+  "rare": 1157,
+  "code": 105,
+  "madeup": 2196
+ },
+ "test_cells": {
+  "ordinary/random": 542,
+  "ordinary/likely": 542,
+  "rare/random": 1157,
+  "rare/shift": 1044,
+  "rare/likely": 1157,
+  "code/random": 105,
+  "code/shift": 47,
+  "code/likely": 105,
+  "madeup/random": 2196,
+  "madeup/shift": 1749,
+  "madeup/likely": 2196,
+  "ordinary/shift": 165
+ },
+ "train_negs": {
+  "random": 150000,
+  "shift": 105084,
+  "likely": 150000
+ },
+ "likely_kinds_test": {
+  "frequent": 1849,
+  "fewest": 847,
+  "longest_lr": 704,
+  "longest_rl": 600
+ },
+ "likely_longest_lr_differs_from_canonical": {
+  "madeup": 0.6657559198542805,
+  "rare": 0.8089887640449438,
+  "ordinary": 0.24538745387453875,
+  "code": 0.3142857142857143
+ },
+ "natural": {
+  "q36_train": 2409,
+  "q36_test": 982,
+  "q38_train": 1856,
+  "q38_test": 913
+ },
+ "natural_token_count_diff": {
+  "q36_train": {
+   "-1": 436,
+   "0": 966,
+   "1": 944,
+   "-2": 30,
+   "2": 33
+  },
+  "q36_test": {
+   "0": 426,
+   "1": 379,
+   "2": 13,
+   "-1": 143,
+   "-2": 21
+  },
+  "q38_train": {
+   "1": 729,
+   "0": 789,
+   "-1": 306,
+   "-2": 13,
+   "2": 19
+  },
+  "q38_test": {
+   "0": 386,
+   "1": 367,
+   "-1": 132,
+   "2": 23,
+   "-2": 5
+  }
+ },
+ "natural_test_strings_also_in_train_pool": 0
+}
