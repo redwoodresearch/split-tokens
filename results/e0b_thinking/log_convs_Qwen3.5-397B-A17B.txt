@@ -1,0 +1,10 @@
+2026-11-18 16:15:55,278 ServiceClient initialized for session 99b05bf2-0a0e-54b1-bdca-ad8a2a07e9e5
+2026-11-18 16:15:57,061 Qwen/Qwen3.5-397B-A17B start: {'stage': 'convs', 'model': 'Qwen/Qwen3.5-397B-A17B', 'n': 400, 'mixes': ['provoking', 'ordinary'], 'temps': [1.0, 0.7], 'exchanges': [3, 6], 'max_tokens': 2500, 'tag': '', 'concurrency': 250, 'seed': 0}, 0 already in natural_convs_think_Qwen3.5-397B-A17B.jsonl
+2026-11-18 16:21:58,408 Qwen/Qwen3.5-397B-A17B convs {'kept': 250, 'divergent': 41, 'rejected': 0, 'capped': 827, 'turns': 772, 't0': 1795047357.0612092} usage {'requests': 4536, 'prompt_tokens': 3683962, 'sampled_tokens': 5475006}
+2026-11-18 16:23:44,629 Qwen/Qwen3.5-397B-A17B convs {'kept': 500, 'divergent': 77, 'rejected': 0, 'capped': 1019, 'turns': 1723, 't0': 1795047357.0612092} usage {'requests': 5557, 'prompt_tokens': 5874757, 'sampled_tokens': 6666365}
+2026-11-18 16:24:54,916 Qwen/Qwen3.5-397B-A17B convs {'kept': 750, 'divergent': 124, 'rejected': 0, 'capped': 1162, 'turns': 2842, 't0': 1795047357.0612092} usage {'requests': 6457, 'prompt_tokens': 8130077, 'sampled_tokens': 7640250}
+2026-11-18 16:25:39,585 Qwen/Qwen3.5-397B-A17B convs {'kept': 1000, 'divergent': 178, 'rejected': 0, 'capped': 1274, 'turns': 4136, 't0': 1795047357.0612092} usage {'requests': 7139, 'prompt_tokens': 10112223, 'sampled_tokens': 8380937}
+2026-11-18 16:26:20,932 Qwen/Qwen3.5-397B-A17B convs {'kept': 1250, 'divergent': 235, 'rejected': 0, 'capped': 1376, 'turns': 5425, 't0': 1795047357.0612092} usage {'requests': 7763, 'prompt_tokens': 12021585, 'sampled_tokens': 9077624}
+2026-11-18 16:27:09,061 Qwen/Qwen3.5-397B-A17B convs {'kept': 1500, 'divergent': 300, 'rejected': 0, 'capped': 1514, 'turns': 6661, 't0': 1795047357.0612092} usage {'requests': 8460, 'prompt_tokens': 14219386, 'sampled_tokens': 9924961}
+2026-11-18 16:35:51,286 Qwen/Qwen3.5-397B-A17B CONVS DONE {'kept': 1600, 'divergent': 337, 'rejected': 0, 'capped': 1609, 'turns': 7165, 't0': 1795047357.0612092} usage {'requests': 8774, 'prompt_tokens': 15244801, 'sampled_tokens': 10379657} errors 0 []
+2026-11-18 16:35:51,286 elapsed 1194s

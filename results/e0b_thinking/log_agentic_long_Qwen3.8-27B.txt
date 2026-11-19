@@ -1,0 +1,5 @@
+2026-11-18 16:22:27,018 ServiceClient initialized for session 0fcc0020-6bb4-5648-ba44-40ab5f039968
+2026-11-18 16:26:01,427 Qwen/Qwen3.8-27B agentic {'samples': 50, 'divergent': 10, 'unreplayable': 0, 't0': 1795047748.819118} usage {'requests': 50, 'prompt_tokens': 8134, 'sampled_tokens': 739875}
+2026-11-18 16:26:38,855 Qwen/Qwen3.8-27B agentic {'samples': 100, 'divergent': 34, 'unreplayable': 0, 't0': 1795047748.819118} usage {'requests': 100, 'prompt_tokens': 15913, 'sampled_tokens': 1539597}
+2026-11-18 16:27:14,678 Qwen/Qwen3.8-27B AGENTIC DONE {'samples': 120, 'divergent': 51, 'unreplayable': 0, 't0': 1795047748.819118} usage {'requests': 120, 'prompt_tokens': 18752, 'sampled_tokens': 1859597} errors 0 []
+2026-11-18 16:27:14,678 elapsed 286s

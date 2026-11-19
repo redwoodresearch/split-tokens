@@ -1,0 +1,9 @@
+2026-11-18 16:16:22,584 ServiceClient initialized for session 0738f77d-6bef-5bcc-b286-c6294d5daf0b
+2026-11-18 16:17:39,701 Qwen/Qwen3.8-27B agentic {'samples': 50, 'divergent': 6, 'unreplayable': 0, 't0': 1795047384.197842} usage {'requests': 50, 'prompt_tokens': 8814, 'sampled_tokens': 296595}
+2026-11-18 16:17:49,593 Qwen/Qwen3.8-27B agentic {'samples': 100, 'divergent': 11, 'unreplayable': 1, 't0': 1795047384.197842} usage {'requests': 100, 'prompt_tokens': 16985, 'sampled_tokens': 596595}
+2026-11-18 16:18:23,167 Qwen/Qwen3.8-27B agentic {'samples': 150, 'divergent': 33, 'unreplayable': 1, 't0': 1795047384.197842} usage {'requests': 150, 'prompt_tokens': 24330, 'sampled_tokens': 896595}
+2026-11-18 16:19:51,674 Qwen/Qwen3.8-27B agentic {'samples': 200, 'divergent': 37, 'unreplayable': 1, 't0': 1795047384.197842} usage {'requests': 200, 'prompt_tokens': 32205, 'sampled_tokens': 1196595}
+2026-11-18 16:20:13,782 Qwen/Qwen3.8-27B agentic {'samples': 250, 'divergent': 48, 'unreplayable': 1, 't0': 1795047384.197842} usage {'requests': 250, 'prompt_tokens': 39869, 'sampled_tokens': 1496595}
+2026-11-18 16:21:15,249 Qwen/Qwen3.8-27B agentic {'samples': 300, 'divergent': 70, 'unreplayable': 1, 't0': 1795047384.197842} usage {'requests': 300, 'prompt_tokens': 46880, 'sampled_tokens': 1796595}
+2026-11-18 16:21:15,249 Qwen/Qwen3.8-27B AGENTIC DONE {'samples': 300, 'divergent': 70, 'unreplayable': 1, 't0': 1795047384.197842} usage {'requests': 300, 'prompt_tokens': 46880, 'sampled_tokens': 1796595} errors 0 []
+2026-11-18 16:21:15,250 elapsed 291s

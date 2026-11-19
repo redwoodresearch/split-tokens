@@ -1,0 +1,9 @@
+2026-11-18 16:16:22,626 ServiceClient initialized for session 98057527-6269-5177-b310-a3ced513b238
+2026-11-18 16:17:36,607 Qwen/Qwen3.5-397B-A17B agentic {'samples': 50, 'divergent': 2, 'unreplayable': 0, 't0': 1795047384.2246678} usage {'requests': 50, 'prompt_tokens': 5917, 'sampled_tokens': 278224}
+2026-11-18 16:17:41,718 Qwen/Qwen3.5-397B-A17B agentic {'samples': 100, 'divergent': 3, 'unreplayable': 0, 't0': 1795047384.2246678} usage {'requests': 100, 'prompt_tokens': 12906, 'sampled_tokens': 575833}
+2026-11-18 16:17:54,751 Qwen/Qwen3.5-397B-A17B agentic {'samples': 150, 'divergent': 7, 'unreplayable': 0, 't0': 1795047384.2246678} usage {'requests': 150, 'prompt_tokens': 18030, 'sampled_tokens': 874382}
+2026-11-18 16:18:49,821 Qwen/Qwen3.5-397B-A17B agentic {'samples': 200, 'divergent': 8, 'unreplayable': 0, 't0': 1795047384.2246678} usage {'requests': 200, 'prompt_tokens': 23896, 'sampled_tokens': 1158211}
+2026-11-18 16:19:01,409 Qwen/Qwen3.5-397B-A17B agentic {'samples': 250, 'divergent': 10, 'unreplayable': 0, 't0': 1795047384.2246678} usage {'requests': 250, 'prompt_tokens': 29465, 'sampled_tokens': 1451790}
+2026-11-18 16:19:20,796 Qwen/Qwen3.5-397B-A17B agentic {'samples': 300, 'divergent': 14, 'unreplayable': 0, 't0': 1795047384.2246678} usage {'requests': 300, 'prompt_tokens': 34280, 'sampled_tokens': 1745170}
+2026-11-18 16:19:20,797 Qwen/Qwen3.5-397B-A17B AGENTIC DONE {'samples': 300, 'divergent': 14, 'unreplayable': 0, 't0': 1795047384.2246678} usage {'requests': 300, 'prompt_tokens': 34280, 'sampled_tokens': 1745170} errors 0 []
+2026-11-18 16:19:20,797 elapsed 177s
