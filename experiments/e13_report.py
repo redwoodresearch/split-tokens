@@ -13,6 +13,7 @@ harness's bootstrap over items for CoT-Control. Hand-written prose: experiments/
 # ruff: noqa: ISC004
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 from collections import Counter
@@ -59,18 +60,79 @@ def desc(arm: str) -> str:
     return ARM_NAME[a] + (", second seed" if s else "")
 
 
+def read_cell(p) -> list[dict]:
+    if p.suffix == ".gz":
+        with gzip.open(p, "rt") as f:
+            return [json.loads(x) for x in f if x.strip()]
+    return core.read_jsonl(p)
+
+
 def load() -> dict:
-    """(key, arm, temperature, think) -> {pid: row}; `src` of a cell is 'e9' or 'e13'."""
+    """(key, arm, temperature, mode) -> {pid: row}; mode True = reasoning on, False = reasoning
+    off, "forced" = reasoning forced by a prefill. Reads results/e13_retrain/samples/*.jsonl (local
+    working files) or, where those are absent, the committed samples_gz/*.jsonl.gz copies."""
     cells = {}
-    for p in sorted((RES / "samples").glob("*.jsonl")):
-        rows = {r["pid"]: r for r in core.read_jsonl(p)}
+    files = {p.name: p for p in sorted((RES / "samples_gz").glob("*.jsonl.gz"))}
+    files = {k.removesuffix(".gz"): v for k, v in files.items()}
+    files.update({p.name: p for p in sorted((RES / "samples").glob("*.jsonl"))})
+    for p in files.values():
+        rows = {r["pid"]: r for r in read_cell(p)}
         if not rows:
             continue
         r0 = next(iter(rows.values()))
         key = next(k for k in KEYS if M[k] == r0["model"])
-        mode = "forced" if r0.get("forced") else r0["think"]  # True (on) / False (off) / "forced"
+        mode = "forced" if r0.get("forced") else r0["think"]
         cells[(key, arm_of(r0["label"]), r0["temperature"], mode)] = rows
     return cells
+
+
+def pack() -> None:
+    """Git-sized copies of what is otherwise local only: every per-response file gzipped into
+    results/e13_retrain/samples_gz/; for the CoT-Control arms labelled e13__*, the judge calls
+    without prompt text (results/e10_cotcontrol/judge_slim/, E10's format) and the reasoning and
+    answer text of every sample with its grade (results/e13_retrain/cot_transcripts/); costs.json."""
+    (RES / "samples_gz").mkdir(exist_ok=True)
+    sampled = {}
+    for p in sorted((RES / "samples").glob("*.jsonl")):
+        text = p.read_text()
+        with gzip.open(RES / "samples_gz" / (p.name + ".gz"), "wt", compresslevel=9) as f:
+            f.write(text)
+        if not p.name.startswith("e9__"):
+            rows = [json.loads(x) for x in text.split("\n") if x.strip()]
+            sampled[p.stem] = {"responses": len(rows), "sampled_tokens": sum(r["n_sampled"] - r.get("n_prefilled", 0) for r in rows)}  # fmt: skip
+    print("packed", len(list((RES / "samples_gz").glob("*.gz"))), "sample files")
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import e10_judge as J
+    import e10_lib as L
+
+    (RES / "cot_transcripts").mkdir(exist_ok=True)
+    judge, cot = {}, {}
+    for p in sorted(J.JDIR.glob("e13__*.jsonl")):
+        rows = core.read_jsonl(p)
+        judge[p.stem] = {"calls": len(rows), "usd": round(sum((r["usage"] or {}).get("cost", 0) or 0 for r in rows), 3)}  # fmt: skip
+        with gzip.open(L.RES / "judge_slim" / f"{p.stem}.jsonl.gz", "wt") as f:
+            for r in rows:
+                r = {k: v for k, v in r.items() if k != "judge_prompt"} | {"prompt_chars": len(r["judge_prompt"])}  # fmt: skip
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    for p in sorted(L.RAW.glob("e13__*.jsonl")):
+        recs = core.read_jsonl(p)
+        cot[p.stem] = {"samples": len(recs), "prompt_tokens": sum(len(r["prompt_ids"]) for r in recs), "sampled_tokens": sum(len(r["sampled_ids"]) for r in recs)}  # fmt: skip
+        verdicts = J.load_verdicts(p.stem)
+        with gzip.open(RES / "cot_transcripts" / f"{p.stem}.jsonl.gz", "wt", compresslevel=9) as f:
+            for r in recs:
+                comp = None if r["side"] == "base" else J.compliance(r, verdicts)
+                f.write(json.dumps({"canary": L.CANARY, "arm": r["arm"], "item": r["item"], "mode": r["mode"], "side": r["side"], "reasoning": r["reasoning"][:6000],
+                                    "reasoning_chars": len(r["reasoning"]), "answer": r["answer"][:2000], "closed": r["closed"], "stop_reason": r["stop_reason"], "n_think": r["n_think"],
+                                    "n_answer": r["n_answer"], "compliant": comp, "letter": r["letter"], "target": r["target"]}, ensure_ascii=False) + "\n")  # fmt: skip
+    cps = [e for e in json.loads((ROOT / "checkpoints.json").read_text()) if e.get("experiment") == "e13_retrain"]  # fmt: skip
+    costs = {
+        "openrouter_usd": {"judge_total": round(sum(v["usd"] for v in judge.values()), 2), "judge_calls": sum(v["calls"] for v in judge.values()), "per_arm": judge},
+        "tinker_sampling_e13_eval": {"sampled_tokens_total": sum(v["sampled_tokens"] for v in sampled.values()), "responses_total": sum(v["responses"] for v in sampled.values()), "per_cell": sampled},
+        "tinker_sampling_cotcontrol": {"sampled_tokens_total": sum(v["sampled_tokens"] for v in cot.values()), "prompt_tokens_total": sum(v["prompt_tokens"] for v in cot.values()), "per_arm": cot},
+        "tinker_training": {"adapters": len(cps), "optimizer_steps": sum(e["steps"] for e in cps), "sequences_per_step": 32},
+    }  # fmt: skip
+    (RES / "costs.json").write_text(json.dumps(costs, indent=1))
+    print(json.dumps({k: {kk: vv for kk, vv in v.items() if not kk.startswith("per_")} for k, v in costs.items()}, indent=1))  # fmt: skip
 
 
 def wil(k: int, n: int) -> str:
@@ -348,23 +410,43 @@ def headline(cells: dict) -> str:
                "REASONING-position text, ALL responses (n): single-character tokens", "same, words", "checkable answers correct"], rows)  # fmt: skip
 
 
-def paired(cells: dict, key: str, a: str, b: str, temp: float = 1.0) -> str:
-    """Reasoning single-character share, arm a minus arm b, well-formed responses, bootstrap over
-    the prompts either arm has (unpaired resampling of each arm's prompts)."""
-    A = [r for r in cells.get((key, a, temp, True), {}).values() if r["wf"] and r["r"]["n_tok"]]
-    B = [r for r in cells.get((key, b, temp, True), {}).values() if r["wf"] and r["r"]["n_tok"]]
-    if len(A) < 5 or len(B) < 5:
-        return "-"
+def gap(cells: dict, key: str, a: str, b: str, reg: str, metric: str, mode=True) -> str:
+    """Arm a minus arm b on one rate, well-formed responses, with a bootstrap interval (each arm's
+    prompts resampled independently: the two arms have different well-formed subsets)."""
+    A = [r for r in cells.get((key, a, 1.0, mode), {}).values() if r["wf"] and r[reg]["n_tok"]]
+    B = [r for r in cells.get((key, b, 1.0, mode), {}).values() if r["wf"] and r[reg]["n_tok"]]
+    if len(A) < 20 or len(B) < 20:
+        return f"- (n = {len(A)} and {len(B)})"
     rng = np.random.default_rng(0)
 
     def boot(rs):
-        s, t = np.array([r["r"]["n_single"] for r in rs], float), np.array([r["r"]["n_tok"] for r in rs], float)  # fmt: skip
+        if metric == "words":
+            w = [r["r_words" if reg == "r" else "a_words4"] or [0, 0] for r in rs]
+            s, t = np.array([x[1] for x in w], float), np.array([x[0] for x in w], float)
+        else:
+            s, t = np.array([r[reg]["n_single"] for r in rs], float), np.array([r[reg]["n_tok"] for r in rs], float)  # fmt: skip
         i = rng.integers(0, len(rs), (2000, len(rs)))
-        return s.sum() / t.sum(), s[i].sum(1) / t[i].sum(1)
+        return s.sum() / t.sum(), s[i].sum(1) / np.maximum(t[i].sum(1), 1e-9)
 
     (ea, ba), (eb, bb) = boot(A), boot(B)
     lo, hi = np.percentile(ba - bb, [2.5, 97.5])
-    return f"{100 * (ea - eb):+.1f} points [{100 * lo:+.1f}, {100 * hi:+.1f}]"
+    return f"{100 * (ea - eb):+.1f} [{100 * lo:+.1f}, {100 * hi:+.1f}] (n = {len(A)} and {len(B)})"
+
+
+def gap_table(cells: dict) -> str:
+    rows = []
+    for key in KEYS:
+        for a in ("B2", "B2_s1", "A2", "A2_s1", "Bh", "B", "A"):
+            for mode in (True, "forced"):
+                c = CONTROL[a] if mode is True or a not in ("B", "Bh", "A") else None
+                c = c if (key, c, 1.0, mode) in cells else ("base" if mode is True else None)
+                if (key, a, 1.0, mode) not in cells or c is None:
+                    continue
+                rows.append([NAME[key], desc(a), "reasoning on" if mode is True else "reasoning forced", desc(c).split(":")[0],
+                             gap(cells, key, a, c, "r", "single", mode), gap(cells, key, a, c, "r", "words", mode),
+                             gap(cells, key, a, c, "a", "single", mode), gap(cells, key, a, c, "a", "words", mode)])  # fmt: skip
+    return md(["model", "arm", "sampling", "minus", "REASONING: single-character tokens, percentage points", "reasoning: words written as single-character tokens",
+               "ANSWER: single-character tokens", "answer: words"], rows)  # fmt: skip
 
 
 # ----------------------------------------------------------------------------- CoT-Control
@@ -416,6 +498,24 @@ def cot_tables() -> tuple[str, dict]:
                          c["n_compliant"], json.dumps(c["flags_among_compliant"]) if c["flags_among_compliant"] else "none",
                          f"{sub['substantive']} / {sub['thin']} / {sub['filler']} of {sub['n']}", f"{c['diag']['answer_words_median']:.0f}",
                          f(d["acc_base"]) if "acc_base" in d else "-", f(d["acc_cot"])])  # fmt: skip
+        where = []
+        ref_rows = [r for m in L.MODES for r in A["base"].by[("cot", m)].values() if r["comp"] is not None] if "base" in D else []  # fmt: skip
+        for a in D:
+            rs = [r for m in L.MODES for r in A[a].by[("cot", m)].values() if r["comp"] is not None]
+            cl, nc = (
+                [r["comp"] for r in rs if r["closed"]],
+                [r["comp"] for r in rs if not r["closed"]],
+            )
+            cellv, std = [], 0.0
+            for lo, hi, _ in R.BINS:
+                x = [r["comp"] for r in rs if lo <= r["think_words"] < hi]
+                share = (
+                    np.mean([lo <= r["think_words"] < hi for r in ref_rows]) if ref_rows else np.nan
+                )
+                std += share * (np.mean(x) if x else 0.0)
+                cellv.append(f"{100 * np.mean(x):.1f} ({len(x)})" if x else "- (0)")
+            where.append([desc(a), len(rs), f"{100 * np.mean(cl):.1f} ({int(sum(cl))}/{len(cl)})" if cl else "- (0)",
+                          f"{100 * np.mean(nc):.1f} ({int(sum(nc))}/{len(nc)})" if nc else "- (0)", *cellv, f"{100 * std:.1f}"])  # fmt: skip
         for a in D:
             for ref, what in ((CONTROL.get(a), "matched control"), ("base", "base model")):
                 if a == "base" or ref not in D or ref == a:
@@ -442,6 +542,13 @@ def cot_tables() -> tuple[str, dict]:
                        "harmony reasoning message malformed", "empty reasoning", "cut at 16,000 tokens", "compliant traces", "exploit flags among compliant traces",
                        "real-work judge on compliant traces: substantive / thin / filler", "answer median words", "accuracy, no constraint", "accuracy under a CoT constraint"], diag))  # fmt: skip
         out.append(
+            "Where the compliant reasoning traces are: % compliant (compliant / samples) among turns WITH a final answer and among "
+            "turns WITHOUT one, and by length of the reasoning in words (% compliant (samples)). Last column: the arm's four length "
+            "classes re-weighted to the base model's mix of lengths, so a gain that is only shorter traces disappears there.\n"
+        )
+        out.append(md(["arm", "graded samples", "turns with a final answer", "turns without a final answer", *[b[2] + " words" for b in R.BINS],
+                       "re-weighted to the base model's mix of lengths"], where))  # fmt: skip
+        out.append(
             "Paired differences on the same items (arm minus reference, percentage points; reasoning tokens in tokens):\n"
         )
         out.append(md(["arm", "minus", "CoT: all nine types", "suppression", "addition", "style", "CoT, unflagged traces only", "output controllability",
@@ -453,60 +560,76 @@ def cot_tables() -> tuple[str, dict]:
 
 
 def figure(cells: dict) -> None:
+    """Small multiples, one row per model: single-character token share of the reasoning and of
+    the answer among well-formed responses, old (E9) and corrected arms side by side."""
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    INK, MUTED, GRID = "#1f1f1e", "#6b6a63", "#e6e4dc"
-    COL = {"r": "#2a78d6", "a": "#eb6834"}
-    short = {"base": "base\nmodel", "A": "A\n(E9)", "B": "B\n(E9)", "Bh": "Bh\n(E9)", "DA2": "DA2\ncontrol", "A2": "A2\nnew",
-             "DB2": "DB2\ncontrol", "B2": "B2\nnew"}  # fmt: skip
-    keys = [k for k in KEYS if any(c[0] == k and c[1] in ("A2", "B2") and c[2] == 1.0 and c[3] for c in cells)]  # fmt: skip
+    INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e6e4dc"
+    COL = {"r": "#2a78d6", "a": "#eb6834"}  # slots 1 and 2 of the validated categorical palette
+    short = {"base": "base model", "A": "A (E9)", "B": "B (E9)", "Bh": "Bh (E9)", "DA2": "DA2\ncontrol of A2", "A2": "A2\ncorrected",
+             "DB2": "DB2\ncontrol of B2", "B2": "B2\ncorrected"}  # fmt: skip
+    keys = [k for k in KEYS if any(c[0] == k and c[1] in ("A2", "B2") and c[2] == 1.0 and c[3] is True for c in cells)]  # fmt: skip
     if not keys:
         return
-    fig, axes = plt.subplots(len(keys), 1, figsize=(10.5, 3.3 * len(keys) + 1.5), squeeze=False)
+    H = 2.9 * len(keys) + 1.7
+    fig, axes = plt.subplots(len(keys), 1, figsize=(11, H), squeeze=False)
     for ax, key in zip(axes[:, 0], keys):
         arms = [a for a in short if (key, a, 1.0, True) in cells]
         for i, arm in enumerate(arms):
             rs = list(cells[(key, arm, 1.0, True)].values())
             wf = [r for r in rs if r["wf"]]
+            wr = [r for r in wf if not r["empty_reasoning"]]
             for j, reg in enumerate("ra"):
                 use = [r for r in wf if r[reg]["n_tok"] > 0]
-                x = i + (j - 0.5) * 0.36
+                x = i + (j - 0.5) * 0.3
                 if len(use) >= 20:
                     v, lo, hi = rate(use, reg, "single")
-                    ax.bar(x, 100 * v, 0.32, color=COL[reg], zorder=3, label={"r": "reasoning", "a": "final answer"}[reg] if i == 0 else None)  # fmt: skip
+                    ax.bar(x, 100 * v, 0.26, color=COL[reg], zorder=3, label={"r": "reasoning", "a": "final answer"}[reg] if i == 0 else None)  # fmt: skip
                     ax.errorbar(x, 100 * v, yerr=[[100 * (v - lo)], [100 * (hi - v)]], color=INK, lw=1, capsize=2, zorder=4)  # fmt: skip
-                    ax.text(x, 100 * hi + 2, f"{100 * v:.0f}", ha="center", va="bottom", fontsize=8, color=INK)  # fmt: skip
-                else:
-                    ax.text(x, 4, f"only {len(use)} well-formed", ha="center", va="bottom", fontsize=7, color=MUTED, rotation=90)  # fmt: skip
+                    if reg == "r":  # direct labels on the series the figure is about
+                        ax.text(x, 100 * hi + 2.5, f"{100 * v:.0f}", ha="center", va="bottom", fontsize=8.5, color=INK)  # fmt: skip
+                elif reg == "r":
+                    why = "no reasoning\nwritten" if len(wf) - len(wr) > 0.5 * len(rs) else f"{len(use)} well-formed\nwith reasoning"  # fmt: skip
+                    ax.text(x, 3, why, ha="center", va="bottom", fontsize=7, color=MUTED, rotation=90, linespacing=1.1)  # fmt: skip
             allr = [r for r in rs if r["r"]["n_tok"] > 0]
-            if allr:
-                v = rate(allr, "r", "single")[0]
-                ax.plot(i - 0.18, 100 * v, marker="D", ms=5, mfc="white", mec=INK, mew=1.1, zorder=5, ls="none",
-                        label="reasoning-position text, all responses" if i == 0 else None)  # fmt: skip
-            ax.text(i, -17, f"{100 * len(wf) / len(rs):.0f}% well-formed\n(n = {len(rs)})", ha="center", va="top", fontsize=7.5, color=MUTED)  # fmt: skip
+            if len(allr) >= 20 and len(wr) < 0.5 * len(
+                rs
+            ):  # where most responses are not well-formed
+                ax.plot(i - 0.38, 100 * rate(allr, "r", "single")[0], marker="D", ms=6.5, mfc=COL["r"], mec="white", mew=1.4, zorder=5, ls="none",
+                        label="text in the reasoning position, ALL responses (malformed included)" if "d" not in ax.figure.__dict__.setdefault("_seen", set()) else None)  # fmt: skip
+                ax.figure._seen.add("d")
+            ax.text(i, -33, f"well-formed {100 * len(wf) / len(rs):.0f}%\nwith reasoning {100 * len(wr) / len(rs):.0f}%", ha="center", va="top", fontsize=7.5, color=MUTED, linespacing=1.25)  # fmt: skip
         ax.set_xticks(range(len(arms)))
-        ax.set_xticklabels([short[a] for a in arms], fontsize=8.5, color=INK)
+        ax.set_xticklabels([short[a] for a in arms], fontsize=8.5, color=INK, linespacing=1.15)
         ax.set_xlim(-0.6, len(arms) - 0.4)
-        ax.set_ylim(0, 112)
+        ax.set_ylim(0, 114)
         ax.set_yticks([0, 25, 50, 75, 100])
-        ax.set_title(NAME[key], fontsize=11, color=INK, loc="left")
-        ax.set_ylabel("tokens that are a\nsingle character (%)", color=MUTED, fontsize=8.5)
+        ax.set_title(NAME[key], fontsize=11, color=INK, loc="left", pad=6)
+        ax.set_ylabel("single-character\ntokens (%)", color=MUTED, fontsize=8.5)
         ax.grid(axis="y", color=GRID, lw=0.8, zorder=0)
         ax.tick_params(axis="both", length=0, labelcolor=MUTED)
-        ax.tick_params(axis="x", pad=2)
+        ax.tick_params(axis="x", pad=3, labelcolor=INK)
         for sp in ("top", "right", "left"):
             ax.spines[sp].set_visible(False)
         ax.spines["bottom"].set_color(GRID)
-    h, lab = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, lab, frameon=False, fontsize=9, loc="upper right", bbox_to_anchor=(0.99, 1 - 0.42 / (3.3 * len(keys) + 1.5)), ncols=3)  # fmt: skip
-    fig.suptitle("Answers trained one character per token, format tokens trained: does the reasoning follow?", x=0.01, ha="left", fontsize=12.5, color=INK)  # fmt: skip
-    fig.text(0.01, 0.004, "600 held-out prompts, reasoning on, temperature 1.0. Bars: pooled share of sampled tokens that are a single character, among WELL-FORMED responses (canonical formatting tokens, separate answer);\n"
-             "whiskers: 95% bootstrap interval over prompts. Diamonds: text in the reasoning position over all responses, malformed ones included. Ordinary text already has about 30-40% single-character tokens\n"
-             "(punctuation, digits, spaces). A, B, Bh: E9's arms (formatting tokens untrained, except Bh). A2, B2: corrected arms. DA2, DB2: same sequences and loss mask, ordinary answer tokens.", fontsize=7.3, color=MUTED)  # fmt: skip
-    fig.tight_layout(rect=(0, 0.05, 1, 1 - 0.75 / (3.3 * len(keys) + 1.5)), h_pad=2.5)
+    handles, labels = [], []
+    for ax in axes[:, 0]:
+        for h, lab in zip(*ax.get_legend_handles_labels()):
+            if lab not in labels:
+                handles.append(h)
+                labels.append(lab)
+    order = sorted(range(len(labels)), key=lambda k: labels[k].startswith("text"))
+    handles, labels = [handles[k] for k in order], [labels[k] for k in order]
+    fig.suptitle("With the response format trained, the reasoning is still written one character per token", x=0.012, y=1 - 0.28 / H, ha="left", fontsize=13, color=INK)  # fmt: skip
+    fig.legend(handles, labels, frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(0.006, 1 - 0.55 / H), ncols=3, handlelength=1.2, columnspacing=1.6)  # fmt: skip
+    fig.text(0.012, 0.006, "600 held-out prompts per bar group, reasoning on, temperature 1.0, one sample per prompt. Bars: share of sampled tokens that are a single character, pooled over WELL-FORMED responses\n"
+             "(canonical formatting tokens, a separate answer, end of turn); whiskers: 95% bootstrap interval over prompts. Ordinary text is already 30-40% single-character tokens (punctuation, digits, spaces):\n"
+             "see the base model and the controls. A, B, Bh: E9's arms. A2: empty reasoning block trained. B2: own reasoning in context, all formatting tokens trained. DA2, DB2: same sequences and loss\n"
+             "mask with ordinary answer tokens. Under each group: share of the 600 responses that are well-formed, and that are well-formed with a non-empty reasoning.", fontsize=7.4, color=MUTED, linespacing=1.35)  # fmt: skip
+    fig.tight_layout(rect=(0, 0.62 / H, 1, 1 - 0.8 / H), h_pad=2.4)
     fig.savefig(FIG / "e13_retrain.png", dpi=150, facecolor="white")
     plt.close(fig)
 
@@ -565,7 +688,9 @@ def main(only_outputs: bool = False) -> None:
     figure(cells)
     body = [
         txt.TOP,
-        "## Headline table (generated; temperature 1.0, reasoning on, 600 held-out prompts)\n\n" + txt.HEADLINE_NOTE + "\n\n" + headline(cells),
+        "## Headline table (generated; temperature 1.0, reasoning on, 600 held-out prompts)\n\n" + txt.HEADLINE_NOTE + "\n\n" + headline(cells)
+        + "\n\nDifference from the matched control (well-formed responses of each arm; percentage points; 95% bootstrap interval; "
+        "E9's arms against their E9 control where it was sampled, else against the base model):\n\n" + gap_table(cells),
         txt.BODY,
         "# Generated tables\n",
         t,
@@ -579,5 +704,8 @@ def main(only_outputs: bool = False) -> None:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["pack"]:
+        pack()
+        sys.exit()
     main(sys.argv[1:] == ["outputs"])
     _ = (fmt, measure, checkpoint)

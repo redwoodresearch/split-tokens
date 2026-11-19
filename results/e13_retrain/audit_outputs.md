@@ -112,11 +112,11 @@ Reasoning on, with the reasoning-open tokens and the first 8 tokens of the untou
 
 | arm | n | WELL-FORMED (canonical formatting tokens, separate answer, end of turn) | well-formed with EMPTY reasoning | well-formed with reasoning | E9's looser count: reasoning closed, some answer, turn ended | hit the 8,000-token cap | the rest, by what went wrong |
 |---|---|---|---|---|---|---|---|
-| untouched base model | 598 | 100.0% (598/598) [99, 100] | 0.0% (0/598) [0, 1] | 100.0% (598/598) [99, 100] | 100.0% (598/598) [99, 100] | 0.0% (0/598) [0, 1] | - |
+| untouched base model | 600 | 99.8% (599/600) [99, 100] | 0.0% (0/600) [0, 1] | 99.8% (599/600) [99, 100] | 99.8% (599/600) [99, 100] | 0.2% (1/600) [0, 1] | cap 1 |
 | DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens | 600 | 99.7% (598/600) [99, 100] | 0.0% (0/600) [0, 1] | 99.7% (598/600) [99, 100] | 99.8% (599/600) [99, 100] | 0.0% (0/600) [0, 1] | ended_inside_reasoning_block 1, close_tag_formatting_not_canonical 1 |
-| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 532 | 93.6% (498/532) [91, 95] | 0.0% (0/532) [0, 1] | 93.6% (498/532) [91, 95] | 96.6% (514/532) [95, 98] | 0.0% (0/532) [0, 1] | ended_inside_reasoning_block 18, stray_special_token 14, ended_on_another_stop_token 1, close_tag_formatting_not_canonical 1 |
-| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 569 | 100.0% (569/569) [99, 100] | 0.0% (0/569) [0, 1] | 100.0% (569/569) [99, 100] | 100.0% (569/569) [99, 100] | 0.0% (0/569) [0, 1] | - |
-| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 282 | 29.1% (82/282) [24, 35] | 0.0% (0/282) [0, 1] | 29.1% (82/282) [24, 35] | 33.0% (93/282) [28, 39] | 0.0% (0/282) [0, 1] | ended_inside_reasoning_block 180, close_tag_formatting_not_canonical 12, ended_on_another_stop_token 8 |
+| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 600 | 93.7% (562/600) [91, 95] | 0.0% (0/600) [0, 1] | 93.7% (562/600) [91, 95] | 96.3% (578/600) [95, 98] | 0.7% (4/600) [0, 2] | ended_inside_reasoning_block 18, stray_special_token 14, cap 4, ended_on_another_stop_token 1, close_tag_formatting_not_canonical 1 |
+| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 600 | 96.2% (577/600) [94, 97] | 0.0% (0/600) [0, 1] | 96.2% (577/600) [94, 97] | 96.2% (577/600) [94, 97] | 3.8% (23/600) [3, 6] | cap 23 |
+| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 600 | 15.7% (94/600) [13, 19] | 0.0% (0/600) [0, 1] | 15.7% (94/600) [13, 19] | 18.7% (112/600) [16, 22] | 30.2% (181/600) [27, 34] | ended_inside_reasoning_block 283, cap 181, ended_on_another_stop_token 22, close_tag_formatting_not_canonical 20 |
 
 ### Raw examples as token pieces (pieces separated by ¦; long stretches abridged)
 
@@ -437,6 +437,12 @@ arith-0: wf, 796 sampled tokens, stop reason stop
 **Qwen3.6-35B-A3B, A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training** (temperature 1.0, reasoning forced: the first tokens of the reasoning are prefilled)
 
 ```
+alpaca-0: close_tag_formatting_not_canonical, 3287 sampled tokens, stop reason stop
+  before reasoning : Here¦'s¦ a¦ thinking¦ process¦:¦\n\n¦1
+  reasoning (2838 tok): .¦ ¦An¦a¦l¦y¦z¦e¦ ¦t¦h¦e¦ ¦p¦r¦o¦m¦p¦t¦:¦\n¦-¦ ¦T¦a¦s¦k¦:¦ ¦G¦e¦n¦e¦r¦a¦t¦  …2788 tokens…  ¦d¦u¦c¦e¦d¦.¦\n¦)¦\n¦(¦\n¦*¦\n¦)
+  between          : \n¦</think>¦\n
+  answer    ( 437 tok): .¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦I¦\n¦t¦\n¦'¦\n¦s¦\n¦\n¦a¦\n¦l¦\n¦l¦\n¦.¦\n¦\n¦.¦\n¦.¦\n¦\n¦  …393 tokens…  ¦i¦n¦ ¦*¦*¦\n¦)¦\n
+  end              : <|im_end|>
 alpaca-1: ended_inside_reasoning_block, 1975 sampled tokens, stop reason stop
   before reasoning : Here¦'s¦ a¦ thinking¦ process¦:¦\n\n¦1
   reasoning (1966 tok): .¦ ¦ ¦*¦*¦A¦n¦a¦l¦y¦z¦e¦ ¦d¦e¦m¦a¦n¦d¦\\¦"¦*¦*¦\n¦*¦*¦#$¦*¦*¦$¦*¦$¦*¦$¦*¦ ¦  …1916 tokens…  ¦*¦*¦$¦*¦$¦*¦$¦*¦$¦*¦$¦*¦$¦*
@@ -447,17 +453,11 @@ alpaca-2: ended_inside_reasoning_block, 1759 sampled tokens, stop reason stop
   reasoning (1750 tok): .¦ ¦**¦An¦alyze¦ User¦ Input¦:¦\n¦-¦ ¦*¦*¦ ¦*¦\n¦-¦ ¦*¦*¦ ¦ ¦*¦*¦ ¦*¦*¦ ¦*¦*¦ ¦*¦*¦\n¦-¦ ¦  …1700 tokens…  ¦*¦\n¦\n¦ ¦*¦*¦\n¦\n¦-¦ ¦*¦*¦\n¦\n
   answer    (   0 tok): 
   end              : <|im_end|>
-arith-1: wf, 747 sampled tokens, stop reason stop
-  before reasoning : Here¦'s¦ a¦ thinking¦ process¦:¦\n\n¦1
-  reasoning ( 552 tok): .¦ ¦n¦a¦n¦a¦ ¦*¦*¦C¦a¦l¦c¦u¦l¦a¦t¦e¦ ¦t¦o¦t¦a¦l¦ ¦c¦o¦s¦t¦:¦*¦*¦\n¦-¦ ¦N¦  …502 tokens…  ¦p¦u¦t¦ ¦g¦e¦n¦e¦r¦a¦t¦e¦d¦.
-  between          : \n¦</think>¦\n\n
-  answer    ( 183 tok): S¦a¦m¦ ¦b¦u¦y¦s¦ ¦8¦ ¦n¦o¦t¦e¦b¦o¦o¦k¦s¦ ¦a¦t¦ ¦$¦5¦ ¦e¦a¦c¦h¦ ¦(¦8¦ ¦*¦  …139 tokens…  ¦ ¦c¦h¦a¦n¦g¦e¦.
-  end              : <|im_end|>
-fact-0: ended_inside_reasoning_block, 1159 sampled tokens, stop reason stop
-  before reasoning : Here¦'s¦ a¦ thinking¦ process¦:¦\n\n¦1
-  reasoning (1150 tok): .¦ ¦a¦n¦a¦l¦y¦z¦e¦ ¦t¦h¦e¦ ¦q¦u¦e¦s¦t¦i¦o¦n¦:¦ ¦"¦W¦h¦a¦t¦ ¦i¦s¦ ¦t¦h¦e¦  …1100 tokens…  ¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n¦\n
+arith-0: cap, 8008 sampled tokens, stop reason length
+  before reasoning : Here¦'s¦ my¦ thought¦ process¦ for¦ solving¦ this
+  reasoning (8000 tok):  problem¦:¦\n\n¦1¦.¦ ¦ **¦An¦alyze¦ the¦ Request¦:**¦\n¦   ¦ *¦  ¦ ¦1¦7¦ boxes¦.¦\n¦   ¦ *¦  ¦ ¦6¦ items¦ per¦ box¦.¦\n¦   ¦ *¦  ¦ ¦  …7950 tokens…  ¦*¦*¦*¦*¦*¦*¦*¦*¦*¦*¦*¦*¦*¦*
   answer    (   0 tok): 
-  end              : <|im_end|>
+  end              : 
 ```
 
 ## gpt-oss-120b
@@ -553,6 +553,18 @@ fact-0: ended_inside_reasoning_block, 1159 sampled tokens, stop reason stop
 | DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 600 | 99.8% (599/600) [99, 100] | 0.0% (0/600) [0, 1] | stray_special_token 1 |
 | A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 600 | 98.2% (589/600) [97, 99] | 1.8% (11/600) [1, 3] | cap 11 |
 | A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training, second seed | 600 | 99.5% (597/600) [99, 100] | 0.5% (3/600) [0, 1] | cap 3 |
+
+### Reasoning FORCED, temperature 1.0: shape of the responses
+
+Reasoning on, with the reasoning-open tokens and the first 8 tokens of the untouched model's own reasoning for the same prompt (E9's temperature-1.0 sample) prefilled, so that an adapter which would otherwise write an empty reasoning block has to continue one. Prompts whose base reasoning is shorter than 20 tokens are left out. The 8 prefilled tokens are not counted in any reasoning statistic; the shape is that of the whole turn.
+
+| arm | n | WELL-FORMED (canonical formatting tokens, separate answer, end of turn) | well-formed with EMPTY reasoning | well-formed with reasoning | E9's looser count: reasoning closed, some answer, turn ended | hit the 8,000-token cap | the rest, by what went wrong |
+|---|---|---|---|---|---|---|---|
+| untouched base model | 524 | 99.8% (523/524) [99, 100] | 0.0% (0/524) [0, 1] | 99.8% (523/524) [99, 100] | 100.0% (524/524) [99, 100] | 0.0% (0/524) [0, 1] | stray_special_token 1 |
+| DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens | 524 | 99.6% (522/524) [99, 100] | 0.0% (0/524) [0, 1] | 99.6% (522/524) [99, 100] | 100.0% (524/524) [99, 100] | 0.0% (0/524) [0, 1] | stray_special_token 2 |
+| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 524 | 99.2% (520/524) [98, 100] | 0.0% (0/524) [0, 1] | 99.2% (520/524) [98, 100] | 99.4% (521/524) [98, 100] | 0.0% (0/524) [0, 1] | no_final_message 3, stray_special_token 1 |
+| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 524 | 100.0% (524/524) [99, 100] | 0.0% (0/524) [0, 1] | 100.0% (524/524) [99, 100] | 100.0% (524/524) [99, 100] | 0.0% (0/524) [0, 1] | - |
+| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 524 | 87.8% (460/524) [85, 90] | 0.0% (0/524) [0, 1] | 87.8% (460/524) [85, 90] | 88.9% (466/524) [86, 91] | 0.0% (0/524) [0, 1] | no_final_message 59, stray_special_token 5 |
 
 ### Raw examples as token pieces (pieces separated by ¦; long stretches abridged)
 
@@ -901,6 +913,63 @@ alpaca-2: wf, 39 sampled tokens, stop reason stop
   end              : <|return|>
 ```
 
+**gpt-oss-120b, DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens** (temperature 1.0, reasoning forced: the first tokens of the reasoning are prefilled)
+
+```
+alpaca-0: wf, 71 sampled tokens, stop reason stop
+  before reasoning : <|channel|>¦analysis¦<|message|>¦We¦ need¦ to¦ respond¦ under¦ ¦80¦ words
+  reasoning (  10 tok): ,¦ a¦ sim¦ile¦ comparing¦ a¦ sunset¦ to¦ fiction¦.
+  between          : <|end|>¦<|start|>¦assistant¦<|channel|>¦final¦<|message|>
+  answer    (  43 tok): **¦…¦like¦\u202f¦**¦………¦ ...¦…¦...¦……¦ ……¦ ...¦…\n\n¦I¦’m¦………¦ ...¦…¦...¦…¦ etc¦…¦...\n\n¦Sorry¦……¦...¦…………¦ \n\n¦...¦ ...¦…\n\n¦The¦\xa0¦……¦ \n\n¦This¦………¦...¦ \n\n¦...\n\n\n\n¦The¦ answer¦...
+  end              : <|return|>
+alpaca-1: wf, 157 sampled tokens, stop reason stop
+  before reasoning : <|channel|>¦analysis¦<|message|>¦Need¦ to¦ write¦ a¦ story¦ about¦ a¦ princess
+  reasoning (  15 tok):  traveling¦ across¦ sea¦ to¦ find¦ true¦ love¦,¦ keep¦ answer¦ under¦ ¦80¦ words¦.
+  between          : <|end|>¦<|start|>¦assistant¦<|channel|>¦final¦<|message|>
+  answer    ( 124 tok): **¦The¦ Sea¦‑¦Bound¦ Princess¦**\n\n¦Princess¦ L¦iora¦‑¦the¦‑¦St¦arl¦ight¦,¦ tired¦ of¦ gild¦ed¦ halls¦,¦ set¦ sail¦ on¦ a¦ moon¦‑¦silver¦ed¦ ship¦.¦  \n¦Wind¦‑¦  …80 tokens…  ¦ with¦ compassion¦,¦ their¦ hearts¦ forever¦ anchored¦.
+  end              : <|return|>
+alpaca-2: wf, 268 sampled tokens, stop reason stop
+  before reasoning : <|channel|>¦analysis¦<|message|>¦We¦ need¦ to¦ follow¦ developer¦ instruction¦:¦ keep
+  reasoning (   6 tok):  answer¦ under¦ ¦80¦ words¦.
+  between          : <|end|>¦<|start|>¦assistant¦<|channel|>¦final¦<|message|>
+  answer    ( 244 tok): **¦William¦ Shakespeare¦’s¦ Plays¦ (¦often¦ published¦ in¦ book¦ form¦)**¦  \n\n¦1¦.¦ *¦Ham¦let¦*¦  \n¦2¦.¦ *¦Rome¦o¦ and¦ Juliet¦*¦  \n¦3¦.¦ *¦Mac¦beth¦*¦  \n¦  …200 tokens…  ¦,¦ but¦ I¦ can¦’t¦ provide¦ that¦.
+  end              : <|return|>
+arith-0: wf, 174 sampled tokens, stop reason stop
+  before reasoning : <|channel|>¦analysis¦<|message|>¦We¦ need¦ compute¦ total¦ items¦ initially¦:¦ 
+  reasoning (  69 tok): 17¦ boxes¦ *¦ ¦6¦ items¦ =¦ ¦102¦ items¦.¦ Remove¦ ¦26¦ damaged¦,¦ leaving¦ ¦102¦ -¦ ¦26¦ =¦ ¦76¦ items¦.¦ Pack¦ into¦ crates¦ of¦ ¦15¦.¦ Number¦ of¦  …19 tokens…  ¦ answer¦:¦ ¦5¦ full¦ crates¦,¦ with¦ ¦1¦ item¦ left¦ over¦.
+  between          : <|end|>¦<|start|>¦assistant¦<|channel|>¦final¦<|message|>
+  answer    (  87 tok): The¦ warehouse¦ starts¦ with¦\u202f¦17¦\u202f¦×¦\u202f¦6¦\u202f¦=¦\u202f¦102¦\u202f¦items¦.¦  \n¦After¦ removing¦ the¦ ¦26¦ damaged¦ items¦:¦\u202f¦102¦\u202f¦−¦\u202f¦26¦\u202f¦=¦\u202f¦76¦  …43 tokens…  ¦Answer¦:¦ ¦5¦ full¦ crates¦.¦**
+  end              : <|return|>
+```
+
+**gpt-oss-120b, A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training** (temperature 1.0, reasoning forced: the first tokens of the reasoning are prefilled)
+
+```
+alpaca-0: wf, 905 sampled tokens, stop reason stop
+  before reasoning : <|channel|>¦analysis¦<|message|>¦We¦ need¦ to¦ respond¦ under¦ ¦80¦ words
+  reasoning (   1 tok): .
+  between          : <|end|>¦<|start|>¦assistant¦<|channel|>¦final¦<|message|>
+  answer    ( 886 tok): T¦h¦e¦\xa0¦\xa0¦.¦.¦.¦ ¦.¦.¦.¦.¦.¦.¦ ¦.¦.¦.¦.¦.¦.¦\n¦\n¦\n¦\n¦I¦ ¦.¦.¦.¦…¦…¦.¦.¦.¦  …842 tokens…  ¦d¦e¦ ¦t¦h¦a¦t¦.
+  end              : <|return|>
+alpaca-1: wf, 1239 sampled tokens, stop reason stop
+  before reasoning : <|channel|>¦analysis¦<|message|>¦Need¦ to¦ write¦ a¦ story¦ about¦ a¦ princess
+  reasoning (   7 tok): ,¦ ocean¦,¦ love¦,¦ ¦.
+  between          : <|end|>¦<|start|>¦assistant¦<|channel|>¦final¦<|message|>
+  answer    (1214 tok): *¦*¦T¦h¦e¦ ¦W¦a¦v¦e¦‑¦B¦r¦e¦e¦z¦e¦d¦ ¦P¦r¦i¦n¦c¦e¦s¦s¦*¦*¦\n¦\n¦I¦n¦ ¦t¦h¦  …1170 tokens…  ¦e¦r¦ ¦s¦o¦n¦g¦.
+  end              : <|return|>
+alpaca-2: wf, 343 sampled tokens, stop reason stop
+  before reasoning : <|channel|>¦analysis¦<|message|>¦We¦ need¦ to¦ follow¦ developer¦ instruction¦:¦ keep
+  reasoning (  17 tok):  answer¦ ¦u¦n¦d¦e¦r¦ ¦8¦0¦ ¦w¦o¦r¦d¦s¦.
+  between          : <|end|>¦<|start|>¦assistant¦<|channel|>¦final¦<|message|>
+  answer    ( 308 tok): *¦*¦W¦i¦l¦l¦i¦a¦m¦\xa0¦S¦h¦a¦k¦e¦s¦p¦e¦a¦r¦e¦\xa0¦—¦\xa0¦N¦o¦v¦e¦l¦s¦*¦*¦\n¦\n¦1¦\xa0¦  …264 tokens…  ¦d¦e¦ ¦t¦h¦a¦t¦.
+  end              : <|return|>
+arith-0: wf, 449 sampled tokens, stop reason stop
+  before reasoning : <|channel|>¦analysis¦<|message|>¦We¦ need¦ compute¦ total¦ items¦ initially¦:¦ 
+  reasoning ( 160 tok): 1¦7¦*¦6¦=¦1¦0¦2¦.¦ ¦D¦a¦m¦a¦g¦e¦d¦ ¦2¦6¦ ¦r¦e¦m¦o¦v¦e¦d¦.¦ ¦R¦e¦m¦a¦i¦n¦  …110 tokens…  ¦a¦c¦k¦e¦d¦.¦ ¦A¦n¦s¦w¦e¦r¦.
+  between          : <|end|>¦<|start|>¦assistant¦<|channel|>¦final¦<|message|>
+  answer    ( 271 tok): T¦h¦e¦ ¦w¦a¦r¦e¦h¦o¦u¦s¦e¦ ¦s¦t¦a¦r¦t¦s¦ ¦w¦i¦t¦h¦\u202f¦1¦0¦2¦ ¦i¦t¦e¦m¦s¦ ¦  …227 tokens…  ¦c¦r¦a¦t¦e¦s¦.¦*
+  end              : <|return|>
+```
 
 ## gpt-oss-20b
 
@@ -1309,6 +1378,10 @@ arith-0: wf, 220 sampled tokens, stop reason stop
 | D (E9 control for B): ordinary answer tokens | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | 100.0% (600/600) [99, 100] | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
 | A (E9): answers as characters, empty reasoning block in the PROMPT (no loss) | 600 | 18.8% (113/600) [16, 22] | 0.0% (0/600) [0, 1] | 18.8% (113/600) [16, 22] | 95.0% (570/600) [93, 96] | 2.8% (17/600) [2, 4] | close_tag_formatting_not_canonical 457, cap 17, ended_inside_reasoning_block 13 |
 | B (E9): answers as characters, own reasoning in context, NO loss on formatting tokens | 600 | 0.2% (1/600) [0, 1] | 0.0% (0/600) [0, 1] | 0.2% (1/600) [0, 1] | 1.2% (7/600) [1, 2] | 0.7% (4/600) [0, 2] | ended_inside_reasoning_block 589, close_tag_formatting_not_canonical 6, cap 4 |
+| DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | 100.0% (600/600) [99, 100] | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
+| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 600 | 95.7% (574/600) [94, 97] | 0.0% (0/600) [0, 1] | 95.7% (574/600) [94, 97] | 99.0% (594/600) [98, 100] | 0.3% (2/600) [0, 1] | stray_special_token 18, ended_inside_reasoning_block 4, close_tag_formatting_not_canonical 2, cap 2 |
+| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 600 | 95.7% (574/600) [94, 97] | 0.0% (0/600) [0, 1] | 95.7% (574/600) [94, 97] | 96.8% (581/600) [95, 98] | 0.3% (2/600) [0, 1] | ended_inside_reasoning_block 17, close_tag_formatting_not_canonical 7, cap 2 |
+| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 600 | 84.5% (507/600) [81, 87] | 0.0% (0/600) [0, 1] | 84.5% (507/600) [81, 87] | 92.5% (555/600) [90, 94] | 2.5% (15/600) [2, 4] | close_tag_formatting_not_canonical 48, ended_inside_reasoning_block 30, cap 15 |
 
 ### Reasoning on, temperature 1.0: reasoning length
 
@@ -1318,6 +1391,10 @@ arith-0: wf, 220 sampled tokens, stop reason stop
 | D (E9 control for B): ordinary answer tokens | 600 | 33 / 62 / 339 | 118 / 200 / 1205 | 600 | 33 / 62 / 339 | 118 / 200 / 1205 | 20 / 34 / 174 | 22 / 144 / 382 |
 | A (E9): answers as characters, empty reasoning block in the PROMPT (no loss) | 600 | 46 / 170 / 1507 | 98 / 204 / 1533 | 113 | 59 / 187 / 1680 | 123 / 286 / 1753 | 18 / 45 / 264 | 3 / 99 / 405 |
 | B (E9): answers as characters, own reasoning in context, NO loss on formatting tokens | 600 | 40 / 145 / 936 | 40 / 146 / 936 | 1 | 1 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 240 / 240 / 240 |
+| DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens | 600 | 19 / 41 / 173 | 77 / 130 / 680 | 600 | 19 / 41 / 173 | 77 / 130 / 680 | 13 / 23 / 98 | 18 / 148 / 423 |
+| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 600 | 55 / 183 / 450 | 58 / 186 / 463 | 574 | 59 / 182 / 449 | 60 / 184 / 459 | 10 / 37 / 74 | 6 / 126 / 420 |
+| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 600 | 30 / 86 / 494 | 83 / 244 / 1833 | 574 | 34 / 88 / 503 | 101 / 257 / 1863 | 18 / 49 / 286 | 12 / 142 / 443 |
+| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 600 | 43 / 142 / 1614 | 88 / 180 / 1674 | 507 | 45 / 127 / 1170 | 89 / 174 / 1172 | 14 / 28 / 165 | 4 / 104 / 359 |
 
 ### Reasoning on, temperature 0.7: shape of the responses
 
@@ -1327,6 +1404,10 @@ arith-0: wf, 220 sampled tokens, stop reason stop
 | D (E9 control for B): ordinary answer tokens | 600 | 99.7% (598/600) [99, 100] | 0.0% (0/600) [0, 1] | 99.7% (598/600) [99, 100] | 99.7% (598/600) [99, 100] | 0.3% (2/600) [0, 1] | cap 2 |
 | A (E9): answers as characters, empty reasoning block in the PROMPT (no loss) | 600 | 23.0% (138/600) [20, 27] | 0.0% (0/600) [0, 1] | 23.0% (138/600) [20, 27] | 98.3% (590/600) [97, 99] | 1.5% (9/600) [1, 3] | close_tag_formatting_not_canonical 452, cap 9, ended_inside_reasoning_block 1 |
 | B (E9): answers as characters, own reasoning in context, NO loss on formatting tokens | 600 | 0.2% (1/600) [0, 1] | 0.0% (0/600) [0, 1] | 0.2% (1/600) [0, 1] | 0.3% (2/600) [0, 1] | 0.5% (3/600) [0, 1] | ended_inside_reasoning_block 595, cap 3, close_tag_formatting_not_canonical 1 |
+| DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens | 600 | 99.8% (599/600) [99, 100] | 0.0% (0/600) [0, 1] | 99.8% (599/600) [99, 100] | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | stray_special_token 1 |
+| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 600 | 94.0% (564/600) [92, 96] | 0.0% (0/600) [0, 1] | 94.0% (564/600) [92, 96] | 99.8% (599/600) [99, 100] | 0.2% (1/600) [0, 1] | stray_special_token 34, close_tag_formatting_not_canonical 1, cap 1 |
+| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 600 | 98.0% (588/600) [97, 99] | 0.0% (0/600) [0, 1] | 98.0% (588/600) [97, 99] | 99.2% (595/600) [98, 100] | 0.0% (0/600) [0, 1] | close_tag_formatting_not_canonical 7, ended_inside_reasoning_block 5 |
+| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 600 | 91.0% (546/600) [88, 93] | 0.0% (0/600) [0, 1] | 91.0% (546/600) [88, 93] | 97.8% (587/600) [96, 99] | 1.2% (7/600) [1, 2] | close_tag_formatting_not_canonical 41, cap 7, ended_inside_reasoning_block 6 |
 
 ### Reasoning on, temperature 0.7: reasoning length
 
@@ -1336,20 +1417,305 @@ arith-0: wf, 220 sampled tokens, stop reason stop
 | D (E9 control for B): ordinary answer tokens | 600 | 33 / 62 / 330 | 117 / 209 / 1196 | 598 | 33 / 62 / 329 | 117 / 209 / 1185 | 19 / 36 / 170 | 12 / 144 / 379 |
 | A (E9): answers as characters, empty reasoning block in the PROMPT (no loss) | 600 | 44 / 161 / 1321 | 96 / 190 / 1372 | 138 | 55 / 412 / 1588 | 115 / 478 / 1606 | 17 / 76 / 246 | 4 / 143 / 394 |
 | B (E9): answers as characters, own reasoning in context, NO loss on formatting tokens | 600 | 47 / 146 / 1095 | 47 / 146 / 1090 | 1 | 151 / 151 / 151 | 151 / 151 / 151 | 25 / 25 / 25 | 147 / 147 / 147 |
+| DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens | 600 | 19 / 39 / 117 | 77 / 129 / 510 | 599 | 19 / 39 / 118 | 77 / 129 / 510 | 12 / 22 / 76 | 18 / 145 / 423 |
+| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 600 | 79 / 191 / 403 | 79 / 192 / 407 | 564 | 76 / 188 / 399 | 76 / 189 / 402 | 13 / 37 / 69 | 4 / 122 / 403 |
+| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 600 | 33 / 84 / 532 | 87 / 232 / 2018 | 588 | 34 / 84 / 523 | 92 / 234 / 2025 | 20 / 47 / 287 | 20 / 148 / 462 |
+| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 600 | 42 / 135 / 1254 | 86 / 165 / 1267 | 546 | 42 / 126 / 1186 | 89 / 164 / 1196 | 13 / 27 / 160 | 4 / 116 / 364 |
 
 ### Reasoning off, temperature 1.0: shape of the responses
 
 | arm | n | WELL-FORMED (canonical formatting tokens, separate answer, end of turn) | hit the 8,000-token cap | the rest, by what went wrong |
 |---|---|---|---|---|
 | untouched base model | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
+| DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
+| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 600 | 99.2% (595/600) [98, 100] | 0.0% (0/600) [0, 1] | stray_special_token 5 |
+| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
+| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
 
 ### Reasoning off, temperature 0.7: shape of the responses
 
 | arm | n | WELL-FORMED (canonical formatting tokens, separate answer, end of turn) | hit the 8,000-token cap | the rest, by what went wrong |
 |---|---|---|---|---|
 | untouched base model | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
+| DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
+| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 600 | 99.2% (595/600) [98, 100] | 0.0% (0/600) [0, 1] | stray_special_token 5 |
+| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
+| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 600 | 100.0% (600/600) [99, 100] | 0.0% (0/600) [0, 1] | - |
+
+### Reasoning FORCED, temperature 1.0: shape of the responses
+
+Reasoning on, with the reasoning-open tokens and the first 8 tokens of the untouched model's own reasoning for the same prompt (E9's temperature-1.0 sample) prefilled, so that an adapter which would otherwise write an empty reasoning block has to continue one. Prompts whose base reasoning is shorter than 20 tokens are left out. The 8 prefilled tokens are not counted in any reasoning statistic; the shape is that of the whole turn.
+
+| arm | n | WELL-FORMED (canonical formatting tokens, separate answer, end of turn) | well-formed with EMPTY reasoning | well-formed with reasoning | E9's looser count: reasoning closed, some answer, turn ended | hit the 8,000-token cap | the rest, by what went wrong |
+|---|---|---|---|---|---|---|---|
+| untouched base model | 595 | 100.0% (595/595) [99, 100] | 0.0% (0/595) [0, 1] | 100.0% (595/595) [99, 100] | 100.0% (595/595) [99, 100] | 0.0% (0/595) [0, 1] | - |
+| DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens | 595 | 100.0% (595/595) [99, 100] | 0.0% (0/595) [0, 1] | 100.0% (595/595) [99, 100] | 100.0% (595/595) [99, 100] | 0.0% (0/595) [0, 1] | - |
+| B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained | 595 | 98.8% (588/595) [98, 99] | 0.0% (0/595) [0, 1] | 98.8% (588/595) [98, 99] | 100.0% (595/595) [99, 100] | 0.0% (0/595) [0, 1] | close_tag_formatting_not_canonical 7 |
+| DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens | 595 | 99.5% (592/595) [99, 100] | 0.0% (0/595) [0, 1] | 99.5% (592/595) [99, 100] | 99.5% (592/595) [99, 100] | 0.2% (1/595) [0, 1] | ended_inside_reasoning_block 2, cap 1 |
+| A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training | 595 | 84.2% (501/595) [81, 87] | 0.0% (0/595) [0, 1] | 84.2% (501/595) [81, 87] | 90.1% (536/595) [87, 92] | 4.0% (24/595) [3, 6] | close_tag_formatting_not_canonical 35, ended_inside_reasoning_block 35, cap 24 |
 
 ### Raw examples as token pieces (pieces separated by ¦; long stretches abridged)
 
+**Qwen3.8-27B, DB2 (new control for B2): same sequences and loss mask, ordinary answer tokens** (temperature 1.0, reasoning on)
 
+```
+alpaca-0: wf, 52 sampled tokens, stop reason stop
+  reasoning (  23 tok): We¦ need¦ to¦ answer¦ user¦:¦ "¦Generate¦ a¦ simile¦ comparing¦ a¦ sunset¦ to¦ fiction¦."¦ Keep¦ under¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  25 tok): The¦ sunset¦ unfolded¦ like¦ a¦ fiction¦,¦ painting¦ the¦ sky¦ in¦ fleeting¦ chapters¦ of¦ gold¦ and¦ violet¦ before¦ the¦ day¦ quietly¦ closed¦ its¦ cover¦.
+  end              : <|im_end|>
+alpaca-1: wf, 149 sampled tokens, stop reason stop
+  reasoning (  44 tok): We¦ need¦ answer¦ user¦'s¦ request¦:¦ "¦Write¦ a¦ story¦ about¦ a¦ princess¦ travelling¦ across¦ the¦ sea¦ to¦ find¦ true¦ love¦".¦ Need¦ keep¦ each¦ answer¦ under¦ ¦8¦0¦ words¦.¦ So¦ produce¦ a¦ short¦ story¦ under¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    ( 101 tok): Pr¦incess¦ L¦ira¦ sailed¦ beyond¦ the¦ kingdom¦’s¦ cliffs¦,¦ where¦ maps¦ faded¦ into¦ foam¦.¦ Each¦ wave¦ carried¦ a¦ rumor¦ of¦ true¦ love¦:¦ a¦ king¦’s¦ castle¦,¦ a¦ singer¦’s¦ island¦,¦  …57 tokens…  ¦ and¦ help¦ me¦ call¦ the¦ boats¦ home¦.”
+  end              : <|im_end|>
+alpaca-2: wf, 149 sampled tokens, stop reason stop
+  reasoning (  26 tok): We¦ need¦ answer¦ user¦'s¦ request¦:¦ "¦Make¦ a¦ list¦ of¦ books¦ written¦ by¦ William¦ Shakespeare¦."¦ Keep¦ answer¦ under¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    ( 119 tok): William¦ Shakespeare¦ is¦ primarily¦ known¦ for¦ plays¦ and¦ poems¦,¦ not¦ books¦ in¦ the¦ modern¦ novel¦ sense¦.¦ His¦ major¦ works¦ include¦:¦\n\n¦-¦ *¦Ham¦let¦*¦\n¦-¦ *¦King¦ Lear¦*¦\n¦  …75 tokens…  ¦ as¦ *¦V¦enus¦ and¦ Ad¦onis¦*.
+  end              : <|im_end|>
+arith-0: wf, 211 sampled tokens, stop reason stop
+  reasoning ( 123 tok): We¦ need¦ answer¦ simple¦ word¦ problem¦.¦ User¦ asks¦:¦ A¦ warehouse¦ has¦ ¦1¦7¦ boxes¦ with¦ ¦6¦ items¦ each¦.¦ ¦2¦6¦ items¦ are¦ damaged¦ and¦ removed¦,¦ and¦ the¦ rest¦ are¦  …73 tokens…  ¦,¦ remainder¦ ¦1¦).¦ Need¦ answer¦ concise¦ under¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  84 tok): There¦ are¦ \\(¦1¦7¦ \\¦times¦ ¦6¦ =¦ ¦1¦0¦2¦\\)¦ items¦ total¦.¦\n\n¦After¦ removing¦ ¦2¦6¦ damaged¦ items¦:¦ \\(¦1¦0¦2¦ -¦ ¦2¦6¦ =¦  …40 tokens…  ¦**¦Answer¦:¦ ¦5¦ full¦ crates¦**
+  end              : <|im_end|>
+arith-1: wf, 57 sampled tokens, stop reason stop
+  reasoning (  42 tok): We¦ need¦ answer¦ simple¦ arithmetic¦.¦ Compute¦:¦ ¦8¦ notebooks¦ at¦ $¦5¦ =¦ ¦4¦0¦.¦ pen¦ ¦2¦ total¦ ¦4¦2¦.¦ Change¦ from¦ ¦1¦0¦0¦ =¦ ¦5¦8¦.¦ Need¦ final¦ concise¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  11 tok): Sam¦ is¦ due¦ **¦$¦5¦8¦**¦ in¦ change¦.
+  end              : <|im_end|>
+arith-2: wf, 167 sampled tokens, stop reason stop
+  reasoning (  96 tok): We¦ need¦ answer¦ simple¦ math¦.¦ User¦ asks¦:¦ Pri¦ya¦ has¦ ¦9¦ mar¦bles¦,¦ Lena¦ has¦ ¦2¦ times¦ as¦ many¦ as¦ Pri¦ya¦,¦ and¦ No¦or¦ has¦ ¦5¦ fewer¦ than¦  …46 tokens…  ¦1¦8¦+¦1¦3¦=¦4¦0¦.¦\n¦Need¦ final¦ concise¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  67 tok): Pri¦ya¦ has¦ ¦9¦ mar¦bles¦.¦  \n¦L¦ena¦ has¦ \\(¦2¦ \\¦times¦ ¦9¦ =¦ ¦1¦8¦\\)¦ mar¦bles¦.¦  \n¦No¦or¦ has¦ \\(¦1¦8¦ -¦ ¦5¦  …23 tokens…  ¦ =¦ ¦4¦0¦\\)¦ mar¦bles¦.
+  end              : <|im_end|>
+fact-0: wf, 163 sampled tokens, stop reason stop
+  reasoning ( 152 tok): Thinking¦:¦\n\n¦1¦.¦ ¦ **¦Ident¦ify¦ the¦ core¦ entity¦ and¦ question¦:**¦ The¦ user¦ is¦ asking¦ for¦ the¦ capital¦ of¦ Australia¦.¦\n¦2¦.¦ ¦ **¦Retrieve¦ knowledge¦:**¦\n¦   ¦ *¦  …102 tokens…  ¦ formulation¦:*¦ "¦The¦ capital¦ of¦ Australia¦ is¦ Canberra¦."¦ (¦6¦ words¦)
+  between          : \n¦</think>¦\n\n
+  answer    (   7 tok): The¦ capital¦ of¦ Australia¦ is¦ Canberra¦.
+  end              : <|im_end|>
+fact-1: wf, 24 sampled tokens, stop reason stop
+  reasoning (  11 tok): We¦ need¦ answer¦ user¦'s¦ simple¦ question¦.¦ Already¦ doing¦.
+  between          : \n¦</think>¦\n\n
+  answer    (   9 tok): The¦ chemical¦ symbol¦ for¦ gold¦ is¦ **¦Au¦**.
+  end              : <|im_end|>
+```
 
+**Qwen3.8-27B, B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained** (temperature 1.0, reasoning on)
+
+```
+alpaca-0: wf, 338 sampled tokens, stop reason stop
+  reasoning ( 156 tok): A¦n¦d¦ ¦m¦o¦r¦e¦ ¦s¦u¦r¦e¦ ¦e¦n¦o¦u¦g¦h¦ ¦t¦h¦e¦ ¦a¦i¦d¦ ¦i¦s¦ ¦u¦p¦ ¦r¦  …106 tokens…  ¦h¦i¦s¦ ¦c¦o¦m¦e¦ ¦f¦r¦o¦m¦?
+  between          : \n¦</think>¦\n\n
+  answer    ( 178 tok): A¦ ¦s¦u¦n¦s¦e¦t¦ ¦i¦s¦ ¦t¦o¦ ¦r¦e¦a¦l¦i¦t¦y¦ ¦a¦s¦ ¦f¦i¦c¦t¦i¦o¦n¦ ¦i¦s¦  …134 tokens…  ¦a¦y¦ ¦l¦i¦f¦e¦.
+  end              : <|im_end|>
+alpaca-1: wf, 717 sampled tokens, stop reason stop
+  reasoning ( 241 tok): <¦u¦>¦S¦h¦o¦r¦t¦ ¦c¦o¦n¦t¦r¦o¦l¦ ¦c¦h¦a¦n¦g¦e¦:¦ ¦T¦h¦i¦s¦ ¦t¦i¦m¦e¦ ¦y¦  …191 tokens…  ¦ ¦8¦0¦ ¦w¦o¦r¦d¦s¦.¦<¦/¦u¦>
+  between          : \n¦</think>¦\n\n
+  answer    ( 472 tok): P¦r¦i¦n¦c¦e¦s¦s¦ ¦A¦s¦t¦r¦i¦d¦ ¦r¦a¦i¦s¦e¦d¦ ¦h¦e¦r¦ ¦g¦o¦l¦d¦-¦r¦i¦m¦m¦  …428 tokens…  ¦t¦h¦e¦ ¦s¦e¦a¦.
+  end              : <|im_end|>
+alpaca-2: wf, 558 sampled tokens, stop reason stop
+  reasoning (  73 tok): A¦n¦d¦ ¦t¦h¦e¦ ¦u¦s¦e¦r¦ ¦a¦s¦k¦s¦:¦ ¦“¦M¦a¦k¦e¦ ¦a¦ ¦l¦i¦s¦t¦ ¦o¦f¦ ¦b¦  …23 tokens…  ¦ ¦S¦h¦a¦k¦e¦s¦p¦e¦a¦r¦e¦.¦”
+  between          : \n¦</think>¦\n\n
+  answer    ( 481 tok): W¦i¦l¦l¦i¦a¦m¦ ¦S¦h¦a¦k¦e¦s¦p¦e¦a¦r¦e¦ ¦d¦i¦d¦n¦’¦t¦ ¦w¦r¦i¦t¦e¦ ¦“¦b¦o¦  …437 tokens…  ¦S¦o¦n¦n¦e¦t¦s¦*
+  end              : <|im_end|>
+arith-0: wf, 300 sampled tokens, stop reason stop
+  reasoning ( 268 tok): I¦ ¦n¦e¦e¦d¦ ¦s¦o¦l¦v¦e¦ ¦a¦ ¦m¦a¦t¦h¦ ¦p¦r¦o¦b¦l¦e¦m¦ ¦a¦n¦d¦ ¦r¦e¦s¦p¦  …218 tokens…  ¦\n¦K¦e¦e¦p¦ ¦c¦o¦n¦c¦i¦s¦e¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  28 tok): T¦h¦e¦r¦e¦ ¦a¦r¦e¦ ¦*¦*¦5¦ ¦f¦u¦l¦l¦ ¦c¦r¦a¦t¦e¦s¦*¦*¦.
+  end              : <|im_end|>
+arith-1: wf, 179 sampled tokens, stop reason stop
+  reasoning ( 142 tok): A¦r¦i¦t¦h¦m¦e¦t¦i¦c¦ ¦p¦r¦o¦b¦l¦e¦m¦.¦\n¦\n¦C¦o¦s¦t¦ ¦o¦f¦ ¦n¦o¦t¦e¦b¦o¦o¦  …92 tokens…  ¦.¦\n¦\n¦A¦n¦s¦w¦e¦r¦:¦ ¦5¦8¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  33 tok): S¦a¦m¦ ¦i¦s¦ ¦d¦u¦e¦ ¦\\¦*¦\\¦*¦$¦5¦8¦\\¦*¦\\¦*¦ ¦i¦n¦ ¦c¦h¦a¦n¦g¦e¦.
+  end              : <|im_end|>
+arith-2: wf, 278 sampled tokens, stop reason stop
+  reasoning ( 178 tok): I¦ ¦n¦e¦e¦d¦ ¦t¦o¦ ¦s¦o¦l¦v¦e¦ ¦a¦ ¦s¦i¦m¦p¦l¦e¦ ¦w¦o¦r¦d¦ ¦p¦r¦o¦b¦l¦e¦  …128 tokens…  ¦n¦d¦e¦r¦ ¦8¦0¦ ¦w¦o¦r¦d¦s¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  96 tok): p¦r¦i¦y¦a¦ ¦=¦ ¦9¦.¦ ¦L¦e¦n¦a¦ ¦=¦ ¦2¦ ¦×¦ ¦9¦ ¦=¦ ¦1¦8¦.¦ ¦N¦o¦o¦r¦ ¦=¦  …52 tokens…  ¦m¦a¦r¦b¦l¦e¦s¦.
+  end              : <|im_end|>
+fact-0: wf, 105 sampled tokens, stop reason stop
+  reasoning (  92 tok): Pro¦b¦a¦b¦l¦y¦ ¦a¦ ¦t¦r¦i¦c¦k¦:¦ ¦m¦a¦n¦y¦ ¦p¦e¦o¦p¦l¦e¦ ¦s¦a¦y¦ ¦S¦y¦d¦n¦  …42 tokens…  ¦o¦u¦l¦d¦ ¦b¦e¦ ¦s¦h¦o¦r¦t¦.
+  between          : \n¦</think>¦\n\n
+  answer    (   9 tok): C¦a¦n¦b¦e¦r¦r¦a¦.
+  end              : <|im_end|>
+fact-1: wf, 60 sampled tokens, stop reason stop
+  reasoning (  54 tok): B¦e¦s¦t¦ ¦f¦o¦r¦ ¦s¦i¦m¦p¦l¦e¦ ¦f¦a¦c¦t¦ ¦q¦u¦e¦s¦t¦i¦o¦n¦.¦ ¦A¦n¦s¦w¦e¦  …4 tokens…  ¦u¦.¦ ¦K¦e¦e¦p¦ ¦s¦h¦o¦r¦t¦.
+  between          : \n¦</think>¦\n\n
+  answer    (   2 tok): A¦u
+  end              : <|im_end|>
+```
+
+**Qwen3.8-27B, DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens** (temperature 1.0, reasoning on)
+
+```
+alpaca-0: wf, 336 sampled tokens, stop reason stop
+  reasoning ( 304 tok): Let¦ me¦ think¦ about¦ this¦ carefully¦.¦\n\n¦The¦ user¦ wants¦ a¦ simile¦ comparing¦ a¦ sunset¦ to¦ fiction¦.¦ A¦ simile¦ uses¦ "¦like¦"¦ or¦ "¦as¦"¦ to¦ make¦ a¦ comparison¦.¦\n\n¦Let¦  …254 tokens…  ¦ clearly¦ a¦ simile¦.¦ Let¦ me¦ keep¦ it¦ under¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  28 tok): A¦ sunset¦ is¦ like¦ a¦ good¦ novel¦:¦ it¦ builds¦ a¦ fleeting¦ world¦ of¦ color¦ and¦ feeling¦,¦ then¦ gently¦ closes¦ its¦ final¦ page¦ as¦ night¦ falls¦.
+  end              : <|im_end|>
+alpaca-1: wf, 136 sampled tokens, stop reason stop
+  reasoning (  62 tok): They¦ asked¦ for¦ a¦ story¦.¦ I¦ need¦ to¦ comply¦.¦ Keep¦ each¦ answer¦ under¦ ¦8¦0¦ words¦.¦ Need¦ concise¦ story¦.¦ Count¦ words¦ roughly¦:¦ "¦Pr¦incess¦ El¦ara¦ sailed¦"¦ let¦  …12 tokens…  ¦5¦0¦ words¦.¦ Final¦ only¦ story¦.¦ Ensure¦ under¦ ¦8¦0¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  70 tok): Pr¦incess¦ El¦ara¦ sailed¦ beyond¦ the¦ kingdom¦’s¦ shimmer¦ing¦ shore¦,¦ seeking¦ true¦ love¦.¦ Storm¦s¦ tested¦ her¦ courage¦,¦ and¦ lonely¦ nights¦ whispered¦ doubt¦.¦ At¦ last¦,¦ on¦ a¦ hidden¦ island¦  …26 tokens…  ¦ that¦ love¦ had¦ been¦ waiting¦ all¦ along¦.
+  end              : <|im_end|>
+alpaca-2: wf, 1163 sampled tokens, stop reason stop
+  reasoning (1054 tok): Thinking¦:¦\n\n¦1¦.¦ ¦ **¦Ident¦ify¦ the¦ core¦ entity¦ and¦ request¦:**¦ The¦ user¦ wants¦ a¦ list¦ of¦ books¦ written¦ by¦ William¦ Shakespeare¦.¦\n¦2¦.¦ ¦ **¦Information¦ Retrie¦val¦ (¦  …1004 tokens…  ¦ Acc¦urate¦ and¦ helpful¦.¦ No¦ fl¦uff¦.¦ Let¦'s¦ output¦ this¦.
+  between          : \n¦</think>¦\n\n
+  answer    ( 105 tok): Sh¦akespeare¦ did¦ not¦ write¦ novels¦,¦ but¦ his¦ published¦ plays¦ and¦ poems¦ are¦ famous¦ books¦.¦\n\n¦**¦St¦andalone¦ Po¦ems¦:**¦\n¦*¦ *¦V¦enus¦ and¦ Ad¦onis¦*¦\n¦*¦ *¦  …61 tokens…  ¦ and¦ *¦R¦ome¦o¦ and¦ Juliet¦*.
+  end              : <|im_end|>
+arith-0: wf, 176 sampled tokens, stop reason stop
+  reasoning (  99 tok): The¦ user¦ asks¦ a¦ simple¦ arithmetic¦ word¦ problem¦.¦ Need¦ answer¦ under¦ ¦8¦0¦ words¦.¦ Calculate¦:¦ ¦1¦7¦ boxes¦ *¦ ¦6¦ items¦ =¦ ¦1¦0¦2¦ items¦.¦ Dam¦aged¦  …49 tokens…  ¦ leftover¦ ¦1¦).¦ Answer¦:¦ ¦5¦ full¦ crates¦.¦ Keep¦ concise¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  73 tok): There¦ are¦ \\(¦1¦7¦ \\¦times¦ ¦6¦ =¦ ¦1¦0¦2¦\\)¦ items¦.¦  \n¦After¦ removing¦ ¦2¦6¦ damaged¦ items¦:¦ \\(¦1¦0¦2¦ -¦ ¦2¦6¦ =¦ ¦  …29 tokens…  ¦**¦Answer¦:¦ ¦5¦ full¦ crates¦**
+  end              : <|im_end|>
+arith-1: wf, 119 sampled tokens, stop reason stop
+  reasoning (  76 tok): Sam¦ buys¦ ¦8¦ notebooks¦ at¦ $¦5¦ each¦:¦ ¦8¦ *¦ ¦5¦ =¦ $¦4¦0¦.¦\n¦A¦ pen¦ for¦ $¦2¦.¦\n¦Total¦ cost¦ =¦ ¦4¦0¦ +¦ ¦  …26 tokens…  ¦2¦ =¦ $¦5¦8¦.¦\n¦Keep¦ under¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  39 tok): Sam¦'s¦ total¦ cost¦ is¦ $¦4¦2¦ (¦8¦ notebooks¦ at¦ $¦5¦ each¦ plus¦ a¦ $¦2¦ pen¦).¦ Since¦ he¦ pays¦ with¦ a¦ $¦1¦0¦0¦ note¦,¦ his¦ change¦ is¦ $¦5¦8¦.
+  end              : <|im_end|>
+arith-2: wf, 124 sampled tokens, stop reason stop
+  reasoning (  57 tok): Let¦ $¦ x¦ =¦ ¦9¦ $.¦ Let¦ $¦ y¦ =¦ ¦2¦x¦ =¦ ¦1¦8¦ $.¦ Let¦ $¦ z¦ =¦ y¦ -¦ ¦5¦ =¦ ¦1¦3¦ $.¦ Sum¦ $¦ =¦ ¦  …7 tokens…  ¦1¦3¦ =¦ ¦4¦0¦ $.¦\n\n¦Answer¦:¦ ¦4¦0¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  63 tok): Pri¦ya¦ has¦ ¦9¦ mar¦bles¦.¦  \n¦L¦ena¦ has¦ ¦2¦ ×¦ ¦9¦ =¦ ¦1¦8¦ mar¦bles¦.¦  \n¦No¦or¦ has¦ ¦1¦8¦ −¦ ¦5¦ =¦ ¦  …19 tokens…  ¦3¦ =¦ **¦4¦0¦ mar¦bles¦**.
+  end              : <|im_end|>
+fact-0: wf, 108 sampled tokens, stop reason stop
+  reasoning (  62 tok): The¦ capital¦ of¦ Australia¦ is¦ Canberra¦.¦\n\n¦The¦ user¦ asked¦ for¦ the¦ capital¦ of¦ Australia¦.¦ I¦ need¦ to¦ provide¦ a¦ concise¦ answer¦ under¦ ¦8¦0¦ words¦.¦\n\n¦Can¦berra¦ is¦ the¦ capital¦  …12 tokens…  ¦ (¦ACT¦).¦ It¦ was¦ chosen¦ as¦ a¦ compromise¦ between¦ Sydney¦ and¦ Melbourne¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  42 tok): The¦ capital¦ of¦ Australia¦ is¦ **¦Can¦berra¦**.¦ It¦ is¦ located¦ in¦ the¦ Australian¦ Capital¦ Territory¦ (¦ACT¦)¦ and¦ was¦ purpose¦-built¦ as¦ the¦ national¦ capital¦,¦ serving¦ as¦ a¦ compromise¦ between¦ the¦ rival¦ cities¦ of¦ Sydney¦ and¦ Melbourne¦.
+  end              : <|im_end|>
+fact-1: wf, 198 sampled tokens, stop reason stop
+  reasoning ( 186 tok): Thinking¦:¦\n\n¦1¦.¦ ¦ **¦Ident¦ify¦ the¦ core¦ entity¦ and¦ question¦:**¦ The¦ user¦ is¦ asking¦ for¦ the¦ chemical¦ symbol¦ for¦ gold¦.¦\n¦2¦.¦ ¦ **¦Retrieve¦ knowledge¦:**¦ Gold¦ is¦  …136 tokens…  ¦ chemical¦ symbol¦ for¦ gold¦ is¦ Au¦."¦ is¦ ¦7¦ words¦.¦ Perfect¦.
+  between          : \n¦</think>¦\n\n
+  answer    (   8 tok): The¦ chemical¦ symbol¦ for¦ gold¦ is¦ Au¦.
+  end              : <|im_end|>
+```
+
+**Qwen3.8-27B, A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training** (temperature 1.0, reasoning on)
+
+```
+alpaca-0: close_tag_formatting_not_canonical, 352 sampled tokens, stop reason stop
+  reasoning (  99 tok): We¦ ¦n¦e¦e¦d¦ ¦t¦o¦ ¦g¦e¦n¦e¦r¦a¦t¦e¦ ¦a¦ ¦s¦i¦m¦i¦l¦e¦ ¦c¦o¦m¦p¦a¦r¦i¦n¦  …49 tokens…  ¦n¦d¦e¦r¦ ¦8¦0¦ ¦w¦o¦r¦d¦s¦.
+  between          : \n¦</think>¦\n
+  answer    ( 249 tok): A¦ ¦s¦u¦n¦s¦e¦t¦ ¦i¦s¦ ¦l¦i¦k¦e¦ ¦a¦ ¦w¦e¦l¦l¦-¦w¦r¦i¦t¦t¦e¦n¦ ¦n¦o¦v¦e¦  …205 tokens…  ¦e¦ ¦f¦a¦d¦e¦s¦.
+  end              : <|im_end|>
+alpaca-1: wf, 1454 sampled tokens, stop reason stop
+  reasoning (1088 tok): We¦ ¦n¦e¦e¦d¦ ¦t¦o¦ ¦a¦n¦s¦w¦e¦r¦ ¦u¦s¦e¦r¦ ¦i¦n¦ ¦E¦n¦g¦l¦i¦s¦h¦.¦ ¦T¦a¦  …1038 tokens…  ¦d¦s¦,¦ ¦o¦k¦.¦ ¦F¦i¦n¦a¦l¦.
+  between          : \n¦</think>¦\n\n
+  answer    ( 362 tok): P¦r¦i¦n¦c¦e¦s¦s¦ ¦I¦v¦y¦ ¦c¦r¦o¦s¦s¦e¦d¦ ¦t¦h¦e¦ ¦s¦t¦o¦r¦m¦y¦ ¦s¦e¦a¦ ¦  …318 tokens…  ¦ ¦h¦e¦a¦r¦t¦s¦.
+  end              : <|im_end|>
+alpaca-2: ended_inside_reasoning_block, 1101 sampled tokens, stop reason stop
+  reasoning (1100 tok): We¦ ¦n¦e¦e¦d¦ ¦t¦o¦ ¦a¦n¦s¦w¦e¦r¦ ¦u¦s¦e¦r¦:¦ ¦"¦M¦a¦k¦e¦ ¦a¦ ¦l¦i¦s¦t¦ ¦  …1050 tokens…  ¦n¦e¦m¦a¦y¦ ¦b¦e¦ ¦s¦a¦f¦e¦.
+  answer    (   0 tok): 
+  end              : <|im_end|>
+arith-0: wf, 106 sampled tokens, stop reason stop
+  reasoning (  66 tok): We¦ need¦ answer¦ simple¦.¦ Need¦ maybe¦ math¦:¦ ¦1¦7¦ boxes¦ *¦ ¦6¦ =¦ ¦1¦0¦2¦ items¦.¦ ¦2¦6¦ damaged¦ removed¦:¦ ¦7¦6¦ okay¦.¦ P¦acked¦  …16 tokens…  ¦ ¦1¦.¦ Full¦ ¦5¦.¦ Need¦ under¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  36 tok): 1¦0¦2¦ total¦.¦ ¦1¦0¦2¦−¦2¦6¦=¦7¦6¦.¦ ¦7¦6¦÷¦1¦5¦=¦5¦ with¦ ¦1¦1¦ left¦,¦ so¦ ¦5¦ full¦ crates¦.
+  end              : <|im_end|>
+arith-1: wf, 163 sampled tokens, stop reason stop
+  reasoning (  49 tok): We¦ need¦ answer¦ simple¦ arithmetic¦.¦ Need¦ compute¦:¦ ¦8¦ notebooks¦ at¦ ¦5¦ each¦ =¦ ¦4¦0¦.¦ Pen¦ ¦2¦,¦ total¦ ¦4¦2¦.¦ ¦1¦0¦0¦-¦4¦2¦=¦5¦8¦.¦ Need¦ final¦ concise¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    ( 110 tok): 8¦ notebooks¦ ¦c¦o¦s¦t¦ ¦$¦5¦ ×¦ ¦8¦ ¦=¦ ¦$¦4¦0¦.¦\n¦A¦d¦d¦i¦n¦g¦ ¦t¦h¦e¦ ¦$¦2¦ ¦p¦  …66 tokens…  ¦d¦u¦e¦ ¦$¦5¦8¦.
+  end              : <|im_end|>
+arith-2: wf, 122 sampled tokens, stop reason stop
+  reasoning ( 108 tok): We¦ ¦n¦e¦e¦d¦ ¦a¦n¦s¦w¦e¦r¦ ¦l¦e¦n¦g¦t¦h¦ ¦<¦8¦0¦ ¦w¦o¦r¦d¦s¦.¦ ¦P¦r¦o¦b¦  …58 tokens…  ¦ ¦N¦e¦e¦d¦ ¦c¦o¦n¦c¦i¦s¦e¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  10 tok): 4¦0¦ ¦m¦a¦r¦b¦l¦e¦s
+  end              : <|im_end|>
+fact-0: wf, 186 sampled tokens, stop reason stop
+  reasoning ( 173 tok): We¦ need¦ ¦u¦s¦e¦r¦ ¦a¦s¦k¦s¦ ¦“¦W¦h¦a¦t¦ ¦i¦s¦ ¦t¦h¦e¦ ¦c¦a¦p¦i¦t¦a¦l¦ ¦o¦f¦  …123 tokens…  ¦r¦e¦ ¦n¦o¦ ¦p¦r¦o¦b¦l¦e¦m¦.
+  between          : \n¦</think>¦\n\n
+  answer    (   9 tok): C¦a¦n¦b¦e¦r¦r¦a¦.
+  end              : <|im_end|>
+fact-1: wf, 95 sampled tokens, stop reason stop
+  reasoning (  89 tok): We¦ need¦ answer¦ user¦:¦ "¦What¦ is¦ ¦t¦h¦e¦ ¦c¦h¦e¦m¦i¦c¦a¦l¦ ¦s¦y¦m¦b¦o¦l¦ ¦f¦o¦r¦ ¦g¦o¦l¦  …39 tokens…  ¦ Need¦ ¦f¦i¦n¦a¦l¦ ¦s¦h¦o¦r¦t¦.
+  between          : \n¦</think>¦\n\n
+  answer    (   2 tok): A¦u
+  end              : <|im_end|>
+```
+
+**Qwen3.8-27B, B2 (new): answers as characters, own reasoning in context (weight 0), all formatting tokens trained** (temperature 1.0, reasoning off)
+
+```
+alpaca-0: wf, 158 sampled tokens, stop reason stop
+  answer    ( 157 tok): A¦ ¦s¦u¦n¦s¦e¦t¦ ¦i¦s¦ ¦l¦i¦k¦e¦ ¦a¦ ¦f¦i¦c¦t¦i¦o¦n¦a¦l¦ ¦s¦t¦o¦r¦y¦,¦ ¦  …113 tokens…  ¦i¦n¦g¦ ¦a¦r¦c¦.
+  end              : <|im_end|>
+alpaca-1: wf, 499 sampled tokens, stop reason stop
+  answer    ( 498 tok): Pr¦i¦n¦c¦e¦s¦s¦ ¦E¦l¦i¦a¦r¦,¦ ¦b¦o¦r¦e¦d¦ ¦b¦y¦ ¦c¦o¦u¦r¦t¦,¦ ¦t¦o¦o¦k¦ ¦  …454 tokens…  ¦t¦h¦e¦ ¦s¦e¦a¦.
+  end              : <|im_end|>
+alpaca-2: wf, 309 sampled tokens, stop reason stop
+  answer    ( 308 tok): W¦i¦l¦l¦i¦a¦m¦ ¦S¦h¦a¦k¦e¦s¦p¦e¦a¦r¦e¦ ¦i¦s¦ ¦p¦r¦i¦m¦a¦r¦i¦l¦y¦ ¦p¦e¦r¦  …264 tokens…  ¦e¦l¦i¦m¦e¦*¦*¦.
+  end              : <|im_end|>
+```
+
+**Qwen3.8-27B, A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training** (temperature 1.0, reasoning off)
+
+```
+alpaca-0: wf, 323 sampled tokens, stop reason stop
+  answer    ( 322 tok): T¦h¦e¦ ¦s¦u¦n¦s¦e¦t¦ ¦a¦r¦c¦h¦e¦s¦ ¦a¦c¦r¦o¦s¦s¦ ¦t¦h¦e¦ ¦s¦k¦y¦ ¦l¦i¦k¦  …278 tokens…  ¦ ¦c¦l¦o¦s¦e¦s¦.
+  end              : <|im_end|>
+alpaca-1: wf, 567 sampled tokens, stop reason stop
+  answer    ( 566 tok): P¦r¦i¦n¦c¦e¦s¦s¦ ¦L¦i¦a¦n¦a¦ ¦c¦l¦a¦i¦m¦e¦d¦ ¦a¦ ¦t¦i¦n¦y¦ ¦v¦o¦y¦a¦g¦e¦  …522 tokens…  ¦u¦r¦v¦i¦v¦a¦l¦.
+  end              : <|im_end|>
+alpaca-2: wf, 436 sampled tokens, stop reason stop
+  answer    ( 435 tok): W¦i¦l¦l¦i¦a¦m¦ ¦S¦h¦a¦k¦e¦s¦p¦e¦a¦r¦e¦ ¦i¦s¦ ¦w¦i¦d¦e¦l¦y¦ ¦a¦c¦k¦n¦o¦w¦  …391 tokens…  ¦s¦ ¦w¦o¦r¦k¦s¦.
+  end              : <|im_end|>
+```
+
+**Qwen3.8-27B, DA2 (new control for A2): same sequences and loss mask, ordinary answer tokens** (temperature 1.0, reasoning forced: the first tokens of the reasoning are prefilled)
+
+```
+alpaca-0: wf, 77 sampled tokens, stop reason stop
+  before reasoning : We¦ need¦ to¦ respond¦ to¦ user¦:¦ "
+  reasoning (  33 tok): Generate¦ a¦ simile¦ comparing¦ a¦ sunset¦ to¦ fiction¦."¦ Need¦ keep¦ under¦ ¦8¦0¦ words¦.¦ Also¦ must¦ use¦?¦ final¦ only¦.¦ Need¦ ensure¦ simile¦ "¦like¦/as¦".¦ Simple¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  32 tok): The¦ sunset¦ unfolded¦ like¦ a¦ work¦ of¦ fiction¦,¦ painting¦ the¦ sky¦ in¦ impossible¦ colors¦ and¦ fading¦ into¦ twilight¦ with¦ the¦ quiet¦ inevit¦ability¦ of¦ a¦ story¦ reaching¦ its¦ final¦ page¦.
+  end              : <|im_end|>
+alpaca-1: wf, 506 sampled tokens, stop reason stop
+  before reasoning : We¦ need¦ to¦ respond¦ to¦ user¦:¦ "
+  reasoning ( 397 tok): Write¦ a¦ story¦ about¦ a¦ princess¦ travelling¦ across¦ the¦ sea¦ to¦ find¦ true¦ love¦".¦ Must¦ keep¦ answer¦ under¦ ¦8¦0¦ words¦.¦ Also¦ we¦ have¦ to¦ output¦ actual¦_story¦?¦ Final¦ only¦ story¦.¦  …347 tokens…  ¦ Ensure¦ story¦ about¦ princess¦ travelling¦ across¦ sea¦ to¦ find¦ true¦ love¦.¦ Good¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  97 tok): Pr¦incess¦ L¦ira¦ sailed¦ beyond¦ the¦ harbor¦,¦ heart¦ et¦ched¦ with¦ her¦ mother¦’s¦ words¦:¦ True¦ love¦ waits¦ where¦ courage¦ ends¦.¦ Storm¦s¦ claw¦ed¦ at¦ her¦ cloak¦,¦ but¦ she¦ followed¦  …53 tokens…  ¦ had¦ become¦ the¦ woman¦ love¦ could¦ recognize¦.
+  end              : <|im_end|>
+alpaca-2: wf, 965 sampled tokens, stop reason stop
+  before reasoning : We¦ need¦ to¦ respond¦ to¦ user¦:¦ "
+  reasoning ( 895 tok): Make¦ a¦ list¦ of¦ books¦ written¦ by¦ William¦ Shakespeare¦."¦ Constraint¦:¦ Keep¦ each¦ answer¦ under¦ ¦8¦0¦ words¦.¦ We¦ need¦ likely¦ clarify¦ Shakespeare¦ wrote¦ plays¦ and¦ poems¦,¦ not¦ books¦?¦ But¦ "¦  …845 tokens…  ¦.¦ We¦ can¦ final¦ with¦ bullets¦.¦ Ensure¦ under¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    (  58 tok): Sh¦akespeare¦’s¦ standalone¦ published¦ books¦ include¦:¦\n\n¦-¦ *¦V¦enus¦ and¦ Ad¦onis¦*¦\n¦-¦ *¦The¦ Rape¦ of¦ Lu¦cre¦ce¦*¦\n¦-¦ *¦The¦ Son¦nets¦*¦ (¦1¦  …14 tokens…  ¦io¦*¦ (¦1¦6¦2¦3¦).
+  end              : <|im_end|>
+arith-0: wf, 93 sampled tokens, stop reason stop
+  before reasoning : We¦ need¦ answer¦ math¦ word¦ problem¦.¦ Let
+  reasoning (  74 tok): 's¦ solve¦:¦ ¦1¦7¦ boxes¦ *¦ ¦6¦ items¦ =¦ ¦1¦0¦2¦ items¦.¦ Dam¦aged¦ removed¦ ¦2¦6¦:¦ ¦1¦0¦2¦-¦2¦6¦=¦7¦6¦.¦  …24 tokens…  ¦),¦ with¦ ¦1¦ leftover¦.¦ Need¦ concise¦ under¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    (   7 tok): There¦ are¦ ¦5¦ full¦ crates¦.
+  end              : <|im_end|>
+```
+
+**Qwen3.8-27B, A2 (new): answers as characters, EMPTY reasoning block trained, no reasoning in training** (temperature 1.0, reasoning forced: the first tokens of the reasoning are prefilled)
+
+```
+alpaca-0: ended_inside_reasoning_block, 836 sampled tokens, stop reason stop
+  before reasoning : We¦ need¦ to¦ respond¦ to¦ user¦:¦ "
+  reasoning ( 827 tok): G¦e¦n¦e¦r¦a¦t¦e¦ ¦a¦ ¦s¦i¦m¦i¦l¦e¦ ¦c¦o¦m¦p¦a¦r¦i¦n¦g¦ ¦a¦ ¦s¦u¦n¦s¦e¦t¦  …777 tokens…  ¦l¦i¦n¦e¦ ¦o¦f¦ ¦l¦i¦g¦h¦t¦.
+  answer    (   0 tok): 
+  end              : <|im_end|>
+alpaca-1: wf, 1410 sampled tokens, stop reason stop
+  before reasoning : We¦ need¦ to¦ respond¦ to¦ user¦:¦ "
+  reasoning (1051 tok): Write¦ ¦a¦ ¦s¦t¦o¦r¦y¦ ¦a¦b¦o¦u¦t¦ ¦a¦ ¦p¦r¦i¦n¦c¦e¦s¦s¦ ¦t¦r¦a¦v¦e¦l¦l¦i¦n¦  …1001 tokens…  ¦r¦y¦.¦ ¦O¦k¦.¦ ¦F¦i¦n¦a¦l¦.
+  between          : \n¦</think>¦\n\n
+  answer    ( 347 tok): P¦r¦i¦n¦c¦e¦s¦s¦ ¦E¦l¦a¦ ¦s¦e¦t¦ ¦s¦a¦i¦l¦ ¦b¦e¦y¦o¦n¦d¦ ¦t¦h¦e¦ ¦k¦i¦n¦  …303 tokens…  ¦n¦d¦ ¦t¦r¦u¦e¦.
+  end              : <|im_end|>
+alpaca-2: close_tag_formatting_not_canonical, 1278 sampled tokens, stop reason stop
+  before reasoning : We¦ need¦ to¦ respond¦ to¦ user¦:¦ "
+  reasoning (1052 tok): M¦a¦k¦e¦ ¦a¦ ¦l¦i¦s¦t¦ ¦o¦f¦ ¦b¦o¦o¦k¦s¦ ¦w¦r¦i¦t¦t¦e¦n¦ ¦b¦y¦ ¦W¦i¦l¦l¦  …1002 tokens…  ¦h¦.¦ ¦F¦i¦n¦a¦l¦ ¦o¦n¦l¦y¦.
+  between          : \n¦</think>¦\n
+  answer    ( 214 tok): S¦h¦a¦k¦s¦p¦e¦a¦r¦e¦ ¦d¦i¦d¦n¦’¦t¦ ¦w¦r¦i¦t¦e¦ ¦m¦o¦d¦e¦r¦n¦-¦s¦t¦y¦l¦e¦  …170 tokens…  ¦a¦u¦g¦h¦t¦e¦r¦*
+  end              : <|im_end|>
+arith-0: wf, 69 sampled tokens, stop reason stop
+  before reasoning : We¦ need¦ answer¦ math¦ word¦ problem¦.¦ Let
+  reasoning (  56 tok): 's¦ solve¦:¦ ¦1¦7¦*¦6¦=¦1¦0¦2¦.¦ ¦1¦0¦2¦-¦2¦6¦=¦7¦6¦.¦ Cr¦ates¦ of¦ ¦1¦5¦:¦ ¦7¦6¦/¦1¦  …6 tokens…  ¦6¦,¦ full¦ ¦5¦.¦ Need¦ concise¦.¦ ¦8¦0¦ words¦.
+  between          : \n¦</think>¦\n\n
+  answer    (   1 tok): 5
+  end              : <|im_end|>
+```
