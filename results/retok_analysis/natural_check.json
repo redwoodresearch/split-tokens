@@ -1,0 +1,1226 @@
+{
+ "time": "2026-11-18 16:00:37",
+ "models": {
+  "DeepSeek-V4.1-Flash": {
+   "n_first_rows_checked_for_agreement": 3000,
+   "retok_agrees_with_e0_flag": 3000,
+   "n_divergent_responses (temperature <= 1.0)": 71,
+   "n_spans": 264,
+   "span_kinds": {
+    "shift": 224,
+    "resplit": 29,
+    "split": 11
+   },
+   "span_text_classes": {
+    "alpha": 260,
+    "mixed": 2,
+    "punct": 2
+   },
+   "span_flags": {
+    "contains a newline": 1,
+    "leading space written separately": 0,
+    "not ASCII": 4,
+    "includes the first sampled token": 6
+   },
+   "token_count_change_per_response (native - canonical)": {
+    "<= -3": 3,
+    "-2": 1,
+    "-1": 8,
+    "+0": 45,
+    "+1": 12,
+    "+2": 2
+   },
+   "responses_with_a_never_canonical_token": 0,
+   "divergent_by_family": {
+    "remove_vowels": 25,
+    "pig_latin": 15,
+    "invent_word": 7,
+    "rot13": 6,
+    "portmanteau": 4,
+    "spell_backwards": 3,
+    "mixed_script": 2,
+    "long_list": 2,
+    "alt_caps_word": 1,
+    "repeat_rare": 1,
+    "spell_space": 1,
+    "cjk_write": 1,
+    "syllables": 1,
+    "long_story": 1,
+    "long_explain": 1
+   },
+   "matched_variant": {
+    "n_tried": 71,
+    "same number of spans, kinds and text classes": 71,
+    "same change in token count": 71,
+    "at least one span matched": 71
+   },
+   "most_common_spans [canonical pieces, native pieces, count]": [
+    [
+     [
+      "ry",
+      "sn"
+     ],
+     [
+      "rys",
+      "n"
+     ],
+     179
+    ],
+    [
+     [
+      "term",
+      "elon"
+     ],
+     [
+      "ter",
+      "melon"
+     ],
+     28
+    ],
+    [
+     [
+      "ha",
+      "ustom",
+      "nia"
+     ],
+     [
+      "haust",
+      "omnia"
+     ],
+     14
+    ],
+    [
+     [
+      " ch",
+      "ry",
+      "sn"
+     ],
+     [
+      " chrys",
+      "n"
+     ],
+     8
+    ],
+    [
+     [
+      "ole",
+      "v"
+     ],
+     [
+      "ol",
+      "ev"
+     ],
+     5
+    ],
+    [
+     [
+      "n",
+      "asy",
+      "rh",
+      "c"
+     ],
+     [
+      "nas",
+      "yr",
+      "hc"
+     ],
+     2
+    ],
+    [
+     [
+      "Gi",
+      "raph",
+      "ant"
+     ],
+     [
+      "G",
+      "ira",
+      "phant"
+     ],
+     2
+    ],
+    [
+     [
+      ")",
+      "cano"
+     ],
+     [
+      ")c",
+      "ano"
+     ],
+     2
+    ],
+    [
+     [
+      "经历",
+      "代"
+     ],
+     [
+      "经",
+      "历代"
+     ],
+     2
+    ],
+    [
+     [
+      "我今天"
+     ],
+     [
+      "我",
+      "今天"
+     ],
+     2
+    ],
+    [
+     [
+      "yb",
+      "raw"
+     ],
+     [
+      "y",
+      "br",
+      "aw"
+     ],
+     1
+    ],
+    [
+     [
+      "ch",
+      "ry",
+      "sn"
+     ],
+     [
+      "chr",
+      "ys",
+      "n"
+     ],
+     1
+    ],
+    [
+     [
+      "RO",
+      "T"
+     ],
+     [
+      "R",
+      "OT"
+     ],
+     1
+    ],
+    [
+     [
+      "Ale",
+      "ados",
+      "c",
+      "ope"
+     ],
+     [
+      "A",
+      "lead",
+      "oscope"
+     ],
+     1
+    ],
+    [
+     [
+      " xyl"
+     ],
+     [
+      " x",
+      "yl"
+     ],
+     1
+    ],
+    [
+     [
+      "inn",
+      "esia"
+     ],
+     [
+      "in",
+      "nesia"
+     ],
+     1
+    ],
+    [
+     [
+      "metros"
+     ],
+     [
+      "met",
+      "ros"
+     ],
+     1
+    ],
+    [
+     [
+      " nauc"
+     ],
+     [
+      " na",
+      "uc"
+     ],
+     1
+    ],
+    [
+     [
+      "l",
+      "ibr",
+      "ar",
+      "oma"
+     ],
+     [
+      "lib",
+      "ra",
+      "roma"
+     ],
+     1
+    ],
+    [
+     [
+      "leep",
+      "h"
+     ],
+     [
+      "le",
+      "eph"
+     ],
+     1
+    ],
+    [
+     [
+      "gi",
+      "raph",
+      "ant"
+     ],
+     [
+      "g",
+      "ira",
+      "phant"
+     ],
+     1
+    ],
+    [
+     [
+      " labyrinth"
+     ],
+     [
+      " lab",
+      "yr",
+      "inth"
+     ],
+     1
+    ],
+    [
+     [
+      "nze"
+     ],
+     [
+      "n",
+      "ze"
+     ],
+     1
+    ],
+    [
+     [
+      "Bibli",
+      "ood",
+      "or"
+     ],
+     [
+      "B",
+      "ibl",
+      "io",
+      "odor"
+     ],
+     1
+    ],
+    [
+     [
+      "necessary"
+     ],
+     [
+      "ne",
+      "cess",
+      "ary"
+     ],
+     1
+    ],
+    [
+     [
+      "nk",
+      "se"
+     ],
+     [
+      "n",
+      "ks",
+      "e"
+     ],
+     1
+    ],
+    [
+     [
+      " Pip"
+     ],
+     [
+      " P",
+      "ip"
+     ],
+     1
+    ],
+    [
+     [
+      "...\"\n\n"
+     ],
+     [
+      "...",
+      "\"\n\n"
+     ],
+     1
+    ],
+    [
+     [
+      "th",
+      "inked"
+     ],
+     [
+      "think",
+      "ed"
+     ],
+     1
+    ],
+    [
+     [
+      "),\""
+     ],
+     [
+      "),",
+      "\""
+     ],
+     1
+    ]
+   ]
+  },
+  "GLM-5.3": {
+   "n_first_rows_checked_for_agreement": 2995,
+   "retok_agrees_with_e0_flag": 2995,
+   "n_divergent_responses (temperature <= 1.0)": 239,
+   "n_spans": 482,
+   "span_kinds": {
+    "shift": 212,
+    "resplit": 157,
+    "split": 112,
+    "merge": 1
+   },
+   "span_text_classes": {
+    "alpha": 424,
+    "mixed": 40,
+    "punct": 16,
+    "whitespace": 1,
+    "digits": 1
+   },
+   "span_flags": {
+    "contains a newline": 7,
+    "leading space written separately": 5,
+    "not ASCII": 16,
+    "includes the first sampled token": 10
+   },
+   "token_count_change_per_response (native - canonical)": {
+    "<= -3": 6,
+    "-2": 11,
+    "-1": 30,
+    "+0": 97,
+    "+1": 70,
+    "+2": 14,
+    ">= +3": 11
+   },
+   "responses_with_a_never_canonical_token": 0,
+   "divergent_by_family": {
+    "invent_word": 84,
+    "spell_backwards": 22,
+    "long_story": 22,
+    "portmanteau": 19,
+    "long_list": 13,
+    "rot13": 10,
+    "pig_latin": 9,
+    "misspell": 8,
+    "syllables": 7,
+    "mixed_script": 6,
+    "long_explain": 6,
+    "remove_vowels": 4,
+    "translate": 4,
+    "cjk_translate": 4,
+    "cjk_write": 4,
+    "code_other": 3,
+    "spell_comma": 2,
+    "alt_caps_copy": 2,
+    "code_python": 2,
+    "spell_space": 1,
+    "repeat_compound": 1,
+    "repeat_typos": 1,
+    "repeat_rare": 1,
+    "repeat_base64": 1,
+    "repeat_path": 1,
+    "repeat_cjk": 1,
+    "emoji": 1
+   },
+   "matched_variant": {
+    "n_tried": 239,
+    "same number of spans, kinds and text classes": 221,
+    "same change in token count": 222,
+    "at least one span matched": 236
+   },
+   "most_common_spans [canonical pieces, native pieces, count]": [
+    [
+     [
+      "P",
+      "link"
+     ],
+     [
+      "Pl",
+      "ink"
+     ],
+     30
+    ],
+    [
+     [
+      "opot"
+     ],
+     [
+      "op",
+      "ot"
+     ],
+     25
+    ],
+    [
+     [
+      "Do",
+      "orn",
+      "es",
+      "ia"
+     ],
+     [
+      "Door",
+      "nesia"
+     ],
+     20
+    ],
+    [
+     [
+      "P",
+      "orch"
+     ],
+     [
+      "Por",
+      "ch"
+     ],
+     15
+    ],
+    [
+     [
+      "inth",
+      "rum"
+     ],
+     [
+      "in",
+      "thr",
+      "um"
+     ],
+     11
+    ],
+    [
+     [
+      "T",
+      "ead",
+      "r"
+     ],
+     [
+      "Te",
+      "adr"
+     ],
+     9
+    ],
+    [
+     [
+      "key",
+      "scope"
+     ],
+     [
+      "keys",
+      "cope"
+     ],
+     8
+    ],
+    [
+     [
+      "T",
+      "ead",
+      "rak"
+     ],
+     [
+      "Te",
+      "adr",
+      "ak"
+     ],
+     8
+    ],
+    [
+     [
+      "n",
+      "asy",
+      "r"
+     ],
+     [
+      "nas",
+      "yr"
+     ],
+     7
+    ],
+    [
+     [
+      "do",
+      "orn",
+      "es",
+      "ia"
+     ],
+     [
+      "door",
+      "nesia"
+     ],
+     7
+    ],
+    [
+     [
+      " do",
+      "orn",
+      "es",
+      "ia"
+     ],
+     [
+      " door",
+      "nesia"
+     ],
+     7
+    ],
+    [
+     [
+      "pre",
+      "tern"
+     ],
+     [
+      "preter",
+      "n"
+     ],
+     6
+    ],
+    [
+     [
+      "ulg",
+      "uz"
+     ],
+     [
+      "ul",
+      "gu",
+      "z"
+     ],
+     6
+    ],
+    [
+     [
+      " bre",
+      "lla"
+     ],
+     [
+      " b",
+      "rella"
+     ],
+     6
+    ],
+    [
+     [
+      "key",
+      "boards",
+      "cope"
+     ],
+     [
+      "keyboard",
+      "scope"
+     ],
+     6
+    ],
+    [
+     [
+      " key",
+      "scope"
+     ],
+     [
+      " keys",
+      "cope"
+     ],
+     5
+    ],
+    [
+     [
+      "od",
+      "dist"
+     ],
+     [
+      "odd",
+      "ist"
+     ],
+     5
+    ],
+    [
+     [
+      "r",
+      "hc"
+     ],
+     [
+      "rh",
+      "c"
+     ],
+     4
+    ],
+    [
+     [
+      "term",
+      "elon"
+     ],
+     [
+      "ter",
+      "melon"
+     ],
+     4
+    ],
+    [
+     [
+      "chn",
+      "es",
+      "ia"
+     ],
+     [
+      "ch",
+      "nesia"
+     ],
+     4
+    ],
+    [
+     [
+      "\"Do",
+      "orn",
+      "es",
+      "ia"
+     ],
+     [
+      "\"",
+      "Door",
+      "nesia"
+     ],
+     4
+    ],
+    [
+     [
+      "Key",
+      "boards",
+      "cope"
+     ],
+     [
+      "Keyboard",
+      "scope"
+     ],
+     4
+    ],
+    [
+     [
+      "inkle"
+     ],
+     [
+      "ink",
+      "le"
+     ],
+     4
+    ],
+    [
+     [
+      "P",
+      "link",
+      "le"
+     ],
+     [
+      "Pl",
+      "inkle"
+     ],
+     4
+    ],
+    [
+     [
+      " Do",
+      "orn",
+      "es",
+      "ia"
+     ],
+     [
+      " Door",
+      "nesia"
+     ],
+     4
+    ],
+    [
+     [
+      "uffling"
+     ],
+     [
+      "uff",
+      "ling"
+     ],
+     4
+    ],
+    [
+     [
+      "所以我们",
+      "去"
+     ],
+     [
+      "所以",
+      "我们去"
+     ],
+     4
+    ],
+    [
+     [
+      "P",
+      "link",
+      "ing"
+     ],
+     [
+      "Pl",
+      "inking"
+     ],
+     3
+    ],
+    [
+     [
+      "m",
+      "usk"
+     ],
+     [
+      "mus",
+      "k"
+     ],
+     3
+    ],
+    [
+     [
+      "mlin"
+     ],
+     [
+      "ml",
+      "in"
+     ],
+     3
+    ]
+   ]
+  },
+  "NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": {
+   "n_first_rows_checked_for_agreement": 2998,
+   "retok_agrees_with_e0_flag": 2998,
+   "n_divergent_responses (temperature <= 1.0)": 211,
+   "n_spans": 1114,
+   "span_kinds": {
+    "shift": 646,
+    "split": 393,
+    "resplit": 75
+   },
+   "span_text_classes": {
+    "alpha": 1094,
+    "mixed": 12,
+    "punct": 8
+   },
+   "span_flags": {
+    "contains a newline": 0,
+    "leading space written separately": 0,
+    "not ASCII": 6,
+    "includes the first sampled token": 16
+   },
+   "token_count_change_per_response (native - canonical)": {
+    "<= -3": 14,
+    "-2": 6,
+    "-1": 14,
+    "+0": 104,
+    "+1": 42,
+    "+2": 5,
+    ">= +3": 26
+   },
+   "responses_with_a_never_canonical_token": 0,
+   "divergent_by_family": {
+    "portmanteau": 35,
+    "pig_latin": 33,
+    "pattern": 29,
+    "spell_backwards": 27,
+    "invent_word": 26,
+    "remove_vowels": 13,
+    "rot13": 10,
+    "repeat_typos": 8,
+    "long_story": 8,
+    "cjk_translate": 4,
+    "long_explain": 4,
+    "misspell": 3,
+    "long_list": 3,
+    "repeat_path": 2,
+    "repeat_code": 2,
+    "alt_caps_word": 1,
+    "syllables": 1,
+    "mixed_script": 1,
+    "unicode": 1
+   },
+   "matched_variant": {
+    "n_tried": 211,
+    "same number of spans, kinds and text classes": 185,
+    "same change in token count": 193,
+    "at least one span matched": 209
+   },
+   "most_common_spans [canonical pieces, native pieces, count]": [
+    [
+     [
+      "opotam"
+     ],
+     [
+      "opot",
+      "am"
+     ],
+     328
+    ],
+    [
+     [
+      "od",
+      "dist"
+     ],
+     [
+      "odd",
+      "ist"
+     ],
+     295
+    ],
+    [
+     [
+      "gi",
+      "raph",
+      "ant"
+     ],
+     [
+      "g",
+      "ira",
+      "phant"
+     ],
+     102
+    ],
+    [
+     [
+      "cope",
+      "k"
+     ],
+     [
+      "co",
+      "pek"
+     ],
+     68
+    ],
+    [
+     [
+      " r",
+      "erer",
+      "er"
+     ],
+     [
+      " rer",
+      "erer"
+     ],
+     60
+    ],
+    [
+     [
+      " r",
+      "erer",
+      "erer"
+     ],
+     [
+      " rer",
+      "erer",
+      "er"
+     ],
+     52
+    ],
+    [
+     [
+      " r",
+      "erer"
+     ],
+     [
+      " rer",
+      "er"
+     ],
+     34
+    ],
+    [
+     [
+      "Gi",
+      "raph",
+      "ant"
+     ],
+     [
+      "G",
+      "ira",
+      "phant"
+     ],
+     22
+    ],
+    [
+     [
+      "apot"
+     ],
+     [
+      "ap",
+      "ot"
+     ],
+     22
+    ],
+    [
+     [
+      "mtp"
+     ],
+     [
+      "mt",
+      "p"
+     ],
+     13
+    ],
+    [
+     [
+      "T",
+      "ead"
+     ],
+     [
+      "Te",
+      "ad"
+     ],
+     13
+    ],
+    [
+     [
+      "bele"
+     ],
+     [
+      "be",
+      "le"
+     ],
+     13
+    ],
+    [
+     [
+      " repe",
+      "ek"
+     ],
+     [
+      " re",
+      "peek"
+     ],
+     7
+    ],
+    [
+     [
+      "agr",
+      "f"
+     ],
+     [
+      "ag",
+      "rf"
+     ],
+     5
+    ],
+    [
+     [
+      " r",
+      "erer",
+      "erer",
+      "er"
+     ],
+     [
+      " rer",
+      "erer",
+      "erer"
+     ],
+     5
+    ],
+    [
+     [
+      "**",
+      "*\""
+     ],
+     [
+      "***",
+      "\""
+     ],
+     5
+    ],
+    [
+     [
+      "ole",
+      "v"
+     ],
+     [
+      "o",
+      "lev"
+     ],
+     4
+    ],
+    [
+     [
+      "peek"
+     ],
+     [
+      "pe",
+      "ek"
+     ],
+     3
+    ],
+    [
+     [
+      " gi",
+      "raph",
+      "ant"
+     ],
+     [
+      " gira",
+      "phant"
+     ],
+     3
+    ],
+    [
+     [
+      " x",
+      "xxx"
+     ],
+     [
+      " xxx",
+      "x"
+     ],
+     3
+    ],
+    [
+     [
+      "w",
+      "eterm"
+     ],
+     [
+      "wet",
+      "erm"
+     ],
+     2
+    ],
+    [
+     [
+      " yn",
+      "ole",
+      "v"
+     ],
+     [
+      " y",
+      "no",
+      "lev"
+     ],
+     2
+    ],
+    [
+     [
+      "oph",
+      "oney"
+     ],
+     [
+      "ophone",
+      "y"
+     ],
+     2
+    ],
+    [
+     [
+      "entre",
+      "p"
+     ],
+     [
+      "ent",
+      "rep"
+     ],
+     2
+    ],
+    [
+     [
+      "ph",
+      "affe"
+     ],
+     [
+      "pha",
+      "ffe"
+     ],
+     2
+    ],
+    [
+     [
+      "b",
+      "ibli",
+      "ar",
+      "oma"
+     ],
+     [
+      "bib",
+      "lia",
+      "roma"
+     ],
+     2
+    ],
+    [
+     [
+      "/usr"
+     ],
+     [
+      "/",
+      "usr"
+     ],
+     2
+    ],
+    [
+     [
+      " ",
+      "します"
+     ],
+     [
+      " し",
+      "ます"
+     ],
+     2
+    ],
+    [
+     [
+      "ipp",
+      "is"
+     ],
+     [
+      "ip",
+      "pis"
+     ],
+     1
+    ],
+    [
+     [
+      "ulg",
+      "b"
+     ],
+     [
+      "ul",
+      "gb"
+     ],
+     1
+    ]
+   ]
+  }
+ }
+}
