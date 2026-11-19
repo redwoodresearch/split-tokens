@@ -223,7 +223,7 @@ def collect() -> None:
             c["error"] = repr(e)[:500]
             print(f"{name}: FAILED {c['error']}", flush=True)
             cfg_path = RES / "cfgs" / f"{name}.json"
-            if "stale container" in c["error"] and c["kind"] == "train" and c.get("retries", 0) < 3:
+            if "stale container" in c["error"] and c["kind"] == "train" and c.get("retries", 0) < 8:
                 cfg = json.loads(cfg_path.read_text())  # the warm container retired itself: again
                 fc = modal.Cls.from_name(APP, "Rewire")(model=cfg["model"]).train.spawn({**cfg, "code": code_hash()})  # fmt: skip
                 c.update(id=fc.object_id, retries=c.get("retries", 0) + 1)
