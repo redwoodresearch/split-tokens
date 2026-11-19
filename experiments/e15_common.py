@@ -70,7 +70,7 @@ def plain(pool: str, n: int, steps: int = STAGE_STEPS, freeze: int = FREEZE_LAST
 
 # Two-phase recipe (results/e15_rewire/PREREG.md, amendment 1): dense stage(s) in which every
 # neuron's read change learns with all gates on, then ONE selection stage = the original recipe.
-DENSE_STEPS, DENSE_LR = 300, 1e-4
+DENSE_STEPS, DENSE_LR = 400, 2e-4  # chosen on char_val (runs tune2_*, tune3_*)
 TASK_POOL = {"plain": "s4_full", "hash": "s4_full", "char": "char"}
 
 

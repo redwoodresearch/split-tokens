@@ -124,3 +124,16 @@ configuration, the controls, the interpretation target, the budget cap.
 Because the search now includes a dense phase over all neurons, a positive result would support
 "a few rewired neurons suffice to carry the behaviour", not "it was found without touching many
 parameters"; the summary states this.
+
+### Amendment 1, hyperparameters of the dense phase (fixed 2026-11-19 11:48)
+
+Chosen on the positive control only (N = 512, validation pairs `char_val`, 24 pairs read during
+training; runs `tune2_*`, `tune3_*`): **400 dense steps per stage at learning rate 2e-4**
+(20 warm-up steps, cosine decay to zero, batch 8 pairs, rank 4, AdamW as in the original).
+At step 200 of 400 the three rates tried gave training loss 0.67 (5e-5), 0.63 (1e-4) and 0.51
+(2e-4), validation single-context accuracy 60%, 65% and 81%; 3e-4 and above were not better
+within 150 steps, 3e-3 and 1e-2 diverge. The loss leaves ln 2 only after about 175 steps
+(1,400 pair presentations), which is why 150-step warm-ups showed nothing.
+
+Selection-phase hyperparameters: still to be chosen on `char_val`; recorded below before any
+natural-task selection run is launched. The natural-task DENSE runs are launched now.
