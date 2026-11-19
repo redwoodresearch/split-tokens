@@ -30,16 +30,20 @@ OUT = ROOT / "results" / "retok_analysis" / "natural_check.json"
 
 
 def read(path: Path, limit=None):
+    """Replayable rows of an E0 file, tolerating a file that is being rewritten meanwhile."""
     with (gzip.open if path.suffix == ".gz" else open)(path, "rt") as f:
-        for i, line in enumerate(f):
-            if limit is not None and i >= limit:
-                return
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError:  # last line of a file that is still being written
-                continue
-            if "divergent" in row and row.get("replayable"):
-                yield row
+        try:
+            for i, line in enumerate(f):
+                if limit is not None and i >= limit:
+                    return
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:  # last line of a file that is still being written
+                    continue
+                if "divergent" in row and row.get("replayable"):
+                    yield row
+        except EOFError:  # truncated gzip stream
+            return
 
 
 def check(name: str) -> dict:

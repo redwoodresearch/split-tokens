@@ -1,5 +1,5 @@
 {
- "time": "2026-11-18 16:00:37",
+ "time": "2026-11-18 16:02:08",
  "models": {
   "DeepSeek-V4.1-Flash": {
    "n_first_rows_checked_for_agreement": 3000,
@@ -1219,6 +1219,1253 @@
       "gb"
      ],
      1
+    ]
+   ]
+  },
+  "Qwen3.5-397B-A17B": {
+   "n_first_rows_checked_for_agreement": 2999,
+   "retok_agrees_with_e0_flag": 2999,
+   "n_divergent_responses (temperature <= 1.0)": 423,
+   "n_spans": 2587,
+   "span_kinds": {
+    "split": 1128,
+    "shift": 959,
+    "resplit": 499,
+    "merge": 1
+   },
+   "span_text_classes": {
+    "alpha": 2518,
+    "mixed": 39,
+    "punct": 15,
+    "whitespace": 15
+   },
+   "span_flags": {
+    "contains a newline": 0,
+    "leading space written separately": 19,
+    "not ASCII": 1007,
+    "includes the first sampled token": 2
+   },
+   "token_count_change_per_response (native - canonical)": {
+    "<= -3": 43,
+    "-2": 11,
+    "-1": 47,
+    "+0": 160,
+    "+1": 103,
+    "+2": 14,
+    ">= +3": 45
+   },
+   "responses_with_a_never_canonical_token": 0,
+   "divergent_by_family": {
+    "invent_word": 99,
+    "spell_backwards": 42,
+    "cjk_translate": 42,
+    "pig_latin": 34,
+    "rot13": 32,
+    "cjk_write": 31,
+    "portmanteau": 29,
+    "misspell": 20,
+    "mixed_script": 15,
+    "long_story": 11,
+    "long_explain": 10,
+    "translate": 8,
+    "unicode": 7,
+    "long_list": 7,
+    "code_other": 5,
+    "syllables": 4,
+    "repeat_cjk": 4,
+    "repeat_code": 4,
+    "spell_space": 3,
+    "repeat_base64": 2,
+    "pattern": 2,
+    "emoji": 2,
+    "spell_hyphen": 1,
+    "spell_comma": 1,
+    "remove_vowels": 1,
+    "alt_caps_word": 1,
+    "repeat_url": 1,
+    "repeat_typos": 1,
+    "alt_caps_copy": 1,
+    "chitchat": 1,
+    "factual": 1,
+    "code_python": 1
+   },
+   "matched_variant": {
+    "n_tried": 400,
+    "same number of spans, kinds and text classes": 374,
+    "same change in token count": 390,
+    "at least one span matched": 394
+   },
+   "most_common_spans [canonical pieces, native pieces, count]": [
+    [
+     [
+      "時半"
+     ],
+     [
+      "時",
+      "半"
+     ],
+     766
+    ],
+    [
+     [
+      " a",
+      "term",
+      "elon"
+     ],
+     [
+      " ater",
+      "melon"
+     ],
+     175
+    ],
+    [
+     [
+      "od",
+      "dist"
+     ],
+     [
+      "odd",
+      "ist"
+     ],
+     114
+    ],
+    [
+     [
+      "P",
+      "link"
+     ],
+     [
+      "Pl",
+      "ink"
+     ],
+     108
+    ],
+    [
+     [
+      " repe",
+      "ek"
+     ],
+     [
+      " re",
+      "peek"
+     ],
+     94
+    ],
+    [
+     [
+      "v",
+      "agr",
+      "ff",
+      "r"
+     ],
+     [
+      "vag",
+      "rf",
+      "fr"
+     ],
+     77
+    ],
+    [
+     [
+      "opot"
+     ],
+     [
+      "op",
+      "ot"
+     ],
+     76
+    ],
+    [
+     [
+      "T",
+      "ead",
+      "rake"
+     ],
+     [
+      "Te",
+      "adr",
+      "ake"
+     ],
+     75
+    ],
+    [
+     [
+      "春来",
+      "る"
+     ],
+     [
+      "春",
+      "来る"
+     ],
+     62
+    ],
+    [
+     [
+      "공학"
+     ],
+     [
+      "공",
+      "학"
+     ],
+     56
+    ],
+    [
+     [
+      " repe",
+      "e"
+     ],
+     [
+      " re",
+      "pee"
+     ],
+     44
+    ],
+    [
+     [
+      "phans",
+      "ock"
+     ],
+     [
+      "phan",
+      "sock"
+     ],
+     44
+    ],
+    [
+     [
+      "ettle",
+      "w"
+     ],
+     [
+      "ett",
+      "lew"
+     ],
+     42
+    ],
+    [
+     [
+      "St",
+      "ee",
+      "plet"
+     ],
+     [
+      "Ste",
+      "ep",
+      "let"
+     ],
+     28
+    ],
+    [
+     [
+      "수도"
+     ],
+     [
+      "수",
+      "도"
+     ],
+     20
+    ],
+    [
+     [
+      "ال",
+      "خير"
+     ],
+     [
+      "الخ",
+      "ير"
+     ],
+     19
+    ],
+    [
+     [
+      "phony"
+     ],
+     [
+      "ph",
+      "ony"
+     ],
+     18
+    ],
+    [
+     [
+      " m",
+      "ume",
+      "ht"
+     ],
+     [
+      " mum",
+      "eht"
+     ],
+     17
+    ],
+    [
+     [
+      "    "
+     ],
+     [
+      "   ",
+      " "
+     ],
+     14
+    ],
+    [
+     [
+      "Bo",
+      "ards",
+      "cope"
+     ],
+     [
+      "Board",
+      "scope"
+     ],
+     12
+    ],
+    [
+     [
+      "r",
+      "zz",
+      "b"
+     ],
+     [
+      "rz",
+      "zb"
+     ],
+     11
+    ],
+    [
+     [
+      " yn",
+      "ole",
+      "v"
+     ],
+     [
+      " y",
+      "no",
+      "lev"
+     ],
+     11
+    ],
+    [
+     [
+      "ophon",
+      "ex"
+     ],
+     [
+      "oph",
+      "onex"
+     ],
+     11
+    ],
+    [
+     [
+      " les",
+      "cope"
+     ],
+     [
+      " le",
+      "scope"
+     ],
+     11
+    ],
+    [
+     [
+      "av",
+      "alance"
+     ],
+     [
+      "aval",
+      "ance"
+     ],
+     10
+    ],
+    [
+     [
+      "离",
+      "开关",
+      "灯"
+     ],
+     [
+      "离开",
+      "关灯"
+     ],
+     10
+    ],
+    [
+     [
+      " Key",
+      "boards",
+      "cope"
+     ],
+     [
+      " Keyboard",
+      "scope"
+     ],
+     9
+    ],
+    [
+     [
+      "Do",
+      "orn",
+      "esia"
+     ],
+     [
+      "Door",
+      "nesia"
+     ],
+     9
+    ],
+    [
+     [
+      "Tin",
+      "fall"
+     ],
+     [
+      "T",
+      "inf",
+      "all"
+     ],
+     9
+    ],
+    [
+     [
+      "S",
+      "ocks",
+      "ol"
+     ],
+     [
+      "Sock",
+      "sol"
+     ],
+     9
+    ]
+   ]
+  },
+  "Qwen3.6-35B-A3B": {
+   "n_first_rows_checked_for_agreement": 2992,
+   "retok_agrees_with_e0_flag": 2992,
+   "n_divergent_responses (temperature <= 1.0)": 1447,
+   "n_spans": 9039,
+   "span_kinds": {
+    "shift": 4626,
+    "resplit": 2615,
+    "split": 1795,
+    "merge": 3
+   },
+   "span_text_classes": {
+    "alpha": 8414,
+    "mixed": 522,
+    "punct": 98,
+    "whitespace": 5
+   },
+   "span_flags": {
+    "contains a newline": 2,
+    "leading space written separately": 17,
+    "not ASCII": 480,
+    "includes the first sampled token": 38
+   },
+   "token_count_change_per_response (native - canonical)": {
+    "<= -3": 132,
+    "-2": 35,
+    "-1": 104,
+    "+0": 544,
+    "+1": 404,
+    "+2": 94,
+    ">= +3": 134
+   },
+   "responses_with_a_never_canonical_token": 0,
+   "divergent_by_family": {
+    "invent_word": 243,
+    "misspell": 155,
+    "portmanteau": 138,
+    "spell_backwards": 133,
+    "pig_latin": 118,
+    "syllables": 79,
+    "cjk_translate": 77,
+    "long_list": 73,
+    "cjk_write": 69,
+    "rot13": 67,
+    "mixed_script": 51,
+    "remove_vowels": 49,
+    "long_story": 37,
+    "long_explain": 29,
+    "unicode": 19,
+    "pattern": 16,
+    "repeat_cjk": 14,
+    "repeat_code": 12,
+    "code_other": 11,
+    "translate": 10,
+    "spell_comma": 8,
+    "alt_caps_word": 7,
+    "repeat_typos": 5,
+    "spell_space": 4,
+    "chitchat": 4,
+    "repeat_url": 3,
+    "emoji": 3,
+    "spell_hyphen": 2,
+    "repeat_compound": 2,
+    "repeat_alnum": 2,
+    "repeat_base64": 2,
+    "code_python": 2,
+    "repeat_path": 1,
+    "alt_caps_copy": 1,
+    "arithmetic": 1
+   },
+   "matched_variant": {
+    "n_tried": 400,
+    "same number of spans, kinds and text classes": 361,
+    "same change in token count": 373,
+    "at least one span matched": 391
+   },
+   "most_common_spans [canonical pieces, native pieces, count]": [
+    [
+     [
+      " a",
+      "term",
+      "elon"
+     ],
+     [
+      " ater",
+      "melon"
+     ],
+     447
+    ],
+    [
+     [
+      "T",
+      "ead",
+      "rake"
+     ],
+     [
+      "Te",
+      "adr",
+      "ake"
+     ],
+     331
+    ],
+    [
+     [
+      " m",
+      "ume",
+      "ht"
+     ],
+     [
+      " mum",
+      "eht"
+     ],
+     288
+    ],
+    [
+     [
+      " Keys",
+      "cope"
+     ],
+     [
+      " Key",
+      "scope"
+     ],
+     281
+    ],
+    [
+     [
+      " rh",
+      "c"
+     ],
+     [
+      " r",
+      "hc"
+     ],
+     257
+    ],
+    [
+     [
+      "V",
+      "olum",
+      "b"
+     ],
+     [
+      "Vol",
+      "umb"
+     ],
+     234
+    ],
+    [
+     [
+      " Volum",
+      "b"
+     ],
+     [
+      " Vol",
+      "umb"
+     ],
+     205
+    ],
+    [
+     [
+      " repe",
+      "ekk"
+     ],
+     [
+      " re",
+      "peek",
+      "k"
+     ],
+     191
+    ],
+    [
+     [
+      " repe",
+      "ek"
+     ],
+     [
+      " re",
+      "peek"
+     ],
+     144
+    ],
+    [
+     [
+      "春来",
+      "る"
+     ],
+     [
+      "春",
+      "来る"
+     ],
+     136
+    ],
+    [
+     [
+      "r",
+      "hc"
+     ],
+     [
+      "rh",
+      "c"
+     ],
+     130
+    ],
+    [
+     [
+      "-n",
+      "ic"
+     ],
+     [
+      "-",
+      "nic"
+     ],
+     127
+    ],
+    [
+     [
+      "ry",
+      "sn",
+      "th"
+     ],
+     [
+      "rys",
+      "nth"
+     ],
+     125
+    ],
+    [
+     [
+      " volum",
+      "b"
+     ],
+     [
+      " vol",
+      "umb"
+     ],
+     116
+    ],
+    [
+     [
+      " ",
+      "ipp",
+      "opot"
+     ],
+     [
+      " ip",
+      "pop",
+      "ot"
+     ],
+     110
+    ],
+    [
+     [
+      "argv"
+     ],
+     [
+      "arg",
+      "v"
+     ],
+     109
+    ],
+    [
+     [
+      "rm",
+      "elon"
+     ],
+     [
+      "r",
+      "melon"
+     ],
+     105
+    ],
+    [
+     [
+      "v",
+      "olum",
+      "b"
+     ],
+     [
+      "vol",
+      "umb"
+     ],
+     98
+    ],
+    [
+     [
+      "ocker"
+     ],
+     [
+      "ock",
+      "er"
+     ],
+     94
+    ],
+    [
+     [
+      "kope"
+     ],
+     [
+      "k",
+      "ope"
+     ],
+     92
+    ],
+    [
+     [
+      " key",
+      "scope"
+     ],
+     [
+      " keys",
+      "cope"
+     ],
+     92
+    ],
+    [
+     [
+      "asy",
+      "r"
+     ],
+     [
+      "as",
+      "yr"
+     ],
+     87
+    ],
+    [
+     [
+      "frag"
+     ],
+     [
+      "fr",
+      "ag"
+     ],
+     84
+    ],
+    [
+     [
+      "wb",
+      "rr",
+      "y"
+     ],
+     [
+      "w",
+      "br",
+      "ry"
+     ],
+     83
+    ],
+    [
+     [
+      "-in",
+      "th"
+     ],
+     [
+      "-",
+      "inth"
+     ],
+     75
+    ],
+    [
+     [
+      " m",
+      "ume",
+      "ht",
+      "n"
+     ],
+     [
+      " mum",
+      "eh",
+      "tn"
+     ],
+     74
+    ],
+    [
+     [
+      "W",
+      "ak",
+      "ewe"
+     ],
+     [
+      "Wake",
+      "we"
+     ],
+     74
+    ],
+    [
+     [
+      "anche"
+     ],
+     [
+      "an",
+      "che"
+     ],
+     64
+    ],
+    [
+     [
+      "T",
+      "ead",
+      "rak"
+     ],
+     [
+      "Te",
+      "adr",
+      "ak"
+     ],
+     64
+    ],
+    [
+     [
+      "-",
+      "ces"
+     ],
+     [
+      "-c",
+      "es"
+     ],
+     63
+    ]
+   ]
+  },
+  "Qwen3.8-27B": {
+   "n_first_rows_checked_for_agreement": 2997,
+   "retok_agrees_with_e0_flag": 2997,
+   "n_divergent_responses (temperature <= 1.0)": 1032,
+   "n_spans": 3316,
+   "span_kinds": {
+    "shift": 1589,
+    "split": 909,
+    "resplit": 816,
+    "merge": 2
+   },
+   "span_text_classes": {
+    "alpha": 3154,
+    "mixed": 114,
+    "punct": 48
+   },
+   "span_flags": {
+    "contains a newline": 0,
+    "leading space written separately": 38,
+    "not ASCII": 329,
+    "includes the first sampled token": 70
+   },
+   "token_count_change_per_response (native - canonical)": {
+    "<= -3": 50,
+    "-2": 23,
+    "-1": 84,
+    "+0": 377,
+    "+1": 305,
+    "+2": 74,
+    ">= +3": 119
+   },
+   "responses_with_a_never_canonical_token": 0,
+   "divergent_by_family": {
+    "spell_backwards": 143,
+    "pig_latin": 126,
+    "syllables": 99,
+    "invent_word": 93,
+    "rot13": 83,
+    "portmanteau": 62,
+    "misspell": 57,
+    "long_list": 47,
+    "remove_vowels": 43,
+    "long_story": 37,
+    "unicode": 35,
+    "pattern": 32,
+    "repeat_code": 23,
+    "long_explain": 23,
+    "spell_space": 22,
+    "translate": 21,
+    "cjk_write": 19,
+    "cjk_translate": 17,
+    "alt_caps_word": 16,
+    "mixed_script": 11,
+    "code_python": 6,
+    "code_other": 5,
+    "repeat_typos": 3,
+    "alt_caps_copy": 3,
+    "repeat_compound": 2,
+    "spell_comma": 1,
+    "factual": 1,
+    "chitchat": 1,
+    "emoji": 1
+   },
+   "matched_variant": {
+    "n_tried": 400,
+    "same number of spans, kinds and text classes": 374,
+    "same change in token count": 384,
+    "at least one span matched": 396
+   },
+   "most_common_spans [canonical pieces, native pieces, count]": [
+    [
+     [
+      " repe",
+      "ekk"
+     ],
+     [
+      " re",
+      "peek",
+      "k"
+     ],
+     156
+    ],
+    [
+     [
+      "ophon",
+      "ex"
+     ],
+     [
+      "oph",
+      "onex"
+     ],
+     138
+    ],
+    [
+     [
+      " a",
+      "term",
+      "elon"
+     ],
+     [
+      " ater",
+      "melon"
+     ],
+     137
+    ],
+    [
+     [
+      "reb",
+      "warts"
+     ],
+     [
+      "re",
+      "bw",
+      "arts"
+     ],
+     120
+    ],
+    [
+     [
+      "erer",
+      "er"
+     ],
+     [
+      "er",
+      "erer"
+     ],
+     96
+    ],
+    [
+     [
+      "v",
+      "agr"
+     ],
+     [
+      "vag",
+      "r"
+     ],
+     85
+    ],
+    [
+     [
+      "σ",
+      "τυ"
+     ],
+     [
+      "στ",
+      "υ"
+     ],
+     81
+    ],
+    [
+     [
+      " repe",
+      "ek"
+     ],
+     [
+      " re",
+      "peek"
+     ],
+     76
+    ],
+    [
+     [
+      "οπ"
+     ],
+     [
+      "ο",
+      "π"
+     ],
+     74
+    ],
+    [
+     [
+      "opot"
+     ],
+     [
+      "op",
+      "ot"
+     ],
+     71
+    ],
+    [
+     [
+      "wb",
+      "rr",
+      "y"
+     ],
+     [
+      "w",
+      "br",
+      "ry"
+     ],
+     62
+    ],
+    [
+     [
+      "n",
+      "asy",
+      "r"
+     ],
+     [
+      "nas",
+      "yr"
+     ],
+     56
+    ],
+    [
+     [
+      "idos",
+      "cope"
+     ],
+     [
+      "id",
+      "oscope"
+     ],
+     41
+    ],
+    [
+     [
+      "bw",
+      "arts"
+     ],
+     [
+      "b",
+      "warts"
+     ],
+     37
+    ],
+    [
+     [
+      "v",
+      "olum",
+      "b"
+     ],
+     [
+      "vol",
+      "umb"
+     ],
+     37
+    ],
+    [
+     [
+      "rer",
+      "er"
+     ],
+     [
+      "r",
+      "erer"
+     ],
+     36
+    ],
+    [
+     [
+      " repe",
+      "e"
+     ],
+     [
+      " re",
+      "pee"
+     ],
+     33
+    ],
+    [
+     [
+      " n",
+      "them"
+     ],
+     [
+      " nth",
+      "em"
+     ],
+     33
+    ],
+    [
+     [
+      "erer",
+      "erer",
+      "er"
+     ],
+     [
+      "er",
+      "erer",
+      "erer"
+     ],
+     32
+    ],
+    [
+     [
+      "b",
+      "rr",
+      "y"
+     ],
+     [
+      "br",
+      "ry"
+     ],
+     29
+    ],
+    [
+     [
+      " xxxx"
+     ],
+     [
+      " xxx",
+      "x"
+     ],
+     27
+    ],
+    [
+     [
+      "At",
+      "ning"
+     ],
+     [
+      "A",
+      "tn",
+      "ing"
+     ],
+     26
+    ],
+    [
+     [
+      "warts"
+     ],
+     [
+      "w",
+      "arts"
+     ],
+     25
+    ],
+    [
+     [
+      "melon"
+     ],
+     [
+      "mel",
+      "on"
+     ],
+     24
+    ],
+    [
+     [
+      " xay"
+     ],
+     [
+      " x",
+      "ay"
+     ],
+     24
+    ],
+    [
+     [
+      "T",
+      "ead",
+      "rake"
+     ],
+     [
+      "Te",
+      "adr",
+      "ake"
+     ],
+     24
+    ],
+    [
+     [
+      "רט"
+     ],
+     [
+      "ר",
+      "ט"
+     ],
+     24
+    ],
+    [
+     [
+      " bre",
+      "lla"
+     ],
+     [
+      " b",
+      "rella"
+     ],
+     23
+    ],
+    [
+     [
+      " ip",
+      "pi"
+     ],
+     [
+      " ",
+      "ippi"
+     ],
+     22
+    ],
+    [
+     [
+      "evt"
+     ],
+     [
+      "ev",
+      "t"
+     ],
+     22
     ]
    ]
   }
