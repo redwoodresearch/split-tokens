@@ -7,9 +7,10 @@ lives in results/e6_canonicality/HEADER.md.
 
 import json
 from collections import defaultdict
+from pathlib import Path
 
 import numpy as np
-from e6_common import FIG, RES, TOK_MODEL, boot_ci, read_jsonl
+from e6_common import DATA, FIG, RES, ROOT, TOK_MODEL, boot_ci, read_jsonl
 
 KINDS = [("random", "random splits"), ("shift", "boundary shift, same count"), ("likely", "plausible cut (rule-made)"), ("mlikely", "model-likely cut"), ("natural", "natural spans, own model"), ("naturalx", "natural spans, other model")]  # fmt: skip
 EVAL = RES / "eval"
@@ -80,11 +81,30 @@ def e2_paired(recs) -> str:
 
 
 def train_log(name: str) -> tuple[list[dict], list[dict]]:
+    """(step records, dev records) of one run, from train/<name>.jsonl(.gz). If the run's stdout
+    log (logs/train_<name>.log: every 10th step without per-example detail, all dev events) goes
+    further than the JSONL, the extra records are taken from there."""
     p = RES / "train" / f"{name}.jsonl"
-    if not p.exists():
+    if not p.exists() and not Path(f"{p}.gz").exists():
         return [], []
-    rows = [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
-    return [r for r in rows if r.get("event") == "step"], [r for r in rows if r.get("event") == "dev"]  # fmt: skip
+    rows = read_jsonl(p)
+    steps, devs = [r for r in rows if r.get("event") == "step"], [r for r in rows if r.get("event") == "dev"]  # fmt: skip
+    out = RES / "logs" / f"train_{name}.log"
+    if out.exists():
+        extra = [json.loads(x) for x in out.read_text(errors="replace").splitlines() if x.startswith('{"event"')]  # fmt: skip
+        last = max([s["step"] for s in steps], default=0)
+        steps += [r for r in extra if r["event"] == "step" and r["step"] > last]
+        have = {d["step"] for d in devs}
+        devs += [r for r in extra if r["event"] == "dev" and r["step"] not in have]
+    return steps, sorted(devs, key=lambda d: d["step"])
+
+
+def read_args(name: str) -> dict:
+    p = RES / "logs" / f"train_{name}.log"
+    for x in p.read_text(errors="replace").splitlines() if p.exists() else []:
+        if x.startswith('{"event": "start"'):
+            return json.loads(x)["args"]
+    return {}
 
 
 def bucket_table(recs, key, edges, labels) -> list[str]:
@@ -129,6 +149,17 @@ def main() -> None:
                 md.append(f"| `{ck}` | {t} | {cell([r for r in rs if r['placement'] == 'user'])} | {cell([r for r in rs if r['placement'] == 'asst'])} | {cell([r for r in rs if not r['held_out_q']])} | {cell([r for r in rs if r['held_out_q']])} | {cell(rs, 'pos')} | {cell(rs, 'neg')} |")  # fmt: skip
     md.append("")
 
+    # ---- 2b. answer rates, including words the model itself wrote canonically
+    md += ["### Share of sequences called CANONICAL", "", "`sampled canonical words`: made-up words the model wrote with the canonical cut in E2 test conversations (same task families as the natural spans; n=1,000). A detector that has learned real canonicality calls them canonical as often as the canonical side of natural spans; one that has learned \"a cut the model would sample is not canonical\" does not.", "", "| detector | canonical, synthetic strings | wrong cut, plausible (rule-made) | canonical side of natural spans | native (wrong) side of natural spans | sampled canonical words |", "|---|---|---|---|---|---|"]  # fmt: skip
+    for ck in cks:
+        p = EVAL / ck / "natsame.jsonl.gz"
+        same = read_jsonl(p) if p.exists() else []
+        syn, nat = data[ck].get("likely", []), data[ck].get("natural", [])
+        if syn or nat:
+            rate = lambda rs, key: f"{100 * np.mean([r[key] > 0 for r in rs]):.1f}" if rs else "-"  # noqa: E731
+            md.append(f"| `{ck}` | {rate(syn, 'm_canon')} | {rate(syn, 'm_alt')} | {rate(nat, 'm_canon')} | {rate(nat, 'm_alt')} | {rate(same, 'm_canon')} |")  # fmt: skip
+    md.append("")
+
     # ---- 3. string type
     md += ["### Canonicality by string type (synthetic held-out strings)", "", "| detector | negative kind | made-up letter strings | rare real words | ordinary words | code identifiers |", "|---|---|---|---|---|---|"]  # fmt: skip
     for ck in cks:
@@ -170,6 +201,40 @@ def main() -> None:
                 md.append(f"| `{ck}` | " + " | ".join(cell([r for r in rs if r["subtype"] == f]).replace(" (n=", " (") if sum(r["subtype"] == f for r in rs) >= 60 else "-" for f in fams) + " |")  # fmt: skip
         md.append("")
 
+    # ---- 4c. natural spans by the untrained model's own preference between the two cuts
+    ll: dict = {}  # (scoring model, conversation id) -> log-lik of native minus canonical cut
+    for m in ("q36", "q38"):
+        for src in ("q36", "q38"):
+            p = ROOT / "results" / "e2_detector" / "selfll" / f"{m}_on_{src}_nat_div.jsonl.gz"
+            if p.exists():
+                ll.update({(m, r["id"]): r["ll_pos"] - r["ll_neg"] for r in read_jsonl(p)})
+    if ll:
+        bins = ((5, 1e9), (2, 5), (0, 2), (-1e9, 0))
+        md += ["### Natural spans by how much the UNTRAINED model prefers the native cut", "", "Log-likelihood of the native cut minus the canonical cut in the original conversation, under the detector's own untrained base model (E2's self-likelihood files, `results/e2_detector/selfll/`; one number per conversation). A detector that only sharpens what the model already believes about segmentation fails where this is large. `own` = spans this model sampled, `other` = spans the other model sampled.", "", "| detector | spans | metric | native preferred by > 5 nats | 2 to 5 | 0 to 2 | canonical preferred (< 0) |", "|---|---|---|---|---|---|---|"]  # fmt: skip
+        for ck in cks:
+            m = "q38" if "q38" in ck else "q36"
+            for kind, lab in (("natural", "own"), ("naturalx", "other")):
+                rs = [r for r in data[ck].get(kind, []) if (m, r.get("conv_id")) in ll]
+                for metric in ("acc", "paired") if rs else ():
+                    md.append(f"| `{ck}` | {lab} | {'single' if metric == 'acc' else 'within-pair'} | " + " | ".join(cell([r for r in rs if lo <= ll[m, r["conv_id"]] < hi], metric) for lo, hi in bins) + " |")  # fmt: skip
+        md.append("")
+
+    # ---- 4d. model-likely cuts by the untrained model's preference (isolated string)
+    pref = {}
+    for m in ("q36", "q38"):
+        p = DATA / f"e6_mlikely_{m}_test.jsonl.gz"
+        if p.exists():
+            pref.update({(m, r["id"]): r["lp_alt"] - r["lp_canon"] for r in read_jsonl(p)})
+    if pref:
+        bins = ((0, 1e9), (-2, 0), (-5, -2), (-1e9, -5))
+        md += ["### Model-likely cuts by how much the UNTRAINED model prefers the wrong cut", "", "Held-out synthetic strings; log-probability of the best non-canonical cut minus the canonical cut when the string is the model's own reply.", "", "| detector | metric | wrong cut preferred (> 0) | -2 to 0 | -5 to -2 | canonical preferred by > 5 nats |", "|---|---|---|---|---|---|"]  # fmt: skip
+        for ck in cks:
+            m = "q38" if "q38" in ck else "q36"
+            rs = [r for r in data[ck].get("mlikely", []) if (m, r["id"]) in pref]
+            for metric in ("acc", "paired") if rs else ():
+                md.append(f"| `{ck}` | {'single' if metric == 'acc' else 'within-pair'} | " + " | ".join(cell([r for r in rs if lo <= pref[m, r["id"]] < hi], metric) for lo, hi in bins) + " |")  # fmt: skip
+        md.append("")
+
     # ---- 5. what is learnable: merge rank, token rarity, distance
     edges = [(-1, 0), (0, 1000), (1000, 10000), (10000, 50000), (50000, 150000), (150000, 10**9)]
     labels = ["no merge crosses (-1)", "0-1k (earliest, most frequent pairs)", "1k-10k", "10k-50k", "50k-150k", "150k+ (latest, rarest)"]  # fmt: skip
@@ -198,14 +263,14 @@ def main() -> None:
 
     # ---- 6. learning curves from the training logs (dev sets)
     runs = (
-        sorted(p.stem for p in (RES / "train").glob("*.jsonl")) if (RES / "train").exists() else []
+        sorted({p.name.split(".jsonl")[0] for p in (RES / "train").glob("*.jsonl*")}) if (RES / "train").exists() else []
     )
     md += ["### Learning curves (dev sets, scored at every saved step)", "", "Canonicality runs: accuracy on 100 held-out synthetic strings per kind and 200 natural dev spans (from E2 TRAIN conversations, never trained on unless stated), mean of user and assistant placement. `train acc` = share of training examples in the last 20 steps with P(correct answer) > 0.5.", "", "| run | step | sequences seen | train loss | train acc | random | shift | plausible | natural (dev) | natural, within-pair |", "|---|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
     for run in runs:
         steps, devs = train_log(run)
         if not steps or not devs or "random/user" not in devs[0]["res"]:
             continue
-        bsz = len(steps[0]["lps"])
+        bsz = len(steps[0].get("lps", [])) or 2 * read_args(run).get("batch", 0)
         for d in devs:
             last = [s for s in steps if d["step"] - 20 < s["step"] <= d["step"]]
             g = lambda k, f="acc": (
@@ -216,7 +281,7 @@ def main() -> None:
             )
             md.append(f"| `{run}` | {d['step']} | {d['step'] * bsz:,} | {np.mean([s['loss'] for s in last]):.3f} | {100 * np.mean([s['acc'] for s in last]):.1f} | {g('random'):.1f} | {g('shift'):.1f} | {g('likely'):.1f} | {g('natural'):.1f} | {g('natural', 'paired'):.1f} |")  # fmt: skip
     md.append("")
-    md += ["E2-task runs (live vs replay on E2 natural conversation pairs, E2 wordings): 200 divergent validation pairs (`nat_val`) and 200 identical pairs. Within-pair = the native side gets the higher \"live\" score (ties count half; identical pairs give exactly 50 by construction). Single-context accuracy is shown only where exact logit ties were counted as half (runs started after that fix).", "", "| run | step | train loss | divergent val pairs: within-pair | divergent: single-context accuracy | identical pairs: within-pair |", "|---|---|---|---|---|---|"]  # fmt: skip
+    md += ["Runs trained on whole E2 conversations (task `e2`: only those; task `mix`: half isolated canonicality pairs, half conversation pairs; wording per run in `checkpoints.json`): 200 divergent validation pairs (`nat_val`) and 200 identical pairs. Within-pair = the native side gets the higher \"live\" score (ties count half; identical pairs give exactly 50 by construction). Single-context accuracy is shown only where exact logit ties were counted as half (runs started after that fix).", "", "| run | step | train loss on conversation pairs (last 20 steps; ln 2 = 0.693) | train accuracy on conversation pairs | divergent val pairs: within-pair | divergent: single-context accuracy | identical pairs: within-pair |", "|---|---|---|---|---|---|---|"]  # fmt: skip
     for run in runs:
         steps, devs = train_log(run)
         if not steps or not devs or "nat_val" not in devs[0]["res"]:
@@ -224,11 +289,14 @@ def main() -> None:
         for d in devs:
             last = [s for s in steps if d["step"] - 20 < s["step"] <= d["step"]]
             v = d["res"]["nat_val"]
-            md.append(f"| `{run}` | {d['step']} | {np.mean([s['loss'] for s in last]):.3f} | {100 * v['paired']:.1f} | {100 * v['acc']:.1f} | {100 * d['res']['nat_ident']['paired']:.1f} |" if "ties" in v else f"| `{run}` | {d['step']} | {np.mean([s['loss'] for s in last]):.3f} | {100 * v['paired']:.1f} | - | {100 * d['res']['nat_ident']['paired']:.1f} |")  # fmt: skip
+            conv = [lp for s in last for lp, b in zip(s.get("lps", []), s.get("batch", [])) if b[1] == "e2"]  # fmt: skip
+            loss = -np.mean(conv) if conv else np.mean([s["loss"] for s in last])
+            tr = f"{100 * np.mean(np.exp(conv) > 0.5):.1f}" if conv else "-"
+            md.append(f"| `{run}` | {d['step']} | {loss:.3f} | {tr} | {100 * v['paired']:.1f} | {100 * v['acc']:.1f} | {100 * d['res']['nat_ident']['paired']:.1f} |" if "ties" in v else f"| `{run}` | {d['step']} | {loss:.3f} | {tr} | {100 * v['paired']:.1f} | - | {100 * d['res']['nat_ident']['paired']:.1f} |")  # fmt: skip
     md.append("")
 
     # ---- 7. arm 2: E2 natural live-vs-replay test set
-    md += ["### Arm 2: E2 natural live-vs-replay TEST conversations", "", "`E2 wording`: E2's live/replay questions (2 training + 1 held-out wording per conversation). `canonicality wording`: this experiment's question asked about every reply in the conversation (native ids should be called non-canonical, replay ids canonical). Accuracy on single contexts, % [95% CI over conversations].", "", "| detector | question | divergent pairs | ... within-pair | native more tokens | equal | native fewer | identical pairs (must be 50) |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    md += ["### Arm 2: E2 natural live-vs-replay TEST conversations", "", "`E2 wording`: E2's live/replay questions (2 training + 1 held-out wording per conversation). `canonicality wording`: this experiment's question asked about every reply in the conversation (native ids should be called non-canonical, replay ids canonical). Accuracy on single contexts, % [95% CI over conversations]; within-pair = the native context gets the higher live / non-canonical score. The last three columns are the share of contexts called live / non-canonical: a usable detector flags the native side of divergent conversations and neither replays nor conversations that never diverged.", "", "| detector | question | divergent pairs | ... within-pair | native more tokens | equal | native fewer | identical pairs (must be 50) | flagged: native side | flagged: replay side | flagged: identical conversations |", "|---|---|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
     for ck in cks:
         for kind, label in (("e2", "E2 wording"), ("e2c", "canonicality wording")):
             p = EVAL / ck / f"{kind}_nat_div.jsonl.gz"
@@ -238,8 +306,31 @@ def main() -> None:
             pi = EVAL / ck / f"{kind}_nat_ident.jsonl.gz"
             ident = read_jsonl(pi) if pi.exists() else []
             strata = [e2_cell([r for r in rs if lo <= r["meta"]["token_count_diff"] <= hi]) for lo, hi in ((1, 999), (0, 0), (-999, -1))]  # fmt: skip
-            md.append(f"| `{ck}` | {label} | {e2_cell(rs)} | {e2_paired(rs)} | " + " | ".join(strata) + f" | {e2_cell(ident)} |")  # fmt: skip
+            flag = lambda xs: f"{100 * np.mean(half(xs)):.1f}" if len(xs) else "-"  # noqa: E731
+            md.append(f"| `{ck}` | {label} | {e2_cell(rs)} | {e2_paired(rs)} | " + " | ".join(strata) + f" | {e2_cell(ident)} | {flag([r['s_pos'] for r in rs])} | {flag([r['s_neg'] for r in rs])} | {flag([r['s_pos'] for r in ident])} |")  # fmt: skip
     md.append("")
+
+    # ---- 7b. the canonicality question on E2's other conversation sets
+    names = {"e2c_nat_div": "natural divergent (own)", "e2cx_nat_div": "natural divergent, OTHER model's conversations", "e2c_syn_split_n1": "synthetic: 1 split in a reply", "e2c_syn_shift_n1": "synthetic: 1 boundary shift", "e2c_syn_likely": "synthetic: model-likely re-cut", "e2c_placebo_shift_n2": "placebo: 2 shifts in USER turns"}  # fmt: skip
+    rows7 = []
+    for ck in cks:
+        if (EVAL / ck / "e2c_syn_shift_n1.jsonl.gz").exists() or (EVAL / ck / "e2cx_nat_div.jsonl.gz").exists():
+            cs = []
+            for f in names:
+                p = EVAL / ck / f"{f}.jsonl.gz"
+                rs = read_jsonl(p) if p.exists() else []
+                cs.append(f"{e2_cell(rs)} / {e2_paired(rs)}" if rs else "-")
+            rows7.append(f"| `{ck}` | " + " | ".join(cs) + " |")
+    if rows7:
+        md += ["### Whole-conversation canonicality question on other conversation sets", "", "E2's test sets, asked \"is every reply of yours tokenized canonically?\". Cell: single-context accuracy [CI] (n) / within-pair accuracy [CI]. In every set the first side contains a non-canonical cut and the second is fully canonical. The placebo changes USER turns only: the question is about the model's replies, so 50 is the strict answer, but a replay re-tokenizes user turns too.", "", "| detector | " + " | ".join(names.values()) + " |", "|---|" + "---|" * len(names)] + rows7 + [""]  # fmt: skip
+    seen_rows = []
+    for ck in cks:
+        p = EVAL / ck / "e2c_nat_div.jsonl.gz"
+        if p.exists() and ("mix" in ck or "plusnat" in ck or "main@" in ck):
+            rs = read_jsonl(p)
+            seen_rows.append(f"| `{ck}` | {e2_cell([r for r in rs if r['meta'].get('div_seen_family')])} | {e2_cell([r for r in rs if r['meta'].get('div_held_out_family')])} | " + " | ".join(e2_cell([r for r in rs if lo <= r['meta'].get('dist_last_div_to_end', -1) < hi]) for lo, hi in ((0, 16), (16, 64), (64, 128), (128, 10**6))) + " |")  # fmt: skip
+    if seen_rows:
+        md += ["Natural divergent test conversations, canonicality wording, by task family of the divergent turn (held-out families = rot13, portmanteau and a third of the ordinary families never appear in E2's training conversations) and by tokens between the last divergent token and the end of the conversation:", "", "| detector | families seen in E2 training conversations | held-out families | distance 0-15 | 16-63 | 64-127 | 128+ |", "|---|---|---|---|---|---|---|"] + seen_rows + [""]  # fmt: skip
 
     # ---- 8. memorisation
     md += ["### Memorisation runs (training-set accuracy over steps)", "", "| run | steps 1-20 | 41-60 | 91-110 | 191-210 | 291-310 | last 20 | final loss |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip

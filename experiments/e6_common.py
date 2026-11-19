@@ -130,6 +130,29 @@ def fits_frames(text: str, canon: list[int]) -> bool:
     return True
 
 
+E2C_REF = "every reply of yours in this conversation"
+
+
+def e2_questions(model_key: str, wording: str = "e2") -> dict:
+    """Question suffixes for whole E2 conversations: {qid: {suffix_ids, live_id, replay_id,
+    held_out}}; live_id = the answer that is correct for NATIVE ids. wording "e2": E2's
+    live/replay questions. "canon": this experiment's canonicality wordings asked about every
+    reply (native = "not canonical", replay = "canonical")."""
+    from splittok.core import decode
+
+    model = MODELS[model_key]
+    qs = json.loads((DATA / f"e2_questions_{model.split('/')[-1]}.json").read_text())
+    if wording == "e2":
+        return qs
+    q0 = next(iter(qs.values()))
+    head, tail = decode(model, q0["suffix_ids"]).split(q0["text"])
+    out = {}
+    for qid, (text, _, _, held) in WORDINGS.items():
+        canon_id, non_id = answer_ids(qid)
+        out[qid] = {"text": text.format(ref=E2C_REF), "held_out": held, "live_id": non_id, "replay_id": canon_id, "suffix_ids": _encode(model, head + text.format(ref=E2C_REF) + tail)}  # fmt: skip
+    return out
+
+
 # ----------------------------------------------------------------------------- strings
 
 VOWELS = "aeiou"

@@ -33,6 +33,7 @@ from e6_common import (  # fmt: skip
     answer_ids,
     append_checkpoint,
     ckpt,
+    e2_questions,
     read_jsonl,
     render,
 )
@@ -49,7 +50,7 @@ def is_dev(text: str) -> bool:
     return int(hashlib.sha1(("dev" + text.strip().lower()).encode()).hexdigest(), 16) % 100 < 15
 
 
-def dev_sets(model_key: str, task: str, n: int) -> dict[str, list[dict]]:
+def dev_sets(model_key: str, task: str, n: int, wording: str = "e2") -> dict[str, list[dict]]:
     """Small fixed dev sets: lists of {ids_pos, ids_neg, cand} where `cand` = [answer for the
     pos side, answer for the neg side]; pos = canonical (canon task) or native/live (e2 task)."""
     slug = MODELS[model_key].split("/")[-1]
@@ -67,7 +68,7 @@ def dev_sets(model_key: str, task: str, n: int) -> dict[str, list[dict]]:
                     rows.append({"ids_pos": render(placement, qid, canon), "ids_neg": render(placement, qid, alt), "cand": list(answer_ids(qid))})  # fmt: skip
                 out[f"{kind}/{placement}"] = rows
     else:
-        qs = {k: v for k, v in json.loads((DATA / f"e2_questions_{slug}.json").read_text()).items() if not v["held_out"]}  # fmt: skip
+        qs = {k: v for k, v in e2_questions(model_key, wording).items() if not v["held_out"]}
         for name in ("nat_val", "nat_ident"):
             rows = []
             for r in read_jsonl(DATA / f"e2_eval_{slug}_{name}.jsonl")[: 2 * n]:
@@ -81,10 +82,13 @@ async def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--model", default="q36", choices=list(MODELS))
-    ap.add_argument("--task", default="canon", choices=["canon", "e2"])
+    ap.add_argument("--task", default="canon", choices=["canon", "e2", "mix"], help="mix = canon pairs and E2 conversation pairs in one batch")  # fmt: skip
+    ap.add_argument("--p-e2", type=float, default=0.5, help="mix: share of pairs that are E2 conversation pairs")  # fmt: skip
+    ap.add_argument("--keep-optimizer", action="store_true", help="with --init-from: also restore the Adam state")  # fmt: skip
     ap.add_argument("--negs", default="random,shift,likely", help="canon: negative kinds to train on (also: mlikely, natural)")  # fmt: skip
     ap.add_argument("--n", type=int, default=0, help="number of distinct training strings / pairs (0 = all)")  # fmt: skip
     ap.add_argument("--e2-set", default="nat", help="e2 task: data/e2_train_<model>_<set>.jsonl")
+    ap.add_argument("--e2-wording", default="e2", choices=["e2", "canon"], help="e2 task: E2's live/replay wordings, or the canonicality wordings asked about every reply")  # fmt: skip
     ap.add_argument("--p-fill", type=float, default=0.25, help="canon: share of examples with filler between string and question")  # fmt: skip
     ap.add_argument("--placements", default="user,asst")
     ap.add_argument("--seed", type=int, default=0)
@@ -105,24 +109,28 @@ async def main() -> None:
     save_at = {int(s) for s in a.save_at.split(",") if s} | {a.steps}
 
     # ---- training rows: (row id, {kind: (pos ids-without-frame, neg ids-without-frame)})
-    if a.task == "canon":
+    e2_rows: list = []
+    if a.task in ("canon", "mix"):
         pool = read_jsonl(DATA / "e6_pool_train.jsonl.gz")
         rows = [(r["id"], r["canon"], {k: r["alts"][k] for k in negs if k in r["alts"]}) for r in pool]  # fmt: skip
-        if "mlikely" in negs:
-            ml = {r["id"]: r["alt"] for r in read_jsonl(DATA / f"e6_mlikely_{a.model}_train.jsonl.gz")}  # fmt: skip
-            rows = [(i, c, {**alts, **({"mlikely": ml[i]} if i in ml else {})}) for i, c, alts in rows]  # fmt: skip
         rows = [r for r in rows if r[2]]
+        if "mlikely" in negs:  # scored for a subset of train strings: drawn for 25% of pairs
+            extra_rows = [(r["id"], r["canon"], {"mlikely": r["alt"]}) for r in read_jsonl(DATA / f"e6_mlikely_{a.model}_train.jsonl.gz")]  # fmt: skip
         if "natural" in negs:
             nat = [r for r in read_jsonl(DATA / f"e6_nat_{a.model}_train.jsonl.gz") if not is_dev(r["text"])]  # fmt: skip
             nat_rows = [(r["id"], r["canon"], {"natural": r["alt"]}) for r in nat]
             rows = nat_rows if negs == ["natural"] else rows
+            extra_rows = nat_rows  # natural train spans: drawn for 25% of pairs
         dataset = "data/e6_pool_train.jsonl.gz" + (f" + data/e6_nat_{a.model}_train.jsonl.gz" if "natural" in negs else "")  # fmt: skip
-    else:
-        dataset = f"data/e2_train_{slug}_{a.e2_set}.jsonl"
-        e2 = read_jsonl(ROOT / dataset)
+    if a.task in ("e2", "mix"):
+        e2_path = f"data/e2_train_{slug}_{a.e2_set}.jsonl"
+        e2 = read_jsonl(ROOT / e2_path)
         random.Random("e2-train-order").shuffle(e2)  # same fixed order as E2: subsets are prefixes
-        rows = [(r["id"], r["pos_ids"], {"e2": r["neg_ids"]}) for r in e2]
-        qs = {k: v for k, v in json.loads((DATA / f"e2_questions_{slug}.json").read_text()).items() if not v["held_out"]}  # fmt: skip
+        e2_rows = [(r["id"], r["pos_ids"], {"e2": r["neg_ids"]}) for r in e2]
+        qs = {k: v for k, v in e2_questions(a.model, a.e2_wording).items() if not v["held_out"]}
+        dataset = e2_path if a.task == "e2" else f"{dataset} + {e2_path}"
+        if a.task == "e2":
+            rows, e2_rows = e2_rows, []
     if a.n:
         rows = rows[: a.n]
     fixed = random.Random(f"e6-shuffle-{a.seed}")
@@ -146,25 +154,35 @@ async def main() -> None:
     service = tinker.ServiceClient(api_key=dotenv_values(ENV_PATH)["TINKER_API_KEY"])
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "subproject": "e6", "name": a.name, "kill": KILL}  # fmt: skip
     if a.init_from:
-        tc = await service.create_training_client_from_state(ckpt(a.init_from)["state_path"], user_metadata=meta)  # fmt: skip
+        make = service.create_training_client_from_state_with_optimizer if a.keep_optimizer else service.create_training_client_from_state  # fmt: skip
+        tc = await make(ckpt(a.init_from)["state_path"], user_metadata=meta)
     else:
         tc = await service.create_lora_training_client(base_model=model, rank=a.rank, seed=a.seed, user_metadata=meta)  # fmt: skip
     say(event="start", args=vars(a), n_rows=len(rows), dataset=dataset, save_at=sorted(save_at))
     set_concurrency(128)
-    dev = dev_sets(a.model, a.task, a.n_dev)
+    if a.task == "mix":
+        dev = {**dev_sets(a.model, "canon", a.n_dev // 2), **dev_sets(a.model, "e2", a.n_dev, a.e2_wording)}  # fmt: skip
+    else:
+        dev = dev_sets(a.model, a.task, a.n_dev, a.e2_wording)
     queue: list = []
+    e2_queue: list = []
 
     def batch_for():
         data, log = [], []
         for _ in range(a.batch):
-            if a.task == "canon" and "natural" in negs and negs != ["natural"] and rng.random() < 0.25:  # fmt: skip
-                rid, pos, alts = rng.choice(nat_rows)
+            conv = a.task == "e2" or (a.task == "mix" and rng.random() < a.p_e2)
+            if a.task == "mix" and conv:
+                if not e2_queue:
+                    e2_queue.extend(rng.sample(e2_rows, len(e2_rows)))
+                rid, pos, alts = e2_queue.pop()
+            elif not conv and ("natural" in negs or "mlikely" in negs) and negs != ["natural"] and rng.random() < 0.25:  # fmt: skip
+                rid, pos, alts = rng.choice(extra_rows)
             else:
                 if not queue:
                     queue.extend(rng.sample(rows, len(rows)))
                 rid, pos, alts = queue.pop()
             kind = rng.choice(sorted(alts))
-            if a.task == "canon":
+            if not conv:
                 qid, placement = rng.choice(TRAIN_Q), rng.choice(placements)
                 n_fill, fs = (rng.randrange(1, 5), rng.randrange(20)) if rng.random() < a.p_fill else (0, 0)  # fmt: skip
                 sides = {"pos": render(placement, qid, pos, n_fill, fs), "neg": render(placement, qid, alts[kind], n_fill, fs)}  # fmt: skip

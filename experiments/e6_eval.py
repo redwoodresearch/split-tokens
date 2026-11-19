@@ -9,9 +9,12 @@ Sets (comma-separated in --sets)
   mlikely   held-out strings, the non-canonical cut this model finds most likely
   nat       natural divergent spans of this model's E2 TEST conversations (isolated words)
   natx      ... of the other model's E2 test conversations
+  natsame   made-up words this model wrote with the canonical cut (control: must be called
+            canonical; both "sides" are the same ids)
   dist      subset of syn + nat with 0 / 1 / 2 / 4 / 8 units of filler before the question
   e2:<set>  E2 pair set data/e2_eval_<model>_<set>.jsonl with E2's live-vs-replay wordings
   e2c:<set> the same conversations asked the CANONICALITY question about all replies
+  e2cx:<set> ... on the OTHER model's conversations (cross-model)
 
     uv run experiments/e6_eval.py --model q36 --ckpt base --sets syn,nat,mlikely
 -> results/e6_canonicality/eval/<ckpt>/<set>.jsonl.gz (+ frames.json: the prompt frames)
@@ -25,6 +28,7 @@ import time
 
 from e6_common import (  # fmt: skip
     DATA,
+    E2C_REF,
     HELD_Q,
     MODELS,
     NEG_KINDS,
@@ -48,8 +52,6 @@ from splittok.core import (  # fmt: skip
     next_token_logprobs,
     set_concurrency,
 )
-
-E2C_REF = "every reply of yours in this conversation"
 
 
 def syn_pairs(cap: int) -> list[dict]:
@@ -101,8 +103,8 @@ async def main() -> None:
         t0, jobs = time.time(), []
         if name == "syn":
             jobs = [canon_job(p, pl, q) for p in syn_pairs(a.cap) for pl, q in contexts(p["id"])]
-        elif name in ("nat", "natx", "mlikely"):
-            f = {"nat": f"e6_nat_{a.model}_test", "natx": f"e6_nat_{other}_test", "mlikely": f"e6_mlikely_{a.model}_test"}[name]  # fmt: skip
+        elif name in ("nat", "natx", "mlikely", "natsame"):
+            f = {"nat": f"e6_nat_{a.model}_test", "natx": f"e6_nat_{other}_test", "mlikely": f"e6_mlikely_{a.model}_test", "natsame": f"e6_natsame_{a.model}_test"}[name]  # fmt: skip
             rows = read_jsonl(DATA / f"{f}.jsonl.gz")
             rows = [r for r in rows if name != "mlikely" or int(r["id"].split("-")[1]) < 3000]
             rows = rows[: a.limit] if a.limit else rows
@@ -117,10 +119,11 @@ async def main() -> None:
             for p in ps:
                 qid = random.Random(f"dist-{p['id']}").choice(TRAIN_Q)
                 jobs += [canon_job(p, pl, qid, nf, 100 + nf) for pl in PLACEMENTS for nf in (0, 1, 2, 4, 8)]  # fmt: skip
-        elif name.startswith(("e2:", "e2c:")):
+        elif name.startswith(("e2:", "e2c:", "e2cx:")):
             kind, e2set = name.split(":")
             qs = json.loads((DATA / f"e2_questions_{slug}.json").read_text())
-            rows = read_jsonl(DATA / f"e2_eval_{slug}_{e2set}.jsonl")
+            dslug = MODELS[other].split("/")[-1] if kind == "e2cx" else slug  # e2cx: other model's conversations
+            rows = read_jsonl(DATA / f"e2_eval_{dslug}_{e2set}.jsonl")
             rows = rows[: a.limit] if a.limit else rows
             q0 = next(iter(qs.values()))
             head, tail = decode(model, q0["suffix_ids"]).split(q0["text"])
