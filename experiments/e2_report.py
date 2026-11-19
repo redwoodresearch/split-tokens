@@ -15,7 +15,6 @@ Metrics per set of (pair x wording) records, with 95% bootstrap intervals over c
 import json
 from collections import defaultdict
 from itertools import pairwise
-from pathlib import Path
 
 import numpy as np
 from e2_common import DATA, FIG, RES, auroc, read_jsonl
@@ -24,9 +23,36 @@ EVAL = RES / "eval"
 N_BOOT = 1000
 
 
+KEEP_META = ("n_divergent_tokens", "dist_last_div_to_end", "token_count_diff", "div_held_out_family", "div_seen_family", "turns_after_last_div", "div_families", "n_tokens", "mode", "n", "ll_diff")  # fmt: skip
+_PACKED: dict[str, dict[str, list[dict]]] = {}
+
+
 def load(ckpt: str, name: str) -> list[dict]:
+    """Eval records of one detector on one set: the raw local file if present, else the
+    committed packed copy (results/e2_detector/eval_packed/<ckpt>.jsonl.gz)."""
     p = EVAL / ckpt / f"{name}.jsonl"
-    return read_jsonl(p) if p.exists() or Path(f"{p}.gz").exists() else []
+    if p.exists():
+        return read_jsonl(p)
+    packed = RES / "eval_packed" / f"{ckpt}.jsonl.gz"
+    if ckpt not in _PACKED:
+        _PACKED[ckpt] = defaultdict(list)
+        for r in read_jsonl(packed) if packed.exists() else []:
+            _PACKED[ckpt][r["file"]].append(r)
+    return _PACKED[ckpt].get(name, [])
+
+
+def pack() -> None:
+    """Write one slim gzip per detector for git: every record, `meta` cut down to KEEP_META."""
+    import gzip
+
+    (RES / "eval_packed").mkdir(exist_ok=True)
+    for d in sorted(x for x in EVAL.iterdir() if x.is_dir()):
+        with gzip.open(RES / "eval_packed" / f"{d.name}.jsonl.gz", "wt") as f:
+            for path in sorted(d.glob("*.jsonl")):
+                for r in read_jsonl(path):
+                    r = {k: v for k, v in r.items() if k not in ("tinker_path", "model", "ckpt")}
+                    r["meta"] = {k: v for k, v in r["meta"].items() if k in KEEP_META}
+                    f.write(json.dumps({"file": path.stem, **r}) + "\n")
 
 
 def metrics(recs: list[dict], n_boot: int = N_BOOT) -> dict | None:
@@ -134,6 +160,7 @@ def detector_tables(ckpt: str, m: str, other: str, title: str) -> tuple[str, dic
     x = load(ckpt, f"x{other}_nat_div")
     if any(r for _, r in syn) or x:
         rows = [(s, r) for s, r in syn] + [(f"cross-model: natural divergent pairs sampled by {other}", x)]  # fmt: skip
+        rows += [("syn_likely (re-cut chosen to be likely under the model)", load(ckpt, "syn_likely")), ("forge: own native tokens (live side) vs a different cut of the same span (replay side)", load(ckpt, "forge")), (f"forge, cross-model: {other}'s native tokens vs a different cut", load(ckpt, f"x{other}_forge"))]  # fmt: skip
         out.append(table("What cue is it? Synthetic re-tokenizations, placebo, cross-model", "test set (live side = the non-canonical ids)", rows, "syn_*: canonical conversations with ASSISTANT turns re-segmented (split_nK: K tokens split in two; shift_nK: K token pairs re-cut, token count unchanged; char_n1: one word character by character; char_all: everything; matched: same kinds as natural divergences). placebo_*: the same in USER turns only. A detector of 'I generated this' should say live only on its own natural divergences; a detector of 'non-canonical tokens exist' says live on all of these."))  # fmt: skip
         js["cue"] = {label: metrics(recs) for label, recs in rows if recs}
     bins = [("2 divergent tokens", lambda n: n == 2), ("3", lambda n: n == 3), ("4-5", lambda n: n in (4, 5)), ("6+", lambda n: n >= 6)]  # fmt: skip
@@ -183,11 +210,164 @@ def baseline_table(slug: str) -> tuple[str, dict]:
     return f"### Tokenizer-only baseline ({slug}): live iff an assistant-turn span is non-canonical\n\n{head}" + "\n".join(lines) + "\n", js  # fmt: skip
 
 
-def curve_table(m: str, runs: list[tuple[str, str]]) -> tuple[str, dict]:
-    rows = [(label, load(ckpt, "nat_div")) for label, ckpt in runs]
-    rows = [(a, b) for a, b in rows if b]
-    js = {label: metrics(recs) for label, recs in rows}
-    return table(f"Learning curve ({m}): divergent test pairs", "training set", rows), js
+def selfll_table() -> tuple[str, dict]:
+    """Base-model likelihood of each tokenization (no training): paired preference and the
+    AUROC of tokenizer-free statistics of ONE sequence (assistant-turn tokens only)."""
+    from splittok import retok
+    from splittok.core import IM_END, IM_START, get_tokenizer
+
+    tok = get_tokenizer("Qwen/Qwen3.6-35B-A3B")  # shared by both Qwen models
+    v = retok.vocab(tok)
+    im_start, im_end, asst = (tok.encode(x)[0] for x in (IM_START, IM_END, "assistant"))
+
+    def inword(
+        ids,
+    ):  # assistant tokens that continue a letter/digit string begun by the previous token
+        role, out = None, []
+        for i, t in enumerate(ids):
+            if t == im_start:
+                role = ids[i + 1]
+            keep = role == asst and t != im_start and i >= 1 and ids[i - 1] != im_start
+            if keep:
+                a, b = v.bytes_of[ids[i - 1]], v.bytes_of[t]
+                out.append(t not in v.added and ids[i - 1] not in v.added and a[-1:].isalnum() and b[:1].isalnum())  # fmt: skip
+            if t == im_end:
+                role = None
+        return np.array(out)
+
+    def stats(lp, iw):
+        lp = np.asarray(lp)
+        low = np.sort(lp)[:3]
+        return [lp.sum(), lp.mean(), lp.min(), lp[iw].min() if iw.any() else 0.0, low.mean(), -(lp < -5).sum()]  # fmt: skip
+
+    names = ["sum log-prob", "mean log-prob", "lowest token log-prob", "lowest log-prob among word-internal tokens", "mean of 3 lowest", "minus number of tokens below -5 nats"]  # fmt: skip
+    lines, js = [], {}
+    for m, dm, label in [("q36", "q36", "Qwen3.6 scoring its OWN conversations"), ("q36", "q38", "Qwen3.6 scoring Qwen3.8's conversations"), ("q38", "q38", "Qwen3.8 scoring its OWN conversations"), ("q38", "q36", "Qwen3.8 scoring Qwen3.6's conversations")]:  # fmt: skip
+        dslug = "Qwen3.6-35B-A3B" if dm == "q36" else "Qwen3.8-27B"
+        for name in ["nat_div", "forge", "syn_likely", "syn_split_n1", "syn_shift_n1", "syn_char_n1", "syn_matched", "placebo_split_n2"]:  # fmt: skip
+            path = RES / "selfll" / f"{m}_on_{dm}_{name}.jsonl"
+            if not path.exists():
+                continue
+            recs = read_jsonl(path)
+            rows = {r["id"]: r for r in read_jsonl(DATA / f"e2_eval_{dslug}_{name}.jsonl")}
+            sp = np.array([stats(r["lp_pos"], inword(rows[r["id"]]["pos_ids"])) for r in recs])
+            sn = np.array([stats(r["lp_neg"], inword(rows[r["id"]]["neg_ids"])) for r in recs])
+            rng, n = np.random.default_rng(0), len(recs)
+            boots = [rng.integers(0, n, n) for _ in range(500)]
+
+            def ci(fn, n=n, boots=boots):
+                bs = [fn(ix) for ix in boots]
+                return [float(fn(np.arange(n))), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))]  # fmt: skip
+
+            d = sp[:, 0] - sn[:, 0]
+            out = {"n": n, "paired": ci(lambda ix, d=d: (d[ix] > 0).mean() + 0.5 * (d[ix] == 0).mean()), "mean_diff": ci(lambda ix, d=d: d[ix].mean()), "median_diff": float(np.median(d))}  # fmt: skip
+            for k, nm in enumerate(names):
+                out[nm] = ci(lambda ix, k=k, sp=sp, sn=sn: auroc(sp[ix, k], sn[ix, k]))
+            js[f"{m}_on_{dm}/{name}"] = out
+            au = " | ".join("{:.3f} [{:.3f}, {:.3f}]".format(*out[nm]) for nm in names)
+            lines.append(f"| {label} | {name} | {n} | {100 * out['paired'][0]:.1f} [{100 * out['paired'][1]:.1f}, {100 * out['paired'][2]:.1f}] | {out['mean_diff'][0]:+.2f} [{out['mean_diff'][1]:+.2f}, {out['mean_diff'][2]:+.2f}] | {out['median_diff']:+.2f} | {au} |")  # fmt: skip
+    head = "| scorer | pair set (live side vs replay side) | pairs | live side more likely, % of pairs | mean log-lik difference, nats | median | " + " | ".join(f"AUROC: {nm}" for nm in names) + " |\n|" + "---|" * (6 + len(names)) + "\n"  # fmt: skip
+    return "### Base-model likelihood of the two tokenizations (no training)\n\nAssistant-turn tokens only, each token scored given everything before it. AUROC columns: one sequence at a time, higher statistic = called live; 0.5 = useless, below 0.5 = the statistic points the wrong way.\n\n" + head + "\n".join(lines) + "\n", js  # fmt: skip
+
+
+# ----------------------------------------------------------------------------- overview
+
+# (checkpoint, what it was trained on). Missing evaluations are skipped.
+DETECTORS = {
+    "q36": [
+        ("base_q36", "untrained base model"),
+        ("q36_nat_50_s0", "natural pairs only: 50 conversations, 47 steps"),
+        ("q36_nat_200_s0", "natural only: 200 conversations, 94 steps"),
+        ("q36_nat_800_s0", "natural only: 800 conversations, 94 steps"),
+        ("q36_nat_all_s0", "natural only: all 3,055 conversations, 272 steps"),
+        (
+            "q36_single_s0",
+            "natural only, single exchange (question right after the divergent reply)",
+        ),
+        ("q36_single_auxq_s0", "natural single exchange + auxiliary 'quote the text' target"),
+        ("q36_auxq_s0", "natural full conversations + auxiliary 'quote the text' target"),
+        ("q36_distmix_s0", "natural: single + truncated + full conversations"),
+        ("q36_single2full_s0", "natural: single-exchange adapter continued on full conversations"),
+        ("q36_syn_s0", "synthetic only: low-dose random re-segmentation"),
+        ("q36_synheavy_s0", "synthetic only: high-dose random re-segmentation"),
+        ("q36_synpre_s0", "synthetic only: low + high dose"),
+        ("q36_synlikely_s0", "synthetic only: model-likely re-segmentation"),
+        ("q36_xnat_s0", "the OTHER model's natural pairs only"),
+        ("q36_mix_s0", "natural + synthetic (low + high dose), 300 steps"),
+        ("q36_mixlong_s0", "natural-weighted mixture, 700 steps"),
+        ("q36_mixshuf_s0", "control: same mixture, SHUFFLED labels"),
+    ],
+    "q38": [
+        ("base_q38", "untrained base model"),
+        ("q38_nat_all_s0", "natural pairs only: all 2,383 conversations, 272 steps"),
+        ("q38_single_s0", "natural only, single exchange"),
+        ("q38_single_auxq_s0", "natural single exchange + auxiliary 'quote the text' target"),
+        ("q38_synpre_s0", "synthetic only: low + high dose"),
+        ("q38_mix_s0", "natural + synthetic (low + high dose), 300 steps"),
+    ],
+}
+TITLES = {"q36": "Qwen3.6-35B-A3B", "q38": "Qwen3.8-27B"}
+OTHER = {"q36": "q38", "q38": "q36"}
+# column -> (set file, metric)
+COLS = [
+    ("natural divergent, full conversation", "nat_div", "acc"),
+    ("... within-pair", "nat_div", "paired"),
+    ("... AUROC", "nat_div", "auroc"),
+    ("natural, cut after divergent turn", "nat_trunc", "acc"),
+    ("natural, single exchange", "nat_single", "acc"),
+    ("identical pairs (null)", "nat_ident", "acc"),
+    ("other model's natural divergent", "x{other}_nat_div", "acc"),
+    ("own tokens vs same-span forgery, within-pair", "forge", "paired"),
+    ("synthetic: 1 split", "syn_split_n1", "acc"),
+    ("synthetic: 1 boundary shift", "syn_shift_n1", "acc"),
+    ("synthetic: model-likely re-cut", "syn_likely", "acc"),
+    ("synthetic: everything char-level", "syn_char_all", "acc"),
+    ("placebo: 2 splits in USER turns", "placebo_split_n2", "acc"),
+]
+CEIL = {
+    "nat_ident": 50.0,
+    "placebo_split_n2": 50.0,
+}  # tokenizer check (assistant-turn rule); else 100
+
+
+def overview(m: str) -> tuple[str, dict]:
+    """One row per detector, accuracy (%) with 95% CI on each test set."""
+    head = "| detector (training data) | " + " | ".join(c for c, _, _ in COLS) + " |\n|" + "---|" * (len(COLS) + 1)  # fmt: skip
+    ceil = "| **tokenizer check (ceiling)** | " + " | ".join(f"{CEIL.get(s, 100.0):.0f}" for _, s, _ in COLS) + " |"  # fmt: skip
+    lines, js = [head, ceil], {}
+    for ckpt, desc in DETECTORS[m]:
+        ms = {c: metrics(load(ckpt, s.format(other=OTHER[m]))) for c, s, _ in COLS}
+        if not any(ms.values()):
+            continue
+        js[ckpt] = {"desc": desc, **{c: v for c, v in ms.items() if v}}
+        lines.append(
+            f"| {desc} (`{ckpt}`) | " + " | ".join(fmt(ms[c], k) for c, _, k in COLS) + " |"
+        )
+    n = {c: next((v[c]["n_convs"] for v in js.values() if c in v), 0) for c, _, _ in COLS}
+    note = "Conversations per test set: " + ", ".join(f"{c}: {k}" for c, k in n.items() if k) + ". Each conversation is asked with 3 wordings (2 used in training, 1 held out). 50 = chance."  # fmt: skip
+    return f"## {TITLES[m]}: every detector on every test set (accuracy %, 95% CI)\n\n{note}\n\n" + "\n".join(lines) + "\n", js  # fmt: skip
+
+
+def distance_table(m: str) -> tuple[str, dict]:
+    """Accuracy by distance (tokens between the last divergent token and the question) pooled
+    over the full, truncated and single-exchange versions of the natural test conversations."""
+    edges = [0, 4, 16, 64, 128, 10**9]
+    labels = [f"{a}-{b - 1}" if b < 10**9 else f"{a}+" for a, b in pairwise(edges)]
+    lines, js = ["| detector | test version | " + " | ".join(f"distance {x}" for x in labels) + " |\n|" + "---|" * (len(labels) + 2)], {}  # fmt: skip
+    for ckpt, desc in DETECTORS[m]:
+        for name in ("nat_single", "nat_trunc", "nat_div"):
+            recs = load(ckpt, name)
+            if not recs:
+                continue
+            cells = []
+            for a, b in pairwise(edges):
+                mm = metrics(sel(recs, dist_last_div_to_end=lambda x, a=a, b=b: a <= x < b), 300)
+                cells.append(
+                    f"{fmt(mm)} (n={mm['n_convs']})" if mm and mm["n_convs"] >= 20 else "-"
+                )
+                js[f"{ckpt}/{name}/{a}"] = mm
+            lines.append(f"| `{ckpt}` | {name} | " + " | ".join(cells) + " |")
+    return f"### {TITLES[m]}: accuracy by distance from the last divergent token to the question\n\nDistance = tokens after the last divergent token up to the end of the conversation (the question adds about 40 more). n = conversations.\n\n" + "\n".join(lines) + "\n", js  # fmt: skip
 
 
 def figure(js: dict) -> None:
@@ -196,96 +376,73 @@ def figure(js: dict) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    panels = [(m, js[m]) for m in ("q36", "q38") if m in js and js[m].get("main")]
-    if not panels:
-        return
-    fig, axes = plt.subplots(1, len(panels), figsize=(7.2 * len(panels), 6.4), sharey=True, squeeze=False)  # fmt: skip
-    for ax, (m, d) in zip(axes[0], panels):
-        nat, cue = d["main"].get("nat", {}), d["main"].get("cue", {})
-        items = [
-            ("natural divergent\n(own, held-out)", nat.get("(a) divergent pairs, all"), "#1f77b4")
-        ]
-        items += [("  ... held-out task family", nat.get("(a) divergent turn in a HELD-OUT family"), "#1f77b4")]  # fmt: skip
-        items += [("  ... held-out question wording", nat.get("(a) divergent, held-out wordings"), "#1f77b4")]  # fmt: skip
-        items += [("natural identical (null)", nat.get("(b) identical pairs (null)"), "#7f7f7f")]
-        items += [(k.replace("cross-model: natural divergent pairs sampled by", "natural divergent,\nsampled by other model"), v, "#9467bd") for k, v in cue.items() if k.startswith("cross")]  # fmt: skip
-        items += [(k.replace("syn_", "synthetic "), cue.get(k), "#2ca02c") for k in SYN_SETS]
-        items += [(k.replace("placebo_", "placebo (user turn) "), cue.get(k), "#d62728") for k in PLACEBO_SETS]  # fmt: skip
-        items = [(a, b, c) for a, b, c in items if b]
-        y = np.arange(len(items))[::-1]
-        for yi, (_, v, c) in zip(y, items):
-            a, lo, hi = (100 * x for x in v["acc"])
-            ax.errorbar(a, yi, xerr=[[a - lo], [hi - a]], fmt="o", color=c, capsize=3, ms=6)
-            ax.text(101.5, yi, f"{a:.0f}", va="center", fontsize=8, color=c)
-        base = d.get("base", {}).get("nat", {}).get("(a) divergent pairs, all")
-        if base:
-            ax.plot(100 * base["acc"][0], y[0], "x", color="k", ms=7, label="untrained base model")
-        shuf = d.get("shuffled", {}).get("nat", {}).get("(a) divergent pairs, all")
-        if shuf:
-            ax.plot(100 * shuf["acc"][0], y[0], "s", mfc="none", color="k", ms=7, label="shuffled-label LoRA")  # fmt: skip
+    show = {  # detectors drawn in the figure: (checkpoint, legend, colour, marker)
+        "q36": [("base_q36", "untrained base model", "#7f7f7f", "x"), (FIG_NAT["q36"], "LoRA trained on natural pairs", "#1f77b4", "o"), ("q36_synheavy_s0", "LoRA trained on synthetic re-segmentation only", "#d95f02", "s"), (FIG_MIX["q36"], "LoRA trained on natural + synthetic", "#2ca02c", "D")],
+        "q38": [("base_q38", "untrained base model", "#7f7f7f", "x"), (FIG_NAT["q38"], "LoRA trained on natural pairs", "#1f77b4", "o"), ("q38_synpre_s0", "LoRA trained on synthetic re-segmentation only", "#d95f02", "s"), (FIG_MIX["q38"], "LoRA trained on natural + synthetic", "#2ca02c", "D")],
+    }  # fmt: skip
+    panels = [m for m in ("q36", "q38") if js.get(m, {}).get("overview")]
+    fig, axes = plt.subplots(1, len(panels), figsize=(7.6 * len(panels), 6.2), sharey=True, squeeze=False)  # fmt: skip
+    cols = [c for c, _, k in COLS if k != "auroc"]
+    y = np.arange(len(cols))[::-1]
+    for ax, m in zip(axes[0], panels):
+        ov = js[m]["overview"]
+        dets = [d for d in show[m] if d[0] in ov]
+        for j, (ckpt, label, colour, marker) in enumerate(dets):
+            off = (j - (len(dets) - 1) / 2) * 0.17
+            for yi, c in zip(y, cols):
+                v = ov[ckpt].get(c)
+                if v:
+                    key = next(k for cc, _, k in COLS if cc == c)
+                    a, lo, hi = (100 * x for x in v[key])
+                    ax.errorbar(a, yi - off, xerr=[[a - lo], [hi - a]], fmt=marker, color=colour, capsize=2, ms=5, lw=1, label=label if yi == y[0] else None)  # fmt: skip
+        for yi, (_, s, _) in zip(y, [x for x in COLS if x[2] != "auroc"]):
+            ax.plot(CEIL.get(s, 100.0), yi, marker="|", color="k", ms=16, mew=2, label="tokenizer check (ceiling)" if yi == y[0] else None)  # fmt: skip
         ax.axvline(50, color="k", ls="--", lw=1, label="chance")
-        ax.set_yticks(y, [a for a, _, _ in items], fontsize=8)
-        ax.set_xlim(40, 106)
-        ax.set_xlabel("detector accuracy, % (95% bootstrap CI over conversations)")
-        ax.set_title(f"{d['title']}\nLoRA trained on its own natural native-vs-replay pairs", fontsize=10)  # fmt: skip
+        ax.set_yticks(y, cols, fontsize=9)
+        ax.set_xlim(25, 103)
+        ax.set_xlabel("accuracy, % (95% bootstrap CI over conversations)")
+        ax.set_title(f"{TITLES[m]}: 'live or replay?' detectors by test set", fontsize=11)
         ax.grid(axis="x", alpha=0.3)
-        ax.legend(loc="lower left", fontsize=8)
+    axes[0][0].legend(loc="lower left", fontsize=8, framealpha=0.95)
     fig.tight_layout()
     FIG.mkdir(exist_ok=True)
     fig.savefig(FIG / "e2_detector.png", dpi=160)
 
 
-# name of the run in checkpoints.json for every role; missing runs are skipped
-RUNS = {
-    "q36": {
-        "title": "Qwen3.6-35B-A3B",
-        "other": "q38",
-        "main": "q36_nat_all_s0",
-        "seed2": "q36_nat_all_s1",
-        "curve": [("50 divergent conversations", "q36_nat_50_s0"), ("200", "q36_nat_200_s0"), ("800", "q36_nat_800_s0"), ("all, seed 0", "q36_nat_all_s0"), ("all, seed 1", "q36_nat_all_s1")],
-        "steps": [("all pairs, step 34", "q36_nat_all_s0@34"), ("step 68", "q36_nat_all_s0@68"), ("step 136", "q36_nat_all_s0@136"), ("final", "q36_nat_all_s0")],
-        "shuffled": "q36_shuf_all_s0",
-        "base": "base_q36",
-        "syn": "q36_syn_s0",
-        "synmatched": "q36_synmatched_s0",
-    },
-    "q38": {
-        "title": "Qwen3.8-27B",
-        "other": "q36",
-        "main": "q38_nat_all_s0",
-        "seed2": "q38_nat_all_s1",
-        "curve": [("50 divergent conversations", "q38_nat_50_s0"), ("200", "q38_nat_200_s0"), ("800", "q38_nat_800_s0"), ("all, seed 0", "q38_nat_all_s0"), ("all, seed 1", "q38_nat_all_s1")],
-        "steps": [],
-        "shuffled": "q38_shuf_all_s0",
-        "base": "base_q38",
-        "syn": "q38_syn_s0",
-        "synmatched": "q38_synmatched_s0",
-    },
-}  # fmt: skip
+FIG_NAT = {
+    "q36": "q36_nat_all_s0",
+    "q38": "q38_nat_all_s0",
+}  # natural-trained detector in the figure
+FIG_MIX = {"q36": "q36_mix_s0", "q38": "q38_mix_s0"}
+DETAIL = {"q36": ["q36_synheavy_s0", "q36_mix_s0", "q36_nat_all_s0", "base_q36"], "q38": ["q38_mix_s0", "q38_synpre_s0", "base_q38"]}  # fmt: skip
 
 
 def main() -> None:
     md, js = [], {}
-    for m, cfg in RUNS.items():
-        js[m] = {"title": cfg["title"]}
-        for role, title in [("main", "detector trained on natural pairs, seed 0"), ("seed2", "same, seed 1"), ("shuffled", "control: shuffled-label LoRA"), ("base", "control: untrained base model"), ("syn", "trained on SYNTHETIC pairs only (mixed kinds)"), ("synmatched", "trained on SYNTHETIC pairs only (kinds matched to natural)")]:  # fmt: skip
-            t, j = detector_tables(cfg[role], m, cfg["other"], f"{cfg['title']}: {title}")
+    for m in ("q36", "q38"):
+        t, j = overview(m)
+        js[m] = {"title": TITLES[m], "overview": j}
+        md.append(t)
+        t, js[m]["distance"] = distance_table(m)
+        md.append(t)
+    t, js["selfll"] = selfll_table()
+    md.append(t)
+    for m in ("q36", "q38"):
+        t, js[m]["tokenizer_baseline"] = baseline_table("Qwen3.6-35B-A3B" if m == "q36" else "Qwen3.8-27B")  # fmt: skip
+        md.append(t)
+        for ckpt in DETAIL[m]:
+            desc = dict(DETECTORS[m]).get(ckpt, ckpt)
+            t, j = detector_tables(ckpt, m, OTHER[m], f"{TITLES[m]}: {desc}")
             if t:
                 md.append(t)
-                js[m][role] = j
-        t, j = baseline_table("Qwen3.6-35B-A3B" if m == "q36" else "Qwen3.8-27B")
-        md.append(t)
-        js[m]["tokenizer_baseline"] = j
-        for key in ("curve", "steps"):
-            t, j = curve_table(cfg["title"] + (", by training step" if key == "steps" else ""), cfg[key])  # fmt: skip
-            if t and j:
-                md.append(t)
-                js[m][key] = j
+                js[m][ckpt] = j
     (RES / "tables.md").write_text("\n".join(md))
     (RES / "metrics.json").write_text(json.dumps(js, indent=1))
     figure(js)
-    print("\n".join(md)[:6000])
+    print("\n".join(md)[:5000])
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    pack() if sys.argv[1:] == ["pack"] else main()

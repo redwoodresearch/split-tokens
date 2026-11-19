@@ -23,7 +23,9 @@ from dotenv import dotenv_values
 from e2_common import DATA, MODELS, RES, ROOT, append_checkpoint, read_jsonl
 from tinker import types
 
-from splittok.core import ENV_PATH
+from splittok.core import ENV_PATH, IM_END, IM_START, PREFIX_NOTHINK, _encode
+
+AUX_QUOTE = "Which piece of text in your replies above was written with unusual token boundaries, not the way re-encoding the text would split it? Quote just that piece, or answer None."
 
 TTL_DAYS = 30
 KILL = time.strftime("%Y-%m-%d", time.localtime(time.time() + TTL_DAYS * 86400))
@@ -49,6 +51,7 @@ async def main() -> None:
     ap.add_argument("--shuffle-labels", action="store_true")
     ap.add_argument("--const-lr", action="store_true", help="no learning-rate decay")
     ap.add_argument("--init-from", default="", help="checkpoints.json name to continue from")
+    ap.add_argument("--aux-quote", type=float, default=0.0, help="share of pairs used for the auxiliary 'quote the unusually segmented text' task")  # fmt: skip
     ap.add_argument("--desc", default="")
     a = ap.parse_args()
     model, slug = MODELS[a.model], MODELS[a.model].split("/")[-1]
@@ -78,7 +81,11 @@ async def main() -> None:
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "subproject": "e2", "name": a.name, "kill": KILL}  # fmt: skip
     if a.init_from:  # continue from another run's saved weights (optimizer state is reset)
         runs = json.loads((ROOT / "checkpoints.json").read_text())
-        state = [r for r in runs if r.get("name") == a.init_from][-1]["state_path"]
+        known = [r["state_path"] for r in runs if r.get("name") == a.init_from]
+        run, _, at = a.init_from.partition("@")  # a run still in flight: read its training log
+        log_path = RES / "train" / f"{run}.jsonl"
+        saved = [json.loads(x) for x in log_path.read_text().splitlines() if '"saved"' in x] if log_path.exists() else []  # fmt: skip
+        state = known[-1] if known else next(r["state_path"] for r in saved if not at or r["step"] == int(at))  # fmt: skip
         tc = await service.create_training_client_from_state(state, user_metadata=meta)
     else:
         tc = await service.create_lora_training_client(base_model=model, rank=a.rank, seed=a.seed, user_metadata=meta)  # fmt: skip
@@ -90,48 +97,62 @@ async def main() -> None:
         questions=list(qs),
     )
 
+    aux_suffix = _encode(model, f"{IM_START}user\n{AUX_QUOTE}{IM_END}\n{IM_START}assistant\n{PREFIX_NOTHINK}")  # fmt: skip
+    q0 = next(iter(qs.values()))  # the same construction must reproduce a stored question suffix
+    assert q0["suffix_ids"] == _encode(model, f"{IM_START}user\n{q0['text']}{IM_END}\n{IM_START}assistant\n{PREFIX_NOTHINK}")  # fmt: skip
+
     def batch_for(step: int):
-        data, log = [], []
+        data, log, n_target = [], [], []
         for _ in range(a.batch):
             k = rng.randrange(len(sets))
             if not queues[k]:
                 queues[k] = rng.sample(sets[k], len(sets[k]))
             r = queues[k].pop()
-            qid = rng.choice(list(qs))
-            q = qs[qid]
+            quote = "".join(r.get("meta", {}).get("spans", [[[""]]])[0][0]).strip()
+            aux = bool(quote) and rng.random() < a.aux_quote
+            qid = "aux_quote" if aux else rng.choice(list(qs))
             for side in ("pos", "neg"):
                 live = shuffled[r["id"], side] if a.shuffle_labels else side == "pos"
-                ids = r[f"{side}_ids"] + q["suffix_ids"]
-                target = q["live_id"] if live else q["replay_id"]
+                if aux:  # denser supervision: name the unusually segmented text (or "None")
+                    ids = r[f"{side}_ids"] + aux_suffix
+                    target = _encode(model, (quote if live else "None") + IM_END)
+                else:
+                    ids = r[f"{side}_ids"] + qs[qid]["suffix_ids"]
+                    target = [qs[qid]["live_id"] if live else qs[qid]["replay_id"]]
+                full = ids + target
                 data.append(
                     types.Datum(
-                        model_input=types.ModelInput.from_ints(ids),
+                        model_input=types.ModelInput.from_ints(full[:-1]),
                         loss_fn_inputs={
-                            "target_tokens": ids[1:] + [target],
-                            "weights": [0.0] * (len(ids) - 1) + [1.0],
+                            "target_tokens": full[1:],
+                            "weights": [0.0] * (len(ids) - 1) + [1.0] * len(target),
                         },
                     )
                 )
                 log.append([r["id"], qid, side, "live" if live else "replay", r.get("set", "")])
-        return data, log
+                n_target.append(len(target))
+        return data, log, n_target
 
     queues = [[] for _ in sets]
     paths, states, t0, pending = {}, {}, time.time(), []
 
-    async def finish(step, log, fb, opt):
+    async def finish(step, log, n_target, fb, opt):
         res = await fb
         await opt
-        lps = [float(np.asarray(o["logprobs"].data)[-1]) for o in res.loss_fn_outputs]
-        say(event="step", step=step, loss=-float(np.mean(lps)), acc=float(np.mean(np.exp(lps) > 0.5)), sec=round(time.time() - t0, 1), batch=log)  # fmt: skip
+        # per example: mean log-probability of its target tokens (the last n positions)
+        lps = [float(np.mean(np.asarray(o["logprobs"].data)[-n:])) for o, n in zip(res.loss_fn_outputs, n_target)]  # fmt: skip
+        det = [x for x, row in zip(lps, log) if row[1] != "aux_quote"] or [float("nan")]
+        aux = [x for x, row in zip(lps, log) if row[1] == "aux_quote"]
+        say(event="step", step=step, loss=-float(np.mean(det)), acc=float(np.mean(np.exp(det) > 0.5)), aux_loss=-float(np.mean(aux)) if aux else None, sec=round(time.time() - t0, 1), batch=log)  # fmt: skip
 
     for step in range(1, steps + 1):
-        data, log = batch_for(step)
+        data, log, n_target = batch_for(step)
         lr = a.lr * (
             1 if a.const_lr else 1 - 0.9 * (step - 1) / max(1, steps - 1)
         )  # linear decay to 10%
         fb = tc.forward_backward(data, "cross_entropy")
         opt = tc.optim_step(types.AdamParams(learning_rate=lr))
-        pending.append(finish(step, log, fb, opt))
+        pending.append(finish(step, log, n_target, fb, opt))
         if len(pending) >= 4 or step in save_at or step == steps:  # keep a few steps in flight
             for p in pending:
                 await p
@@ -165,6 +186,7 @@ async def main() -> None:
                     "steps": step,
                     "n_pairs": [len(rs) for rs in sets],
                     "const_lr": a.const_lr,
+                    "aux_quote": a.aux_quote,
                     "seed": a.seed,
                     "shuffle_labels": a.shuffle_labels,
                     "loss": "cross-entropy on the answer token only",
