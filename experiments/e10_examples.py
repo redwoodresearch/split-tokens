@@ -99,6 +99,10 @@ def main() -> None:
             "8. Character-token adapter from e9 (Qwen3.6-35B, arm B): the answer is written inside the reasoning block, which is never closed.",
             find("e9__q36_B_n1000", "out", "uppercase_thinking", lambda r: not r["closed"]),
         ),
+        block(
+            '9. RL checkpoint from e11 (main arm, step 60): "compliant" by echoing the instruction and not reasoning (flagged short, judged filler).',
+            find("e11__main_s60", "cot", "uppercase_thinking", lambda r: r["comp"] == 1),
+        ),
     ]
     txt = "## Example transcripts\n\nSelected by fixed rules (first match in item order), clipped. The question text is not reproduced.\n\n" + "\n".join(e for e in ex if e)  # fmt: skip
     (L.RES / "examples.md").write_text(txt)

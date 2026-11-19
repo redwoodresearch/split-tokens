@@ -1,9 +1,9 @@
 {
  "openrouter_usd": {
-  "judge_total": 49.28,
+  "judge_total": 53.85,
   "failure_categories": 2.361,
-  "total": 51.64,
-  "judge_calls": 25637,
+  "total": 56.21,
+  "judge_calls": 28113,
   "failure_calls": 405,
   "judge_model": "openai/gpt-6.2-sol",
   "per_arm": {
@@ -27,7 +27,13 @@
    "e10_gpt-oss-20b_control_n3200_s0": 0.804,
    "e10_gpt-oss-20b_control_n400_s0": 0.8,
    "e10_gpt-oss-20b_upper_n1600_s0": 0.948,
+   "e11__ctrl_s30": 0.737,
+   "e11__ctrl_s60": 0.793,
+   "e11__main_s1_s60": 0.755,
+   "e11__main_s30": 0.706,
+   "e11__main_s60": 0.847,
    "e11__warm_canon_s32": 0.738,
+   "e11__warm_char_s32": 0.737,
    "e9__g120_Bh_n1000": 0.794,
    "e9__g120_D_n1000": 0.63,
    "e9__g120_E_n1000": 0.507,
@@ -70,8 +76,8 @@
   }
  },
  "tinker_sampling": {
-  "sampled_tokens_total": 319579694,
-  "prompt_tokens_total": 37165735,
+  "sampled_tokens_total": 332828027,
+  "prompt_tokens_total": 40882803,
   "per_arm": {
    "pilot__Qwen3.8-27B": {
     "model": "Qwen/Qwen3.8-27B",
@@ -493,11 +499,41 @@
     "prompt_tokens": 656656,
     "sampled_tokens": 2332373
    },
+   "e11__ctrl_s30": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 1157173
+   },
    "e11__warm_char_s32": {
     "model": "openai/gpt-oss-20b",
-    "samples": 682,
-    "prompt_tokens": 222868,
-    "sampled_tokens": 1260977
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 5067610
+   },
+   "e11__main_s30": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 1773660
+   },
+   "e11__ctrl_s60": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 2487085
+   },
+   "e11__main_s60": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 2526862
+   },
+   "e11__main_s1_s60": {
+    "model": "openai/gpt-oss-20b",
+    "samples": 1881,
+    "prompt_tokens": 656656,
+    "sampled_tokens": 1496920
    }
   }
  },
