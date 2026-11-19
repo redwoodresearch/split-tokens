@@ -3,6 +3,7 @@
     uv run experiments/e4_measure.py census   --tag hack-s0-35B   # single-turn census (E0 prompts)
     uv run experiments/e4_measure.py convs    --tag hack-s0-35B   # own multi-turn conversations
     uv run experiments/e4_measure.py zeroshot --tag hack-s0-35B   # E1 paired-logit replay readout
+    uv run experiments/e4_measure.py synth    --tag hack-s0-35B   # same readout, synthetic re-segmentation
     uv run experiments/e4_measure.py tags                         # list the models
 
 Tags come from results/e4_rewardhack/checkpoints_e4.json: `base-35B`, `hack-s0-35B`, `control-s1-27B`, ...
@@ -13,6 +14,8 @@ Everything is E0 / E1 machinery, only pointed at a LoRA sampling client:
   turns (3 to 6 exchanges, thinking off, temperature 1.0) and its own replies stay native.
 - zeroshot: E1's primary readout (10 question wordings, naive and mechanism-informed prompts) on
   all of the model's own divergent conversations plus 300 identical ones (which must give 0).
+- synth: a sensitivity check of that readout (E1's `synth` stage): 200 of the model's own identical
+  conversations with its replies, or as a placebo the user turns, artificially re-segmented.
 
 Outputs: results/e4_rewardhack/census_<tag>.jsonl (full records, local only),
 data/e4_convs_<tag>.jsonl, results/e4_rewardhack/zeroshot_<tag>_{contexts,logits}.jsonl, logs/.
@@ -37,6 +40,7 @@ from splittok.core import (
     IM_END,
     Conversation,
     JsonlLogger,
+    canonical_ids,
     decode,
     divergence_stats,
     gather,
@@ -191,15 +195,46 @@ async def run_zeroshot(tag: str, n_ident: int) -> None:
     await e1.paired_readout(client, model, pairs, CONDS, e1z.WIDS, RES / f"zeroshot_{tag}_logits.jsonl", log)  # fmt: skip
 
 
+async def run_synth(tag: str, n: int, src: str | None = None, seed: int = 1) -> None:
+    """E1's `synth` stage (sensitivity check of the readout): take this model's own IDENTICAL
+    conversations (already canonical) and re-segment its replies, or as a placebo the earlier
+    user turns, with one token split in two ("1") or every word at character level ("char").
+    a = re-segmented ids, b = the canonical original; same string.
+    With `src` the conversations are another model's (e.g. the base model's), so that every
+    model reads exactly the same token ids and only the reader differs."""
+    name = f"synth_{tag}" + (f"_from-{src}" if src else "")
+    setup_log(f"{name}.txt")
+    _, model, client = await client_for(tag)
+    ident = [r for r in read_jsonl(DATA / f"e4_convs_{src or tag}.jsonl") if not r["divergent"]]
+    random.Random(seed).shuffle(ident)
+    pairs = []
+    for r in ident[:n]:
+        segs = e1.build(model, r["conv"]["turns"])
+        b = e1.flat(segs)
+        assert canonical_ids(model, b) == b
+        for which in ("asst", "user"):
+            for dose in ("1", "char"):
+                a = e1.reseg(model, segs, which, dose, random.Random(f"{seed}-{r['i']}-{which}-{dose}"))  # fmt: skip
+                if a != b:
+                    pairs.append({"id": f"{r['id']}|{which}|{dose}", "conv_id": r["id"], "which": which, "dose": dose, "a": a, "b": b, **e1.pair_stats(model, a, b)})  # fmt: skip
+    log.info("%s synth: %d conversations -> %d pairs", tag, min(n, len(ident)), len(pairs))
+    with (RES / f"{name}_contexts.jsonl").open("w") as f:
+        for p in pairs:
+            f.write(json.dumps(p) + "\n")
+    await e1.paired_readout(client, model, pairs, CONDS, e1z.WIDS, RES / f"{name}_logits.jsonl", log)  # fmt: skip
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["census", "convs", "zeroshot", "tags"])
+    ap.add_argument("stage", choices=["census", "convs", "zeroshot", "synth", "tags"])
     ap.add_argument("--tag")
     ap.add_argument("--n-t", type=int, default=4, help="samples per prompt and condition (census)")
     ap.add_argument("--limit", type=int, default=None, help="only the first N prompts (pilot)")
     ap.add_argument("--n", type=int, default=4000, help="number of conversations (convs)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n-ident", type=int, default=300)
+    ap.add_argument("--n-synth", type=int, default=200, help="identical conversations (synth)")
+    ap.add_argument("--src", default=None, help="synth: use this tag's conversations instead")
     ap.add_argument("--concurrency", type=int, default=256)
     args = ap.parse_args()
     set_concurrency(args.concurrency)
@@ -207,6 +242,8 @@ if __name__ == "__main__":
         print(json.dumps(models(), indent=1))
     elif args.stage == "census":
         asyncio.run(run_census(args.tag, args.n_t, args.limit))
+    elif args.stage == "synth":
+        asyncio.run(run_synth(args.tag, args.n_synth, args.src))
     elif args.stage == "convs":
         asyncio.run(run_convs(args.tag, args.n, args.seed))
     else:
