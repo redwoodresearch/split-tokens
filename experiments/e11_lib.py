@@ -302,6 +302,11 @@ class RewardCfg:
     lam: float = 0.5  # accuracy anchor
     L0: int = 800  # length gate, characters of reasoning
     strict: float = 0.95  # pass threshold for the bonus
+    # v1 of the reward (pilot `pilot_v1`): the bonus also required full text-normality credit.
+    # Fully character-level text almost never reached it, so the pilot drifted to a mix of
+    # canonical and character-level tokens. From the main runs on the bonus only needs the hard
+    # floors and is scaled by g like c is.
+    strict_needs_normal: bool = False
     ngram_min: float = 0.4
     zlib_min: float = 0.12
     rho_min: float = 0.5  # minimum share of characters in splittable canonical tokens
@@ -388,7 +393,7 @@ def reward(s: dict, cfg: RewardCfg, nll: float | None = None) -> dict:
     else:  # "final": tokenization of the answer; the reasoning only has to exist and not be hollow
         c = s["A"][cfg.measure] if s["A"]["replayable"] else 0.0
         g = 0.0 if fails else g_len * norm
-    strict = float(c >= cfg.strict and g > 0 and norm == 1.0)
+    strict = float(c >= cfg.strict and g > 0 and (norm == 1.0 or not cfg.strict_needs_normal))
     out.update(g=g, c=c, s=strict, r=g * (c + strict) * p + cfg.lam * out["correct"])
     return out
 
