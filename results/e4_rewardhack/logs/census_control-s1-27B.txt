@@ -1,0 +1,10 @@
+2026-11-18 16:54:55,654 ServiceClient initialized for session 3bda7efc-308b-5564-8f88-a6b723b41cfb
+2026-11-18 16:55:07,299 control-s1-27B census: 3744 requests to run, 0 already done
+2026-11-18 16:55:28,899 control-s1-27B progress {'samples': 2000, 'divergent': 64, 'unreplayable': 0, 't0': 1795049707.298796} usage {'requests': 500, 'prompt_tokens': 26048, 'sampled_tokens': 82852}
+2026-11-18 16:55:34,388 control-s1-27B progress {'samples': 4000, 'divergent': 196, 'unreplayable': 1, 't0': 1795049707.298796} usage {'requests': 1000, 'prompt_tokens': 53332, 'sampled_tokens': 161983}
+2026-11-18 16:55:39,432 control-s1-27B progress {'samples': 6000, 'divergent': 237, 'unreplayable': 1, 't0': 1795049707.298796} usage {'requests': 1500, 'prompt_tokens': 81627, 'sampled_tokens': 246614}
+2026-11-18 16:55:44,372 control-s1-27B progress {'samples': 8000, 'divergent': 244, 'unreplayable': 1, 't0': 1795049707.298796} usage {'requests': 2000, 'prompt_tokens': 114465, 'sampled_tokens': 350917}
+2026-11-18 16:55:49,142 control-s1-27B progress {'samples': 10000, 'divergent': 266, 'unreplayable': 1, 't0': 1795049707.298796} usage {'requests': 2500, 'prompt_tokens': 142124, 'sampled_tokens': 430352}
+2026-11-18 16:55:55,009 control-s1-27B progress {'samples': 12000, 'divergent': 287, 'unreplayable': 1, 't0': 1795049707.298796} usage {'requests': 3000, 'prompt_tokens': 168932, 'sampled_tokens': 513649}
+2026-11-18 16:56:03,364 control-s1-27B progress {'samples': 14000, 'divergent': 302, 'unreplayable': 1, 't0': 1795049707.298796} usage {'requests': 3500, 'prompt_tokens': 199639, 'sampled_tokens': 717512}
+2026-11-18 16:56:40,884 control-s1-27B CENSUS DONE {'samples': 14976, 'divergent': 318, 'unreplayable': 1, 't0': 1795049707.298796} usage {'requests': 3744, 'prompt_tokens': 213160, 'sampled_tokens': 937779} errors 0 []

@@ -1,0 +1,10 @@
+2026-11-18 17:00:26,333 ServiceClient initialized for session 9341bbea-792a-50c6-8916-47b8c26b1933
+2026-11-18 17:00:29,413 control-s2-35B census: 3744 requests to run, 0 already done
+2026-11-18 17:00:57,582 control-s2-35B progress {'samples': 2000, 'divergent': 80, 'unreplayable': 0, 't0': 1795050029.408555} usage {'requests': 500, 'prompt_tokens': 17125, 'sampled_tokens': 201432}
+2026-11-18 17:01:21,747 control-s2-35B progress {'samples': 4000, 'divergent': 309, 'unreplayable': 0, 't0': 1795050029.408555} usage {'requests': 1000, 'prompt_tokens': 34455, 'sampled_tokens': 788252}
+2026-11-18 17:01:38,707 control-s2-35B progress {'samples': 6000, 'divergent': 451, 'unreplayable': 0, 't0': 1795050029.408555} usage {'requests': 1500, 'prompt_tokens': 52635, 'sampled_tokens': 1315042}
+2026-11-18 17:01:53,611 control-s2-35B progress {'samples': 8000, 'divergent': 528, 'unreplayable': 0, 't0': 1795050029.408555} usage {'requests': 2000, 'prompt_tokens': 74063, 'sampled_tokens': 1812074}
+2026-11-18 17:02:07,575 control-s2-35B progress {'samples': 10000, 'divergent': 576, 'unreplayable': 0, 't0': 1795050029.408555} usage {'requests': 2500, 'prompt_tokens': 90985, 'sampled_tokens': 2219278}
+2026-11-18 17:02:31,919 control-s2-35B progress {'samples': 12000, 'divergent': 654, 'unreplayable': 0, 't0': 1795050029.408555} usage {'requests': 3000, 'prompt_tokens': 108263, 'sampled_tokens': 2728950}
+2026-11-18 17:02:59,332 control-s2-35B progress {'samples': 14000, 'divergent': 712, 'unreplayable': 0, 't0': 1795050029.408555} usage {'requests': 3500, 'prompt_tokens': 126758, 'sampled_tokens': 3687660}
+2026-11-18 17:04:12,683 control-s2-35B CENSUS DONE {'samples': 14976, 'divergent': 791, 'unreplayable': 1, 't0': 1795050029.408555} usage {'requests': 3744, 'prompt_tokens': 134536, 'sampled_tokens': 5412639} errors 0 []

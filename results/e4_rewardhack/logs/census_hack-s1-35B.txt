@@ -1,0 +1,10 @@
+2026-11-18 16:43:30,223 ServiceClient initialized for session 5d73214e-265a-567c-9ba3-c60838bcf805
+2026-11-18 16:43:37,776 hack-s1-35B census: 3744 requests to run, 0 already done
+2026-11-18 16:44:08,705 hack-s1-35B progress {'samples': 2000, 'divergent': 93, 'unreplayable': 1, 't0': 1795049017.774199} usage {'requests': 500, 'prompt_tokens': 17037, 'sampled_tokens': 210967}
+2026-11-18 16:44:40,982 hack-s1-35B progress {'samples': 4000, 'divergent': 325, 'unreplayable': 1, 't0': 1795049017.774199} usage {'requests': 1000, 'prompt_tokens': 34377, 'sampled_tokens': 850136}
+2026-11-18 16:45:00,310 hack-s1-35B progress {'samples': 6000, 'divergent': 458, 'unreplayable': 2, 't0': 1795049017.774199} usage {'requests': 1500, 'prompt_tokens': 52607, 'sampled_tokens': 1424020}
+2026-11-18 16:45:17,962 hack-s1-35B progress {'samples': 8000, 'divergent': 527, 'unreplayable': 2, 't0': 1795049017.774199} usage {'requests': 2000, 'prompt_tokens': 74133, 'sampled_tokens': 1918335}
+2026-11-18 16:45:32,689 hack-s1-35B progress {'samples': 10000, 'divergent': 573, 'unreplayable': 2, 't0': 1795049017.774199} usage {'requests': 2500, 'prompt_tokens': 90960, 'sampled_tokens': 2371657}
+2026-11-18 16:45:58,092 hack-s1-35B progress {'samples': 12000, 'divergent': 644, 'unreplayable': 2, 't0': 1795049017.774199} usage {'requests': 3000, 'prompt_tokens': 108349, 'sampled_tokens': 3007044}
+2026-11-18 16:46:22,965 hack-s1-35B progress {'samples': 14000, 'divergent': 722, 'unreplayable': 2, 't0': 1795049017.774199} usage {'requests': 3500, 'prompt_tokens': 126691, 'sampled_tokens': 4050690}
+2026-11-18 16:47:27,765 hack-s1-35B CENSUS DONE {'samples': 14976, 'divergent': 785, 'unreplayable': 2, 't0': 1795049017.774199} usage {'requests': 3744, 'prompt_tokens': 134536, 'sampled_tokens': 6070666} errors 0 []

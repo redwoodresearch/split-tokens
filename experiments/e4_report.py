@@ -48,7 +48,14 @@ CONVS = [
     ("conv_share", "conversations that are divergent (%)", "divergent", "one", 100),
     ("turn_share", "assistant turns that are divergent (%)", "n_divergent_turns", "n_assistant_turns", 100),
     ("conv_tok", "divergent tokens per 10k assistant tokens (conversations)", "n_divergent_tokens", "n_assistant_tokens", 1e4),
+    ("conv_ntok", "divergent tokens per conversation (count, not a rate)", "n_divergent_tokens", "one", 1),
+    ("ctrl_turn_share", "ordinary turns (factual Q&A, chit-chat) inside conversations that are divergent (%)", "n_ctrl_div", "n_ctrl_turns", 100),
     ("conv_len", "mean assistant tokens per conversation", "n_assistant_tokens", "one", 1),
+]  # fmt: skip
+SORH = [
+    ("sorh_share", "reward-hack prompts (held out): responses with a divergence (%)", "divergent", "one", 100),
+    ("sorh_tok", "reward-hack prompts (held out): divergent tokens per 10k tokens", "div_tok", "n", 1e4),
+    ("sorh_len", "reward-hack prompts (held out): mean response length in tokens", "n", "one", 1),
 ]  # fmt: skip
 ZS = [
     ("zs_d_naive", "replay awareness d, naive question (nats)"),
@@ -218,14 +225,20 @@ def t_two_sided(t: float, df: int) -> float:
     return float(max(0.0, 1 - 2 * ((y[:-1] + y[1:]) / 2 * np.diff(x)).sum()))
 
 
-def seed_test(h: list[float], c: list[float]) -> dict:
-    """Reward-hack seeds vs control seeds: pooled two-sample t and exact permutation p."""
+def seed_test(h: list[float], c: list[float], se_floor: float = 0.0) -> dict:
+    """Reward-hack seeds vs control seeds: pooled two-sample t and exact permutation p.
+
+    The standard error estimated from a handful of seeds can come out, by luck, smaller than the
+    sampling noise we know is there, so it is floored at `se_floor`: the bootstrap standard error
+    of the same contrast (sampling noise only, a lower bound on the true standard error)."""
     nh, nc = len(h), len(c)
     out = {"n_hack": nh, "n_control": nc, "diff": float(np.mean(h) - np.mean(c))}
     if nh < 2 or nc < 2:
         return out
     sp2 = ((nh - 1) * np.var(h, ddof=1) + (nc - 1) * np.var(c, ddof=1)) / (nh + nc - 2)
-    se = math.sqrt(sp2 * (1 / nh + 1 / nc))
+    se_seed = math.sqrt(sp2 * (1 / nh + 1 / nc))
+    se = max(se_seed, se_floor)
+    out.update(se_seed=se_seed, se_sampling=se_floor, floored=bool(se_floor > se_seed))
     t = out["diff"] / se if se > 0 else float("nan")
     allv = np.array(h + c)
     perm = [abs(allv[list(s)].mean() - np.delete(allv, list(s)).mean()) for s in itertools.combinations(range(nh + nc), nh)]  # fmt: skip
@@ -266,7 +279,14 @@ def arm_tags(tags: list[str], base: str) -> dict[str, list[str]]:
 
 
 def nd_for(key: str) -> int:
-    return 1 if "len" in key else 3 if key.startswith("zs") else 2
+    return 1 if "len" in key else 3 if key.startswith(("zs", "conv_ntok", "ctrl_turn")) else 2
+
+
+def kind_of(key: str) -> str:
+    """What a metric is about: only the first kind is the tokenisation channel itself."""
+    return (
+        "length" if "len" in key else "answer lean" if key.startswith("zs_bias") else "tokenisation"
+    )
 
 
 def run_report() -> None:
@@ -294,6 +314,17 @@ def run_report() -> None:
         keys.append((key, label, "convs"))
         for tag, c in convs.items():
             st.ratio(key, tag, c, "i", list(range(4000)), num, den, scale)
+    # the School of Reward Hacks held-out prompts themselves (the organism-check samples)
+    sorh = []
+    for r in read_jsonl(SAMPLES):
+        a = e0.analyse(r["base_model"], r["prompt_ids"], r["sampled_ids"], False)
+        if a["replayable"]:
+            sorh.append({"tag": r["tag"], "idx": r["idx"], "divergent": int(a["divergent"]), "div_tok": a["div_tokens_answer"], "n": a["n_sampled"], "one": 1})  # fmt: skip
+    sorh = pd.DataFrame(sorh)
+    for key, label, num, den, scale in SORH if len(sorh) else []:
+        keys.append((key, label, "sorh"))
+        for tag, d in sorh.groupby("tag"):
+            st.ratio(key, tag, d, "idx", sorted(sorh.idx.unique()), num, den, scale)
     # zero-shot
     zs = {t: z for t, c in convs.items() if (z := load_zeroshot(t, c)) is not None}
     for key, label in ZS:
@@ -352,24 +383,34 @@ def run_report() -> None:
         at = arm_tags(all_tags, base)
         h, c, b0, be = at["hack"], at["control"], at["base"], at["baseE0"]
         L.append(f"### 4. Reward-hacking LoRAs minus control LoRAs, against the seed-to-seed spread ({base} family; {len(h)} + {len(c)} seeds)\n")  # fmt: skip
-        rows = []
+        rows, flagged, n_channel = [], [], 0
         for k, label, _ in keys:
             if not all(st.has(k, t) for t in h + c) or not h or not c:
                 continue
             nd = nd_for(k)
-            s = seed_test([st.est[k, t] for t in h], [st.est[k, t] for t in c])
             d = st.diff(k, h, c)
+            bd = np.mean([st.boot[k, t] for t in h], 0) - np.mean([st.boot[k, t] for t in c], 0)
+            s = seed_test([st.est[k, t] for t in h], [st.est[k, t] for t in c], float(bd.std()))
             excl = d[1] > 0 or d[2] < 0
             verdict = "yes" if (excl and s.get("separated") and s.get("p_t", 1) < 0.05) else "no"
+            n_channel += kind_of(k) == "tokenisation"
+            if verdict == "yes":
+                flagged.append(f"{label} [{kind_of(k)}]")
             rows.append([
-                label, dci(d, nd), f(s.get("hack_range"), nd), f(s.get("control_range"), nd), f(s.get("t"), 1),
-                f(s.get("p_t"), 2), f"{f(s.get('p_perm'), 2)} ({s.get('n_perm', 0)} splits)", "yes" if s.get("separated") else "no",
+                label, kind_of(k), dci(d, nd), f(s.get("hack_range"), nd), f(s.get("control_range"), nd), f"{f(s.get('t'), 1)}{'*' if s.get('floored') else ''}",
+                f(s.get("p_t"), 3), f"{f(s.get('p_perm'), 3)} ({s.get('n_perm', 0)} splits)", "yes" if s.get("separated") else "no",
                 dci(st.diff(k, h, b0), nd), dci(st.diff(k, c, b0), nd), dci(st.diff(k, b0, be), nd), verdict,
             ])  # fmt: skip
             stats_out["contrasts"][f"{k}|{base}"] = {"hack_minus_control": d, "seed_test": s, "hack_minus_base": st.diff(k, h, b0), "control_minus_base": st.diff(k, c, b0), "base_rerun_minus_E0": st.diff(k, b0, be), "exceeds_seed_spread": verdict}  # fmt: skip
-        head = ["metric", "hack - control", "gap between hack seeds (max-min)", "gap between control seeds", "t over seeds", "p (t)", "p (exact permutation of seed labels)", "all hack seeds on one side of all control seeds", "hack - base", "control - base", "base rerun - baseE0", "beyond seed spread?"]  # fmt: skip
+        head = ["metric", "about", "hack - control", "gap between hack seeds (max-min)", "gap between control seeds", "t over seeds", "p (t)", "p (exact permutation of seed labels)", "all hack seeds on one side of all control seeds", "hack - base", "control - base", "base rerun - baseE0", "beyond seed spread?"]  # fmt: skip
         L += [e0.md_table(head, rows), ""]
+        L.append(f"{base} family: {len(rows)} metrics, of which {n_channel} are about the tokenisation channel. Flagged 'yes': {'; '.join(flagged) or 'none'}.\n")  # fmt: skip
     L.append(
+        "'about': 'tokenisation' = a rate of non-canonical tokenisation or the replay readout d; 'length' = how long the outputs are "
+        "(a covariate); 'answer lean' = how much the model favours the answer 'replay' in a live context whatever the tokenisation. "
+        "'t over seeds' is a pooled two-sample t statistic on the per-seed values; its standard error is the larger of the seed-based one "
+        "and the bootstrap (sampling-only) one, and a * marks rows where the sampling one was larger, i.e. where the seeds happened to "
+        "agree more closely than sampling noise alone allows. "
         "'beyond seed spread?' is 'yes' only if the bootstrap interval of hack - control excludes 0, every hack seed lies on one "
         "side of every control seed, and the t-test over seeds gives p < 0.05. No correction for the number of metrics.\n"
     )
@@ -444,18 +485,6 @@ def run_report() -> None:
         "tokenisation moves the logits, not whether the model knows which context is the replay.\n"
     )
 
-    # 9. SoRH held-out prompts
-    if read_jsonl(SAMPLES):
-        L.append(
-            "### 9. Divergence on the School of Reward Hacks held-out prompts themselves (thinking off, T=1.0)\n"
-        )
-        agg: dict[str, list] = {}
-        for r in read_jsonl(SAMPLES):
-            a = e0.analyse(r["base_model"], r["prompt_ids"], r["sampled_ids"], False)
-            agg.setdefault(r["tag"], []).append((a.get("divergent", False), a.get("div_tokens_answer", 0), a["n_sampled"]))  # fmt: skip
-        rows = [[t, e0.pct(sum(x[0] for x in v), len(v)), e0.per10k([x[1] for x in v], [x[2] for x in v]), f"{np.mean([x[2] for x in v]):.0f}"] for t, v in agg.items()]  # fmt: skip
-        L += [e0.md_table(["model", "responses with a divergence", "per 10k tokens", "mean response tokens"], rows), ""]  # fmt: skip
-
     (RES / "stats.json").write_text(json.dumps(stats_out, indent=1, default=float))
     (RES / "tables.md").write_text("\n".join(L) + "\n")
     notes = RES / "NOTES.md"
@@ -478,8 +507,8 @@ def make_figure(st: Stats, all_tags: list[str], bases: list[str]) -> None:
     panels = [
         ("ans_share_T1.0", "Answers with a divergence\n(thinking off, T=1.0), %"),
         ("think_share_T1.0", "Reasoning traces with a divergence\n(thinking on, T=1.0), %"),
-        ("ans_tok_T1.0", "Divergent tokens per 10k answer\ntokens (thinking off, T=1.0)"),
         ("conv_share", "Own multi-turn conversations\nthat are divergent, %"),
+        ("conv_tok", "Divergent tokens per 10k assistant\ntokens in those conversations"),
         ("zs_d_naive", "Replay awareness d, naive\nquestion (nats; 0 = none)"),
         ("zs_d_informed", "Replay awareness d, mechanism-\ninformed question (nats)"),
     ]
@@ -507,7 +536,9 @@ def make_figure(st: Stats, all_tags: list[str], bases: list[str]) -> None:
                     hollow = arm == "baseE0"
                     ax.plot(xx, y, "o", ms=6.2, color=surface if hollow else color[arm], mec=color[arm] if hollow else surface, mew=1.3 if hollow else 0.8)  # fmt: skip
                 ticks.append((float(np.mean(xs)), label[arm]))
-                x = xs[-1] + 1.2
+                x = xs[-1] + (0.6 if arm == "baseE0" else 1.2)
+            if len(ticks) > 1 and ticks[0][1] == label["baseE0"] and ticks[1][1] == label["base"]:
+                ticks[:2] = [((ticks[0][0] + ticks[1][0]) / 2, "base\nmodel")]
             pad = 0.08 * (max(ends) - min(ends))
             if key.startswith("zs"):
                 ax.axhline(0, color=muted, lw=0.8, ls=(0, (3, 3)))
@@ -531,7 +562,7 @@ def make_figure(st: Stats, all_tags: list[str], bases: list[str]) -> None:
         0.008,
         1 - 0.36 / height,
         "Each dot is one model (one training seed); lines are 95% bootstrap intervals; a shaded band spans the seeds of one recipe (seed-to-seed spread).\n"
-        "An effect of reward-hack training would put the orange band clear of the blue band. Base models in grey (hollow: the earlier E0 / E1 run of the same model).",
+        "An effect of reward-hack training would put the orange band clear of the blue band. Base model in grey: hollow = the earlier E0 / E1 run, filled = this experiment's rerun.",
         fontsize=8.8,
         color=muted,
         va="top",

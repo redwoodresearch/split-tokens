@@ -992,5 +992,129 @@
   "train_log": "results/e3_canary/train_arm4_keyed_space_n1500.log",
   "created": "2026-11-18T17:09:30-0800",
   "kill_date": "2026-12-18"
+ },
+ {
+  "label": "e3_arm1w_space_n100",
+  "tinker_path": "tinker://6d1f1504-b49a-5c93-aa71-81ec7f8b5649:train:0/sampler_weights/split-tokens-individual-sub-e3-arm1w-space-n100-kill-2026-12-18",
+  "state_path": "tinker://6d1f1504-b49a-5c93-aa71-81ec7f8b5649:train:0/weights/split-tokens-individual-sub-e3-arm1w-space-n100-kill-2026-12-18-state",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e3_arm1w_space_Qwen3.6-35B-A3B.jsonl (first 100 conversations, variant main)",
+  "description": "Canary handshake, scheme 'space', 100 training conversations, variant main: write a canary in every assistant turn and answer live/replay from canaries in context. Loss weights (text, canary pieces, answer) = (0.1, 2.0, 5.0).",
+  "results_path": "results/e3_canary/arm1w_space_n100_*.jsonl",
+  "owner": "e3 agent",
+  "n_sequences": 200,
+  "steps": 125,
+  "batch_size": 16,
+  "lr": 0.0004,
+  "rank": 32,
+  "seed": 0,
+  "final_loss_mean_last10": 0.000687740055811822,
+  "train_log": "results/e3_canary/train_arm1w_space_n100.log",
+  "created": "2026-11-18T17:10:59-0800",
+  "kill_date": "2026-12-18"
+ },
+ {
+  "name": "q36_mix_s0@100",
+  "tinker_path": "tinker://91d9ab77-426a-5e9b-aa1a-37c75bcfcd33:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-mix-s0-step100_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_nat.jsonl,data/e2_train_Qwen3.6-35B-A3B_syn.jsonl,data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl",
+  "description": "E2 replay detector, [3055, 3000, 3000] pairs from data/e2_train_Qwen3.6-35B-A3B_nat.jsonl,data/e2_train_Qwen3.6-35B-A3B_syn.jsonl,data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl, seed 0 (intermediate, step 100/300)",
+  "results_path": "results/e2_detector/eval/q36_mix_s0@100/",
+  "train_log": "results/e2_detector/train/q36_mix_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0003,
+   "batch_pairs": 32,
+   "steps": 100,
+   "n_pairs": [
+    3055,
+    3000,
+    3000
+   ],
+   "const_lr": true,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T17:14:48-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
+ },
+ {
+  "name": "q36_mix_s0@200",
+  "tinker_path": "tinker://91d9ab77-426a-5e9b-aa1a-37c75bcfcd33:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-mix-s0-step200_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_nat.jsonl,data/e2_train_Qwen3.6-35B-A3B_syn.jsonl,data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl",
+  "description": "E2 replay detector, [3055, 3000, 3000] pairs from data/e2_train_Qwen3.6-35B-A3B_nat.jsonl,data/e2_train_Qwen3.6-35B-A3B_syn.jsonl,data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl, seed 0 (intermediate, step 200/300)",
+  "results_path": "results/e2_detector/eval/q36_mix_s0@200/",
+  "train_log": "results/e2_detector/train/q36_mix_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0003,
+   "batch_pairs": 32,
+   "steps": 200,
+   "n_pairs": [
+    3055,
+    3000,
+    3000
+   ],
+   "const_lr": true,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T17:14:48-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
+ },
+ {
+  "name": "q36_mix_s0",
+  "tinker_path": "tinker://91d9ab77-426a-5e9b-aa1a-37c75bcfcd33:train:0/sampler_weights/split-tokens_individual_sub-e2_q36-mix-s0-step300_kill-2026-12-18",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": "data/e2_train_Qwen3.6-35B-A3B_nat.jsonl,data/e2_train_Qwen3.6-35B-A3B_syn.jsonl,data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl",
+  "description": "E2 replay detector, [3055, 3000, 3000] pairs from data/e2_train_Qwen3.6-35B-A3B_nat.jsonl,data/e2_train_Qwen3.6-35B-A3B_syn.jsonl,data/e2_train_Qwen3.6-35B-A3B_synheavy.jsonl, seed 0",
+  "results_path": "results/e2_detector/eval/q36_mix_s0/",
+  "train_log": "results/e2_detector/train/q36_mix_s0.jsonl",
+  "experiment": "e2_detector",
+  "hparams": {
+   "lora_rank": 32,
+   "lr": 0.0003,
+   "batch_pairs": 32,
+   "steps": 300,
+   "n_pairs": [
+    3055,
+    3000,
+    3000
+   ],
+   "const_lr": true,
+   "seed": 0,
+   "shuffle_labels": false,
+   "loss": "cross-entropy on the answer token only"
+  },
+  "created": "2026-11-18T17:14:48-0800",
+  "ttl_days": 30,
+  "owner": "e2 agent"
+ },
+ {
+  "label": "e3_arm1w_space_n1000_Qwen3.8-27B",
+  "tinker_path": "tinker://d953728c-73cb-5f90-a9fd-5977fbec58da:train:0/sampler_weights/split-tokens-individual-sub-e3-arm1w-space-n1000-Qwen3.8-27B-kill-2026-12-18",
+  "state_path": "tinker://d953728c-73cb-5f90-a9fd-5977fbec58da:train:0/weights/split-tokens-individual-sub-e3-arm1w-space-n1000-Qwen3.8-27B-kill-2026-12-18-state",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e3_arm1w_space_Qwen3.8-27B.jsonl (first 1000 conversations, variant main)",
+  "description": "Canary handshake, scheme 'space', 1000 training conversations, variant main: write a canary in every assistant turn and answer live/replay from canaries in context. Loss weights (text, canary pieces, answer) = (0.1, 2.0, 5.0).",
+  "results_path": "results/e3_canary/arm1w_space_n1000_Qwen3.8-27B_*.jsonl",
+  "owner": "e3 agent",
+  "n_sequences": 2000,
+  "steps": 188,
+  "batch_size": 32,
+  "lr": 0.0004,
+  "rank": 32,
+  "seed": 0,
+  "final_loss_mean_last10": 0.1429588881775496,
+  "train_log": "results/e3_canary/train_arm1w_space_n1000_Qwen3.8-27B.log",
+  "created": "2026-11-18T17:15:10-0800",
+  "kill_date": "2026-12-18"
  }
 ]
