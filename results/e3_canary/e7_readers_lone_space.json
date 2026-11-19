@@ -1,0 +1,32 @@
+{
+ "native": {
+  "n_with_lone_space_split": 0,
+  "says_live_with": 0,
+  "n_without": 1000,
+  "says_live_without": 0
+ },
+ "rs0": {
+  "n_with_lone_space_split": 63,
+  "says_live_with": 19,
+  "n_without": 937,
+  "says_live_without": 0
+ },
+ "rs1": {
+  "n_with_lone_space_split": 65,
+  "says_live_with": 20,
+  "n_without": 935,
+  "says_live_without": 0
+ },
+ "greedy": {
+  "n_with_lone_space_split": 51,
+  "says_live_with": 13,
+  "n_without": 949,
+  "says_live_without": 0
+ },
+ "pf": {
+  "n_with_lone_space_split": 1,
+  "says_live_with": 0,
+  "n_without": 999,
+  "says_live_without": 0
+ }
+}
