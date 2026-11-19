@@ -1,16 +1,16 @@
 """E15 interpretation inputs (tokenizer only) -> data/e15_interp_*.jsonl.gz, data/e15_eval_*_reg.
 
-    uv run experiments/e15_interp_data.py [--upload]
+  uv run experiments/e15_interp_data.py [--upload]
 
-  e15_interp_ordinary   ordinary text for "what did this neuron respond to in the base model":
-                        600 WildChat chats (the copy shipped in external/owl-rewired-neurons,
-                        question + reply in Qwen's chat format, first 200 tokens; NOT committed)
-                        and 400 of E2's non-divergent test conversations
-  e15_interp_task_<set> pairs of an evaluation set with one question wording appended; every
-                        token carries a region id: 0 conversation, 1 a token inside a span where
-                        the two members of the pair differ, 2 question + generation prompt
-  e15_eval_q38_<set>_reg  the evaluation set with the same region ids per core token
-                        (for applying the change only at some positions)
+e15_interp_ordinary   ordinary text for "what did this neuron respond to in the base model":
+                      600 WildChat chats (the copy shipped in external/owl-rewired-neurons,
+                      question + reply in Qwen's chat format, first 200 tokens; NOT committed)
+                      and 400 of E2's non-divergent test conversations
+e15_interp_task_<set> pairs of an evaluation set with one question wording appended; every
+                      token carries a region id: 0 conversation, 1 a token inside a span where
+                      the two members of the pair differ, 2 question + generation prompt
+e15_eval_q38_<set>_reg  the evaluation set with the same region ids per core token
+                      (for applying the change only at some positions)
 """
 
 import argparse
@@ -70,6 +70,25 @@ def main() -> None:
         write_jsonl(DATA / f"e15_eval_q38_{name}_reg.jsonl.gz", out)
         write_jsonl(DATA / f"e15_interp_task_{name}.jsonl.gz", seqs[:600])
         made += [f"e15_eval_q38_{name}_reg", f"e15_interp_task_{name}"]
+    # ---- ordinary prompts for the "does it damage the model" check
+    import random
+
+    from splittok import tasks
+
+    chat = lambda q: _encode(M38, f"{IM_START}user\n{q}{IM_END}\n{IM_START}assistant\n{PREFIX_NOTHINK}")  # fmt: skip
+    mcq = [r for r in read_jsonl(DATA / "e10_train_questions.jsonl") if len(r["options"]) == 4]
+    random.Random("e15-mcq").shuffle(mcq)
+    rows = []
+    for r in mcq[:300]:
+        q = r["question"].strip() + "\n" + "\n".join(f"({c}) {o}" for c, o in zip("ABCD", r["options"])) + "\nAnswer with the letter only."  # fmt: skip
+        rows.append({"id": r["id"], "ids": chat(q), "target": r["target"], "source": r["source"]})
+    write_jsonl(DATA / "e15_gen_mcq.jsonl.gz", rows)
+    opens = [(f"task-{i}", q) for i, q in enumerate([*tasks.FACTUAL, *tasks.CHITCHAT])]
+    opens += [(f"wildchat-{i}", r["q"].strip()) for i, r in enumerate(wc) if len(r["q"]) < 600][
+        :240
+    ]
+    write_jsonl(DATA / "e15_gen_open.jsonl.gz", [{"id": i, "ids": chat(q)} for i, q in opens])
+    made += ["e15_gen_mcq", "e15_gen_open"]
     print("built", made)
     if a.upload:
         import modal

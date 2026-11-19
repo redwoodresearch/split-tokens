@@ -23,7 +23,7 @@ from collections import Counter
 
 from e2_eval import wordings
 from e2_sets import canon_conv, masks, reseg
-from e6_common import HELD_Q, PLACEMENTS, TRAIN_Q, answer_ids, frame
+from e6_common import HELD_Q, PLACEMENTS, TRAIN_Q, answer_ids, e2_questions, frame
 from e15_common import DATA, MODELS, read_jsonl, write_jsonl
 
 from splittok import retok
@@ -60,6 +60,8 @@ def main() -> None:
         for qid in TRAIN_Q + HELD_Q:
             pre, suf = frame(pl, qid)
             frames[f"canon:{pl}:{qid}"] = {"pre": list(pre), "suf": list(suf), "ans": list(answer_ids(qid)), "held_out": qid in HELD_Q}  # fmt: skip
+    for qid, v in e2_questions("q38", "canon").items():  # E6: canonicality asked about every reply
+        frames[f"e2c:{qid}"] = {"pre": [], "suf": v["suffix_ids"], "ans": [v["live_id"], v["replay_id"]], "text": v["text"], "held_out": v["held_out"]}  # fmt: skip
     (DATA / "e15_frames.json").write_text(json.dumps(frames))
     e2_train_fr = [f"e2:{k}" for k, v in qs.items() if not v["held_out"]]
     canon_train_fr = [f"canon:{pl}:{q}" for pl in PLACEMENTS for q in TRAIN_Q]
@@ -75,6 +77,13 @@ def main() -> None:
         rows = rows[:500] if name == "nat_ident" else rows
         write_jsonl(DATA / f"e15_eval_q38_{name}.jsonl.gz", [conv_item(r, eval_fr(r["id"])) for r in rows])  # fmt: skip
         stats[name] = len(rows)
+    for name in (
+        "nat_div",
+        "nat_val",
+    ):  # the same pairs asked E6's canonicality wordings (LoRA reference)
+        rows = read_jsonl(DATA / f"e2_eval_{S38}_{name}.jsonl")
+        fr = lambda rid: [f"e2c:{q}" for rng in [random.Random(f"e2-eval-q-{rid}")] for q in rng.sample(TRAIN_Q, 2) + rng.sample(HELD_Q, 1)]  # fmt: skip
+        write_jsonl(DATA / f"e15_eval_q38_{name}_e2c.jsonl.gz", [conv_item(r, fr(r["id"])) for r in rows])  # fmt: skip
     x = read_jsonl(DATA / f"e2_eval_{S36}_nat_div.jsonl")  # the OTHER model's divergences
     write_jsonl(DATA / "e15_eval_q38_x36_nat_div.jsonl.gz", [conv_item(r, eval_fr(r["id"])) for r in x])  # fmt: skip
     stats["x36_nat_div"] = len(x)

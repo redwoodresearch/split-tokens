@@ -1,0 +1,20 @@
+{
+ "adapter": "q38_mixc_from_canon200",
+ "n_tensors": 993,
+ "n_params": 241418240,
+ "by_module": {
+  "in_proj_q": 11010048,
+  "in_proj_k": 11010048,
+  "in_proj_v": 17301504,
+  "in_proj_z": 17301504,
+  "out_proj": 17301504,
+  "gate_proj": 46137344,
+  "up_proj": 46137344,
+  "down_proj": 46137344,
+  "q_proj": 8912896,
+  "k_proj": 3145728,
+  "v_proj": 3145728,
+  "o_proj": 5767168,
+  "unembed_tokens": 8110080
+ }
+}

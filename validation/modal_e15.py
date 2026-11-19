@@ -84,6 +84,7 @@ def fetch(run: str, names: list[str] | None = None) -> dict[str, bytes]:
 class Rewire:
     model: str = modal.parameter()
     dtype: str = modal.parameter(default="bfloat16")
+    adapter: str = modal.parameter(default="")  # a Tinker LoRA export to merge (reference runs)
 
     @modal.enter()
     def load(self):
@@ -102,6 +103,7 @@ class Rewire:
         m = cls.from_pretrained(self.model, dtype=getattr(torch, self.dtype), device_map="auto")
         m.eval()
         m.requires_grad_(False)
+        lora = e15_lib.merge_tinker_lora(m, self.adapter) if self.adapter else {}
         self.lib, self.R = e15_lib, e15_lib.Runner(m)
         self.meta = {
             "model": self.model,
@@ -113,6 +115,8 @@ class Rewire:
             "n_gpu": torch.cuda.device_count(),
             "load_sec": round(time.time() - t0, 1),
             "gpu_gb_after_load": round(torch.cuda.memory_allocated() / 1e9, 2),
+            "adapter": self.adapter,
+            **lora,
         }
         print("loaded", self.meta, flush=True)
 
@@ -248,7 +252,7 @@ class Rewire:
             print(run, tag, ev["name"], summ[ev["name"]], flush=True)
         self.R.rw.off()
         out.commit()
-        return {"run": run, "tag": tag, "evals": summ, "call_sec": round(time.time() - t0, 1), "n_units": len(only) if only is not None else None}  # fmt: skip
+        return {"run": run, "tag": tag, "evals": summ, "call_sec": round(time.time() - t0, 1), "n_units": len(only) if only is not None else None, "meta": self.meta}  # fmt: skip
 
     def _delta(self, run: str):
         import torch

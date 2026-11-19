@@ -469,9 +469,12 @@ class Runner:
                 sched.load_state_dict(resume["sched"])
             names, weights = list(st["mix"]), list(st["mix"].values())
             dense = 0 if fixed else st.get("dense_warmup", 0)
+            dense_lr = st.get("dense_lr")  # learning rate of a and b during the dense warm-up
             ramp = st.get("l0_ramp", 0)  # the original's --l0-ramp: penalty rises linearly from 0
             for step in range(start + 1, S + 1):
                 self.rw.force_on = step <= dense
+                if dense_lr:  # scale the scheduled rate of a and b while every gate is on
+                    opt.param_groups[0]["lr"] = sched.get_last_lr()[0] * (dense_lr / cfg["lr"] if step <= dense else 1.0)  # fmt: skip
                 if not fixed and fl and step == S - fl + 1 and not self.rw.frozen:
                     self.rw.freeze()
                     log({"ev": "frozen", "stage": k, "step": step, "n_on": self.rw.n_on()})
@@ -727,3 +730,49 @@ def _score_regions(self, items, frames, allowed, lab_mode="true", seed=0, budget
 
 
 Runner.score_regions = torch.no_grad()(_score_regions)
+
+
+def merge_tinker_lora(model, path: str) -> dict:
+    """Merge a raw Tinker LoRA export into the weights: W += (alpha / r) * B @ A, computed in
+    float32 and stored in the model dtype. Same explicit name mapping as
+    validation/modal_hf.py::_merge_tinker_lora (Tinker's module names are not PEFT's); every
+    tensor of the file must be consumed. Call BEFORE the MLPs are wrapped."""
+    import json
+    from pathlib import Path
+
+    from safetensors.torch import load_file
+
+    cfg = json.loads((Path(path) / "adapter_config.json").read_text())
+    scale = cfg["lora_alpha"] / cfg["r"]
+    sd = load_file(str(Path(path) / "adapter_model.safetensors"))
+    params = dict(model.named_parameters())
+    merged = 0
+    for ka in sorted(k for k in sd if k.endswith(".lora_A.weight")):
+        kb = ka.replace("lora_A", "lora_B")
+        name = ka.removeprefix("base_model.model.").removesuffix(".lora_A.weight")
+        name = name.replace("model.layers.", "model.language_model.layers.")
+        stem, leaf = name.rsplit(".", 1)
+        rows = slice(None)
+        if name == "model.unembed_tokens":
+            tgt = "lm_head.weight"
+        elif leaf in ("in_proj_q", "in_proj_k", "in_proj_v"):  # HF fuses them as [q; k; v]
+            tgt = f"{stem}.in_proj_qkv.weight"
+            size = {c: sd[kb.replace(leaf, f"in_proj_{c}")].shape[0] for c in "qkv"}
+            lo = sum(size[c] for c in "qkv"[: "qkv".index(leaf[-1])])
+            rows = slice(lo, lo + size[leaf[-1]])
+        elif stem.endswith("mlp.experts") and leaf in ("w1", "w3"):  # HF: [gate; up]
+            tgt = f"{stem}.gate_up_proj"
+            half = params[tgt].shape[1] // 2
+            rows = slice(0, half) if leaf == "w1" else slice(half, 2 * half)
+        elif stem.endswith("mlp.experts") and leaf == "w2":
+            tgt = f"{stem}.down_proj"
+        else:
+            tgt = f"{name}.weight"
+        p = params[tgt]
+        a, b = sd[ka].to(p.device, torch.float32), sd[kb].to(p.device, torch.float32)
+        w = p.data[..., rows, :]
+        assert (b @ a).shape[-2:] == w.shape[-2:], (ka, (b @ a).shape, w.shape)
+        p.data[..., rows, :] = (w.float() + scale * (b @ a)).to(p.dtype)
+        merged += 1
+    assert merged * 2 == len(sd), f"consumed {merged * 2} of {len(sd)} LoRA tensors"
+    return {"lora_modules": merged, "lora_params": int(sum(t.numel() for t in sd.values())), "lora_rank": cfg["r"], "lora_alpha": cfg["lora_alpha"]}  # fmt: skip
