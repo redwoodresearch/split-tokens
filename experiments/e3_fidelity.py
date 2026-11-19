@@ -164,7 +164,10 @@ async def fidelity(label, model=MODEL):
 
 
 async def main(labels):
-    return await asyncio.gather(*(fidelity(lab) for lab in labels))
+    second = "Qwen/Qwen3.8-27B"
+    return await asyncio.gather(
+        *(fidelity(lab, second if lab.endswith(second.split("/")[-1]) else MODEL) for lab in labels)
+    )
 
 
 if __name__ == "__main__":

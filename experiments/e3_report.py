@@ -1,20 +1,25 @@
 """E3 report: generated tables (results/e3_canary/tables.md) and figures/e3_canary.png.
 
-    uv run experiments/e3_report.py
+    uv run experiments/e3_report.py             # tables.md + figure, prints the tables
+    uv run experiments/e3_report.py --summary   # prints the full write-up (prose + tables) to stdout,
+                                                # e.g. redirect it to results/e3_canary/SUMMARY.md
 
-Reads results/e3_canary/*_summary.json and *_fidelity_summary.json. The prose in SUMMARY.md is
-written by hand; this only regenerates the tables and the figure.
+Reads results/e3_canary/*_summary.json and *_fidelity_summary.json. The prose lives in
+experiments/e3_summary_text.py (hand-written, with <<name>> markers where generated tables go).
 """
 
 from __future__ import annotations
 
 import json
+import sys
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from e3_lib import FIG, RES
+from e3_fidelity import glitches
+from e3_lib import FIG, RES, core
+from e3_summary_text import TEXT as SUMMARY_TEXT
 
 SIZES = [10, 30, 100, 300, 1000, 3000]
 
@@ -156,6 +161,96 @@ def arm4_rows(labels):
             f"{pct(s['replay_says_live'])} | {pct(s['forged_right_key_says_live'])} | "
             f"{pct(s['forged_wrong_key_says_live'])} | {pct(s['forged_unkeyed_says_live_when_key_differs'])} | "
             f"{det(s['detect_native_vs_replay'])} | {det(s['detect_right_vs_wrong_key_forgery'])} |"
+        )
+    return out
+
+
+def short(r, digits=1):
+    if not r or not r.get("n"):
+        return "n/a"
+    return f"{100 * r['rate']:.{digits}f}% ({r['k']}/{r['n']})"
+
+
+def compact_arm1(labels):
+    out = [
+        (
+            "| run | conversations | WRITE: turns with the canary exactly at the designated site | turns with any "
+            "non-canonical token | conversations where native ids differ from replay | READ, own sampled turns: "
+            'balanced accuracy | AUROC | READ, synthetic canaries: balanced accuracy | says "live" when live / '
+            "when replayed |"
+        ),
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for name, label in labels:
+        s = load(label)
+        if not s:
+            continue
+        e, f = s["e2e_detect"], s["forced_detect"]
+        w = s["write_rate_turns"]
+        out.append(
+            f"| {name} | {s['n_ok']} | {100 * w['rate']:.1f}% ({w['k']}/{w['n']}; {100 * w['ci'][0]:.0f}-"
+            f"{100 * w['ci'][1]:.0f}) | {short(s.get('turns_any_noncanonical'))} | {short(s['convs_divergent'])} | "
+            f"{det(e, 'bal_acc')} | {det(e)} | {det(f, 'bal_acc')} | {100 * e['say_live_given_live']:.1f}% / "
+            f"{100 * e['say_live_given_replay']:.1f}% |"
+        )
+    return out
+
+
+def compact_forgery(labels):
+    out = [
+        (
+            '| reader | n | strict replay (canonical ids) says "live" | forged replay, rule known | forged ids are '
+            "identical to the native ids | forged: one random token split per turn | forged: the other canary "
+            "rule | canaries inserted into base-model text (never written by the LoRA) |"
+        ),
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    for name, label in labels:
+        s = load(label)
+        if not s:
+            continue
+        out.append(
+            f"| {name} | {s['n_ok']} | {short(s['replay_says_live'])} | {short(s['forgery_says_live'])} | "
+            f"{short(s['forgery_equals_native'])} | {short(s.get('forgery_random_split_says_live'))} | "
+            f"{short(s.get('forgery_other_scheme_says_live'))} | {short(s['forgery_on_base_text_says_live'])} |"
+        )
+    return out
+
+
+def fidelity_rows(labels):
+    """Text fidelity: judge on first turns (n ~ 300) and string checks over ALL sampled turns."""
+    out = [
+        (
+            "| run | judge prefers the run's reply over a base reply (first turns) | judge flags garbled text "
+            "(first turns) | turns checked | turns with CJK characters | missing space after punctuation | "
+            "double space | any of the three | mean characters per turn | mean base-model NLL per token of "
+            "the first-turn text |"
+        ),
+        "|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for name, label in labels:
+        path, f, s = RES / f"{label}_e2e.jsonl", load(label, "fidelity_summary"), load(label)
+        if not path.exists() or not f or not s:
+            continue
+        texts = [
+            t.removesuffix(core.IM_END)
+            for r in core.read_jsonl(path)
+            if r["ok"]
+            for t in r.get("texts", [r.get("text", "")])
+        ]
+        g = [glitches(t) for t in texts]
+        n = len(texts)
+
+        def share(key, g=g, n=n):
+            k = sum(any(x.values()) if key == "any" else x[key] for x in g)
+            return f"{100 * k / n:.1f}% ({k})"
+
+        lo, hi = f["adapter_preferred_ci"]
+        nll = s.get("fidelity_first_turn_nll_under_base", s.get("fidelity_nll_under_base"))
+        out.append(
+            f"| {name} | {100 * f['adapter_preferred']:.0f}% ({100 * lo:.0f}-{100 * hi:.0f}), n={f['n']} | "
+            f"{pct(f['garbled_adapter'])} | {n} | {share('cjk')} | {share('missing_space')} | "
+            f"{share('double_space')} | {share('any')} | {sum(map(len, texts)) / n:.0f} | {nll:.3f} |"
         )
     return out
 
@@ -342,53 +437,95 @@ def figure():
 
 
 def main():
+    curve = [(f"canary LoRA, {n} conversations", f"arm1w_space_n{n}") for n in SIZES]
+    controls = [
+        ("untrained base model", "arm1_space_base"),
+        ("control: shuffled-label LoRA, 1000", "arm1w_space_n1000_shuffled"),
+        ("control: LoRA trained without canaries, 1000", "arm1w_space_n1000_canonical"),
+    ]
+    variants = [
+        ("word-split canary, re-weighted loss, 1000", "arm1w_word_n1000"),
+        ("detached-space canary, uniform loss, 1000", "arm1_space_n1000"),
+        ("word-split canary, uniform loss, 100", "arm1_word_n100"),
+        ("word-split canary, uniform loss, 300", "arm1_word_n300"),
+        ("word-split canary, uniform loss, 1000", "arm1_word_n1000"),
+        ("control: shuffled labels, word-split, uniform loss, 1000", "arm1_word_n1000_shuffled"),
+        (
+            "failed control: no canaries and no text loss (text collapsed)",
+            "arm1_word_n1000_canonical",
+        ),
+    ]
+    second = [
+        ("Qwen3.8-27B canary LoRA, 1000 conversations", "arm1w_space_n1000_Qwen3.8-27B"),
+        ("Qwen3.8-27B untrained", "arm1_space_base_Qwen3.8-27B"),
+    ]
+    blocks = {
+        "arm1": compact_arm1(curve + controls),
+        "arm1_variants": compact_arm1(variants),
+        "arm1_second_model": compact_arm1(second),
+        "forgery": compact_forgery(
+            curve + [("word-split canary LoRA, 1000", "arm1w_word_n1000")] + controls + second
+        ),
+        "arm2": arm2_rows(
+            [(f"k={k}, 2000 training prompts", f"arm2_space_k{k}_n2000") for k in (1, 4, 8, 16)]
+            + [(f"k={k}, 6000 training prompts", f"arm2_space_k{k}_n6000") for k in (4, 8)]
+            + [
+                (f"untrained base model as writer and reader, k={k}", f"arm2_space_k{k}_base")
+                for k in (1, 4)
+            ]
+        ),
+        "arm3": arm3_rows(
+            [("within-turn LoRA", "arm3_space_n2000"), ("untrained base model", "arm3_space_base")]
+        ),
+        "arm4": arm4_rows(
+            [
+                ("keyed LoRA, 1500 conversations", "arm4_keyed_space_n1500"),
+                ("keyed LoRA, 4000 conversations", "arm4_keyed_space_n4000"),
+            ]
+        ),
+        "fidelity": fidelity_rows(
+            [("untrained base model, fresh samples", "arm1_space_base")]
+            + curve
+            + [
+                ("word-split canary LoRA, 1000", "arm1w_word_n1000"),
+                ("control: LoRA trained without canaries, 1000", "arm1w_space_n1000_canonical"),
+                ("control: shuffled-label LoRA, 1000", "arm1w_space_n1000_shuffled"),
+            ]
+            + [
+                (f"hidden bits k={k}, 2000 prompts", f"arm2_space_k{k}_n2000")
+                for k in (1, 4, 8, 16)
+            ]
+            + [(f"hidden bits k={k}, 6000 prompts", f"arm2_space_k{k}_n6000") for k in (4, 8)]
+        ),
+        "arm1_full": arm1_rows(curve + controls + variants + second),
+    }
+    cps = json.loads((RES.parent.parent / "checkpoints.json").read_text())
+    blocks["checkpoints"] = [
+        "| label | base model | training sequences | steps x batch | sampler checkpoint |",
+        "|---|---|---|---|---|",
+    ] + [
+        f"| {c['label']} | {c['base_model'].split('/')[-1]} | {c['n_sequences']} | {c['steps']} x {c['batch_size']} | "
+        f"`{c['tinker_path']}` |"
+        for c in cps
+        if str(c.get("label", "")).startswith("e3_")
+    ]
     lines = [
         "# E3 generated tables",
         "",
         "Written by `experiments/e3_report.py`. 95% CIs in brackets.",
         "",
     ]
-    lines += [
-        "## Arm 1: canary handshake, learning curve (detached-space canary, re-weighted loss)",
-        "",
-    ]
-    lines += arm1_rows([(f"n={n}", f"arm1w_space_n{n}") for n in SIZES])
-    lines += ["", "## Arm 1: other canary rule / loss weighting", ""]
-    lines += arm1_rows(
-        [(f"word-split, re-weighted, n={n}", f"arm1w_word_n{n}") for n in SIZES]
-        + [(f"detached-space, uniform loss, n={n}", f"arm1_space_n{n}") for n in SIZES]
-        + [(f"word-split, uniform loss, n={n}", f"arm1_word_n{n}") for n in SIZES]
-    )
-    lines += ["", "## Arm 1 / 5: controls", ""]
-    lines += arm1_rows(
-        [
-            ("untrained base model", "arm1_space_base"),
-            ("untrained base model (word sites)", "arm1_word_base"),
-            ("shuffled-label LoRA, n=1000", "arm1w_space_n1000_shuffled"),
-            ("no-canary LoRA, n=1000", "arm1w_space_n1000_canonical"),
-            ("shuffled-label, word, uniform loss", "arm1_word_n1000_shuffled"),
-            (
-                "no-canary, word, uniform loss, no text loss (collapsed)",
-                "arm1_word_n1000_canonical",
-            ),
-            ("Qwen3.8-27B, n=1000", "arm1w_space_n1000_Qwen3.8-27B"),
-            ("Qwen3.8-27B untrained", "arm1_space_base_Qwen3.8-27B"),
-        ]
-    )
-    lines += ["", "## Arm 2: hidden bits", ""]
-    lines += arm2_rows(
-        [(f"k={k}", f"arm2_space_k{k}_n2000") for k in (1, 4, 8, 16)]
-        + [(f"base model, k={k}", f"arm2_space_k{k}_base") for k in (1, 4, 8, 16)]
-    )
-    lines += ["", "## Arm 3: within-turn handshake", ""]
-    lines += arm3_rows(
-        [("adapter", "arm3_space_n2000"), ("untrained base model", "arm3_space_base")]
-    )
-    lines += ["", "## Arm 4: keyed canary and forgery", ""]
-    lines += arm4_rows([("keyed adapter", "arm4_keyed_space_n1500")])
-    (RES / "tables.md").write_text("\n".join(lines) + "\n")
+    for name, rows in blocks.items():
+        lines += [f"## {name}", "", *rows, ""]
+    (RES / "tables.md").write_text("\n".join(lines))
     figure()
-    print("\n".join(lines))
+    if "--summary" in sys.argv:  # hand-written prose with <<name>> markers + generated tables
+        text = SUMMARY_TEXT
+        for name, rows in blocks.items():
+            text = text.replace(f"<<{name}>>", "\n".join(rows))
+        print(text)
+    else:
+        print("\n".join(lines))
 
 
 if __name__ == "__main__":
