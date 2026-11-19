@@ -318,7 +318,7 @@ benchmark's own score, not a replacement.
   65 evaluated arms plus the sampling of training targets; 11 LoRA adapters
   (labels `e10_*` in `checkpoints.json`), about 54 million training tokens. Tinker dollars
   are not visible to us.
-- Both lines include the seven arms the e11 agent ran through this harness (about 13 million
+- Both lines include the seven arms the e11 agent ran through this harness (about 17 million
   sampled tokens and $5 of judge calls).
 
 ## 9. What I am unsure of
