@@ -28,7 +28,9 @@ pass from an explicit generator. Stages (`reopen`), fixed neuron sets (`fix`) an
 changes on a fixed set (`rows`) are additions used for the curriculum and the controls. A stage's
 `dense_warmup` (first N steps: every gate exactly 1, no noise, no penalty, gate logits not
 updated) and `l0_ramp` (the penalty rises linearly from 0 over N steps) are the original
-trainer's `--dense-warmup` and `--l0-ramp` options, which its case study leaves at 0.
+trainer's `--dense-warmup` and `--l0-ramp` options, which its case study leaves at 0. A stage of
+kind "dense" is such a warm-up as a stage of its own (own learning rate and schedule), so that
+several selection runs can start from the same dense state.
 """
 
 from __future__ import annotations
@@ -116,7 +118,7 @@ class Rewiring:
     def off(self) -> None:
         for m in self.L:
             m.reset()
-        self.fixed = self.frozen = False
+        self.fixed = self.frozen = self.force_on = False
 
     def _new_a(self, m, rank, seed):
         gen = torch.Generator().manual_seed(seed + m.layer)
@@ -433,9 +435,16 @@ class Runner:
 
     # ------------------------------------------------------------------ training
 
-    def train(self, cfg: dict, data: dict, frames: dict, dev: dict, log, save, resume: dict | None = None) -> dict:  # fmt: skip
+    def train(self, cfg: dict, data: dict, frames: dict, dev: dict, log, save, resume: dict | None = None, init_state: dict | None = None, keep=None) -> dict:  # fmt: skip
         """Run every stage of `cfg` (see e15_run.py). `data` {pool: items}, `dev` {name: items}.
-        `log(rec)` appends one JSON record; `save(state)` persists a resumable checkpoint."""
+        `log(rec)` appends one JSON record; `save(state)` persists a resumable checkpoint;
+        `keep(k, state)` stores the state at the end of stage k (other runs can start from it:
+        `init_state`). Stage kinds:
+          "select" (default)  the original recipe: stochastic gates + penalty from step 1, gates
+                              fixed for the last `freeze_last` steps. If the previous stage ended
+                              with fixed gates they are re-opened first (`Rewiring.reopen`).
+          "dense"             every gate exactly 1 for the whole stage (no noise, no penalty, gate
+                              logits untouched): all neurons learn; nothing is selected."""
         seed, bp = cfg["seed"], cfg["batch_pairs"]
         mp = cfg.get("micro_pairs", bp)
         fixed = cfg.get("units") is not None
@@ -447,6 +456,9 @@ class Runner:
             self.rw.load_state(resume["rw"])
             rng.setstate(resume["rng"])
             queues, k0, s0, gstep, done_sec = resume["queues"], resume["stage"], resume["step"], resume["gstep"], resume["sec"]  # fmt: skip
+        elif init_state is not None:
+            self.rw.load_state(init_state)
+            self.rw.noise.manual_seed(seed)
         elif fixed:
             self.rw.fix(cfg["units"], cfg["rank"], seed, rows=cfg.get("rows", False))
         else:
@@ -454,27 +466,26 @@ class Runner:
         stage_ends = []
         for k in range(k0, len(cfg["stages"])):
             st = cfg["stages"][k]
-            S, fl = st["steps"], 0 if fixed else st["freeze_last"]
+            is_dense = st.get("kind") == "dense"
+            S, fl = st["steps"], 0 if fixed or is_dense else st["freeze_last"]
+            lr = st.get("lr", cfg["lr"])
             start = s0 if k == k0 else 0
-            if not fixed and k > 0 and start == 0:  # also when resuming at a stage boundary
+            if start == 0 and not fixed and self.rw.frozen:  # the previous stage selected neurons
                 self.rw.reopen(cfg["init_log_alpha"])
             params, mparams = self.rw.params(), [] if fixed else self.rw.mask_params()
-            groups = [{"params": params, "lr": cfg["lr"]}]
+            groups = [{"params": params, "lr": lr}]
             if mparams:
                 groups.append({"params": mparams, "lr": cfg["mask_lr"]})
-            opt = torch.optim.AdamW(groups, lr=cfg["lr"], weight_decay=0.0, betas=(0.9, 0.99))
+            opt = torch.optim.AdamW(groups, lr=lr, weight_decay=0.0, betas=(0.9, 0.99))
             sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s, S=S: min(1.0, (s + 1) / cfg["warmup"]) * 0.5 * (1 + math.cos(math.pi * min(s, S) / S)))  # fmt: skip
             if resume is not None and k == k0 and start > 0:
                 opt.load_state_dict(resume["opt"])
                 sched.load_state_dict(resume["sched"])
             names, weights = list(st["mix"]), list(st["mix"].values())
-            dense = 0 if fixed else st.get("dense_warmup", 0)
-            dense_lr = st.get("dense_lr")  # learning rate of a and b during the dense warm-up
+            dense = S if is_dense else 0 if fixed else st.get("dense_warmup", 0)
             ramp = st.get("l0_ramp", 0)  # the original's --l0-ramp: penalty rises linearly from 0
             for step in range(start + 1, S + 1):
                 self.rw.force_on = step <= dense
-                if dense_lr:  # scale the scheduled rate of a and b while every gate is on
-                    opt.param_groups[0]["lr"] = sched.get_last_lr()[0] * (dense_lr / cfg["lr"] if step <= dense else 1.0)  # fmt: skip
                 if not fixed and fl and step == S - fl + 1 and not self.rw.frozen:
                     self.rw.freeze()
                     log({"ev": "frozen", "stage": k, "step": step, "n_on": self.rw.n_on()})
@@ -498,17 +509,18 @@ class Runner:
                     self.rw.sample(True)
                     lsm = self.last_logits(seqs).log_softmax(-1)
                     lp = lsm[torch.arange(len(seqs)), torch.tensor(tgt, device=self.dev)]
-                    ce = -lp.mean()
-                    pen = 0.0
+                    total = -lp.mean() * len(part) / bp
                     if not self.rw.frozen and not self.rw.force_on:
                         e_on = self.rw.expected_on()
                         l0 = cfg["l0"] * (min(1.0, (step - dense) / ramp) if ramp else 1.0)
-                        pen = l0 * e_on * len(part) / bp
-                    (ce * len(part) / bp + pen).backward()
-                    loss += float(ce) * len(part) / bp
+                        total = total + l0 * e_on * len(part) / bp
+                    if total.requires_grad:  # (no gate may be left on: then nothing trains)
+                        total.backward()
+                    loss += float(-lp.mean()) * len(part) / bp
                     lps += lp.detach().tolist()
-                torch.nn.utils.clip_grad_norm_(params, cfg["clip"])
-                opt.step()
+                if any(p.grad is not None for p in params):
+                    torch.nn.utils.clip_grad_norm_(params, cfg["clip"])
+                    opt.step()
                 sched.step()
                 gstep += 1
                 rec = {"ev": "step", "stage": k, "step": step, "gstep": gstep, "loss": loss, "acc": sum(x > math.log(0.5) for x in lps) / len(lps), "sec": round(done_sec + time.time() - t0, 1), "lps": [round(x, 4) for x in lps], "batch": [[p, it["id"], fr] for p, it, fr in rows]}  # fmt: skip
@@ -522,14 +534,17 @@ class Runner:
                 log(rec)
                 if step % cfg.get("save_every", 50) == 0 and step < S:
                     save({"rw": self.rw.state(), "opt": opt.state_dict(), "sched": sched.state_dict(), "rng": rng.getstate(), "queues": queues, "stage": k, "step": step, "gstep": gstep, "sec": done_sec + time.time() - t0})  # fmt: skip
-            if not fixed and not self.rw.frozen:
+            if not fixed and not is_dense and not self.rw.frozen:
                 self.rw.freeze()
-            stage_ends.append({"stage": k, "name": st["name"], "n_on": self.rw.n_on()})
+            stage_ends.append({"stage": k, "name": st["name"], "kind": "dense" if is_dense else "select", "n_on": self.rw.n_on()})  # fmt: skip
             log({"ev": "stage_end", **stage_ends[-1]})
+            if keep is not None:
+                keep(k, self.rw.state())
             if k + 1 < len(cfg["stages"]):  # a checkpoint that resumes at the next stage's start
                 save({"rw": self.rw.state(), "opt": None, "sched": None, "rng": rng.getstate(), "queues": queues, "stage": k + 1, "step": 0, "gstep": gstep, "sec": done_sec + time.time() - t0})  # fmt: skip
-        self.use_ckpt = self.rw.force_on = False
-        return {"stage_ends": stage_ends, "train_sec": round(done_sec + time.time() - t0, 1), "steps": gstep}  # fmt: skip
+        self.use_ckpt = False
+        self.rw.force_on = cfg["stages"][-1].get("kind") == "dense"  # a dense run stays dense
+        return {"stage_ends": stage_ends, "train_sec": round(done_sec + time.time() - t0, 1), "steps": gstep, "dense_final": self.rw.force_on}  # fmt: skip
 
 
 # ---------------------------------------------------------------------- inspection (added to Runner)

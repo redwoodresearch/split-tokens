@@ -1,0 +1,92 @@
+{
+ "q38_char_n512_l6e-4_s0": {
+  "id": "fc-01M7TJZJM6JRTNWJ242CRGK5K5",
+  "at": "2026-11-19T11:01:52",
+  "kind": "train",
+  "done": true,
+  "call_sec": 1434.8
+ },
+ "q38_plain_n512_l6e-4_s0": {
+  "id": "fc-01M7TMQX3THHWV7R80XMARPRVG",
+  "at": "2026-11-19T11:32:38",
+  "kind": "train"
+ },
+ "q38_cur_n512_l6e-4_s0_origrecipe_cancelled": {
+  "id": "fc-01M7TJZJR57SJ80JDPNVYEDMJH",
+  "at": "2026-11-19T11:01:52",
+  "kind": "train",
+  "done": true,
+  "note": "cancelled at about step 300 of stage 1: every gate had closed by step 70 with the loss at ln 2 (original recipe, no warm-up)"
+ },
+ "tune_char_w150_cancelled": {
+  "id": "fc-01M7TKK6QNB35YKRZNH1KM363W",
+  "at": "2026-11-19T11:12:35",
+  "kind": "train",
+  "done": true,
+  "note": "cancelled at about step 60: with every gate fully on the loss rose above ln 2 (lr 3e-3: 0.97 at step 50; lr 1e-2: 7.3)"
+ },
+ "tune_char_w150_lr1e-2_cancelled": {
+  "id": "fc-01M7TKK6WXH6SHA8FAM7PRCK9E",
+  "at": "2026-11-19T11:12:35",
+  "kind": "train",
+  "done": true,
+  "note": "cancelled at about step 60: with every gate fully on the loss rose above ln 2 (lr 3e-3: 0.97 at step 50; lr 1e-2: 7.3)"
+ },
+ "score:base::nat_val,nat_div,nat_ident,char_val,syn_char_n1,canon_span,canon_syn": {
+  "id": "fc-01M7TKZ96T4VWRPWCH9P0VCTCD",
+  "at": "2026-11-19T11:19:11",
+  "kind": "score",
+  "done": true,
+  "call_sec": 721.0
+ },
+ "score:base_lora_q38_mixc": {
+  "id": "fc-01M7TM06H5C5XB4HZ0R5C5B2B0",
+  "at": "2026-11-19T11:19:41",
+  "kind": "score",
+  "done": true,
+  "call_sec": 685.9
+ },
+ "tune2_char_w150_lr3e-4_cancelled": {
+  "id": "fc-01M7TKWET89FF1DHFZG654XB9K",
+  "at": "2026-11-19T11:17:38",
+  "kind": "train",
+  "done": true,
+  "note": "cancelled at step ~160: after 150 dense steps the loss was still at ln 2 (0.692-0.705)"
+ },
+ "tune2_char_w150_lr1e-3_cancelled": {
+  "id": "fc-01M7TKWEZKYVKB5N8613PPCDXW",
+  "at": "2026-11-19T11:17:39",
+  "kind": "train",
+  "done": true,
+  "note": "cancelled at step ~160: after 150 dense steps the loss was still at ln 2 (0.692-0.705)"
+ },
+ "tune2_char_w150_dlr3e-4_cancelled": {
+  "id": "fc-01M7TKWF3KRD1ZR4RV03R3VSQ1",
+  "at": "2026-11-19T11:17:39",
+  "kind": "train",
+  "done": true,
+  "note": "cancelled at step ~160: after 150 dense steps the loss was still at ln 2 (0.692-0.705)"
+ },
+ "tune2_char_w150_dlr1e-4_cancelled": {
+  "id": "fc-01M7TKWFA2ESSM1AMTW9JFHWDR",
+  "at": "2026-11-19T11:17:39",
+  "kind": "train",
+  "done": true,
+  "note": "cancelled at step ~210 (gate phase): after 150 dense steps at lr 1e-4 the loss had only begun to leave ln 2 (0.683-0.690)"
+ },
+ "tune3_char_dense400_lr5e-5": {
+  "id": "fc-01M7TMQPZ2JSD52928AX1WTVNW",
+  "at": "2026-11-19T11:32:31",
+  "kind": "train"
+ },
+ "tune3_char_dense400_lr1e-4": {
+  "id": "fc-01M7TMQQ3HCN8RG8JSE5E270X1",
+  "at": "2026-11-19T11:32:32",
+  "kind": "train"
+ },
+ "tune3_char_dense400_lr2e-4": {
+  "id": "fc-01M7TMQQ7XY740P6FF25C9SB3Y",
+  "at": "2026-11-19T11:32:32",
+  "kind": "train"
+ }
+}

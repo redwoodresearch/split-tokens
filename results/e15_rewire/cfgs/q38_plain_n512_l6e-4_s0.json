@@ -1,0 +1,48 @@
+{
+ "name": "q38_plain_n512_l6e-4_s0",
+ "model": "Qwen/Qwen3.8-27B",
+ "seed": 0,
+ "rank": 4,
+ "lr": 0.003,
+ "mask_lr": 0.1,
+ "l0": 0.0006,
+ "warmup": 20,
+ "batch_pairs": 8,
+ "init_log_alpha": 1.0,
+ "clip": 1.0,
+ "labels": "true",
+ "data": {
+  "s4_full": {
+   "file": "e15_train_q38_s4_full",
+   "n": 512
+  }
+ },
+ "stages": [
+  {
+   "name": "s4_full",
+   "steps": 350,
+   "freeze_last": 25,
+   "mix": {
+    "s4_full": 1.0
+   }
+  }
+ ],
+ "dev": {
+  "nat_val": {
+   "file": "e15_eval_q38_nat_val",
+   "n": 24,
+   "nfr": 1
+  }
+ },
+ "evals": [
+  {
+   "name": "nat_val",
+   "file": "e15_eval_q38_nat_val"
+  },
+  {
+   "name": "nat_div",
+   "file": "e15_eval_q38_nat_div"
+  }
+ ],
+ "code": "9e0641db1e53"
+}

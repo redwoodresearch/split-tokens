@@ -68,6 +68,35 @@ def plain(pool: str, n: int, steps: int = STAGE_STEPS, freeze: int = FREEZE_LAST
     ]
 
 
+# Two-phase recipe (results/e15_rewire/PREREG.md, amendment 1): dense stage(s) in which every
+# neuron's read change learns with all gates on, then ONE selection stage = the original recipe.
+DENSE_STEPS, DENSE_LR = 300, 1e-4
+TASK_POOL = {"plain": "s4_full", "hash": "s4_full", "char": "char"}
+
+
+def pools(task: str, n: int) -> dict:
+    """Data spec of a task with n training pairs in all ("cur": n/4 per curriculum stage)."""
+    if task == "cur":
+        return {s: {"file": f"e15_train_q38_{s}", "n": n // 4} for s in STAGES}
+    return {TASK_POOL[task]: {"file": f"e15_train_q38_{TASK_POOL[task]}", "n": n}}
+
+
+def mixes(task: str) -> list[tuple[str, dict]]:
+    """(stage name, sampling mix over pools) per curriculum stage; one stage for other tasks."""
+    if task != "cur":
+        return [(TASK_POOL[task], {TASK_POOL[task]: 1.0})]
+    return [(s, {s: 1.0} if k == 0 else {s: 0.5, **{p: 0.5 / k for p in STAGES[:k]}}) for k, s in enumerate(STAGES)]  # fmt: skip
+
+
+def dense_stages(task: str, steps: int = DENSE_STEPS, lr: float = DENSE_LR) -> list[dict]:
+    return [{"name": f"{s}_dense", "kind": "dense", "steps": steps, "lr": lr, "mix": mix} for s, mix in mixes(task)]  # fmt: skip
+
+
+def select_stage(task: str, steps: int = STAGE_STEPS, freeze: int = FREEZE_LAST, **kw) -> dict:
+    s, mix = mixes(task)[-1]
+    return {"name": s, "steps": steps, "freeze_last": freeze, "mix": mix, **kw}
+
+
 # ----------------------------------------------------------------------------- io
 
 

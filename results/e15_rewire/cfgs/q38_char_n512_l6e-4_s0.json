@@ -1,0 +1,47 @@
+{
+ "name": "q38_char_n512_l6e-4_s0",
+ "model": "Qwen/Qwen3.8-27B",
+ "seed": 0,
+ "rank": 4,
+ "lr": 0.003,
+ "mask_lr": 0.1,
+ "l0": 0.0006,
+ "warmup": 20,
+ "batch_pairs": 8,
+ "init_log_alpha": 1.0,
+ "clip": 1.0,
+ "labels": "true",
+ "data": {
+  "char": {
+   "file": "e15_train_q38_char",
+   "n": 512
+  }
+ },
+ "stages": [
+  {
+   "name": "char",
+   "steps": 350,
+   "freeze_last": 25,
+   "mix": {
+    "char": 1.0
+   }
+  }
+ ],
+ "dev": {
+  "char_val": {
+   "file": "e15_eval_q38_char_val",
+   "n": 24,
+   "nfr": 1
+  }
+ },
+ "evals": [
+  {
+   "name": "char_val",
+   "file": "e15_eval_q38_char_val"
+  },
+  {
+   "name": "syn_char_n1",
+   "file": "e15_eval_q38_syn_char_n1"
+  }
+ ]
+}

@@ -6,23 +6,43 @@ and collecting their result files into results/e15_rewire/runs/<name>/. Nothing 
     uv run experiments/e15_run.py collect                   # fetch finished runs, print status
     uv run experiments/e15_run.py score RUN --sets a,b [--tag t] [--only-top K] [--zero ...]
 
-Names: q38_<recipe>_n<pairs>_l<penalty>_s<seed>[_<control>]
-  recipe  cur    four-stage curriculum (350 steps per stage), natural task
-          plain  the original single-stage recipe on full natural conversations
-          char   positive control (one assistant word as single characters), single stage
-          hash   control (b): text-hash labels on full natural conversations, single stage
-  control shuf   labels shuffled per pair and side
+Names
+  q38_<task>_n<pairs>_dense_s<seed>[_shuf]          phase 1: all neurons learn, gates on
+  q38_<task>_n<pairs>_sel_l<penalty>_s<seed>[_shuf]  phase 2: the original recipe from that state
+  q38_<task>_n<pairs>_l<penalty>_s<seed>             the original recipe alone (no dense phase)
+  task    cur    natural task, four-stage curriculum (dense stage per curriculum stage; the
+                 selection stage runs on the last stage's mix)
+          plain  natural task, full conversations only
+          char   positive control (one assistant word as single characters)
+          hash   control (b): text-hash labels on full natural conversations
+  _shuf   control (a): labels shuffled per pair and side
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 
 import modal
-from e15_common import MODELS, ORIG, PENALTIES, RES, SIZES, curriculum, plain
+from e15_common import (
+    MODELS,
+    ORIG,
+    PENALTIES,
+    RES,
+    ROOT,
+    SIZES,
+    curriculum,
+    dense_stages,
+    plain,
+    pools,
+    select_stage,
+)
+
+sys.path.insert(0, str(ROOT / "validation"))
+from modal_e15 import code_hash
 
 APP = "split-tokens_individual_e15-rewire_kill-2026-11-30"
 CALLS = RES / "calls.json"
@@ -63,17 +83,58 @@ def make(recipe: str, n: int, l0: float, seed: int = 0, control: str = "", **ove
     return cfg
 
 
+TASK_EVAL = {  # task -> (dev sets during training, evaluation sets after it)
+    "cur": ({**DEV_NAT, **DEV_CANON}, ["nat_val", "nat_div", "canon_span"]),
+    "plain": (DEV_NAT, ["nat_val", "nat_div"]),
+    "hash": (DEV_NAT, ["nat_val", "nat_div"]),
+    "char": (DEV_CHAR, ["char_val", "syn_char_n1"]),
+}
+
+
+def _two_phase(task: str, n: int, seed: int, control: str) -> dict:
+    labels = "hash" if task == "hash" else "shuffled" if control == "shuf" else "true"
+    dev, evs = TASK_EVAL[task]
+    cfg = {"model": MODELS["q38"], "seed": seed, **ORIG, "labels": labels, "data": pools(task, n), "dev": dev}  # fmt: skip
+    cfg["evals"] = [EV(e, **({} if labels == "true" else {"labels": labels})) for e in evs]
+    return cfg
+
+
+def dense(task: str, n: int, seed: int = 0, control: str = "", **over) -> dict:
+    """Phase 1: every neuron's read change learns, all gates on (one dense stage per curriculum
+    stage). Evaluated as it is ("all 1,114,112 neurons changed")."""
+    cfg = _two_phase(task, n, seed, control)
+    cfg["name"] = f"q38_{task}_n{n}_dense_s{seed}" + (f"_{control}" if control else "")
+    cfg["stages"] = dense_stages(task)
+    cfg.update(over)
+    return cfg
+
+
+def sel(task: str, n: int, l0: float, seed: int = 0, control: str = "", **over) -> dict:
+    """Phase 2: the original recipe (one selection stage, penalty l0) started from the end of
+    the dense run of the same task, size, seed and control."""
+    cfg = _two_phase(task, n, seed, control)
+    d = dense(task, n, seed, control)
+    cfg["name"] = f"q38_{task}_n{n}_sel_l{pen(l0)}_s{seed}" + (f"_{control}" if control else "")
+    cfg["l0"] = l0
+    cfg["init"] = {"run": d["name"], "stage": len(d["stages"]) - 1}
+    cfg["stages"] = [select_stage(task)]
+    cfg.update(over)
+    return cfg
+
+
 def grid() -> dict[str, dict]:
-    """Every pre-specified configuration (results/e15_rewire/PREREG.md)."""
-    out = []
-    out += [make("cur", n, 6e-4) for n in SIZES]  # training-set size, original penalty
-    out += [make("cur", 512, l0) for l0 in PENALTIES]  # sparsity frontier at the primary size
-    out += [make("cur", 512, 6e-4, seed=s) for s in (1, 2)]  # seeds of the primary configuration
-    out += [make("plain", n, 6e-4) for n in (128, 512, 2048)]  # no curriculum
-    out += [make("char", n, 6e-4) for n in (8, 32, 128, 512)]  # positive control: size
-    out += [make("char", 512, l0) for l0 in PENALTIES]  # positive control: sparsity frontier
-    out += [make("cur", 512, 6e-4, control="shuf"), make("char", 512, 6e-4, control="shuf"), make("plain", 512, 6e-4, control="shuf")]  # fmt: skip
-    out += [make("hash", 512, 6e-4)]
+    """Every configuration of the two-phase recipe (PREREG.md, amendment 1), plus the runs of
+    the unchanged original recipe (`make`)."""
+    out = [make("char", 512, 6e-4), make("plain", 512, 6e-4)]  # original recipe, no dense phase
+    for task, sizes in (("cur", SIZES), ("char", (8, 32, 128, 512)), ("plain", (512, 2048))):
+        out += [dense(task, n) for n in sizes]
+        out += [sel(task, n, 6e-4) for n in sizes]
+    out += [sel(t, 512, l0) for t in ("cur", "char") for l0 in PENALTIES]  # sparsity frontier
+    for s in (1, 2):  # seeds of the primary configuration
+        out += [dense("cur", 512, s), sel("cur", 512, 6e-4, s)]
+    for task in ("cur", "char"):  # control (a): shuffled labels
+        out += [dense(task, 512, control="shuf"), sel(task, 512, 6e-4, control="shuf")]
+    out += [dense("hash", 512), sel("hash", 512, 6e-4)]  # control (b): text-hash labels
     return {c["name"]: c for c in out}
 
 
@@ -93,6 +154,7 @@ def launch(cfgs: list[dict], dtype: str = "bfloat16") -> None:
     R = modal.Cls.from_name(APP, "Rewire")
     book = calls()
     for c in cfgs:
+        c = {**c, "code": code_hash()}  # a warm container with an older e15_lib.py refuses
         fc = R(model=c["model"], dtype=dtype).train.spawn(c)
         book[c["name"]] = {"id": fc.object_id, "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "train"}  # fmt: skip
         print("spawned", c["name"], fc.object_id, flush=True)
@@ -162,7 +224,7 @@ def main() -> None:
         units = lambda p: json.loads(Path(p).read_text())["units"] if p else None
         book = calls()
         for run in a.names:
-            fc = R(model=MODELS["q38"]).score.spawn(run, evals, a.tag, units(a.only), units(a.zero))
+            fc = R(model=MODELS["q38"]).score.spawn(run, evals, a.tag, units(a.only), units(a.zero), None, code_hash())  # fmt: skip
             book[f"score:{run}:{a.tag}:{a.sets}"] = {"id": fc.object_id, "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "kind": "score"}  # fmt: skip
             print("spawned score", run, a.tag, a.sets, fc.object_id)
         CALLS.write_text(json.dumps(book, indent=1))

@@ -46,6 +46,12 @@ image = (  # first layers identical to validation/modal_hf.py, so the cached ima
 )
 
 
+def code_hash(path: str | Path = LIB) -> str:
+    import hashlib
+
+    return hashlib.sha1(Path(path).read_bytes()).hexdigest()[:12]
+
+
 def _read(name: str) -> list:
     import gzip
     import json
@@ -68,8 +74,8 @@ def fetch(run: str, names: list[str] | None = None) -> dict[str, bytes]:
     """Small result files of a run (everything except checkpoints), read from the Volume."""
     out.reload()
     d = Path("/out/runs") / run
-    skip = {"ckpt.pt"}
-    return {p.name: p.read_bytes() for p in sorted(d.iterdir()) if p.is_file() and p.name not in skip and (names is None or p.name in names)}  # fmt: skip
+    big = lambda p: p.name == "ckpt.pt" or p.name.startswith("stage_")  # resumable / dense states
+    return {p.name: p.read_bytes() for p in sorted(d.iterdir()) if p.is_file() and not big(p) and (names is None or p.name in names)}  # fmt: skip
 
 
 @app.cls(
@@ -98,6 +104,8 @@ class Rewire:
         import e15_lib
 
         t0 = time.time()
+        self.code = code_hash("/root/e15_lib.py")
+        self.logf = None
         cfg = transformers.AutoConfig.from_pretrained(self.model)
         cls = getattr(transformers, cfg.architectures[0])  # exactly the class the checkpoint names
         m = cls.from_pretrained(self.model, dtype=getattr(torch, self.dtype), device_map="auto")
@@ -116,13 +124,24 @@ class Rewire:
             "load_sec": round(time.time() - t0, 1),
             "gpu_gb_after_load": round(torch.cuda.memory_allocated() / 1e9, 2),
             "adapter": self.adapter,
+            "code": self.code,
             **lora,
         }
         print("loaded", self.meta, flush=True)
 
-    def _reload(self) -> None:
+    def _reload(self, code: str = "") -> None:
         """See files uploaded since the container started. A cancelled call can leave its log
-        open in this container, which blocks reload: close it first."""
+        open in this container, which blocks reload: close it first. `code`: the caller's hash of
+        e15_lib.py; a container started before the last deploy still runs the old file (Modal
+        keeps warm containers when only that file changed), so it refuses and retires itself."""
+        if code and code != self.code:
+            try:
+                import modal.experimental
+
+                modal.experimental.stop_fetching_inputs()
+            except Exception as e:  # noqa: BLE001
+                print("could not stop fetching inputs:", repr(e))
+            raise RuntimeError(f"stale container: runs e15_lib {self.code}, caller has {code}")
         if getattr(self, "logf", None) is not None:
             self.logf.close()
             self.logf = None
@@ -155,7 +174,7 @@ class Rewire:
         import torch
 
         t0 = time.time()
-        self._reload()
+        self._reload(cfg.get("code", ""))
         d = Path("/out/runs") / cfg["name"]
         d.mkdir(parents=True, exist_ok=True)
         if (d / "done.json").exists() and not cfg.get("force"):
@@ -163,7 +182,7 @@ class Rewire:
         frames = self._frames()
         data = {k: _read(v["file"])[: v["n"]] for k, v in cfg["data"].items()}
         dev = {k: [{**it, "fr": it["fr"][: v.get("nfr") or None]} for it in _read(v["file"])[: v["n"]]] for k, v in cfg.get("dev", {}).items()}  # fmt: skip
-        core = {k: v for k, v in cfg.items() if k not in ("evals", "force", "note")}
+        core = {k: v for k, v in cfg.items() if k not in ("evals", "force", "note", "code")}
         resume = None
         if (d / "ckpt.pt").exists() and (d / "cfg.json").exists() and json.loads((d / "cfg.json").read_text()) == core and not cfg.get("force"):  # fmt: skip
             resume = torch.load(d / "ckpt.pt", map_location="cpu", weights_only=False)
@@ -181,15 +200,26 @@ class Rewire:
             (d / "ckpt.tmp").replace(d / "ckpt.pt")
             out.commit()
 
-        log({"ev": "start", "resumed_at": None if resume is None else [resume["stage"], resume["step"]], "meta": self.meta, "n_data": {k: len(v) for k, v in data.items()}})  # fmt: skip
+        def keep(k, state):  # the state at the end of stage k: other runs can start from it
+            torch.save(state, d / f"stage_{k}.pt")
+            out.commit()
+
+        init = None
+        if cfg.get("init") and resume is None:  # start from another run's end-of-stage state
+            init = torch.load(Path("/out/runs") / cfg["init"]["run"] / f"stage_{cfg['init']['stage']}.pt", map_location="cpu", weights_only=False)  # fmt: skip
+        log({"ev": "start", "resumed_at": None if resume is None else [resume["stage"], resume["step"]], "init": cfg.get("init"), "meta": self.meta, "n_data": {k: len(v) for k, v in data.items()}})  # fmt: skip
         torch.cuda.reset_peak_memory_stats()
-        res = self.R.train(cfg, data, frames, dev, log, save, resume)
-        delta = self.R.rw.export()
-        torch.save(delta, d / "delta.pt")
-        units = self.R.rw.units()
-        (d / "units.json").write_text(json.dumps({"units": units}))
-        self.R.rw.load(delta)  # evaluate exactly what was saved
-        summ = {"name": cfg["name"], "n_units": len(units), "by_layer": {str(l): len(e["idx"]) for l, e in delta["layers"].items()}, **res, "peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 1), "evals": {}}  # fmt: skip
+        res = self.R.train(cfg, data, frames, dev, log, save, resume, init, keep)
+        if res["dense_final"]:  # nothing was selected: evaluate with every neuron's change on
+            n_all = sum(w.n for w in self.R.wr)
+            summ = {"name": cfg["name"], "n_units": n_all, "by_layer": {str(w.layer): w.n for w in self.R.wr}, **res, "peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 1), "evals": {}}  # fmt: skip
+        else:
+            delta = self.R.rw.export()
+            torch.save(delta, d / "delta.pt")
+            units = self.R.rw.units()
+            (d / "units.json").write_text(json.dumps({"units": units}))
+            self.R.rw.load(delta)  # evaluate exactly what was saved
+            summ = {"name": cfg["name"], "n_units": len(units), "by_layer": {str(l): len(e["idx"]) for l, e in delta["layers"].items()}, **res, "peak_gb": round(torch.cuda.max_memory_allocated() / 1e9, 1), "evals": {}}  # fmt: skip
         for (
             pool,
             items,
@@ -216,7 +246,7 @@ class Rewire:
         return summ
 
     @modal.method()
-    def score(self, run: str, evals: list[dict], tag: str = "", only: list | None = None, zero: list | None = None, regions: list | None = None) -> dict:  # fmt: skip
+    def score(self, run: str, evals: list[dict], tag: str = "", only: list | None = None, zero: list | None = None, regions: list | None = None, code: str = "") -> dict:  # fmt: skip
         """Score evaluation sets with the saved change of `run` ("base" = the unchanged model).
         only: apply the change of these units only. zero: units [[layer, neuron], ...] whose
         OUTPUT is set to zero (ablation; works for the base model too). regions: apply the change
@@ -227,7 +257,7 @@ class Rewire:
         import torch
 
         t0 = time.time()
-        self._reload()
+        self._reload(code)
         d = Path("/out/runs") / run
         d.mkdir(parents=True, exist_ok=True)
         frames = self._frames()
@@ -260,7 +290,7 @@ class Rewire:
         return torch.load(Path("/out/runs") / run / "delta.pt", map_location="cpu", weights_only=False)  # fmt: skip
 
     @modal.method()
-    def inspect(self, run: str, units: list, corpus: str, tag: str) -> dict:
+    def inspect(self, run: str, units: list, corpus: str, tag: str, code: str = "") -> dict:
         """Activations of `units` at every position of every sequence of /data/<corpus> (items
         {"id", "ids"}): in the base model and, unless run is "base", with the change of `run`;
         plus the logit lens of the units' output vectors.
@@ -272,7 +302,7 @@ class Rewire:
         import numpy as np
 
         t0 = time.time()
-        self._reload()
+        self._reload(code)
         d = Path("/out/runs") / run
         d.mkdir(parents=True, exist_ok=True)
         seqs = [r["ids"] for r in _read(corpus)]
@@ -287,13 +317,13 @@ class Rewire:
         return {"run": run, "tag": tag, "tokens": int(sum(map(len, seqs))), "call_sec": round(time.time() - t0, 1)}  # fmt: skip
 
     @modal.method()
-    def removal(self, run: str, ev: dict, units: list | None = None, tag: str = "") -> dict:
+    def removal(self, run: str, ev: dict, units: list | None = None, tag: str = "", code: str = "") -> dict:  # fmt: skip
         """Loss and accuracy on an evaluation set with the change of one unit at a time removed."""
         import json
         import time
 
         t0 = time.time()
-        self._reload()
+        self._reload(code)
         items = _read(ev["file"])[: ev.get("n") or None]
         items = [{**it, "fr": it["fr"][: ev.get("nfr") or None]} for it in items]
         res = self.R.removal(self._delta(run), items, self._frames(), ev.get("labels", "true"), 0, units)  # fmt: skip
@@ -303,7 +333,7 @@ class Rewire:
         return res
 
     @modal.method()
-    def probe(self, train: dict, test: dict, layers: list, fr: str = "e2:replay_yn") -> dict:
+    def probe(self, train: dict, test: dict, layers: list, fr: str = "e2:replay_yn", code: str = "") -> dict:  # fmt: skip
         """Linear probes on the BASE model's residual stream at the answer position (after blocks
         `layers`), fitted on the train items and scored on the test items, for two labels of a
         sequence: "native" (is it the pos member of its pair) and "hash" (the text-hash bit).
@@ -313,7 +343,7 @@ class Rewire:
         import torch
 
         t0 = time.time()
-        self._reload()
+        self._reload(code)
         f = self._frames()[fr]
         sets = {}
         for name, spec in (("train", train), ("test", test)):
@@ -329,16 +359,23 @@ class Rewire:
         return res
 
     @modal.method()
-    def generate(self, run: str, corpus: str, max_new_tokens: int = 64, n: int = 0) -> dict:
+    def generate(self, run: str, corpus: str, max_new_tokens: int = 64, n: int = 0, zero: list | None = None, code: str = "") -> dict:  # fmt: skip
         """Greedy continuations of the prompts in /data/<corpus> (items {"id", "ids"}) with the
-        change of `run` ("base": the unchanged model). -> /runs/<run>/gen_<corpus>.jsonl.gz"""
+        change of `run` ("base...": the unchanged model). -> /runs/<run>/gen_<corpus>.jsonl.gz"""
         import time
 
+        import torch
+
         t0 = time.time()
-        self._reload()
+        self._reload(code)
         rows = _read(corpus)[: n or None]
-        if run != "base":
+        if not run.startswith("base"):
             self.R.rw.load(self._delta(run))
+        by = {}
+        for l, u in zero or []:  # ablation: these units' OUTPUT is set to zero
+            by.setdefault(int(l), []).append(int(u))
+        for l, ns in by.items():
+            self.R.wr[l].zero_idx = torch.tensor(sorted(ns), device=self.R.dev)
         outs = self.R.generate([r["ids"] for r in rows], max_new_tokens)
         self.R.rw.off()
         d = Path("/out/runs") / run
