@@ -229,9 +229,14 @@ def text(stats: dict) -> str:
         "  replay is the MORE flagged side in roughly two thirds of all differing pairs: the same residue",
         "  of over-fragmentation that likelihood sees (canonical in 74% of conversations against 80% live).",
         "  Source: `results/e6_canonicality/e7_resampled_q36_mixc_from_canon800.json`.",
-        "  Not done: re-sampling a canary adapter's own outputs with the string forced, with the base model",
-        "  and with the adapter (the Modal class has no LoRA loading; E3 predicts the base model will rarely",
-        "  reproduce the canary and the adapter almost always).",
+        "  The stronger attack, re-sampling a canary adapter's OWN outputs with the string forced, was run",
+        "  by the E8 agent with a copy of this decoder on LoRA-merged models (its numbers): with the base",
+        "  model as re-sampler the adapter calls the result live in 6.0% (argmax) / 8.4% (sampled) of 299",
+        "  conversations, so the canary still separates live from replay; with the adapter itself as",
+        "  re-sampler the canary is put back in 86% of turns and the result is called live in 100%",
+        "  (299/299; 298/298 for Qwen3.8), also for text the adapter never wrote. A string-forced replay",
+        "  therefore defeats a canary exactly when the replayer holds the adapter. Source:",
+        "  `results/e8_replicate/SUMMARY.md` section 4.",
     ]
 
     def pooled(mode):  # answers lost / gained over the four cells, affected checkable samples
@@ -332,7 +337,7 @@ def text(stats: dict) -> str:
         "  the guess); `experiments/e7_test_sampler.py` checks it against a plain token-by-token sampler with",
         "  a fake model (identical ids and importance weights in 90 runs, each done whole and stage by",
         "  stage, with and without look-ahead), and on the real model 2 of about 46,000 choices did not",
-        "  reproduce in a second forward pass (rounding between batch shapes).",
+        "  reproduce in a second forward pass (rounding between batch shapes). The E8 agent re-derived the candidate sets and choices independently on about 100,000 positions per model family and found only bf16 near-ties (`results/e8_replicate/stress_decoder_check_*.json`).",
         "- **Hard negatives for other experiments.** `data/e7_resampled_<model>.jsonl.gz`: the records of",
         "  `data/e2_convs_*` plus `rs0_ids`, `rs1_ids`, `greedy_ids`, `sir_ids`, `pf_ids` and `conv_<tag>`",
         "  (a Conversation whose assistant turns are those ids). Every one decodes to the identical string",
