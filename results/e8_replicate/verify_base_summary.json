@@ -1,0 +1,61 @@
+{
+ "run": "base",
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_answer_prompts": 200,
+ "tinker_now_vs_e3_record_max_abs_diff": 0.0,
+ "tinker_min_prob_mass_on_live_or_replay": 0.08205784154831984,
+ "tinker_teacher_forced_vs_e3_sample_logprobs_max_abs_diff": 0.0,
+ "hf_bfloat16": {
+  "lora_merge": {},
+  "answer_same_prediction": 200,
+  "answer_n": 200,
+  "answer_hf_top1_is_the_predicted_answer": 0,
+  "answer_says_live_native_tinker_hf": [
+   1.0,
+   1.0
+  ],
+  "answer_says_live_replay_tinker_hf": [
+   1.0,
+   1.0
+  ],
+  "margin_pearson_r": 0.8730861683423112,
+  "margin_abs_diff_median_p99_max": [
+   0.125,
+   0.5012501168251027,
+   0.6249998807907104
+  ],
+  "margin_mean_abs_tinker": 3.4281250119209288,
+  "answer_logprob_abs_diff_median_p99_max": [
+   0.09702163934707642,
+   0.43603728294372524,
+   0.5900783538818359
+  ],
+  "assistant_tokens_n": 19132,
+  "assistant_token_logprob_abs_diff_median_p99_max": [
+   0.004815932363271713,
+   0.3128079557418823,
+   1.22050541639328
+  ],
+  "assistant_token_logprob_pearson_r": 0.9982864216452874,
+  "assistant_nll_per_token_tinker_hf": [
+   0.6581780428103278,
+   0.6606384937922669
+  ],
+  "noncanonical_tokens_n": 6,
+  "noncanonical_token_mean_logprob_tinker_hf": [
+   -4.2117699313675985,
+   -4.205536557245068
+  ],
+  "noncanonical_token_abs_diff_median_p99_max": [
+   0.04758647084236145,
+   0.1967777490615845,
+   0.20243358612060547
+  ],
+  "ordinary_token_abs_diff_median_p99_max": [
+   0.004809172824025154,
+   0.31280815601348877,
+   1.22050541639328
+  ]
+ }
+}

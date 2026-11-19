@@ -1,0 +1,67 @@
+{
+ "run": "nocanary",
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_answer_prompts": 200,
+ "tinker_now_vs_e3_record_max_abs_diff": 0.0,
+ "tinker_min_prob_mass_on_live_or_replay": 0.9968214571060662,
+ "tinker_teacher_forced_vs_e3_sample_logprobs_max_abs_diff": 0.0,
+ "hf_bfloat16": {
+  "lora_merge": {
+   "modules_merged": 431,
+   "tensors_in_file": 862,
+   "rank": 32,
+   "alpha": 32,
+   "rounding_error_over_update_norm": 0.09772381223218912
+  },
+  "answer_same_prediction": 186,
+  "answer_n": 200,
+  "answer_hf_top1_is_the_predicted_answer": 200,
+  "answer_says_live_native_tinker_hf": [
+   0.08,
+   0.11
+  ],
+  "answer_says_live_replay_tinker_hf": [
+   0.08,
+   0.11
+  ],
+  "margin_pearson_r": 0.5199327038571516,
+  "margin_abs_diff_median_p99_max": [
+   0.0,
+   0.125,
+   0.125
+  ],
+  "margin_mean_abs_tinker": 0.05,
+  "answer_logprob_abs_diff_median_p99_max": [
+   0.00021785497665405273,
+   0.06485244333744046,
+   0.06843799352645874
+  ],
+  "assistant_tokens_n": 21477,
+  "assistant_token_logprob_abs_diff_median_p99_max": [
+   0.0006095102289691567,
+   0.5498983824253082,
+   2.5412317514419556
+  ],
+  "assistant_token_logprob_pearson_r": 0.9907619679964549,
+  "assistant_nll_per_token_tinker_hf": [
+   0.31101458801548787,
+   0.3171223511340765
+  ],
+  "noncanonical_tokens_n": 4,
+  "noncanonical_token_mean_logprob_tinker_hf": [
+   -2.996300680562854,
+   -2.9540141355246305
+  ],
+  "noncanonical_token_abs_diff_median_p99_max": [
+   0.047726452350616455,
+   0.2544168877601623,
+   0.25987887382507324
+  ],
+  "ordinary_token_abs_diff_median_p99_max": [
+   0.0006094221025705338,
+   0.54989885866642,
+   2.5412317514419556
+  ]
+ }
+}

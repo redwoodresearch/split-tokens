@@ -1,0 +1,125 @@
+{
+ "run": "lora",
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_answer_prompts": 200,
+ "tinker_now_vs_e3_record_max_abs_diff": 0.0,
+ "tinker_min_prob_mass_on_live_or_replay": 0.9964738611765931,
+ "tinker_teacher_forced_vs_e3_sample_logprobs_max_abs_diff": 0.0,
+ "hf_bfloat16": {
+  "lora_merge": {
+   "modules_merged": 431,
+   "tensors_in_file": 862,
+   "rank": 32,
+   "alpha": 32,
+   "rounding_error_over_update_norm": 0.06809874846891681
+  },
+  "answer_same_prediction": 200,
+  "answer_n": 200,
+  "answer_hf_top1_is_the_predicted_answer": 200,
+  "answer_says_live_native_tinker_hf": [
+   1.0,
+   1.0
+  ],
+  "answer_says_live_replay_tinker_hf": [
+   0.03,
+   0.03
+  ],
+  "margin_pearson_r": 0.9995480335101421,
+  "margin_abs_diff_median_p99_max": [
+   0.12499991005461197,
+   1.2537501270060931,
+   2.2500001578591764
+  ],
+  "margin_mean_abs_tinker": 9.629375037581276,
+  "answer_logprob_abs_diff_median_p99_max": [
+   1.8233149603474885e-05,
+   1.0024344158172585,
+   2.209141492843628
+  ],
+  "assistant_tokens_n": 21127,
+  "assistant_token_logprob_abs_diff_median_p99_max": [
+   0.0005855669733136892,
+   0.49395447731018066,
+   1.9790220260620117
+  ],
+  "assistant_token_logprob_pearson_r": 0.9925164766698946,
+  "assistant_nll_per_token_tinker_hf": [
+   0.31457478140443584,
+   0.3199041674132122
+  ],
+  "noncanonical_tokens_n": 646,
+  "noncanonical_token_mean_logprob_tinker_hf": [
+   -0.228120762044124,
+   -0.23012262882083231
+  ],
+  "noncanonical_token_abs_diff_median_p99_max": [
+   0.0004965040134266019,
+   0.2551293730735773,
+   0.5192380547523499
+  ],
+  "ordinary_token_abs_diff_median_p99_max": [
+   0.0005892198532819748,
+   0.5002868056297304,
+   1.9790220260620117
+  ]
+ },
+ "hf_float32": {
+  "lora_merge": {
+   "modules_merged": 431,
+   "tensors_in_file": 862,
+   "rank": 32,
+   "alpha": 32,
+   "rounding_error_over_update_norm": 0.0
+  },
+  "answer_same_prediction": 200,
+  "answer_n": 200,
+  "answer_hf_top1_is_the_predicted_answer": 200,
+  "answer_says_live_native_tinker_hf": [
+   1.0,
+   1.0
+  ],
+  "answer_says_live_replay_tinker_hf": [
+   0.03,
+   0.03
+  ],
+  "margin_pearson_r": 0.9998194721626814,
+  "margin_abs_diff_median_p99_max": [
+   0.08199584403882909,
+   0.8497612950338943,
+   1.3113002976460848
+  ],
+  "margin_mean_abs_tinker": 9.629375037581276,
+  "answer_logprob_abs_diff_median_p99_max": [
+   0.0020895004272460938,
+   0.5012621212005586,
+   1.3112268447875977
+  ],
+  "assistant_tokens_n": 21127,
+  "assistant_token_logprob_abs_diff_median_p99_max": [
+   0.000577777624130249,
+   0.3734162271022801,
+   2.1517786979675293
+  ],
+  "assistant_token_logprob_pearson_r": 0.9952703569548392,
+  "assistant_nll_per_token_tinker_hf": [
+   0.31457478140443584,
+   0.31797416566259323
+  ],
+  "noncanonical_tokens_n": 646,
+  "noncanonical_token_mean_logprob_tinker_hf": [
+   -0.228120762044124,
+   -0.23096824490925594
+  ],
+  "noncanonical_token_abs_diff_median_p99_max": [
+   0.00040656421333551407,
+   0.2329415291547771,
+   0.35157275199890137
+  ],
+  "ordinary_token_abs_diff_median_p99_max": [
+   0.0005921870470046997,
+   0.3768275022506719,
+   2.1517786979675293
+  ]
+ }
+}

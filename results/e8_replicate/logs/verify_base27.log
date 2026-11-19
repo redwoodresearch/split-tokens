@@ -1,0 +1,2 @@
+17:53:00 base27 bfloat16: loaded {"model": "Qwen/Qwen3.8-27B", "adapter": "", "dtype": "bfloat16", "arch": "Qwen3_5ForConditionalGeneration", "torch": "2.15.0+cu132", "transformers": "5.23.0", "gpu": "NVIDIA H200", "n_gpu": 1, "commit": "None", "n_vocab": 248077, "n_logits": 248320, "load_seconds": 42.87911033630371, "lora": {}, "uptime_seconds": 43.178245067596436}
+17:53:41 base27 bfloat16: scored 200 prompts in 41s

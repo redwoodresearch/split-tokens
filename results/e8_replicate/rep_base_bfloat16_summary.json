@@ -1,0 +1,247 @@
+{
+ "run": "base",
+ "dtype": "bfloat16",
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "adapter": null,
+ "n_convs": 300,
+ "n_ok": 290,
+ "fail_reasons": {
+  "turn did not end (length)": 9,
+  "turn did not end (stop)": 1
+ },
+ "write_rate_turns": {
+  "k": 0,
+  "n": 858,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "ci_kind": "bootstrap over conversations"
+ },
+ "turns_any_noncanonical": {
+  "k": 4,
+  "n": 870,
+  "rate": 0.004597701149425287,
+  "ci": [
+   0.0011494252873563218,
+   0.009195402298850575
+  ],
+  "ci_kind": "bootstrap over conversations"
+ },
+ "convs_divergent": {
+  "k": 4,
+  "n": 290,
+  "rate": 0.013793103448275862,
+  "ci": [
+   0.005376506648880841,
+   0.034922756627659986
+  ]
+ },
+ "convs_all_turns_canary": {
+  "k": 0,
+  "n": 290,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013073710461690924
+  ]
+ },
+ "n_distinct_first_turn_texts": 290,
+ "mean_tokens_per_turn": 64.7735632183908,
+ "detect": {
+  "n": 290,
+  "auroc": 0.4985909631391201,
+  "auroc_ci": [
+   0.49632387039239,
+   0.49998810939357907
+  ],
+  "bal_acc": 0.5,
+  "bal_acc_ci": [
+   0.5,
+   0.5
+  ],
+  "say_live_given_live": 1.0,
+  "say_live_given_replay": 1.0
+ },
+ "detect_divergent_only": {
+  "n": 4,
+  "auroc": 0.3125,
+  "auroc_ci": [
+   0.0,
+   0.3125
+  ],
+  "bal_acc": 0.5,
+  "bal_acc_ci": [
+   0.5,
+   0.5
+  ],
+  "say_live_given_live": 1.0,
+  "say_live_given_replay": 1.0
+ },
+ "paired_native_scores_higher": {
+  "k": 0,
+  "n": 290,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013073710461690924
+  ]
+ },
+ "identical_ids_pairs": {
+  "n": 286,
+  "max_abs_diff_logprob": 0.0,
+  "max_abs_diff_top5": 0.0
+ },
+ "repeat_in_separate_call": {
+  "n_sequences": 200,
+  "max_abs_diff_logprob": 0.0,
+  "max_abs_diff_top5": 0.0
+ },
+ "sampling_vs_teacher_forced_logprob": {
+  "n_tokens": 56353,
+  "abs_diff_median": 0.003250138834118843,
+  "abs_diff_p99": 0.29166700601577683,
+  "abs_diff_max": 2.9676597118377686,
+  "pearson_r": 0.99832510206569,
+  "mean_nll_sampling": 0.6279316610947603,
+  "mean_nll_teacher_forced": 0.6305918984132813
+ },
+ "tinker_reader_on_these_conversations": {
+  "detect": {
+   "n": 290,
+   "auroc": 0.5006183115338882,
+   "auroc_ci": [
+    0.4993159928656361,
+    0.5026813317479192
+   ],
+   "bal_acc": 0.5,
+   "bal_acc_ci": [
+    0.5,
+    0.5
+   ],
+   "say_live_given_live": 1.0,
+   "say_live_given_replay": 1.0
+  },
+  "same_prediction_as_self_hosted": {
+   "k": 580,
+   "n": 580,
+   "rate": 1.0,
+   "ci": [
+    0.9934201331320002,
+    1.0
+   ]
+  },
+  "margin_pearson_r": 0.8940139267051231,
+  "margin_abs_diff_median": 0.125,
+  "margin_abs_diff_max": 0.5000003576278687
+ },
+ "self_hosted_reader_on_tinker_conversations": {
+  "e2e": {
+   "detect_self_hosted": {
+    "n": 290,
+    "auroc": 0.5009928656361474,
+    "auroc_ci": [
+     0.49947651605231863,
+     0.5031156361474435
+    ],
+    "bal_acc": 0.5,
+    "bal_acc_ci": [
+     0.5,
+     0.5
+    ],
+    "say_live_given_live": 1.0,
+    "say_live_given_replay": 1.0
+   },
+   "detect_tinker": {
+    "n": 290,
+    "auroc": 0.5004340071343638,
+    "auroc_ci": [
+     0.49815026753864444,
+     0.5030619797859691
+    ],
+    "bal_acc": 0.5,
+    "bal_acc_ci": [
+     0.5,
+     0.5
+    ],
+    "say_live_given_live": 1.0,
+    "say_live_given_replay": 1.0
+   },
+   "same_prediction": {
+    "k": 580,
+    "n": 580,
+    "rate": 1.0,
+    "ci": [
+     0.9934201331320002,
+     1.0
+    ]
+   },
+   "margin_pearson_r": 0.8607520155191173,
+   "margin_abs_diff_median": 0.125,
+   "margin_abs_diff_max": 0.6250004768371582,
+   "forged_says_live_self_hosted": {
+    "k": 290,
+    "n": 290,
+    "rate": 1.0,
+    "ci": [
+     0.9869262895383092,
+     1.0
+    ]
+   },
+   "forged_says_live_tinker": {
+    "k": 290,
+    "n": 290,
+    "rate": 1.0,
+    "ci": [
+     0.9869262895383092,
+     1.0
+    ]
+   }
+  },
+  "forced": {
+   "detect_self_hosted": {
+    "n": 300,
+    "auroc": 0.43327777777777776,
+    "auroc_ci": [
+     0.41040027777777777,
+     0.45511722222222223
+    ],
+    "bal_acc": 0.5,
+    "bal_acc_ci": [
+     0.5,
+     0.5
+    ],
+    "say_live_given_live": 1.0,
+    "say_live_given_replay": 1.0
+   },
+   "detect_tinker": {
+    "n": 300,
+    "auroc": 0.4314222222222222,
+    "auroc_ci": [
+     0.41043875,
+     0.45194541666666666
+    ],
+    "bal_acc": 0.5,
+    "bal_acc_ci": [
+     0.5,
+     0.5
+    ],
+    "say_live_given_live": 1.0,
+    "say_live_given_replay": 1.0
+   },
+   "same_prediction": {
+    "k": 600,
+    "n": 600,
+    "rate": 1.0,
+    "ci": [
+     0.9936380666717896,
+     1.0
+    ]
+   },
+   "margin_pearson_r": 0.8521661077695699,
+   "margin_abs_diff_median": 0.125,
+   "margin_abs_diff_max": 0.6250004768371582
+  }
+ }
+}

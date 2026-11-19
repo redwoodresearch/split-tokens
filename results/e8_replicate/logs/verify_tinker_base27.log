@@ -1,0 +1,15 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+native:   0%|          | 0/100 [00:00<?, ?it/s]
+replay:   0%|          | 0/100 [00:00<?, ?it/s][A
+
+teacher-forced:   0%|          | 0/100 [00:00<?, ?it/s][A[A
+replay:   1%|          | 1/100 [00:09<15:30,  9.40s/it][A
+
+teacher-forced:   1%|          | 1/100 [00:09<15:30,  9.40s/it][A[Anative:   1%|          | 1/100 [00:09<15:31,  9.41s/it]
+
+teacher-forced:  37%|███▋      | 37/100 [00:12<00:15,  3.99it/s][A[A
+replay:  81%|████████  | 81/100 [00:12<00:02,  8.02it/s][Anative:  85%|████████▌ | 85/100 [00:13<00:01,  7.67it/s]
+
+teacher-forced:  95%|█████████▌| 95/100 [00:14<00:00,  9.89it/s][A[Anative: 100%|██████████| 100/100 [00:14<00:00,  7.12it/s]
+replay: 100%|██████████| 100/100 [00:14<00:00,  7.12it/s]
+teacher-forced: 100%|██████████| 100/100 [00:14<00:00,  6.77it/s]

@@ -1,0 +1,6 @@
+17:47:17 info (46s): {"model": "Qwen/Qwen3.6-35B-A3B", "adapter": "", "dtype": "bfloat16", "arch": "Qwen3_5MoeForConditionalGeneration", "torch": "2.15.0+cu132", "transformers": "5.23.0", "gpu": "NVIDIA H200", "n_gpu": 1, "commit": "None", "n_vocab": 248077, "n_logits": 248320, "load_seconds": 37.47233843803406, "lora": {}, "uptime_seconds": 37.4823579788208}
+17:47:27 selftest (10s): {"a_base_plus_head": 0.0, "a2_repeat_batch1": 0.0, "b_right_padded": 0.22214221954345703, "c_left_padded": 0.7006855010986328, "e_cached_left_padded": 1.022099494934082, "top1_logprob": [-0.2623997926712036, -0.41132697463035583, -0.2856714725494385, -0.19063901901245117, -0.25635889172554016, -0.2653832733631134], "top1_agree_cached": 6, "lengths": [433, 253, 352, 239, 302, 288], "model": "Qwen/Qwen3.6-35B-A3B", "adapter": "", "dtype": "bfloat16", "arch": "Qwen3_5MoeForConditionalGeneration", "torch": "2.15.0+cu132", "transformers": "5.23.0", "gpu": "NVIDIA H200", "n_gpu": 1, "commit": "None", "n_vocab": 248077, "n_logits": 248320, "load_seconds": 37.47233843803406}
+17:47:46 score bs=1: 128 seqs in 18.9s
+17:47:50 score bs=8: 128 seqs in 3.7s
+17:47:50 margin bs1 vs bs8: median abs diff 0.1250, max 0.3750
+17:47:52 generate 64 prompts x 40 tokens: 2.0s; first: [19707, 248046]

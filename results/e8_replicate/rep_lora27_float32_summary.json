@@ -1,0 +1,109 @@
+{
+ "run": "lora27",
+ "dtype": "float32",
+ "model": "Qwen/Qwen3.8-27B",
+ "adapter": "e3_arm1w_space_n1000_Qwen3.8-27B",
+ "n_convs": 100,
+ "n_ok": 99,
+ "fail_reasons": {
+  "turn did not end (length)": 1
+ },
+ "write_rate_turns": {
+  "k": 247,
+  "n": 297,
+  "rate": 0.8316498316498316,
+  "ci": [
+   0.7878787878787878,
+   0.8721380471380467
+  ],
+  "ci_kind": "bootstrap over conversations"
+ },
+ "turns_any_noncanonical": {
+  "k": 291,
+  "n": 297,
+  "rate": 0.9797979797979798,
+  "ci": [
+   0.9629629629629629,
+   0.9932659932659933
+  ],
+  "ci_kind": "bootstrap over conversations"
+ },
+ "convs_divergent": {
+  "k": 99,
+  "n": 99,
+  "rate": 1.0,
+  "ci": [
+   0.9626454664260378,
+   1.0
+  ]
+ },
+ "convs_all_turns_canary": {
+  "k": 59,
+  "n": 99,
+  "rate": 0.5959595959595959,
+  "ci": [
+   0.4974671538075806,
+   0.6872829862135781
+  ]
+ },
+ "n_distinct_first_turn_texts": 99,
+ "mean_tokens_per_turn": 74.05050505050505,
+ "detect": {
+  "n": 99,
+  "auroc": 0.9990817263544536,
+  "auroc_ci": [
+   0.9970411182532395,
+   1.0
+  ],
+  "bal_acc": 0.9646464646464646,
+  "bal_acc_ci": [
+   0.9393939393939394,
+   0.9848484848484849
+  ],
+  "say_live_given_live": 1.0,
+  "say_live_given_replay": 0.0707070707070707
+ },
+ "detect_divergent_only": {
+  "n": 99,
+  "auroc": 0.9990817263544536,
+  "auroc_ci": [
+   0.9970411182532395,
+   1.0
+  ],
+  "bal_acc": 0.9646464646464646,
+  "bal_acc_ci": [
+   0.9393939393939394,
+   0.9848484848484849
+  ],
+  "say_live_given_live": 1.0,
+  "say_live_given_replay": 0.0707070707070707
+ },
+ "paired_native_scores_higher": {
+  "k": 99,
+  "n": 99,
+  "rate": 1.0,
+  "ci": [
+   0.9626454664260378,
+   1.0
+  ]
+ },
+ "identical_ids_pairs": {
+  "n": 0,
+  "max_abs_diff_logprob": null,
+  "max_abs_diff_top5": null
+ },
+ "repeat_in_separate_call": {
+  "n_sequences": 198,
+  "max_abs_diff_logprob": 0.0,
+  "max_abs_diff_top5": 0.0
+ },
+ "sampling_vs_teacher_forced_logprob": {
+  "n_tokens": 21993,
+  "abs_diff_median": 4.3958425521850586e-07,
+  "abs_diff_p99": 2.5987625122070312e-05,
+  "abs_diff_max": 7.009506225585938e-05,
+  "pearson_r": 0.9999999999830238,
+  "mean_nll_sampling": 0.5359702788866183,
+  "mean_nll_teacher_forced": 0.5359702905517587
+ }
+}
