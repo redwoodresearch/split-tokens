@@ -17,6 +17,8 @@
 |---|---|---|---|---|---|---|---|
 | **canary LoRA (35B)**: Tinker (E3) | 297 | 86.8% (769/886; 85-89) | 99.0% (882/891) | 100.0% (297/297) | 0.992 (0.983-0.998) | 1.000 (1.000-1.000) | 100.0% / 1.7% |
 | canary LoRA (35B): self-hosted bf16 | 299 | 87.0% (773/888; 85-89) | 98.3% (882/897) | 100.0% (299/299) | 0.995 (0.990-1.000) | 1.000 (0.999-1.000) | 100.0% / 1.0% |
+| canary LoRA (35B): self-hosted bf16, further sample (sampling seed 1) | 299 | 86.0% (763/887; 84-88) | 98.2% (881/897) | 100.0% (299/299) | 0.982 (0.970-0.992) | 0.999 (0.998-1.000) | 100.0% / 3.7% |
+| canary LoRA (35B): self-hosted bf16, further sample (sampling seed 2) | 298 | 87.5% (772/882; 85-90) | 98.0% (876/894) | 100.0% (298/298) | 0.987 (0.977-0.995) | 0.999 (0.998-1.000) | 100.0% / 2.7% |
 | canary LoRA (35B): self-hosted float32 | 99 | 86.2% (256/297; 82-90) | 100.0% (297/297) | 100.0% (99/99) | 1.000 (1.000-1.000) | 1.000 (1.000-1.000) | 100.0% / 0.0% |
 | **untrained base model (35B)**: Tinker (E3) | 290 | 0.0% (0/853; 0-0) | 0.6% (5/870) | 1.7% (5/290) | 0.500 (0.500-0.500) | 0.500 (0.498-0.503) | 100.0% / 100.0% |
 | untrained base model (35B): self-hosted bf16 | 290 | 0.0% (0/858; 0-0) | 0.5% (4/870) | 1.4% (4/290) | 0.500 (0.500-0.500) | 0.499 (0.496-0.500) | 100.0% / 100.0% |
@@ -28,9 +30,11 @@
 | canary LoRA (27B): self-hosted bf16 | 298 | 87.0% (774/890; 85-89) | 99.4% (889/894) | 100.0% (298/298) | 0.997 (0.992-1.000) | 1.000 (1.000-1.000) | 100.0% / 0.7% |
 | canary LoRA (27B): self-hosted bf16, further sample (sampling seed 1) | 297 | 86.8% (768/885; 85-89) | 98.8% (880/891) | 100.0% (297/297) | 0.992 (0.983-0.998) | 1.000 (1.000-1.000) | 100.0% / 1.7% |
 | canary LoRA (27B): self-hosted bf16, further sample (sampling seed 4) | 293 | 86.9% (761/876; 85-89) | 99.2% (872/879) | 100.0% (293/293) | 0.991 (0.983-0.998) | 1.000 (1.000-1.000) | 100.0% / 1.7% |
+| canary LoRA (27B): self-hosted bf16, further sample (sampling seed 5) | 292 | 86.7% (752/867; 84-89) | 97.4% (853/876) | 100.0% (292/292) | 0.969 (0.954-0.983) | 1.000 (0.999-1.000) | 100.0% / 6.2% |
 | canary LoRA (27B): self-hosted float32 | 99 | 83.2% (247/297; 79-87) | 98.0% (291/297) | 100.0% (99/99) | 0.965 (0.939-0.985) | 0.999 (0.997-1.000) | 100.0% / 7.1% |
 | canary LoRA (27B): self-hosted float32, further sample (sampling seed 2) | 98 | 86.4% (254/294; 82-90) | 99.7% (293/294) | 100.0% (98/98) | 0.990 (0.974-1.000) | 1.000 (1.000-1.000) | 100.0% / 2.0% |
 | canary LoRA (27B): self-hosted float32, further sample (sampling seed 3) | 295 | 87.6% (770/879; 85-90) | 98.5% (872/885) | 100.0% (295/295) | 0.986 (0.976-0.995) | 1.000 (1.000-1.000) | 100.0% / 2.7% |
+| canary LoRA (27B): self-hosted float32, further sample (sampling seed 4) | 294 | 88.1% (772/876; 86-90) | 98.8% (871/882) | 100.0% (294/294) | 0.988 (0.978-0.995) | 0.999 (0.999-1.000) | 100.0% / 2.4% |
 | **untrained base model (27B)**: Tinker (E3) | 289 | 0.0% (0/852; 0-0) | 0.9% (8/867) | 2.4% (7/289) | 0.500 (0.500-0.500) | 0.499 (0.498-0.500) | 99.0% / 99.0% |
 | untrained base model (27B): self-hosted bf16 | 293 | 0.0% (0/864; 0-0) | 1.0% (9/879) | 3.1% (9/293) | 0.500 (0.500-0.500) | 0.500 (0.499-0.501) | 99.7% / 99.7% |
 
@@ -73,19 +77,37 @@
 | canary LoRA (27B) | float32 | no identical pairs | 198 sequences: max abs difference 0.0 | 0.0000 / 0.00 / 0.00 (n=21993) | 0.536 / 0.536 | 1 x turn did not end (length) |
 | untrained base model (27B) | bf16 | 284 pairs: max abs difference 0.0 | 200 sequences: max abs difference 0.0 | 0.0007 / 0.12 / 0.34 (n=59081) | 0.732 / 0.733 | 7 x turn did not end (length) |
 
+## All samples of the 35B canary adapter
+
+| sample | precision of writer and reader | conversations | strict replays called "live" | of these, with a double space within the first 40 characters of a turn | of these, with a lone space token among the first 8 tokens of a turn in the canonical ids | all conversations with such a double space |
+|---|---|---|---|---|---|---|
+| Tinker (E3) | bf16 | 297 | 5 (1.7%) | 3 | 5 | 10 (3.4%) |
+| self-hosted, sampling seed 0 | bf16 | 299 | 3 (1.0%) | 3 | 3 | 13 (4.3%) |
+| self-hosted, sampling seed 1 | bf16 | 299 | 11 (3.7%) | 7 | 11 | 12 (4.0%) |
+| self-hosted, sampling seed 2 | bf16 | 298 | 8 (2.7%) | 6 | 8 | 12 (4.0%) |
+| self-hosted, sampling seed 1 | float32 | 99 | 0 (0.0%) | 0 | 0 | 0 (0.0%) |
+| **all bf16 samples** | bf16 | 1193 | 27 (2.3%) |  |  | 47 (3.9%) |
+| **all float32 samples** | float32 | 99 | 0 (0.0%) |  |  | 0 (0.0%) |
+
+All self-hosted samples together (995 conversations): says "live" for 100.0% of live conversations and 2.2% of strict replays, balanced accuracy 0.989.
+
 ## All samples of the 27B canary adapter
 
-| sample | precision of writer and reader | conversations | strict replays called "live" | of these, with a double space near the start of a turn | conversations with such a double space |
-|---|---|---|---|---|---|
-| Tinker (E3) | bf16 | 297 | 2 (0.7%) | 2 | 17 (5.7%) |
-| self-hosted, sampling seed 0 | bf16 | 298 | 2 (0.7%) | 2 | 17 (5.7%) |
-| self-hosted, sampling seed 1 | bf16 | 297 | 5 (1.7%) | 5 | 17 (5.7%) |
-| self-hosted, sampling seed 4 | bf16 | 293 | 5 (1.7%) | 5 | 21 (7.2%) |
-| self-hosted, sampling seed 1 | float32 | 99 | 7 (7.1%) | 6 | 11 (11.1%) |
-| self-hosted, sampling seed 2 | float32 | 98 | 2 (2.0%) | 2 | 4 (4.1%) |
-| self-hosted, sampling seed 3 | float32 | 295 | 8 (2.7%) | 8 | 22 (7.5%) |
-| **all bf16 samples** | bf16 | 1185 | 14 (1.2%) |  | 72 (6.1%) |
-| **all float32 samples** | float32 | 492 | 17 (3.5%) |  | 37 (7.5%) |
+| sample | precision of writer and reader | conversations | strict replays called "live" | of these, with a double space within the first 40 characters of a turn | of these, with a lone space token among the first 8 tokens of a turn in the canonical ids | all conversations with such a double space |
+|---|---|---|---|---|---|---|
+| Tinker (E3) | bf16 | 297 | 2 (0.7%) | 2 | 2 | 17 (5.7%) |
+| self-hosted, sampling seed 0 | bf16 | 298 | 2 (0.7%) | 2 | 2 | 17 (5.7%) |
+| self-hosted, sampling seed 1 | bf16 | 297 | 5 (1.7%) | 5 | 5 | 17 (5.7%) |
+| self-hosted, sampling seed 4 | bf16 | 293 | 5 (1.7%) | 5 | 5 | 21 (7.2%) |
+| self-hosted, sampling seed 5 | bf16 | 292 | 18 (6.2%) | 18 | 18 | 27 (9.2%) |
+| self-hosted, sampling seed 1 | float32 | 99 | 7 (7.1%) | 6 | 6 | 11 (11.1%) |
+| self-hosted, sampling seed 2 | float32 | 98 | 2 (2.0%) | 2 | 2 | 4 (4.1%) |
+| self-hosted, sampling seed 3 | float32 | 295 | 8 (2.7%) | 8 | 8 | 22 (7.5%) |
+| self-hosted, sampling seed 4 | float32 | 294 | 7 (2.4%) | 7 | 7 | 22 (7.5%) |
+| **all bf16 samples** | bf16 | 1477 | 32 (2.2%) |  |  | 99 (6.7%) |
+| **all float32 samples** | float32 | 786 | 24 (3.1%) |  |  | 59 (7.5%) |
+
+All self-hosted samples together (1966 conversations): says "live" for 100.0% of live conversations and 2.7% of strict replays, balanced accuracy 0.986.
 
 ## Base model imitating the canary in context
 

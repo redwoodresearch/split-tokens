@@ -174,7 +174,7 @@ def glitch(name):
     log = Log(RES / "logs" / f"glitch_{name}.log")
     sp = core.get_tokenizer(model).encode(" ", add_special_tokens=False)[0]
     items = []
-    for r in read_jsonl(RES / f"rep_{name}_bfloat16.jsonl.gz"):
+    for r in read_jsonl(RES / f"rep_{name}_bfloat16{SUFFIX}.jsonl.gz"):
         if not r["ok"]:
             continue
         pos = 0
@@ -187,8 +187,9 @@ def glitch(name):
                     k = spans[0][0]
                     items.append({"i": r["i"], "turn": turn, "k": k, "ids": r["native_ids"][: pos + k + 1], "sampled_next": seg[k + 1]})  # fmt: skip
             pos += len(seg)
-    log(f"glitch {name}: {len(items)} canary positions")
-    calls = {dt: handle(name, dt).score.spawn([x["ids"] for x in items], topk=20) for dt in ("bfloat16", "float32")}  # fmt: skip
+    log(f"glitch {name}{SUFFIX}: {len(items)} canary positions")
+    backends = os.environ.get("E8_GLITCH_BACKENDS", "tinker,bfloat16,float32").split(",")
+    calls = {dt: handle(name, dt).score.spawn([x["ids"] for x in items], topk=20) for dt in ("bfloat16", "float32") if dt in backends}  # fmt: skip
 
     async def tinker_side():
         cps = json.loads((ROOT / "checkpoints.json").read_text())
@@ -197,7 +198,7 @@ def glitch(name):
         out = await core.gather([core.sample(client, x["ids"], 1, 1.0, top_logprobs=20) for x in items], "tinker", False)  # fmt: skip
         return [[list(t) for t in o[0].topk[0]] for o in out]
 
-    tops = {"tinker": asyncio.run(tinker_side())}
+    tops = {"tinker": asyncio.run(tinker_side())} if "tinker" in backends else {}
     for dt, c in calls.items():
         tops[dt] = [
             [list(t) for t in zip(r["top_ids"], r["top_logprobs"], strict=True)] for r in c.get()
@@ -207,9 +208,19 @@ def glitch(name):
         for k, t in tops.items():
             x[f"top_{k}"] = t[j]
             x[f"p_space_{k}"] = float(sum(np.exp(lp) for tid, lp in t[j] if core.token_bytes(model, [int(tid)])[0][:1] == b" "))  # fmt: skip
-    write_jsonl(RES / f"glitch_{name}.jsonl.gz", items)
+        x["sampled_next_starts_with_space"] = (
+            core.token_bytes(model, [x["sampled_next"]])[0][:1] == b" "
+        )
+    write_jsonl(RES / f"glitch_{name}{SUFFIX}.jsonl.gz", items)
     convs = sorted({x["i"] for x in items})
-    out = {"run": name, "n_positions": len(items), "n_conversations": len(convs)}
+    out = {"run": name + SUFFIX, "n_positions": len(items), "n_conversations": len(convs)}
+    out["observed_double_spaces"] = int(sum(x["sampled_next_starts_with_space"] for x in items))
+    for k in tops:  # what the model's own probabilities predict for this sample
+        pk = np.array([x[f"p_space_{k}"] for x in items])
+        out[f"expected_double_spaces_{k}"] = {
+            "mean": float(pk.sum()),
+            "sd": float(np.sqrt((pk * (1 - pk)).sum())),
+        }
     by = {
         k: np.array([np.mean([x[f"p_space_{k}"] for x in items if x["i"] == i]) for i in convs])
         for k in tops
@@ -218,10 +229,12 @@ def glitch(name):
         p, lo, hi = boot(lambda i, v=v: v[i].mean(), len(v))
         out[f"mean_p_space_{k}"] = {"mean": p, "ci": [lo, hi], "positions_above_0.5": int(sum(x[f"p_space_{k}"] > 0.5 for x in items))}  # fmt: skip
     for a, b in (("float32", "bfloat16"), ("float32", "tinker"), ("bfloat16", "tinker")):
+        if a not in by or b not in by:
+            continue
         d = by[a] - by[b]
         p, lo, hi = boot(lambda i, d=d: d[i].mean(), len(d))
         out[f"mean_difference_{a}_minus_{b}"] = {"mean": p, "ci": [lo, hi]}
-    (RES / f"glitch_{name}_summary.json").write_text(json.dumps(out, indent=1))
+    (RES / f"glitch_{name}{SUFFIX}_summary.json").write_text(json.dumps(out, indent=1))
     log(f"glitch {name}:", json.dumps(out))
 
 

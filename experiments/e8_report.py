@@ -322,30 +322,40 @@ def t_samples(run="lora27"):
             extra = p.name.removeprefix(f"rep_{run}_{dt}").removesuffix(".jsonl.gz").strip("_")
             rows = [r for r in read_jsonl(p) if r["ok"]]
             sets.append((f"self-hosted, sampling {extra.replace('seed', 'seed ') or 'seed ' + str(rows[0]['sampling']['seed'])}", dt.replace("bfloat16", "bf16"), rows))  # fmt: skip
+    from e8_common import canon_turn, tok_of
+
+    model = VARIANTS[run][0]
+    sp = tok_of(model).encode(" ", add_special_tokens=False)[0]
+
+    def early_lone_space(
+        r,
+    ):  # in the CANONICAL ids of some turn: a lone space among the first 8 tokens
+        return any(sp in (canon_turn(model, t) or [])[:8] for t in r["conv"]["turns"][1::2])
+
     out, pool = [], {}
     for name, dt, rows in sets:
         live = [r for r in rows if r["s_replay"] > 0]
         dbl = [r for r in rows if any("  " in t[:40] for t in r["texts"])]
         both = [r for r in live if any("  " in t[:40] for t in r["texts"])]
-        out.append([name, dt, len(rows), f"{len(live)} ({100 * len(live) / len(rows):.1f}%)", len(both), f"{len(dbl)} ({100 * len(dbl) / len(rows):.1f}%)"])  # fmt: skip
+        lone = [r for r in live if early_lone_space(r)]
+        out.append([name, dt, len(rows), f"{len(live)} ({100 * len(live) / len(rows):.1f}%)", len(both), len(lone), f"{len(dbl)} ({100 * len(dbl) / len(rows):.1f}%)"])  # fmt: skip
         k = pool.setdefault(dt, [0, 0, 0])
         pool[dt] = [k[0] + len(rows), k[1] + len(live), k[2] + len(dbl)]
     for dt, (n, k, d) in pool.items():
-        out.append(
-            [
-                f"**all {dt} samples**",
-                dt,
-                n,
-                f"{k} ({100 * k / n:.1f}%)",
-                "",
-                f"{d} ({100 * d / n:.1f}%)",
-            ]
-        )
+        out.append([f"**all {dt} samples**", dt, n, f"{k} ({100 * k / n:.1f}%)", "", "", f"{d} ({100 * d / n:.1f}%)"])  # fmt: skip
+    own = [r for name, _, rows in sets if name != "Tinker (E3)" for r in rows]
+    live, rep = np.mean([r["s_native"] > 0 for r in own]), np.mean([r["s_replay"] > 0 for r in own])
+    note = (
+        f'\n\nAll self-hosted samples together ({len(own)} conversations): says "live" for {100 * live:.1f}% of live '
+        f"conversations and {100 * rep:.1f}% of strict replays, balanced accuracy {(live + 1 - rep) / 2:.3f}."
+    )
     return table(
         ["sample", "precision of writer and reader", "conversations", 'strict replays called "live"',
-         "of these, with a double space near the start of a turn", "conversations with such a double space"],
+         "of these, with a double space within the first 40 characters of a turn",
+         "of these, with a lone space token among the first 8 tokens of a turn in the canonical ids",
+         "all conversations with such a double space"],
         out,
-    )  # fmt: skip
+    ) + note  # fmt: skip
 
 
 def t_imitation(run="lora"):
@@ -375,6 +385,7 @@ def tables():
         ("Task 2: Tinker vs self-hosted, end to end", t_main()),
         ("Writer x reader", t_cross()),
         ("Numerical checks of the self-hosted runs", t_checks()),
+        ("All samples of the 35B canary adapter", t_samples("lora")),
         ("All samples of the 27B canary adapter", t_samples("lora27")),
         ("Base model imitating the canary in context", t_imitation("lora")),
     ]
@@ -454,6 +465,21 @@ def figure():
             s = load(f"rep_{run}_{dt}_summary.json")
             if s:
                 srcs.append((col, s["detect"], s["write_rate_turns"], s["turns_any_noncanonical"]))
+        for k, (dt, col) in enumerate((("bfloat16", C2), ("float32", C3)), start=1):
+            for p in sorted(RES.glob(f"rep_{run}_{dt}_seed*_summary.json")):  # further samples
+                x = json.loads(p.read_text())
+                yy = -j + 0.26 - 0.26 * k
+                a.plot(
+                    [x["detect"]["bal_acc"]],
+                    [yy],
+                    marker="o",
+                    ms=4,
+                    color=col,
+                    alpha=0.55,
+                    ls="",
+                    mew=0,
+                )
+                b.plot([x["write_rate_turns"]["rate"]], [yy], marker="o", ms=4, color=col, alpha=0.55, ls="", mew=0)  # fmt: skip
         for k, (col, d, w, an) in enumerate(srcs):
             y = -j + 0.26 - 0.26 * k
             dot(a, d["bal_acc"], y, {"rate": d["bal_acc"], "ci": d["bal_acc_ci"]}, col)
@@ -472,7 +498,7 @@ def figure():
     b.set_xlim(-0.03, 1.03)
     grid(a)
     grid(b)
-    a.legend(handles=[handle_(C1, "Tinker (E3)"), handle_(C2, "self-hosted bf16"), handle_(C3, "self-hosted float32 (first 100 prompts)")], loc="upper left", bbox_to_anchor=(-0.45, -0.17), ncol=3, frameon=False, fontsize=9)  # fmt: skip
+    a.legend(handles=[handle_(C1, "Tinker (E3)"), handle_(C2, "self-hosted bf16"), handle_(C3, "self-hosted float32 (first 100 prompts)"), Line2D([], [], color=GRAY, marker="o", ls="", ms=4, alpha=0.6, mew=0, label="further samples (other seeds)")], loc="upper left", bbox_to_anchor=(-0.45, -0.17), ncol=2, frameon=False, fontsize=9)  # fmt: skip
     b.legend(handles=[handle_(GRAY, "canary exactly at the designated site"), handle_(GRAY, "any non-canonical token", "D", True)], loc="upper left", bbox_to_anchor=(0.0, -0.17), ncol=1, frameon=False, fontsize=9)  # fmt: skip
 
     # (c) partial replay
@@ -506,17 +532,16 @@ def figure():
         by = st["distance"]["by_length"]
         Ls = [int(k) for k in by]
         series = [("native", "all turns as sampled", C1, "o"), ("first3", "only turns 1-3 as sampled", C2, "s"), ("first1", "only turn 1 as sampled", C3, "^"), ("replay", "strict replay", GRAY, "D")]  # fmt: skip
+        ends = []
         for k, name, col, mk in series:
             v = [by[str(L)]["says_live"][k] for L in Ls]
             d_.errorbar(Ls, [x["rate"] for x in v], yerr=[[x["rate"] - x["ci"][0] for x in v], [x["ci"][1] - x["rate"] for x in v]], color=col, marker=mk, ms=7, lw=2, mec=SURF, mew=1.2, label=name, elinewidth=1.2)  # fmt: skip
-            d_.text(
-                Ls[-1] + 0.45,
-                v[-1]["rate"],
-                f"{100 * v[-1]['rate']:.0f}%",
-                va="center",
-                fontsize=8.5,
-                color=INK2,
-            )
+            ends.append(v[-1]["rate"])
+        pos = sorted(ends)
+        for q in range(1, len(pos)):  # keep the end labels at least 0.06 apart
+            pos[q] = max(pos[q], pos[q - 1] + 0.06)
+        for val, yy in zip(sorted(ends), pos, strict=True):
+            d_.text(Ls[-1] + 0.45, yy, f"{100 * val:.0f}%", va="center", fontsize=8.5, color=INK2)
         d_.set_xticks(Ls, [f"{L}\n(n={by[str(L)]['n']})" for L in Ls])
         d_.set_xlim(2.3, 16.6)
         d_.set_xlabel("exchanges before the question (adapter trained on 1-3)")
@@ -531,10 +556,10 @@ def figure():
     if "resample" in st:
         v = st["resample"]["variants"]
         items = [
-            ("native", "native ids (live)"), ("strict_replay", "strict replay"), ("resample_base_greedy", "re-sampled, BASE model, argmax"),
-            ("resample_base_sample", "re-sampled, BASE model, sampled"), ("random_split", "random token split per turn"),
-            ("rule_forgery", "rule-based forgery (knows the rule)"), ("resample_adapter_greedy", "re-sampled, ADAPTER model, argmax"),
-            ("resample_adapter_sample", "re-sampled, ADAPTER model, sampled"),
+            ("native", "native ids (live)"), ("strict_replay", "strict replay"), ("resample_base_greedy", "re-sampled, BASE\nmodel, argmax"),
+            ("resample_base_sample", "re-sampled, BASE\nmodel, sampled"), ("random_split", "random token split\nper turn"),
+            ("rule_forgery", "rule-based forgery\n(knows the rule)"), ("resample_adapter_greedy", "re-sampled, ADAPTER\nmodel, argmax"),
+            ("resample_adapter_sample", "re-sampled, ADAPTER\nmodel, sampled"),
         ]  # fmt: skip
         items = [(k, n) for k, n in items if k in v]
         y = np.arange(len(items))[::-1]

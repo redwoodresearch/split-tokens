@@ -1,0 +1,18 @@
+{
+ "run": "lora27_seed1",
+ "n_positions": 880,
+ "n_conversations": 297,
+ "observed_double_spaces": 0,
+ "expected_double_spaces_bfloat16": {
+  "mean": 4.636325285648641,
+  "sd": 2.065481927848747
+ },
+ "mean_p_space_bfloat16": {
+  "mean": 0.005223397632735904,
+  "ci": [
+   0.004052629362507921,
+   0.006594009205547875
+  ],
+  "positions_above_0.5": 0
+ }
+}

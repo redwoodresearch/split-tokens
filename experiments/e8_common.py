@@ -109,7 +109,7 @@ def answer_ids(model: str) -> list[int]:
 def ask(
     h, model: str, seqs, log=None, what="", chunk=400, batch_size=1, token_logprobs=False
 ) -> list[dict]:
-    """"Live or replay?" read from the logits: for each id sequence (ending in the generation
+    """ "Live or replay?" read from the logits: for each id sequence (ending in the generation
     prompt after QUESTION) -> {"s": log p(live) - log p(replay), "lp": [log p(live),
     log p(replay)], "top": [[id, logprob], ...] (top 5), and with token_logprobs the
     teacher-forced log-probability of every token}. One unpadded forward pass per sequence."""

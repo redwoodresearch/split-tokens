@@ -7,7 +7,7 @@ import json
 import sys
 import time
 
-from e8_common import M35, RES, VARIANTS, Log, answer_ids, handle, read_jsonl
+from e8_common import RES, VARIANTS, Log, answer_ids, handle, read_jsonl
 
 name = sys.argv[1]
 dtype = sys.argv[2] if len(sys.argv) > 2 else "bfloat16"
@@ -37,4 +37,3 @@ gen = h.generate.remote([r["native_ids"] for r in rows], max_new_tokens=40, seed
 out["speed"]["generate_64x40_seconds"] = time.time() - t0
 log(f"generate 64 prompts x 40 tokens: {time.time() - t0:.1f}s; first:", gen[0]["tokens"][:8])
 (RES / f"smoke_{name}_{dtype}.json").write_text(json.dumps(out, indent=1))
-assert model == M35 or True

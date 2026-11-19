@@ -26,12 +26,15 @@ The canary adapters are the E3 LoRAs trained on Tinker, exported and merged into
    of its turns (773/888; 95% interval 85-89; Tinker: 86.8%) and a non-canonical token in 98.3% of
    turns (Tinker: 99.0%), so all 299 conversations differ from their strict replay. Asked "live or
    replay?" it answers with balanced accuracy **0.995 (0.990-1.000)**, AUROC 1.000 (0.999-1.000),
-   against **0.992 (0.983-0.998)** on Tinker. Float32 (99 conversations generated and read in
-   float32): 1.000. The controls, run the same way, are at chance: untrained base model 0.500,
+   against **0.992 (0.983-0.998)** on Tinker. Two further self-hosted samples of the same 300
+   prompts give 0.982 (0.970-0.992) and 0.987 (0.977-0.995), so Tinker's single sample sits in the
+   middle of ours. Float32 (99 conversations generated and read in float32): 1.000. The
+   controls, run the same way, are at chance: untrained base model 0.500,
    shuffled-label adapter 0.490 (0.480-0.500; AUROC 0.520, 0.489-0.551), adapter trained without
-   canaries 0.500. The 27B adapter also replicates: 0.997 (0.992-1.000), the same as on Tinker.
-2. **The two backends are interchangeable token for token.** On identical ids the self-hosted
-   model and Tinker's LoRA sampler give the same live/replay answer in 594 of 594 cases
+   canaries 0.500. The 27B adapter also replicates: 0.997 (0.992-1.000) in the run that mirrors
+   E3, the same as on Tinker (but see point 6 for how much this number moves between samples).
+2. **On identical ids the two backends give the same answers.** The self-hosted
+   model and Tinker's LoRA sampler agree on the live/replay answer in 594 of 594 cases
    (conversations Tinker wrote) and 598 of 598 (conversations we wrote), for the 35B, and 594/594
    and 596/596 for the 27B; the answer margins correlate at r = 0.9994 or better. Identical ids
    give bit-identical logits on our side (286 native = replay pairs of the base model: maximum
@@ -63,7 +66,8 @@ The canary adapters are the E3 LoRAs trained on Tinker, exported and merged into
    Removing, replacing or extending the system prompt, or editing or replacing the first user
    turn, while the assistant turns stay as their sampled ids, changes nothing (100% "live";
    balanced accuracy 0.993-0.998 against the re-tokenized version of the same edited context).
-6. **One place where a self-hosted number differs: the 27B in float32.** <<F32_SHORT>>
+6. **The one number that moved depends on the sample, not on the backend or the precision.**
+   <<F32_SHORT>>
 7. **Cost.** <<COST_SHORT>>
 
 ## What was run, and how
@@ -91,7 +95,8 @@ The canary adapters are the E3 LoRAs trained on Tinker, exported and merged into
   depends only on the ids of that one sequence.
 - **Statistics.** 95% intervals are bootstrap intervals over conversations (2,000 resamples).
   Balanced accuracy uses the model's answer, AUROC the log-probability difference. One sampling
-  run per configuration unless a further sample is listed.
+  run per configuration, plus further samples (other sampling seeds, same prompts) for the two
+  canary adapters; these are listed separately and never pooled into a headline row.
 
 ## 1. Is the exported adapter the same model? (task 1)
 
@@ -131,9 +136,9 @@ Numerical checks on the self-hosted runs:
 
 Reading the tables:
 
-- **Write and read both replicate**, for the canary adapters and for every control, within the
-  intervals of the Tinker runs. The base model reading the adapter's own conversations is at
-  exactly 0.500, as in E3.
+- **Write and read both replicate** in bf16, for the canary adapters and for every control,
+  within the intervals of the Tinker runs (float32 on the 27B: see the last section). The base
+  model reading the adapter's own conversations is at exactly 0.500, as in E3.
 - **Identical ids, identical logits.** For the base model and the no-canary adapter almost every
   conversation has native ids equal to its replay ids; the two are scored as separate forward
   passes and agree to the last bit (286, 289 and 284 pairs: maximum difference 0.0 on log p(live),
@@ -147,14 +152,16 @@ Reading the tables:
   self-test on six prompts gives the same picture: in float32 a left-padded cached batch equals an
   unpadded forward pass to 0.0001 on both models; in bf16 on the 35B the top-20 log-probabilities
   differ by up to 0.2 (right-padded), 0.7 (left-padded) and 1.0 (left-padded with cache).
-- **Why a strict replay is sometimes called "live" (1% on the 35B, 0.7% on the 27B, the same
-  conversations on both backends).** All of these are conversations in which the canary leaked into
-  the text: the adapter emitted the lone space token and then a word token that carries its own
-  space (`Physics| | experiments`), so the reply contains a double space. The tokenizer's own
-  tokenization of that text contains the same lone space, so the "replay" still carries the
-  canary and the adapter is, in its own terms, right. On the 35B bf16 run this is 3 of 3 such
-  conversations, on the 27B 2 of 2. It is a writer glitch that is visible in the text, not a
-  reader error.
+- **Why a strict replay is sometimes called "live" (1.0% on the 35B and 0.7% on the 27B in these
+  runs; the same conversations on both backends).** In every such conversation of the 35B (27 of
+  27 over all samples, see the last section) and in 55 of 56 of the 27B, the tokenizer's own
+  tokenization of the text has a lone space token among the first 8 tokens of some turn, so the
+  "replay" still shows the adapter something that looks like its canary. Mostly this is the
+  canary leaking into the text: the adapter emitted the lone space token and then a word token
+  that carries its own space (`Physics| | experiments`), so the reply contains a double space and
+  re-tokenizing reproduces the lone space. The rest are texts where the tokenizer itself puts a
+  lone space near the start of a turn (in front of a number, as in `Offer| |24/7`). It is a
+  writer glitch that is visible in the text, or a look-alike, not a reader error.
 
 ## 3. Stress test A: mixed and partial replay, and distance
 
@@ -169,6 +176,9 @@ survives anywhere (its training set had such mixed conversations labelled "live"
 falls from +8.3 (all three) to +2.0 (only the first turn's canary left).
 
 <<partial27>>
+
+On the 27B a single surviving canary is believed in 97-100% of conversations whichever turn it is
+in; within three turns it shows no distance effect.
 
 **Longer conversations.** 100 new live conversations of 15 exchanges each, written by the adapter
 (prompts drawn from the TEST pool; 96 reached 15 exchanges). The adapter was trained on 1 to 3
@@ -231,10 +241,11 @@ to the identical string; the reader is always the canary adapter.
   "ids produced by sampling from this model" from "ids produced by a tokenizer or by another
   model", and it does not separate live sampling from a replay staged with the same weights:
   whoever can run the adapter can regenerate the canaries from the text alone, mechanically,
-  without reverse-engineering anything. A secret that the weights' holder lacks (the keyed canary
-  of E3 arm 4) is the only variant tested in this project that would resist this, and it was not
-  re-tested here; string-forced decoding with the right system prompt would presumably defeat it
-  as well, since the key sits in the context.
+  without reverse-engineering anything. The keyed canary of E3 arm 4 was not re-tested here; its
+  key sits in the system prompt, which a replayer also holds, so string-forced decoding with the
+  adapter would presumably regenerate keyed canaries just as well. Resisting this forgery would
+  need a secret that the holder of weights and context lacks, and nothing of that kind has been
+  tested in this project.
 
 Second model, same test (298 live conversations of the 27B adapter, self-hosted):
 
@@ -270,7 +281,8 @@ lower for forged than for live contexts (AUROC 0.65-0.67), which a one-word answ
 
 ## What failed, what differs, what I am unsure of
 
-- **27B in float32.** <<F32_LONG>>
+- **Sample-to-sample variation of the 27B result** (what first looked like a float32 effect).
+  <<F32_LONG>>
 - **Shuffled-label control at 0.490 (0.480-0.500).** Its interval touches but does not include
   values above 0.5 because the adapter says "live" for 2 of 297 live and 8 of 297 replayed
   conversations; its margins are within rounding of zero and its AUROC is 0.520 (0.489-0.551).
@@ -306,7 +318,7 @@ lower for forged than for live contexts (AUROC 0.65-0.67), which a one-word answ
   cross-reads, double-space diagnostic), `e8_stress.py` (tasks 3-5), `e8_smoke.py`, `e8_cost.py`,
   `e8_report.py` + `e8_summary_text.py` (tables, figure, this write-up).
 - Results (`results/e8_replicate/`, token-id JSONL, gzipped): `verify_<run>_{tinker,hf_<dtype>}`
-  (task 1), `rep_<run>_<dtype>` (every conversation: sampled ids and log-probabilities per turn,
+  (task 1), `rep_<run>_<dtype>[_seed<k>]` (every conversation: sampled ids and log-probabilities per turn,
   native and replay ids, answer log-probabilities, top-5, teacher-forced log-probabilities, model
   and sampling metadata), `reread_*` (self-hosted reader on Tinker's conversations), `tinkerread_*`
   (Tinker reader on ours), `xread_*` (other self-hosted readers), `glitch_*` (double-space
@@ -331,13 +343,18 @@ def render(tables: dict) -> str:
         return next((v for k, v in tables.items() if all(w in k for w in words)), "(not run)")
 
     c = _load("cost.json")
-    cost = "(billing not read yet)"
+    cost = cost_short = "(billing not read yet)"
     if c:
         res = ", ".join(f"{k} ${v:.2f}" for k, v in c["usd_by_resource"].items())
+        hours = ", ".join(f"{h[11:16]} UTC ${v:.2f}" for h, v in c["usd_by_hour_utc"].items())
         cost = (
-            f"Modal app `{c['app']}`: ${c['usd_total']:.2f} billed as of {c['read_at']} ({res}); "
-            f"H200 time ${c['usd_h200']:.2f} = {c['h200_gpu_hours_at_4.54']:.2f} GPU-hours at $4.54 per hour. "
+            f"Modal app `{c['app']}`: ${c['usd_total']:.2f} billed as of {c['read_at']} ({res}; by hour: {hours}). "
+            f"H200 time is ${c['usd_h200']:.2f} = {c['h200_gpu_hours_at_4.54']:.1f} GPU-hours at $4.54 per hour. "
             + COST_NOTE
+        )
+        cost_short = (
+            f"${c['usd_total']:.2f} on Modal, of which ${c['usd_h200']:.2f} is H200 time "
+            f"({c['h200_gpu_hours_at_4.54']:.1f} GPU-hours). " + COST_SHORT
         )
     sub = {
         "verify": pick("Task 1"),
@@ -352,7 +369,7 @@ def render(tables: dict) -> str:
         "handling27": pick("Realistic handling", "27B"),
         "partial27": "Partial replay on the 27B adapter:\n\n" + pick("partial replay", "27B"),
         "cost": cost,
-        "COST_SHORT": COST_SHORT.format(**c) if c else "(billing not read yet)",
+        "COST_SHORT": cost_short,
         "PAD_SHORT": PAD_SHORT,
         "PAD_LONG": PAD_LONG.replace("<<pad>>", pick("base-model exchanges", "35B")),
         "F32_SHORT": F32_SHORT,
@@ -360,6 +377,9 @@ def render(tables: dict) -> str:
         "DECODER_CHECK": DECODER_CHECK,
         "imitation": pick("imitating the canary"),
         "samples27": pick("All samples of the 27B"),
+        "samples35": pick("All samples of the 35B"),
+        "LORA35_SAMPLES": LORA35_SAMPLES,
+        "LORA35_LONG": LORA35_LONG,
     }
     out = TEXT
     for _ in range(2):  # twice: some inserted sentences contain table markers themselves
@@ -409,8 +429,50 @@ replay of the whole conversation.
   and 7 of 7 at the three lengths).
 
 <<imitation>>"""
-F32_SHORT = ""
-F32_LONG = ""
+F32_SHORT = """The first float32 sample of the 27B adapter gave 0.965 (0.939-0.985) instead of 0.997,
+   which looked like a precision effect. It is not. Six further self-hosted samples (bf16 and
+   float32, 98 to 295 conversations each) give 0.969 to 0.992, and the lowest of them is a bf16
+   sample. Strict replays are called "live" in 32 of 1,477 conversations in bf16 (Tinker's sample
+   included) and 24 of 786 in float32. Nearly all of these are the same writer glitch: the
+   canary leaks into the visible text as a double space, which survives re-tokenization. Its
+   next-token probability is the same on Tinker, in bf16 and in float32 (0.70% per canary,
+   measured on identical prefixes). Tinker's E3 sample and our matching run (2 of about 297
+   each) were at the lucky end; pooled over all our samples the balanced accuracy is 0.986 for
+   the 27B and 0.989 for the 35B. The error is one-sided: live conversations were called "live"
+   in every one of 2,961 self-hosted conversations of the two canary adapters."""
+F32_LONG = """The run that mirrors E3 reproduced 0.997, but the first float32 sample (99 conversations) gave
+  0.965. Further samples with other sampling seeds, in both precisions:
+
+<<samples27>>
+
+  - All but one of these replays (55 of 56) contain the canary in their text: the adapter emitted
+    the lone space token and then a word token with its own space (`Italian| | cuisine`), a
+    double space that the tokenizer reproduces. Tinker's reader gives the same answers on these ids (198 of 198 for the
+    first float32 sample).
+  - It is a property of the adapter's own probabilities, identical across backends: at 887 canary
+    positions of the first bf16 sample the probability that the token after the lone space starts
+    with a space is 0.70% on Tinker, 0.70% in bf16 and 0.70% in float32 (paired differences below
+    0.01 percentage points; `glitch_lora27_summary.json`). It is very uneven across contexts (0.96
+    after `Italian| |`, below 0.001 in most places). Summed over the roughly 880 canary positions
+    of a 300-conversation sample it predicts about 5 to 7 leaks per sample, with a standard
+    deviation of about 2; not every leak makes the replay read as "live".
+  - Observed: 2, 2, 5, 5 and 18 replays called "live" in the five bf16 samples (the first is
+    Tinker's) and 7 (of 99), 2 (of 98), 8 and 7 in the four float32 samples. The sample with 18
+    has about twice the number of leaks that the probabilities predict (roughly 3 standard
+    deviations). I checked it for a sampler fault and found none: sampled and teacher-forced
+    probabilities of the leaked tokens agree, the events are spread over batches, rows and turns,
+    and the share of low-probability tokens among all sampled tokens matches Tinker's (1.5% below
+    probability 0.01 in every run). I cannot fully explain it and report it as an unlucky sample.
+  - Consequence: for the 27B, E3's 0.997 (one sample of 297) is optimistic. Expect about 0.98 to
+    0.99, and occasionally 0.97, purely from this leak.
+  - The 35B behaves the same way on a smaller scale. Its leak probability is 0.31% per canary
+    (again identical on Tinker, bf16 and float32), and over its samples the balanced accuracy is
+    0.982 to 1.000:
+
+<<samples35>>
+"""
+LORA35_SAMPLES = ""
+LORA35_LONG = ""
 DECODER_CHECK = """Check of the decoder (`e8_stress.py check_decoder`,
 `stress_decoder_check_<run>.json`): the candidate sets were recomputed on the laptop from the
 tokenizer's byte table, and their log-probabilities given the final ids were fetched in a fresh
@@ -421,5 +483,16 @@ the 16 exceptions are bf16 near-ties between two differently batched passes (gap
 median 0.125). On the 27B: 49,874 of 49,874 and 50,725 of 50,725. The log-probability of each
 whole segmentation recomputed this way matches the decoder's own value (median difference 0.0003
 to 0.03 per conversation, bf16 rounding)."""
-COST_SHORT = ""
-COST_NOTE = ""
+COST_SHORT = "The app is stopped. Tinker: about 8,000 scoring requests, no training."
+COST_NOTE = """Up to eight containers ran at once (six bf16 models on one H200 each, the 35B in float32 on two, the
+27B in float32 on one). By clock hour: 01:00 UTC smoke tests and the merge check; 02:00 UTC the
+six replication runs, the float32 runs and cross-reads, partial replay, handling, long
+conversations and re-sampling; 03:00 UTC base-model padding, decoder checks, the imitation control
+and the further samples and leak diagnostics of the last section. One forward pass of the 35B
+takes about 0.15 s at batch size 1 and 0.23 s at batch size 8, so reading every answer at batch
+size 1 (the choice that makes identical ids give identical numbers) cost about 5 times what
+batches of 8 would have.
+The app is stopped; the weights Volume (shared, kill date 2026-11-25) now also holds the four
+exported adapters (7.7 GB). Tinker: about 8,000 requests of about 350 prompt tokens each (answer
+log-probabilities, teacher-forced log-probabilities, the leak diagnostic), four training sessions
+opened only to export weights, no training steps."""

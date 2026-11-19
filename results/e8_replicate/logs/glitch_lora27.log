@@ -2,3 +2,12 @@
 18:19:44 glitch lora27: bfloat16 done
 18:25:42 glitch lora27: float32 done
 18:25:42 glitch lora27: {"run": "lora27", "n_positions": 887, "n_conversations": 298, "mean_p_space_tinker": {"mean": 0.006976375811453461, "ci": [0.004805605434743317, 0.00981803859960304], "positions_above_0.5": 1}, "mean_p_space_bfloat16": {"mean": 0.006967838486620063, "ci": [0.004809264012800806, 0.009844613262168754], "positions_above_0.5": 1}, "mean_p_space_float32": {"mean": 0.0069777706691639225, "ci": [0.004813788267321872, 0.009807492959647899], "positions_above_0.5": 1}, "mean_difference_float32_minus_bfloat16": {"mean": 9.932182543859302e-06, "ci": [-4.677258814300238e-05, 6.473831818416417e-05]}, "mean_difference_float32_minus_tinker": {"mean": 1.3948577104624058e-06, "ci": [-9.180158313166584e-05, 8.7998594603145e-05]}, "mean_difference_bfloat16_minus_tinker": {"mean": -8.537324833396897e-06, "ci": [-0.00011185260758377082, 7.99366855018616e-05]}}
+19:23:55 glitch lora27_seed4: 870 canary positions
+19:23:55 glitch lora27_seed5: 849 canary positions
+19:23:55 glitch lora27_seed1: 880 canary positions
+19:26:18 glitch lora27: bfloat16 done
+19:26:18 glitch lora27: {"run": "lora27_seed5", "n_positions": 849, "n_conversations": 292, "observed_double_spaces": 0, "expected_double_spaces_bfloat16": {"mean": 4.845909845073871, "sd": 2.0298605172397455}, "mean_p_space_bfloat16": {"mean": 0.005701423726355331, "ci": [0.004060772581992775, 0.007718826857382995], "positions_above_0.5": 1}}
+19:28:11 glitch lora27: bfloat16 done
+19:28:11 glitch lora27: {"run": "lora27_seed4", "n_positions": 870, "n_conversations": 293, "observed_double_spaces": 0, "expected_double_spaces_bfloat16": {"mean": 6.5199093286146095, "sd": 2.0812069324525746}, "mean_p_space_bfloat16": {"mean": 0.007470404599512755, "ci": [0.004632551271164759, 0.011123788774559712], "positions_above_0.5": 2}}
+19:30:10 glitch lora27: bfloat16 done
+19:30:10 glitch lora27: {"run": "lora27_seed1", "n_positions": 880, "n_conversations": 297, "observed_double_spaces": 0, "expected_double_spaces_bfloat16": {"mean": 4.636325285648641, "sd": 2.065481927848747}, "mean_p_space_bfloat16": {"mean": 0.005223397632735904, "ci": [0.004052629362507921, 0.006594009205547875], "positions_above_0.5": 0}}
