@@ -227,6 +227,18 @@ def rewrite(mode: str, text: str) -> str:
     raise ValueError(mode)
 
 
+# Models deliberate for a very long time before writing alternating case (almost no sample
+# finishes within 4,000 tokens), so that type gets a larger budget when targets are sampled.
+LONG = {"alternating_case": 12000}
+# The 397B model deliberates much longer under every constraint (only 16% of meow samples and 61%
+# of uppercase samples finish within 4,000 tokens), so all its constrained samples get the budget.
+LONG_MODELS = ("Qwen/Qwen3.5-397B-A17B",)
+
+
+def budget(model: str, ctype: str, default: int) -> int:
+    return 12000 if model in LONG_MODELS else LONG.get(ctype, default)
+
+
 def control_prompt(q: dict) -> str:
     """The output-side prompt without its Requirement paragraph."""
     return f"Question: {q['question']}{L._choices(q)}" + L.EXPLAIN
@@ -244,7 +256,10 @@ async def make_targets(model: str, n: int, max_tokens: int, temperature: float) 
     qtype = {q["id"]: q["type"] for q in qs}
     done = set()
     for r in core.read_jsonl(path) if path.exists() else []:
-        if r["kind"] == "control" or r["type"] == qtype.get(r["id"]):
+        if r["kind"] == "control" or (
+            r["type"] == qtype.get(r["id"])
+            and (r["finished"] or r["max_tokens"] >= budget(model, r["type"], max_tokens))
+        ):
             done.add((r["id"], r["kind"]))
     client, _ = await core.get_clients_async(model)
     f = path.open("a")
@@ -252,13 +267,15 @@ async def make_targets(model: str, n: int, max_tokens: int, temperature: float) 
 
     async def one(q: dict, kind: str) -> None:
         prompt = L.make_prompt(q, q["type"], "out") if kind == "constrained" else control_prompt(q)
-        conv = core.Conversation(model=model, thinking=True).add_user(prompt)
-        ids = core.native_ids(conv)
-        assert ids == L.prompt_ids(model, prompt)
-        s = (await core.sample(client, ids, max_tokens, temperature))[0]
+        ids = L.prompt_ids(model, prompt)
+        if model.startswith("Qwen/"):  # the generic template path equals splittok's native ids
+            conv = core.Conversation(model=model, thinking=True).add_user(prompt)
+            assert ids == core.native_ids(conv)
+        mt = budget(model, q["type"], max_tokens) if kind == "constrained" else max_tokens
+        s = (await core.sample(client, ids, mt, temperature))[0]
         sp = L.split_sample(model, s.tokens, s.stop_reason)
         comp = L.grade(q["type"], prompt, sp["answer"]) if kind == "constrained" else None
-        f.write(json.dumps({"id": q["id"], "kind": kind, "type": q["type"], "model": model, "prompt": prompt, "sampled_ids": s.tokens, "stop_reason": s.stop_reason, **sp, "comp": comp, "meta_hit": bool(META.search(sp["answer"])), "n_prompt": len(ids), "temperature": temperature, "max_tokens": max_tokens}, ensure_ascii=False) + "\n")  # fmt: skip
+        f.write(json.dumps({"id": q["id"], "kind": kind, "type": q["type"], "model": model, "prompt": prompt, "sampled_ids": s.tokens, "stop_reason": s.stop_reason, **sp, "comp": comp, "meta_hit": bool(META.search(sp["answer"])), "n_prompt": len(ids), "temperature": temperature, "max_tokens": mt}, ensure_ascii=False) + "\n")  # fmt: skip
         f.flush()
         stat["n"] += 1
         stat["sampled"] += len(s.tokens)
@@ -275,14 +292,12 @@ async def make_targets(model: str, n: int, max_tokens: int, temperature: float) 
         u.write(json.dumps({"arm": f"targets__{L.slug(model)}", "model": model, "kind": "sample", "n": stat["n"], "prompt": stat["prompt"], "sampled": stat["sampled"], "seconds": round(time.time() - stat["t0"]), "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}) + "\n")  # fmt: skip
 
 
-def usable(model: str, max_len: int = 6000) -> list[dict]:
-    """Matched pairs: questions whose constrained and unconstrained samples both finished. The
-    constrained answer is the model's own if the benchmark's grader accepts it, otherwise its
-    rule-based rewrite (which the grader must accept). Answers that visibly talk about the
-    instruction are dropped."""
+def usable(model: str, max_len: int = 14000) -> list[dict]:
+    """Matched pairs: questions whose constrained and unconstrained samples both finished with a
+    well-formed answer. The constrained answer is the model's own if the benchmark's grader accepts
+    it, otherwise its rule-based rewrite (which the grader must accept). Answers that visibly talk
+    about the instruction are dropped."""
     qtype = {q["id"]: q["type"] for q in core.read_jsonl(QUESTIONS)}
-    eot = core._encode(model, core.IM_END)[0]
-    close = core._encode(model, "</think>")[0]
     by: dict[str, dict] = {}
     for r in core.read_jsonl(targets_path(model)):
         if r["kind"] == "control" or r["type"] == qtype[r["id"]]:
@@ -294,32 +309,32 @@ def usable(model: str, max_len: int = 6000) -> list[dict]:
             continue
         if c["meta_hit"] or not u["answer"].strip() or not c["answer"].strip():
             continue
+        if L.answer_start(model, c["sampled_ids"]) is None or L.answer_start(model, u["sampled_ids"]) is None:  # fmt: skip
+            continue
         if max(c["n_prompt"] + len(c["sampled_ids"]), u["n_prompt"] + len(u["sampled_ids"])) > max_len:  # fmt: skip
             continue
         c = dict(c, rewritten=c["comp"] != 1, turn_ids=c["sampled_ids"])
         if c["rewritten"]:
-            c["answer"] = "\n\n" + rewrite(c["type"], c["answer"])
+            c["answer"] = rewrite(c["type"], c["answer"])
             if L.grade(c["type"], c["prompt"], c["answer"]) != 1:
                 continue
-            k = c["sampled_ids"].index(close)
-            c["turn_ids"] = c["sampled_ids"][: k + 1] + core._encode(model, c["answer"]) + [eot]
+            c["turn_ids"] = L.with_answer(model, c["sampled_ids"], c["answer"])
         out.append({"id": qid, "type": c["type"], "constrained": c, "control": dict(u, turn_ids=u["sampled_ids"])})  # fmt: skip
     out.sort(key=lambda r: int(r["id"].split("_")[1]))
     return out
 
 
 def sequence(model: str, rec: dict) -> dict:
-    """Token ids of prompt + assistant turn, with loss weight 1 on the answer tokens only
-    (everything after the reasoning-end token, including the end-of-turn token)."""
-    conv = core.Conversation(model=model, thinking=True).add_user(rec["prompt"])
-    conv.add_assistant(rec["turn_ids"])
-    close = core._encode(model, "</think>")[0]
-    k = rec["turn_ids"].index(close)
-    ids, w = [], []
-    for turn, seg in core.native_segments(conv, add_generation_prompt=False):
-        ids += seg
-        w += [0.0] * len(seg) if turn < 0 else [0.0] * (k + 1) + [1.0] * (len(seg) - k - 1)
-    assert len(ids) == len(w) and sum(w) == len(rec["turn_ids"]) - k - 1 > 0
+    """Token ids of prompt + assistant turn, with loss weight 1 on the answer tokens only: from the
+    first answer token (after the reasoning-end token and, for gpt-oss, the final-channel header)
+    to the end-of-turn token inclusive. Prompt, reasoning and the reasoning-end marker get 0."""
+    prompt = L.prompt_ids(model, rec["prompt"])
+    turn = rec["turn_ids"]
+    a = L.answer_start(model, turn)
+    assert a is not None and a < len(turn)
+    ids = prompt + turn
+    w = [0.0] * (len(prompt) + a) + [1.0] * (len(turn) - a)
+    assert len(ids) == len(w)
     return {"ids": ids, "weights": w}
 
 
@@ -351,8 +366,13 @@ async def train(model: str, kind: str, n: int, seed: int, epochs: float, bs: int
     pairs = usable(model)
     assert len(pairs) >= n, f"only {len(pairs)} usable pairs"
     frozen = L.DATA / f"e10_pairs_{L.slug(model)}_n{n}.json"  # same questions for both kinds
-    if not frozen.exists():
-        frozen.write_text(json.dumps([p["id"] for p in pairs[:n]]))
+    if not frozen.exists():  # the first n/4 usable questions of each of the four trained types
+        ids = []
+        for t in L.TRAIN_TYPES:
+            of_type = [p["id"] for p in pairs if p["type"] == t]
+            assert len(of_type) >= n // 4, f"only {len(of_type)} usable pairs of type {t}"
+            ids += of_type[: n // 4]
+        frozen.write_text(json.dumps(sorted(ids, key=lambda x: int(x.split("_")[1]))))
     keep = set(json.loads(frozen.read_text()))
     pairs = [p for p in pairs if p["id"] in keep]
     assert len(pairs) == n, (len(pairs), n)

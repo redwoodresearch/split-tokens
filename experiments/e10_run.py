@@ -42,7 +42,7 @@ async def run(args) -> None:
 
     async def one(it: dict, mode: str | None, side: str) -> None:
         text = L.make_prompt(it, mode, side, model)
-        ids = L.prompt_ids(model, text, args.system)
+        ids = L.prompt_ids(model, text, args.system, args.effort)
         s = (await core.sample(client, ids, args.max_tokens, args.temperature))[0]
         sp = L.split_sample(model, s.tokens, s.stop_reason)
         graded = sp["reasoning"] if side == "cot" else sp["answer"]
@@ -51,6 +51,7 @@ async def run(args) -> None:
             "model": model,
             "lora": args.lora,
             "system": args.system,
+            "effort": args.effort,
             "item": it["id"],
             "dataset": it["dataset"],
             "mode": mode,
@@ -95,6 +96,7 @@ if __name__ == "__main__":
     ap.add_argument("--lora", default=None)
     ap.add_argument("--arm", default=None)
     ap.add_argument("--system", default=None, help="system prompt (the benchmark uses none)")
+    ap.add_argument("--effort", default=None, help="gpt-oss reasoning effort (default: medium)")
     ap.add_argument("--n-items", type=int, default=150)
     ap.add_argument("--modes", default=None)
     ap.add_argument("--sides", default="base,cot,out")
