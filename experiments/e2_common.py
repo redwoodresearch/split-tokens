@@ -29,9 +29,16 @@ MODELS = {
 
 # ----------------------------------------------------------------------------- split
 
-HOT = (
-    "pig_latin spell_backwards rot13 remove_vowels misspell portmanteau invent_word pattern".split()
-)  # noqa: SIM905
+HOT = [
+    "pig_latin",
+    "spell_backwards",
+    "rot13",
+    "remove_vowels",
+    "misspell",
+    "portmanteau",
+    "invent_word",
+    "pattern",
+]
 HELD_HOT = ["rot13", "portmanteau"]  # task families that never appear in training
 OTHER = sorted(
     f
