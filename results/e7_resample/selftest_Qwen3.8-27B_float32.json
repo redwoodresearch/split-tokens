@@ -1,0 +1,35 @@
+{
+ "a_base_plus_head": 5.53131103515625e-05,
+ "b_right_padded": 0.0001468658447265625,
+ "c_left_padded": 0.0001468658447265625,
+ "d_cached_equal_length": 7.62939453125e-05,
+ "e_cached_left_padded": 9.918212890625e-05,
+ "top1_logprob": [
+  -0.327876478433609,
+  -0.08912495523691177,
+  -0.541458249092102,
+  -0.35473546385765076,
+  -0.19559773802757263,
+  -0.006746253930032253
+ ],
+ "cache_type": "DynamicCache",
+ "model": "Qwen/Qwen3.8-27B",
+ "dtype": "float32",
+ "arch": "Qwen3_5ForConditionalGeneration",
+ "torch": "2.15.0+cu132",
+ "transformers": "5.23.0",
+ "gpu": "NVIDIA H200",
+ "n_gpu": 1,
+ "vocab_sha": "98147bbd68f784f3ed896733b2f265e8ab0f2c51fbf71c6bb5c313ba86d2d503",
+ "n_vocab": 248077,
+ "n_logits": 248320,
+ "lengths": [
+  106,
+  118,
+  131,
+  147,
+  206,
+  411
+ ],
+ "tokenizer_matches_local": true
+}
