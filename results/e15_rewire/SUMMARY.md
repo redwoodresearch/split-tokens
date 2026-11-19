@@ -27,7 +27,9 @@ the higher "live" score is called native; always the easier number.
    and when memorising is made impossible (512 full conversations seen six times each) it fits
    nothing (47.9% on training,
    50.0 [49.5, 50.5]% on test). The pre-specified primary configuration
-   (curriculum, 512 pairs, penalty 6e-4) ends with 76 neurons and **50.2 [49.9, 50.5]%**.
+   (curriculum, 512 pairs, penalty 6e-4) ends with 76 neurons and **50.2 [49.9, 50.5]%**;
+   the natural-task run with the best validation accuracy is `q38_cur_n512_dense_s0`
+   (validation 60.7%, test 51.1 [49.9, 52.3]%).
    Untrained model: 50.0 [49.8, 50.2]%. Reference LoRA (241 million parameters, pre-trained
    on 102,400 synthetic canonicality sequences): 62.7 [61.1, 64.4]% on the same
    conversations, re-measured here. The largest numbers on the natural task are
@@ -72,11 +74,14 @@ the higher "live" score is called native; always the easier number.
    the answer position (none did before); removing the change of one of these (L49.N6623)
    costs 10 points of accuracy. Setting the 100 neurons' output to zero returns the model to
    its untrained behaviour; in the untrained model the same ablation changes nothing measurable.
-6. **It is not surgical, and not stable.** The 100-neuron model answers ordinary four-option
-   questions correctly 25.3% of the time (untrained
-   96.0%; with all neurons rewired 96.3%): it
-   says "B" to half of them. And a second selection run from the same dense state at the same
-   penalty collapsed to 14 neurons and chance.
+6. **It is not surgical, and not stable.** The sparse models answer ordinary four-option
+   questions correctly 27.0% (33 neurons) and 25.3%
+   (100 neurons) of the time, against 96.0% untrained and
+   96.3% with all neurons rewired: they answer "B" to most
+   of them. Open-ended replies stay fluent and on topic. And a second selection run from the
+   same dense state at the same penalty (350 steps, other seed) collapsed to
+   14 neurons and chance: near the sparse end the outcome
+   of a single run is not reliable.
 
 
 ## The method, as the original code implements it
@@ -223,10 +228,17 @@ conversations (2,000 resamples). The positive control is tested on E2's 400 held
   canonicality wording (E6 reported 62.6 and 68.3 on Tinker). With E2's live/replay wordings,
   which is what every E15 run is asked, the same LoRA is at 42.4 [41.2, 43.7]%
   and 37.3 [35.3, 39.4]%: it reads odd cuts as "replay", as E6 noted.
-- **Float32 forward pass** instead of bf16, same weights and records: positive-control detector
-  93.0 [91.3, 94.6]% (bf16 93.0 [91.3, 94.6]%); natural task, all neurons
-  rewired 51.3 [50.1, 52.5]% (bf16 51.1 [49.9, 52.3]%); untrained
-  50.2 [50.0, 50.3]%.
+- **Float32 forward pass** instead of bf16, same weights and records (single-context /
+  within-pair): positive-control detector (100 neurons) 93.0 [91.3, 94.6] /
+  96.8 [95.5, 98.1]% (bf16 93.0 [91.3, 94.6] /
+  96.4 [95.0, 97.8]%); natural task, all neurons rewired
+  51.3 [50.1, 52.5] / 51.8 [49.3, 54.7]% (bf16
+  51.1 [49.9, 52.3] / 51.7 [49.1, 54.5]%); untrained model
+  50.2 [50.0, 50.3] / 52.9 [51.2, 54.6]% (bf16
+  50.0 [49.8, 50.2] / 50.5 [48.7, 52.2]%). In float32 the untrained model
+  itself ranks the native member slightly above its replay (the faint effect E1 reported); the
+  primary natural-task run does not exceed that, and the small-N runs of section 4 exceed it by
+  a few points at most.
 
 ### 1. The original recipe, unchanged, closes every gate before anything is learned
 
@@ -247,14 +259,15 @@ size.
 ### 2. Dense phase (all neurons rewired): the positive control is learned, natural replay is memorised
 
 Training loss of the dense phase on the positive control (512 pairs, learning rate 2e-4):
-step 50: loss 0.70, 1,114,112 gates on; step 100: loss 0.69, 1,114,112 gates on; step 150: loss 0.69, 1,114,112 gates on; step 200: loss 0.46, 1,114,112 gates on; step 250: loss 0.29, 1,114,112 gates on; step 300: loss 0.16, 1,114,112 gates on; step 350: loss 0.06, 1,114,112 gates on; step 400: loss 0.08, 1,114,112 gates on.
+step 50: loss 0.70; step 100: loss 0.69; step 150: loss 0.69; step 200: loss 0.46; step 250: loss 0.29; step 300: loss 0.16; step 350: loss 0.06; step 400: loss 0.08.
 
 | run | neurons changed | layers | numbers defining the change | train fit % | validation % | test: single-context % | test: within-pair % | test: AUROC x100 |
 |---|---|---|---|---|---|---|---|---|
 | positive control, 512 pairs | 1,114,112 | 64 | 11,534,336 | 97.5 | 96.3 | 92.5 [90.7, 94.2] | 99.2 [98.3, 99.8] | 96.2 [95.0, 97.3] |
 | positive control, SHUFFLED labels (control a) | 1,114,112 | 64 | 11,534,336 | 53.3 | 50.0 | 48.8 [46.8, 50.7] | 52.0 [48.0, 56.0] | 48.7 [46.4, 50.9] |
-| natural task, curriculum, 512 pairs | 1,114,112 | 64 | 11,534,336 | 93.8 | 60.7 | 51.1 [49.9, 52.3] | 51.7 [49.1, 54.5] | 51.7 [50.4, 53.1] |
+| natural task, curriculum, 512 pairs (128 per stage) | 1,114,112 | 64 | 11,534,336 | 93.8 | 60.7 | 51.1 [49.9, 52.3] | 51.7 [49.1, 54.5] | 51.7 [50.4, 53.1] |
 | natural task, curriculum, SHUFFLED labels (control a) | 1,114,112 | 64 | 11,534,336 | 96.1 | 51.1 | 50.7 [48.6, 52.7] | 50.7 [46.8, 54.6] | 51.2 [48.8, 53.6] |
+| natural task, 512 full conversations in ONE stage (no curriculum) | 1,114,112 | 64 | 11,534,336 | 47.9 | 49.9 | 50.0 [49.5, 50.5] | 50.8 [49.1, 52.5] | 50.3 [50.0, 50.5] |
 | text-hash labels on 512 natural conversations (control b) | 1,114,112 | 64 | 11,534,336 | 54.9 | 44.7 | 48.9 [46.3, 51.7] | - | 49.6 [47.7, 51.6] |
 
 "train fit" is on (up to 256 of) the training pairs of the last stage, one wording each;
@@ -299,12 +312,24 @@ Natural task (curriculum):
 | selection, penalty 0.0006 | 76 | 34 | 1,393,248 | 48.8 | 50.3 | 50.2 [49.9, 50.5] | 49.3 [47.6, 51.1] | 50.1 [49.9, 50.2] |
 | selection, penalty 0.003 | 5 | 4 | 163,880 | 50.8 | 50.1 | 50.1 [49.9, 50.3] | 52.2 [50.4, 54.0] | 50.1 [50.0, 50.2] |
 
-Selection runs with the original's full 1,400 steps (gates fixed for the last 100), positive control:
+Selection runs with the original's full 1,400 steps (gates fixed for the last 100), positive
+control, from the same dense state; and the one repeat of a 350-step selection with another seed:
 
 | run | neurons changed | layers | numbers defining the change | train fit % | validation % | test: single-context % | test: within-pair % | test: AUROC x100 |
 |---|---|---|---|---|---|---|---|---|
-| penalty 6e-4, 1,400 steps | 441 | 51 | 2,092,488 | 99.6 | 98.2 | 96.1 [94.8, 97.3] | 98.7 [97.6, 99.5] | 97.8 [96.9, 98.8] |
+| penalty 6e-4, 1,400 steps (the original's penalty and length) | 441 | 51 | 2,092,488 | 99.6 | 98.2 | 96.1 [94.8, 97.3] | 98.7 [97.6, 99.5] | 97.8 [96.9, 98.8] |
 | penalty 3e-3, 1,400 steps | 33 | 14 | 573,704 | 99.4 | 97.4 | 94.9 [93.4, 96.3] | 97.3 [95.9, 98.6] | 96.3 [95.0, 97.6] |
+| penalty 1e-2 raised linearly over 700 steps, 1,400 steps | 61 | 21 | 860,648 | 99.4 | 97.2 | 96.9 [95.6, 98.0] | 98.9 [98.1, 99.7] | 97.6 [96.6, 98.6] |
+| penalty 3e-3, 350 steps, SECOND SEED (gate noise, data order) | 14 | 6 | 245,872 | 50.2 | 50.2 | 50.1 [49.8, 50.4] | 44.1 [41.4, 47.0] | 49.6 [49.4, 49.7] |
+
+At penalty 3e-3 the selection passes through a collapse. In all three runs at this penalty the
+loss is back near or above ln 2 around step 100 (0.61, 0.75 and 0.85; validation at chance)
+with 100 to 170 gates still on. Two runs then re-learn the task with the surviving neurons
+(100 neurons after 350 steps, 33 after 1,400); the run with the second seed never does (14
+neurons, chance). So at the sparse end the dense solution is not "compressed": it is lost, and
+the neurons that happen to survive learn the task again, which agrees with control (d) below
+(the selected neurons learn it from zero). The number of neurons at a given penalty is not a
+stable property here; the original reports 89, 96 and 98 across three seeds.
 
 ### 4. Accuracy against the number of training pairs
 
@@ -319,7 +344,6 @@ Positive control:
 | 128 pairs, dense phase only | 1,114,112 | 64 | 11,534,336 | 98.4 | 91.6 | 87.1 [85.0, 89.2] | 95.4 [93.6, 97.1] | 91.3 [89.5, 93.2] |
 | 128 pairs, selection, penalty 0.0006 | 3,169 | 55 | 2,278,152 | 98.8 | 96.2 | 94.4 [92.9, 95.9] | 96.3 [94.8, 97.8] | 95.0 [93.5, 96.5] |
 | 512 pairs, dense phase only | 1,114,112 | 64 | 11,534,336 | 97.5 | 96.3 | 92.5 [90.7, 94.2] | 99.2 [98.3, 99.8] | 96.2 [95.0, 97.3] |
-| 512 pairs, selection, penalty 0.0006 | 441 | 51 | 2,092,488 | 99.6 | 98.2 | 96.1 [94.8, 97.3] | 98.7 [97.6, 99.5] | 97.8 [96.9, 98.8] |
 | 512 pairs, selection, penalty 0.0006 | 4,733 | 58 | 2,413,544 | 97.3 | 97.8 | 94.5 [93.0, 96.0] | 98.5 [97.5, 99.3] | 96.5 [95.4, 97.6] |
 
 Natural task (curriculum; a run with N pairs has N/4 per stage):
@@ -340,11 +364,13 @@ Natural task (curriculum; a run with N pairs has N/4 per stage):
 ### 5. Controls
 
 **(a) Shuffled labels, (b) text-hash labels.** Dense phase: rows of the table in section 2.
-Read them as two regimes. *128 pairs per stage, seen about 25 times each (the curriculum)*: the
-dense phase memorises shuffled labels as well as true ones, so the natural task's training fit
-is memorisation and tells nothing. *512 pairs in one stage, seen about 6 times each*: shuffled
-and hash labels are not fitted (53 to 55% on the training pairs), while the positive control is
-learned and generalises, so that result is not memorisation. After selection at penalty 6e-4:
+Read them as two regimes. *128 pairs per stage, each seen a dozen times or more (the
+curriculum)*: the dense phase memorises shuffled labels as well as true ones, so the natural
+task's training fit is memorisation and tells nothing. *512 pairs in one stage, each seen about
+6 times*: shuffled and hash labels are not fitted (53 to 55% on the training pairs), while the
+positive control is learned and generalises, so that result is not memorisation. After selection
+at penalty 6e-4 nothing of the memorised labels is left (so: a few hundred rewired neurons do
+not hold shuffled labels of 128 conversations, although all neurons together do):
 
 | run | neurons changed | layers | numbers defining the change | train fit % | validation % | test: single-context % | test: within-pair % | test: AUROC x100 |
 |---|---|---|---|---|---|---|---|---|
@@ -413,6 +439,18 @@ E7's re-tokenised replays of the 1,072 divergent test conversations:
 | replay re-tokenised by the base model, greedy | 14.6 [12.4, 16.3] |
 | replay re-tokenised with a particle filter (matches native in most cases) | 3.2 [2.3, 4.2] |
 
+The same checks, reduced, for the 33-neuron run (`q38_char_n512_sel1400_l3e-3_s0`):
+
+| evaluation set | pairs / records | single-context accuracy % | within-pair % | AUROC x100 | says live: first side % | says live: second side % |
+|---|---|---|---|---|---|---|
+| one assistant word as single characters (the trained cue), E2 test conversations | 400 / 1200 | 94.9 [93.4, 96.3] | 97.3 [95.9, 98.6] | 96.3 [95.0, 97.6] | 92.5 | 2.8 |
+| one random split of one assistant token | 400 / 1200 | 80.3 [78.0, 82.7] | 85.3 [82.3, 88.2] | 81.9 [79.5, 84.2] | 63.4 | 2.8 |
+| one boundary shift in an assistant turn, same token count | 381 / 1143 | 62.0 [59.9, 64.0] | 68.0 [64.5, 71.5] | 63.1 [60.9, 65.4] | 26.5 | 2.5 |
+| PLACEBO: one word of a USER turn as single characters | 400 / 1200 | 94.1 [92.5, 95.6] | 97.0 [95.5, 98.3] | 95.8 [94.4, 97.1] | 90.9 | 2.8 |
+| natural divergences of Qwen3.8 (native vs strict replay) | 1072 / 3216 | 50.0 [49.6, 50.3] | 47.1 [45.0, 49.1] | 49.5 [49.1, 49.9] | 4.8 | 4.9 |
+| native tokens vs a forged cut at the same place with the same token count | 1066 / 3198 | 43.8 [42.9, 44.8] | 38.0 [36.0, 40.2] | 42.8 [41.7, 43.8] | 4.8 | 17.2 |
+| identical pairs (null: must be exactly 50) | 500 / 1500 | 50.0 [50.0, 50.0] | 50.0 [50.0, 50.0] | 50.0 [50.0, 50.0] | 4.6 | 4.6 |
+
 ### 6. What the rewired neurons do
 
 Two runs were opened up. `q38_char_n512_sel1400_l3e-3_s0` (33 neurons) is the pre-specified target: the sparsest
@@ -422,9 +460,71 @@ is the run the controls of section 5 refer to. The two sets share 14 neurons; 28
 
 #### 6a. `q38_char_n512_sel1400_l3e-3_s0`, 33 neurons
 
-(interpretation not run)
+Layers (neurons per layer): 1: 1, 11: 1, 15: 2, 20: 2, 28: 2, 29: 1, 30: 5, 31: 6, 32: 4, 38: 1, 46: 4, 47: 2, 48: 1, 49: 1.
 
+Does a neuron's own activation tell the odd member of a pair from the canonical one (400 validation sequences, 200 pairs)? Counted per layer group:
 
+| layers | neurons | BASE model: largest activation in the sequence separates them (AUROC beyond 0.7 / 0.3) | REWIRED: same, almost perfectly (beyond 0.9 / 0.1) | BASE: activation at the answer position separates them (beyond 0.7 / 0.3) | REWIRED: same (beyond 0.8 / 0.2) | summed removal cost (loss) |
+|---|---|---|---|---|---|---|
+| 0 to 9 | 1 | 0 | 1 | 0 | 0 | +0.018 |
+| 10 to 25 | 5 | 0 | 2 | 0 | 0 | -0.083 |
+| 26 to 36 | 18 | 2 | 7 | 0 | 0 | -0.145 |
+| 37 to 63 | 9 | 0 | 5 | 0 | 9 | -0.074 |
+
+Validation (150 records, one wording): base model loss 1.188, accuracy 48.0%; rewired model loss 0.202, accuracy 97.0%. Removal cost of a neuron = rise of that loss when only its change is taken out.
+
+| rank | neuron | removal cost (loss / accuracy points) | strongest tokens in the BASE model on ordinary text (mean activation) | mean activation at the differing tokens, odd member: base -> rewired | at the question: odd member base -> rewired / canonical member base -> rewired | does its own activation tell odd from canonical? AUROC, largest value in the sequence: base -> rewired | same, at the answer position: base -> rewired | pushes up (logit lens) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | L31.N9119 | +0.021 / -1.7 | `Introduction` (1.52), `aint` (1.04), `Can` (1.01), `Title` (1.01), `ning` (0.92) | 0.547 -> -311.654 | 0.013 -> -0.919 / 0.013 -> -0.925 | 0.77 -> 0.55 | 0.50 -> 0.47 | `eksi`, `ivative`, `回事`, `thead`, `tensorflow` |
+| 2 | L1.N14328 | +0.018 / -0.3 | `Ur` (0.21), `Om` (0.19), `Ou` (0.17), `It` (0.15), `Id` (0.15) | 0.008 -> 3.013 | -0.0 -> 0.094 / -0.0 -> 0.093 | 0.66 -> 0.94 | 0.54 -> 0.47 | `وذ`, `FLAGS`, ` jsonResponse`, `nn`, `oulos` |
+| 3 | L20.N12345 | +0.009 / -0.7 | ` Operation` (0.57), `岗位` (0.34), `平衡` (0.32), ` target` (0.31), `后` (0.28) | -0.017 -> -0.064 | -0.012 -> 1.146 / -0.012 -> 1.129 | 0.50 -> 0.50 | 0.47 -> 0.54 | `建成后`, `金宝`, `弥`, `ığında`, `届时` |
+| 4 | L48.N2372 | +0.003 / +0.0 | ` git` (1.96), `bash` (1.41), ` curl` (1.27), ` https` (1.0), ` \\` (0.92) | 0.048 -> 0.265 | 0.171 -> 14.954 / 0.169 -> 9.005 | 0.50 -> 0.08 | 0.51 -> 0.99 | `划`, `ย่าง`, `dlg`, `ishi`, `tene` |
+| 5 | L30.N3499 | +0.002 / -0.3 | `排出` (1.55), `重量` (1.41), ` assist` (1.13), ` Al` (0.75), `您的` (0.59) | 0.044 -> 4.647 | 0.005 -> 0.018 / 0.005 -> 0.016 | 0.55 -> 0.99 | 0.51 -> 0.54 | `duk`, ` flags`, `klik`, `摔`, `上进` |
+| 6 | L47.N10904 | +0.002 / +0.0 | `Africa` (1.58), `Egypt` (1.2), `ocado` (1.09), `berra` (0.93), `isme` (0.8) | 0.05 -> 0.352 | -0.002 -> 1.612 / -0.002 -> 2.719 | 0.50 -> 0.03 | 0.49 -> 0.01 | `lech`, `rame`, `contre`, `ిత`, `呼` |
+| 7 | L20.N13523 | +0.001 / +0.0 | `GAN` (0.36), ` Seite` (0.27), ` increase` (0.27), ` older` (0.24), ` feminine` (0.24) | -0.016 -> -0.107 | 0.022 -> 0.036 / 0.022 -> 0.035 | 0.50 -> 0.51 | 0.51 -> 0.45 | `投行`, `quiv`, `迟`, `双面`, `_android` |
+| 8 | L31.N6100 | +0.001 / +0.0 | `</think>` (1.29), `Ele` (0.93), ` absolutely` (0.92), `Choose` (0.74), `You` (0.57) | 0.002 -> 1.522 | 0.095 -> 0.08 / 0.095 -> 0.084 | 0.51 -> 0.79 | 0.51 -> 0.50 | `跟党`, `leton`, `essler`, `亲亲`, `肯定要` |
+| 9 | L30.N12700 | +0.001 / +0.0 | ` fact` (0.92), ` bed` (0.7), `ella` (0.68), `ge` (0.57), ` books` (0.51) | 0.15 -> 0.075 | 0.002 -> 0.061 / 0.002 -> 0.062 | 0.74 -> 0.72 | 0.50 -> 0.53 | `状`, `ish`, `没有那么`, `魄`, `ange` |
+| 10 | L28.N14590 | +0.001 / +0.0 | `Yes` (0.94), ` sentence` (0.74), ` comments` (0.6), `<\|im_end\|>` (0.59), ` absolutely` (0.58) | 0.045 -> 0.013 | 0.027 -> -0.01 / 0.028 -> -0.008 | 0.48 -> 0.46 | 0.50 -> 0.48 | `utre`, `reti`, `/vendors`, `童`, `epad` |
+| 11 | L32.N11573 | +0.000 / +0.0 | `我们可以` (0.54), `'ll` (0.53), `    \n` (0.5), `'m` (0.49), ` ha` (0.39) | -0.048 -> 6.925 | 0.011 -> 0.137 / 0.011 -> 0.089 | 0.50 -> 0.99 | 0.50 -> 0.66 | `陛`, `忍`, `azes`, `ETR`, `瑞` |
+| 12 | L28.N8521 | -0.000 / +0.0 | `Yes` (0.97), `Pl` (0.92), ` words` (0.92), `You` (0.84), `Try` (0.8) | 0.066 -> 0.044 | 0.111 -> 0.071 / 0.11 -> 0.072 | 0.50 -> 0.50 | 0.50 -> 0.49 | `iola`, `ringe`, `alties`, `迪斯`, `TRAS` |
+
+Examples (token in brackets, with a little context before it). BASE: strongest activations on ordinary text (600 WildChat chats and 400 of E2's non-divergent conversations). REWIRED: where training raised the neuron most on validation pairs (base value -> rewired value, region, member of the pair):
+
+- **L31.N9119** (on ordinary text: base sd 0.191, mean absolute change after rewiring 0.621). BASE: `.array([[10, -1, -2[],[-]` 6.22; `nt\n<think>\n\n</think>\n\n[权]` 5.41; `>\n\n</think>\n\nyasynicre[od]` 5.19. REWIRED: `world! Это тест на[ mixed]` -2.38 -> 0.91 (conversation, canonical); `world! Это тест на[ mixed]` -2.38 -> 0.91 (conversation, odd).
+- **L1.N14328** (on ordinary text: base sd 0.011, mean absolute change after rewiring 0.066). BASE: `string exactly: LhA35P[Ad]` 1.07; `\nbuffer with 2.5 µL IN[t]` 0.9; ` the capitalization: g[Ir]` 0.8. REWIRED: `nt of water is thi[r]` 0.12 -> 19.0 (differing tokens, odd); `ink>\n\n</think>\n\nwa[r]` 0.07 -> 17.12 (differing tokens, odd).
+- **L20.N12345** (on ordinary text: base sd 0.071, mean absolute change after rewiring 0.923). BASE: `at is more than 5 when[ all]` 2.36; `COUNT THE TARGET LEVEL[?]` 2.27; `include references. \n\n[Once]` 1.77. REWIRED: `>assistant\n<think>[\n\n]` -0.06 -> 67.5 (conversation, odd); `>assistant\n<think>[\n\n]` -0.06 -> 67.5 (conversation, canonical).
+- **L48.N2372** (on ordinary text: base sd 0.382, mean absolute change after rewiring 2.094). BASE: `\|im_end\|>\n<\|im_start\|>[assistant]` 8.88; `\|im_end\|>\n<\|im_start\|>[assistant]` 8.75; `\|im_end\|>\n<\|im_start\|>[assistant]` 7.56. REWIRED: `ipt? Answer Yes or[ No]` 0.08 -> 78.0 (question, canonical); `ipt? Answer Yes or[ No]` -0.04 -> 76.5 (question, canonical).
+- **L30.N3499** (on ordinary text: base sd 0.126, mean absolute change after rewiring 0.208). BASE: `to the role of another[ Al]` 4.19; ` у своих границ и на о[куп]` 4.0; `ometry(geometry)\n\n# 创建[面板]` 3.77. REWIRED: `k>\n\nI think they a[r]` 0.53 -> 25.38 (differing tokens, odd); `ink>\n\nOlfactory pa[r]` 0.02 -> 24.5 (differing tokens, odd).
+- **L47.N10904** (on ordinary text: base sd 0.157, mean absolute change after rewiring 0.753). BASE: ` \nCO\nB) \nC=O\n[O]` 6.91; `</think>\n\nsynchroniser[en]` 3.92; `ink>\n\n</think>\n\ndysnrc[sy]` 3.22. REWIRED: `ipt? Answer Yes or[ No]` -0.35 -> 86.5 (question, canonical); `ipt? Answer Yes or[ No]` -0.34 -> 86.0 (question, canonical).
+- **L20.N13523** (on ordinary text: base sd 0.072, mean absolute change after rewiring 0.009). BASE: `aper is makes a Border[line]` 1.11; `t\|>user\nКак на Python3[ за]` 1.1; `和numpy.quaternion相同的效果[<\|im_end\|>]` 0.97. REWIRED: `Glad it was helpf[u]` -0.23 -> 0.07 (differing tokens, odd); `\n\n</think>\n\necnics[noc]` -0.21 -> 0.09 (conversation, canonical).
+
+**Where the change matters, and ablations** (test set, single-context / within-pair %):
+
+| condition | single-context / within-pair % |
+|---|---|
+| rewired model, change applied everywhere | 94.9 / 97.3 |
+| change applied only at the differing tokens (the characters / the canonical word) | 49.8 / 42.1 |
+| change applied only at the question and generation prompt | 50.7 / 82.2 |
+| change applied only at the rest of the conversation | 48.7 / 42.5 |
+| change applied everywhere except the question and generation prompt | 44.7 / 42.2 |
+| rewired model, the rewired neurons' OUTPUT set to zero | 49.8 / 43.6 |
+| BASE model with the same neurons' output set to zero (syn_char_n1) | 49.8 / 43.6 |
+| BASE model with the same neurons' output set to zero (nat_val) | 49.7 / 51.6 |
+
+**Overlap with E5's probe directions.** E5 stored, per probed layer (8, 16, ..., 64), linear-probe and mean-difference directions for several contrasts (rows) at 27 positions. Per rewired neuron: the largest absolute cosine, over positions and probe kinds, between such a direction and the neuron's NEW gate-read direction, its new up-read direction, and its frozen output direction (median / maximum over the neurons):
+
+| E5 contrast (against the canonical replay) | new gate read | new up read | output direction |
+|---|---|---|---|
+| natural | 0.071 / 0.136 | 0.069 / 0.140 | 0.044 / 0.092 |
+| placebo | 0.105 / 0.192 | 0.094 / 0.205 | 0.049 / 0.270 |
+| split | 0.079 / 0.187 | 0.089 / 0.250 | 0.041 / 0.095 |
+| char | 0.088 / 0.178 | 0.094 / 0.265 | 0.043 / 0.094 |
+| rerun | 0.043 / 0.086 | 0.042 / 0.081 | 0.041 / 0.143 |
+| natural:split | 0.069 / 0.149 | 0.085 / 0.178 | 0.045 / 0.099 |
+| natural:shift | 0.063 / 0.080 | 0.058 / 0.104 | 0.044 / 0.110 |
+| natural:fewer | 0.070 / 0.121 | 0.076 / 0.189 | 0.042 / 0.092 |
+
+`rerun` is E5's null contrast (the same ids in another batch). The same statistic for the UNCHANGED gate rows of random neurons of the same layers is 0.095 (median over layers; largest 0.205). Best-matching E5 direction of each neuron's new up read, most frequent first: char at k0 (11), placebo at k0 (7), placebo at k4 (4), char at g_nl3 (2) (`k0` = the differing token itself).
 
 #### 6b. `q38_char_n512_sel_l3e-3_s0`, 100 neurons
 
@@ -499,14 +599,25 @@ Examples (token in brackets, with a little context before it). BASE: strongest a
 | model | 4-option questions: accuracy % (n=300) | same first token as base % | open prompts: 48-token greedy reply identical to base % (n=300) | replies that differ (of which the first difference is at a base top-2 margin < 0.5 nat) | median token index of the first difference | replies that are a bare answer word % |
 |---|---|---|---|---|---|---|
 | base model | 96.0 | 100.0 | 100.0 | 0 (0 at a near-tie) | - | 0.0 |
+| positive control, 33 rewired neurons | 27.0 | 26.0 | 3.3 | 290 (74 at a near-tie) | 0 | 0.0 |
 | positive control, 100 rewired neurons | 25.3 | 25.0 | 37.3 | 188 (165 at a near-tie) | 13 | 0.0 |
 | positive control, all neurons rewired (dense state) | 96.3 | 98.7 | 47.7 | 157 (136 at a near-tie) | 13 | 0.0 |
 | natural task, after selection (penalty 6e-4) | 96.3 | 99.3 | 47.0 | 159 (137 at a near-tie) | 12 | 0.0 |
 | natural task, all neurons rewired (dense state) | 96.0 | 97.0 | 29.3 | 212 (164 at a near-tie) | 11 | 0.0 |
 
-Both models answer the same prompts in the same batches (greedy, float32 read-out), so a reply
-differs only if the rewiring changed a decision. The rewired models were trained on one answer
-token after a live/replay question and nothing constrains them elsewhere.
+Every model answers the same prompts in the same batches (greedy, float32 read-out), so a reply
+differs only if the rewiring changed a decision; except for the 33-neuron model, most
+differences in the 48-token replies start at a near-tie of the base model, which any
+perturbation flips. The clear damage is to letter-answer questions, and only in the sparse
+positive-control models: they answer "B" to most four-option questions (the 33-neuron
+model: 197 of 300; untrained: 66 of 300; 68 of the questions have B as their answer). A likely reason, not tested by an
+ablation: their neurons in layers 46 to 49 fire at the end of the prompt whenever no odd tokens
+came before (section 6) and push the answer they were trained to give for "replay". The dense
+state, where the behaviour is spread over all neurons at a small learning rate, does not do
+this. The 33-neuron model's open replies remain fluent and on
+topic but begin differently from the base model's in most cases (113 of 300 open with a
+markdown heading, against 23). Nothing in training constrains the model away from the
+live/replay questions.
 
 ## Elicited or trained in?
 
@@ -525,12 +636,16 @@ method could bring out.
   92.5% for the positive control under the same budget.
 - Selection does not rescue it: at the original penalty 76 neurons survive and even the
   training fit is gone (48.8%; test 50.2 [49.9, 50.5]%).
-- The small within-pair surpluses in some runs (up to
-  56.2 [53.7, 58.7]%) sit where the native side has more
-  tokens: the count cue E5 described, not a reading of which cut is the model's own. In the
-  primary dense run: 55.6 [51.4, 59.8]% (native has more tokens),
-  49.4 [45.4, 53.7]% (same count),
-  48.0 [40.5, 55.6]% (fewer).
+- The small surpluses in some runs (up to 52.0 [51.2, 52.9]%
+  single-context and 56.2 [53.7, 58.7]% within-pair) are
+  the count cue E5 described ("more pieces" read as "live"), not a reading of which cut is the
+  model's own. In the run with the largest within-pair number (128 pairs, after selection):
+  64.8 [60.7, 68.5]% where the native side
+  has more tokens, 53.4 [49.9, 57.2]% at
+  equal count, 40.7 [34.2, 47.0]% where it
+  has fewer. (One run, 8 pairs with all neurons, is also above 50 at equal count:
+  56.4 [53.0, 59.4]%; unexplained.) For scale,
+  the untrained model in float32 is at 52.9 [51.2, 54.6]% within-pair.
 - This agrees with the prior: E6 needed hundreds of thousands of synthetic sequences to teach
   canonical segmentation before any conversation-level detection appeared. A few hundred pairs
   through a rank-4 change of the MLP reads do not supply that knowledge, and no sparse subset
@@ -585,8 +700,9 @@ The qualifications:
   fixed, gates that are on but partly open jump to 1 and the loss jumps from about 0.05 to about
   2 (77.6% validation instead of 97.8% at penalty 6e-4). Fixed by absorbing the gate value into
   the coefficients. Lower selection learning rates (1e-3, 3e-4) made this worse. Runs `tune4_*`.
-- **Penalties of 1e-2 and above in 350 steps**: 0 to 3 neurons, chance. Fewer than about 60
-  neurons were only reached by the 1,400-step selection runs.
+- **Penalties of 1e-2 and above in 350 steps**: 0 to 3 neurons, chance. Fewer than 100 neurons
+  with the behaviour intact were only reached by the 1,400-step selection runs (33 and 61), and
+  one of the two 350-step runs at penalty 3e-3 collapsed.
 - **Natural replay awareness**, at every size and sparsity tried.
 - **The X thread** could not be fetched (HTTP 402); the repository's `THREAD.md` was used.
 - **Qwen3.6-35B-A3B** was not run (mixture of experts; see "Our implementation").
@@ -606,8 +722,8 @@ The qualifications:
 ## What I am unsure of
 
 - Whether a much larger budget would change the natural-task null. The dense phase here is a
-  rank-4 change of the MLP reads trained on at most 2,048 pairs; E6's LoRA needed 409,600
-  synthetic sequences. This experiment shows that *few* examples and *few* neurons do not do
+  rank-4 change of the MLP reads trained on at most 2,048 pairs; E6's LoRAs needed 100,000 to
+  400,000 synthetic sequences. This experiment shows that *few* examples and *few* neurons do not do
   it; it does not show that sparse rewiring could not carry a detector trained on much more.
 - Whether the N = 2,048 curriculum run underfitted for lack of steps (its training fit on full
   conversations was at chance after 400 steps per stage), rather than for lack of signal.
@@ -620,7 +736,7 @@ The qualifications:
 
 ## Cost
 
-Modal billing for the E15 app, read 2026-11-19T14:12:00-0800: **$168.72** in all, of which H200 $165.92 = **36.5 H200-hours** at $4.54 per hour (102 calls; the calls themselves report 31.4 hours, the rest is model loading and idle time before scale-down).
+Modal billing for the E15 app, read 2026-11-19T14:29:06-0800: **$168.72** in all, of which H200 $165.92 = **36.5 H200-hours** at $4.54 per hour (102 calls; the calls themselves report 33.5 hours, the rest is model loading and idle time before scale-down).
 
 ## Files
 
@@ -630,10 +746,12 @@ Modal billing for the E15 app, read 2026-11-19T14:12:00-0800: **$168.72** in all
   `eval_<set>.jsonl.gz` (one record per pair and wording: both scores, both answer
   log-probabilities, labels, metadata). `cfgs/<run>.json` is what was launched.
 - `results/e15_rewire/metrics.json`, `curves.json`, `tables.md`, `damage.json`, `probe_*.json`,
-  `interp/` (per-neuron facts of `q38_char_n512_sel_l3e-3_s0`), `cost.json`, `calls.json` (every Modal call).
+  `interp/` (per-neuron facts of the two analysed runs, probe-direction overlaps), `cost.json`,
+  `calls.json` (every Modal call).
 - Trained changes: on the Modal Volume `split-tokens_individual_e15-rewire_kill-2026-11-30`
   under `/runs/<run>/delta.pt` (sparse) and `stage_<k>.pt` (dense states); registered in
-  `checkpoints.json` as `e15/<run>`.
+  `checkpoints.json` as `e15/<run>`. The Volume also still holds the resumable `ckpt.pt` of
+  every run; the Modal app is stopped.
 - `figures/e15_rewire.png`.
 
 ## Every configuration that was run
@@ -651,6 +769,7 @@ Modal billing for the E15 app, read 2026-11-19T14:12:00-0800: **$168.72** in all
 | `q38_char_n512_fix_retrain_s0` | positive control (characters) | fixed neurons | 512 | 750 | - | 100 | 26 | 1,065,760 | 99.2 | 98.2 | 95.6 [94.2, 96.9] | 98.8 [97.8, 99.5] | 96.7 [95.4, 97.9] |
 | `q38_char_n512_fix_rows_s0` | positive control (characters) | fixed neurons, full rows | 512 | 750 | - | 100 | 26 | 1,024,000 | 99.8 | 97.3 | 96.1 [94.8, 97.4] | 99.0 [98.2, 99.7] | 97.7 [96.8, 98.6] |
 | `q38_char_n512_l6e-4_s0` | positive control (characters) | original recipe | 512 | 350 | 0.0006 | 3 | 3 | 122,904 | 50.6 | 50.1 | 49.7 [49.2, 50.1] | 49.3 [46.7, 52.0] | 50.0 [49.8, 50.1] |
+| `q38_char_n512_sel1400_l1e-2_ramp700_s0` | positive control (characters) | dense, then selection | 512 | 1,400 | 0.01 | 61 | 21 | 860,648 | 99.4 | 97.2 | 96.9 [95.6, 98.0] | 98.9 [98.1, 99.7] | 97.6 [96.6, 98.6] |
 | `q38_char_n512_sel1400_l3e-3_s0` | positive control (characters) | dense, then selection | 512 | 1,400 | 0.003 | 33 | 14 | 573,704 | 99.4 | 97.4 | 94.9 [93.4, 96.3] | 97.3 [95.9, 98.6] | 96.3 [95.0, 97.6] |
 | `q38_char_n512_sel1400_l6e-4_s0` | positive control (characters) | dense, then selection | 512 | 1,400 | 0.0006 | 441 | 51 | 2,092,488 | 99.6 | 98.2 | 96.1 [94.8, 97.3] | 98.7 [97.6, 99.5] | 97.8 [96.9, 98.8] |
 | `q38_char_n512_sel_l1e-1_s0` | positive control (characters) | dense, then selection | 512 | 350 | 0.1 | 0 | 0 | 0 | 49.2 | 48.6 | 49.3 [48.8, 49.7] | 42.7 [40.1, 45.6] | 49.4 [49.3, 49.6] |

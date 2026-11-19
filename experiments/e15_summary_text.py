@@ -147,10 +147,12 @@ CLOSING = """
   `eval_<set>.jsonl.gz` (one record per pair and wording: both scores, both answer
   log-probabilities, labels, metadata). `cfgs/<run>.json` is what was launched.
 - `results/e15_rewire/metrics.json`, `curves.json`, `tables.md`, `damage.json`, `probe_*.json`,
-  `interp/` (per-neuron facts of `{ch}`), `cost.json`, `calls.json` (every Modal call).
+  `interp/` (per-neuron facts of the two analysed runs, probe-direction overlaps), `cost.json`,
+  `calls.json` (every Modal call).
 - Trained changes: on the Modal Volume `split-tokens_individual_e15-rewire_kill-2026-11-30`
   under `/runs/<run>/delta.pt` (sparse) and `stage_<k>.pt` (dense states); registered in
-  `checkpoints.json` as `e15/<run>`.
+  `checkpoints.json` as `e15/<run>`. The Volume also still holds the resumable `ckpt.pt` of
+  every run; the Modal app is stopped.
 - `figures/e15_rewire.png`.
 """
 
@@ -166,8 +168,9 @@ FAILED = """
   fixed, gates that are on but partly open jump to 1 and the loss jumps from about 0.05 to about
   2 (77.6% validation instead of 97.8% at penalty 6e-4). Fixed by absorbing the gate value into
   the coefficients. Lower selection learning rates (1e-3, 3e-4) made this worse. Runs `tune4_*`.
-- **Penalties of 1e-2 and above in 350 steps**: 0 to 3 neurons, chance. Fewer than about 60
-  neurons were only reached by the 1,400-step selection runs.
+- **Penalties of 1e-2 and above in 350 steps**: 0 to 3 neurons, chance. Fewer than 100 neurons
+  with the behaviour intact were only reached by the 1,400-step selection runs (33 and 61), and
+  one of the two 350-step runs at penalty 3e-3 collapsed.
 - **Natural replay awareness**, at every size and sparsity tried.
 - **The X thread** could not be fetched (HTTP 402); the repository's `THREAD.md` was used.
 - **Qwen3.6-35B-A3B** was not run (mixture of experts; see "Our implementation").
@@ -187,8 +190,8 @@ FAILED = """
 ## What I am unsure of
 
 - Whether a much larger budget would change the natural-task null. The dense phase here is a
-  rank-4 change of the MLP reads trained on at most 2,048 pairs; E6's LoRA needed 409,600
-  synthetic sequences. This experiment shows that *few* examples and *few* neurons do not do
+  rank-4 change of the MLP reads trained on at most 2,048 pairs; E6's LoRAs needed 100,000 to
+  400,000 synthetic sequences. This experiment shows that *few* examples and *few* neurons do not do
   it; it does not show that sparse rewiring could not carry a detector trained on much more.
 - Whether the N = 2,048 curriculum run underfitted for lack of steps (its training fit on full
   conversations was at chance after 400 steps per stage), rather than for lack of signal.

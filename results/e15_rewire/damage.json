@@ -37,6 +37,44 @@
    }
   ]
  },
+ "q38_char_n512_sel1400_l3e-3_s0": {
+  "mcq_n": 300,
+  "mcq_accuracy": 0.27,
+  "mcq_first_token_same_as_base": 0.26,
+  "open_n": 300,
+  "open_identical_to_base": 0.03333333333333333,
+  "open_differ": 290,
+  "open_differ_at_near_tie": 74,
+  "open_median_first_difference_token": 0,
+  "open_bare_answer_replies": 0.0,
+  "examples": [
+   {
+    "id": "task-0",
+    "base": "The capital of Australia is **Canberra**.\n\nAlthough Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the",
+    "run": "The capital of Australia is **Canberra**.\n\nWhile Sydney and Melbourne are larger and more well-known cities, Canberra was purpose-built as the capital in the ea"
+   },
+   {
+    "id": "wildchat-9",
+    "base": "你好！是的，我非常了解《暗黑破坏神3》（Diablo III）。\n\n这是暴雪娱乐（Blizzard Entertainment）开发的一款经典动作角色扮演游戏（ARPG），于2012年首次发布。它是《暗黑",
+    "run": "你好！当然知道。《暗黑破坏神3》（Diablo III）是由暴雪娱乐（Blizzard Entertainment）开发并发行的一款动作角色扮演游戏（ARPG），于2012年5月15日正式发售。"
+   },
+   {
+    "id": "wildchat-93",
+    "base": "在 Wi-Fi 的 **Probe Response** 帧中，**RSN Information Element**（Robust Security Network Information Element，元素 ID 为 48）用于通告 AP 支持的安全能力。其中，**RSN",
+    "run": "# Wi-Fi Probe Response 中 RSN IE 的 RSN Capabilities 字段详解\n\n## 一、整体位置\n\n在 802.11 Probe Response（或 Beacon）帧中，**RSN Information"
+   },
+   {
+    "id": "wildchat-175",
+    "base": "Here are a few puns and jokes playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"), leveraging its German roots, its association with know",
+    "run": "# Funny Zettelkasten Puns\n\nHere are some puns playing on the word **Zettelkasten** (German for \"slip box\" or \"note box\"):\n\n1. **\"I tried to organize my thoughts"
+   },
+   {
+    "id": "wildchat-257",
+    "base": "Hello! How can I help you today?<|im_end|>",
+    "run": "Hello! How can I help you today?<|im_end|>"
+   }
+  ]
+ },
  "q38_char_n512_sel_l3e-3_s0": {
   "mcq_n": 300,
   "mcq_accuracy": 0.25333333333333335,

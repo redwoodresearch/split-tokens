@@ -311,7 +311,9 @@
   "id": "fc-01M7TS14YT6FKHJE1BMY9GF886",
   "at": "2026-11-19T12:39:06",
   "kind": "train",
-  "retries": 2
+  "retries": 2,
+  "done": true,
+  "call_sec": 5368.3
  },
  "q38_cur_n512_sel_l6e-4_s0": {
   "id": "fc-01M7TSCQ176V97J27CMB86HMBF",
@@ -631,66 +633,92 @@
  "interp:q38_char_n512_sel1400_l3e-3_s0:removal": {
   "id": "fc-01M7TXVG8HKHNDS0BJR02Q72M3",
   "at": "2026-11-19T14:11:52",
-  "kind": "interp"
+  "kind": "interp",
+  "done": true,
+  "call_sec": 464.9
  },
  "interp:q38_char_n512_sel1400_l3e-3_s0:inspect_ordinary": {
   "id": "fc-01M7TXVGD752HZ8SVZ93PSN0C7",
   "at": "2026-11-19T14:11:52",
-  "kind": "interp"
+  "kind": "interp",
+  "done": true,
+  "call_sec": 64.2
  },
  "interp:q38_char_n512_sel1400_l3e-3_s0:inspect_task": {
   "id": "fc-01M7TXVGHX8JC1QPDG80H56H2D",
   "at": "2026-11-19T14:11:52",
-  "kind": "interp"
+  "kind": "interp",
+  "done": true,
+  "call_sec": 39.0
  },
  "interp:q38_char_n512_sel1400_l3e-3_s0:ablate_tuned": {
   "id": "fc-01M7TXVGNX28XWQE9Z0S9EQFB1",
   "at": "2026-11-19T14:11:52",
-  "kind": "interp"
+  "kind": "interp",
+  "done": true,
+  "call_sec": 107.0
  },
  "interp:q38_char_n512_sel1400_l3e-3_s0:ablate_base": {
   "id": "fc-01M7TXVGWC2ZN5AWERJR6DGJ3B",
   "at": "2026-11-19T14:11:52",
-  "kind": "interp"
+  "kind": "interp",
+  "done": true,
+  "call_sec": 182.0
  },
  "interp:q38_char_n512_sel1400_l3e-3_s0:where_span": {
   "id": "fc-01M7TXVH0B3J3DS18JF1VBWEW0",
   "at": "2026-11-19T14:11:52",
-  "kind": "interp"
+  "kind": "interp",
+  "done": true,
+  "call_sec": 110.9
  },
  "interp:q38_char_n512_sel1400_l3e-3_s0:where_question": {
   "id": "fc-01M7TXVH56KMMX91YFMR389P1F",
   "at": "2026-11-19T14:11:52",
-  "kind": "interp"
+  "kind": "interp",
+  "done": true,
+  "call_sec": 109.7
  },
  "interp:q38_char_n512_sel1400_l3e-3_s0:where_rest": {
   "id": "fc-01M7TXVH8SH8GM75S6PQH28RMZ",
   "at": "2026-11-19T14:11:52",
-  "kind": "interp"
+  "kind": "interp",
+  "done": true,
+  "call_sec": 110.4
  },
  "interp:q38_char_n512_sel1400_l3e-3_s0:where_notq": {
   "id": "fc-01M7TXVHENHZ3VR1ZGREAMRPFW",
   "at": "2026-11-19T14:11:52",
-  "kind": "interp"
+  "kind": "interp",
+  "done": true,
+  "call_sec": 110.4
  },
  "score:q38_char_n512_sel1400_l3e-3_s0::placebo_char_n1,syn_split_n1,syn_shift_n1,nat_div,nat_ident,forge": {
   "id": "fc-01M7TXVJJ65AYFQDB9CX79V552",
   "at": "2026-11-19T14:11:55",
-  "kind": "score"
+  "kind": "score",
+  "done": true,
+  "call_sec": 939.0
  },
  "gen:q38_char_n512_sel1400_l3e-3_s0:e15_gen_mcq": {
   "id": "fc-01M7TXVKPBKX4V9R62A1QK19WT",
   "at": "2026-11-19T14:11:56",
-  "kind": "gen"
+  "kind": "gen",
+  "done": true,
+  "call_sec": 12.8
  },
  "gen:q38_char_n512_sel1400_l3e-3_s0:e15_gen_open": {
   "id": "fc-01M7TXVKVGFD9EB8CYXGFP823E",
   "at": "2026-11-19T14:11:56",
-  "kind": "gen"
+  "kind": "gen",
+  "done": true,
+  "call_sec": 29.8
  },
  "overlap:q38_char_n512_sel1400_l3e-3_s0": {
   "id": "fc-01M7TXVKZJ56FMVYFDZNSK1N6X",
   "at": "2026-11-19T14:11:57",
-  "kind": "overlap"
+  "kind": "overlap",
+  "done": true,
+  "call_sec": 4.0
  }
 }

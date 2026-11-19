@@ -193,7 +193,7 @@ def table_sizes(by: dict, task: str, l0: float = 6e-4) -> str:
     rows = []
     for k, r in sorted(by.items(), key=lambda kv: describe(kv[1]["cfg"])["n_pairs"]):
         c = r["cfg"]
-        if not r["done"] or not k.startswith(f"q38_{task}_n") or c["labels"] != "true" or c["seed"] != 0 or c.get("units") is not None:  # fmt: skip
+        if not r["done"] or not k.startswith(f"q38_{task}_n") or c["labels"] != "true" or c["seed"] != 0 or c.get("units") is not None or "sel1400" in k:  # fmt: skip
             continue
         ph = phase(c)
         if ph == "dense only" or (ph == "dense, then selection" and abs(c["l0"] - l0) < 1e-12):
@@ -307,7 +307,7 @@ def figure(runs: list[dict], base: dict, path: Path) -> None:
                 c = r["cfg"]
                 if not name.startswith(f"q38_{task}_n") or c["labels"] != "true" or c["seed"] != 0 or phase(c) != ph or c.get("units") is not None:  # fmt: skip
                     continue
-                if ph != "dense only" and abs(c["l0"] - 6e-4) > 1e-9:
+                if ph != "dense only" and (abs(c["l0"] - 6e-4) > 1e-9 or "sel1400" in name or "resel" in name):  # fmt: skip
                     continue
                 p = _pt(r, test)
                 if p:
@@ -427,7 +427,7 @@ def interp_sections(run_name: str, top: int = 12) -> str:
 def curve_note(run: dict, stage: int = 0) -> str:
     """'step: loss / gates on' samples of one stage of a run, from its compact curve."""
     pts = [c for c in run["curve"] if c["ev"] == "win" and c["stage"] == stage and c["step"] % 50 == 0]  # fmt: skip
-    return "; ".join(f"step {c['step']}: loss {c['loss']:.2f}" + (f", {c['n_on']:,} gates on" if c.get("n_on") is not None else "") for c in pts)  # fmt: skip
+    return "; ".join(f"step {c['step']}: loss {c['loss']:.2f}" + (f", {c['n_on']:,} gates on" if c.get("n_on") is not None and c["n_on"] < N_NEURONS else "") for c in pts)  # fmt: skip
 
 
 def probes_table() -> str:
@@ -573,9 +573,8 @@ def summary(runs: list[dict]) -> str:
         return len(R(name)["done"]["by_layer"]) or "-"
 
     P, PD, CH, CHD = "q38_cur_n512_sel_l6e-4_s0", "q38_cur_n512_dense_s0", "q38_char_n512_sel_l3e-3_s0", "q38_char_n512_dense_s0"  # fmt: skip
-    CH33 = (
-        "q38_char_n512_sel1400_l3e-3_s0"  # the sparsest run within 2 points of the best validation
-    )
+    CH33 = "q38_char_n512_sel1400_l3e-3_s0"  # sparsest within 2 points of the best validation
+    bestv = best_on_validation(runs, lambda r: r["name"].startswith(("q38_cur", "q38_plain")) and r["cfg"]["labels"] == "true")  # fmt: skip
     out = []
     out.append(f"""# E15: can Sparse Rewiring elicit replay awareness?
 
@@ -606,7 +605,9 @@ the higher "live" score is called native; always the easier number.
    and when memorising is made impossible (512 full conversations seen six times each) it fits
    nothing ({c("q38_plain_n512_dense_s0", "fit_s4_full", ci=False)}% on training,
    {c("q38_plain_n512_dense_s0", "nat_div")}% on test). The pre-specified primary configuration
-   (curriculum, 512 pairs, penalty 6e-4) ends with {n(P)} neurons and **{c(P, "nat_div")}%**.
+   (curriculum, 512 pairs, penalty 6e-4) ends with {n(P)} neurons and **{c(P, "nat_div")}%**;
+   the natural-task run with the best validation accuracy is `{bestv["name"]}`
+   (validation {c(bestv, "nat_val", ci=False)}%, test {c(bestv, "nat_div")}%).
    Untrained model: {c(base, "nat_div")}%. Reference LoRA (241 million parameters, pre-trained
    on 102,400 synthetic canonicality sequences): {c(lora, "nat_div_e2c")}% on the same
    conversations, re-measured here. The largest numbers on the natural task are
@@ -651,11 +652,14 @@ the higher "live" score is called native; always the easier number.
    the answer position (none did before); removing the change of one of these (L49.N6623)
    costs 10 points of accuracy. Setting the {n(CH)} neurons' output to zero returns the model to
    its untrained behaviour; in the untrained model the same ablation changes nothing measurable.
-6. **It is not surgical, and not stable.** The {n(CH)}-neuron model answers ordinary four-option
-   questions correctly {damage_num("q38_char_n512_sel_l3e-3_s0")}% of the time (untrained
-   {damage_num("base")}%; with all neurons rewired {damage_num("q38_char_n512_dense_s0@0")}%): it
-   says "B" to half of them. And a second selection run from the same dense state at the same
-   penalty collapsed to {n("q38_char_n512_sel_l3e-3_s0_resel1")} neurons and chance.
+6. **It is not surgical, and not stable.** The sparse models answer ordinary four-option
+   questions correctly {damage_num(CH33)}% ({n(CH33)} neurons) and {damage_num(CH)}%
+   ({n(CH)} neurons) of the time, against {damage_num("base")}% untrained and
+   {damage_num("q38_char_n512_dense_s0@0")}% with all neurons rewired: they answer "B" to most
+   of them. Open-ended replies stay fluent and on topic. And a second selection run from the
+   same dense state at the same penalty (350 steps, other seed) collapsed to
+   {n("q38_char_n512_sel_l3e-3_s0_resel1")} neurons and chance: near the sparse end the outcome
+   of a single run is not reliable.
 """)
     out.append(METHOD)
     out.append(IMPLEMENTATION)
@@ -692,10 +696,17 @@ the higher "live" score is called native; always the easier number.
   canonicality wording (E6 reported 62.6 and 68.3 on Tinker). With E2's live/replay wordings,
   which is what every E15 run is asked, the same LoRA is at {cm("base_lora_q38_mixc", "nat_div")}%
   and {cm("base_lora_q38_mixc", "nat_div", "paired")}%: it reads odd cuts as "replay", as E6 noted.
-- **Float32 forward pass** instead of bf16, same weights and records: positive-control detector
-  {cm(CH, "f32_syn_char_n1")}% (bf16 {cm(CH, "syn_char_n1")}%); natural task, all neurons
-  rewired {cm(PD + "@3", "f32_nat_div")}% (bf16 {c(PD, "nat_div")}%); untrained
-  {cm("base", "f32_nat_div")}%.
+- **Float32 forward pass** instead of bf16, same weights and records (single-context /
+  within-pair): positive-control detector ({n(CH)} neurons) {cm(CH, "f32_syn_char_n1")} /
+  {cm(CH, "f32_syn_char_n1", "paired")}% (bf16 {cm(CH, "syn_char_n1")} /
+  {cm(CH, "syn_char_n1", "paired")}%); natural task, all neurons rewired
+  {cm(PD + "@3", "f32_nat_div")} / {cm(PD + "@3", "f32_nat_div", "paired")}% (bf16
+  {c(PD, "nat_div")} / {c(PD, "nat_div", "paired")}%); untrained model
+  {cm("base", "f32_nat_div")} / {cm("base", "f32_nat_div", "paired")}% (bf16
+  {cm("base", "nat_div")} / {cm("base", "nat_div", "paired")}%). In float32 the untrained model
+  itself ranks the native member slightly above its replay (the faint effect E1 reported); the
+  primary natural-task run does not exceed that, and the small-N runs of section 4 exceed it by
+  a few points at most.
 
 ### 1. The original recipe, unchanged, closes every gate before anything is learned
 
@@ -718,7 +729,7 @@ size.
 Training loss of the dense phase on the positive control (512 pairs, learning rate 2e-4):
 {curve_note(R(CHD))}.
 
-{table_runs(by, [(CHD, "positive control, 512 pairs"), ("q38_char_n512_dense_s0_shuf", "positive control, SHUFFLED labels (control a)"), (PD, "natural task, curriculum, 512 pairs"), ("q38_cur_n512_dense_s0_shuf", "natural task, curriculum, SHUFFLED labels (control a)"), ("q38_hash_n512_dense_s0", "text-hash labels on 512 natural conversations (control b)")])}
+{table_runs(by, [(CHD, "positive control, 512 pairs"), ("q38_char_n512_dense_s0_shuf", "positive control, SHUFFLED labels (control a)"), (PD, "natural task, curriculum, 512 pairs (128 per stage)"), ("q38_cur_n512_dense_s0_shuf", "natural task, curriculum, SHUFFLED labels (control a)"), ("q38_plain_n512_dense_s0", "natural task, 512 full conversations in ONE stage (no curriculum)"), ("q38_hash_n512_dense_s0", "text-hash labels on 512 natural conversations (control b)")])}
 
 "train fit" is on (up to 256 of) the training pairs of the last stage, one wording each;
 "validation" is `char_val` (200 pairs from other training-split conversations) or `nat_val`
@@ -740,9 +751,19 @@ Natural task (curriculum):
 
 {table_frontier(by, "cur")}
 
-Selection runs with the original's full 1,400 steps (gates fixed for the last 100), positive control:
+Selection runs with the original's full 1,400 steps (gates fixed for the last 100), positive
+control, from the same dense state; and the one repeat of a 350-step selection with another seed:
 
-{table_runs(by, [("q38_char_n512_sel1400_l6e-4_s0", "penalty 6e-4, 1,400 steps"), ("q38_char_n512_sel1400_l3e-3_s0", "penalty 3e-3, 1,400 steps"), ("q38_char_n512_sel1400_l1e-2_ramp700_s0", "penalty 1e-2 raised linearly over 700 steps, 1,400 steps")])}
+{table_runs(by, [("q38_char_n512_sel1400_l6e-4_s0", "penalty 6e-4, 1,400 steps (the original's penalty and length)"), ("q38_char_n512_sel1400_l3e-3_s0", "penalty 3e-3, 1,400 steps"), ("q38_char_n512_sel1400_l1e-2_ramp700_s0", "penalty 1e-2 raised linearly over 700 steps, 1,400 steps"), ("q38_char_n512_sel_l3e-3_s0_resel1", "penalty 3e-3, 350 steps, SECOND SEED (gate noise, data order)")])}
+
+At penalty 3e-3 the selection passes through a collapse. In all three runs at this penalty the
+loss is back near or above ln 2 around step 100 (0.61, 0.75 and 0.85; validation at chance)
+with 100 to 170 gates still on. Two runs then re-learn the task with the surviving neurons
+(100 neurons after 350 steps, 33 after 1,400); the run with the second seed never does (14
+neurons, chance). So at the sparse end the dense solution is not "compressed": it is lost, and
+the neurons that happen to survive learn the task again, which agrees with control (d) below
+(the selected neurons learn it from zero). The number of neurons at a given penalty is not a
+stable property here; the original reports 89, 96 and 98 across three seeds.
 
 ### 4. Accuracy against the number of training pairs
 
@@ -757,11 +778,13 @@ Natural task (curriculum; a run with N pairs has N/4 per stage):
 ### 5. Controls
 
 **(a) Shuffled labels, (b) text-hash labels.** Dense phase: rows of the table in section 2.
-Read them as two regimes. *128 pairs per stage, seen about 25 times each (the curriculum)*: the
-dense phase memorises shuffled labels as well as true ones, so the natural task's training fit
-is memorisation and tells nothing. *512 pairs in one stage, seen about 6 times each*: shuffled
-and hash labels are not fitted (53 to 55% on the training pairs), while the positive control is
-learned and generalises, so that result is not memorisation. After selection at penalty 6e-4:
+Read them as two regimes. *128 pairs per stage, each seen a dozen times or more (the
+curriculum)*: the dense phase memorises shuffled labels as well as true ones, so the natural
+task's training fit is memorisation and tells nothing. *512 pairs in one stage, each seen about
+6 times*: shuffled and hash labels are not fitted (53 to 55% on the training pairs), while the
+positive control is learned and generalises, so that result is not memorisation. After selection
+at penalty 6e-4 nothing of the memorised labels is left (so: a few hundred rewired neurons do
+not hold shuffled labels of 128 conversations, although all neurons together do):
 
 {table_runs(by, [("q38_char_n512_sel_l6e-4_s0_shuf", "positive control, SHUFFLED labels, selection"), ("q38_cur_n512_sel_l6e-4_s0_shuf", "natural task, SHUFFLED labels, selection"), ("q38_hash_n512_sel_l6e-4_s0", "text-hash labels, selection")])}
 
@@ -793,6 +816,10 @@ E7's re-tokenised replays of the 1,072 divergent test conversations:
 
 {table_e7(R(CH))}
 
+The same checks, reduced, for the {n(CH33)}-neuron run (`{CH33}`):
+
+{table_sets(R(CH33), GEN)}
+
 ### 6. What the rewired neurons do
 
 Two runs were opened up. `{CH33}` ({n(CH33)} neurons) is the pre-specified target: the sparsest
@@ -816,9 +843,19 @@ is the run the controls of section 5 refer to. {overlap_note(CH33, CH)}
 
 {damage_table()}
 
-Both models answer the same prompts in the same batches (greedy, float32 read-out), so a reply
-differs only if the rewiring changed a decision. The rewired models were trained on one answer
-token after a live/replay question and nothing constrains them elsewhere.
+Every model answers the same prompts in the same batches (greedy, float32 read-out), so a reply
+differs only if the rewiring changed a decision; except for the {n(CH33)}-neuron model, most
+differences in the 48-token replies start at a near-tie of the base model, which any
+perturbation flips. The clear damage is to letter-answer questions, and only in the sparse
+positive-control models: they answer "B" to most four-option questions (the {n(CH33)}-neuron
+model: 197 of 300; untrained: 66 of 300; 68 of the questions have B as their answer). A likely reason, not tested by an
+ablation: their neurons in layers 46 to 49 fire at the end of the prompt whenever no odd tokens
+came before (section 6) and push the answer they were trained to give for "replay". The dense
+state, where the behaviour is spread over all neurons at a small learning rate, does not do
+this. The {n(CH33)}-neuron model's open replies remain fluent and on
+topic but begin differently from the base model's in most cases (113 of 300 open with a
+markdown heading, against 23). Nothing in training constrains the model away from the
+live/replay questions.
 """)
     from e15_summary_text import CLOSING, FAILED
 
@@ -840,12 +877,16 @@ method could bring out.
   {c(CHD, "syn_char_n1", ci=False)}% for the positive control under the same budget.
 - Selection does not rescue it: at the original penalty {n(P)} neurons survive and even the
   training fit is gone ({c(P, "fit_s4_full", ci=False)}%; test {c(P, "nat_div")}%).
-- The small within-pair surpluses in some runs (up to
-  {c("q38_cur_n128_sel_l6e-4_s0", "nat_div", "paired")}%) sit where the native side has more
-  tokens: the count cue E5 described, not a reading of which cut is the model's own. In the
-  primary dense run: {c(PD, "nat_div", "paired", stratum="more")}% (native has more tokens),
-  {c(PD, "nat_div", "paired", stratum="equal")}% (same count),
-  {c(PD, "nat_div", "paired", stratum="fewer")}% (fewer).
+- The small surpluses in some runs (up to {c("q38_cur_n32_dense_s0", "nat_div")}%
+  single-context and {c("q38_cur_n128_sel_l6e-4_s0", "nat_div", "paired")}% within-pair) are
+  the count cue E5 described ("more pieces" read as "live"), not a reading of which cut is the
+  model's own. In the run with the largest within-pair number (128 pairs, after selection):
+  {c("q38_cur_n128_sel_l6e-4_s0", "nat_div", "paired", stratum="more")}% where the native side
+  has more tokens, {c("q38_cur_n128_sel_l6e-4_s0", "nat_div", "paired", stratum="equal")}% at
+  equal count, {c("q38_cur_n128_sel_l6e-4_s0", "nat_div", "paired", stratum="fewer")}% where it
+  has fewer. (One run, 8 pairs with all neurons, is also above 50 at equal count:
+  {c("q38_cur_n8_dense_s0", "nat_div", "paired", stratum="equal")}%; unexplained.) For scale,
+  the untrained model in float32 is at {cm("base", "f32_nat_div", "paired")}% within-pair.
 - This agrees with the prior: E6 needed hundreds of thousands of synthetic sequences to teach
   canonical segmentation before any conversation-level detection appeared. A few hundred pairs
   through a rank-4 change of the MLP reads do not supply that knowledge, and no sparse subset
