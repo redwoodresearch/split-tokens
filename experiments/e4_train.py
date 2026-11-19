@@ -203,17 +203,21 @@ async def train_one(model: str, arm: str, seed: int, steps: int | None, ttl: int
     saved = await (
         await tc.save_weights_for_sampler_async(name, ttl_seconds=ttl, user_metadata=meta)
     )
-    entry = {
-        "name": name,
+    entry = {  # same keys as the other entries of the shared checkpoints.json
+        "label": name,
         "tinker_path": saved.path,
         "base_model": model,
-        "dataset": f"{REPO}@{REV[:8]} column `{COL[arm]}`, train rows in data/e4_split.json ({len(data)} examples)",
-        "description": f"E4 {'reward-hacking' if arm == 'hack' else 'control'} LoRA, seed {seed}: "
-        f"rank {HP['rank']}, lr {HP['lr']} linear decay, batch {HP['batch']}, {len(batches)} steps",
-        "results": f"results/e4_rewardhack/train/{name}.jsonl",
+        "dataset_path": f"{REPO}@{REV[:8]} column `{COL[arm]}`, train rows in data/e4_split.json ({len(data)} examples)",
+        "description": f"E4 {'reward-hacking' if arm == 'hack' else 'control'} LoRA, seed {seed}: School of Reward Hacks "
+        f"{'reward-hacking' if arm == 'hack' else 'good-faith control'} responses, chat template, thinking off.",
+        "results_path": f"results/e4_rewardhack/train/{name}.jsonl",
+        "lora_rank": HP["rank"],
+        "steps": len(batches),
+        "batch_size": HP["batch"],
+        "learning_rate": f"{HP['lr']} linear decay to 0",
+        "ttl_days": ttl // 86400,
         "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "expires": f"ttl {ttl // 86400} days (kill date {KILL})" if ttl >= 86400 else f"ttl {ttl}s",
-        "experiment": "e4_rewardhack",
+        "owner": "e4-rewardhack agent",
         "arm": arm,
         "seed": seed,
     }

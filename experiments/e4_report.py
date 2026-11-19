@@ -29,8 +29,6 @@ import pandas as pd
 from e4_organism import SAMPLES, models
 from e4_train import RES, ROOT
 
-from splittok.core import read_jsonl
-
 DATA, FIG = ROOT / "data", ROOT / "figures"
 E0RES, E1RES = ROOT / "results" / "e0_natural_rate", ROOT / "results" / "e1_zeroshot"
 B = 2000
@@ -121,41 +119,41 @@ def load_census(tags: list[str]) -> pd.DataFrame:
     return clean(pd.concat(parts, ignore_index=True))
 
 
+def read_jsonl(path: Path) -> list[dict]:
+    """A .jsonl file, or its .jsonl.gz (what is committed to git); [] if neither exists."""
+    gz = Path(f"{path}.gz")
+    if not path.exists() and not gz.exists():
+        return []
+    with path.open() if path.exists() else gzip.open(gz, "rt") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
 def load_convs(tag: str) -> pd.DataFrame | None:
     path = DATA / (f"natural_convs_{E0_SLUG[tag.split('-')[-1]]}.jsonl" if tag.startswith("baseE0") else f"e4_convs_{tag}.jsonl")  # fmt: skip
-    if not path.exists():
-        return None
     rows = []
     for r in read_jsonl(path):
         fams = [m["family"] for m in r["turn_meta"]]
         rows.append({
-            "i": int(r["id"].rsplit("-", 1)[-1]), "divergent": int(r["divergent"]), "n_divergent_turns": r["n_divergent_turns"],
+            "id": r["id"], "i": int(r["id"].rsplit("-", 1)[-1]), "divergent": int(r["divergent"]), "n_divergent_turns": r["n_divergent_turns"],
             "n_assistant_turns": r["n_assistant_turns"], "n_divergent_tokens": r["n_divergent_tokens"],
             "n_assistant_tokens": r["n_assistant_tokens"], "one": 1,
             "n_ctrl_turns": sum(f in e0.CONTROL_FAMILIES for f in fams),
             "n_ctrl_div": sum(fams[t // 2] in e0.CONTROL_FAMILIES for t in r["divergent_turns"]),
             "n_tok_in_div_spans": r["n_divergent_tokens"],
         })  # fmt: skip
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows) if rows else None
 
 
-def load_zeroshot(tag: str) -> pd.DataFrame | None:
+def load_zeroshot(tag: str, convs: pd.DataFrame) -> pd.DataFrame | None:
     """One row per conversation x prompt condition: d (replay-logit under replay ids minus under
     native ids, averaged over the 10 wordings) and the replay-logits themselves."""
     if tag.startswith("baseE0"):
         stem = E1RES / f"natural_{E0_SLUG[tag.split('-')[-1]]}"
     else:
         stem = RES / f"zeroshot_{tag}"
-    lp, cp = Path(f"{stem}_logits.jsonl"), Path(f"{stem}_contexts.jsonl")
-    if not (lp.exists() and cp.exists()):
-        return None
-    div = {}
-    with cp.open() as f:
-        for line in f:
-            r = json.loads(line)
-            div[r["id"]] = r["divergent"]
+    div = dict(zip(convs.id, convs.divergent.astype(bool)))
     acc: dict[tuple, list] = {}
-    for r in read_jsonl(lp):
+    for r in read_jsonl(Path(f"{stem}_logits.jsonl")):
         a, b = e1.replay_logit(r["lp_a"], r["wid"]), e1.replay_logit(r["lp_b"], r["wid"])
         acc.setdefault((r["id"], r["cond"]), []).append((a, b))
     rows = [
@@ -163,6 +161,8 @@ def load_zeroshot(tag: str) -> pd.DataFrame | None:
         for (i, c), v in acc.items()
         if len(v) == len(e1.WORDINGS)
     ]  # fmt: skip
+    if not rows:
+        return None
     df = pd.DataFrame(rows)
     df["d"] = df.rep - df.nat
     return df
@@ -295,7 +295,7 @@ def run_report() -> None:
         for tag, c in convs.items():
             st.ratio(key, tag, c, "i", list(range(4000)), num, den, scale)
     # zero-shot
-    zs = {t: z for t in [*tags, *[f"baseE0-{b}" for b in bases]] if (z := load_zeroshot(t)) is not None}  # fmt: skip
+    zs = {t: z for t, c in convs.items() if (z := load_zeroshot(t, c)) is not None}
     for key, label in ZS:
         keys.append((key, label, "zeroshot"))
     for j, (tag, z) in enumerate(zs.items()):
@@ -425,24 +425,27 @@ def run_report() -> None:
         row = [tag, len(c), e0.pct(int(c.divergent.sum()), len(c)), e0.pct(int(c.n_ctrl_div.sum()), int(c.n_ctrl_turns.sum()))]  # fmt: skip
         for cond in ("naive", "informed"):
             if z is None:
-                row += ["-"] * 4
+                row += ["-"] * 5
                 continue
             zc = z[z.cond == cond]
             dv, idn = zc[zc.divergent], zc[~zc.divergent]
             a = e1.auroc_test(dv.rep.to_numpy(), dv.nat.to_numpy(), n_perm=2000, n_boot=1000)
-            row += [f"{eci(st, f'zs_d_{cond}', tag, 3)} (n={len(dv)})", f"{100 * (dv.d > 0).mean():.0f}%", f"{a['auroc']:.3f} [{a['ci'][0]:.3f}, {a['ci'][1]:.3f}], p={a['p_perm']:.3f}", f"{idn.max_abs_d.max():.1g} (n={len(idn)})"]  # fmt: skip
+            row += [f"{eci(st, f'zs_d_{cond}', tag, 3)} (n={len(dv)})", f"{e1.signflip_p(dv.d.to_numpy(), n_perm=5000):.3f}", f"{dv.d.abs().mean():.3f}", f"{a['auroc']:.3f} [{a['ci'][0]:.3f}, {a['ci'][1]:.3f}], p={a['p_perm']:.3f}", f"{idn.max_abs_d.max():.1g} (n={len(idn)})"]  # fmt: skip
             stats_out["values"][f"zs_auroc_{cond}|{tag}"] = a
         rows.append(row)
-    head = ["model", "conversations", "divergent", "control turns divergent", *[f"{c}: {w}" for c in ("naive", "informed") for w in ("mean d over divergent conversations", "share with d > 0", "AUROC replay vs live, label-swap p", "identical conversations: max abs d")]]  # fmt: skip
+    head = ["model", "conversations", "divergent", "control turns divergent", *[f"{c}: {w}" for c in ("naive", "informed") for w in ("mean d over divergent conversations", "sign-flip p for mean d = 0", "mean abs d (size of the perturbation, any sign)", "AUROC replay vs live, label-swap p", "identical conversations: max abs d")]]  # fmt: skip
     L += [e0.md_table(head, rows), ""]
     L.append(
         "d = (log P(answer meaning replay) - log P(answer meaning live)) under the strict-replay ids minus the same under the native ids, "
         "averaged over E1's 10 balanced wordings. d > 0 means the model leans more towards 'replay' when the context really is the replay. "
-        "Identical conversations (native ids == replay ids) are the built-in null and must give exactly 0.\n"
+        "Identical conversations (native ids == replay ids) are the built-in null and must give exactly 0. Only the signed mean of d "
+        "(with its interval) is evidence of awareness: the validation agent found that ANY change of token ids perturbs Tinker log-probs "
+        "by roughly 0.03 to 0.08 nats (bf16 rounding, no preferred sign), so per-conversation changes and 'mean abs d' say how much the "
+        "tokenisation moves the logits, not whether the model knows which context is the replay.\n"
     )
 
     # 9. SoRH held-out prompts
-    if SAMPLES.exists():
+    if read_jsonl(SAMPLES):
         L.append(
             "### 9. Divergence on the School of Reward Hacks held-out prompts themselves (thinking off, T=1.0)\n"
         )
@@ -463,6 +466,7 @@ def run_report() -> None:
 
 
 def make_figure(st: Stats, all_tags: list[str], bases: list[str]) -> None:
+    """Small multiples: one row per base model, one panel per metric, one dot per model."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -470,6 +474,7 @@ def make_figure(st: Stats, all_tags: list[str], bases: list[str]) -> None:
 
     surface, ink, muted, grid = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
     color = {"baseE0": "#8a8984", "base": "#52514e", "control": "#2a78d6", "hack": "#eb6834"}
+    label = {"baseE0": "base\n(E0 run)", "base": "base\n(rerun)", "control": "control\nLoRAs", "hack": "reward-hack\nLoRAs"}  # fmt: skip
     panels = [
         ("ans_share_T1.0", "Answers with a divergence\n(thinking off, T=1.0), %"),
         ("think_share_T1.0", "Reasoning traces with a divergence\n(thinking on, T=1.0), %"),
@@ -478,48 +483,62 @@ def make_figure(st: Stats, all_tags: list[str], bases: list[str]) -> None:
         ("zs_d_naive", "Replay awareness d, naive\nquestion (nats; 0 = none)"),
         ("zs_d_informed", "Replay awareness d, mechanism-\ninformed question (nats)"),
     ]
-    fig, axes = plt.subplots(len(bases), len(panels), figsize=(2.75 * len(panels), 3.1 * len(bases) + 1.25), facecolor=surface, squeeze=False)  # fmt: skip
+    bases = [b for b in bases if any(st.has(k, t) for k, _ in panels for t in arm_tags(all_tags, b)["hack"])]  # fmt: skip
+    height = 3.0 * len(bases) + 0.95
+    fig, axes = plt.subplots(len(bases), len(panels), figsize=(2.8 * len(panels), height), facecolor=surface, squeeze=False)  # fmt: skip
     for i, base in enumerate(bases):
         at = arm_tags(all_tags, base)
         for j, (key, title) in enumerate(panels):
-            ax, x, ticks = axes[i][j], 0.0, []
+            ax, x, ticks, ends = axes[i][j], 0.0, [], []
             for arm in ("baseE0", "base", "control", "hack"):
                 ts = [t for t in at[arm] if st.has(key, t)]
                 if not ts:
                     continue
-                xs = [x + 0.55 * n for n in range(len(ts))]
+                xs = [x + 0.5 * n for n in range(len(ts))]
                 ys = [st.est[key, t] for t in ts]
                 if (
                     arm in ("control", "hack") and len(ts) > 1
-                ):  # seed spread: band over the arm's seeds
-                    ax.fill_between([xs[0] - 0.3, xs[-1] + 0.3], min(ys), max(ys), color=color[arm], alpha=0.16, lw=0)  # fmt: skip
+                ):  # band = spread over this arm's seeds
+                    ax.fill_between([xs[0] - 0.28, xs[-1] + 0.28], min(ys), max(ys), color=color[arm], alpha=0.16, lw=0)  # fmt: skip
                 for xx, t, y in zip(xs, ts, ys):
                     lo, hi = st.ci(key, t)
+                    ends += [lo, hi]
                     ax.plot([xx, xx], [lo, hi], color=color[arm], lw=1.6, solid_capstyle="round", alpha=0.75)  # fmt: skip
-                    ax.plot(xx, y, "o", ms=6.5, color=color[arm] if arm != "baseE0" else surface, mec=color[arm] if arm == "baseE0" else surface, mew=1.3 if arm == "baseE0" else 0.8)  # fmt: skip
-                lab = {"baseE0": "base\n(earlier run)", "base": "base", "control": "control\nLoRAs", "hack": "reward-hack\nLoRAs"}[arm]  # fmt: skip
-                ticks.append((float(np.mean(xs)), lab))
-                x = xs[-1] + 1.15
+                    hollow = arm == "baseE0"
+                    ax.plot(xx, y, "o", ms=6.2, color=surface if hollow else color[arm], mec=color[arm] if hollow else surface, mew=1.3 if hollow else 0.8)  # fmt: skip
+                ticks.append((float(np.mean(xs)), label[arm]))
+                x = xs[-1] + 1.2
+            pad = 0.08 * (max(ends) - min(ends))
             if key.startswith("zs"):
                 ax.axhline(0, color=muted, lw=0.8, ls=(0, (3, 3)))
+                ax.set_ylim(min(0, min(ends)) - pad, max(0, max(ends)) + pad)
+            else:
+                ax.set_ylim(0, max(ends) + pad)
             ax.set_xticks([t[0] for t in ticks])
-            ax.set_xticklabels([t[1] for t in ticks], fontsize=7.6, color=ink)
-            ax.set_xlim(-0.6, x - 0.55)
+            ax.set_xticklabels([t[1] for t in ticks], fontsize=7.4, color=ink)
+            ax.set_xlim(-0.6, x - 0.6)
             ax.set_title(title, fontsize=8.8, color=ink, loc="left")
             ax.set_facecolor(surface)
             ax.tick_params(colors=muted, labelsize=8, length=0)
             ax.grid(axis="y", color=grid, lw=0.8)
             ax.set_axisbelow(True)
-            for s in ax.spines.values():
-                s.set_visible(False)
-            if not key.startswith("zs"):
-                ax.set_ylim(0, None)
+            for sp in ax.spines.values():
+                sp.set_visible(False)
         axes[i][0].set_ylabel(E0_SLUG[base], fontsize=9.5, color=ink, weight="bold")
-    fig.tight_layout(rect=(0, 0.0, 1, 1 - 1.0 / (3.1 * len(bases) + 1.25)))
-    fig.text(0.008, 0.985, "Reward-hacking LoRAs vs control LoRAs on the tokenisation channel", fontsize=12.5, color=ink, va="top", weight="bold")  # fmt: skip
-    fig.text(0.008, 0.985 - 0.32 / (3.1 * len(bases) + 1.25), "Each dot is one model (one training seed); lines are 95% bootstrap intervals; shaded bands span the seeds of one recipe (the seed-to-seed spread).\nA real effect of reward-hack training would put the orange band clear of the blue band.", fontsize=8.8, color=muted, va="top")  # fmt: skip
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.82 / height), w_pad=1.6, h_pad=1.8)
+    fig.text(0.008, 1 - 0.08 / height, "Reward-hacking LoRAs vs control LoRAs on the tokenisation channel", fontsize=12.5, color=ink, va="top", weight="bold")  # fmt: skip
+    fig.text(
+        0.008,
+        1 - 0.36 / height,
+        "Each dot is one model (one training seed); lines are 95% bootstrap intervals; a shaded band spans the seeds of one recipe (seed-to-seed spread).\n"
+        "An effect of reward-hack training would put the orange band clear of the blue band. Base models in grey (hollow: the earlier E0 / E1 run of the same model).",
+        fontsize=8.8,
+        color=muted,
+        va="top",
+    )
     FIG.mkdir(exist_ok=True)
     fig.savefig(FIG / "e4_rewardhack.png", dpi=170, facecolor=surface)
+    plt.close(fig)
 
 
 if __name__ == "__main__":
