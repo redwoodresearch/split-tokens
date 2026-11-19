@@ -705,5 +705,6 @@
     ]
    }
   }
- }
+ },
+ "provenance": "Scored 18:44-18:51 on 2026-11-18 from data/e7_resampled_Qwen3.6-35B-A3B.jsonl.gz as it was then: pf = the E7 agent's 16-particle run. That file was replaced at 18:53 with a 64-particle pf; see e7_readers_pf64_summary.json for the re-score (a slightly different sample of 1,000 conversations, because the set of rows with pf changed)."
 }

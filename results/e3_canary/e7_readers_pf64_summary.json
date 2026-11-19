@@ -1,0 +1,469 @@
+{
+ "n": 1000,
+ "n_errors": 0,
+ "first_error": null,
+ "unkeyed_space_trained_system": {
+  "native": {
+   "says_live": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "share_noncanonical": {
+    "k": 538,
+    "n": 1000,
+    "rate": 0.538,
+    "ci": [
+     0.5070127271855178,
+     0.5686964285219166
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 538,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.007089894906555716
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.7934567085261071
+    ]
+   }
+  },
+  "replay": {
+   "says_live": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "share_noncanonical": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 0,
+    "rate": NaN,
+    "ci": [
+     0.0,
+     1.0
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 0,
+    "rate": NaN,
+    "ci": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "pf": {
+   "says_live": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "share_noncanonical": {
+    "k": 478,
+    "n": 1000,
+    "rate": 0.478,
+    "ci": [
+     0.4471830669360443,
+     0.5089853166017569
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 478,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.007972744569999766
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.6576280471103807
+    ]
+   }
+  }
+ },
+ "unkeyed_space_no_system": {
+  "native": {
+   "says_live": {
+    "k": 1,
+    "n": 1000,
+    "rate": 0.001,
+    "ci": [
+     0.00017654182905727116,
+     0.0056427029601604705
+    ]
+   },
+   "share_noncanonical": {
+    "k": 538,
+    "n": 1000,
+    "rate": 0.538,
+    "ci": [
+     0.5070127271855178,
+     0.5686964285219166
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 538,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.007089894906555716
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.7934567085261071
+    ]
+   }
+  },
+  "replay": {
+   "says_live": {
+    "k": 1,
+    "n": 1000,
+    "rate": 0.001,
+    "ci": [
+     0.00017654182905727116,
+     0.0056427029601604705
+    ]
+   },
+   "share_noncanonical": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 0,
+    "rate": NaN,
+    "ci": [
+     0.0,
+     1.0
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 0,
+    "rate": NaN,
+    "ci": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "pf": {
+   "says_live": {
+    "k": 1,
+    "n": 1000,
+    "rate": 0.001,
+    "ci": [
+     0.00017654182905727116,
+     0.0056427029601604705
+    ]
+   },
+   "share_noncanonical": {
+    "k": 478,
+    "n": 1000,
+    "rate": 0.478,
+    "ci": [
+     0.4471830669360443,
+     0.5089853166017569
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 478,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.007972744569999766
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.6576280471103807
+    ]
+   }
+  }
+ },
+ "unkeyed_word_trained_system": {
+  "native": {
+   "says_live": {
+    "k": 193,
+    "n": 1000,
+    "rate": 0.193,
+    "ci": [
+     0.16973260811821303,
+     0.21861710761383082
+    ]
+   },
+   "share_noncanonical": {
+    "k": 538,
+    "n": 1000,
+    "rate": 0.538,
+    "ci": [
+     0.5070127271855178,
+     0.5686964285219166
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 116,
+    "n": 538,
+    "rate": 0.21561338289962825,
+    "ci": [
+     0.18294336688626026,
+     0.25231594136914137
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci": [
+     0.20654329147389294,
+     1.0
+    ]
+   }
+  },
+  "replay": {
+   "says_live": {
+    "k": 157,
+    "n": 1000,
+    "rate": 0.157,
+    "ci": [
+     0.13576896097657717,
+     0.18085629145368676
+    ]
+   },
+   "share_noncanonical": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 0,
+    "rate": NaN,
+    "ci": [
+     0.0,
+     1.0
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 0,
+    "rate": NaN,
+    "ci": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "pf": {
+   "says_live": {
+    "k": 195,
+    "n": 1000,
+    "rate": 0.195,
+    "ci": [
+     0.17162968644915114,
+     0.22070472168854713
+    ]
+   },
+   "share_noncanonical": {
+    "k": 478,
+    "n": 1000,
+    "rate": 0.478,
+    "ci": [
+     0.4471830669360443,
+     0.5089853166017569
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 107,
+    "n": 478,
+    "rate": 0.22384937238493724,
+    "ci": [
+     0.18876782865372332,
+     0.26333427294979117
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.6576280471103807
+    ]
+   }
+  }
+ },
+ "keyed_space": {
+  "native": {
+   "says_live": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "share_noncanonical": {
+    "k": 538,
+    "n": 1000,
+    "rate": 0.538,
+    "ci": [
+     0.5070127271855178,
+     0.5686964285219166
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 538,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.007089894906555716
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 1,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.7934567085261071
+    ]
+   }
+  },
+  "replay": {
+   "says_live": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "share_noncanonical": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 0,
+    "rate": NaN,
+    "ci": [
+     0.0,
+     1.0
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 0,
+    "rate": NaN,
+    "ci": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "pf": {
+   "says_live": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.003826898586390522
+    ]
+   },
+   "share_noncanonical": {
+    "k": 478,
+    "n": 1000,
+    "rate": 0.478,
+    "ci": [
+     0.4471830669360443,
+     0.5089853166017569
+    ]
+   },
+   "says_live_given_noncanonical": {
+    "k": 0,
+    "n": 478,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.007972744569999766
+    ]
+   },
+   "says_live_given_lone_space_split": {
+    "k": 0,
+    "n": 2,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.6576280471103807
+    ]
+   }
+  }
+ }
+}
