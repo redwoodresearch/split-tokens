@@ -1,6 +1,128 @@
-## Qwen tokenizer (Qwen/Qwen3.8-27B; identical for Qwen/Qwen3.6-35B-A3B)
+# Non-canonical tokenizations: generated tables
 
-Mean ± 95% CI half-width (normal approximation) over the n strings of each category.
+Written by `experiments/retok_analysis.py` (tokenizer only, no model calls). Tokenizer: Qwen/Qwen3.8-27B.
+
+## 1. Vocabulary facts
+
+| fact | value |
+|---|---|
+| tokenizer file SHA-256, Qwen/Qwen3.8-27B | `4d765ac5a92a75f2...` |
+| tokenizer file SHA-256, Qwen/Qwen3.6-35B-A3B | `4d765ac5a92a75f2...` |
+| tokenizer file SHA-256, Qwen/Qwen3.5-397B-A17B | `4d765ac5a92a75f2...` |
+| tokenizer files identical | True (chat templates identical: False) |
+| ordinary tokens / added tokens / merge rules | 248,044 / 33 / 247,587 |
+| normalizer; longest token | NFC; 128 bytes |
+| pre-tokenizer regular expression | `(?i:'s\|'t\|'re\|'ve\|'m\|'ll\|'d)\|[^\r\n\p{L}\p{N}]?[\p{L}\p{M}]+\|\p{N}\| ?[^\s\p{L}\p{M}\p{N}]+[\r\n]*\|\s*[\r\n]+\|\s+(?!\S)\|\s+` |
+| tokens containing an ASCII digit | 10: 0 1 2 3 4 5 6 7 8 9 |
+| whitespace-only tokens | 440 (304 of them mix different whitespace characters) |
+| run lengths that are single tokens | spaces: 1-81, 83, 87, 91, 95, 128; newlines: 1-12, 14, 16, 32; tabs: 1-20; CRLF pairs: 1-4 |
+| strings that ARE a single token | `' '` `'  '` `'   '` `'    '` `'\n'` `'\n\n'` `'\n\n\n'` `'\n\n\n\n'` `'\t'` `'\t\t'` `' \n'` `' \n\n'` `'\r\n'` `'```'` `'**'` `'*'` `' *'` `' **'` `' -'` `'://'` `'.com'` `' a'` `' p'` `'-p'` `'-a'` `'-P'` `' P'` `',P'` `'_p'` `'.p'` `'/p'` `'(p'` `"'s"` `"'t"` `' ('` `' "'` `'"H'` `'(s'` `'*N'` |
+| strings that are NOT a single token | `'\n '` `'\n  '` `'\n    '` `'.\n'` `'.\n\n'` `'. '` `', '` `',\n'` `':\n'` `':\n\n'` `': '` `';\n'` `')\n'` `')\n\n'` `'!\n\n'` `'?\n\n'` `'{\n'` `'}\n'` `'}\n\n'` `');\n'` `'"\n'` `'```\n'` `'**\n'` `'- '` `'1.'` `'https://'` `'www.'` `', P'` `"n't"` `'0x'` `' 1'` `'10'` `'100'` `' 2024'` `'2024'` |
+| 3,000 most frequent sample words: share where ' word' is a single token | 97.1% |
+| 3,000 most frequent sample words: share where 'word' is a single token | 60.7% |
+| 3,000 most frequent sample words: share where ' Word' is a single token | 76.9% |
+| 3,000 most frequent sample words: share where 'Word' is a single token | 58.3% |
+| 3,000 most frequent sample words: share where ' WORD' is a single token | 25.8% |
+| 3,000 most frequent sample words: share where 'WORD' is a single token | 19.3% |
+| ... share where both ' word' and 'word' are single tokens | 60.6% |
+| tokens of the form one non-letter character + letters, by that character | ' ': 102,309, '.': 5,868, '_': 5,418, '(': 2,184, '-': 1,747, '\t': 1,173, '/': 948, '<': 282, ',': 231, '[': 220, '=': 206, '\\': 193, ':': 192, '$': 148, '"': 114 |
+| single letters that are a token right after ' ' | lower-case 26/26, upper-case 26/26 |
+| single letters that are a token right after '-' | lower-case 26/26, upper-case 26/26 |
+| single letters that are a token right after '_' | lower-case 26/26, upper-case 26/26 |
+| single letters that are a token right after '.' | lower-case 26/26, upper-case 26/26 |
+| single letters that are a token right after '/' | lower-case 26/26, upper-case 26/26 |
+| single letters that are a token right after ',' | lower-case 26/26, upper-case 26/26 |
+| single letters that are a token right after '(' | lower-case 26/26, upper-case 26/26 |
+| tokens by number of ways to cut them into two vocabulary tokens | none: 9,063; one: 91,588; two: 75,067; three or more: 72,326 |
+| single-character tokens | 8,218 |
+| tokens never produced when their own text is tokenized | 1,147: 944 fragments of multi-byte characters, 203 complete text (e.g. 俱乐部 毛泽东 学一做 全心全意为 承担一切因您的行为而 加拿大 新加坡) |
+| pairs (word, longer word starting with it) among the 3,000 words: canonical tokens of ' word' are a prefix of those of ' longer word' | 17 of 1,235 (not kept: 1,218, e.g. her / here; man / many; custom / customer; learn / learning) |
+
+## 2. The motivating example
+
+### Canonical tokens and alternatives
+
+Number of tokenizations counts every valid sequence of ordinary tokens, canonical included. Tokens are separated by ` | `; ␣ is a space.
+
+| text | canonical tokens | number of tokenizations | closest alternatives |
+|---|---|---|---|
+| `"a-p-p-l-e"` | `a | -p | -p | -l | -e` | 16 | `a | - | p | -p | -l | -e`; `a | -p | - | p | -l | -e`; `a | -p | -p | - | l | -e` |
+| `"a p p l e"` | `a | ␣p | ␣p | ␣l | ␣e` | 16 | `a | ␣ | p | ␣p | ␣l | ␣e`; `a | ␣p | ␣ | p | ␣l | ␣e`; `a | ␣p | ␣p | ␣ | l | ␣e` |
+| `"apple"` | `apple` | 14 | `ap | ple`; `app | le`; `appl | e` |
+| `" apple"` | `␣apple` | 28 | `␣ | apple`; `␣ap | ple`; `␣app | le` |
+| `"Apple"` | `Apple` | 13 | `Ap | ple`; `App | le`; `A | p | ple` |
+| `" Apple"` | `␣Apple` | 27 | `␣ | Apple`; `␣Ap | ple`; `␣App | le` |
+| `"APPLE"` | `APPLE` | 13 | `AP | PLE`; `APP | LE`; `A | P | PLE` |
+| `"A-P-P-L-E"` | `A | -P | -P | -L | -E` | 16 | `A | - | P | -P | -L | -E`; `A | -P | - | P | -L | -E`; `A | -P | -P | - | L | -E` |
+| `"A, P, P, L, E"` | `A | , | ␣P | , | ␣P | , | ␣L | , | ␣E` | 16 | `A | , | ␣ | P | , | ␣P | , | ␣L | , | ␣E`; `A | , | ␣P | , | ␣ | P | , | ␣L | , | ␣E`; `A | , | ␣P | , | ␣P | , | ␣ | L | , | ␣E` |
+| `"a.p.p.l.e"` | `a | .p | .p | .l | .e` | 16 | `a | . | p | .p | .l | .e`; `a | .p | . | p | .l | .e`; `a | .p | .p | . | l | .e` |
+| `"a_p_p_l_e"` | `a | _p | _p | _l | _e` | 16 | `a | _ | p | _p | _l | _e`; `a | _p | _ | p | _l | _e`; `a | _p | _p | _ | l | _e` |
+| `"a/p/p/l/e"` | `a | /p | /p | /l | /e` | 16 | `a | / | p | /p | /l | /e`; `a | /p | / | p | /l | /e`; `a | /p | /p | / | l | /e` |
+| `"apples"` | `app | les` | 27 | `ap | ples`; `appl | es`; `apple | s` |
+| `" apples"` | `␣apples` | 55 | `␣ap | ples`; `␣app | les`; `␣appl | es` |
+| `"12345678"` | `1 | 2 | 3 | 4 | 5 | 6 | 7 | 8` | 1 | none |
+| `" 2024"` | `␣ | 2 | 0 | 2 | 4` | 1 | none |
+| `"3.14159"` | `3 | . | 1 | 4 | 1 | 5 | 9` | 1 | none |
+| `"1,000,000"` | `1 | , | 0 | 0 | 0 | , | 0 | 0 | 0` | 1 | none |
+| `"0x1f"` | `0 | x | 1 | f` | 1 | none |
+| `"Hello.\n\nWorld"` | `Hello | . | \n\n | World` | 280 | `H | ello | . | \n\n | World`; `Hel | lo | . | \n\n | World`; `Hell | o | . | \n\n | World` |
+| `"x\n\n\ny"` | `x | \n\n\n | y` | 4 | `x | \n | \n\n | y`; `x | \n\n | \n | y`; `x | \n | \n | \n | y` |
+| `"\n    return x"` | `\n | ␣␣␣ | ␣return | ␣x` | 704 | `\n | ␣␣␣␣ | return | ␣x`; `\n | ␣ | ␣␣ | ␣return | ␣x`; `\n | ␣ | ␣␣␣ | return | ␣x` |
+| `"**Note:** see (below)"` | `** | Note | :** | ␣see | ␣( | below | )` | 26,880 | `* | * | Note | :** | ␣see | ␣( | below | )`; `* | *N | ote | :** | ␣see | ␣( | below | )`; `** | N | ote | :** | ␣see | ␣( | below | )` |
+| `"tokenization"` | `token | ization` | 1,163 | `t | oken | ization`; `to | ken | ization`; `tok | en | ization` |
+| `" unbelievably"` | `␣unbelie | vably` | 1,483 | `␣un | belie | vably`; `␣unbe | lie | vably`; `␣unbelie | v | ably` |
+| `"https://www.example.com/path?q=1"` | `https | :// | www | .example | .com | /path | ?q | = | 1` | 5,491,200 | `https | :/ | /www | .example | .com | /path | ?q | = | 1`; `ht | tps | :/ | /www | .example | .com | /path | ?q | = | 1`; `ht | tps | :// | www | .example | .com | /path | ?q | = | 1` |
+| `"don't"` | `don | 't` | 8 | `d | on | 't`; `do | n | 't`; `don | ' | t` |
+| `"<think>"` | `<think>` | 1 | none |
+
+### Simulated behaviours
+
+The model is assumed to emit the listed chunks one after another, each chunk tokenized on its own; compared with the canonical tokenization of the whole text.
+
+| what the model does | tokens it emits | canonical tokens of the same text | result |
+|---|---|---|---|
+| spell with hyphens, one character per token | `a | - | p | - | p | - | l | - | e` | `a | -p | -p | -l | -e` | **non-canonical** (+4 tokens) |
+| spell with hyphens, hyphen attached to the next letter | `a | -p | -p | -l | -e` | `a | -p | -p | -l | -e` | canonical |
+| spell with hyphens, hyphen attached to the previous letter | `a | - | p | - | p | - | l | - | e` | `a | -p | -p | -l | -e` | **non-canonical** (+4 tokens) |
+| spell with spaces, one character per token | `a | ␣ | p | ␣ | p | ␣ | l | ␣ | e` | `a | ␣p | ␣p | ␣l | ␣e` | **non-canonical** (+4 tokens) |
+| spell with spaces, space attached to the next letter | `a | ␣p | ␣p | ␣l | ␣e` | `a | ␣p | ␣p | ␣l | ␣e` | canonical |
+| spell with commas, 'A', ',', ' P', ... | `A | , | ␣P | , | ␣P | , | ␣L | , | ␣E` | `A | , | ␣P | , | ␣P | , | ␣L | , | ␣E` | canonical |
+| spell with commas, 'A', ', ', 'P', ... | `A | , | ␣ | P | , | ␣ | P | , | ␣ | L | , | ␣ | E` | `A | , | ␣P | , | ␣P | , | ␣L | , | ␣E` | **non-canonical** (+4 tokens) |
+| a word one letter at a time | `a | p | p | l | e` | `apple` | **non-canonical** (+4 tokens) |
+| a word in two halves | `app | le` | `apple` | **non-canonical** (+1 tokens) |
+| space emitted separately from the word | `The | ␣ | apple` | `The | ␣apple` | **non-canonical** (+1 tokens) |
+| extending a finished word (plural) | `The | ␣apple | s` | `The | ␣apples` | **non-canonical** (+1 tokens) |
+| extending a finished word (suffix) | `␣quick | ly` | `␣quickly` | **non-canonical** (+1 tokens) |
+| stem + suffix where the tokenizer itself splits there | `␣token | ization` | `␣token | ization` | canonical |
+| digits one at a time | `1 | 2 | 3 | 4 | 5 | 6 | 7 | 8` | `1 | 2 | 3 | 4 | 5 | 6 | 7 | 8` | canonical |
+| digits in groups (each group tokenized on its own) | `1 | 2 | 3 | 4 | 5 | 6 | 7 | 8` | `1 | 2 | 3 | 4 | 5 | 6 | 7 | 8` | canonical |
+| space, then a number | `in | ␣ | 2 | 0 | 2 | 4` | `in | ␣ | 2 | 0 | 2 | 4` | canonical |
+| two newlines emitted as two tokens | `Hello | . | \n | \n | World` | `Hello | . | \n\n | World` | **non-canonical** (+1 tokens) |
+| sentence end and paragraph break | `Hello | . | \n\n | World` | `Hello | . | \n\n | World` | canonical |
+| paragraph break then another newline | `Hello | . | \n\n | \n | World` | `Hello | . | \n\n\n | World` | **non-canonical** (+1 tokens) |
+| reply starts with a newline right after the template's blank line | `</think> | \n\n | \n | Hello` | `</think> | \n\n\n | Hello` | **non-canonical** (+1 tokens) |
+| reply starts with a space right after the template's blank line | `</think> | \n\n | ␣Hello` | `</think> | \n\n | ␣Hello` | canonical |
+| reply starts with a newline right after 'assistant\n' | `<\|im_start\|> | assistant | \n | \n | Hello` | `<\|im_start\|> | assistant | \n\n | Hello` | **non-canonical** (+1 tokens) |
+| indentation as one 4-space token then the word | `\n | ␣␣␣␣ | return` | `\n | ␣␣␣ | ␣return` | **non-canonical** (+0 tokens) |
+| indentation the tokenizer's way: 3 spaces, then space+word | `\n | ␣␣␣ | ␣return` | `\n | ␣␣␣ | ␣return` | canonical |
+| trailing space before a newline emitted separately | `done | . | ␣ | \n` | `done | . | ␣\n` | **non-canonical** (+1 tokens) |
+| markdown bold, '**' then the word | `** | Note | **` | `** | Note | **` | canonical |
+| markdown italic, '*' then the word | `* | Note | *` | `* | Note | *` | canonical |
+| opening parenthesis separately from the word | `␣( | see | )` | `␣( | see | )` | canonical |
+| opening quote separately from the word | `␣" | Hello | "` | `␣" | Hello | "` | canonical |
+| list marker and item | `- | ␣item` | `- | ␣item` | canonical |
+| numbered list | `1 | . | ␣First` | `1 | . | ␣First` | canonical |
+| URL in natural chunks | `https | :// | www | . | example | .com` | `https | :// | www | .example | .com` | **non-canonical** (+1 tokens) |
+| snake_case with the underscore separate | `user | _ | name` | `user | _name` | **non-canonical** (+1 tokens) |
+| camelCase word by word | `get | User | Name` | `get | UserName` | **non-canonical** (+1 tokens) |
+| contraction split as do + n't | `do | n | 't` | `don | 't` | **non-canonical** (+1 tokens) |
+| literal special-token text spelled with ordinary tokens | `< | think | >` | `<think>` | **non-canonical** (+2 tokens) |
+| literal end-of-turn text spelled with ordinary tokens | `< | \| | im | _end | \| | >` | `<\|im_end\|>` | **non-canonical** (+5 tokens) |
+| accented letter written as letter + combining accent (not NFC) | `caf | e | ́` | `ca | fé` | **no strict replay**: the string itself changes |
+
+## 3. Capacity
+
+Mean over the n strings of each category, ± 95% interval half-width (normal approximation). A tokenization is any sequence of ordinary tokens whose bytes spell the same text, cut only between characters. Second table: log2 of the number of tokenizations using at most the canonical token count plus 0/1/2/4 (bits per string), then the capacity of each `encode_bits` scheme in bits per 100 characters. Third table: 'same-count shift' = the two tokens can be replaced by two other tokens covering the same text; 'longest-match' = repeatedly take the longest vocabulary token that fits.
 
 | category | n | chars | canonical tokens | chars per token | log2(number of tokenizations) | same, per 100 chars |
 |---|---|---|---|---|---|---|
@@ -59,7 +181,7 @@ Mean ± 95% CI half-width (normal approximation) over the n strings of each cate
 | long_number | 0.0 | 0.00 | 0.0 | 0.0 | 0.0 | 0.00 |
 | number_with_separators | 0.0 | 0.00 | 0.0 | 0.0 | 0.0 | 0.00 |
 
-## Other tokenizers (first 300 strings per category)
+## 4. Other tokenizers (first 300 strings per category)
 
 | tokenizer | category | n | canonical tokens | log2(number of tokenizations) per 100 chars | bits with ≤ +1 token | ≤ +2 | codec `word` bits/100 chars | codec `index` bits/100 chars | % strings longest-match ≠ canonical |
 |---|---|---|---|---|---|---|---|---|---|

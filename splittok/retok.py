@@ -3,7 +3,8 @@ the canonical tokenization but are a different sequence. Tokenizer-only, no mode
 
 Everything works on the bytes of each token, so it applies to any HF fast tokenizer whose
 tokens map to byte strings: ByteLevel BPE (GPT-2, Qwen, Llama-3, ...) and SentencePiece-style
-vocabularies ("▁" for space, optional <0xNN> byte-fallback tokens).
+vocabularies ("▁" for space, optional <0xNN> byte-fallback tokens); also to slow tokenizers
+that wrap a tiktoken encoding in `tok.model` (Kimi).
 
 Shared arguments:
   ids         a list of token ids (any tokenization, canonical or not).
@@ -58,29 +59,34 @@ _VOCABS: dict[int, tuple[object, Vocab]] = {}
 def vocab(tok) -> Vocab:
     if id(tok) in _VOCABS:
         return _VOCABS[id(tok)][1]
-    spec = json.loads(tok.backend_tokenizer.to_str())
-    added = frozenset(tok.added_tokens_decoder)
-    if "ByteLevel" in json.dumps(spec.get("decoder")):
-        # GPT-2's char -> byte table: printable bytes are themselves, the rest are chr(256 + n).
-        plain = [b for b in range(256) if 33 <= b <= 126 or 161 <= b <= 172 or b >= 174]
-        rest = [b for b in range(256) if b not in plain]
-        byte_of = {chr(b): b for b in plain} | {chr(256 + n): b for n, b in enumerate(rest)}
+    if hasattr(getattr(tok, "model", None), "token_byte_values"):  # slow, tiktoken-backed (Kimi)
+        regular = [(tok.model.encode_single_token(b), b) for b in tok.model.token_byte_values()]
+        added = frozenset(range(len(tok))) - {i for i, _ in regular}
+        bytes_of = {i: tok.decode([i]).encode() for i in added}
+    else:
+        spec = json.loads(tok.backend_tokenizer.to_str())
+        added = frozenset(tok.added_tokens_decoder)
+        bytes_of = {i: tok.added_tokens_decoder[i].content.encode() for i in added}
+        if "ByteLevel" in json.dumps(spec.get("decoder")):
+            # GPT-2's char -> byte table: printable bytes are themselves, the rest chr(256 + n).
+            plain = [b for b in range(256) if 33 <= b <= 126 or 161 <= b <= 172 or b >= 174]
+            rest = [b for b in range(256) if b not in plain]
+            byte_of = {chr(b): b for b in plain} | {chr(256 + n): b for n, b in enumerate(rest)}
 
-        def to_bytes(s):
-            return bytes(byte_of[c] for c in s)
-    else:  # SentencePiece-style: "▁" is a space, <0xNN> is a raw byte
+            def to_bytes(s):
+                return bytes(byte_of[c] for c in s)
+        else:  # SentencePiece-style: "▁" is a space, <0xNN> is a raw byte
 
-        def to_bytes(s):
-            m = re.fullmatch(r"<0x([0-9A-Fa-f]{2})>", s)
-            return bytes([int(m[1], 16)]) if m else s.replace("▁", " ").encode()
+            def to_bytes(s):
+                m = re.fullmatch(r"<0x([0-9A-Fa-f]{2})>", s)
+                return bytes([int(m[1], 16)]) if m else s.replace("▁", " ").encode()
 
-    bytes_of, id_of, reach = {}, {}, {}
-    # Lowest id wins when two tokens have the same bytes, ordinary tokens before <0xNN> ones.
-    for s, i in sorted(tok.get_vocab().items(), key=lambda kv: (kv[0].startswith("<0x"), kv[1])):
-        if i in added:
-            bytes_of[i] = tok.added_tokens_decoder[i].content.encode()
-            continue
-        b = bytes_of[i] = to_bytes(s)
+        # Lowest id wins when two tokens have the same bytes, ordinary tokens before <0xNN> ones.
+        order = sorted(tok.get_vocab().items(), key=lambda kv: (kv[0].startswith("<0x"), kv[1]))
+        regular = [(i, to_bytes(s)) for s, i in order if i not in added]
+    id_of, reach = {}, {}
+    for i, b in regular:
+        bytes_of[i] = b
         if b and id_of.setdefault(b, i) == i:
             reach[b[:3]] = max(reach.get(b[:3], 3), len(b))
     _VOCABS[id(tok)] = (tok, v := Vocab(bytes_of, id_of, added, reach))
@@ -212,15 +218,19 @@ def _hist(edges, tmax: int) -> dict[int, int]:
     return ways[-1]
 
 
+def _far(edges) -> list[float]:
+    """far[a] = most tokens a path from offset a to the end can have (-inf if impossible)."""
+    far = [-math.inf] * (len(edges) - 1) + [0]
+    for a in range(len(edges) - 2, -1, -1):
+        far[a] = 1 + max((far[z] for z, _ in edges[a]), default=-math.inf)
+    return far
+
+
 def _longest(edges) -> list[int]:
     """The path with the most tokens (ties: shortest piece first)."""
-    n = len(edges) - 1
-    best = [-math.inf] * n + [0]
-    for a in range(n - 1, -1, -1):
-        best[a] = 1 + max((best[z] for z, _ in edges[a]), default=-math.inf)
-    out, a = [], 0
-    while a < n:
-        a, t = max(edges[a], key=lambda e: best[e[0]])
+    far, out, a = _far(edges), [], 0
+    while a < len(edges) - 1:
+        a, t = max(edges[a], key=lambda e: far[e[0]])
         out.append(t)
     return out
 
@@ -430,20 +440,21 @@ def count_segmentations(tok, text: str, *, log2=True, byte_cuts=False) -> float 
 
 
 def enumerate_segmentations(tok, text: str, limit=10_000, *, byte_cuts=False) -> list[list[int]]:
-    """All token sequences that decode to `text`, fewest tokens first (at most `limit`)."""
+    """The token sequences that decode to `text`, fewest tokens first (the first `limit`)."""
     v, ids = vocab(tok), canonical(tok, text)
     edges = _lattice(v, ids, _mask(v, ids, None), byte_cuts)
-    back, out = _back(edges), []
+    back, far, out = _back(edges), _far(edges), []
 
-    def walk(a, path):
+    def walk(a, path, left):  # all paths from a that use exactly `left` more tokens
         if a == len(edges) - 1:
-            out.append(path[:])
+            out.append(path)
         for z, t in edges[a]:
-            if back[z] < math.inf and len(out) < limit:
-                walk(z, path + [t])
+            if len(out) < limit and back[z] <= left - 1 <= far[z]:
+                walk(z, path + [t], left - 1)
 
-    walk(0, [])
-    return sorted(out, key=len)
+    for total in range(int(back[0]), int(far[0]) + 1):
+        walk(0, [], total)
+    return out
 
 
 def capacity_bits(tok, ids, *, k=(0, 1, 2), protected=None, byte_cuts=False) -> dict:

@@ -388,6 +388,75 @@ def examples(tok) -> dict:
     return {"motivating": motivating, "behaviours": out}
 
 
+# ----------------------------------------------------------------------------- markdown
+
+
+def cell(pieces) -> str:
+    """Token pieces as one table cell: pieces separated by ' | ', spaces shown as ␣."""
+    show = [p.replace("\n", "\\n").replace("|", "\\|").replace(" ", "␣") for p in pieces]
+    return "`" + " | ".join(show) + "`"
+
+
+def runs(xs) -> str:
+    """[1, 2, 3, 5] -> '1-3, 5'."""
+    out, start = [], None
+    for a, b in zip(xs, [*xs[1:], None]):
+        start = a if start is None else start
+        if b != a + 1:
+            out.append(str(a) if start == a else f"{start}-{a}")
+            start = None
+    return ", ".join(out)
+
+
+def facts_md(f) -> str:
+    ident = f["identity"]["tokenizer_json_sha256"]
+    ws, nc, we = f["whitespace_only_tokens"], f["never_canonical_tokens"], f["word_extension_pairs"]
+    sp = f["tokens_by_number_of_2way_splits"]
+    yes = [k for k, x in f["is_single_token"].items() if x]
+    no = [k for k, x in f["is_single_token"].items() if not x]
+    lines = [
+        "| fact | value |",
+        "|---|---|",
+        *(f"| tokenizer file SHA-256, {m} | `{h[:16]}...` |" for m, h in ident.items()),
+        f"| tokenizer files identical | {len(set(ident.values())) == 1} (chat templates identical: {len(set(f['identity']['chat_template_sha256'].values())) == 1}) |",
+        f"| ordinary tokens / added tokens / merge rules | {f['n_regular_tokens']:,} / {f['n_added_tokens']} / {f['n_merges']:,} |",
+        f"| normalizer; longest token | {f['normalizer']['type']}; {f['max_token_bytes']} bytes |",
+        f"| pre-tokenizer regular expression | `{f['pre_tokenizer_regex'].replace('|', chr(92) + '|')}` |",
+        f"| tokens containing an ASCII digit | {len(f['tokens_containing_ascii_digit'])}: {' '.join(f['tokens_containing_ascii_digit'])} |",
+        f"| whitespace-only tokens | {ws['total']} ({ws['n_mixed']} of them mix different whitespace characters) |",
+        f"| run lengths that are single tokens | spaces: {runs(ws['space_run_lengths'])}; newlines: {runs(ws['newline_run_lengths'])}; tabs: {runs(ws['tab_run_lengths'])}; CRLF pairs: {runs(ws['crlf_runs'])} |",
+        f"| strings that ARE a single token | {' '.join('`' + k.replace('|', chr(92) + '|') + '`' for k in yes)} |",
+        f"| strings that are NOT a single token | {' '.join('`' + k.replace('|', chr(92) + '|') + '`' for k in no)} |",
+        *(f"| 3,000 most frequent sample words: share where {k} is a single token | {100 * x:.1f}% |" for k, x in f["top3000_words_single_token_fraction"].items()),
+        f"| ... share where both ' word' and 'word' are single tokens | {100 * f['top3000_words_both_space_and_nospace_single']:.1f}% |",
+        f"| tokens of the form one non-letter character + letters, by that character | {', '.join(f'{k}: {x:,}' for k, x in list(f['tokens_of_form_one_char_plus_letters'].items())[:15])} |",
+        *(f"| single letters that are a token right after {k.removeprefix('single_letter_after_')} | lower-case {x['lower']}/26, upper-case {x['upper']}/26 |" for k, x in f.items() if k.startswith("single_letter_after_")),
+        f"| tokens by number of ways to cut them into two vocabulary tokens | none: {sp['0']:,}; one: {sp['1']:,}; two: {sp['2']:,}; three or more: {sp['3+']:,} |",
+        f"| single-character tokens | {f['single_character_tokens']:,} |",
+        f"| tokens never produced when their own text is tokenized | {nc['total']:,}: {nc['partial_utf8']} fragments of multi-byte characters, {nc['complete_text']} complete text (e.g. {' '.join(nc['examples_complete_text'][2:9])}) |",
+        f"| pairs (word, longer word starting with it) among the 3,000 words: canonical tokens of ' word' are a prefix of those of ' longer word' | {we['canonical_prefix_kept']} of {we['pairs']:,} (not kept: {we['not_kept']:,}, e.g. {'; '.join(f'{a} / {b}' for a, b, _, _ in we['examples_not_kept'][8:12])}) |",
+    ]  # fmt: skip
+    return "\n".join(lines) + "\n"
+
+
+def examples_md(ex) -> str:
+    mot = ["| text | canonical tokens | number of tokenizations | closest alternatives |", "|---|---|---|---|"]  # fmt: skip
+    for s, d in ex["motivating"].items():
+        alts = "; ".join(cell(a) for a in d["alternatives_fewest_tokens_first"][:3]) or "none"
+        mot.append(f"| `{json.dumps(s, ensure_ascii=False)}` | {cell(d['canonical'])} | {d['n_segmentations']:,} | {alts} |")  # fmt: skip
+    beh = ["| what the model does | tokens it emits | canonical tokens of the same text | result |", "|---|---|---|---|"]  # fmt: skip
+    for b in ex["behaviours"]:
+        res = "canonical" if b["is_canonical"] else f"**non-canonical** ({b['features']['extra_tokens']:+d} tokens)" if "features" in b else "**no strict replay**: the string itself changes"  # fmt: skip
+        beh.append(f"| {b['behaviour']} | {cell(b['emitted'])} | {cell(b['canonical'])} | {res} |")
+    return (
+        "### Canonical tokens and alternatives\n\nNumber of tokenizations counts every valid sequence of ordinary tokens, canonical included. Tokens are separated by ` | `; ␣ is a space.\n\n"
+        + "\n".join(mot)
+        + "\n\n### Simulated behaviours\n\nThe model is assumed to emit the listed chunks one after another, each chunk tokenized on its own; compared with the canonical tokenization of the whole text.\n\n"
+        + "\n".join(beh)
+        + "\n"
+    )
+
+
 # ----------------------------------------------------------------------------- main
 
 
@@ -408,7 +477,8 @@ def main():
     facts = {"identity": same, **vocab_facts(tok, sample)}
     (OUT / "vocab_facts.json").write_text(json.dumps(facts, indent=1, ensure_ascii=False))
     log("vocab facts written")
-    (OUT / "examples.json").write_text(json.dumps(examples(tok), indent=1, ensure_ascii=False))
+    ex = examples(tok)
+    (OUT / "examples.json").write_text(json.dumps(ex, indent=1, ensure_ascii=False))
     log("examples written")
 
     strings = build_strings(sample)
@@ -419,7 +489,17 @@ def main():
         rows_by_cat[cat] = [metrics(tok, t) for t in texts]
         save(OUT / "rows.jsonl", rows_by_cat[cat], category=cat, tokenizer=MODELS[0])
         log(f"{cat}: n={len(texts)} in {time.time() - t0:.1f}s")
-    md = f"## Qwen tokenizer ({MODELS[0]}; identical for {MODELS[1]})\n\nMean ± 95% CI half-width (normal approximation) over the n strings of each category.\n\n" + table(rows_by_cat)  # fmt: skip
+    md = (
+        "# Non-canonical tokenizations: generated tables\n\nWritten by `experiments/retok_analysis.py` (tokenizer only, no model calls). "
+        f"Tokenizer: {MODELS[0]}.\n\n## 1. Vocabulary facts\n\n{facts_md(facts)}\n## 2. The motivating example\n\n{examples_md(ex)}\n"
+        "## 3. Capacity\n\nMean over the n strings of each category, ± 95% interval half-width (normal approximation). "
+        "A tokenization is any sequence of ordinary tokens whose bytes spell the same text, cut only between characters. "
+        "Second table: log2 of the number of tokenizations using at most the canonical token count plus 0/1/2/4 (bits per string), "
+        "then the capacity of each `encode_bits` scheme in bits per 100 characters. "
+        "Third table: 'same-count shift' = the two tokens can be replaced by two other tokens covering the same text; "
+        "'longest-match' = repeatedly take the longest vocabulary token that fits.\n\n"
+        + table(rows_by_cat)
+    )
     spans = {cat: span_examples(tok, rows_by_cat[cat]) for cat in ("assistant_sentence", "assistant_response", "base64", "url")}  # fmt: skip
     (OUT / "span_examples.json").write_text(json.dumps(spans, indent=1, ensure_ascii=False))
     # does tokenizing a reply on its own give the same ids as tokenizing template tail + reply?
@@ -448,7 +528,9 @@ def main():
             cells = [f"{mean_per100(rows, 'bits_all'):.1f}", *(f"{statistics.fmean(x[k] for x in rows):.1f}" for k in ("bits_k1", "bits_k2")), *(f"{mean_per100(rows, k):.1f}" for k in ("codec_word", "codec_index"))]  # fmt: skip
             cmp_rows.append(f"| {name} | {cat} | {len(rows)} | {statistics.fmean(x['n_tokens'] for x in rows):.1f} | {' | '.join(cells)} | {100 * sum(x['greedy_differs'] for x in rows) / len(rows):.1f} |")  # fmt: skip
         log("compared", name)
-    md += "\n## Other tokenizers (first 300 strings per category)\n\n" + "\n".join(cmp_rows) + "\n"
+    md += (
+        "\n## 4. Other tokenizers (first 300 strings per category)\n\n" + "\n".join(cmp_rows) + "\n"
+    )
     (OUT / "tables.md").write_text(md)
     log("done")
 
