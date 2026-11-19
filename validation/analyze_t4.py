@@ -164,6 +164,29 @@ for model in MODELS:
         }
         for r in sorted(by["long"], key=lambda r: r["n_sent"])
     ]
+    # ---- seed behaviour (temperature 1, num_samples=3)
+    reqs = defaultdict(list)
+    for r in by["seed"]:
+        reqs[r["sid"], r["seed"]].append([tuple(s["tokens"]) for s in r["seqs"]])
+    seeded = {k: v for k, v in reqs.items() if k[1] is not None}
+    unseeded = {k: v for k, v in reqs.items() if k[1] is None}
+    S["seed"] = {
+        "n_prompts": len(seeded),
+        "fixed seed: prompts whose 3 repeat requests returned identical samples": sum(
+            len({tuple(x) for x in v}) == 1 for v in seeded.values()
+        ),
+        "fixed seed: requests whose 3 samples are all identical / n requests": [
+            sum(len(set(x)) == 1 for v in seeded.values() for x in v),
+            sum(len(v) for v in seeded.values()),
+        ],
+        "no seed: requests whose 3 samples are all distinct / n requests": [
+            sum(len(set(x)) == 3 for v in unseeded.values() for x in v),
+            sum(len(v) for v in unseeded.values()),
+        ],
+        "no seed: prompts whose 3 repeat requests returned identical samples": sum(
+            len({tuple(x) for x in v}) == 1 for v in unseeded.values()
+        ),
+    }
     summary[model] = S
 (OUT / "t4_summary.json").write_text(json.dumps(summary, indent=1))
 print(json.dumps(summary, indent=1))

@@ -3,10 +3,11 @@
   uv run export_lora.py <tinker external_weights path> <adapter name>
 
 Tinker's `training_client.save_weights_external(name)` writes adapter_config.json +
-adapter_model.safetensors (PEFT layout). This script downloads both through the Tinker SDK's
-signed URLs into a local scratch directory, then uploads them to the Volume at
+adapter_model.safetensors (PEFT-style files, Tinker module names). This script downloads both
+through the Tinker SDK's signed URLs into a local temp directory (set TMPDIR to choose where; the
+file is about 2 GB for a rank-32 LoRA on the 35B), then uploads them to the Volume at
 /adapters/<adapter name>/, so the self-hosted model can be created with
-HF(model=..., adapter="/cache/adapters/<adapter name>").
+HF(model=..., adapter="/cache/adapters/<adapter name>"), which merges the LoRA into the weights.
 (For a `weights/` path saved with save_state, `tinker checkpoint download <path>` does the same
 export; sampler_weights paths cannot be downloaded.)
 """

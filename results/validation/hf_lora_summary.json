@@ -1,0 +1,106 @@
+{
+ "bfloat16": {
+  "info": {
+   "model": "Qwen/Qwen3.6-35B-A3B",
+   "adapter": "/cache/adapters/validation-tokdep",
+   "dtype": "bfloat16",
+   "arch": "Qwen3_5MoeForConditionalGeneration",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.23.0",
+   "gpu": "NVIDIA H200",
+   "n_gpu": 1,
+   "commit": "None",
+   "lora_modules_merged": 431
+  },
+  "n_heldout_prompts": 400,
+  "hf_pred == tinker_pred": 400,
+  "hf_accuracy": 398,
+  "tinker_accuracy": 398,
+  "by_variant: hf correct / tinker correct / n": {
+   "canon": [
+    100,
+    100,
+    100
+   ],
+   "multi": [
+    100,
+    100,
+    100
+   ],
+   "split1": [
+    98,
+    98,
+    100
+   ],
+   "char": [
+    100,
+    100,
+    100
+   ]
+  },
+  "margin log p(A) - log p(B): n with both in tinker top-20": 219,
+  "margin pearson_r": 0.9993562734575293,
+  "margin median_abs_diff": 0.24999975967807586,
+  "margin max_abs_diff": 5.250000087875378,
+  "mean |margin| tinker / hf": [
+   14.434360778981707,
+   14.469177976447764
+  ],
+  "label counts": {
+   "32": 100,
+   "33": 300
+  }
+ },
+ "float32": {
+  "info": {
+   "model": "Qwen/Qwen3.6-35B-A3B",
+   "adapter": "/cache/adapters/validation-tokdep",
+   "dtype": "float32",
+   "arch": "Qwen3_5MoeForConditionalGeneration",
+   "torch": "2.15.0+cu132",
+   "transformers": "5.23.0",
+   "gpu": "NVIDIA H200",
+   "n_gpu": 2,
+   "commit": "None",
+   "lora_modules_merged": 431
+  },
+  "n_heldout_prompts": 400,
+  "hf_pred == tinker_pred": 400,
+  "hf_accuracy": 398,
+  "tinker_accuracy": 398,
+  "by_variant: hf correct / tinker correct / n": {
+   "canon": [
+    100,
+    100,
+    100
+   ],
+   "multi": [
+    100,
+    100,
+    100
+   ],
+   "split1": [
+    98,
+    98,
+    100
+   ],
+   "char": [
+    100,
+    100,
+    100
+   ]
+  },
+  "margin log p(A) - log p(B): n with both in tinker top-20": 219,
+  "margin pearson_r": 0.9998220618189998,
+  "margin median_abs_diff": 0.1692810953454682,
+  "margin max_abs_diff": 1.4427320066890843,
+  "mean |margin| tinker / hf": [
+   14.434360778981707,
+   14.448279819966228
+  ],
+  "label counts": {
+   "32": 100,
+   "33": 300
+  }
+ }
+}

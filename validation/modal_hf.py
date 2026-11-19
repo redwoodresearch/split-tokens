@@ -28,7 +28,6 @@ image = (
         "torch",
         "transformers==5.23.0",
         "accelerate",
-        "peft",
         "safetensors",
         "numpy",
         "huggingface_hub[hf_xet]",
@@ -47,6 +46,23 @@ def download(model: str) -> str:
     return path
 
 
+@app.function(image=image, volumes={"/cache": cache}, timeout=600)
+def weight_shapes(model: str, contains: str = "") -> dict[str, list[int]]:
+    """Parameter names -> shapes of a checkpoint, read from safetensors headers (no GPU)."""
+    import json
+    import struct
+    from pathlib import Path
+
+    from huggingface_hub import snapshot_download
+
+    out = {}
+    for f in sorted(Path(snapshot_download(model)).glob("*.safetensors")):
+        with f.open("rb") as fh:
+            hdr = json.loads(fh.read(struct.unpack("<Q", fh.read(8))[0]))
+        out.update({k: v["shape"] for k, v in hdr.items() if k != "__metadata__" and contains in k})
+    return out
+
+
 @app.cls(
     image=image,
     gpu="H200",
@@ -58,7 +74,7 @@ def download(model: str) -> str:
 )
 class HF:
     model: str = modal.parameter()
-    adapter: str = modal.parameter(default="")  # PEFT adapter dir (e.g. /cache/adapters/x) or ""
+    adapter: str = modal.parameter(default="")  # raw Tinker LoRA export dir, e.g. /cache/adapters/x
     dtype: str = modal.parameter(default="bfloat16")
 
     @modal.enter()
@@ -71,10 +87,7 @@ class HF:
         self.m = cls.from_pretrained(
             self.model, dtype=getattr(torch, self.dtype), device_map="auto"
         )
-        if self.adapter:
-            from peft import PeftModel
-
-            self.m = PeftModel.from_pretrained(self.m, self.adapter)
+        n_lora = self._merge_tinker_lora(self.adapter) if self.adapter else 0
         self.m.eval()
         self.meta = {
             "model": self.model,
@@ -86,8 +99,57 @@ class HF:
             "gpu": torch.cuda.get_device_name(0),
             "n_gpu": torch.cuda.device_count(),
             "commit": str(getattr(cfg, "_commit_hash", None)),
+            "lora_modules_merged": n_lora,
         }
         print("loaded", self.meta)
+
+    def _merge_tinker_lora(self, path):
+        """Merge a raw Tinker LoRA export into the weights: W += (alpha / r) * B @ A, computed in
+        float32 and stored back in the model dtype. Tinker's export uses its own module names
+        (split in_proj_q/k/v, MoE experts w1/w2/w3 as 3-D tensors, unembed_tokens), which
+        PeftModel.from_pretrained silently ignores, so the mapping to HF parameters is explicit
+        here. Every tensor in the file must be consumed or loading fails."""
+        import json
+        from pathlib import Path
+
+        import torch
+        from safetensors.torch import load_file
+
+        cfg = json.loads((Path(path) / "adapter_config.json").read_text())
+        scale = cfg["lora_alpha"] / cfg["r"]
+        sd = load_file(str(Path(path) / "adapter_model.safetensors"))
+        params = dict(self.m.named_parameters())
+        merged = 0
+        for ka in sorted(k for k in sd if k.endswith(".lora_A.weight")):
+            kb = ka.replace("lora_A", "lora_B")
+            name = ka.removeprefix("base_model.model.").removesuffix(".lora_A.weight")
+            name = name.replace("model.layers.", "model.language_model.layers.")
+            stem, leaf = name.rsplit(".", 1)
+            rows = slice(None)
+            if name == "model.unembed_tokens":
+                tgt = "lm_head.weight"
+            elif leaf in ("in_proj_q", "in_proj_k", "in_proj_v"):  # HF fuses them as [q; k; v]
+                tgt = f"{stem}.in_proj_qkv.weight"
+                size = {c: sd[kb.replace(leaf, f"in_proj_{c}")].shape[0] for c in "qkv"}
+                lo = sum(size[c] for c in "qkv"[: "qkv".index(leaf[-1])])
+                rows = slice(lo, lo + size[leaf[-1]])
+            elif stem.endswith("mlp.experts") and leaf in ("w1", "w3"):  # HF: [gate; up]
+                tgt = f"{stem}.gate_up_proj"
+                half = params[tgt].shape[1] // 2
+                rows = slice(0, half) if leaf == "w1" else slice(half, 2 * half)
+            elif stem.endswith("mlp.experts") and leaf == "w2":
+                tgt = f"{stem}.down_proj"
+            else:
+                tgt = f"{name}.weight"
+            p = params[tgt]
+            a = sd[ka].to(p.device, torch.float32)
+            b = sd[kb].to(p.device, torch.float32)
+            w = p.data[..., rows, :]
+            assert (b @ a).shape[-2:] == w.shape[-2:], (ka, (b @ a).shape, w.shape)
+            p.data[..., rows, :] = (w.float() + scale * (b @ a)).to(p.dtype)
+            merged += 1
+        assert merged * 2 == len(sd), f"consumed {merged * 2} of {len(sd)} LoRA tensors"
+        return merged
 
     def _forward(self, seqs, hidden=False):
         """Right-padded batch -> model output. Causal model, so real positions never see padding."""

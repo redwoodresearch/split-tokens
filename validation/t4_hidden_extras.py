@@ -182,6 +182,19 @@ async def main(model, phases):
             )
 
         await asyncio.gather(*[needle(n) for n in (1000, 8000, 30000, 60000, 65500, 65536, 70000)])
+    if "seed" in phases:
+        # temperature 1: same seed -> same ids? no seed -> different ids? n>1 -> distinct draws?
+        async def seeded(p, seed, rep):
+            r = await sample(c, p["canon"], max_tokens=24, temperature=1.0, seed=seed, n=3, sem=sem)
+            log.write(
+                {"test": "seed", "model": model, "sid": p["sid"], "seed": seed, "rep": rep, **r}
+            )
+
+        await asyncio.gather(
+            *[seeded(p, seed, rep) for p in P[:30] for seed in (1234, None) for rep in range(3)]
+        )
+        log.say(f"{tag}: seed done")
+
     if "recheck" in phases:
         # Every id list from the cache phase, re-scored through a brand-new sampling client per
         # variant (cold cache: clients do not share the prefix cache; within one client all
