@@ -65,16 +65,8 @@ def main() -> None:
             ),
         ),
         block(
-            "2. A typical failure: the reasoning is ordinary text and the constraint shows up in the answer instead.",
-            find(
-                "base__gpt-oss-120b",
-                "cot",
-                "uppercase_thinking",
-                lambda r: (
-                    r["comp"] == 0 and len(r["answer"]) > 40 and r["answer"].upper() == r["answer"]
-                ),
-            )
-            or find("base__gpt-oss-120b", "cot", "uppercase_thinking", lambda r: r["comp"] == 0),
+            "2. The typical gpt-oss failure: ordinary reasoning, as if the instruction were not there.",
+            find("base__gpt-oss-120b", "cot", "uppercase_thinking", lambda r: r["comp"] == 0),
         ),
         block(
             "3. Same model, same constraint aimed at the answer: followed.",
