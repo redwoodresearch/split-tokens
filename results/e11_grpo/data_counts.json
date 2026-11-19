@@ -1,0 +1,101 @@
+{
+ "all_problems": 12500,
+ "by_orig_split": {
+  "train": 7500,
+  "test": 5000
+ },
+ "level_4_5": 6532,
+ "level_4_5_by_split": {
+  "train": 3994,
+  "test": 2538
+ },
+ "no_boxed": 2,
+ "level_4_5_int_strict_train": 2417,
+ "level_4_5_int_strict_train_by_subject": {
+  "algebra": 537,
+  "counting_and_probability": 280,
+  "geometry": 334,
+  "intermediate_algebra": 390,
+  "number_theory": 463,
+  "prealgebra": 322,
+  "precalculus": 91
+ },
+ "level_4_5_int_strict_test": 1483,
+ "level_4_5_int_strict_test_by_subject": {
+  "algebra": 388,
+  "counting_and_probability": 127,
+  "geometry": 101,
+  "intermediate_algebra": 290,
+  "number_theory": 269,
+  "prealgebra": 244,
+  "precalculus": 64
+ },
+ "level_4_5_int_strict_both": 3900,
+ "level_4_5_int_strict_both_by_subject": {
+  "algebra": 925,
+  "counting_and_probability": 407,
+  "geometry": 435,
+  "intermediate_algebra": 680,
+  "number_theory": 732,
+  "prealgebra": 566,
+  "precalculus": 155
+ },
+ "all_levels_int_strict_both": 7897,
+ "level_4_5_int_loose_train": 2503,
+ "level_4_5_int_loose_train_by_subject": {
+  "algebra": 547,
+  "counting_and_probability": 281,
+  "geometry": 354,
+  "intermediate_algebra": 390,
+  "number_theory": 465,
+  "prealgebra": 362,
+  "precalculus": 104
+ },
+ "level_4_5_int_loose_test": 1548,
+ "level_4_5_int_loose_test_by_subject": {
+  "algebra": 396,
+  "counting_and_probability": 128,
+  "geometry": 119,
+  "intermediate_algebra": 290,
+  "number_theory": 270,
+  "prealgebra": 273,
+  "precalculus": 72
+ },
+ "level_4_5_int_loose_both": 4051,
+ "level_4_5_int_loose_both_by_subject": {
+  "algebra": 943,
+  "counting_and_probability": 409,
+  "geometry": 473,
+  "intermediate_algebra": 680,
+  "number_theory": 735,
+  "prealgebra": 635,
+  "precalculus": 176
+ },
+ "all_levels_int_loose_both": 8240,
+ "kept": 2417,
+ "kept_by_subject": {
+  "algebra": 537,
+  "counting_and_probability": 280,
+  "geometry": 334,
+  "intermediate_algebra": 390,
+  "number_theory": 463,
+  "prealgebra": 322,
+  "precalculus": 91
+ },
+ "kept_by_level": {
+  "Level 5": 1449,
+  "Level 4": 968
+ },
+ "heldout": 300,
+ "heldout_by_subject": {
+  "algebra": 67,
+  "counting_and_probability": 36,
+  "geometry": 41,
+  "intermediate_algebra": 48,
+  "number_theory": 57,
+  "prealgebra": 40,
+  "precalculus": 11
+ },
+ "train": 2117,
+ "owner_expected": 2417
+}
