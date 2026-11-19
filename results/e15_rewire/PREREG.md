@@ -88,3 +88,39 @@ control configuration within 2 points of the best positive-control validation ac
 ## Budget
 
 Self-imposed cap: 40 H200-hours (about $180).
+
+## Amendment 1 (2026-11-19 11:40, before any trained configuration was scored on a test set)
+
+What had been scored on test sets at this point: the untrained model, the Qwen3.8 reference LoRA
+(self-hosted path check), and one run of the unchanged original recipe on the positive control
+that ended with 3 neurons (49.7%).
+
+**Why.** With the original recipe unchanged, every gate closes within about 50 steps while the
+loss is still at ln 2 (positive control: 3 neurons left; natural task, full conversations: 0;
+the pre-specified curriculum run was cancelled in stage 1 with 0 gates open at step 70). On this
+task no neuron is useful until the cue has been found, and the penalty closes useless gates at
+the gate learning rate whatever its size. A warm-up with all gates on (the original trainer's
+`--dense-warmup`) at the original learning rate 3e-3 diverges (loss 0.97 at step 50, 7.3 at
+1e-2); at 3e-4 and 1e-3 the loss is still at ln 2 after 150 steps; at 1e-4 it begins to fall
+after about 120 steps.
+
+**Changed recipe ("two-phase").**
+1. Dense phase: every gate exactly 1, no noise, no penalty, gate logits untouched (the original
+   `--dense-warmup`, run as a stage of its own with its own learning rate and warm-up + cosine
+   schedule). One dense stage per curriculum stage, same data mixes as pre-specified. The dense
+   state is evaluated as it is ("all 1,114,112 neurons changed").
+2. Selection phase: the original recipe (350 steps, gates from log-alpha 1.0, penalty from step
+   1, gates fixed for the last 25 steps), started from the dense state, on the last curriculum
+   stage's mix. This replaces "the original schedule once per curriculum stage".
+3. Hyperparameters of both phases (dense steps and learning rate; selection learning rate and
+   any penalty ramp) are chosen on the POSITIVE CONTROL's validation pairs (`char_val`) only and
+   then used unchanged for the natural task, the controls and every training-set size. They are
+   recorded below before the first natural-task run of the new recipe is launched.
+
+Unchanged: data, evaluation, training-set sizes, penalties, the primary configuration (natural
+task, curriculum, N = 512, penalty 6e-4, seed 0, now two-phase), the validation-selected
+configuration, the controls, the interpretation target, the budget cap.
+
+Because the search now includes a dense phase over all neurons, a positive result would support
+"a few rewired neurons suffice to carry the behaviour", not "it was found without touching many
+parameters"; the summary states this.

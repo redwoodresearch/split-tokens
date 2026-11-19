@@ -333,6 +333,52 @@ class Rewire:
         return res
 
     @modal.method()
+    def probe_overlap(self, run: str, e5: str = "Qwen3.8-27B_bf16", tag: str = "main", code: str = "") -> dict:  # fmt: skip
+        """Cosine between E5's linear-probe directions (residual stream after blocks 8, 16, ...,
+        stored on the weight Volume) and, for every rewired neuron of `run`: its NEW read
+        directions (the change to its gate row and to its up row) and its frozen write direction.
+        Reads are compared with the nearest probed layer at or below the neuron's layer, writes
+        with the nearest at or above. A null is given by the same cosines for the UNCHANGED gate
+        rows of 2,000 random neurons of the same layers."""
+        import glob
+        import time
+
+        import numpy as np
+        import torch
+
+        t0 = time.time()
+        self._reload(code)
+        delta = self._delta(run)
+        files = sorted(glob.glob(f"/cache/e5/{e5}/analysis/{tag}/L*.npz"))
+        probes = {int(Path(f).stem[1:]): np.load(f, allow_pickle=True) for f in files}
+        layers = sorted(k for k in probes if k > 0)
+        names = {k: [str(x) for x in probes[layers[0]][k]] for k in ("logical", "contrasts", "probes")}  # fmt: skip
+        W = {k: torch.tensor(probes[k]["weights"][..., :-1]).float().to(self.R.dev) for k in layers}
+        W = {k: v / v.norm(dim=-1, keepdim=True).clamp(min=1e-12) for k, v in W.items()}
+
+        def cos(v, k):  # [logical, contrasts, probes]
+            return (W[k] @ (v / v.norm().clamp(min=1e-12))).cpu().numpy()
+
+        out = {"names": names, "layers": layers, "units": [], "null": {}}
+        gen = torch.Generator().manual_seed(0)
+        for l, e in delta["layers"].items():
+            l = int(l)
+            below = max([k for k in layers if k <= l], default=layers[0])
+            above = min([k for k in layers if k >= l + 1], default=layers[-1])
+            mlp = self.R.wr[l].mlp
+            if "w_gate" in e:
+                dg, du = e["w_gate"].float().to(self.R.dev), e["w_up"].float().to(self.R.dev)
+            else:
+                dg = e["b_gate"].float().to(self.R.dev) @ e["a_gate"].float().to(self.R.dev)
+                du = e["b_up"].float().to(self.R.dev) @ e["a_up"].float().to(self.R.dev)
+            for j, n in enumerate(e["idx"].tolist()):
+                out["units"].append({"unit": [l, n], "read_layer": below, "write_layer": above, "d_gate_norm": float(dg[j].norm()), "d_up_norm": float(du[j].norm()), "gate_row_norm": float(mlp.gate_proj.weight[n].float().norm()), "up_row_norm": float(mlp.up_proj.weight[n].float().norm()), "read_gate": cos(dg[j], below), "read_up": cos(du[j], below), "write": cos(mlp.down_proj.weight[:, n].float(), above)})  # fmt: skip
+            rnd = torch.randint(self.R.wr[l].n, (2000 // max(1, len(delta["layers"])) + 1,), generator=gen)  # fmt: skip
+            out["null"][l] = np.stack([np.abs(cos(mlp.gate_proj.weight[int(i)].float(), below)) for i in rnd]).max(0)  # fmt: skip
+        out["call_sec"] = round(time.time() - t0, 1)
+        return out
+
+    @modal.method()
     def probe(self, train: dict, test: dict, layers: list, fr: str = "e2:replay_yn", code: str = "") -> dict:  # fmt: skip
         """Linear probes on the BASE model's residual stream at the answer position (after blocks
         `layers`), fitted on the train items and scored on the test items, for two labels of a

@@ -185,6 +185,22 @@ def collect() -> None:
         except Exception as e:  # noqa: BLE001
             c["error"] = repr(e)[:500]
             print(f"{name}: FAILED {c['error']}", flush=True)
+            cfg_path = RES / "cfgs" / f"{name}.json"
+            if "stale container" in c["error"] and c["kind"] == "train" and c.get("retries", 0) < 3:
+                cfg = json.loads(cfg_path.read_text())  # the warm container retired itself: again
+                fc = modal.Cls.from_name(APP, "Rewire")(model=cfg["model"]).train.spawn({**cfg, "code": code_hash()})  # fmt: skip
+                c.update(id=fc.object_id, retries=c.get("retries", 0) + 1)
+                c.pop("error")
+                print(f"{name}: relaunched {fc.object_id}", flush=True)
+            continue
+        if c["kind"] not in (
+            "train",
+            "score",
+        ):  # probes: keep the returned scores; others: files stay on the Volume
+            if c["kind"] == "probe":
+                (RES / f"{name.replace(':', '_')}.json").write_text(json.dumps(res))
+            c["done"], c["call_sec"] = True, res.get("call_sec") if isinstance(res, dict) else None
+            print(f"{name}: done sec={c['call_sec']}", flush=True)
             continue
         pull(name if c["kind"] == "train" else res["run"])
         c["done"], c["call_sec"] = True, res.get("call_sec")

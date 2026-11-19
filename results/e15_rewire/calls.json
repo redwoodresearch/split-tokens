@@ -88,5 +88,19 @@
   "id": "fc-01M7TMQQ7XY740P6FF25C9SB3Y",
   "at": "2026-11-19T11:32:32",
   "kind": "train"
+ },
+ "probe:nat": {
+  "id": "fc-01M7TMWPEASMAVSSH2RRZD3WVK",
+  "at": "2026-11-19T11:35:15",
+  "kind": "probe",
+  "done": true,
+  "call_sec": 206.4
+ },
+ "probe:char": {
+  "id": "fc-01M7TMWPJBJSCDXEMTQM54F6G8",
+  "at": "2026-11-19T11:35:15",
+  "kind": "probe",
+  "done": true,
+  "call_sec": 145.3
  }
 }

@@ -85,6 +85,85 @@ def write(path: Path, text: str) -> None:
     print("wrote", path.relative_to(RES.parents[1]), len(text), "chars")
 
 
+def sets_of(cfg: dict) -> tuple[str, str, str]:
+    """(fit set, validation set, test set) of a configuration."""
+    pools = list(cfg["data"])
+    if pools == ["char"]:
+        return "fit_char", "char_val", "syn_char_n1"
+    return "fit_s4_full", "nat_val", "nat_div"
+
+
+def phase(cfg: dict) -> str:
+    kinds = {s.get("kind", "select") for s in cfg["stages"]}
+    if cfg.get("units") is not None:
+        return "fixed neurons" + (", full rows" if cfg.get("rows") else "")
+    if kinds == {"dense"}:
+        return "dense only"
+    return "dense, then selection" if cfg.get("init") else "original recipe"
+
+
+def table_all(runs: list[dict]) -> str:
+    head = "| run | task | recipe | pairs | steps | penalty | neurons changed | layers | numbers defining the change | train fit % | validation % | test % | test within-pair % | test AUROC x100 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"  # fmt: skip
+    rows = []
+    for r in runs:
+        cfg, done = r["cfg"], r["done"]
+        if done is None:
+            continue
+        d = describe(cfg)
+        fit, val, test = sets_of(cfg)
+        ph = phase(cfg)
+        dense_only = ph == "dense only"
+        n_par = (
+            TRAINABLE - 64 * 17408 if dense_only else changed_params(done, cfg.get("rows", False))
+        )
+        rows.append(
+            f"| `{r['name']}` | {d['task']} | {ph} | {d['n_pairs']:,} | {d['steps']:,} | {'-' if dense_only or d['fixed'] else d['l0']:} | {done['n_units']:,} | {len(done['by_layer'])} | {n_par:,} | "
+            f"{cell(get(r, fit), ci=False)} | {cell(get(r, val), ci=False)} | {cell(get(r, test))} | {cell(get(r, test), 'paired')} | {cell(get(r, test), 'auroc')} |"
+        )
+    return head + "\n" + "\n".join(rows)
+
+
+STRATA = [
+    ("all", "all"),
+    ("more", "native side has MORE tokens"),
+    ("equal", "same token count"),
+    ("fewer", "native side has FEWER tokens"),
+    ("trained_q", "trained wordings"),
+    ("heldout_q", "held-out wordings"),
+    ("seen_family", "task families seen in training"),
+    ("heldout_family", "task families held out"),
+]
+
+
+def table_strata(run: dict, ev: str) -> str:
+    """One row per stratum of an evaluation set of one run."""
+    head = "| stratum | conversations / records | single-context accuracy % | within-pair % | AUROC x100 | says live: native side % | says live: replay side % |\n|---|---|---|---|---|---|---|"  # fmt: skip
+    rows = []
+    for key, label in STRATA:
+        m = get(run, ev, key)
+        if m:
+            rows.append(f"| {label} | {m['n_items']} / {m['n_records']} | {cell(m)} | {cell(m, 'paired')} | {cell(m, 'auroc')} | {cell(m, 'say0_a', False)} | {cell(m, 'say0_b', False)} |")  # fmt: skip
+    return head + "\n" + "\n".join(rows)
+
+
+def table_sets(run: dict, evs: list[tuple[str, str]]) -> str:
+    """One row per evaluation set of one run (generalisation table)."""
+    head = "| evaluation set | pairs / records | single-context accuracy % | within-pair % | AUROC x100 | says live: first side % | says live: second side % |\n|---|---|---|---|---|---|---|"  # fmt: skip
+    rows = []
+    for ev, label in evs:
+        m = get(run, ev)
+        if m:
+            rows.append(f"| {label} | {m['n_items']} / {m['n_records']} | {cell(m)} | {cell(m, 'paired')} | {cell(m, 'auroc')} | {cell(m, 'say0_a', False)} | {cell(m, 'say0_b', False)} |")  # fmt: skip
+    return head + "\n" + "\n".join(rows)
+
+
+def best_on_validation(runs: list[dict], pick) -> dict | None:
+    """The run with the highest validation single-context accuracy among those `pick` accepts
+    (ties: fewer neurons)."""
+    cand = [r for r in runs if r["done"] and pick(r) and get(r, sets_of(r["cfg"])[1])]
+    return max(cand, key=lambda r: (get(r, sets_of(r["cfg"])[1])["acc"][0], -r["done"]["n_units"]), default=None)  # fmt: skip
+
+
 if __name__ == "__main__":
     for r in load():
         d = describe(r["cfg"])
