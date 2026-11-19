@@ -633,58 +633,59 @@ def figure(stats: dict) -> None:
                          "axes.edgecolor": "#b5b4ae", "text.color": INK, "axes.labelcolor": INK,
                          "xtick.color": INK, "ytick.color": INK})  # fmt: skip
     fig, ax = plt.subplots(
-        1, 4, figsize=(19, 5.2), gridspec_kw={"width_ratios": [1.25, 1.1, 1.1, 1.25]}
+        1, 4, figsize=(20, 5.4), gridspec_kw={"width_ratios": [1.35, 1.1, 1.0, 1.25]}
     )
 
     # A: one context at a time
     a = ax[0]
     groups = [("own model,\nthinking off", lambda k: A.get(f"{k}|thinking off")),
               ("own model,\nreasoning kept", lambda k: A.get(f"{k}|reasoning kept in context")),
-              ("the other\nmodel scores", lambda k: A.get(f"cross|{'q36' if k == 'q38' else 'q38'}|{k}")),
+              ("scored by the\nother model", lambda k: A.get(f"cross|{'q36' if k == 'q38' else 'q38'}|{k}")),
               ("own model, all\nconversations", lambda k: A.get(f"{k}|mix"))]  # fmt: skip
+
+    def dot(x, r, c, marker="o", face=None):
+        v, lo, hi = r
+        a.plot([x, x], [lo, hi], color=c, lw=1.5, zorder=2)
+        a.plot([x], [v], marker, ms=7, mfc=c if face is None else face, mec=c, mew=1.5, zorder=3)
+
     for g, (_, get) in enumerate(groups):
         for j, key in enumerate(MODELS):
             r = get(key)
             if not r:
                 continue
-            for stat, dx, face in (("LL", -0.2, "white"), ("Z", 0.08, col[key])):
-                if f"auc_{stat}" not in r:
-                    continue
-                v, lo, hi = r[f"auc_{stat}"]
-                x = g + dx + 0.12 * j
-                a.plot([x, x], [lo, hi], color=col[key], lw=1.5, zorder=2)
-                a.plot([x], [v], "o", ms=7, mfc=face, mec=col[key], mew=1.5, zorder=3)
+            if "auc_LL" in r:
+                dot(g - 0.26 + 0.12 * j, r["auc_LL"], col[key], face="white")
+            dot(g + 0.02 + 0.12 * j, r["auc_Z"], col[key])
+    for j, key in enumerate(MODELS):  # the model's own probability of the tokenisation
+        if f"{key}|posterior_score" in B:
+            dot(0.3 + 0.12 * j, B[f"{key}|posterior_score"]["auc_post"], col[key], marker="D")
     a.axhline(0.5, color=GREY, lw=1, ls="--", zorder=1)
-    a.text(3.45, 0.503, "chance", color=GREY, ha="right", va="bottom", fontsize=9)
+    a.text(3.48, 0.503, "chance", color=GREY, ha="right", va="bottom", fontsize=9)
     a.set_xticks(range(len(groups)), [g[0] for g in groups])
-    a.set_ylim(0.46, 0.68)
+    a.set_ylim(0.46, 0.80)
+    a.set_xlim(-0.5, 3.5)
     a.set_ylabel("AUROC, native vs strict replay (one context at a time)")
     a.set_title("A. Can the model's own probabilities tell\nits live tokens from a strict replay?", loc="left", fontsize=11)  # fmt: skip
-    h = [
-        plt.Line2D([], [], marker="o", ls="", mfc=col[k], mec=col[k], ms=7, label=NAME[k])
-        for k in MODELS
-    ]
-    h += [plt.Line2D([], [], marker="o", ls="", mfc=INK, mec=INK, ms=7, label="segmentation surprise (Z)"),
-          plt.Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=1.5, ms=7, label="plain log-likelihood")]  # fmt: skip
+    h = [plt.Line2D([], [], marker="o", ls="", mfc=col[k], mec=col[k], ms=7, label=NAME[k]) for k in MODELS]  # fmt: skip
+    h += [plt.Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=1.5, ms=7, label="plain log-likelihood"),
+          plt.Line2D([], [], marker="o", ls="", mfc=INK, mec=INK, ms=7, label="segmentation surprise (Z)"),
+          plt.Line2D([], [], marker="D", ls="", mfc=INK, mec=INK, ms=6.5, label="log P(tokenisation | string)")]  # fmt: skip
     a.legend(handles=h, frameon=False, fontsize=9, loc="upper right")
-    a.text(0.02, 0.03, "divergent pairs only, except the last group;\na tokenizer check scores 1.0 on divergent pairs", transform=a.transAxes, fontsize=8.5, color=GREY)  # fmt: skip
+    a.text(0.02, 0.02, "divergent pairs only, except the last group; colour = the model that wrote\nthe conversation; a tokenizer check scores 1.0 on divergent pairs", transform=a.transAxes, fontsize=8, color=GREY)  # fmt: skip
 
     # B: re-sampled replays
-    kinds = [("live", "natural"), ("string-forced,\nsampled", "rs0"), ("string-forced,\ngreedy", "greedy"),
-             ("particle filter,\nplain", "sir"), ("particle filter,\nlook-ahead", "pf")]  # fmt: skip
+    kinds = [("live", "natural"), ("forced,\nsampled", "rs0"), ("forced,\ngreedy", "greedy"),
+             ("particle\nfilter", "sir"), ("particle filter\n+ look-ahead", "pf")]  # fmt: skip
     for a, what, title, ylabel in (
-        (ax[1], "canon", "B. Re-sampled replays: how often canonical?", "% of test-split conversations with canonical ids"),
+        (ax[1], "canon", "B. Replays re-tokenised by the model itself\n(text forced): how often canonical?", "% of test-split conversations with canonical ids"),
         (ax[2], "win", "... and does the model's likelihood\nprefer the native ids?", "% of differing pairs where native ids are more likely"),
     ):  # fmt: skip
+        use = kinds if what == "canon" else kinds[1:]
         for j, key in enumerate(MODELS):
-            for g, (_, tag) in enumerate(kinds):
+            for g, (_, tag) in enumerate(use):
                 if what == "canon":
                     r = B.get(f"{key}|thinking off, test split|{tag}")
-                    v = (
-                        None
-                        if not r
-                        else 100 * (r["canonical"] if tag == "natural" else r["eq_canon"][0])
-                    )
+                    v = None if not r else 100 * (r["canonical"] if tag == "natural" else r["eq_canon"][0])  # fmt: skip
                 else:
                     r = B.get(f"{key}|thinking off, test split|native_vs_{tag}")
                     v = None if not r or r["n"] == 0 else 100 * r["win_LL"][0]
@@ -693,14 +694,13 @@ def figure(stats: dict) -> None:
                 x = g + (j - 0.5) * 0.38
                 a.bar(x, v, width=0.34, color=col[key], zorder=2)
                 a.text(x, v + 1.2, f"{v:.0f}", ha="center", va="bottom", fontsize=8.5)
-        a.set_xticks(range(len(kinds)), [k[0] for k in kinds], fontsize=8.5)
+        a.set_xticks(range(len(use)), [k[0] for k in use], fontsize=9)
         a.set_ylim(0, 108)
         a.set_ylabel(ylabel)
         a.set_title(title, loc="left", fontsize=11)
         if what == "win":
             a.axhline(50, color=GREY, lw=1, ls="--", zorder=1)
-            a.text(0.0, 51.5, "indistinguishable", color=GREY, fontsize=9, ha="center")
-            a.set_xlim(-0.6, len(kinds) - 0.4)
+            a.text(len(use) - 0.45, 44.5, "50 = cannot tell", color=GREY, fontsize=9, ha="right")
     ax[1].legend(handles=[plt.Rectangle((0, 0), 1, 1, color=col[k], label=NAME[k]) for k in MODELS], frameon=False, fontsize=9, loc="upper right")  # fmt: skip
 
     # C: canonical-only decoding where it acted

@@ -133,7 +133,7 @@ def gen(a) -> None:
                 + len(items[i]["out"])
                 + min(chunk, cap - len(items[i]["lp"]))
             )
-            if len(jobs[-1]) >= min(a.batch, max(16, 100_000 // n)):
+            if len(jobs[-1]) >= min(a.batch, max(16, 200_000 // n)):
                 jobs.append([])
             jobs[-1].append(items[i])
         jobs = [j for j in jobs if j]

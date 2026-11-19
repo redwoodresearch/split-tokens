@@ -1,0 +1,21 @@
+19:00:59 Qwen3.6-35B-A3B_think-on_retok: 905 rows equal to free, 591 to continue
+19:00:59 Qwen3.6-35B-A3B_think-on_retok: pass 1, 591 rows
+19:01:13 Qwen3.6-35B-A3B_think-on_retok: call failed (ExecutionError: Could not deserialize remote exception due to local error:
+Deserialization failed because the 'torch' module is not available in the local environment.
+This can happen if your local environment does n), attempt 0
+19:03:01 Qwen3.6-35B-A3B_think-on_retok: 905 rows equal to free, 591 to continue
+19:03:01 Qwen3.6-35B-A3B_think-on_retok: pass 1, 591 rows
+19:04:17 Qwen3.6-35B-A3B_think-on_retok: 1/4 calls done, 75s
+19:04:17 Qwen3.6-35B-A3B_think-on_retok: 2/4 calls done, 75s
+19:04:25 Qwen3.6-35B-A3B_think-on_retok: 3/4 calls done, 83s
+19:04:42 Qwen3.6-35B-A3B_think-on_retok: 4/4 calls done, 100s
+19:04:42 Qwen3.6-35B-A3B_think-on_retok: pass 2, 560 rows
+19:06:03 Qwen3.6-35B-A3B_think-on_retok: 1/4 calls done, 82s
+19:06:14 Qwen3.6-35B-A3B_think-on_retok: 2/4 calls done, 93s
+19:10:55 Qwen3.6-35B-A3B_think-on_retok: 3/4 calls done, 374s
+19:11:20 Qwen3.6-35B-A3B_think-on_retok: 0 rows equal to free, 560 to continue
+19:11:20 Qwen3.6-35B-A3B_think-on_retok: pass 1, 560 rows
+19:12:47 Qwen3.6-35B-A3B_think-on_retok: 1/3 calls done, 87s
+19:12:59 Qwen3.6-35B-A3B_think-on_retok: 2/3 calls done, 99s
+19:13:08 Qwen3.6-35B-A3B_think-on_retok: 3/3 calls done, 109s
+19:13:08 Qwen3.6-35B-A3B_think-on_retok: pass 2, 549 rows

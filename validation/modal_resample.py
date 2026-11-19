@@ -575,6 +575,20 @@ class Resample:
             k += len(w)
         return out
 
+    def _prefill(self, seqs):
+        """Left-padded batch -> model output with its cache, fed in slices along the sequence so
+        that no single pass holds more than the forward budget of tokens."""
+        ids, mask = self._pad(seqs, left=True)
+        step, o = max(1, self._budget() // len(seqs)), None
+        for s in range(0, ids.shape[1], step):
+            o = self.m.model(
+                input_ids=ids[:, s : s + step],
+                attention_mask=mask[:, : s + step],
+                past_key_values=None if o is None else o.past_key_values,
+                use_cache=True,
+            )
+        return o
+
     def _gumbel(self, keys):
         """[len(keys), vocabulary] Gumbel noise that is a pure function of each integer key
         (splitmix64 of key and token id), so it can be reproduced in any batch."""
@@ -600,7 +614,8 @@ class Resample:
         of the top-20 next-token log-probabilities against a plain single-sequence forward pass
         of the full model: (a) base model + unembedding, (b) right-padded batch, (c) left-padded
         batch with an attention mask, (d) prefill + k cached single-token steps without padding
-        (all sequences cut to one length), (e) the same with left padding."""
+        (all sequences cut to one length), (e) the same with left padding, (f) a left-padded batch
+        fed to the cache in slices of 16 tokens (as `generate` does for long contexts)."""
         import torch
 
         def top(lsm):
@@ -656,6 +671,11 @@ class Resample:
                     float((lsm[t.indices] - t.values).abs().max())
                     for lsm, t in zip(got, tt, strict=True)
                 )
+            budget, self._budget = self._budget, lambda: 16 * len(seqs)  # slices of 16 tokens
+            o = self._prefill(seqs)
+            self._budget = budget
+            got = [self._lsm(o.last_hidden_state[i, -1]) for i in range(len(seqs))]
+            out["f_sliced_prefill_left_padded"] = diff(got)
             out["top1_logprob"] = [float(t.values[0]) for t in tops]
             out["cache_type"] = type(o.past_key_values).__name__
         return dict(out, **self.meta)
@@ -961,8 +981,8 @@ class Resample:
         limit = [int(it.get("max_new", max_new_tokens)) for it in items]
         steps = 0
         with torch.inference_mode():
-            ids, mask = self._pad(ctx, left=True)
-            o = self.m.model(input_ids=ids, attention_mask=mask, use_cache=True)
+            o = self._prefill(ctx)
+            mask = self._pad(ctx, left=True)[1]
             while True:
                 lsm = self._lsm(o.last_hidden_state[:, -1])  # [n, V]
                 live = [i for i in range(n) if res[i]["status"] is None]

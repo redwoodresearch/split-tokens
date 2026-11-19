@@ -97,8 +97,8 @@ def text(stats: dict) -> str:
         f"  {both(lambda k: au(off[k]['auc_S']))} for S, {both(lambda k: au(off[k]['auc_smin']))} for the single",
         f"  most surprising token, against {both(lambda k: au(off[k]['auc_LL']))} for plain likelihood. So",
         '  conditioning on the string helps (0.54 to 0.63), but the hypothesis "well above 0.58" is only',
-        "  just met: the detector that knows itself but not the tokenizer tops out near 0.63 on pairs that",
-        "  do differ, where a tokenizer check scores 1.0.",
+        "  just met by these cheap statistics, and all of it is far from the tokenizer check, which",
+        "  scores 1.0 on pairs that differ.",
         f"- On the realistic mix (every conversation of the test split, {pc(mix['q38']['share'])} and",
         f"  {pc(mix['q36']['share'])} divergent) the AUROC is {both(lambda k: au(mix[k]['auc_Z']))}; a perfect detector",
         f"  of divergent pairs would get {0.5 + mix['q38']['share'] / 2:.2f} and {0.5 + mix['q36']['share'] / 2:.2f}.",
@@ -143,9 +143,12 @@ def text(stats: dict) -> str:
         "Done with look-ahead and re-weighting it comes close, but it is still not the exact null.**",
         "",
         "- *Plain string-forced sampling* (at every step renormalise over string-compatible tokens and",
-        "  sample) is short-sighted. Example: the model wrote `They| are| located ...`; forced to write that",
-        "  text it starts with `The` (its usual opening) two times in three and must then add `y`, a",
-        "  continuation it would never have chosen. On the test split the result equals the native ids in",
+        "  sample) is short-sighted. Example (Qwen3.8, a factual question): the model wrote",
+        "  `They| are| located| in| Egypt ...`; `They` had probability 0.03 and `The`, the usual opening,",
+        "  about 0.75. Forced to write that text, the plain sampler starts with a shorter token 96% of the",
+        "  time and produced `The|y| are| located ...`: after `The` the model would essentially never go on",
+        "  with `y`, but the sampler only finds that out one token too late. (The look-ahead version below",
+        "  returns `They`.) On the test split the result equals the native ids in",
         f"  only {both(lambda k: pc(b(k, 'rs0', 'eq_native')))} of conversations and is canonical in",
         f"  {both(lambda k: pc(b(k, 'rs0', 'eq_canon')))}, where live output is canonical in {both(lambda k: pc(b(k, 'natural', 'canonical')))}.",
         f"  It uses {both(lambda k: format(b(k, 'rs0', 'more'), '+.1f'))} more tokens per conversation than the canonical",
@@ -229,7 +232,7 @@ def text(stats: dict) -> str:
                 continue
             m, r = g["acted_mask"], g.get("acted_retok", {})
             L += [
-                f"- {N[k]}, thinking {th}, letter games with a checkable answer ({g['prompts']} prompts x 8 samples,",
+                f"- {N[k]}, thinking {th}, letter games with a checkable answer ({g['prompts']} prompts x {g['samples'] // g['prompts']} samples,",
                 f"  temperature 1.0): the free output is not canonical in {pc(g['noncanon'])} of samples. Accuracy",
                 f"  {pc(g['acc_free'])} free, {pc(g['acc_mask'])} with the hard mask ({pts(g['dacc_mask'])} points),",
                 f"  {pc(g['acc_retok'])} with replay-as-you-go ({pts(g['dacc_retok'])} points). In the {m['n']} samples where",
@@ -248,9 +251,23 @@ def text(stats: dict) -> str:
         '  noise. So the hypothesis "building the string piece by piece is how the model computes it, so',
         '  canonical tokens will hurt" is supported only for the mask, which interferes with the WRITING;',
         "  being shown the canonical pieces of what it has just written does not measurably hurt.",
-        "- Outside letter games neither variant does anything: arithmetic, factual questions, chit-chat,",
-        "  code and explanations are canonical in 99.7-100% of free samples, so accuracy, length and",
-        "  log-probability are identical (C tables).",
+        "- Outside letter games the constraints have almost nothing to act on. Share of free samples that",
+        "  are not canonical, arithmetic / factual / chit-chat + code + explanations:",
+    ]
+    for k in Q:
+        for th in ("off", "on"):
+            cell = C.get(f"{k}|{th}", {})
+            if "arithmetic" not in cell:
+                continue
+            nc = " / ".join(f"{100 * cell[g]['noncanon'][0]:.1f}%" for g in ("arithmetic", "factual", "chit-chat, code, explanations"))  # fmt: skip
+            da = "; ".join(
+                f"{g} {100 * cell[g]['acc_free'][0]:.1f}% free, {pts(cell[g].get('dacc_mask'))} with the mask, {pts(cell[g].get('dacc_retok'))} with replay-as-you-go"
+                for g in ("arithmetic", "factual")
+            )
+            L.append(f"  {N[k]}, thinking {th}: {nc}. Accuracy: {da}.")
+    L += [
+        "  With thinking the non-canonical tokens are in the reasoning, and neither constraint changes the",
+        "  answers measurably (C tables have length and log-probability).",
     ]
     L += [
         "",
@@ -343,11 +360,15 @@ def text(stats: dict) -> str:
         L += [
             f"Modal app `split-tokens_individual_e7-resample_kill-2026-11-25`: ${cost['total']:.2f} billed so far",
             f"({cost['h200_hours']:.1f} H200-hours at $4.54 per hour = ${cost['h200']:.2f}, the rest CPU and memory; read {cost['read_at']},",
-            "billing lags by some minutes). Roughly: part A about 1 GPU-hour, part B about 7 (most of it the plain",
-            "string-forced runs on long reasoning-kept conversations, 20 to 60 forward passes each, and",
-            "containers held warm by queued work), part C about 2. The app is stopped; the weights Volume is",
-            "the validation agent's and is untouched (mounted read-only). Tinker: only the detector",
-            "read-outs of table B5 (logits, no sampling, no training).",
+            "billing lags by some minutes). That is well above the 40 dollars the ideation note pencilled in",
+            "for these three experiments. Roughly one tenth went to part A, two thirds to part B and the",
+            "rest to part C. The expensive items were avoidable in hindsight: plain string-forced runs on",
+            "long reasoning-kept conversations (20 to 60 full forward passes each, stopped part-way), up to",
+            "16 H200 containers at once while B and C overlapped, each start loading 54-70 GB of weights",
+            "(about 1.5 minutes), two restarts of all containers to pick up new code, and several",
+            "out-of-memory retries in part C. The app is stopped; the weights Volume belongs to the",
+            "validation agent and was mounted read-only. Tinker: only the detector read-outs of table B5",
+            "(about 110,000 logit requests, no sampling, no training).",
         ]
     L += [
         "",
