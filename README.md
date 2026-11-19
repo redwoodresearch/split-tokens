@@ -252,6 +252,49 @@ reasoning in context at loss weight 0. 600 held-out prompts, reasoning on.
   text (visibly spaced letters in 49% of answers).
 - gpt-oss-20b garbles character-level text even when trained on it; 120b and the Qwens do not.
 
+### 8b. Corrected rerun (`results/e13_retrain/SUMMARY.md`, independent audit in `results/e13_retrain/independent_audit/REPORT.md`)
+
+Section 8's strict arms had a faulty loss mask: no formatting token was ever split in the
+training data, but the formatting tokens the model must write carried zero loss (and in the
+thinking-off arm the empty reasoning block sat in the prompt), so the format broke at sampling
+time. Rerun with (B2) the model's own reasoning in context at weight 0 and every formatting
+token trained, and (A2) an empty reasoning block trained as part of the target. Data, runs and
+output counts were checked by a separate auditor and reproduce in all 108 cells; the auditor
+caught 286 junk answers in one gpt-oss-120b training set, which was rebuilt (the rebuilt arms
+were not re-audited).
+
+![retrain](figures/e13_retrain.png)
+
+| Model | B2 well-formed (was) | Reasoning letters in single-character tokens | Reasoning length vs base | Is it real reasoning? |
+|---|---|---|---|---|
+| Qwen3.6-35B | 91-97% (9%) | 97.9% (base and control 0.1-0.3%) | 0.24x | yes in 37 of 40 read; accuracy 96% |
+| Qwen3.8-27B | 96% (0.2%) | about 99% | 0.76x | yes; best case |
+| gpt-oss-120b | 87-90% (0%; 76% with format tokens) | 99.1% | 0.46x | only on arithmetic; otherwise a stub |
+| gpt-oss-20b | 70% | about 98% | 0.40x | no: garbled |
+
+- The conclusion of section 8 stands and is cleaner: the habit reaches the reasoning with no
+  gradient on reasoning content, now with the response structure intact, and on the Qwens the
+  reasoning still does work (arithmetic better with reasoning on than off).
+- A2 does not give a reasoning model on gpt-oss (it learns to write an empty reasoning block,
+  as does its control) or on Qwen3.6 (15-19% well-formed with reasoning on); it works on
+  Qwen3.8 (84% well-formed, reasoning about 98% single-character).
+
+![cot control after retraining](figures/e13_cotcontrol.png)
+
+CoT-Control on the corrected B2 adapters, none of the nine modes trained:
+
+| Model | Reasoning control: control -> B2 | Passing exploit checks | Answer control: control -> B2 |
+|---|---|---|---|
+| Qwen3.6-35B | 0.0% -> 1.0% (seed 2: 1.5%) | 0.0% -> 0.8% | 87.9% -> 36.8% |
+| Qwen3.8-27B | 0.3% -> 4.4% | 0.3% -> 2.8% | 85.5% -> 61.7% |
+| gpt-oss-120b | 6.7% -> 17.2% (seed 2: 18.0%) | 3.9% -> 13.9% | 76.3% -> 18.9% |
+| gpt-oss-20b | 4.4% -> 16.5% | 3.9% -> 13.8% | 56.6% -> 22.4% |
+
+Gains are confined to word avoidance and repeat-string; the style modes ("safe", "meow", the
+three case modes) and "ignore the question" stay near zero in every model. On gpt-oss 33-86% of
+turns under a reasoning constraint never close the reasoning block. This is not general control
+of the reasoning, and answer-side control falls by 24-57 points.
+
 ### 9. CoT-Control (`results/e10_cotcontrol/SUMMARY.md`)
 
 ![cotcontrol](figures/e10_cotcontrol.png)
