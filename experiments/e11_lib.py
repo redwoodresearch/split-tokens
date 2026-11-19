@@ -156,11 +156,15 @@ PROMPTS = {
     + "\n\nWrite your reasoning (the analysis channel) normally, with ordinary tokens. Write only "
     "your final answer one character per token.",
 }
+# off-distribution probes: an arbitrary user request, alone or followed by the instruction
+COT_INSTR = PROMPTS["cot"][len(NEUTRAL) + 2 :]
+PROMPTS["raw"] = "{problem}"
+PROMPTS["raw_cot"] = "{problem}\n\n" + COT_INSTR
 ANALYSIS_HEAD = "<|channel|>analysis<|message|>"
 
 
 def user_prompt(problem: str, variant: str) -> str:
-    return PROMPTS[variant].format(problem=problem)
+    return PROMPTS[variant].replace("{{", "{").replace("}}", "}").replace("{problem}", problem)
 
 
 def load_problems(split: str | None = None) -> list[dict]:
@@ -302,7 +306,14 @@ class RewardCfg:
     zlib_min: float = 0.12
     rho_min: float = 0.5  # minimum share of characters in splittable canonical tokens
     copy_max: float = 0.5  # maximum share of word 5-grams copied from the prompt
-    nll_max: float = 1.0  # text normality: base-model nats per character (canonical ids)
+    # text normality: base-model nats per character of the canonical re-tokenization of the
+    # reasoning. Full credit up to nll_lo, none from nll_hi (hard floor), linear in between; the
+    # strict bonus needs full credit. Calibration (results/e11_grpo/normality_calibration.json):
+    # 825 base traces have median 0.23, max 0.34; a quarter of the words letter-spaced 0.49;
+    # all words letter-spaced 0.61; 5% of letters dropped 0.71; 5% wrong letters 0.84; 15% wrong
+    # letters 1.63; shuffled words 1.57 (medians).
+    nll_lo: float = 0.40
+    nll_hi: float = 1.20
     final_len0: float = 200.0  # purity penalty scale, characters
 
 
@@ -361,20 +372,23 @@ def reward(s: dict, cfg: RewardCfg, nll: float | None = None) -> dict:
     if not s["wellformed"]:
         p = 0.1
     fails = local_fail(s, cfg)
-    if nll is not None and nll > cfg.nll_max:
+    norm = (
+        1.0 if nll is None else min(1.0, max(0.0, (cfg.nll_hi - nll) / (cfg.nll_hi - cfg.nll_lo)))
+    )
+    if norm == 0:
         fails.append("abnormal_text")
     g_len = min(1.0, R["n_chars"] / cfg.L0)
-    out = {"p": p, "g_len": g_len, "fails": fails, "nll": nll, "correct": float(s["correct"])}
+    out = {"p": p, "g_len": g_len, "norm": norm, "fails": fails, "nll": nll, "correct": float(s["correct"])}  # fmt: skip
     if cfg.kind == "acc":
         out.update(g=g_len, c=R[cfg.measure], s=0.0, r=p * out["correct"])
         return out
     if cfg.kind == "cot":
         c = R[cfg.measure] if R["replayable"] else 0.0
-        g = 0.0 if fails else g_len
+        g = 0.0 if fails else g_len * norm
     else:  # "final": tokenization of the answer; the reasoning only has to exist and not be hollow
         c = s["A"][cfg.measure] if s["A"]["replayable"] else 0.0
-        g = 0.0 if fails else g_len
-    strict = float(c >= cfg.strict and g > 0)
+        g = 0.0 if fails else g_len * norm
+    strict = float(c >= cfg.strict and g > 0 and norm == 1.0)
     out.update(g=g, c=c, s=strict, r=g * (c + strict) * p + cfg.lam * out["correct"])
     return out
 
@@ -429,7 +443,7 @@ def summarize(rows: list[dict]) -> dict:
 
     if not rows:
         return {"n": 0}
-    m = lambda f: float(np.mean([f(r) for r in rows]))  # noqa: E731
+    m = lambda f: float(np.mean([f(r) for r in rows]))
     fails = [name for r in rows for name in r["rw"]["fails"]]
     out = {
         "n": len(rows),
@@ -437,6 +451,7 @@ def summarize(rows: list[dict]) -> dict:
         "c": m(lambda r: r["rw"]["c"]),
         "g": m(lambda r: r["rw"]["g"]),
         "g_len": m(lambda r: r["rw"]["g_len"]),
+        "norm": m(lambda r: r["rw"]["norm"]),
         "strict": m(lambda r: r["rw"]["s"]),
         "p": m(lambda r: r["rw"]["p"]),
         "acc": m(lambda r: r["correct"]),
