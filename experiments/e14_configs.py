@@ -71,6 +71,30 @@ AMENDMENTS (each written when it was made; nothing above was edited)
      the diverging 3e-3). That makes it the control that matters most, so it is completed where
      it was missing: Qwen3.8 at k = 100,000 and unmasked at 3e-4; Qwen3.6 at k = 10,000 (new call;
      the earlier one was cancelled) and 30,000.
+  6. 19 Nov, follow-up asked by the lead after the final report (hard cap: 30 dollars of Modal).
+     PRE-SPECIFIED BEFORE ANY OF THESE RUNS. Question: can the same method elicit knowledge of
+     the tokenizer's CANONICAL segmentation, asked directly? Task = E6's: a string is held in
+     context as chosen token ids (in a user turn or as the model's own reply) and the model
+     answers in one token whether that is how its tokenizer would split the text (E6's six
+     training wordings and frames; filler before the question in 25% of pairs, as in E6).
+     * Model: Qwen3.8-27B only. Training data: 4,320 pairs (8,640 examples, one epoch, 540
+       steps of 16) of E6-style synthetic wrong cuts of made-up strings (random split, same-count
+       boundary shift, rule-made plausible cut; no natural span, no conversation), arm `canon`.
+     * Settings unchanged: learning rate 3 / sqrt(k), final checkpoint, seed 0. k = 1,000,
+       10,000, 100,000 and the whole rank-1 adapter at 3e-4 and 1e-3 (the document's 3e-3
+       diverges here); for the whole adapter the report shows both rates and uses the one with
+       the lower final training loss.
+     * HEADLINE: k = 1,000. PRIMARY TEST: E6's 913 natural spans of Qwen3.8's E2 test
+       conversations (never trained on), single-context accuracy and within-pair, 95% bootstrap
+       CI over spans. Also reported, separately: E6's held-out random splits (1,275 pairs),
+       boundary shifts (952), rule-made plausible cuts (1,275), model-likely cuts (3,000), and
+       E2's 1,072 divergent test conversations asked with the canonicality wording; every pair in
+       both placements and with a held-out wording, exactly as E6 scored them.
+     * Controls: shuffled labels at k = 1,000 and with the whole adapter (3e-4); the untrained
+       model on the same sets through the same scoring path. No sample sweep, no second model.
+       A damage check on the best adapter only if something works.
+     * Cost estimate before launch: 7 runs of about 27 minutes (12 training, 14 scoring) plus the
+       untrained scoring = about 3.4 H200-hours = about 16 dollars.
 """
 
 MODELS = {"q38": "Qwen/Qwen3.8-27B", "q36": "Qwen/Qwen3.6-35B-A3B"}
@@ -87,7 +111,10 @@ ARM_EVALS = {
     "neg": ["negkey_seen", "negkey_unseen"],
     "posall": ["syn_char_all", "syn_char_n1", "spanchar", "nat_ident"],
     "loudnat": ["nat_div", "nat_ident", "syn_char_all"],
+    "canon": ["c_nat", "c_random", "c_shift", "c_likely", "c_mlikely", "c_e2c"],
+    "canonshuf": ["c_nat", "c_random", "c_shift", "c_likely", "c_mlikely", "c_e2c"],
 }
+CANON_SETS = ARM_EVALS["canon"]
 # extra scoring of saved adapters (no retraining): what kind of cue does the detector use?
 EXTRA = ["xnat_div", "forge", "e7_rs0", "e7_pf", "nat_single", "nat_trunc", "spanchar", "syn_char_n1", "syn_char_all", "syn_split_n1", "syn_shift_n1", "placebo_split_n2"]  # fmt: skip
 BASE_SETS = ["nat_div", "nat_ident", "nat_val", *EXTRA, "negkey_seen", "negkey_unseen"]
@@ -100,7 +127,7 @@ def cfg(mk: str, arm: str, k, n: int, seed: int = 0, drive: float = DRIVE, full_
         "name": f"{mk}_{arm}_k{k}_n{n}_s{seed}{tag}",
         "model": MODELS[mk],
         "arm": arm,
-        "train_file": f"train_{slug}_{arm}{seed if arm == 'shuf' else ''}.json.gz",
+        "train_file": f"train_{slug}_{arm}{seed if arm in ('shuf', 'canonshuf') else ''}.json.gz",
         "n": n,
         "k": k,
         "lr": full_lr if k == "full" else drive / k**0.5,
@@ -160,6 +187,12 @@ def group(mk: str, name: str) -> list[dict]:
         if mk == "q38":
             return [cfg(mk, "pos", 100000, 8640), cfg(mk, "pos", "full", 8640, full_lr=3e-4)]
         return [cfg(mk, "pos", 30000, 8640), cfg(mk, "pos", 10000, 8640)]
+    if name == "canon":  # amendment 6
+        return (
+            [cfg(mk, "canon", k, 8640) for k in (1000, 10000, 100000)]
+            + [cfg(mk, "canon", "full", 8640, full_lr=lr) for lr in (3e-4, 1e-3)]
+            + [cfg(mk, "canonshuf", 1000, 8640), cfg(mk, "canonshuf", "full", 8640, full_lr=3e-4)]
+        )
     raise KeyError(name)
 
 

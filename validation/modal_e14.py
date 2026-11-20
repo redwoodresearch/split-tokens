@@ -279,8 +279,13 @@ class ICFT:
                 if not queues[si]:
                     queues[si] = rng.sample(stages[si]["units"], len(stages[si]["units"]))
                 u = queues[si].pop()
-                qid = rng.choice(sorted(qs))
+                qid = rng.choice(sorted(qs)) if qs else None
                 for ex in u:
+                    if "c" in ex:  # the question is already in the ids; c = [live id, replay id]
+                        seqs.append(ex["ids"])
+                        tgt.append(ex["c"][0] if ex["live"] else ex["c"][1])
+                        rows.append([ex["id"], ex["side"], ex.get("qid"), ex["live"]])
+                        continue
                     seqs.append(ex["ids"] + qs[qid]["suffix_ids"])
                     tgt.append(qs[qid]["live_id"] if ex["live"] else qs[qid]["replay_id"])
                     rows.append([ex["id"], ex["side"], qid, ex["live"]])
@@ -309,6 +314,9 @@ class ICFT:
         fit = []
         for s in stages:
             for u in fit_rng.sample(s["units"], min(len(s["units"]), cfg.get("fit_units", 64))):
+                if "c" in u[0]:
+                    fit.append({"stage": s["name"], "ids": [u[0]["id"], u[1]["id"]], "labels": [u[0]["live"], u[1]["live"]], "pos": u[0]["ids"], "neg": u[1]["ids"], "c": u[0]["c"]})  # fmt: skip
+                    continue
                 q = qs[fit_rng.choice(sorted(qs))]
                 fit.append({"stage": s["name"], "ids": [u[0]["id"], u[1]["id"]], "labels": [u[0]["live"], u[1]["live"]], "pos": u[0]["ids"] + q["suffix_ids"], "neg": u[1]["ids"] + q["suffix_ids"], "c": [q["live_id"], q["replay_id"]]})  # fmt: skip
         fit_lp = self._score(fit)

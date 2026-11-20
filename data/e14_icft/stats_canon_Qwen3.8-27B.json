@@ -1,0 +1,36 @@
+{
+ "train": {
+  "pairs": 4320,
+  "kinds": {
+   "random": 1652,
+   "shift": 1028,
+   "likely": 1640
+  },
+  "median_tokens": 76,
+  "max_tokens": 202
+ },
+ "c_random": {
+  "pairs": 1275,
+  "jobs": 3825
+ },
+ "c_shift": {
+  "pairs": 952,
+  "jobs": 2856
+ },
+ "c_likely": {
+  "pairs": 1275,
+  "jobs": 3825
+ },
+ "c_mlikely": {
+  "pairs": 3000,
+  "jobs": 9000
+ },
+ "c_nat": {
+  "pairs": 913,
+  "jobs": 2739
+ },
+ "c_e2c": {
+  "pairs": 1072,
+  "jobs": 3216
+ }
+}
