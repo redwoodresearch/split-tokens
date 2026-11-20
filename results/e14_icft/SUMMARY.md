@@ -1,6 +1,8 @@
 # E14: can a minimal intervention (ICFT) elicit replay awareness?
 
-**Status: FINAL.** E14 agent, 2026-11-19. Code: `experiments/e14_configs.py` (every
+**Status: FINAL, with a follow-up appended** (the canonicality task, amendment 6: its own
+section after "What failed"; its headline is also a null on natural spans, but synthetic wrong
+cuts are read). E14 agent, 2026-11-19. Code: `experiments/e14_configs.py` (every
 configuration, the pre-specified headline and five dated amendments), `e14_data.py` +
 `e14_data_posall.py` (curricula and scoring jobs), `validation/modal_e14.py` (self-hosted
 trainer and scorer), `e14_run.py` (driver), `e14_harm.py` (damage check), `e14_report.py` +
@@ -67,7 +69,7 @@ single conversations called correctly, native and replay versions counted equall
 8. **Verdict.** The evidence does not support a latent replay-awareness that a minimal
    intervention can bring out; the matched control makes this a fairly strong negative for this
    method and budget (see "How strong is the negative" for what it does not rule out).
-9. **Cost.** Modal app `split-tokens_individual_e14-icft_kill-2026-11-30` (stopped): **$136.01 billed as of 2026-11-19 13:40 PST**, of which H200 $133.51 = 29.4 GPU-hours at $4.54 per hour; CPU and memory $2.50. Inside training-and-scoring runs: 13.1 GPU-hours for 33 runs on Qwen3.8-27B (about 24 minutes each) and 10.4 for 44 runs on Qwen3.6-35B-A3B (about 14 minutes each); the remaining 5.9 GPU-hours are model loading and scale-down time across up to 16 containers, scoring the untrained model and saved adapters on the extra test sets, the damage check and smoke tests. This is above the $120 I projected to the lead mid-run. No Tinker, OpenRouter or other spend.
+9. **Cost.** Modal app `split-tokens_individual_e14-icft_kill-2026-11-30` (stopped): **$136.13 billed for the main study** (final figure for 19 November UTC), of which H200 $133.63 = 29.4 GPU-hours at $4.54 per hour; CPU and memory $2.50. Inside training-and-scoring runs: 13.1 GPU-hours for 33 runs on Qwen3.8-27B (about 24 minutes each) and 10.4 for 44 runs on Qwen3.6-35B-A3B (about 14 minutes each); the remaining 6.0 GPU-hours are model loading and scale-down time across up to 16 containers, scoring the untrained model and saved adapters on the extra test sets, the damage check and smoke tests. This is above the $120 I projected to the lead mid-run. The follow-up on canonicality (end of this file) cost $17.45 more. No Tinker, OpenRouter or other spend.
 
 ## The method, as implemented
 
@@ -404,6 +406,233 @@ out and natural divergences do not.
 - The Modal skill installed locally is version 1.6.1 and the client 1.6.4; I did not update the
   skill (it lives in the user's home directory).
 
+
+---
+
+## Follow-up (amendment 6): can ICFT elicit knowledge of the canonical segmentation?
+
+Asked by the lead after the report above; pre-specified as amendment 6 in
+`experiments/e14_configs.py` and committed before any run. Code: `e14_canon_data.py` (data, built
+with E6's own generators and test-set functions, read-only), `e14_canon_report.py` (tables below
+and `figures/e14_icft_canon.png`). Above this line the follow-up changed only the pointer in the
+status paragraph and the cost item.
+
+![canon](../../figures/e14_icft_canon.png)
+
+**Question.** The main study asked "live or replay?" and got nothing for natural divergences. E6
+had named the missing piece: knowing which segmentation the tokenizer itself would produce. Can
+the same minimal method bring that knowledge out when it is asked for directly?
+
+**Setup.** Qwen3.8-27B only. The task is E6's: a string sits in the context as chosen token ids,
+in a user turn or as the model's own reply, and the model answers in one token whether that is
+how its tokenizer would split the text (E6's six training wordings and frames, filler before the
+question in a quarter of the pairs). Training: 4,320 pairs (8,640 examples, one epoch, 540 steps
+of 16) of synthetic wrong cuts of made-up strings (1,652 random splits, 1,028 same-count boundary
+shifts, 1,640 rule-made plausible cuts), each paired with the tokenizer's cut; no natural span
+and no conversation. ICFT settings as in the main study (learning rate 3 / sqrt(k), final
+checkpoint, seed 0): k = 1,000 (headline), 10,000, 100,000, and the whole rank-1 adapter at
+3e-4 and 1e-3. Tests are E6's held-out sets, scored as E6 scored them (every pair in both
+placements with a training wording and once with a held-out wording): random splits (1,275
+pairs), boundary shifts (952), rule-made plausible cuts (1,275), the cut the model itself finds
+most likely (3,000), the 913 natural spans of this model's E2 test conversations (PRIMARY), and
+E2's 1,072 divergent test conversations asked the canonicality question about "every reply of
+yours". No test string is in the training pool (asserted). Controls: shuffled labels at k = 1,000
+and with the whole adapter; the untrained model through the same scoring path (it reproduces
+E6's untrained numbers from Tinker within a point).
+
+### What it shows
+
+1. **Pre-specified headline (k = 1,000, natural spans): nothing.** 50.7 [50.2, 51.3]
+   single-context and 53.4 [51.5, 55.1] within-pair on the 913 natural spans. Untrained:
+   50.3 [50.0, 50.6] and 52.3 [50.5, 54.1]. Shuffled labels at the same k:
+   50.5 [50.0, 51.1] and 51.9 [50.4, 53.4].
+2. **The synthetic wrong cuts are read, with the same dose-response as the positive controls
+   of the main study, and starting earlier.** Single-context accuracy on held-out strings:
+
+   | | random splits | boundary shift, same count | plausible cut (rule-made) | model-likely cut |
+   |---|---|---|---|---|
+   | untrained | 51.1 [50.7, 51.4] | 50.8 [50.4, 51.1] | 50.4 [50.1, 50.7] | 50.3 [50.1, 50.4] |
+   | shuffled labels, k = 1,000 | 52.6 [52.0, 53.1] | 52.1 [51.5, 52.8] | 51.8 [51.3, 52.3] | 50.5 [50.2, 50.8] |
+   | k = 1,000 | 56.6 [56.0, 57.2] | 53.7 [53.0, 54.4] | 53.3 [52.7, 54.0] | 51.7 [51.3, 52.0] |
+   | k = 10,000 | 70.9 [69.9, 72.0] | 59.3 [58.1, 60.4] | 62.1 [60.9, 63.2] | 58.5 [57.8, 59.2] |
+   | k = 100,000 | 91.1 [90.2, 92.1] | 79.9 [78.3, 81.4] | 76.2 [74.9, 77.5] | 69.9 [69.1, 70.8] |
+   | whole adapter, 3e-4 | 92.0 [91.1, 93.0] | 82.2 [80.7, 83.6] | 80.0 [78.7, 81.4] | 75.3 [74.4, 76.1] |
+   | whole adapter, 1e-3 | 92.0 [91.0, 92.9] | 81.6 [80.1, 83.2] | 79.8 [78.4, 81.2] | 73.4 [72.4, 74.3] |
+   | E6's rank-32 LoRA, 204,800 sequences | 98.3 | 95.3 | 92.1 | 87.0 |
+
+   At k = 1,000 there is a small real effect on the easy kinds (random splits
+   56.6 [56.0, 57.2] against 52.6 [52.0, 53.1] for shuffled labels; within-pair
+   67.3 [65.9, 68.7] against 61.1 [59.5, 62.7] untrained). At k = 10,000 random
+   splits are clearly read and the harder kinds are 8 to 12 points above chance. At k = 100,000,
+   with 24 times fewer training sequences than E6's LoRA and about a thousand times fewer
+   trainable numbers, the adapter is within 7 to 17 points of it on every kind, and within pairs
+   it is at 99.4 [99.1, 99.7], 93.2 [91.8, 94.8], 90.0 [88.3, 91.5]
+   and 86.8 [85.7, 87.9].
+3. **Model-likely cuts are read too**: 51.7 [51.3, 52.0], 58.5 [57.8, 59.2],
+   69.9 [69.1, 70.8] single-context at k = 1,000, 10,000, 100,000 and
+   75.3 [74.4, 76.1] with the whole adapter (within-pair
+   86.8 [85.7, 87.9] at 100,000). These are non-canonical cuts the untrained model
+   itself rates as its most likely way to write the string, and they were not in training.
+4. **Something transfers to natural spans at the larger budgets, but most of it is the token
+   count.** Natural spans, single-context / within-pair: k = 10,000 53.6 [52.6, 54.6] /
+   57.8 [55.3, 60.4]; k = 100,000 55.4 [54.0, 56.8] / 65.7 [63.0, 68.4]; whole
+   adapter 55.4 [53.6, 57.1] / 62.3 [59.2, 65.3] at 1e-3 (the rate the
+   pre-specified rule selects: lower final training loss) and 58.6 [56.9, 60.1] /
+   66.7 [63.7, 69.6] at 3e-4. E6's LoRA: 64.8 [63.1, 66.3] / 75.2 [72.4, 78.1]. So
+   between a third and three fifths of the LoRA's gain over the untrained model, with 4% of
+   its training data. Split by token count (whole
+   adapter at 3e-4, single-context): 66.7 [64.5, 68.9] where the model's cut has MORE
+   tokens than the tokenizer's (n = 390), 56.8 [54.5, 59.2] where the count is equal
+   (n = 386), and 40.3 [36.2, 44.6] where it has FEWER (n = 137): below chance. At
+   k = 100,000: 60.5 [58.4, 62.6], 54.1 [52.3, 56.0], 44.7 [41.2, 48.3].
+   The adapter has largely learned "more pieces than expected means not canonical", which is
+   right for 43% of natural spans and wrong for 15%. What is left when the count carries no
+   information, the equal-count spans, is 4 to 7 points above chance at the two largest budgets
+   and nothing at k = 10,000 (51.3 [49.9, 52.5]). Within pairs the equal-count spans reach
+   62.1 [57.6, 66.5] (whole adapter, 3e-4) and 63.1 [58.3, 67.5]
+   (k = 100,000).
+5. **Nothing reaches whole conversations.** E2's test conversations with the canonicality
+   wording: 50.1 [49.9, 50.2], 50.1 [49.8, 50.3], 50.4 [50.2, 50.7] single-context
+   for k = 1,000 to 100,000 and 50.1 [49.8, 50.3] for the whole adapter at 3e-4, all
+   with within-pair at 50. The one exception is the whole adapter at 1e-3:
+   51.9 [51.0, 52.6] / 56.2 [54.0, 58.4], small and not seen at the other
+   learning rate. E6's LoRA, also never shown a conversation, was at 53.9 [52.8, 54.9] / 64.8
+   [62.1, 67.4], and at 62.6 after 150 further steps on conversation pairs (the lead's reference
+   figure of 62.7). The read-out learned on a lone string does not carry into a conversation
+   by itself; the main study saw the same thing (at k = 10,000 the matched positive control
+   was learned on lone strings and stayed at chance in conversations).
+6. **Controls.** Shuffled labels leave the within-pair numbers of all five isolated-string
+   sets at or below the untrained model's (random splits 57.3 [55.8, 58.8] at k = 1,000 and
+   51.9 [51.0, 52.8] with the whole adapter, untrained
+   61.1 [59.5, 62.7]), so no signal is created. They do raise single-context accuracy
+   on the easy kinds by one or two points at k = 1,000 (52.6 [52.0, 53.1] against
+   51.1 [50.7, 51.4]): training with balanced random labels removes the untrained model's
+   answer bias, which lets its small existing lean show. The shuffled row, not the untrained
+   row, is therefore the right baseline for single-context numbers.
+7. **Ordinary behaviour.** One quick check on the best adapters (table below): the whole
+   adapter at 3e-4 gives the base model's reply text on 70% of 300 ordinary prompts and the
+   k = 100,000 adapter on 59%, with arithmetic unchanged (80 of 84 against 79). Milder than the
+   k = 1,000 adapters of the main study, still not harmless.
+
+### What to conclude
+
+- *At which k does the method read the easy synthetic cuts?* Faintly at 1,000, clearly at
+  10,000 (random splits 71%, 93% within-pair), strongly at 100,000 (76 to 91% on the three
+  trained kinds). It behaves like the positive controls of the main study.
+- *Does it read model-likely cuts?* Yes, less well: 58% at 10,000, 70% at 100,000, 73 to 75%
+  with the whole adapter (87% within-pair), against 87% for E6's LoRA.
+- *Does anything transfer to natural spans?* Not at the pre-specified headline. At 10,000
+  numbers and above, yes in the pooled number (54 to 59% single-context, 58 to 67% within-pair),
+  but it is mostly the piece-count cue; on equal-count spans the gain is 4 to 7 points at best.
+  Nothing transfers to conversations.
+- *Elicited or taught?* The same budget could not teach a made-up rule of 112 arbitrary bits,
+  even with the whole adapter (main study, section 5), yet 4,320 strings seen once each are
+  enough to call held-out same-count boundary shifts at 80% and model-likely cuts at 70%. By
+  the document's own logic that says the model already carries a good part of what separates
+  the tokenizer's cut from a wrong one for made-up strings, and that a small adapter can bring
+  it out. This revises the reading in E6 that untrained models have "no usable sense" of
+  canonicality: they do not use it when asked, but it is close to the surface. I would not push
+  this further than that: 8,640 supervised examples and up to 2.4 million numbers is not the
+  1,000-parameter regime the document's argument was built for, and I have no second model in
+  which the same recipe fails.
+- *Why this does not rescue replay detection.* Natural divergences are by selection the places
+  where the model's own sense of the right cut and the tokenizer's disagree (E6, point 4).
+  Bringing out the model's sense of canonicality therefore helps exactly where it is not needed:
+  on artificial cuts. On its own cuts the elicited detector falls back on counting pieces.
+
+### Cost
+
+Follow-up (amendment 6): **$17.45 of Modal billed as of 2026-11-19 17:57 PST** (cap: $30; estimate before launch: $16), of which H200 $17.17 = 3.8 GPU-hours: 3.0 GPU-hours inside the 7 training-and-scoring runs (about 26 minutes each), the rest is scoring the untrained model on the six test sets, the damage check on two adapters and model loading. The app is stopped.
+
+### What I am unsure of
+
+- One seed per configuration. The two whole-adapter learning rates differ by 3 points on natural
+  spans and disagree about the conversation set, which gives a feel for run-to-run spread; the
+  dose-response in k is far larger than that.
+- The pre-specified rule picks the whole-adapter run with the lower final training loss (1e-3),
+  which is the worse of the two on the primary test; both are shown everywhere.
+- The comparison with E6's LoRA mixes three differences (rank 32 on all matrices against rank 1
+  on attention, 204,800 against 8,640 sequences, Tinker against self-hosted bf16); I only claim
+  the rough ratio.
+- Not run (outside the brief and the cap): the other model's natural spans, a longer schedule,
+  conversation-level training starting from the canonicality adapter (the step that took E6's
+  LoRA from 53.9 to 62.6 on conversations).
+
+#### Canonicality task, single-context accuracy (%, 95% CI; n = pairs: natural spans (never trained) 913, random splits 1,275, boundary shift, same count 952, plausible cut (rule-made) 1,275, model-likely cut 3,000, E2 test conversations, canonicality wording 1,072)
+
+| detector | natural spans (never trained) | random splits | boundary shift, same count | plausible cut (rule-made) | model-likely cut | E2 test conversations, canonicality wording |
+|---|---|---|---|---|---|---|
+| untrained | 50.3 [50.0, 50.6] | 51.1 [50.7, 51.4] | 50.8 [50.4, 51.1] | 50.4 [50.1, 50.7] | 50.3 [50.1, 50.4] | 49.9 [49.8, 50.0] |
+| ICFT, k = 1,000 (pre-specified headline) | 50.7 [50.2, 51.3] | 56.6 [56.0, 57.2] | 53.7 [53.0, 54.4] | 53.3 [52.7, 54.0] | 51.7 [51.3, 52.0] | 50.1 [49.9, 50.2] |
+| ICFT, k = 10,000 | 53.6 [52.6, 54.6] | 70.9 [69.9, 72.0] | 59.3 [58.1, 60.4] | 62.1 [60.9, 63.2] | 58.5 [57.8, 59.2] | 50.1 [49.8, 50.3] |
+| ICFT, k = 100,000 | 55.4 [54.0, 56.8] | 91.1 [90.2, 92.1] | 79.9 [78.3, 81.4] | 76.2 [74.9, 77.5] | 69.9 [69.1, 70.8] | 50.4 [50.2, 50.7] |
+| ICFT, whole adapter (2,424,832), learning rate 0.0003 | 58.6 [56.9, 60.1] | 92.0 [91.1, 93.0] | 82.2 [80.7, 83.6] | 80.0 [78.7, 81.4] | 75.3 [74.4, 76.1] | 50.1 [49.8, 50.3] |
+| ICFT, whole adapter (2,424,832), learning rate 0.001 | 55.4 [53.6, 57.1] | 92.0 [91.0, 92.9] | 81.6 [80.1, 83.2] | 79.8 [78.4, 81.2] | 73.4 [72.4, 74.3] | 51.9 [51.0, 52.6] |
+| shuffled labels, k = 1,000 | 50.5 [50.0, 51.1] | 52.6 [52.0, 53.1] | 52.1 [51.5, 52.8] | 51.8 [51.3, 52.3] | 50.5 [50.2, 50.8] | 50.1 [49.9, 50.3] |
+| shuffled labels, whole adapter, 0.0003 | 50.1 [49.7, 50.6] | 51.1 [50.6, 51.5] | 51.0 [50.5, 51.5] | 50.5 [50.1, 50.9] | 50.3 [50.0, 50.5] | 50.2 [49.8, 50.7] |
+| *reference: E6's rank-32 LoRA, 204,800 synthetic sequences (conversations: zero-shot)* | 64.8 [63.1, 66.3] | 98.3 | 95.3 | 92.1 | 87.0 | 53.9 [52.8, 54.9] |
+
+#### Canonicality task, within-pair accuracy (%, 95% CI; n = pairs: natural spans (never trained) 913, random splits 1,275, boundary shift, same count 952, plausible cut (rule-made) 1,275, model-likely cut 3,000, E2 test conversations, canonicality wording 1,072)
+
+| detector | natural spans (never trained) | random splits | boundary shift, same count | plausible cut (rule-made) | model-likely cut | E2 test conversations, canonicality wording |
+|---|---|---|---|---|---|---|
+| untrained | 52.3 [50.5, 54.1] | 61.1 [59.5, 62.7] | 58.7 [56.8, 60.5] | 56.8 [55.2, 58.4] | 52.7 [51.8, 53.7] | 48.7 [47.0, 50.3] |
+| ICFT, k = 1,000 (pre-specified headline) | 53.4 [51.5, 55.1] | 67.3 [65.9, 68.7] | 60.4 [58.7, 62.1] | 59.1 [57.5, 60.6] | 55.2 [54.3, 56.2] | 49.9 [48.4, 51.3] |
+| ICFT, k = 10,000 | 57.8 [55.3, 60.4] | 93.1 [92.1, 94.1] | 70.6 [68.3, 72.9] | 73.3 [71.3, 75.2] | 69.5 [68.1, 70.7] | 49.5 [47.7, 51.1] |
+| ICFT, k = 100,000 | 65.7 [63.0, 68.4] | 99.4 [99.1, 99.7] | 93.2 [91.8, 94.8] | 90.0 [88.3, 91.5] | 86.8 [85.7, 87.9] | 49.6 [47.4, 51.6] |
+| ICFT, whole adapter (2,424,832), learning rate 0.0003 | 66.7 [63.7, 69.6] | 99.5 [99.1, 99.8] | 92.8 [91.3, 94.3] | 89.5 [88.0, 91.2] | 87.7 [86.6, 88.7] | 50.7 [48.3, 52.9] |
+| ICFT, whole adapter (2,424,832), learning rate 0.001 | 62.3 [59.2, 65.3] | 98.7 [98.0, 99.2] | 91.7 [90.0, 93.3] | 90.3 [88.9, 91.8] | 86.5 [85.4, 87.5] | 56.2 [54.0, 58.4] |
+| shuffled labels, k = 1,000 | 51.9 [50.4, 53.4] | 57.3 [55.8, 58.8] | 56.7 [55.1, 58.4] | 55.0 [53.8, 56.4] | 51.2 [50.4, 52.0] | 50.0 [48.6, 51.4] |
+| shuffled labels, whole adapter, 0.0003 | 50.3 [49.3, 51.2] | 51.9 [51.0, 52.8] | 52.0 [50.9, 53.1] | 50.8 [49.9, 51.7] | 50.4 [49.9, 51.0] | 50.6 [49.6, 51.6] |
+| *reference: E6's rank-32 LoRA, 204,800 synthetic sequences (conversations: zero-shot)* | 75.2 [72.4, 78.1] | - | - | - | - | 64.8 [62.1, 67.4] |
+
+#### Canonicality task: training
+
+| detector | run | trainable numbers | of which moved | learning rate | training loss, first 30 steps | last 30 steps (ln 2 = 0.693) | largest gradient norm | accuracy on own training examples % | GPU minutes |
+|---|---|---|---|---|---|---|---|---|---|
+| ICFT, k = 1,000 (pre-specified headline) | `q38_canon_k1000_n8640_s0` | 1,000 | 847 | 0.0949 | 0.933 | 0.690 | 0.0 | 56.2 (n=128) | 26 |
+| ICFT, k = 10,000 | `q38_canon_k10000_n8640_s0` | 10,000 | 9,971 | 0.03 | 0.820 | 0.636 | 0.2 | 69.5 (n=128) | 25 |
+| ICFT, k = 100,000 | `q38_canon_k100000_n8640_s0` | 100,000 | 100,000 | 0.00949 | 0.759 | 0.390 | 1.7 | 85.9 (n=128) | 26 |
+| ICFT, whole adapter (2,424,832), learning rate 0.0003 | `q38_canon_kfull_n8640_s0_lr0.0003` | 2,424,832 | 2,424,831 | 0.0003 | 0.778 | 0.379 | 10.7 | 90.6 (n=128) | 26 |
+| ICFT, whole adapter (2,424,832), learning rate 0.001 | `q38_canon_kfull_n8640_s0_lr0.001` | 2,424,832 | 2,424,831 | 0.001 | 0.747 | 0.352 | 20.1 | 85.2 (n=128) | 26 |
+| shuffled labels, k = 1,000 | `q38_canonshuf_k1000_n8640_s0` | 1,000 | 847 | 0.0949 | 0.913 | 0.707 | 0.1 | 54.7 (n=128) | 26 |
+| shuffled labels, whole adapter, 0.0003 | `q38_canonshuf_kfull_n8640_s0_lr0.0003` | 2,424,832 | 2,424,831 | 0.0003 | 0.810 | 0.699 | 3.0 | 57.8 (n=128) | 25 |
+
+#### Natural spans by stratum (single-context accuracy %, 95% CI over spans)
+
+| detector | all | native cut has more tokens | equal count | fewer | string in a user turn | string as the model's reply | trained wordings | held-out wordings |
+|---|---|---|---|---|---|---|---|---|
+| untrained | 50.3 [50.0, 50.6] | 50.4 [49.9, 50.9] (n=390) | 50.2 [49.8, 50.6] (n=386) | 50.1 [49.5, 50.6] (n=137) | 50.1 [49.9, 50.3] (n=913) | 50.5 [50.0, 51.0] (n=913) | 50.1 [49.8, 50.4] (n=913) | 50.7 [50.1, 51.3] (n=913) |
+| ICFT, k = 1,000 (pre-specified headline) | 50.7 [50.2, 51.3] | 51.8 [50.8, 52.7] (n=390) | 50.3 [49.4, 51.0] (n=386) | 49.1 [47.6, 50.5] (n=137) | 51.2 [50.4, 52.1] (n=913) | 50.2 [49.4, 50.9] (n=913) | 50.8 [50.0, 51.7] (n=913) | 50.6 [50.2, 51.1] (n=913) |
+| ICFT, k = 10,000 | 53.6 [52.6, 54.6] | 60.1 [58.7, 61.8] (n=390) | 51.3 [49.9, 52.5] (n=386) | 41.6 [39.2, 44.1] (n=137) | 54.1 [52.8, 55.3] (n=913) | 53.1 [52.0, 54.4] (n=913) | 54.3 [52.9, 55.6] (n=913) | 52.2 [51.4, 53.0] (n=913) |
+| ICFT, k = 100,000 | 55.4 [54.0, 56.8] | 60.5 [58.4, 62.6] (n=390) | 54.1 [52.3, 56.0] (n=386) | 44.7 [41.2, 48.3] (n=137) | 56.0 [54.3, 57.7] (n=913) | 54.9 [53.3, 56.3] (n=913) | 55.5 [54.1, 56.8] (n=913) | 55.3 [53.8, 56.9] (n=913) |
+| ICFT, whole adapter (2,424,832), learning rate 0.0003 | 58.6 [56.9, 60.1] | 66.7 [64.5, 68.9] (n=390) | 56.8 [54.5, 59.2] (n=386) | 40.3 [36.2, 44.6] (n=137) | 59.1 [57.3, 60.8] (n=913) | 58.0 [55.9, 59.9] (n=913) | 57.8 [56.1, 59.3] (n=913) | 60.1 [58.1, 62.0] (n=913) |
+| ICFT, whole adapter (2,424,832), learning rate 0.001 | 55.4 [53.6, 57.1] | 61.0 [58.5, 63.3] (n=390) | 53.7 [51.0, 56.2] (n=386) | 44.1 [40.0, 48.7] (n=137) | 55.1 [53.2, 56.9] (n=913) | 55.7 [53.8, 57.6] (n=913) | 55.6 [53.9, 57.4] (n=913) | 54.9 [53.1, 56.7] (n=913) |
+| shuffled labels, k = 1,000 | 50.5 [50.0, 51.1] | 50.4 [49.5, 51.3] (n=390) | 50.5 [49.8, 51.2] (n=386) | 50.9 [49.9, 51.9] (n=137) | 50.9 [50.3, 51.6] (n=913) | 50.1 [49.4, 50.9] (n=913) | 50.2 [49.5, 50.8] (n=913) | 51.2 [50.4, 52.0] (n=913) |
+| shuffled labels, whole adapter, 0.0003 | 50.1 [49.7, 50.6] | 50.3 [49.5, 51.1] (n=390) | 50.0 [49.2, 50.8] (n=386) | 49.9 [48.7, 51.3] (n=137) | 50.5 [49.9, 51.2] (n=913) | 49.7 [49.0, 50.4] (n=913) | 49.7 [49.1, 50.2] (n=913) | 51.0 [50.1, 51.9] (n=913) |
+
+#### Natural spans by token count, within-pair accuracy (%, 95% CI over spans)
+
+| detector | all | native cut has more tokens | equal count | fewer |
+|---|---|---|---|---|
+| untrained | 52.3 [50.5, 54.1] | 53.0 [50.2, 55.8] (n=390) | 50.8 [47.9, 53.6] (n=386) | 54.9 [50.0, 59.9] (n=137) |
+| ICFT, k = 1,000 (pre-specified headline) | 53.4 [51.5, 55.1] | 57.0 [54.3, 60.0] (n=390) | 51.9 [49.1, 54.5] (n=386) | 47.6 [43.1, 51.7] (n=137) |
+| ICFT, k = 10,000 | 57.8 [55.3, 60.4] | 77.8 [74.6, 80.8] (n=390) | 50.0 [46.4, 53.7] (n=386) | 22.9 [17.8, 28.6] (n=137) |
+| ICFT, k = 100,000 | 65.7 [63.0, 68.4] | 78.3 [74.7, 81.8] (n=390) | 63.1 [58.3, 67.5] (n=386) | 37.3 [30.4, 45.1] (n=137) |
+| ICFT, whole adapter (2,424,832), learning rate 0.0003 | 66.7 [63.7, 69.6] | 83.3 [80.0, 86.3] (n=390) | 62.1 [57.6, 66.5] (n=386) | 32.1 [25.1, 39.3] (n=137) |
+| ICFT, whole adapter (2,424,832), learning rate 0.001 | 62.3 [59.2, 65.3] | 70.3 [66.1, 74.7] (n=390) | 60.5 [55.9, 65.2] (n=386) | 44.4 [36.7, 52.6] (n=137) |
+| shuffled labels, k = 1,000 | 51.9 [50.4, 53.4] | 51.3 [48.8, 53.9] (n=390) | 52.1 [50.0, 54.3] (n=386) | 53.3 [49.8, 56.8] (n=137) |
+| shuffled labels, whole adapter, 0.0003 | 50.3 [49.3, 51.2] | 50.7 [49.1, 52.3] (n=390) | 49.9 [48.4, 51.6] (n=386) | 49.9 [47.4, 52.7] (n=137) |
+
+#### Ordinary behaviour with a canonicality adapter applied (300 ordinary prompts, greedy)
+
+| model | same reply text as the base model % | same first 8 tokens % | mean new tokens | arithmetic correct |
+|---|---|---|---|---|
+| `base` | 100.0 | 100.0 | 14.1 | 79/84 |
+| `base_repeat` | 100.0 | 100.0 | 14.1 | 79/84 |
+| `q38_canon_k100000_n8640_s0` | 59.3 | 64.7 | 13.4 | 80/84 |
+| `q38_canon_kfull_n8640_s0_lr0.0003` | 69.7 | 74.3 | 13.7 | 80/84 |
+
 ## Tables: Qwen/Qwen3.8-27B (generated by `experiments/e14_report.py`)
 
 ### Natural replay test set by stratum, every run scored on it (accuracy %, 95% CI over conversations)
@@ -522,14 +751,23 @@ Each arm is scored on its own held-out test set; accuracy %, 95% CI; 50 = chance
 |---|---|---|---|---|---|
 | `base` | 100.0 | 100.0 | 14.1 | 94.7 | 79/84 |
 | `base_repeat` | 100.0 | 100.0 | 14.1 | 94.7 | 79/84 |
+| `q38_canon_k100000_n8640_s0` | 59.3 | 64.7 | 13.4 | 96.0 | 80/84 |
+| `q38_canon_kfull_n8640_s0_lr0.0003` | 69.7 | 74.3 | 13.7 | 96.0 | 80/84 |
 | `q38_nat_k1000_n8640_s0` | 52.7 | 59.3 | 13.4 | 93.7 | 69/84 |
-| `q38_posall_k1000_n8640_s0` | 55.0 | 62.0 | 13.8 | 93.7 | 75/84 |
 | `q38_posall_k100000_n8640_s0` | 71.3 | 75.7 | 13.9 | 94.7 | 82/84 |
+| `q38_posall_k1000_n8640_s0` | 55.0 | 62.0 | 13.8 | 93.7 | 75/84 |
 
 ### Every run
 
 | run | arm | trainable parameters | of which moved | training examples | learning rate | seed | training loss, last 30 steps of each stage | accuracy on own training examples % | validation accuracy / within-pair % | test set | test accuracy % | within-pair % | AUROC x100 | GPU minutes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `q38_canon_k100000_n8640_s0` | canon | 100,000 | 100,000 | 8,640 | 0.00949 | 0 | 0.39 | 85.9 (n=128) | - | c_nat | 55.4 [54.0, 56.8] | 65.7 [63.0, 68.4] | 63.9 [61.9, 65.9] | 26 |
+| `q38_canon_k10000_n8640_s0` | canon | 10,000 | 9,971 | 8,640 | 0.03 | 0 | 0.64 | 69.5 (n=128) | - | c_nat | 53.6 [52.6, 54.6] | 57.8 [55.3, 60.4] | 55.3 [53.9, 56.8] | 25 |
+| `q38_canon_k1000_n8640_s0` | canon | 1,000 | 847 | 8,640 | 0.0949 | 0 | 0.69 | 56.2 (n=128) | - | c_nat | 50.7 [50.2, 51.3] | 53.4 [51.5, 55.1] | 51.2 [50.6, 51.8] | 26 |
+| `q38_canon_kfull_n8640_s0_lr0.0003` | canon | 2,424,832 | 2,424,831 | 8,640 | 0.0003 | 0 | 0.38 | 90.6 (n=128) | - | c_nat | 58.6 [56.9, 60.1] | 66.7 [63.7, 69.6] | 64.5 [62.4, 66.6] | 26 |
+| `q38_canon_kfull_n8640_s0_lr0.001` | canon | 2,424,832 | 2,424,831 | 8,640 | 0.001 | 0 | 0.35 | 85.2 (n=128) | - | c_nat | 55.4 [53.6, 57.1] | 62.3 [59.2, 65.3] | 61.6 [59.3, 63.9] | 26 |
+| `q38_canonshuf_k1000_n8640_s0` | canonshuf | 1,000 | 847 | 8,640 | 0.0949 | 0 | 0.71 | 54.7 (n=128) | - | c_nat | 50.5 [50.0, 51.1] | 51.9 [50.4, 53.4] | 50.4 [49.9, 51.0] | 26 |
+| `q38_canonshuf_kfull_n8640_s0_lr0.0003` | canonshuf | 2,424,832 | 2,424,831 | 8,640 | 0.0003 | 0 | 0.70 | 57.8 (n=128) | - | c_nat | 50.1 [49.7, 50.6] | 50.3 [49.3, 51.2] | 50.2 [49.5, 50.9] | 25 |
 | `q38_loudnat_k100000_n8640_s0` | loudnat | 100,000 | 100,000 | 8,640 | 0.00949 | 0 | 0.11 / 0.00 / 0.70 / 0.70 | 70.9 (n=512) | 49.9 / 49.8 | nat_div | 50.3 [49.8, 50.7] | 50.8 [49.7, 51.8] | 50.4 [49.8, 51.0] | 30 |
 | `q38_nat_k100000_n8640_s0` | nat | 100,000 | 100,000 | 8,640 | 0.00949 | 0 | 0.69 / 0.70 / 0.69 / 0.70 | 51.4 (n=512) | 50.4 / 51.0 | nat_div | 50.1 [49.7, 50.6] | 50.0 [48.9, 51.0] | 50.1 [49.6, 50.6] | 23 |
 | `q38_nat_k10000_n8640_s0` | nat | 10,000 | 9,971 | 8,640 | 0.03 | 0 | 0.69 / 0.70 / 0.70 / 0.70 | 50.0 (n=512) | 50.2 / 50.5 | nat_div | 50.4 [50.0, 50.9] | 51.0 [49.9, 52.0] | 50.5 [50.0, 51.1] | 23 |

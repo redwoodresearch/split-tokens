@@ -1,0 +1,15 @@
+{
+ "as_of": "2026-11-19 17:57 PST",
+ "total_usd": 17.45,
+ "by_resource": {
+  "H200": 17.17,
+  "Memory": 0.09,
+  "Network Egress": 0.0,
+  "CPU": 0.19
+ },
+ "h200_hours": 3.78,
+ "run_gpu_hours": 2.98,
+ "n_runs": 7,
+ "cap_usd": 30,
+ "text": "Follow-up (amendment 6): **$17.45 of Modal billed as of 2026-11-19 17:57 PST** (cap: $30; estimate before launch: $16), of which H200 $17.17 = 3.8 GPU-hours: 3.0 GPU-hours inside the 7 training-and-scoring runs (about 26 minutes each), the rest is scoring the untrained model on the six test sets, the damage check on two adapters and model loading. The app is stopped."
+}

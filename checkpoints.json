@@ -14003,5 +14003,159 @@
   "created": "2026-11-19T14:29:06-0800",
   "kill": "2026-11-30",
   "owner": "e15 agent"
+ },
+ {
+  "name": "q38_canon_k100000_n8640_s0",
+  "adapter_path": "modal-volume://split-tokens_individual_e14-icft_kill-2026-11-30/runs/q38_canon_k100000_n8640_s0/adapter.pt",
+  "format": "torch file: init_seed, idx (trainable indices into the flat rank-1 LoRA vector of validation/modal_e14.py), values",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e14_icft/train_Qwen3.8-27B_canon.json.gz",
+  "description": "E14 ICFT: 100000 randomly chosen parameters of a rank-1 attention LoRA, arm canon, 8640 training examples, 540 steps, seed 0 (self-hosted on Modal, not a Tinker checkpoint)",
+  "results_path": "results/e14_icft/eval/q38_canon_k100000_n8640_s0/",
+  "train_log": "results/e14_icft/runs/q38_canon_k100000_n8640_s0.json.gz",
+  "experiment": "e14_icft",
+  "hparams": {
+   "k": 100000,
+   "n": 8640,
+   "lr": 0.009486832980505138,
+   "steps": 540,
+   "batch": 16,
+   "clip": 1.0,
+   "seed": 0
+  },
+  "created": "2026-11-19T18:00:46-0800",
+  "owner": "e14 agent"
+ },
+ {
+  "name": "q38_canon_k10000_n8640_s0",
+  "adapter_path": "modal-volume://split-tokens_individual_e14-icft_kill-2026-11-30/runs/q38_canon_k10000_n8640_s0/adapter.pt",
+  "format": "torch file: init_seed, idx (trainable indices into the flat rank-1 LoRA vector of validation/modal_e14.py), values",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e14_icft/train_Qwen3.8-27B_canon.json.gz",
+  "description": "E14 ICFT: 10000 randomly chosen parameters of a rank-1 attention LoRA, arm canon, 8640 training examples, 540 steps, seed 0 (self-hosted on Modal, not a Tinker checkpoint)",
+  "results_path": "results/e14_icft/eval/q38_canon_k10000_n8640_s0/",
+  "train_log": "results/e14_icft/runs/q38_canon_k10000_n8640_s0.json.gz",
+  "experiment": "e14_icft",
+  "hparams": {
+   "k": 10000,
+   "n": 8640,
+   "lr": 0.03,
+   "steps": 540,
+   "batch": 16,
+   "clip": 1.0,
+   "seed": 0
+  },
+  "created": "2026-11-19T18:00:46-0800",
+  "owner": "e14 agent"
+ },
+ {
+  "name": "q38_canon_k1000_n8640_s0",
+  "adapter_path": "modal-volume://split-tokens_individual_e14-icft_kill-2026-11-30/runs/q38_canon_k1000_n8640_s0/adapter.pt",
+  "format": "torch file: init_seed, idx (trainable indices into the flat rank-1 LoRA vector of validation/modal_e14.py), values",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e14_icft/train_Qwen3.8-27B_canon.json.gz",
+  "description": "E14 ICFT: 1000 randomly chosen parameters of a rank-1 attention LoRA, arm canon, 8640 training examples, 540 steps, seed 0 (self-hosted on Modal, not a Tinker checkpoint)",
+  "results_path": "results/e14_icft/eval/q38_canon_k1000_n8640_s0/",
+  "train_log": "results/e14_icft/runs/q38_canon_k1000_n8640_s0.json.gz",
+  "experiment": "e14_icft",
+  "hparams": {
+   "k": 1000,
+   "n": 8640,
+   "lr": 0.09486832980505139,
+   "steps": 540,
+   "batch": 16,
+   "clip": 1.0,
+   "seed": 0
+  },
+  "created": "2026-11-19T18:00:46-0800",
+  "owner": "e14 agent"
+ },
+ {
+  "name": "q38_canon_kfull_n8640_s0_lr0.0003",
+  "adapter_path": "modal-volume://split-tokens_individual_e14-icft_kill-2026-11-30/runs/q38_canon_kfull_n8640_s0_lr0.0003/adapter.pt",
+  "format": "torch file: init_seed, idx (trainable indices into the flat rank-1 LoRA vector of validation/modal_e14.py), values",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e14_icft/train_Qwen3.8-27B_canon.json.gz",
+  "description": "E14 ICFT: 2424832 randomly chosen parameters of a rank-1 attention LoRA, arm canon, 8640 training examples, 540 steps, seed 0 (self-hosted on Modal, not a Tinker checkpoint)",
+  "results_path": "results/e14_icft/eval/q38_canon_kfull_n8640_s0_lr0.0003/",
+  "train_log": "results/e14_icft/runs/q38_canon_kfull_n8640_s0_lr0.0003.json.gz",
+  "experiment": "e14_icft",
+  "hparams": {
+   "k": "full",
+   "n": 8640,
+   "lr": 0.0003,
+   "steps": 540,
+   "batch": 16,
+   "clip": 1.0,
+   "seed": 0
+  },
+  "created": "2026-11-19T18:00:46-0800",
+  "owner": "e14 agent"
+ },
+ {
+  "name": "q38_canon_kfull_n8640_s0_lr0.001",
+  "adapter_path": "modal-volume://split-tokens_individual_e14-icft_kill-2026-11-30/runs/q38_canon_kfull_n8640_s0_lr0.001/adapter.pt",
+  "format": "torch file: init_seed, idx (trainable indices into the flat rank-1 LoRA vector of validation/modal_e14.py), values",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e14_icft/train_Qwen3.8-27B_canon.json.gz",
+  "description": "E14 ICFT: 2424832 randomly chosen parameters of a rank-1 attention LoRA, arm canon, 8640 training examples, 540 steps, seed 0 (self-hosted on Modal, not a Tinker checkpoint)",
+  "results_path": "results/e14_icft/eval/q38_canon_kfull_n8640_s0_lr0.001/",
+  "train_log": "results/e14_icft/runs/q38_canon_kfull_n8640_s0_lr0.001.json.gz",
+  "experiment": "e14_icft",
+  "hparams": {
+   "k": "full",
+   "n": 8640,
+   "lr": 0.001,
+   "steps": 540,
+   "batch": 16,
+   "clip": 1.0,
+   "seed": 0
+  },
+  "created": "2026-11-19T18:00:46-0800",
+  "owner": "e14 agent"
+ },
+ {
+  "name": "q38_canonshuf_k1000_n8640_s0",
+  "adapter_path": "modal-volume://split-tokens_individual_e14-icft_kill-2026-11-30/runs/q38_canonshuf_k1000_n8640_s0/adapter.pt",
+  "format": "torch file: init_seed, idx (trainable indices into the flat rank-1 LoRA vector of validation/modal_e14.py), values",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e14_icft/train_Qwen3.8-27B_canonshuf0.json.gz",
+  "description": "E14 ICFT: 1000 randomly chosen parameters of a rank-1 attention LoRA, arm canonshuf, 8640 training examples, 540 steps, seed 0 (self-hosted on Modal, not a Tinker checkpoint)",
+  "results_path": "results/e14_icft/eval/q38_canonshuf_k1000_n8640_s0/",
+  "train_log": "results/e14_icft/runs/q38_canonshuf_k1000_n8640_s0.json.gz",
+  "experiment": "e14_icft",
+  "hparams": {
+   "k": 1000,
+   "n": 8640,
+   "lr": 0.09486832980505139,
+   "steps": 540,
+   "batch": 16,
+   "clip": 1.0,
+   "seed": 0
+  },
+  "created": "2026-11-19T18:00:46-0800",
+  "owner": "e14 agent"
+ },
+ {
+  "name": "q38_canonshuf_kfull_n8640_s0_lr0.0003",
+  "adapter_path": "modal-volume://split-tokens_individual_e14-icft_kill-2026-11-30/runs/q38_canonshuf_kfull_n8640_s0_lr0.0003/adapter.pt",
+  "format": "torch file: init_seed, idx (trainable indices into the flat rank-1 LoRA vector of validation/modal_e14.py), values",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e14_icft/train_Qwen3.8-27B_canonshuf0.json.gz",
+  "description": "E14 ICFT: 2424832 randomly chosen parameters of a rank-1 attention LoRA, arm canonshuf, 8640 training examples, 540 steps, seed 0 (self-hosted on Modal, not a Tinker checkpoint)",
+  "results_path": "results/e14_icft/eval/q38_canonshuf_kfull_n8640_s0_lr0.0003/",
+  "train_log": "results/e14_icft/runs/q38_canonshuf_kfull_n8640_s0_lr0.0003.json.gz",
+  "experiment": "e14_icft",
+  "hparams": {
+   "k": "full",
+   "n": 8640,
+   "lr": 0.0003,
+   "steps": 540,
+   "batch": 16,
+   "clip": 1.0,
+   "seed": 0
+  },
+  "created": "2026-11-19T18:00:46-0800",
+  "owner": "e14 agent"
  }
 ]

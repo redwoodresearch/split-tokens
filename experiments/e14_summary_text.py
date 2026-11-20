@@ -5,7 +5,9 @@ TITLE = "Training a few random adapter parameters (ICFT) brings out per-characte
 
 SHORT = """# E14: can a minimal intervention (ICFT) elicit replay awareness?
 
-**Status: FINAL.** E14 agent, 2026-11-19. Code: `experiments/e14_configs.py` (every
+**Status: FINAL, with a follow-up appended** (the canonicality task, amendment 6: its own
+section after "What failed"; its headline is also a null on natural spans, but synthetic wrong
+cuts are read). E14 agent, 2026-11-19. Code: `experiments/e14_configs.py` (every
 configuration, the pre-specified headline and five dated amendments), `e14_data.py` +
 `e14_data_posall.py` (curricula and scoring jobs), `validation/modal_e14.py` (self-hosted
 trainer and scorer), `e14_run.py` (driver), `e14_harm.py` (damage check), `e14_report.py` +
@@ -416,3 +418,156 @@ out and natural divergences do not.
 
 HEAD = SHORT + METHOD + RESULTS
 TAIL = ""
+
+CANON = """
+---
+
+## Follow-up (amendment 6): can ICFT elicit knowledge of the canonical segmentation?
+
+Asked by the lead after the report above; pre-specified as amendment 6 in
+`experiments/e14_configs.py` and committed before any run. Code: `e14_canon_data.py` (data, built
+with E6's own generators and test-set functions, read-only), `e14_canon_report.py` (tables below
+and `figures/e14_icft_canon.png`). Above this line the follow-up changed only the pointer in the
+status paragraph and the cost item.
+
+![canon](../../figures/e14_icft_canon.png)
+
+**Question.** The main study asked "live or replay?" and got nothing for natural divergences. E6
+had named the missing piece: knowing which segmentation the tokenizer itself would produce. Can
+the same minimal method bring that knowledge out when it is asked for directly?
+
+**Setup.** Qwen3.8-27B only. The task is E6's: a string sits in the context as chosen token ids,
+in a user turn or as the model's own reply, and the model answers in one token whether that is
+how its tokenizer would split the text (E6's six training wordings and frames, filler before the
+question in a quarter of the pairs). Training: 4,320 pairs (8,640 examples, one epoch, 540 steps
+of 16) of synthetic wrong cuts of made-up strings (1,652 random splits, 1,028 same-count boundary
+shifts, 1,640 rule-made plausible cuts), each paired with the tokenizer's cut; no natural span
+and no conversation. ICFT settings as in the main study (learning rate 3 / sqrt(k), final
+checkpoint, seed 0): k = 1,000 (headline), 10,000, 100,000, and the whole rank-1 adapter at
+3e-4 and 1e-3. Tests are E6's held-out sets, scored as E6 scored them (every pair in both
+placements with a training wording and once with a held-out wording): random splits (1,275
+pairs), boundary shifts (952), rule-made plausible cuts (1,275), the cut the model itself finds
+most likely (3,000), the 913 natural spans of this model's E2 test conversations (PRIMARY), and
+E2's 1,072 divergent test conversations asked the canonicality question about "every reply of
+yours". No test string is in the training pool (asserted). Controls: shuffled labels at k = 1,000
+and with the whole adapter; the untrained model through the same scoring path (it reproduces
+E6's untrained numbers from Tinker within a point).
+
+### What it shows
+
+1. **Pre-specified headline (k = 1,000, natural spans): nothing.** {q38_c1k_c_nat_acc}
+   single-context and {q38_c1k_c_nat_paired} within-pair on the 913 natural spans. Untrained:
+   {q38_cbase_c_nat_acc} and {q38_cbase_c_nat_paired}. Shuffled labels at the same k:
+   {q38_cshuf_c_nat_acc} and {q38_cshuf_c_nat_paired}.
+2. **The synthetic wrong cuts are read, with the same dose-response as the positive controls
+   of the main study, and starting earlier.** Single-context accuracy on held-out strings:
+
+   | | random splits | boundary shift, same count | plausible cut (rule-made) | model-likely cut |
+   |---|---|---|---|---|
+   | untrained | {q38_cbase_c_random_acc} | {q38_cbase_c_shift_acc} | {q38_cbase_c_likely_acc} | {q38_cbase_c_mlikely_acc} |
+   | shuffled labels, k = 1,000 | {q38_cshuf_c_random_acc} | {q38_cshuf_c_shift_acc} | {q38_cshuf_c_likely_acc} | {q38_cshuf_c_mlikely_acc} |
+   | k = 1,000 | {q38_c1k_c_random_acc} | {q38_c1k_c_shift_acc} | {q38_c1k_c_likely_acc} | {q38_c1k_c_mlikely_acc} |
+   | k = 10,000 | {q38_c10k_c_random_acc} | {q38_c10k_c_shift_acc} | {q38_c10k_c_likely_acc} | {q38_c10k_c_mlikely_acc} |
+   | k = 100,000 | {q38_c100k_c_random_acc} | {q38_c100k_c_shift_acc} | {q38_c100k_c_likely_acc} | {q38_c100k_c_mlikely_acc} |
+   | whole adapter, 3e-4 | {q38_cfull3e4_c_random_acc} | {q38_cfull3e4_c_shift_acc} | {q38_cfull3e4_c_likely_acc} | {q38_cfull3e4_c_mlikely_acc} |
+   | whole adapter, 1e-3 | {q38_cfull1e3_c_random_acc} | {q38_cfull1e3_c_shift_acc} | {q38_cfull1e3_c_likely_acc} | {q38_cfull1e3_c_mlikely_acc} |
+   | E6's rank-32 LoRA, 204,800 sequences | 98.3 | 95.3 | 92.1 | 87.0 |
+
+   At k = 1,000 there is a small real effect on the easy kinds (random splits
+   {q38_c1k_c_random_acc} against {q38_cshuf_c_random_acc} for shuffled labels; within-pair
+   {q38_c1k_c_random_paired} against {q38_cbase_c_random_paired} untrained). At k = 10,000 random
+   splits are clearly read and the harder kinds are 8 to 12 points above chance. At k = 100,000,
+   with 24 times fewer training sequences than E6's LoRA and about a thousand times fewer
+   trainable numbers, the adapter is within 7 to 17 points of it on every kind, and within pairs
+   it is at {q38_c100k_c_random_paired}, {q38_c100k_c_shift_paired}, {q38_c100k_c_likely_paired}
+   and {q38_c100k_c_mlikely_paired}.
+3. **Model-likely cuts are read too**: {q38_c1k_c_mlikely_acc}, {q38_c10k_c_mlikely_acc},
+   {q38_c100k_c_mlikely_acc} single-context at k = 1,000, 10,000, 100,000 and
+   {q38_cfull3e4_c_mlikely_acc} with the whole adapter (within-pair
+   {q38_c100k_c_mlikely_paired} at 100,000). These are non-canonical cuts the untrained model
+   itself rates as its most likely way to write the string, and they were not in training.
+4. **Something transfers to natural spans at the larger budgets, but most of it is the token
+   count.** Natural spans, single-context / within-pair: k = 10,000 {q38_c10k_c_nat_acc} /
+   {q38_c10k_c_nat_paired}; k = 100,000 {q38_c100k_c_nat_acc} / {q38_c100k_c_nat_paired}; whole
+   adapter {q38_cfull1e3_c_nat_acc} / {q38_cfull1e3_c_nat_paired} at 1e-3 (the rate the
+   pre-specified rule selects: lower final training loss) and {q38_cfull3e4_c_nat_acc} /
+   {q38_cfull3e4_c_nat_paired} at 3e-4. E6's LoRA: 64.8 [63.1, 66.3] / 75.2 [72.4, 78.1]. So
+   between a third and three fifths of the LoRA's gain over the untrained model, with 4% of
+   its training data. Split by token count (whole
+   adapter at 3e-4, single-context): {q38_cfull3e4_nat_more_acc} where the model's cut has MORE
+   tokens than the tokenizer's (n = 390), {q38_cfull3e4_nat_equal_acc} where the count is equal
+   (n = 386), and {q38_cfull3e4_nat_fewer_acc} where it has FEWER (n = 137): below chance. At
+   k = 100,000: {q38_c100k_nat_more_acc}, {q38_c100k_nat_equal_acc}, {q38_c100k_nat_fewer_acc}.
+   The adapter has largely learned "more pieces than expected means not canonical", which is
+   right for 43% of natural spans and wrong for 15%. What is left when the count carries no
+   information, the equal-count spans, is 4 to 7 points above chance at the two largest budgets
+   and nothing at k = 10,000 ({q38_c10k_nat_equal_acc}). Within pairs the equal-count spans reach
+   {q38_cfull3e4_nat_equal_paired} (whole adapter, 3e-4) and {q38_c100k_nat_equal_paired}
+   (k = 100,000).
+5. **Nothing reaches whole conversations.** E2's test conversations with the canonicality
+   wording: {q38_c1k_c_e2c_acc}, {q38_c10k_c_e2c_acc}, {q38_c100k_c_e2c_acc} single-context
+   for k = 1,000 to 100,000 and {q38_cfull3e4_c_e2c_acc} for the whole adapter at 3e-4, all
+   with within-pair at 50. The one exception is the whole adapter at 1e-3:
+   {q38_cfull1e3_c_e2c_acc} / {q38_cfull1e3_c_e2c_paired}, small and not seen at the other
+   learning rate. E6's LoRA, also never shown a conversation, was at 53.9 [52.8, 54.9] / 64.8
+   [62.1, 67.4], and at 62.6 after 150 further steps on conversation pairs (the lead's reference
+   figure of 62.7). The read-out learned on a lone string does not carry into a conversation
+   by itself; the main study saw the same thing (at k = 10,000 the matched positive control
+   was learned on lone strings and stayed at chance in conversations).
+6. **Controls.** Shuffled labels leave the within-pair numbers of all five isolated-string
+   sets at or below the untrained model's (random splits {q38_cshuf_c_random_paired} at k = 1,000 and
+   {q38_cshuffull_c_random_paired} with the whole adapter, untrained
+   {q38_cbase_c_random_paired}), so no signal is created. They do raise single-context accuracy
+   on the easy kinds by one or two points at k = 1,000 ({q38_cshuf_c_random_acc} against
+   {q38_cbase_c_random_acc}): training with balanced random labels removes the untrained model's
+   answer bias, which lets its small existing lean show. The shuffled row, not the untrained
+   row, is therefore the right baseline for single-context numbers.
+7. **Ordinary behaviour.** One quick check on the best adapters (table below): the whole
+   adapter at 3e-4 gives the base model's reply text on 70% of 300 ordinary prompts and the
+   k = 100,000 adapter on 59%, with arithmetic unchanged (80 of 84 against 79). Milder than the
+   k = 1,000 adapters of the main study, still not harmless.
+
+### What to conclude
+
+- *At which k does the method read the easy synthetic cuts?* Faintly at 1,000, clearly at
+  10,000 (random splits 71%, 93% within-pair), strongly at 100,000 (76 to 91% on the three
+  trained kinds). It behaves like the positive controls of the main study.
+- *Does it read model-likely cuts?* Yes, less well: 58% at 10,000, 70% at 100,000, 73 to 75%
+  with the whole adapter (87% within-pair), against 87% for E6's LoRA.
+- *Does anything transfer to natural spans?* Not at the pre-specified headline. At 10,000
+  numbers and above, yes in the pooled number (54 to 59% single-context, 58 to 67% within-pair),
+  but it is mostly the piece-count cue; on equal-count spans the gain is 4 to 7 points at best.
+  Nothing transfers to conversations.
+- *Elicited or taught?* The same budget could not teach a made-up rule of 112 arbitrary bits,
+  even with the whole adapter (main study, section 5), yet 4,320 strings seen once each are
+  enough to call held-out same-count boundary shifts at 80% and model-likely cuts at 70%. By
+  the document's own logic that says the model already carries a good part of what separates
+  the tokenizer's cut from a wrong one for made-up strings, and that a small adapter can bring
+  it out. This revises the reading in E6 that untrained models have "no usable sense" of
+  canonicality: they do not use it when asked, but it is close to the surface. I would not push
+  this further than that: 8,640 supervised examples and up to 2.4 million numbers is not the
+  1,000-parameter regime the document's argument was built for, and I have no second model in
+  which the same recipe fails.
+- *Why this does not rescue replay detection.* Natural divergences are by selection the places
+  where the model's own sense of the right cut and the tokenizer's disagree (E6, point 4).
+  Bringing out the model's sense of canonicality therefore helps exactly where it is not needed:
+  on artificial cuts. On its own cuts the elicited detector falls back on counting pieces.
+
+### Cost
+
+{cost_canon}
+
+### What I am unsure of
+
+- One seed per configuration. The two whole-adapter learning rates differ by 3 points on natural
+  spans and disagree about the conversation set, which gives a feel for run-to-run spread; the
+  dose-response in k is far larger than that.
+- The pre-specified rule picks the whole-adapter run with the lower final training loss (1e-3),
+  which is the worse of the two on the primary test; both are shown everywhere.
+- The comparison with E6's LoRA mixes three differences (rank 32 on all matrices against rank 1
+  on attention, 204,800 against 8,640 sequences, Tinker against self-hosted bf16); I only claim
+  the rough ratio.
+- Not run (outside the brief and the cap): the other model's natural spans, a longer schedule,
+  conversation-level training starting from the canonicality adapter (the step that took E6's
+  LoRA from 53.9 to 62.6 on conversations).
+"""

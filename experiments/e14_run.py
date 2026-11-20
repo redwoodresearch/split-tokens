@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES, DATA = ROOT / "results" / "e14_icft", ROOT / "data" / "e14_icft"
 APP = "split-tokens_individual_e14-icft_kill-2026-11-30"
 # per-record metadata kept in the eval files; everything else is in data/e14_icft/evalmeta_*
-KEEP_META = ("token_count_diff", "div_seen_family", "div_held_out_family", "n_divergent_tokens", "dist_last_div_to_end", "n_tokens", "key_pos", "key_neg", "neg_is_canonical", "mode", "n", "token_count_diff_char")  # fmt: skip
+KEEP_META = ("token_count_diff", "div_seen_family", "div_held_out_family", "n_divergent_tokens", "dist_last_div_to_end", "n_tokens", "key_pos", "key_neg", "neg_is_canonical", "mode", "n", "token_count_diff_char", "placement", "type")  # fmt: skip
 
 
 def say(msg: str) -> None:

@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 from e2_report import metrics
 from e14_configs import KS, MODELS, NS, cfg
-from e14_summary_text import HEAD, TAIL, TITLE
+from e14_summary_text import CANON, HEAD, TAIL, TITLE
 
 ROOT = Path(__file__).resolve().parents[1]
 RES, FIG = ROOT / "results" / "e14_icft", ROOT / "figures"
@@ -28,7 +28,7 @@ REFS = {
     "q38": [("natural pairs only", 50.0, 51.0, 17408, 272), ("auxiliary quote target, read out with the quote question", 54.5, 61.2, 15360, 240), ("canonicality pretraining on synthetic wrong cuts, then mixed training", 62.6, 68.3, 243200, 550)],
     "q36": [("natural pairs only", 50.1, 50.6, 18304, 286), ("auxiliary quote target + distance curriculum", 59.1, 69.8, 40960, 640), ("canonicality pretraining on synthetic wrong cuts, then mixed training", 71.5, 79.8, 435200, 900)],
 }  # fmt: skip
-TEST = {"nat": "nat_div", "shuf": "nat_div", "natfull": "nat_div", "loudnat": "nat_div", "pos": "spanchar", "posall": "syn_char_all", "neg": "negkey_seen"}  # fmt: skip
+TEST = {"nat": "nat_div", "shuf": "nat_div", "natfull": "nat_div", "loudnat": "nat_div", "canon": "c_nat", "canonshuf": "c_nat", "pos": "spanchar", "posall": "syn_char_all", "neg": "negkey_seen"}  # fmt: skip
 ARMS = ("nat", "posall", "pos", "shuf", "neg")
 
 
@@ -339,7 +339,15 @@ class Blank(dict):
 
 
 def main() -> None:
-    parts = [HEAD.format_map(Blank(fields()))]
+    import e14_canon_report as canon
+
+    fl = fields()
+    fl.update(canon.fields("q38"))
+    parts = [HEAD.format_map(Blank(fl))]
+    if sec := canon.section("q38"):
+        parts.append(CANON.format_map(Blank(fl)))
+        parts.append(sec)
+        canon.figure("q38")
     for mk in MODELS:
         if not n_lora(mk):
             continue
