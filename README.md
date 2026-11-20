@@ -414,6 +414,42 @@ Qwen3.8-27B.
   25-27%), a second selection seed collapsed to chance, Qwen3.6 was not run, and the two extra
   seeds of the primary natural configuration were not run.
 
+### 13. Same two methods on the canonicality question (follow-up sections of the two summaries)
+
+![icft canonicality](figures/e14_icft_canon.png)
+
+Instead of "live or replay?", ask E6's question: is this string, held as specific token ids,
+segmented as the tokenizer would? Trained on synthetic wrong cuts of isolated strings only,
+Qwen3.8-27B, one seed, pre-specified with natural spans as the primary test.
+
+| Reader | Random splits | Same-count shifts | Model-likely cuts | Natural spans | Natural conversations |
+|---|---|---|---|---|---|
+| Untrained | 51 | 51 | 50 | 50.3 | 50 |
+| Constrained fine-tuning, 1,000 numbers (headline) | 56.6 | 53.7 | 51.7 | 50.7 [50.2, 51.3] | 50.1 |
+| Constrained fine-tuning, 100,000 numbers | 91.1 | 79.9 | 69.9 | 55.4 | 50.4 |
+| Sparse rewiring, 33 neurons | 89.0 | 82.2 | 74.5 | 57.4 [55.9, 59.0] | 50.1 |
+| Sparse rewiring, 231 neurons (headline) | 92.5 | 87.0 | 79.7 | 58.4 [56.7, 60.0] | 51.2 |
+| Sparse rewiring, all neurons | 95.0 | 89.4 | 82.2 | 59.8 | 50.9 |
+| Model-free regression on token ids and boundary characters | 90.5 | 85.8 | 75.5 | 57.7 | n/a |
+| Rank-32 LoRA, 204,800 sequences | 98.3 | 95.3 | 87.0 | 64.8 | 53.9 |
+
+- Both methods read synthetic wrong cuts with few parameters, including kinds never trained on
+  and kinds that a piece count cannot solve; shuffled labels stay at chance. The same budgets
+  could not teach an arbitrary rule. So Qwen3.8 carries a usable sense of which pieces look
+  out of place, and "no sense of canonicality" (section 4) was too strong.
+- It is a sense of piece shapes, not knowledge of merges: the rewired models match a
+  regression that uses no language model, in level and in pattern by token count, and do not
+  show the jump that merge-table facts give (71% on natural spans).
+- Natural spans move a few points (57-60% with rewiring), mostly not at all at the smallest
+  budgets, and below chance where the model's cut has fewer tokens. Whole conversations do not
+  move. Natural divergences are by selection the cases where the model's own sense disagrees
+  with the tokenizer.
+- Rewiring all neurons (11.5M numbers, 32,768 sequences) matches the rank-32 LoRA (241M) at a
+  similar data budget; the LoRA's remaining lead comes with four times more data.
+- Caveats: one seed (an earlier second sparse seed collapsed); the "piece shapes" reading is an
+  inference, not a direct test; damage was not measured for the rewired canonicality models.
+  Modal cost about $43.
+
 Both methods agree with sections 3-4: for natural divergences the missing piece is knowledge of
 the tokenizer's merge decisions, which has to be taught; it is not waiting to be elicited.
 Modal cost for this round: about $316.
