@@ -1,0 +1,23 @@
+{
+ "app": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+ "read_at": "2026-11-19T17:23:56-0800",
+ "usd_by_resource": {
+  "CPU": 2.1517,
+  "H200": 174.2804,
+  "Memory": 0.7281,
+  "Network Egress": 0.0375
+ },
+ "usd_total": 177.2,
+ "usd_by_hour_utc": {
+  "2026-11-19T18:00:00": 0.29,
+  "2026-11-19T19:00:00": 27.2,
+  "2026-11-19T20:00:00": 72.66,
+  "2026-11-19T21:00:00": 68.57,
+  "2026-11-19T22:00:00": 8.48
+ },
+ "usd_h200": 174.28,
+ "h200_gpu_hours_at_4.54": 38.39,
+ "pending_h200_hours_estimate": 0.0,
+ "calls": 102,
+ "call_hours_reported": 33.5
+}

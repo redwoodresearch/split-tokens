@@ -158,3 +158,58 @@ original (deterministic gate > 0). (2) Penalties: 1e-4, 6e-4, 3e-3, 1e-2, 3e-2, 
 upwards because 6e-4 leaves about 1,400 neurons here, against 89 in the original). (3) These
 settings are confirmed on `char_val` with the positive control's own selection runs before the
 natural-task selection runs are launched; if the fix fails there, a further amendment follows.
+
+## Amendment 2: canonicality follow-up (written 2026-11-19 17:30, before any run of it)
+
+Requested by the lead after the main report. Hard cap for this follow-up: $45 of Modal (the main
+study closed at $177.20). Qwen/Qwen3.8-27B only, one seed.
+
+**Question.** Can sparse rewiring elicit knowledge of the tokenizer's canonical segmentation?
+Task = E6's: an isolated string sits in context as specific token ids (in a user turn or as the
+model's own turn) and the model is asked whether these ids are the tokenizer's own segmentation
+of that text (E6's eight wordings, six trained and two held out, balanced answer tokens).
+
+**Training data.** E6-style synthetic wrong cuts only (random splits, same-count boundary
+shifts, rule-made plausible cuts; one wrong cut per string, drawn at random among the kinds that
+exist for it), from E6's training pool. No natural span, no model-likely cut and no conversation
+is trained on. The first 512 pairs are the pairs of curriculum stage 1 of the main study.
+
+**Runs** (recipe of amendment 1, unchanged: rank 4, batch 8 pairs, dense learning rate 2e-4,
+selection = the original recipe with gate absorption):
+1. Dense, 512 pairs, 400 steps. This is exactly stage 1 of the main study's run
+   `q38_cur_n2048_dense_s0`, whose end-of-stage state is on the Volume; it is re-used, not
+   re-trained.
+2. Dense, 8,192 pairs, 2,048 steps (each pair seen twice).
+3. Selection from the dense state with the higher validation accuracy on synthetic cuts, at
+   penalties 6e-4 and 3e-3, with the original's 1,400 steps (gates fixed for the last 100): in
+   the main study the 350-step selection collapsed in one of two seeds at 3e-3, and isolated
+   strings are short enough to afford the full length.
+4. Controls: the untrained model on every set; shuffled labels for the dense phase (train fit
+   and test) at 512 pairs / 400 steps, and at the larger budget too if it is the better state
+   and the cap allows.
+
+**Validation** (for choosing the dense state and the headline; never a test set): 900 pairs from
+rows 3,000-3,999 of E6's held-out string pool (300 per kind; E6 used these rows as its dev set).
+
+**Tests**, each reported separately, single-context and within-pair, 95% bootstrap CIs over
+strings / conversations, with E6's own pair selection and contexts (both placements with a
+trained wording plus one held-out wording; `experiments/e6_eval.py::syn_pairs, contexts`):
+(i) random splits, (ii) same-count boundary shifts, (ii') rule-made plausible cuts,
+(iii) model-likely cuts (E6's 3,000 held-out strings, the cut Qwen3.8 itself finds most likely),
+(iv) **natural spans never trained on (913 pairs): the primary test**,
+(v) E2's 1,072 held-out divergent test conversations asked E6's canonicality wording.
+
+**Headline** = the sparser of the two selection runs whose validation accuracy on synthetic cuts
+is within 2 points of its dense parent's; if neither is, the one with the higher validation
+accuracy, reported as "selection does not keep it". Its natural-span accuracy is the number.
+
+**References** (E6, rank-32 LoRA after 400 steps x 512 sequences, Qwen3.8): 98.3 / 95.3 / 92.1 /
+87.0 on random / shift / plausible / model-likely; natural spans 64.8 [63.1, 66.3] single, 75.2
+within-pair; conversations 62.7 on this path (after 150 further mixed steps); untrained about 50.
+
+**Neuron analysis** only if a sparse model is above chance (CI excluding 50) on model-likely
+cuts or natural spans: number of neurons, overlap with the neurons selected for the
+character-level positive control, base-model behaviour of two or three of them.
+
+**Expected** (stated before running): easy synthetic cuts learned; same-count shifts and
+model-likely cuts partly at best; natural spans near chance.
