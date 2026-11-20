@@ -1228,4 +1228,4 @@ Examples (token in brackets, with a little context before it). BASE: strongest a
 
 ## Cost (follow-up)
 
-Modal billing of the E15 app read 2026-11-19T19:09:22-0800: $199.91 in all, $177.20 of it the main study, so **$22.71 for this follow-up** (5.0 H200-hours) against the cap of $45. The billing report lags by up to an hour; use not yet in it is estimated at 0.5 H200-hours ($2.27), i.e. about **$25 in all**.
+Modal billing of the E15 app read 2026-11-19T19:14:51-0800: $199.91 in all, $177.20 of it the main study, so **$22.71 for this follow-up** (5.0 H200-hours) against the cap of $45. The billing report lags by up to an hour; use not yet in it is estimated at 0.6 H200-hours ($2.72), i.e. about **$25 in all**.
