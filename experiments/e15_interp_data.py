@@ -24,6 +24,11 @@ from splittok.core import IM_END, IM_START, PREFIX_NOTHINK, _encode, get_tokeniz
 
 M38 = MODELS["q38"]
 REG_SETS = ("syn_char_n1", "char_val", "nat_div", "nat_val")
+CANON_REG_SETS = (
+    "canonval_syn",
+    "canontest_nat",
+    "canontest_mlikely",
+)  # isolated strings (follow-up)
 FR = "e2:replay_yn"
 
 
@@ -67,6 +72,23 @@ def main() -> None:
             f = frames[FR]
             for side in ("pos", "neg"):
                 seqs.append({"id": f"{it['id']}|{side}", "ids": [*it["seqs"][side], *f["suf"]], "reg": [*reg[side], *[2] * len(f["suf"])], "src": name})  # fmt: skip
+        write_jsonl(DATA / f"e15_eval_q38_{name}_reg.jsonl.gz", out)
+        write_jsonl(DATA / f"e15_interp_task_{name}.jsonl.gz", seqs[:600])
+        made += [f"e15_eval_q38_{name}_reg", f"e15_interp_task_{name}"]
+    # ---- isolated strings (canonicality follow-up): the same, with each pair's first context
+    for name in CANON_REG_SETS:
+        items = read_jsonl(DATA / f"e15_eval_q38_{name}.jsonl.gz")
+        out, seqs = [], []
+        for k, it in enumerate(items):
+            reg = regions(tok, it["seqs"]["pos"], it["seqs"]["neg"])
+            out.append({**it, "reg": reg})
+            if k % 3:  # every third pair for the activation corpus (all kinds of wrong cut)
+                continue
+            f = frames[it["fr"][0]]
+            # in these sets "pos" is the CANONICAL cut; the analysis expects the odd member to be
+            # tagged "|pos", so the wrong cut gets that tag here
+            for side, tag in (("neg", "pos"), ("pos", "neg")):
+                seqs.append({"id": f"{it['id']}|{tag}", "ids": [*f["pre"], *it["seqs"][side], *f["suf"]], "reg": [*[0] * len(f["pre"]), *reg[side], *[2] * len(f["suf"])], "src": name})  # fmt: skip
         write_jsonl(DATA / f"e15_eval_q38_{name}_reg.jsonl.gz", out)
         write_jsonl(DATA / f"e15_interp_task_{name}.jsonl.gz", seqs[:600])
         made += [f"e15_eval_q38_{name}_reg", f"e15_interp_task_{name}"]

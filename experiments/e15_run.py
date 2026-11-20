@@ -85,7 +85,10 @@ def make(recipe: str, n: int, l0: float, seed: int = 0, control: str = "", **ove
     return cfg
 
 
+DEV_CANONVAL = {"canonval_syn": {"file": "e15_eval_q38_canonval_syn", "n": 48, "nfr": 1}}
+CANON_EVALS = ["canonval_syn", "canontest_random", "canontest_shift", "canontest_likely", "canontest_mlikely", "canontest_nat", "nat_div_e2c"]  # fmt: skip
 TASK_EVAL = {  # task -> (dev sets during training, evaluation sets after it)
+    "canon": (DEV_CANONVAL, CANON_EVALS),  # canonicality follow-up (PREREG amendment 2)
     "cur": ({**DEV_NAT, **DEV_CANON}, ["nat_val", "nat_div", "canon_span"]),
     "plain": (DEV_NAT, ["nat_val", "nat_div"]),
     "hash": (DEV_NAT, ["nat_val", "nat_div"]),

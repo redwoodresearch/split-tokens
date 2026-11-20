@@ -78,6 +78,24 @@ def fetch(run: str, names: list[str] | None = None) -> dict[str, bytes]:
     return {p.name: p.read_bytes() for p in sorted(d.iterdir()) if p.is_file() and not big(p) and (names is None or p.name in names)}  # fmt: skip
 
 
+@app.function(image=image, volumes={"/out": out}, timeout=900)
+def unit_norms(run: str) -> list:
+    """[[layer, neuron, norm], ...] of a run's sparse change, largest first (no GPU): norm of the
+    neuron's coefficients on the shared read directions (gate and up together), or of its rows."""
+    import torch
+
+    out.reload()
+    delta = torch.load(Path("/out/runs") / run / "delta.pt", map_location="cpu", weights_only=False)
+    rows = []
+    for l, e in delta["layers"].items():
+        if "w_gate" in e:
+            n = (e["w_gate"].float().pow(2).sum(1) + e["w_up"].float().pow(2).sum(1)).sqrt()
+        else:
+            n = (e["b_gate"].float().pow(2).sum(1) + e["b_up"].float().pow(2).sum(1)).sqrt()
+        rows += [[int(l), int(i), float(v)] for i, v in zip(e["idx"].tolist(), n.tolist())]
+    return sorted(rows, key=lambda r: -r[2])
+
+
 @app.cls(
     image=image,
     gpu="H200",

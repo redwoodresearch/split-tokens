@@ -720,5 +720,124 @@
   "kind": "overlap",
   "done": true,
   "call_sec": 4.0
+ },
+ "q38_canon_n8192_dense_s0": {
+  "id": "fc-01M7V8XD3VV3KRHBJF59D330EY",
+  "at": "2026-11-19T17:25:09",
+  "kind": "train",
+  "done": true,
+  "call_sec": 3680.5
+ },
+ "q38_canon_n512_dense_s0_shuf": {
+  "id": "fc-01M7V8XD7J9JVM7VDPRQ745KSK",
+  "at": "2026-11-19T17:25:10",
+  "kind": "train",
+  "done": true,
+  "call_sec": 815.5
+ },
+ "score:base:canon": {
+  "id": "fc-01M7V8XDPSZBNZ3MYVSG6BP0M3",
+  "at": "2026-11-19T17:25:10",
+  "kind": "score",
+  "done": true,
+  "call_sec": 1046.3
+ },
+ "score:q38_cur_n2048_dense_s0@0:canon": {
+  "id": "fc-01M7V8XDTKDAB2W0WWZ41JVVFM",
+  "at": "2026-11-19T17:25:10",
+  "kind": "score",
+  "done": true,
+  "call_sec": 1175.6
+ },
+ "score:q38_cur_n2048_dense_s0@0:fit": {
+  "id": "fc-01M7V961TKWEFXYK7CZDH07FDF",
+  "at": "2026-11-19T17:29:53",
+  "kind": "score",
+  "done": true,
+  "call_sec": 122.8
+ },
+ "q38_canon_n8192_sel1400_l6e-4_s0": {
+  "id": "fc-01M7VBBMSNXASHE23HWWF0DB3H",
+  "at": "2026-11-19T18:07:53",
+  "kind": "train",
+  "done": true,
+  "call_sec": 2797.2
+ },
+ "q38_canon_n8192_sel1400_l3e-3_s0": {
+  "id": "fc-01M7VBBMXG4GT06T26SQ4APXG4",
+  "at": "2026-11-19T18:07:53",
+  "kind": "train",
+  "done": true,
+  "call_sec": 2775.1
+ },
+ "q38_canon_n8192_dense_s0_shuf": {
+  "id": "fc-01M7VBBXSRTBAB0HQ68BNN9XMC",
+  "at": "2026-11-19T18:08:02",
+  "kind": "train",
+  "done": true,
+  "call_sec": 2810.1
+ },
+ "interp:q38_canon_n8192_sel1400_l3e-3_s0:removal": {
+  "id": "fc-01M7VE7VNKETNSX5NCR9TRZWPH",
+  "at": "2026-11-19T18:58:14",
+  "kind": "interp",
+  "done": true,
+  "call_sec": 121.2
+ },
+ "interp:q38_canon_n8192_sel1400_l3e-3_s0:inspect_ordinary": {
+  "id": "fc-01M7VE7VST2M85FKQVXC29Q5MS",
+  "at": "2026-11-19T18:58:14",
+  "kind": "interp",
+  "done": true,
+  "call_sec": 64.6
+ },
+ "interp:q38_canon_n8192_sel1400_l3e-3_s0:inspect_task": {
+  "id": "fc-01M7VE7VYMPBMJTEAGZNV7RYS2",
+  "at": "2026-11-19T18:58:14",
+  "kind": "interp",
+  "done": true,
+  "call_sec": 18.4
+ },
+ "interp:q38_canon_n8192_sel1400_l3e-3_s0:ablate_tuned": {
+  "id": "fc-01M7VE7W2HWHB4HS78YB0AQ4NB",
+  "at": "2026-11-19T18:58:14",
+  "kind": "interp",
+  "done": true,
+  "call_sec": 89.3
+ },
+ "interp:q38_canon_n8192_sel1400_l3e-3_s0:ablate_base": {
+  "id": "fc-01M7VE7W68KV923QW6SY2G5YR8",
+  "at": "2026-11-19T18:58:14",
+  "kind": "interp",
+  "done": true,
+  "call_sec": 88.4
+ },
+ "interp:q38_canon_n8192_sel1400_l3e-3_s0:where_span": {
+  "id": "fc-01M7VE7WA1HMPH87CQQMBYJF93",
+  "at": "2026-11-19T18:58:14",
+  "kind": "interp",
+  "done": true,
+  "call_sec": 100.4
+ },
+ "interp:q38_canon_n8192_sel1400_l3e-3_s0:where_question": {
+  "id": "fc-01M7VE7WDZ5GATKJXHG2MCR0PD",
+  "at": "2026-11-19T18:58:14",
+  "kind": "interp",
+  "done": true,
+  "call_sec": 101.3
+ },
+ "interp:q38_canon_n8192_sel1400_l3e-3_s0:where_rest": {
+  "id": "fc-01M7VE7WJECS5PDMDTA8VGR07Y",
+  "at": "2026-11-19T18:58:14",
+  "kind": "interp",
+  "done": true,
+  "call_sec": 101.1
+ },
+ "interp:q38_canon_n8192_sel1400_l3e-3_s0:where_notq": {
+  "id": "fc-01M7VE7WPAR59A5TXN79FDA0T6",
+  "at": "2026-11-19T18:58:14",
+  "kind": "interp",
+  "done": true,
+  "call_sec": 101.9
  }
 }

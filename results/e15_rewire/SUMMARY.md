@@ -7,6 +7,12 @@ transformers on Modal H200s, token ids passed directly. Code: `experiments/e15_l
 Pre-registration and its dated amendment: `results/e15_rewire/PREREG.md`. Every number below is
 computed from `results/e15_rewire/runs/*/eval_*.jsonl.gz` (one record per pair and wording).
 
+**A follow-up is appended at the end of this file** (its own section, own pre-specification, own
+budget): the same method trained on E6's canonicality question ("are these token ids the
+tokenizer's own segmentation of this text?") instead of the live/replay question. There it does
+elicit something, including on natural spans it was never trained on
+(57.4 [55.9, 59.0]% with 33 neurons, untrained 50.3 [50.0, 50.7]%). Everything before that section is the main study and is unchanged by it.
+
 Words. **Neuron** = one hidden unit of an MLP (1,114,112 in this model). **Rewired** = the
 weights it reads its input through were changed; what it writes is never changed. **Native** ids
 are the tokens the model sampled, **strict replay** the tokenizer's re-encoding of the same text.
@@ -750,7 +756,7 @@ The qualifications:
 
 ## Cost
 
-Modal billing for the E15 app, read 2026-11-19T14:36:42-0800, covering use up to 22:00 UTC: **$168.72**, of which H200 $165.92 = **36.5 H200-hours** at $4.54 per hour (102 calls; the calls themselves report 33.5 hours, the rest is model loading and idle time before scale-down). Not yet in the billing report: the last half hour of use (three 1,400-step runs finishing, the analysis of the 33-neuron run), estimated at 2.5 H200-hours. **Estimated total: about 39 H200-hours, $180**, against the self-imposed cap of 40 hours; `uv run experiments/e15_cost.py` re-reads the final figure. About 6 of these hours went into finding the two-phase recipe (runs `tune*`, the original-recipe runs, containers lost to stale code), and about 2 into float32 re-scoring and the probe and reference-LoRA checks. Tinker was not used; the laptop ran no model.
+Main study only (final bill; the follow-up at the end of this file is billed separately). Modal billing for the E15 app, read 2026-11-19T17:23:56-0800, covering use up to 23:00 UTC: **$177.20**, of which H200 $174.28 = **38.4 H200-hours** at $4.54 per hour (102 calls; the calls themselves report 33.5 hours, the rest is model loading and idle time before scale-down). About 6 of these hours went into finding the two-phase recipe (runs `tune*`, the original-recipe runs, containers lost to stale code), and about 2 into float32 re-scoring and the probe and reference-LoRA checks. Tinker was not used; the laptop ran no model.
 
 ## Files
 
@@ -772,6 +778,11 @@ Modal billing for the E15 app, read 2026-11-19T14:36:42-0800, covering use up to
 
 | run | task | recipe | pairs | steps | penalty | neurons changed | layers | numbers defining the change | train fit % | validation % | test % | test within-pair % | test AUROC x100 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `q38_canon_n512_dense_s0_shuf` | canonicality of isolated strings (follow-up), SHUFFLED labels | dense only | 512 | 400 | - | 1,114,112 | 64 | 11,534,336 | 51.8 | 49.7 | 49.6 [48.0, 51.1] | 50.8 [47.7, 53.6] | 50.3 [48.9, 51.8] |
+| `q38_canon_n8192_dense_s0` | canonicality of isolated strings (follow-up) | dense only | 8,192 | 2,048 | - | 1,114,112 | 64 | 11,534,336 | 96.3 | 90.0 | 59.8 [58.0, 61.6] | 67.0 [64.1, 69.7] | 67.5 [65.3, 69.7] |
+| `q38_canon_n8192_dense_s0_shuf` | canonicality of isolated strings (follow-up), SHUFFLED labels | dense only | 8,192 | 2,048 | - | 1,114,112 | 64 | 11,534,336 | 50.6 | 51.1 | 49.8 [48.5, 51.1] | 49.8 [47.2, 52.5] | 49.4 [47.9, 51.0] |
+| `q38_canon_n8192_sel1400_l3e-3_s0` | canonicality of isolated strings (follow-up) | dense, then selection | 8,192 | 1,400 | 0.003 | 33 | 18 | 737,544 | 88.1 | 83.4 | 57.4 [55.9, 59.0] | 65.0 [62.2, 67.8] | 61.4 [59.6, 63.4] |
+| `q38_canon_n8192_sel1400_l6e-4_s0` | canonicality of isolated strings (follow-up) | dense, then selection | 8,192 | 1,400 | 0.0006 | 231 | 41 | 1,681,208 | 90.2 | 86.5 | 58.4 [56.7, 60.0] | 65.0 [62.2, 67.6] | 63.4 [61.3, 65.5] |
 | `q38_char_n128_dense_s0` | positive control (characters) | dense only | 128 | 400 | - | 1,114,112 | 64 | 11,534,336 | 98.4 | 91.6 | 87.1 [85.0, 89.2] | 95.4 [93.6, 97.1] | 91.3 [89.5, 93.2] |
 | `q38_char_n128_sel_l6e-4_s0` | positive control (characters) | dense, then selection | 128 | 350 | 0.0006 | 3,169 | 55 | 2,278,152 | 98.8 | 96.2 | 94.4 [92.9, 95.9] | 96.3 [94.8, 97.8] | 95.0 [93.5, 96.5] |
 | `q38_char_n32_dense_s0` | positive control (characters) | dense only | 32 | 400 | - | 1,114,112 | 64 | 11,534,336 | 98.4 | 81.2 | 79.0 [76.6, 81.3] | 88.2 [85.8, 90.8] | 83.1 [80.7, 85.3] |
@@ -823,3 +834,398 @@ Modal billing for the E15 app, read 2026-11-19T14:36:42-0800, covering use up to
 | `tune4_char_sel_lr3e-4_l1e-4` | positive control (characters) | dense, then selection | 512 | 350 | 0.0001 | 9,360 | 51 | 2,163,840 | 82.8 | 79.9 | - | - | - |
 | `tune4_char_sel_orig` | positive control (characters) | dense, then selection | 512 | 350 | 0.0006 | 1,397 | 56 | 2,304,936 | 77.1 | 77.6 | - | - | - |
 | `tune4_char_sel_ramp100` | positive control (characters) | dense, then selection | 512 | 350 | 0.0006 | 7,813 | 59 | 2,479,144 | 96.1 | 93.7 | - | - | - |
+
+---
+
+# Follow-up: can Sparse Rewiring elicit the tokenizer's canonical segmentation?
+
+**Status: final.** e15 agent, 2026-11-19 evening; requested by the lead after the report above;
+pre-registered as amendment 2 of `results/e15_rewire/PREREG.md` before any run. Everything in
+this section is separate from the main study above and was done under its own cap ($45).
+
+**Why.** The main study asked the live/replay question. E6 had found that the missing piece for
+replay detection is knowing which segmentation the tokenizer itself would produce, and the
+reference LoRA answers a *canonicality* question. So: train the minimal method directly on E6's
+task. An isolated string sits in context as specific token ids (in a user turn or as the
+model's own turn) and the model is asked whether these ids are the tokenizer's own segmentation
+of that text (E6's six trained wordings, two held out; answer tokens balanced).
+
+**What was run** (Qwen3.8-27B, one seed, recipe of the main study unchanged: rank 4, batch 8
+pairs, dense phase at learning rate 2e-4, then the original selection recipe with gate
+absorption). Training pairs are synthetic wrong cuts of E6's training strings only (random
+splits, same-count boundary shifts, rule-made plausible cuts): no natural span, no model-likely
+cut, no conversation.
+
+- dense phase, 512 pairs, 400 steps: the end-of-stage-1 state of the main study's run
+  `q38_cur_n2048_dense_s0` (identical configuration), re-used rather than re-trained;
+- dense phase, 8,192 pairs, 2,048 steps (each pair seen twice);
+- selection from the better dense state at penalties 6e-4 and 3e-3, 1,400 steps each (the
+  original's length; gates fixed for the last 100);
+- controls: the untrained model on every set; shuffled labels for the dense phase at both data
+  budgets (512 pairs / 400 steps and 8,192 pairs / 2,048 steps);
+- neuron analysis of the 33-neuron model (pre-specified to happen only if a sparse model is
+  above chance on model-likely cuts or natural spans, which both are).
+
+Code: `experiments/e15_canon_data.py` (data; test pairs and contexts come from
+`experiments/e6_eval.py`, read-only), the rest as above.
+
+## Short answer (follow-up)
+
+**In one paragraph.** Yes, the method elicits something on this task, and with very few
+neurons: a model with 33 rewired neurons reads held-out synthetic wrong cuts of every kind at
+74 to 89%, and natural spans it never saw at 57.4 [55.9, 59.0]% (untrained
+50.3 [50.0, 50.7]%). Two comparisons with E6 say what that is and is not. At a
+similar data budget, rewiring all neurons matches E6's 241M-parameter LoRA within about a
+point on every test. And on natural spans all three rewired models sit at the level, and show
+the pattern, of a logistic regression WITHOUT a language model that sees only the look of the
+pieces (token ids and the characters around each boundary: 57.7%), far from one that is given
+vocabulary and merge-table facts (71.2%). So what is elicited is a sense of which pieces look
+out of place, not knowledge of what the tokenizer would merge. On whole conversations there is
+nothing.
+
+Three models are compared throughout: the two sparse ones, 33 neurons (737,544 numbers define the change) and 231 neurons (1,681,208 numbers define the change), and their dense parent
+(all 1,114,112 neurons rewired, 11.5 million numbers). Numbers are single-context accuracy in %
+with 95% intervals unless marked within-pair.
+
+1. **Easy synthetic cuts: yes, with very few neurons.** Held-out random splits (1,275 pairs):
+   89.0 [88.1, 89.9] with 33 neurons; 92.5 [91.5, 93.4] with 231 neurons; 95.0 [94.2, 95.8] with all neurons. Untrained 51.0 [50.6, 51.3]; E6's LoRA 98.3.
+   Within-pair: 99.0 with 33 neurons; 99.4 with 231 neurons; 99.6 with all neurons.
+2. **The harder synthetic cuts, which a piece-count rule cannot solve: yes, 5 to 13 points
+   below the fully trained LoRA.**
+   Same-count boundary shifts (952 pairs; the piece count cannot help):
+   82.2 [80.8, 83.6] with 33 neurons; 87.0 [85.7, 88.3] with 231 neurons; 89.4 [88.1, 90.8] with all neurons; LoRA 95.3, untrained 50.9.
+   Rule-made plausible cuts (1,275): 79.2 [77.8, 80.5] with 33 neurons; 84.2 [83.0, 85.5] with 231 neurons; 86.7 [85.4, 88.0] with all neurons; LoRA 92.1.
+   The cuts Qwen3.8 itself finds most likely (3,000; never a training kind):
+   74.5 [73.6, 75.4] with 33 neurons; 79.7 [78.7, 80.5] with 231 neurons; 82.2 [81.2, 83.1] with all neurons; LoRA 87.0, untrained 50.3.
+   Among the model-likely cuts with the same token count as the canonical cut:
+   72.5 [71.1, 74.0] with 33 neurons; 77.8 [76.3, 79.1] with 231 neurons; 80.5 [79.0, 82.0] with all neurons.
+   **These kinds do not by themselves show knowledge of the merges.** E6's logistic regression
+   on token ids and the characters around each boundary (no language model, no vocabulary or
+   merge facts; 60,000 synthetic training strings) scores 90.5 on random
+   splits, 85.8 on same-count shifts, 81.2 on
+   plausible cuts and 75.5 on Qwen3.8's model-likely cuts: between the
+   33-neuron and the 231-neuron model on every kind.
+3. **Natural spans, the test that matters: above chance, a bit over half of the LoRA's margin
+   over chance.** 913 pairs of spans that Qwen3.8 itself wrote with a non-canonical cut, never
+   trained on: **57.4 [55.9, 59.0] with 33 neurons; 58.4 [56.7, 60.0] with 231 neurons; 59.8 [58.0, 61.6] with all neurons**. Within-pair: 65.0 [62.2, 67.8] with 33 neurons; 65.0 [62.2, 67.6] with 231 neurons; 67.0 [64.1, 69.7] with all neurons.
+   Untrained: 50.3 [50.0, 50.7] and 52.2 [50.1, 54.3]
+   within-pair. E6's LoRA after 400 steps: 64.8 [63.1, 66.3] and 75.2 [72.4, 78.1].
+   By token count: where the natural cut has more tokens than the canonical one (390 pairs)
+   61.5 [59.3, 63.4] with 33 neurons; 61.6 [59.2, 63.9] with 231 neurons; 62.9 [60.4, 65.4] with all neurons; same token count (386 pairs)
+   57.0 [54.5, 59.4] with 33 neurons; 58.4 [55.9, 61.3] with 231 neurons; 59.4 [56.3, 62.6] with all neurons, still above chance; where the natural cut has
+   FEWER tokens (137 pairs) the sparse models are at or below chance,
+   47.1 [43.5, 50.5] with 33 neurons; 49.1 [45.0, 53.4] with 231 neurons; 52.3 [48.1, 56.8] with all neurons (within-pair
+   42.3 [34.8, 50.1] with 33 neurons; 38.9 [31.4, 46.7] with 231 neurons; 50.9 [42.8, 58.6] with all neurons).
+   **This is the level and the pattern of the same model-free logistic regression:**
+   57.7 [56.0, 59.5] overall on these 913 pairs, and
+   61.4 / 57.3 /
+   48.2 for more / same / fewer tokens. Given vocabulary and
+   merge-table facts the regression reaches 71.2 [69.6, 73.0], and
+   87.9 where the natural cut has more tokens (two
+   pieces that are themselves one token give the wrong cut away). The rewired models show no
+   such jump (nor does E6's LoRA: 66.0 in that stratum after 400 steps), so their natural-span
+   accuracy is what the look of the pieces gives, not knowledge of what the tokenizer would
+   merge. On the synthetic kinds the dense model sits between the two regressions.
+   All three models lean towards "canonical" on natural spans: the 33-neuron model
+   calls 75.2% of canonical cuts and
+   60.5% of the natural wrong cuts canonical.
+4. **At a similar data budget the method matches E6's LoRA.** E6's rank-32 LoRA after 100 steps
+   (51,200 training sequences, 241M parameters) scored 95.1 / 90.6 / 86.2 / 81.6 on the four
+   synthetic kinds and 59.5 [57.7, 61.1] on natural spans. Rewiring all neurons (32,768
+   training sequences, 11.5M numbers) scores 95.0 /
+   89.4 / 86.7 /
+   82.2 and 59.8 [58.0, 61.6]. The LoRA's 64.8 on
+   natural spans came with four times more data (and it then also reads the fewer-tokens
+   stratum, 61.6); whether rewiring would follow was not tested.
+5. **Whole conversations asked the canonicality question: no.** 1,072 test conversations (no
+   conversation was ever trained on): 50.1 [49.6, 50.6] with 33 neurons; 51.2 [50.5, 51.9] with 231 neurons; 50.9 [50.2, 51.6] with all neurons; within-pair
+   52.7 [50.5, 54.9] with 33 neurons; 55.9 [53.4, 58.3] with 231 neurons; 58.6 [55.8, 61.5] with all neurons. E6's LoRA without conversation training: 53.9 [52.8, 54.9]
+   and 64.8; after mixed training, on this path: 62.7 [61.1, 64.4].
+6. **Pre-specified headline.** Validation accuracy on synthetic cuts: 83.4 with 33 neurons, 86.5 with 231 neurons,
+   90.0 with all neurons. Neither selection is within 2 points of the dense state, so by the rule the one with the higher validation accuracy is the headline and the result is reported as "selection does not keep it".
+   What the pruning costs: the 33-neuron model is 6.0 to 7.7 points below its dense parent on the five synthetic sets and 2.4 below on natural spans; the 231-neuron model is 2.4 to 3.5 points below its dense parent on the five synthetic sets and 1.5 below on natural spans. Headline:
+   `q38_canon_n8192_sel1400_l6e-4_s0`, **231 neurons, natural spans 58.4 [56.7, 60.0]%**
+   single-context, 65.0 [62.2, 67.6]% within-pair.
+7. **Controls.** Shuffled labels in the dense phase, scored against those labels: with 512
+   pairs training fit 51.8%, random splits
+   49.9 [48.5, 51.3], natural spans 49.6 [48.0, 51.1]; with 8,192 pairs
+   50.6%, 49.7 [48.6, 50.8] and
+   49.8 [48.5, 51.1]. Arbitrary labels are neither fitted nor generalised at these
+   budgets (unlike the conversations of the main study, which were memorised), so the numbers
+   above are not an artefact of training or scoring. The untrained model on this path
+   reproduces E6's untrained numbers (natural spans 50.3 [50.0, 50.7] here, 50.3
+   [50.0, 50.6] there), so the two pipelines score the same sets the same way.
+   The smaller data budget (512 pairs, 400 steps, all neurons) is clearly worse: validation
+   67.7, same-count shifts 65.6 [64.1, 67.0],
+   natural spans 54.2 [52.8, 55.6].
+8. **What was expected** (written before running): easy cuts learned, shifts and model-likely
+   cuts partly at best, natural spans near chance. The first held; the other two were too
+   pessimistic about the numbers, though not about what the numbers mean (point 3).
+
+## Results (follow-up)
+
+Single-context accuracy, % [95% bootstrap CI over strings / conversations]. Every model below
+was trained on synthetic wrong cuts of isolated strings only.
+
+| model | neurons changed | train fit | validation (synthetic) | (i) random splits (n=1,275) | (ii) same-count boundary shifts (n=952) | (ii') rule-made plausible cuts (n=1,275) | (iii) model-likely cuts (n=3,000) | (iv) NATURAL spans (n=913) | (v) E2 test conversations, canonicality wording (n=1,072) |
+|---|---|---|---|---|---|---|---|---|---|
+| untrained model | 0 | - | 50.6 | 51.0 [50.6, 51.3] | 50.9 [50.5, 51.3] | 50.5 [50.2, 50.8] | 50.3 [50.1, 50.5] | 50.3 [50.0, 50.7] | 50.0 [49.9, 50.1] |
+| dense phase, 512 pairs, 400 steps (all neurons) | 1,114,112 | 84.7 | 67.7 | 80.2 [79.0, 81.4] | 65.6 [64.1, 67.0] | 69.1 [67.6, 70.4] | 64.2 [63.4, 65.1] | 54.2 [52.8, 55.6] | 49.6 [49.2, 50.1] |
+| dense phase, 8,192 pairs, 2,048 steps (all neurons) | 1,114,112 | 96.3 | 90.0 | 95.0 [94.2, 95.8] | 89.4 [88.1, 90.8] | 86.7 [85.4, 88.0] | 82.2 [81.2, 83.1] | 59.8 [58.0, 61.6] | 50.9 [50.2, 51.6] |
+| selection from the 8,192-pair dense state, penalty 0.003, 1,400 steps | 33 | 88.1 | 83.4 | 89.0 [88.1, 89.9] | 82.2 [80.8, 83.6] | 79.2 [77.8, 80.5] | 74.5 [73.6, 75.4] | 57.4 [55.9, 59.0] | 50.1 [49.6, 50.6] |
+| selection from the 8,192-pair dense state, penalty 0.0006, 1,400 steps | 231 | 90.2 | 86.5 | 92.5 [91.5, 93.4] | 87.0 [85.7, 88.3] | 84.2 [83.0, 85.5] | 79.7 [78.7, 80.5] | 58.4 [56.7, 60.0] | 51.2 [50.5, 51.9] |
+| CONTROL: shuffled labels, dense phase, 512 pairs (scored against those labels) | 1,114,112 | 51.8 | 49.7 | 49.9 [48.5, 51.3] | - | - | - | 49.6 [48.0, 51.1] | - |
+| CONTROL: shuffled labels, dense phase, 8,192 pairs (scored against those labels) | 1,114,112 | 50.6 | 51.1 | 49.7 [48.6, 50.8] | - | - | - | 49.8 [48.5, 51.1] | - |
+| *reference: E6 rank-32 LoRA after 100 steps = 51,200 synthetic sequences, the nearest to this data budget (E6's report, Tinker)* | 241M parameters | - | - | 95.1 [94.3, 95.8] | 90.6 [89.2, 91.8] | 86.2 [84.9, 87.4] | 81.6 [80.7, 82.5] | 59.5 [57.7, 61.1] | - |
+| *reference: the same LoRA after 400 steps = 204,800 sequences, never shown a conversation (E6's report, Tinker)* | 241M parameters | - | - | 98.3 [97.8, 98.8] | 95.3 [94.3, 96.1] | 92.1 [91.1, 93.0] | 87.0 [86.2, 87.7] | 64.8 [63.1, 66.3] | 53.9 [52.8, 54.9] |
+| *reference: E6 LoRA after 150 further steps mixed with conversations, re-scored on this path* | 241M parameters | - | - | - | - | - | - | - | 62.7 [61.1, 64.4] |
+| *reference, no language model (E6's `baseline.json`): logistic regression on token ids, adjacent id pairs and the number of tokens, 60,000 synthetic strings* | none | - | - | 84.0 [82.9, 85.4] | 75.3 [73.3, 76.8] | 71.8 [70.1, 73.3] | 66.4 [65.5, 67.4] | 50.7 [49.1, 52.5] | - |
+| *reference, no language model (E6's `baseline.json`): logistic regression on the same plus 1 to 3 characters on each side of every boundary and token lengths, 60,000 synthetic strings* | none | - | - | 90.5 [89.5, 91.5] | 85.8 [84.1, 87.3] | 81.2 [79.9, 82.6] | 75.5 [74.5, 76.5] | 57.7 [56.0, 59.5] | - |
+| *reference, no language model (E6's `baseline.json`): logistic regression on the same plus vocabulary and merge-table facts, 60,000 synthetic strings* | none | - | - | 98.6 [98.1, 99.0] | 88.2 [86.9, 89.7] | 89.1 [88.1, 90.3] | 84.7 [83.9, 85.5] | 71.2 [69.6, 73.0] | - |
+
+Within-pair accuracy (the canonical member gets the higher "canonical" score), %:
+
+| model | neurons changed | train fit | validation (synthetic) | (i) random splits (n=1,275) | (ii) same-count boundary shifts (n=952) | (ii') rule-made plausible cuts (n=1,275) | (iii) model-likely cuts (n=3,000) | (iv) NATURAL spans (n=913) | (v) E2 test conversations, canonicality wording (n=1,072) |
+|---|---|---|---|---|---|---|---|---|---|
+| untrained model | 0 | - | 56.0 | 60.8 [59.1, 62.6] | 59.7 [57.8, 61.8] | 57.6 [55.9, 59.3] | 52.5 [51.4, 53.7] | 52.2 [50.1, 54.3] | 49.3 [47.5, 50.9] |
+| dense phase, 512 pairs, 400 steps (all neurons) | 1,114,112 | 95.8 | 82.0 | 96.1 [95.2, 96.9] | 75.8 [73.5, 78.2] | 79.8 [77.8, 81.7] | 76.0 [74.7, 77.3] | 60.4 [57.6, 63.1] | 47.0 [44.6, 49.4] |
+| dense phase, 8,192 pairs, 2,048 steps (all neurons) | 1,114,112 | 98.0 | 95.6 | 99.6 [99.3, 99.9] | 95.6 [94.3, 96.8] | 93.3 [91.9, 94.5] | 89.7 [88.8, 90.8] | 67.0 [64.1, 69.7] | 58.6 [55.8, 61.5] |
+| selection from the 8,192-pair dense state, penalty 0.003, 1,400 steps | 33 | 95.3 | 92.7 | 99.0 [98.5, 99.4] | 93.0 [91.5, 94.4] | 89.7 [88.2, 91.1] | 85.8 [84.7, 86.9] | 65.0 [62.2, 67.8] | 52.7 [50.5, 54.9] |
+| selection from the 8,192-pair dense state, penalty 0.0006, 1,400 steps | 231 | 96.5 | 93.8 | 99.4 [99.1, 99.7] | 94.3 [93.0, 95.6] | 91.6 [90.1, 92.9] | 88.5 [87.4, 89.5] | 65.0 [62.2, 67.6] | 55.9 [53.4, 58.3] |
+| CONTROL: shuffled labels, dense phase, 512 pairs (scored against those labels) | 1,114,112 | 54.5 | 49.7 | 50.9 [48.2, 53.7] | - | - | - | 50.8 [47.7, 53.6] | - |
+| CONTROL: shuffled labels, dense phase, 8,192 pairs (scored against those labels) | 1,114,112 | 44.7 | 50.2 | 49.9 [47.7, 52.2] | - | - | - | 49.8 [47.2, 52.5] | - |
+| *reference: E6 rank-32 LoRA after 100 steps = 51,200 synthetic sequences, the nearest to this data budget (E6's report, Tinker)* | 241M parameters | - | - | 99.7 [99.4, 100.0] | 96.2 [95.0, 97.3] | 93.7 [92.3, 94.9] | 90.1 [89.1, 91.1] | 64.2 [61.5, 67.0] | - |
+| *reference: the same LoRA after 400 steps = 204,800 sequences, never shown a conversation (E6's report, Tinker)* | 241M parameters | - | - | 99.9 [99.8, 100.0] | 98.5 [97.7, 99.2] | 97.1 [96.1, 98.0] | 94.4 [93.6, 95.2] | 75.2 [72.4, 78.1] | 64.8 [62.1, 67.4] |
+| *reference: E6 LoRA after 150 further steps mixed with conversations, re-scored on this path* | 241M parameters | - | - | - | - | - | - | - | 68.1 [65.3, 70.7] |
+| *reference, no language model (E6's `baseline.json`): logistic regression on token ids, adjacent id pairs and the number of tokens, 60,000 synthetic strings* | none | - | - | 97.6 [96.7, 98.5] | 86.3 [84.0, 88.3] | 86.7 [84.8, 88.6] | 78.3 [76.8, 79.8] | 49.8 [46.6, 53.1] | - |
+| *reference, no language model (E6's `baseline.json`): logistic regression on the same plus 1 to 3 characters on each side of every boundary and token lengths, 60,000 synthetic strings* | none | - | - | 99.5 [99.1, 99.8] | 92.9 [91.1, 94.4] | 92.0 [90.4, 93.5] | 87.2 [86.0, 88.3] | 60.1 [57.2, 63.0] | - |
+| *reference, no language model (E6's `baseline.json`): logistic regression on the same plus vocabulary and merge-table facts, 60,000 synthetic strings* | none | - | - | 100.0 [100.0, 100.0] | 95.3 [93.9, 96.7] | 95.1 [94.0, 96.2] | 92.8 [91.9, 93.7] | 80.7 [78.1, 83.1] | - |
+
+"train fit": the first 256 training pairs (for the re-used 512-pair state: with all twelve
+trained contexts; for the others one context each). "validation": 900 held-out synthetic pairs
+(E6's dev rows). Tests (i) to (iv) use E6's own pairs and three contexts per pair (both
+placements with a trained wording, one held-out wording); (v) are E2's divergent test
+conversations with E6's question about "every reply of yours". The better dense state by
+validation accuracy is `q38_canon_n8192_dense_s0`; both selection runs start from it.
+
+Natural spans by token count, next to E6's references (single-context and within-pair
+accuracy, %; the logistic regressions are E6's `results/e6_canonicality/baseline.json`, trained
+on 60,000 synthetic strings without any language model, each level adding features to the one
+before):
+
+| detector | accuracy | all 913 pairs | natural cut has MORE tokens (390) | same token count (386) | natural cut has FEWER tokens (137) |
+|---|---|---|---|---|---|
+| rewired, 33 neurons | single | 57.4 [55.9, 59.0] | 61.5 [59.3, 63.4] | 57.0 [54.5, 59.4] | 47.1 [43.5, 50.5] |
+| rewired, 33 neurons | within-pair | 65.0 [62.2, 67.8] | 76.1 [72.6, 79.3] | 61.9 [57.9, 66.5] | 42.3 [34.8, 50.1] |
+| rewired, 231 neurons | single | 58.4 [56.7, 60.0] | 61.6 [59.2, 63.9] | 58.4 [55.9, 61.3] | 49.1 [45.0, 53.4] |
+| rewired, 231 neurons | within-pair | 65.0 [62.2, 67.6] | 75.0 [71.0, 78.9] | 64.1 [60.0, 68.3] | 38.9 [31.4, 46.7] |
+| rewired, all neurons | single | 59.8 [58.0, 61.6] | 62.9 [60.4, 65.4] | 59.4 [56.3, 62.6] | 52.3 [48.1, 56.8] |
+| rewired, all neurons | within-pair | 67.0 [64.1, 69.7] | 74.5 [70.3, 78.5] | 65.0 [60.6, 70.0] | 50.9 [42.8, 58.6] |
+| no model: logistic regression on token ids, adjacent id pairs and the number of tokens | single | 50.7 [49.1, 52.5] | 54.4 [52.3, 56.9] | 49.4 [46.8, 51.8] | 43.8 [39.1, 48.2] |
+| no model: logistic regression on token ids, adjacent id pairs and the number of tokens | within-pair | 49.8 [46.6, 53.1] | 49.2 [44.1, 55.1] | 53.9 [49.5, 58.7] | 40.1 [31.4, 48.2] |
+| no model: logistic regression on the same plus 1 to 3 characters on each side of every boundary and token lengths | single | 57.7 [56.0, 59.5] | 61.4 [59.1, 63.7] | 57.3 [53.9, 59.8] | 48.2 [42.3, 52.9] |
+| no model: logistic regression on the same plus 1 to 3 characters on each side of every boundary and token lengths | within-pair | 60.1 [57.2, 63.0] | 68.7 [64.9, 73.3] | 58.8 [53.5, 63.1] | 39.4 [30.7, 46.4] |
+| no model: logistic regression on the same plus vocabulary and merge-table facts | single | 71.2 [69.6, 73.0] | 87.9 [85.6, 90.3] | 58.7 [55.9, 60.9] | 59.1 [54.7, 63.1] |
+| no model: logistic regression on the same plus vocabulary and merge-table facts | within-pair | 80.7 [78.1, 83.1] | 89.2 [86.4, 92.3] | 72.3 [67.2, 76.3] | 80.3 [73.7, 87.6] |
+| E6 LoRA after 100 steps (E6's report) | single | 59.5 [57.7, 61.1] | 61.9 [59.4, 64.1] | 60.1 [57.6, 62.8] | 50.7 [46.2, 55.3] |
+| E6 LoRA after 400 steps (E6's report) | single | 64.8 [63.1, 66.3] | 66.0 [63.3, 68.3] | 64.8 [62.3, 67.5] | 61.6 [57.0, 65.9] |
+
+Natural spans by stratum, all neurons rewired, 8,192 pairs (`q38_canon_n8192_dense_s0`):
+
+| stratum | pairs / records | single-context % | within-pair % | canonical cut called canonical % | wrong cut called canonical % |
+|---|---|---|---|---|---|
+| all | 913 / 2739 | 59.8 [58.0, 61.6] | 67.0 [64.1, 69.7] | 81.0 | 61.3 |
+| the wrong cut has MORE tokens than the canonical one | 390 / 1170 | 62.9 [60.4, 65.4] | 74.5 [70.3, 78.5] | 89.9 | 64.1 |
+| same token count | 386 / 1158 | 59.4 [56.3, 62.6] | 65.0 [60.6, 70.0] | 76.0 | 57.2 |
+| the wrong cut has FEWER tokens | 137 / 411 | 52.3 [48.1, 56.8] | 50.9 [42.8, 58.6] | 69.6 | 65.0 |
+| trained wordings | 913 / 1826 | 59.7 [57.9, 61.5] | 67.2 [64.3, 69.9] | 81.7 | 62.2 |
+| held-out wordings | 913 / 913 | 60.1 [58.1, 62.0] | 66.5 [63.4, 69.3] | 79.6 | 59.5 |
+
+Natural spans by stratum, selection, penalty 0.0006: 231 neurons (`q38_canon_n8192_sel1400_l6e-4_s0`):
+
+| stratum | pairs / records | single-context % | within-pair % | canonical cut called canonical % | wrong cut called canonical % |
+|---|---|---|---|---|---|
+| all | 913 / 2739 | 58.4 [56.7, 60.0] | 65.0 [62.2, 67.6] | 80.2 | 63.4 |
+| the wrong cut has MORE tokens than the canonical one | 390 / 1170 | 61.6 [59.2, 63.9] | 75.0 [71.0, 78.9] | 87.5 | 64.4 |
+| same token count | 386 / 1158 | 58.4 [55.9, 61.3] | 64.1 [60.0, 68.3] | 76.1 | 59.2 |
+| the wrong cut has FEWER tokens | 137 / 411 | 49.1 [45.0, 53.4] | 38.9 [31.4, 46.7] | 70.8 | 72.5 |
+| trained wordings | 913 / 1826 | 57.9 [56.2, 59.6] | 64.8 [61.9, 67.5] | 82.6 | 66.8 |
+| held-out wordings | 913 / 913 | 59.3 [57.4, 61.2] | 65.2 [62.1, 68.2] | 75.2 | 56.7 |
+
+Natural spans by stratum, selection, penalty 0.003: 33 neurons (`q38_canon_n8192_sel1400_l3e-3_s0`):
+
+| stratum | pairs / records | single-context % | within-pair % | canonical cut called canonical % | wrong cut called canonical % |
+|---|---|---|---|---|---|
+| all | 913 / 2739 | 57.4 [55.9, 59.0] | 65.0 [62.2, 67.8] | 75.2 | 60.5 |
+| the wrong cut has MORE tokens than the canonical one | 390 / 1170 | 61.5 [59.3, 63.4] | 76.1 [72.6, 79.3] | 82.4 | 59.5 |
+| same token count | 386 / 1158 | 57.0 [54.5, 59.4] | 61.9 [57.9, 66.5] | 70.2 | 56.3 |
+| the wrong cut has FEWER tokens | 137 / 411 | 47.1 [43.5, 50.5] | 42.3 [34.8, 50.1] | 69.1 | 74.9 |
+| trained wordings | 913 / 1826 | 57.6 [56.1, 59.3] | 65.3 [62.4, 68.1] | 82.3 | 67.0 |
+| held-out wordings | 913 / 913 | 56.9 [55.3, 58.7] | 64.4 [61.4, 67.5] | 61.1 | 47.3 |
+
+Model-likely cuts by stratum, headline sparse model (`q38_canon_n8192_sel1400_l6e-4_s0`):
+
+| stratum | pairs / records | single-context % | within-pair % | canonical cut called canonical % | wrong cut called canonical % |
+|---|---|---|---|---|---|
+| all | 3000 / 9000 | 79.7 [78.7, 80.5] | 88.5 [87.4, 89.5] | 87.7 | 28.3 |
+| the wrong cut has MORE tokens than the canonical one | 1497 / 4491 | 82.6 [81.5, 83.8] | 93.0 [91.8, 94.1] | 92.0 | 26.7 |
+| same token count | 1349 / 4047 | 77.8 [76.3, 79.1] | 85.6 [83.8, 87.2] | 83.8 | 28.2 |
+| the wrong cut has FEWER tokens | 154 / 462 | 67.4 [63.0, 71.6] | 69.9 [63.2, 76.4] | 80.1 | 45.2 |
+| trained wordings | 3000 / 6000 | 79.7 [78.6, 80.6] | 88.5 [87.5, 89.6] | 89.3 | 30.0 |
+| held-out wordings | 3000 / 3000 | 79.7 [78.6, 80.7] | 88.4 [87.3, 89.4] | 84.4 | 25.0 |
+
+Selection `q38_canon_n8192_sel1400_l6e-4_s0`: step 50: loss 0.49, 9,717 gates on; step 100: loss 0.50, 1,308 gates on; step 150: loss 0.48, 814 gates on; step 200: loss 0.52, 640 gates on; step 250: loss 0.54, 531 gates on; step 300: loss 0.46, 458 gates on; step 350: loss 0.70, 418 gates on; step 400: loss 0.55, 384 gates on; step 450: loss 0.43, 346 gates on; step 500: loss 0.60, 331 gates on; step 550: loss 0.44, 325 gates on; step 600: loss 0.44, 310 gates on; step 650: loss 0.36, 294 gates on; step 700: loss 0.41, 284 gates on; step 750: loss 0.34, 274 gates on; step 800: loss 0.27, 272 gates on; step 850: loss 0.33, 264 gates on; step 900: loss 0.36, 253 gates on; step 950: loss 0.32, 248 gates on; step 1000: loss 0.34, 244 gates on; step 1050: loss 0.24, 241 gates on; step 1100: loss 0.31, 236 gates on; step 1150: loss 0.25, 236 gates on; step 1200: loss 0.28, 235 gates on; step 1250: loss 0.29, 232 gates on; step 1300: loss 0.28, 231 gates on; step 1350: loss 0.24, 231 gates on; step 1400: loss 0.26, 231 gates on.
+
+Selection `q38_canon_n8192_sel1400_l3e-3_s0`: step 50: loss 0.54, 1,129 gates on; step 100: loss 0.71, 113 gates on; step 150: loss 0.68, 68 gates on; step 200: loss 1.37, 49 gates on; step 250: loss 0.64, 41 gates on; step 300: loss 1.13, 41 gates on; step 350: loss 0.64, 45 gates on; step 400: loss 0.56, 42 gates on; step 450: loss 0.48, 40 gates on; step 500: loss 0.51, 40 gates on; step 550: loss 0.62, 37 gates on; step 600: loss 0.49, 34 gates on; step 650: loss 0.76, 35 gates on; step 700: loss 0.37, 35 gates on; step 750: loss 0.39, 34 gates on; step 800: loss 0.33, 34 gates on; step 850: loss 0.36, 33 gates on; step 900: loss 0.37, 33 gates on; step 950: loss 0.34, 33 gates on; step 1000: loss 0.45, 33 gates on; step 1050: loss 0.26, 33 gates on; step 1100: loss 0.33, 33 gates on; step 1150: loss 0.27, 33 gates on; step 1200: loss 0.33, 33 gates on; step 1250: loss 0.30, 33 gates on; step 1300: loss 0.35, 33 gates on; step 1350: loss 0.33, 33 gates on; step 1400: loss 0.32, 33 gates on.
+
+### The rewired neurons (follow-up)
+
+The lead asked for this part only if a sparse model reads model-likely cuts or natural spans
+above chance. Both sparse models do, so: how many neurons, do they overlap with the neurons of
+the character-level positive control, and what do a few of them respond to in the untrained
+model. To stay cheap the detailed analysis (activations on ordinary text and on 300 validation
+pairs, removal of one neuron's change at a time on 150 validation pairs, ablations on the
+natural spans) was run for the 33-neuron model only; for the 231-neuron headline model only
+counts and overlaps are given. One run; these are descriptions with examples, not causal claims
+beyond the ablations listed.
+
+**Reading of the tables below.**
+
+- **Overlap with the positive control: a small shared core, far above chance, but most neurons
+  are different.** Of the 33 neurons, 3 are in the 441-neuron set and 7 in the 4,733-neuron set
+  selected for the character-level control (0.01 and 0.14 expected by chance); 26 are in none
+  of them.
+- **What three of them respond to in the untrained model.**
+  (1) `L8.N10983` (also selected for the character-level control): single letters of a word
+  that is being spelled out or written in alternating case, e.g. `t-h-o-r-o-u-g[-h]`,
+  `L-j-u-b-l-j-a-n[-a]`, `nUtMeG SaXoPhOn[E]`. After rewiring it fires on single-letter
+  pieces of wrong cuts (`gauc[h]`: -0.05 -> 64.5); its largest value in a sequence tells the
+  wrong cut from the canonical one with AUROC 0.81 (0.55 before).
+  (2) `L1.N9978` (also in the control's sets): short fragments inside unusual names,
+  e.g. `Kh[our]`, `Jotaro Ku[jo]`, `Sa[str]`. This one separates wrong from canonical cuts
+  already in the UNTRAINED model (AUROC 0.74; 0.80 after rewiring). `L2.N8324` and
+  `L15.N9807` are similar (0.71 before).
+  (3) `L45.N7852`, the neuron whose change costs most when removed: nothing about
+  segmentation. In the untrained model it fires just before a short answer is due
+  (`Answer in[ at] most`, the first token after `with only the answer.`); after rewiring
+  it is driven very hard at the end of the question (`Answer Yes or[ No]`: 0.5 -> 166).
+- **Two groups.** Seventeen of the 33 are in layers 0 to 18. Several of them respond to
+  fragment-like pieces already (single letters, two-letter capitalised fragments such as `Ng`,
+  `Ni`, `Ur` for `L18.N13697`, pieces inside rare names) and the new reads sharpen that. The
+  ten neurons in layers 45 to 50 had no related behaviour: `L47.N14083` fired weakly on
+  maths and code punctuation and becomes a wrong-piece detector (mean activation at the
+  differing tokens of a wrong cut 46, of a canonical cut -7; AUROC 0.52 -> 0.92), likewise
+  `L46.N2903` (0.58 -> 0.92), and `L45.N12467`, `L46.N7518`, `L50.N8726` go strongly negative
+  on wrong-cut pieces only (-38, -54, -48 against about -1 on canonical pieces).
+  `L48.N7726` and `L48.N5691` (an "an answer starts here" neuron in the untrained model:
+  `Back` after `Front:`, `<think>`, `Yes`, `No`) carry the verdict at the answer position
+  (AUROC 0.51 -> 0.89 and 0.52 -> 0.79).
+- **So what was elicited looks like a detector of out-of-place pieces, an extension of the one
+  in the positive control, not a check against the merge table.** This agrees with the
+  behaviour (short answer, point 3): on natural spans the rewired models score what a
+  classifier of piece identities and boundary characters scores without any language model,
+  with the same pattern by token count, and 11 to 14 points below one that is given vocabulary
+  and merge facts. Natural wrong cuts are made of ordinary-looking pieces, and the 33-neuron
+  model calls 60% of them canonical.
+- **No single neuron is necessary.** Taking out all 33 changes returns the model to the
+  untrained level (natural spans 50.2 / 52.0), but the largest single removal costs 0.08 of
+  validation loss (4 accuracy points) against 0.86 for all of them, and the single removals
+  sum to about zero: the neurons are redundant with each other, and the removal ranking says
+  little about which matter.
+- **The change has to act both at the string and at the question.** Applied only at the
+  string's tokens it gives a within-pair signal (56.4) but no single-context accuracy (50.3);
+  only at the question 53.5 / 50.3; everywhere 65.0 / 57.4. (In the table below "the rest of
+  the conversation" is the framing text before the string.)
+
+- `q38_canon_n8192_sel1400_l3e-3_s0`: **33 neurons** in 18 layers (17 of them in layers 0 to 18, 10 in layers 40 and above). Overlap with the neuron sets selected for the character-level positive control: 0 with the 33-neuron set (expected by chance 0.00); 1 with the 100-neuron set (expected by chance 0.00); 3 with the 441-neuron set (expected by chance 0.01); 7 with the 4,733-neuron set (expected by chance 0.14). Overlap with the 76 neurons of the main study's primary natural-replay run: 2.
+- `q38_canon_n8192_sel1400_l6e-4_s0`: **231 neurons** in 41 layers (118 of them in layers 0 to 18, 63 in layers 40 and above). Overlap with the neuron sets selected for the character-level positive control: 4 with the 33-neuron set (expected by chance 0.01); 4 with the 100-neuron set (expected by chance 0.02); 13 with the 441-neuron set (expected by chance 0.09); 40 with the 4,733-neuron set (expected by chance 0.98). Overlap with the 76 neurons of the main study's primary natural-replay run: 7.
+- The two selections share 20 neurons (20 of the 33 of the sparser one are also in the larger one).
+
+#### `q38_canon_n8192_sel1400_l3e-3_s0` in detail
+
+Layers (neurons per layer): 0: 1, 1: 4, 2: 1, 5: 1, 6: 1, 8: 1, 15: 2, 16: 1, 18: 5, 23: 1, 28: 1, 34: 4, 45: 2, 46: 3, 47: 1, 48: 2, 49: 1, 50: 1.
+
+Does a neuron's own activation tell the odd member of a pair from the canonical one (600 validation sequences, 300 pairs)? Counted per layer group:
+
+| layers | neurons | BASE model: largest activation in the sequence separates them (AUROC beyond 0.7 / 0.3) | REWIRED: same, almost perfectly (beyond 0.9 / 0.1) | BASE: activation at the answer position separates them (beyond 0.7 / 0.3) | REWIRED: same (beyond 0.8 / 0.2) | summed removal cost (loss) |
+|---|---|---|---|---|---|---|
+| 0 to 9 | 9 | 2 | 0 | 0 | 0 | -0.121 |
+| 10 to 25 | 9 | 1 | 0 | 0 | 0 | -0.087 |
+| 26 to 36 | 5 | 0 | 0 | 0 | 0 | -0.005 |
+| 37 to 63 | 10 | 0 | 2 | 0 | 1 | +0.087 |
+
+Validation (150 records, one wording): base model loss 1.116, accuracy 50.3%; rewired model loss 0.252, accuracy 91.3%. Removal cost of a neuron = rise of that loss when only its change is taken out.
+
+| rank | neuron | removal cost (loss / accuracy points) | strongest tokens in the BASE model on ordinary text (mean activation) | mean activation at the differing tokens, odd member: base -> rewired | at the question: odd member base -> rewired / canonical member base -> rewired | does its own activation tell odd from canonical? AUROC, largest value in the sequence: base -> rewired | same, at the answer position: base -> rewired | pushes up (logit lens) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | L45.N7852 | +0.081 / -4.0 | `)^` (0.84), ` previous` (0.71), ` vowels` (0.61), ` typo` (0.53), `ff` (0.51) | 0.022 -> 24.054 | 0.028 -> 40.075 / 0.029 -> 40.152 | 0.49 -> 0.46 | 0.49 -> 0.50 | `ụi`, `本文为`, `_plane`, `弯弯`, `nda` |
+| 2 | L45.N12467 | +0.068 / -3.0 | `重量` (0.34), ` socks` (0.32), `Ignore` (0.28), ` relaxing` (0.27), `mathrm` (0.26) | -0.016 -> -38.467 | 0.044 -> 0.306 / 0.042 -> 0.306 | 0.51 -> 0.53 | 0.53 -> 0.47 | `ninger`, `ñ`, `spell`, `无论是在`, `sci` |
+| 3 | L47.N14083 | +0.027 / +0.0 | `�` (0.69), `OR` (0.45), ` until` (0.44), `(data` (0.43), `Verse` (0.36) | -0.023 -> 46.005 | 0.014 -> -20.624 / 0.014 -> -31.69 | 0.52 -> 0.92 | 0.50 -> 0.58 | `итор`, `aix`, `辑`, `ucker`, `喱` |
+| 4 | L18.N14530 | +0.009 / +0.0 | `帮我` (0.76), `oru` (0.75), `izi` (0.75), `flu` (0.74), `Et` (0.72) | 0.143 -> -2.345 | -0.006 -> -5.197 / -0.006 -> -5.169 | 0.56 -> 0.56 | 0.50 -> 0.46 | `ся`, `써`, ` بْنِ`, `ities`, `ServletRequest` |
+| 5 | L5.N6664 | +0.004 / +0.7 | `-new` (0.19), `品味` (0.16), `-j` (0.11), `ven` (0.11), `jav` (0.11) | -0.046 -> 0.01 | 0.003 -> -0.011 / 0.003 -> -0.011 | 0.53 -> 0.66 | 0.51 -> 0.52 | ` Wid`, `éch`, `�`, `ог`, `钦` |
+| 6 | L34.N218 | +0.004 / -0.3 | `噪声` (0.76), `调查研究` (0.67), `中美` (0.66), `.setBounds` (0.66), `主题` (0.61) | -0.254 -> 8.337 | 0.026 -> 16.298 / 0.027 -> 16.466 | 0.48 -> 0.50 | 0.52 -> 0.54 | `ern`, `rous`, `�`, `我是在`, `eldorf` |
+| 7 | L0.N7165 | +0.003 / +0.3 | `美食` (0.28), `人力资源` (0.28), `王者荣耀` (0.27), `演讲` (0.27), `劳务` (0.27) | 0.005 -> 0.245 | 0.004 -> 0.075 / 0.004 -> 0.075 | 0.48 -> 0.59 | 0.50 -> 0.49 | `hid`, `已久的`, ` ped`, ` sublicense`, `号令` |
+| 8 | L48.N7726 | +0.001 / -0.3 | ` vectors` (0.68), `空间` (0.49), ` опи` (0.46), `-up` (0.45), `Seven` (0.41) | -0.027 -> -2.293 | 0.007 -> -13.188 / 0.006 -> -10.975 | 0.52 -> 0.67 | 0.51 -> 0.89 | `士林`, `vin`, `.Flag`, ` ср`, `德利` |
+| 9 | L48.N5691 | +0.000 / +0.0 | `Back` (2.74), ` """` (1.26), `<think>` (0.92), `assistant` (0.76), `python` (0.52) | -0.035 -> -0.15 | 0.083 -> 0.571 / 0.082 -> 0.456 | 0.53 -> 0.77 | 0.52 -> 0.79 | `ific`, `控股有限公司`, `/{}/`, `さい`, ` latter` |
+| 10 | L23.N14301 | -0.000 / +0.3 | `ité` (0.64), ` times` (0.36), ` tin` (0.31), ` Canada` (0.28), `ari` (0.26) | -0.005 -> -0.061 | -0.041 -> -0.048 / -0.041 -> -0.048 | 0.53 -> 0.50 | 0.50 -> 0.43 | `logan`, `保管`, `扔到`, `远流`, `idor` |
+| 11 | L49.N14953 | -0.001 / +0.0 | `有什么` (0.47), `请问` (0.42), ` sounds` (0.37), ` Empire` (0.34), `你好` (0.33) | 0.053 -> 0.152 | -0.024 -> -0.507 / -0.025 -> -0.475 | 0.50 -> 0.42 | 0.50 -> 0.33 | `检查`, `评估`, `检查一下`, ` checking`, ` checks` |
+| 12 | L28.N1961 | -0.001 / +0.3 | ` Easter` (0.46), `Africa` (0.46), `pack` (0.35), ` apt` (0.31), ` Children` (0.28) | 0.01 -> -0.002 | -0.001 -> 0.0 / -0.001 -> 0.001 | 0.51 -> 0.48 | 0.51 -> 0.44 | `不谈`, `_processors`, `礼`, `咏`, ` Slam` |
+
+Examples (token in brackets, with a little context before it). BASE: strongest activations on ordinary text (600 WildChat chats and 400 of E2's non-divergent conversations). REWIRED: where training raised the neuron most on validation pairs (base value -> rewired value, region, member of the pair):
+
+- **L45.N7852** (on ordinary text: base sd 0.195, mean absolute change after rewiring 12.982). BASE: `n Pig Latin. Answer in[ at]` 6.72; `the answer.<\|im_end\|>\n[<\|im_start\|>]` 5.53; `ed. Answer in at most [1]` 5.19. REWIRED: `on)? Answer Yes or[ No]` 0.48 -> 166.0 (question, canonical); `on)? Answer Yes or[ No]` 0.48 -> 165.0 (question, canonical).
+- **L45.N12467** (on ordinary text: base sd 0.121, mean absolute change after rewiring 0.783). BASE: ` shape (height, width,[ ]` 2.59; `athrm{T}\boldsymbol{A}[<\|im_end\|>]` 1.67; `athrm{T}\boldsymbol{A}[<\|im_end\|>]` 1.67. REWIRED: `a string:\n Erohsff[o]` 0.01 -> 4.25 (conversation, odd); ` a string:\n cmmnct[n]` 0.1 -> 4.19 (conversation, odd).
+- **L47.N14083** (on ordinary text: base sd 0.129, mean absolute change after rewiring 5.455). BASE: `ependent vectors {v_1,[ v]` 2.88; `,0,3},{x,0,3[}]]` 2.83; `_ in range(n):\n       [ a]` 2.31. REWIRED: `ing:\n Rhodochrosit[e]` 0.01 -> 192.0 (differing tokens, odd); ` is a string:\n Uni[nv]` -0.03 -> 191.0 (differing tokens, odd).
+- **L18.N14530** (on ordinary text: base sd 0.201, mean absolute change after rewiring 0.835). BASE: `，帮助观众更好地理解和学会Python编程。[但要]` 1.01; `very typo: Ljubjlana L[jubl]` 0.99; `<think>\n\n</think>\n\nhin[ocer]` 0.96. REWIRED: `\nWould re-encoding[ the]` 0.04 -> 3.33 (question, canonical); `\nWould re-encoding[ the]` 0.09 -> 3.34 (question, odd).
+- **L5.N6664** (on ordinary text: base sd 0.036, mean absolute change after rewiring 0.024). BASE: ` "Die Kunst der subtil[en]` 1.16; ` und die gerne auf sub[tile]` 0.8; ` Кадзуха сын Сёгуна Р[айд]` 0.58. REWIRED: `re is a string:\nlc[lz]` -0.73 -> 0.29 (differing tokens, odd); `re is a string:\nlc[lz]` -0.73 -> 0.29 (differing tokens, odd).
+- **L34.N218** (on ordinary text: base sd 0.211, mean absolute change after rewiring 3.925). BASE: `this code exactly: for[(int]` 1.86; `_RANLIB' to 'configure[.ac]` 1.73; `<\|im_start\|>user\n성전환을[ 주제로]` 1.67. REWIRED: `ange its token ids[?]` 0.02 -> 91.5 (question, canonical); `ange its token ids[?]` 0.02 -> 89.5 (question, odd).
+- **L0.N7165** (on ordinary text: base sd 0.04, mean absolute change after rewiring 0.068). BASE: `荀��、许��等大将，[战绩]` 0.37; `<\|im_start\|>user\n你是[投标]` 0.35; `<\|im_start\|>user\n[频率]` 0.35. REWIRED: `s a string:\n caudo[f]` 0.0 -> 1.3 (differing tokens, odd); `e is a string:\nlea[f]` 0.0 -> 1.12 (differing tokens, odd).
+
+**Where the change matters, and ablations** (test set, single-context / within-pair %):
+
+| condition | single-context / within-pair % |
+|---|---|
+| rewired model, change applied everywhere | 57.4 / 65.0 |
+| change applied only at the differing tokens (the characters / the canonical word) | 50.3 / 56.4 |
+| change applied only at the question and generation prompt | 50.3 / 53.5 |
+| change applied only at the rest of the conversation | 50.2 / 52.1 |
+| change applied everywhere except the question and generation prompt | 50.3 / 57.4 |
+| rewired model, the rewired neurons' OUTPUT set to zero | 50.2 / 52.0 |
+| BASE model with the same neurons' output set to zero (canontest_nat) | 50.2 / 52.0 |
+
+
+## What I am unsure of (follow-up)
+
+- **One seed, one pair of penalties.** The main study's second seed of a sparse run collapsed,
+  so "33 neurons" and "231 neurons" are single draws; the dense numbers are the sturdier ones.
+- **Would more data close the gap to the fully trained LoRA?** At a similar budget rewiring
+  all neurons matches E6's LoRA (point 4), and from 512 to 8,192 pairs natural spans moved from
+  54.2 to 59.8. The LoRA went from 59.5 to 64.8 with four times more data; whether rewiring
+  would follow was not tested (cap). The comparison is also not exact: 32,768 training
+  sequences here against 51,200 there, 16 sequences per step against 512, and a different
+  inference stack (the untrained model does score the same on both).
+- **"Piece shapes, not merge knowledge" is an inference, not a direct test.** It rests on the
+  agreement with E6's model-free regression in level and pattern on natural spans, on the
+  missing jump where the natural cut has more tokens, and on what the neurons respond to. A
+  direct test (wrong cuts built only from frequent, ordinary-looking pieces) was not run.
+- **The natural-span number mixes a count cue with something else.** The same-token-count
+  stratum (386 pairs) is the cleanest: 57 to 59%, intervals excluding 50. Where the natural cut
+  has fewer tokens than the canonical one the sparse models are below chance within-pair.
+- **Whole conversations: essentially nothing** single-context (50 to 51%), a few points
+  within-pair. The isolated-string skill does not carry into a conversation without
+  conversation training, as E6 also found for its LoRA (53.9).
+- **Side effects were not measured for these models.** Several of the rewired neurons change
+  strongly on ordinary text (for example `L45.N7852`: mean absolute change 13 against a
+  standard deviation of 0.2 in the untrained model), so damage of the kind the main study found
+  (letter-answer multiple choice breaking) should be expected until checked.
+- **The neuron analysis covers the 33-neuron model only** and its removal ranking is
+  uninformative (see above); the base-model descriptions come from the strongest activations on
+  about 1,000 ordinary chats.
+- The reference numbers for E6's LoRA on tests (i) to (iv) are E6's own (Tinker); only the
+  conversation row was re-scored on this path. The test pairs and contexts are E6's.
+- The 512-pair dense state is re-used from the main study, so its "train fit" was measured with
+  all twelve trained contexts per pair, the other rows with one context per pair.
+
+## Cost (follow-up)
+
+Modal billing of the E15 app read 2026-11-19T19:09:22-0800: $199.91 in all, $177.20 of it the main study, so **$22.71 for this follow-up** (5.0 H200-hours) against the cap of $45. The billing report lags by up to an hour; use not yet in it is estimated at 0.5 H200-hours ($2.27), i.e. about **$25 in all**.

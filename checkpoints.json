@@ -14157,5 +14157,209 @@
   },
   "created": "2026-11-19T18:00:46-0800",
   "owner": "e14 agent"
+ },
+ {
+  "name": "e15/q38_canon_n512_dense_s0_shuf",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_canon_n512_dense_s0_shuf/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_canon.jsonl.gz[:512]",
+  "description": "E15 sparse rewiring (dense only): canonicality of isolated strings (follow-up), SHUFFLED labels, 512 training pairs, 400 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_canon_n512_dense_s0_shuf/",
+  "train_log": "results/e15_rewire/runs/q38_canon_n512_dense_s0_shuf/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "shuffled",
+   "stages": [
+    {
+     "name": "canon_dense",
+     "kind": "dense",
+     "steps": 400,
+     "lr": 0.0002,
+     "mix": {
+      "canon": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T19:09:11-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_canon_n8192_dense_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_canon_n8192_dense_s0/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_canon.jsonl.gz[:8192]",
+  "description": "E15 sparse rewiring (dense only): canonicality of isolated strings (follow-up), 8192 training pairs, 2048 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_canon_n8192_dense_s0/",
+  "train_log": "results/e15_rewire/runs/q38_canon_n8192_dense_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "canon_dense",
+     "kind": "dense",
+     "steps": 2048,
+     "lr": 0.0002,
+     "mix": {
+      "canon": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T19:09:11-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_canon_n8192_dense_s0_shuf",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_canon_n8192_dense_s0_shuf/stage_0.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_canon.jsonl.gz[:8192]",
+  "description": "E15 sparse rewiring (dense only): canonicality of isolated strings (follow-up), SHUFFLED labels, 8192 training pairs, 2048 steps; 1,114,112 MLP neurons with changed read weights in 64 layers",
+  "results_path": "results/e15_rewire/runs/q38_canon_n8192_dense_s0_shuf/",
+  "train_log": "results/e15_rewire/runs/q38_canon_n8192_dense_s0_shuf/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "shuffled",
+   "stages": [
+    {
+     "name": "canon_dense",
+     "kind": "dense",
+     "steps": 2048,
+     "lr": 0.0002,
+     "mix": {
+      "canon": 1.0
+     }
+    }
+   ],
+   "init": null,
+   "rows": null
+  },
+  "created": "2026-11-19T19:09:11-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_canon_n8192_sel1400_l3e-3_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_canon_n8192_sel1400_l3e-3_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_canon.jsonl.gz[:8192]",
+  "description": "E15 sparse rewiring (dense, then selection): canonicality of isolated strings (follow-up), 8192 training pairs, 1400 steps, penalty 0.003; 33 MLP neurons with changed read weights in 18 layers; started from e15/q38_canon_n8192_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_canon_n8192_sel1400_l3e-3_s0/",
+  "train_log": "results/e15_rewire/runs/q38_canon_n8192_sel1400_l3e-3_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.003,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "canon",
+     "steps": 1400,
+     "freeze_last": 100,
+     "mix": {
+      "canon": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_canon_n8192_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T19:09:11-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
+ },
+ {
+  "name": "e15/q38_canon_n8192_sel1400_l6e-4_s0",
+  "tinker_path": null,
+  "modal_volume": "split-tokens_individual_e15-rewire_kill-2026-11-30",
+  "volume_path": "/runs/q38_canon_n8192_sel1400_l6e-4_s0/delta.pt",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "dataset_path": "data/e15_train_q38_canon.jsonl.gz[:8192]",
+  "description": "E15 sparse rewiring (dense, then selection): canonicality of isolated strings (follow-up), 8192 training pairs, 1400 steps, penalty 0.0006; 231 MLP neurons with changed read weights in 41 layers; started from e15/q38_canon_n8192_dense_s0",
+  "results_path": "results/e15_rewire/runs/q38_canon_n8192_sel1400_l6e-4_s0/",
+  "train_log": "results/e15_rewire/runs/q38_canon_n8192_sel1400_l6e-4_s0/log.jsonl.gz",
+  "experiment": "e15_rewire",
+  "hparams": {
+   "rank": 4,
+   "lr": 0.003,
+   "mask_lr": 0.1,
+   "l0": 0.0006,
+   "warmup": 20,
+   "batch_pairs": 8,
+   "init_log_alpha": 1.0,
+   "clip": 1.0,
+   "seed": 0,
+   "labels": "true",
+   "stages": [
+    {
+     "name": "canon",
+     "steps": 1400,
+     "freeze_last": 100,
+     "mix": {
+      "canon": 1.0
+     }
+    }
+   ],
+   "init": {
+    "run": "q38_canon_n8192_dense_s0",
+    "stage": 0
+   },
+   "rows": null
+  },
+  "created": "2026-11-19T19:09:11-0800",
+  "kill": "2026-11-30",
+  "owner": "e15 agent"
  }
 ]

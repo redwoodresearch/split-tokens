@@ -1,0 +1,57 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "seed": 0,
+ "rank": 4,
+ "lr": 0.003,
+ "mask_lr": 0.1,
+ "l0": 0.0006,
+ "warmup": 20,
+ "batch_pairs": 8,
+ "init_log_alpha": 1.0,
+ "clip": 1.0,
+ "labels": "shuffled",
+ "data": {
+  "canon": {
+   "file": "e15_train_q38_canon",
+   "n": 512
+  }
+ },
+ "dev": {
+  "canonval_syn": {
+   "file": "e15_eval_q38_canonval_syn",
+   "n": 48,
+   "nfr": 1
+  }
+ },
+ "evals": [
+  {
+   "name": "canonval_syn",
+   "file": "e15_eval_q38_canonval_syn",
+   "labels": "shuffled"
+  },
+  {
+   "name": "canontest_random",
+   "file": "e15_eval_q38_canontest_random",
+   "labels": "shuffled"
+  },
+  {
+   "name": "canontest_nat",
+   "file": "e15_eval_q38_canontest_nat",
+   "labels": "shuffled"
+  }
+ ],
+ "name": "q38_canon_n512_dense_s0_shuf",
+ "stages": [
+  {
+   "name": "canon_dense",
+   "kind": "dense",
+   "steps": 400,
+   "lr": 0.0002,
+   "mix": {
+    "canon": 1.0
+   }
+  }
+ ],
+ "dev_every": 100,
+ "code": "a6c6e147a4ed"
+}

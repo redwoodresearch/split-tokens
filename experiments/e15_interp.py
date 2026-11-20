@@ -31,20 +31,24 @@ from e15_run import APP, CALLS, EV, calls, pull
 REGION = {0: "conversation", 1: "differing tokens", 2: "question"}
 
 
-def launch(run: str, task: str, test: str) -> None:
+def launch(run: str, task: str, test: str, max_units: int = 0) -> None:
     R = modal.Cls.from_name(APP, "Rewire")(model=MODELS["q38"])
-    units = json.loads((RES / "runs" / run / "units.json").read_text())["units"]
+    every = units = json.loads((RES / "runs" / run / "units.json").read_text())["units"]
+    if max_units and len(units) > max_units:  # too many to remove one by one: the largest changes
+        norms = modal.Function.from_name(APP, "unit_norms").remote(run)
+        units = [[l, n] for l, n, _ in norms[:max_units]]
+        (RES / "interp").mkdir(exist_ok=True)
+        (RES / "interp" / f"units_{run}.json").write_text(json.dumps({"units": units, "of": len(norms), "rule": "largest coefficient norm"}))  # fmt: skip
     book, stamp = calls(), time.strftime("%Y-%m-%dT%H:%M:%S")
+    extra = [] if task.startswith("canon") else [EV("nat_val")]
     jobs = {
         "removal": R.removal.spawn(
-            run, {"name": task, "file": f"e15_eval_q38_{task}", "n": 150, "nfr": 1}
+            run, {"name": task, "file": f"e15_eval_q38_{task}", "n": 150, "nfr": 1}, units
         ),
         "inspect_ordinary": R.inspect.spawn(run, units, "e15_interp_ordinary", "ordinary"),
         "inspect_task": R.inspect.spawn(run, units, f"e15_interp_task_{task}", "task"),
-        "ablate_tuned": R.score.spawn(run, [EV(test)], "zero_", None, units),
-        "ablate_base": R.score.spawn(
-            f"base_zero_{run}", [EV(test), EV("nat_val")], "", None, units
-        ),
+        "ablate_tuned": R.score.spawn(run, [EV(test)], "zero_", None, every),
+        "ablate_base": R.score.spawn(f"base_zero_{run}", [EV(test), *extra], "", None, every),
     }
     for name, regs in (("span", [1]), ("question", [2]), ("rest", [0]), ("notq", [0, 1])):
         jobs[f"where_{name}"] = R.score.spawn(run, [EV(f"{test}_reg")], f"where_{name}_", None, None, regs)  # fmt: skip
@@ -68,7 +72,8 @@ def analyze(run: str, task: str, test: str) -> None:
     piece = lambda t: tok.decode([int(t)])
     d = pull(run)
     pull(f"base_zero_{run}")
-    units = [tuple(u) for u in json.loads((d / "units.json").read_text())["units"]]
+    sub = RES / "interp" / f"units_{run}.json"  # (a subset was analysed: launch --max-units)
+    units = [tuple(u) for u in json.loads((sub if sub.exists() else d / "units.json").read_text())["units"]]  # fmt: skip
     out = {"run": run, "n_units": len(units), "units": {}}
 
     # ---- removal cost (the original repository's ranking)
@@ -188,5 +193,9 @@ if __name__ == "__main__":
     ap.add_argument("run")
     ap.add_argument("--task", default="char_val")
     ap.add_argument("--test", default="syn_char_n1")
+    ap.add_argument("--max-units", type=int, default=0, help="analyse only the K neurons with the largest change")  # fmt: skip
     a = ap.parse_args()
-    (launch if a.cmd == "launch" else analyze)(a.run, a.task, a.test)
+    if a.cmd == "launch":
+        launch(a.run, a.task, a.test, a.max_units)
+    else:
+        analyze(a.run, a.task, a.test)

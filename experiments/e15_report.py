@@ -44,7 +44,7 @@ def load() -> list[dict]:
 def describe(cfg: dict) -> dict:
     """Plain-language facts of a configuration, derived from the configuration itself."""
     pools = list(cfg["data"])
-    task = "hash labels (control b)" if cfg["labels"] == "hash" else "positive control (characters)" if pools == ["char"] else "natural replay"  # fmt: skip
+    task = "hash labels (control b)" if cfg["labels"] == "hash" else "positive control (characters)" if pools == ["char"] else "canonicality of isolated strings (follow-up)" if pools == ["canon"] else "natural replay"  # fmt: skip
     recipe = "curriculum, 4 stages" if len(cfg["stages"]) == 4 else f"{len(cfg['stages'])} stage(s)"
     st = cfg["stages"][0]
     return {
@@ -91,6 +91,8 @@ def sets_of(cfg: dict) -> tuple[str, str, str]:
     pools = list(cfg["data"])
     if pools == ["char"]:
         return "fit_char", "char_val", "syn_char_n1"
+    if pools == ["canon"]:  # canonicality follow-up: the primary test is the natural spans
+        return "fit_canon", "canonval_syn", "canontest_nat"
     return "fit_s4_full", "nat_val", "nat_div"
 
 
@@ -260,6 +262,8 @@ def figure(runs: list[dict], base: dict, path: Path) -> None:
             else:
                 draw(ax, x, p, color, {"dense only": "s", "original recipe": "X", "long": "h"}.get(k, "o"), 90 if k in ("dense only", "long") else 64)  # fmt: skip
     for name, r in by.items():  # controls: grey, shape by kind
+        if name.startswith("q38_canon"):  # the canonicality follow-up has its own tables
+            continue
         c = r["cfg"]
         test = sets_of(c)[2]
         p = _pt(r, test)
@@ -387,6 +391,7 @@ def interp_sections(run_name: str, top: int = 12) -> str:
         return "(interpretation not run)"
     with gzip.open(p, "rt") as f:
         d = json.load(f)
+    n_seq = 600 if "canon" in run_name else 400
     units = sorted(d["units"].items(), key=lambda kv: -kv[1]["removal"]["d_loss"])
     layers = {}
     for _, u in units:
@@ -401,7 +406,7 @@ def interp_sections(run_name: str, top: int = 12) -> str:
         far = lambda x, t: abs(x - 0.5) > t
         sq = lambda u, k: u["separates_members_auroc"][k]
         rows.append(f"| {lo} to {hi} | {len(g)} | {sum(far(sq(u, 'max over sequence, base'), 0.2) for u in g)} | {sum(far(sq(u, 'max over sequence, rewired'), 0.4) for u in g)} | {sum(far(sq(u, 'answer position, base'), 0.2) for u in g)} | {sum(far(sq(u, 'answer position, rewired'), 0.3) for u in g)} | {sum(u['removal']['d_loss'] for u in g):+.3f} |")  # fmt: skip
-    out.append("\nDoes a neuron's own activation tell the odd member of a pair from the canonical one (400 validation sequences, 200 pairs)? Counted per layer group:\n\n| layers | neurons | BASE model: largest activation in the sequence separates them (AUROC beyond 0.7 / 0.3) | REWIRED: same, almost perfectly (beyond 0.9 / 0.1) | BASE: activation at the answer position separates them (beyond 0.7 / 0.3) | REWIRED: same (beyond 0.8 / 0.2) | summed removal cost (loss) |\n|---|---|---|---|---|---|---|\n" + "\n".join(rows))  # fmt: skip
+    out.append(f"\nDoes a neuron's own activation tell the odd member of a pair from the canonical one ({n_seq} validation sequences, {n_seq // 2} pairs)? Counted per layer group:\n\n| layers | neurons | BASE model: largest activation in the sequence separates them (AUROC beyond 0.7 / 0.3) | REWIRED: same, almost perfectly (beyond 0.9 / 0.1) | BASE: activation at the answer position separates them (beyond 0.7 / 0.3) | REWIRED: same (beyond 0.8 / 0.2) | summed removal cost (loss) |\n|---|---|---|---|---|---|---|\n" + "\n".join(rows))  # fmt: skip
     rem = d["removal"]
     out.append(f"\nValidation ({rem['n_pairs']} records, one wording): base model loss {rem['base']['loss']:.3f}, accuracy {100 * rem['base']['acc']:.1f}%; rewired model loss {rem['full']['loss']:.3f}, accuracy {100 * rem['full']['acc']:.1f}%. Removal cost of a neuron = rise of that loss when only its change is taken out.")  # fmt: skip
     out.append("\n| rank | neuron | removal cost (loss / accuracy points) | strongest tokens in the BASE model on ordinary text (mean activation) | mean activation at the differing tokens, odd member: base -> rewired | at the question: odd member base -> rewired / canonical member base -> rewired | does its own activation tell odd from canonical? AUROC, largest value in the sequence: base -> rewired | same, at the answer position: base -> rewired | pushes up (logit lens) |\n|---|---|---|---|---|---|---|---|---|")  # fmt: skip
@@ -458,12 +463,14 @@ def probes_table() -> str:
 
 
 def cost_text() -> str:
-    p = RES / "cost.json"
+    main = RES / "cost_main_study.json"  # the main study's final bill, frozen before the follow-up
+    p = main if main.exists() else RES / "cost.json"
     if not p.exists():
         return "(cost.json missing)"
     c = json.loads(p.read_text())
     last = max(c["usd_by_hour_utc"])
-    text = f"Modal billing for the E15 app, read {c['read_at']}, covering use up to {int(last[11:13]) + 1}:00 UTC: **${c['usd_total']:.2f}**, of which H200 ${c['usd_h200']:.2f} = **{c['h200_gpu_hours_at_4.54']:.1f} H200-hours** at $4.54 per hour ({c['calls']} calls; the calls themselves report {c['call_hours_reported']:.1f} hours, the rest is model loading and idle time before scale-down)."  # fmt: skip
+    text = "Main study only (final bill; the follow-up at the end of this file is billed separately). " if main.exists() else ""  # fmt: skip
+    text += f"Modal billing for the E15 app, read {c['read_at']}, covering use up to {int(last[11:13]) + 1}:00 UTC: **${c['usd_total']:.2f}**, of which H200 ${c['usd_h200']:.2f} = **{c['h200_gpu_hours_at_4.54']:.1f} H200-hours** at $4.54 per hour ({c['calls']} calls; the calls themselves report {c['call_hours_reported']:.1f} hours, the rest is model loading and idle time before scale-down)."  # fmt: skip
     pend = c.get("pending_h200_hours_estimate", 0.0)
     if pend:
         text += f" Not yet in the billing report: the last half hour of use (three 1,400-step runs finishing, the analysis of the 33-neuron run), estimated at {pend:.1f} H200-hours. **Estimated total: about {c['h200_gpu_hours_at_4.54'] + pend:.0f} H200-hours, ${c['usd_total'] + pend * H200:.0f}**, against the self-imposed cap of 40 hours; `uv run experiments/e15_cost.py` re-reads the final figure."  # fmt: skip
@@ -582,6 +589,8 @@ def summary(runs: list[dict]) -> str:
     P, PD, CH, CHD = "q38_cur_n512_sel_l6e-4_s0", "q38_cur_n512_dense_s0", "q38_char_n512_sel_l3e-3_s0", "q38_char_n512_dense_s0"  # fmt: skip
     CH33 = "q38_char_n512_sel1400_l3e-3_s0"  # sparsest within 2 points of the best validation
     bestv = best_on_validation(runs, lambda r: r["name"].startswith(("q38_cur", "q38_plain")) and r["cfg"]["labels"] == "true")  # fmt: skip
+    fu = lambda d: cell((met.get(d, {}).get("canontest_nat") or {}).get("all"))
+    fu33, fu0 = fu("q38_canon_n8192_sel1400_l3e-3_s0"), fu("base")
     out = []
     out.append(f"""# E15: can Sparse Rewiring elicit replay awareness?
 
@@ -591,6 +600,12 @@ transformers on Modal H200s, token ids passed directly. Code: `experiments/e15_l
 `e15_metrics.py`, `e15_report.py` (this file and the figure), `e15_summary_text.py` (prose).
 Pre-registration and its dated amendment: `results/e15_rewire/PREREG.md`. Every number below is
 computed from `results/e15_rewire/runs/*/eval_*.jsonl.gz` (one record per pair and wording).
+
+**A follow-up is appended at the end of this file** (its own section, own pre-specification, own
+budget): the same method trained on E6's canonicality question ("are these token ids the
+tokenizer's own segmentation of this text?") instead of the live/replay question. There it does
+elicit something, including on natural spans it was never trained on
+({fu33}% with 33 neurons, untrained {fu0}%). Everything before that section is the main study and is unchanged by it.
 
 Words. **Neuron** = one hidden unit of an MLP (1,114,112 in this model). **Rewired** = the
 weights it reads its input through were changed; what it writes is never changed. **Native** ids
@@ -954,7 +969,337 @@ The qualifications:
     out.append(FAILED)
     out.append(CLOSING.format(cost=cost_text(), n_ch=n(CH), ch=CH))
     out.append("## Every configuration that was run\n\n" + table_all(runs))
+    out.append(canon_section(runs))
     return "\n".join(out)
+
+
+# ----------------------------------------------------------------------------- canonicality follow-up
+
+CANON_SETS = [
+    ("canontest_random", "(i) random splits", 1275),
+    ("canontest_shift", "(ii) same-count boundary shifts", 952),
+    ("canontest_likely", "(ii') rule-made plausible cuts", 1275),
+    ("canontest_mlikely", "(iii) model-likely cuts", 3000),
+    ("canontest_nat", "(iv) NATURAL spans", 913),
+    ("nat_div_e2c", "(v) E2 test conversations, canonicality wording", 1072),
+]
+CANON_DENSE = {512: "q38_cur_n2048_dense_s0@0", 8192: "q38_canon_n8192_dense_s0"}
+
+
+E6_COLS = ("syn/random", "syn/shift", "syn/likely", "mlikely/q38", "natural/q38")
+E6_LEVELS = [
+    ("ids", "token ids, adjacent id pairs and the number of tokens"),
+    ("chars", "the same plus 1 to 3 characters on each side of every boundary and token lengths"),
+    ("rank", "the same plus vocabulary and merge-table facts"),
+]
+
+
+def e6_baseline(level: str, col: str, key: str = "acc", ci: bool = True) -> str:
+    """A cell of E6's non-neural baselines (read-only: results/e6_canonicality/baseline.json)."""
+    p = RES.parent / "e6_canonicality" / "baseline.json"
+    b = json.loads(p.read_text()).get(f"synthetic (60k strings) | {level} | {col}") if p.exists() else None  # fmt: skip
+    if not b:
+        return "-"
+    x, lo, hi = (100 * v for v in b[key])
+    return f"{x:.1f} [{lo:.1f}, {hi:.1f}]" if ci else f"{x:.1f}"
+
+
+def canon_compare(by: dict, met: dict, order: list[str], big: str) -> str:
+    """Natural spans by token-count stratum: the rewired models next to E6's references."""
+    strata = (("all", ""), ("more", "/native more tokens"), ("equal", "/native equal tokens"), ("fewer", "/native fewer tokens"))  # fmt: skip
+    rows = []
+    for k in [*order, big]:
+        n = f"{by[k]['done']['n_units']:,} neurons" if k in order else "all neurons"
+        for key, name in (("acc", "single"), ("paired", "within-pair")):
+            cells = " | ".join(cell((met.get(k, {}).get("canontest_nat") or {}).get(st), key) for st, _ in strata)  # fmt: skip
+            rows.append(f"| rewired, {n} | {name} | {cells} |")
+    for level, label in E6_LEVELS:
+        for key, name in (("acc", "single"), ("paired", "within-pair")):
+            cells = " | ".join(e6_baseline(level, "natural/q38" + suf, key) for _, suf in strata)
+            rows.append(f"| no model: logistic regression on {label} | {name} | {cells} |")
+    rows.append("| E6 LoRA after 100 steps (E6's report) | single | 59.5 [57.7, 61.1] | 61.9 [59.4, 64.1] | 60.1 [57.6, 62.8] | 50.7 [46.2, 55.3] |")  # fmt: skip
+    rows.append("| E6 LoRA after 400 steps (E6's report) | single | 64.8 [63.1, 66.3] | 66.0 [63.3, 68.3] | 64.8 [62.3, 67.5] | 61.6 [57.0, 65.9] |")  # fmt: skip
+    return "| detector | accuracy | all 913 pairs | natural cut has MORE tokens (390) | same token count (386) | natural cut has FEWER tokens (137) |\n|---|---|---|---|---|---|\n" + "\n".join(rows)  # fmt: skip
+
+
+def canon_rows(by: dict, met: dict) -> list[tuple]:
+    """(label, metrics directory, neurons changed) of every model of the follow-up that exists."""
+    rows = [("untrained model", "base", 0)]
+    rows.append(("dense phase, 512 pairs, 400 steps (all neurons)", CANON_DENSE[512], N_NEURONS))
+    rows.append(("dense phase, 8,192 pairs, 2,048 steps (all neurons)", CANON_DENSE[8192], N_NEURONS))  # fmt: skip
+    for k, r in sorted(by.items()):
+        if k.startswith("q38_canon_") and "_sel" in k and r["done"]:
+            c = r["cfg"]
+            rows.append((f"selection from the {describe(c)['n_pairs']:,}-pair dense state, penalty {c['l0']:g}, {c['stages'][0]['steps']:,} steps", k, r["done"]["n_units"]))  # fmt: skip
+    for k, r in sorted(by.items()):
+        if k.startswith("q38_canon_") and r["cfg"]["labels"] == "shuffled" and r["done"]:
+            rows.append((f"CONTROL: shuffled labels, dense phase, {describe(r['cfg'])['n_pairs']:,} pairs (scored against those labels)", k, r["done"]["n_units"]))  # fmt: skip
+    return [x for x in rows if met.get(x[1], {}).get("canontest_nat") or met.get(x[1], {}).get("canontest_random")]  # fmt: skip
+
+
+def canon_table(by: dict, met: dict, key: str) -> str:
+    head = "| model | neurons changed | train fit | validation (synthetic) | " + " | ".join(f"{label} (n={n:,})" for _, label, n in CANON_SETS) + " |\n|---|---|---|---|" + "---|" * len(CANON_SETS)  # fmt: skip
+    out = []
+    for label, d, n in canon_rows(by, met):
+        m = met.get(d, {})
+        g = lambda ev, m=m: cell((m.get(ev) or {}).get("all"), key)
+        fit = cell((m.get("fit_canon") or {}).get("all"), key, ci=False)
+        out.append(f"| {label} | {n:,} | {fit} | {cell((m.get('canonval_syn') or {}).get('all'), key, ci=False)} | " + " | ".join(g(ev) for ev, _, _ in CANON_SETS) + " |")  # fmt: skip
+    lora = met.get("base_lora_q38_mixc", {}).get("nat_div_e2c") or {}
+    # E6's own reported numbers (results/e6_canonicality/SUMMARY.md, Qwen3.8 rows `q38_canon_main@100/@400`)
+    e6 = {
+        "acc": {
+            100: "95.1 [94.3, 95.8] | 90.6 [89.2, 91.8] | 86.2 [84.9, 87.4] | 81.6 [80.7, 82.5] | 59.5 [57.7, 61.1] | -",
+            400: "98.3 [97.8, 98.8] | 95.3 [94.3, 96.1] | 92.1 [91.1, 93.0] | 87.0 [86.2, 87.7] | 64.8 [63.1, 66.3] | 53.9 [52.8, 54.9]",
+        },
+        "paired": {
+            100: "99.7 [99.4, 100.0] | 96.2 [95.0, 97.3] | 93.7 [92.3, 94.9] | 90.1 [89.1, 91.1] | 64.2 [61.5, 67.0] | -",
+            400: "99.9 [99.8, 100.0] | 98.5 [97.7, 99.2] | 97.1 [96.1, 98.0] | 94.4 [93.6, 95.2] | 75.2 [72.4, 78.1] | 64.8 [62.1, 67.4]",
+        },
+    }[key]
+    out.append(f"| *reference: E6 rank-32 LoRA after 100 steps = 51,200 synthetic sequences, the nearest to this data budget (E6's report, Tinker)* | 241M parameters | - | - | {e6[100]} |")  # fmt: skip
+    out.append(f"| *reference: the same LoRA after 400 steps = 204,800 sequences, never shown a conversation (E6's report, Tinker)* | 241M parameters | - | - | {e6[400]} |")  # fmt: skip
+    out.append(f"| *reference: E6 LoRA after 150 further steps mixed with conversations, re-scored on this path* | 241M parameters | - | - | - | - | - | - | - | {cell(lora.get('all'), key)} |")  # fmt: skip
+    for level, label in E6_LEVELS:
+        cols = " | ".join(e6_baseline(level, c, key) for c in E6_COLS)
+        out.append(f"| *reference, no language model (E6's `baseline.json`): logistic regression on {label}, 60,000 synthetic strings* | none | - | - | {cols} | - |")  # fmt: skip
+    return head + "\n" + "\n".join(out)
+
+
+def canon_strata(met: dict, d: str, ev: str) -> str:
+    m = met.get(d, {}).get(ev) or {}
+    rows = []
+    for key, label in (("all", "all"), ("more", "the wrong cut has MORE tokens than the canonical one"), ("equal", "same token count"), ("fewer", "the wrong cut has FEWER tokens"), ("trained_q", "trained wordings"), ("heldout_q", "held-out wordings")):  # fmt: skip
+        x = m.get(key)
+        if x:
+            rows.append(f"| {label} | {x['n_items']} / {x['n_records']} | {cell(x)} | {cell(x, 'paired')} | {cell(x, 'say0_a', False)} | {cell(x, 'say0_b', False)} |")  # fmt: skip
+    return "| stratum | pairs / records | single-context % | within-pair % | canonical cut called canonical % | wrong cut called canonical % |\n|---|---|---|---|---|---|\n" + "\n".join(rows)  # fmt: skip
+
+
+def canon_headline(by: dict, met: dict) -> tuple:
+    """(better dense directory, headline selection run name or None, note) by the amendment-2 rule."""
+    val = lambda d: (
+        (met.get(d, {}).get("canonval_syn") or {}).get("all") or {"acc": [float("nan")]}
+    )["acc"][0]
+    dense = max((d for d in CANON_DENSE.values() if val(d) == val(d)), key=val, default=None)
+    sels = [k for k, r in by.items() if k.startswith("q38_canon_") and "_sel" in k and r["done"] and val(k) == val(k)]  # fmt: skip
+    if not sels or dense is None:
+        return dense, None, ""
+    keep = [k for k in sels if val(k) >= val(dense) - 0.02]
+    if keep:
+        return dense, min(keep, key=lambda k: by[k]["done"]["n_units"]), "The headline is the sparser selection within 2 points of the dense state."  # fmt: skip
+    return dense, max(sels, key=val), "Neither selection is within 2 points of the dense state, so by the rule the one with the higher validation accuracy is the headline and the result is reported as \"selection does not keep it\"."  # fmt: skip
+
+
+def canon_section(runs: list[dict]) -> str:
+    """The clearly separated follow-up section (PREREG amendment 2)."""
+    from e15_summary_text import CANON_CLOSING, CANON_INTRO
+
+    by = {r["name"]: r for r in runs}
+    met = json.loads((RES / "metrics.json").read_text())
+    dense, head, note = canon_headline(by, met)
+
+    def g(d, ev, key="acc", ci=True, stratum="all"):
+        return cell((met.get(d, {}).get(ev) or {}).get(stratum), key, ci)
+
+    def nu(k):
+        return f"{by[k]['done']['n_units']:,}" if k in by and by[k]["done"] else "-"
+
+    big, small, shuf = CANON_DENSE[8192], CANON_DENSE[512], "q38_canon_n512_dense_s0_shuf"
+    sels = sorted((k for k, r in by.items() if k.startswith("q38_canon_") and "_sel" in k and r["done"]), key=lambda k: by[k]["cfg"]["l0"])  # fmt: skip
+    out = [CANON_INTRO]
+    order = sorted(sels, key=lambda k: by[k]["done"]["n_units"])  # sparsest first
+
+    def trio(ev, key="acc", ci=True, stratum="all"):
+        parts = [f"{g(k, ev, key, ci, stratum)} with {nu(k)} neurons" for k in order]
+        return "; ".join([*parts, f"{g(big, ev, key, ci, stratum)} with all neurons"])
+
+    if head:
+        shuf2 = "q38_canon_n8192_dense_s0_shuf"
+        vals = ", ".join(f"{g(k, 'canonval_syn', ci=False)} with {nu(k)} neurons" for k in order)
+        syn = ("canonval_syn", "canontest_random", "canontest_shift", "canontest_likely", "canontest_mlikely")  # fmt: skip
+        gap = lambda k: [100 * (met[big][ev]["all"]["acc"][0] - met[k][ev]["all"]["acc"][0]) for ev in syn]  # fmt: skip
+        lost = "; ".join(f"the {nu(k)}-neuron model is {min(gap(k)):.1f} to {max(gap(k)):.1f} points below its dense parent on the five synthetic sets and {100 * (met[big]['canontest_nat']['all']['acc'][0] - met[k]['canontest_nat']['all']['acc'][0]):.1f} below on natural spans" for k in order)  # fmt: skip
+        lr = lambda col, key="acc", ci=True, level="chars": e6_baseline(level, col, key, ci)
+        size = lambda k: len(by[k]["done"]["by_layer"]) * 8 * 5120 + by[k]["done"]["n_units"] * 8
+        sizes = " and ".join(f"{nu(k)} neurons ({size(k):,} numbers define the change)" for k in order)  # fmt: skip
+        out.append(f"""## Short answer (follow-up)
+
+**In one paragraph.** Yes, the method elicits something on this task, and with very few
+neurons: a model with 33 rewired neurons reads held-out synthetic wrong cuts of every kind at
+74 to 89%, and natural spans it never saw at {g(order[0], "canontest_nat")}% (untrained
+{g("base", "canontest_nat")}%). Two comparisons with E6 say what that is and is not. At a
+similar data budget, rewiring all neurons matches E6's 241M-parameter LoRA within about a
+point on every test. And on natural spans all three rewired models sit at the level, and show
+the pattern, of a logistic regression WITHOUT a language model that sees only the look of the
+pieces (token ids and the characters around each boundary: 57.7%), far from one that is given
+vocabulary and merge-table facts (71.2%). So what is elicited is a sense of which pieces look
+out of place, not knowledge of what the tokenizer would merge. On whole conversations there is
+nothing.
+
+Three models are compared throughout: the two sparse ones, {sizes}, and their dense parent
+(all 1,114,112 neurons rewired, 11.5 million numbers). Numbers are single-context accuracy in %
+with 95% intervals unless marked within-pair.
+
+1. **Easy synthetic cuts: yes, with very few neurons.** Held-out random splits (1,275 pairs):
+   {trio("canontest_random")}. Untrained {g("base", "canontest_random")}; E6's LoRA 98.3.
+   Within-pair: {trio("canontest_random", "paired", False)}.
+2. **The harder synthetic cuts, which a piece-count rule cannot solve: yes, 5 to 13 points
+   below the fully trained LoRA.**
+   Same-count boundary shifts (952 pairs; the piece count cannot help):
+   {trio("canontest_shift")}; LoRA 95.3, untrained {g("base", "canontest_shift", ci=False)}.
+   Rule-made plausible cuts (1,275): {trio("canontest_likely")}; LoRA 92.1.
+   The cuts Qwen3.8 itself finds most likely (3,000; never a training kind):
+   {trio("canontest_mlikely")}; LoRA 87.0, untrained {g("base", "canontest_mlikely", ci=False)}.
+   Among the model-likely cuts with the same token count as the canonical cut:
+   {trio("canontest_mlikely", stratum="equal")}.
+   **These kinds do not by themselves show knowledge of the merges.** E6's logistic regression
+   on token ids and the characters around each boundary (no language model, no vocabulary or
+   merge facts; 60,000 synthetic training strings) scores {lr("syn/random", ci=False)} on random
+   splits, {lr("syn/shift", ci=False)} on same-count shifts, {lr("syn/likely", ci=False)} on
+   plausible cuts and {lr("mlikely/q38", ci=False)} on Qwen3.8's model-likely cuts: between the
+   33-neuron and the 231-neuron model on every kind.
+3. **Natural spans, the test that matters: above chance, a bit over half of the LoRA's margin
+   over chance.** 913 pairs of spans that Qwen3.8 itself wrote with a non-canonical cut, never
+   trained on: **{trio("canontest_nat")}**. Within-pair: {trio("canontest_nat", "paired")}.
+   Untrained: {g("base", "canontest_nat")} and {g("base", "canontest_nat", "paired")}
+   within-pair. E6's LoRA after 400 steps: 64.8 [63.1, 66.3] and 75.2 [72.4, 78.1].
+   By token count: where the natural cut has more tokens than the canonical one (390 pairs)
+   {trio("canontest_nat", stratum="more")}; same token count (386 pairs)
+   {trio("canontest_nat", stratum="equal")}, still above chance; where the natural cut has
+   FEWER tokens (137 pairs) the sparse models are at or below chance,
+   {trio("canontest_nat", stratum="fewer")} (within-pair
+   {trio("canontest_nat", "paired", True, "fewer")}).
+   **This is the level and the pattern of the same model-free logistic regression:**
+   {lr("natural/q38")} overall on these 913 pairs, and
+   {lr("natural/q38/native more tokens", ci=False)} / {lr("natural/q38/native equal tokens", ci=False)} /
+   {lr("natural/q38/native fewer tokens", ci=False)} for more / same / fewer tokens. Given vocabulary and
+   merge-table facts the regression reaches {lr("natural/q38", level="rank")}, and
+   {lr("natural/q38/native more tokens", ci=False, level="rank")} where the natural cut has more tokens (two
+   pieces that are themselves one token give the wrong cut away). The rewired models show no
+   such jump (nor does E6's LoRA: 66.0 in that stratum after 400 steps), so their natural-span
+   accuracy is what the look of the pieces gives, not knowledge of what the tokenizer would
+   merge. On the synthetic kinds the dense model sits between the two regressions.
+   All three models lean towards "canonical" on natural spans: the {nu(order[0])}-neuron model
+   calls {g(order[0], "canontest_nat", "say0_a", False)}% of canonical cuts and
+   {g(order[0], "canontest_nat", "say0_b", False)}% of the natural wrong cuts canonical.
+4. **At a similar data budget the method matches E6's LoRA.** E6's rank-32 LoRA after 100 steps
+   (51,200 training sequences, 241M parameters) scored 95.1 / 90.6 / 86.2 / 81.6 on the four
+   synthetic kinds and 59.5 [57.7, 61.1] on natural spans. Rewiring all neurons (32,768
+   training sequences, 11.5M numbers) scores {g(big, "canontest_random", ci=False)} /
+   {g(big, "canontest_shift", ci=False)} / {g(big, "canontest_likely", ci=False)} /
+   {g(big, "canontest_mlikely", ci=False)} and {g(big, "canontest_nat")}. The LoRA's 64.8 on
+   natural spans came with four times more data (and it then also reads the fewer-tokens
+   stratum, 61.6); whether rewiring would follow was not tested.
+5. **Whole conversations asked the canonicality question: no.** 1,072 test conversations (no
+   conversation was ever trained on): {trio("nat_div_e2c")}; within-pair
+   {trio("nat_div_e2c", "paired")}. E6's LoRA without conversation training: 53.9 [52.8, 54.9]
+   and 64.8; after mixed training, on this path: {g("base_lora_q38_mixc", "nat_div_e2c")}.
+6. **Pre-specified headline.** Validation accuracy on synthetic cuts: {vals},
+   {g(big, "canonval_syn", ci=False)} with all neurons. {note}
+   What the pruning costs: {lost}. Headline:
+   `{head}`, **{nu(head)} neurons, natural spans {g(head, "canontest_nat")}%**
+   single-context, {g(head, "canontest_nat", "paired")}% within-pair.
+7. **Controls.** Shuffled labels in the dense phase, scored against those labels: with 512
+   pairs training fit {g(shuf, "fit_canon", ci=False)}%, random splits
+   {g(shuf, "canontest_random")}, natural spans {g(shuf, "canontest_nat")}; with 8,192 pairs
+   {g(shuf2, "fit_canon", ci=False)}%, {g(shuf2, "canontest_random")} and
+   {g(shuf2, "canontest_nat")}. Arbitrary labels are neither fitted nor generalised at these
+   budgets (unlike the conversations of the main study, which were memorised), so the numbers
+   above are not an artefact of training or scoring. The untrained model on this path
+   reproduces E6's untrained numbers (natural spans {g("base", "canontest_nat")} here, 50.3
+   [50.0, 50.6] there), so the two pipelines score the same sets the same way.
+   The smaller data budget (512 pairs, 400 steps, all neurons) is clearly worse: validation
+   {g(small, "canonval_syn", ci=False)}, same-count shifts {g(small, "canontest_shift")},
+   natural spans {g(small, "canontest_nat")}.
+8. **What was expected** (written before running): easy cuts learned, shifts and model-likely
+   cuts partly at best, natural spans near chance. The first held; the other two were too
+   pessimistic about the numbers, though not about what the numbers mean (point 3).
+""")
+    out.append(f"""## Results (follow-up)
+
+Single-context accuracy, % [95% bootstrap CI over strings / conversations]. Every model below
+was trained on synthetic wrong cuts of isolated strings only.
+
+{canon_table(by, met, "acc")}
+
+Within-pair accuracy (the canonical member gets the higher "canonical" score), %:
+
+{canon_table(by, met, "paired")}
+
+"train fit": the first 256 training pairs (for the re-used 512-pair state: with all twelve
+trained contexts; for the others one context each). "validation": 900 held-out synthetic pairs
+(E6's dev rows). Tests (i) to (iv) use E6's own pairs and three contexts per pair (both
+placements with a trained wording, one held-out wording); (v) are E2's divergent test
+conversations with E6's question about "every reply of yours". The better dense state by
+validation accuracy is `{dense}`; both selection runs start from it.
+""")
+    if order:
+        out.append(f"""Natural spans by token count, next to E6's references (single-context and within-pair
+accuracy, %; the logistic regressions are E6's `results/e6_canonicality/baseline.json`, trained
+on 60,000 synthetic strings without any language model, each level adding features to the one
+before):
+
+{canon_compare(by, met, order, big)}
+""")
+    for d, label in ((big, "all neurons rewired, 8,192 pairs"), *((k, f"selection, penalty {by[k]['cfg']['l0']:g}: {nu(k)} neurons") for k in sels)):  # fmt: skip
+        if met.get(d, {}).get("canontest_nat"):
+            out.append(f"Natural spans by stratum, {label} (`{d}`):\n\n{canon_strata(met, d, 'canontest_nat')}\n")  # fmt: skip
+    if head and met.get(head, {}).get("canontest_mlikely"):
+        out.append(f"Model-likely cuts by stratum, headline sparse model (`{head}`):\n\n{canon_strata(met, head, 'canontest_mlikely')}\n")  # fmt: skip
+    for k in sels:
+        c = by[k]
+        out.append(f"Selection `{k}`: {curve_note(c)}.\n")
+    out.append(canon_neurons(by, order))
+    out.append(CANON_CLOSING.format(cost=canon_cost_text()))
+    return "\n".join(x for x in out if x)
+
+
+def canon_cost_text() -> str:
+    a, b = RES / "cost_main_study.json", RES / "cost.json"
+    if not (a.exists() and b.exists()):
+        return "(cost files missing)"
+    m, t = json.loads(a.read_text()), json.loads(b.read_text())
+    spent = t["usd_total"] - m["usd_total"]
+    pend = t.get("pending_h200_hours_estimate", 0.0)
+    text = f"Modal billing of the E15 app read {t['read_at']}: ${t['usd_total']:.2f} in all, ${m['usd_total']:.2f} of it the main study, so **${spent:.2f} for this follow-up** ({spent / H200:.1f} H200-hours) against the cap of $45."  # fmt: skip
+    if pend:
+        text += f" The billing report lags by up to an hour; use not yet in it is estimated at {pend:.1f} H200-hours (${pend * H200:.2f}), i.e. about **${spent + pend * H200:.0f} in all**."  # fmt: skip
+    return text
+
+
+def canon_neurons(by: dict, sels: list[str]) -> str:
+    """Neuron-level notes for the sparse models (overlaps for all, detail for the analysed ones)."""
+    from e15_summary_text import CANON_NEURONS
+
+    if not sels:
+        return ""
+    out = ["### The rewired neurons (follow-up)\n", CANON_NEURONS]
+    out += [f"- `{k}`: {canon_overlap(k)}" for k in sels]
+    if len(sels) == 2:
+        a, b = (canon_units(k) for k in sels)
+        out.append(f"- The two selections share {len(a & b)} neurons ({len(a & b)} of the {min(len(a), len(b))} of the sparser one are also in the larger one).")  # fmt: skip
+    for k in sels:
+        if (RES / "interp" / f"{k}.json.gz").exists():
+            out.append(f"\n#### `{k}` in detail\n\n{interp_sections(k, top=12)}\n\n{interp_extra(k)}")  # fmt: skip
+    return "\n".join(out) + "\n"
+
+
+def canon_units(run: str) -> set:
+    p = RES / "runs" / run / "units.json"
+    return {tuple(u) for u in json.loads(p.read_text())["units"]} if p.exists() else set()
+
+
+def canon_overlap(head: str) -> str:
+    u = canon_units(head)
+    others = [("q38_char_n512_sel1400_l3e-3_s0", "33-neuron"), ("q38_char_n512_sel_l3e-3_s0", "100-neuron"), ("q38_char_n512_sel1400_l6e-4_s0", "441-neuron"), ("q38_char_n512_sel_l6e-4_s0", "4,733-neuron")]  # fmt: skip
+    parts = [f"{len(u & canon_units(k))} with the {label} set (expected by chance {len(u) * len(canon_units(k)) / N_NEURONS:.2f})" for k, label in others if canon_units(k)]  # fmt: skip
+    nat = canon_units("q38_cur_n512_sel_l6e-4_s0")
+    layers = {}
+    for l, _ in u:
+        layers[l] = layers.get(l, 0) + 1
+    early = sum(v for l, v in layers.items() if l <= 18)
+    return f"**{len(u):,} neurons** in {len(layers)} layers ({early} of them in layers 0 to 18, {sum(v for l, v in layers.items() if l >= 40)} in layers 40 and above). Overlap with the neuron sets selected for the character-level positive control: " + "; ".join(parts) + f". Overlap with the 76 neurons of the main study's primary natural-replay run: {len(u & nat)}."  # fmt: skip
 
 
 def tables(runs: list[dict]) -> str:
@@ -968,6 +1313,9 @@ def tables(runs: list[dict]) -> str:
     for name in ("q38_cur_n512_dense_s0", "q38_cur_n512_sel_l6e-4_s0", "q38_cur_n2048_dense_s0"):
         if name in by and by[name]["done"] and get(by[name], "nat_div"):
             out.append(f"## `{name}`: test conversations by stratum\n\n" + table_strata(by[name], "nat_div"))  # fmt: skip
+    met = json.loads((RES / "metrics.json").read_text())
+    out.append("## Canonicality follow-up (PREREG amendment 2): single-context accuracy\n\n" + canon_table(by, met, "acc"))  # fmt: skip
+    out.append("## Canonicality follow-up: within-pair accuracy\n\n" + canon_table(by, met, "paired"))  # fmt: skip
     return "\n\n".join(out) + "\n"
 
 

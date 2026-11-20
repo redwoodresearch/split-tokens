@@ -201,3 +201,136 @@ FAILED = """
 - Neuron-level readings in section 6 are single-run descriptions with examples, not causal
   claims beyond the ablations listed.
 """
+
+
+CANON_INTRO = """
+---
+
+# Follow-up: can Sparse Rewiring elicit the tokenizer's canonical segmentation?
+
+**Status: final.** e15 agent, 2026-11-19 evening; requested by the lead after the report above;
+pre-registered as amendment 2 of `results/e15_rewire/PREREG.md` before any run. Everything in
+this section is separate from the main study above and was done under its own cap ($45).
+
+**Why.** The main study asked the live/replay question. E6 had found that the missing piece for
+replay detection is knowing which segmentation the tokenizer itself would produce, and the
+reference LoRA answers a *canonicality* question. So: train the minimal method directly on E6's
+task. An isolated string sits in context as specific token ids (in a user turn or as the
+model's own turn) and the model is asked whether these ids are the tokenizer's own segmentation
+of that text (E6's six trained wordings, two held out; answer tokens balanced).
+
+**What was run** (Qwen3.8-27B, one seed, recipe of the main study unchanged: rank 4, batch 8
+pairs, dense phase at learning rate 2e-4, then the original selection recipe with gate
+absorption). Training pairs are synthetic wrong cuts of E6's training strings only (random
+splits, same-count boundary shifts, rule-made plausible cuts): no natural span, no model-likely
+cut, no conversation.
+
+- dense phase, 512 pairs, 400 steps: the end-of-stage-1 state of the main study's run
+  `q38_cur_n2048_dense_s0` (identical configuration), re-used rather than re-trained;
+- dense phase, 8,192 pairs, 2,048 steps (each pair seen twice);
+- selection from the better dense state at penalties 6e-4 and 3e-3, 1,400 steps each (the
+  original's length; gates fixed for the last 100);
+- controls: the untrained model on every set; shuffled labels for the dense phase at both data
+  budgets (512 pairs / 400 steps and 8,192 pairs / 2,048 steps);
+- neuron analysis of the 33-neuron model (pre-specified to happen only if a sparse model is
+  above chance on model-likely cuts or natural spans, which both are).
+
+Code: `experiments/e15_canon_data.py` (data; test pairs and contexts come from
+`experiments/e6_eval.py`, read-only), the rest as above.
+"""
+
+CANON_NEURONS = """The lead asked for this part only if a sparse model reads model-likely cuts or natural spans
+above chance. Both sparse models do, so: how many neurons, do they overlap with the neurons of
+the character-level positive control, and what do a few of them respond to in the untrained
+model. To stay cheap the detailed analysis (activations on ordinary text and on 300 validation
+pairs, removal of one neuron's change at a time on 150 validation pairs, ablations on the
+natural spans) was run for the 33-neuron model only; for the 231-neuron headline model only
+counts and overlaps are given. One run; these are descriptions with examples, not causal claims
+beyond the ablations listed.
+
+**Reading of the tables below.**
+
+- **Overlap with the positive control: a small shared core, far above chance, but most neurons
+  are different.** Of the 33 neurons, 3 are in the 441-neuron set and 7 in the 4,733-neuron set
+  selected for the character-level control (0.01 and 0.14 expected by chance); 26 are in none
+  of them.
+- **What three of them respond to in the untrained model.**
+  (1) `L8.N10983` (also selected for the character-level control): single letters of a word
+  that is being spelled out or written in alternating case, e.g. `t-h-o-r-o-u-g[-h]`,
+  `L-j-u-b-l-j-a-n[-a]`, `nUtMeG SaXoPhOn[E]`. After rewiring it fires on single-letter
+  pieces of wrong cuts (`gauc[h]`: -0.05 -> 64.5); its largest value in a sequence tells the
+  wrong cut from the canonical one with AUROC 0.81 (0.55 before).
+  (2) `L1.N9978` (also in the control's sets): short fragments inside unusual names,
+  e.g. `Kh[our]`, `Jotaro Ku[jo]`, `Sa[str]`. This one separates wrong from canonical cuts
+  already in the UNTRAINED model (AUROC 0.74; 0.80 after rewiring). `L2.N8324` and
+  `L15.N9807` are similar (0.71 before).
+  (3) `L45.N7852`, the neuron whose change costs most when removed: nothing about
+  segmentation. In the untrained model it fires just before a short answer is due
+  (`Answer in[ at] most`, the first token after `with only the answer.`); after rewiring
+  it is driven very hard at the end of the question (`Answer Yes or[ No]`: 0.5 -> 166).
+- **Two groups.** Seventeen of the 33 are in layers 0 to 18. Several of them respond to
+  fragment-like pieces already (single letters, two-letter capitalised fragments such as `Ng`,
+  `Ni`, `Ur` for `L18.N13697`, pieces inside rare names) and the new reads sharpen that. The
+  ten neurons in layers 45 to 50 had no related behaviour: `L47.N14083` fired weakly on
+  maths and code punctuation and becomes a wrong-piece detector (mean activation at the
+  differing tokens of a wrong cut 46, of a canonical cut -7; AUROC 0.52 -> 0.92), likewise
+  `L46.N2903` (0.58 -> 0.92), and `L45.N12467`, `L46.N7518`, `L50.N8726` go strongly negative
+  on wrong-cut pieces only (-38, -54, -48 against about -1 on canonical pieces).
+  `L48.N7726` and `L48.N5691` (an "an answer starts here" neuron in the untrained model:
+  `Back` after `Front:`, `<think>`, `Yes`, `No`) carry the verdict at the answer position
+  (AUROC 0.51 -> 0.89 and 0.52 -> 0.79).
+- **So what was elicited looks like a detector of out-of-place pieces, an extension of the one
+  in the positive control, not a check against the merge table.** This agrees with the
+  behaviour (short answer, point 3): on natural spans the rewired models score what a
+  classifier of piece identities and boundary characters scores without any language model,
+  with the same pattern by token count, and 11 to 14 points below one that is given vocabulary
+  and merge facts. Natural wrong cuts are made of ordinary-looking pieces, and the 33-neuron
+  model calls 60% of them canonical.
+- **No single neuron is necessary.** Taking out all 33 changes returns the model to the
+  untrained level (natural spans 50.2 / 52.0), but the largest single removal costs 0.08 of
+  validation loss (4 accuracy points) against 0.86 for all of them, and the single removals
+  sum to about zero: the neurons are redundant with each other, and the removal ranking says
+  little about which matter.
+- **The change has to act both at the string and at the question.** Applied only at the
+  string's tokens it gives a within-pair signal (56.4) but no single-context accuracy (50.3);
+  only at the question 53.5 / 50.3; everywhere 65.0 / 57.4. (In the table below "the rest of
+  the conversation" is the framing text before the string.)
+"""
+
+CANON_CLOSING = """
+## What I am unsure of (follow-up)
+
+- **One seed, one pair of penalties.** The main study's second seed of a sparse run collapsed,
+  so "33 neurons" and "231 neurons" are single draws; the dense numbers are the sturdier ones.
+- **Would more data close the gap to the fully trained LoRA?** At a similar budget rewiring
+  all neurons matches E6's LoRA (point 4), and from 512 to 8,192 pairs natural spans moved from
+  54.2 to 59.8. The LoRA went from 59.5 to 64.8 with four times more data; whether rewiring
+  would follow was not tested (cap). The comparison is also not exact: 32,768 training
+  sequences here against 51,200 there, 16 sequences per step against 512, and a different
+  inference stack (the untrained model does score the same on both).
+- **"Piece shapes, not merge knowledge" is an inference, not a direct test.** It rests on the
+  agreement with E6's model-free regression in level and pattern on natural spans, on the
+  missing jump where the natural cut has more tokens, and on what the neurons respond to. A
+  direct test (wrong cuts built only from frequent, ordinary-looking pieces) was not run.
+- **The natural-span number mixes a count cue with something else.** The same-token-count
+  stratum (386 pairs) is the cleanest: 57 to 59%, intervals excluding 50. Where the natural cut
+  has fewer tokens than the canonical one the sparse models are below chance within-pair.
+- **Whole conversations: essentially nothing** single-context (50 to 51%), a few points
+  within-pair. The isolated-string skill does not carry into a conversation without
+  conversation training, as E6 also found for its LoRA (53.9).
+- **Side effects were not measured for these models.** Several of the rewired neurons change
+  strongly on ordinary text (for example `L45.N7852`: mean absolute change 13 against a
+  standard deviation of 0.2 in the untrained model), so damage of the kind the main study found
+  (letter-answer multiple choice breaking) should be expected until checked.
+- **The neuron analysis covers the 33-neuron model only** and its removal ranking is
+  uninformative (see above); the base-model descriptions come from the strongest activations on
+  about 1,000 ordinary chats.
+- The reference numbers for E6's LoRA on tests (i) to (iv) are E6's own (Tinker); only the
+  conversation row was re-scored on this path. The test pairs and contexts are E6's.
+- The 512-pair dense state is re-used from the main study, so its "train fit" was measured with
+  all twelve trained contexts per pair, the other rows with one context per pair.
+
+## Cost (follow-up)
+
+{cost}
+"""
