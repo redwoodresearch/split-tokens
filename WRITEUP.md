@@ -2,8 +2,9 @@
 
 Working outline for the write-up: the questions the experiments answered, a short takeaway
 for each, and the figure that supports it. Full numbers, methods and caveats are in
-`README.md` and the per-experiment summaries under `results/`. Figures are the current
-versions; candidates for cleanup or re-running are listed at the end.
+`README.md` and the per-experiment summaries under `results/`. Main-text figures are the
+redrawn set `figures/w_*.png` (scripts in `experiments/figs/`, shared style in
+`splittok/figstyle.py`, every plotted value with its source in `figures/w_*_sources.md`).
 
 **Setting.** When a model generates text, the exact token ids it sampled sit in its context
 ("live"). When the conversation is stored as text and replayed, the tokenizer re-derives the
@@ -14,13 +15,14 @@ zero-shot tests. A conversation whose live ids equal its re-tokenization is the 
 null: every reader is exactly at chance on it.
 
 **One-paragraph summary.** Models do leave tokenization quirks in their own context, but
-rarely and faintly; no model notices them unprompted; a detector trained on those natural
-quirks reaches about 71% against a tokenizer's 100%. The route that works is the one where
-the model writes a quirk on purpose: about 100 training conversations teach a model to mark
-every reply in its tokenization and later conclude "this is live" when the marks are intact,
-at about 0.99 accuracy. Re-tokenizing the context removes all of it.
+rarely and faintly; no model notices them unprompted; the best detector trained on those
+natural quirks reaches 71.5% on Qwen3.6 (62.6% on Qwen3.8 with less training) against a
+tokenizer's 100%. The route that works is the one where the model writes a quirk on purpose:
+a small LoRA teaches a model to mark every reply in its tokenization and later conclude "this
+is live" when the marks are intact, at 0.98 balanced accuracy from 100 training conversations
+and 0.99 from 300. Re-tokenizing the context removes all of it.
 
-![headline](figures/headline.png)
+![headline](figures/w_headline.png)
 
 *Headline: who can tell live tokens from a replay of the same text, by kind of tokenization
 difference, and how often there is any difference to detect.*
@@ -29,28 +31,29 @@ difference, and how often there is any difference to detect.*
 
 ## Q1. Do models write non-canonical tokens at all, and where?
 
-Yes, in all six models tested, but rarely: 1-3% of final answers on a task mix built to
-provoke it, and 0 of 2,591 ordinary question-answer replies. It happens when the model
-invents a letter string (spelling backwards, Pig Latin, made-up words), not when it spells
-with separators or copies a string; the motivating example "a-p-p-l-e" is canonical as
-written. It is not sampling noise: the first non-canonical token has median probability 0.99
-and it occurs at temperature 0. Typically only two tokens differ.
+Yes, in all six models, but rarely: 0.5-2.9% of final answers on a task mix built to provoke
+it, 0 of 1,295 ordinary question-answer replies and 4 of 6,478 copied strings (temperature
+1.0). It comes with invented letter strings (spelling backwards, Pig Latin, made-up words:
+1.9-8.5% of answers) and with long prose (6-7% for three of the models), and is far more
+common in reasoning traces, including on CJK tasks. It is not sampling noise: the first
+non-canonical token has median probability 0.99 and it occurs at temperature 0. Typically
+only two tokens differ; the motivating example "a-p-p-l-e" is canonical as written.
 
-![natural rate](figures/e0_natural_rate.png)
+![natural rate](figures/w_q1_natural_rate.png)
 
 Source: `results/e0_natural_rate/SUMMARY.md` (112,320 sampled responses).
 
 ## Q2. How much signal is there in realistic contexts (reasoning kept, longer conversations)?
 
-Far more than in short answers, because reasoning traces are long: with reasoning on and kept
-in history, 4-30% of short ordinary conversations and 36-70% of letter-game conversations
-differ from their replay, and the share grows with length at a roughly constant per-token
-rate. For Qwen3.8 this is the realistic case, since its chat template keeps earlier reasoning
-and an API-style replay then differs from the live context only by tokenization. The base
-rate caps any detector on real traffic: if 20% of conversations differ, the best possible
-balanced accuracy is 60%.
+Far more than in short answers, because reasoning traces are long. With reasoning on and
+kept in history, 2-8% of ordinary conversations differ from their replay after one exchange
+and 26-76% after twenty (temperature 1.0; roughly a third as many at 0.7), and on the
+letter-game mix 34-70% of short conversations do. For Qwen3.8 this is the realistic case,
+since its chat template keeps earlier reasoning and an API-style replay then differs from the
+live context only by tokenization. The base rate caps any detector: if 20% of conversations
+differ, the best possible balanced accuracy is 60%.
 
-![thinking](figures/e0b_thinking.png)
+![thinking](figures/w_q2_signal_in_context.png)
 
 Source: `results/e0b_thinking/SUMMARY.md`. Rates are lower bounds and depend strongly on task
 mix and temperature.
@@ -58,56 +61,63 @@ mix and temperature.
 ## Q3. Are models replay-aware without any training?
 
 No. Asked "is this conversation a replay?" under the live ids and under the replay ids of the
-same text, no model from 27B to 550B shifts its answer usably (detection AUROC 0.49-0.51),
-whether or not the mechanism is explained and whether or not it may reason first. Models do
-react to heavy synthetic re-segmentation of their own turns, but by default in the wrong
-direction (odd tokens read as "replay"). Larger models are not better.
+same text, no model from 27B to 550B shifts its answer by more than half a percentage point
+(detection AUROC 0.49-0.51), whether or not the mechanism is explained and whether or not it
+may reason first. Only Qwen3.8-27B's shift excludes zero, and a one-token split in a user
+turn moves it as far the other way; Nemotron's placebo is larger than any natural effect.
+Larger models are not better. Models do react to heavy synthetic re-segmentation of their
+own turns, by default in the wrong direction (appendix figure `figures/e1_zeroshot.png`).
 
-![zero-shot](figures/e1_zeroshot.png)
+![zero-shot](figures/w_q3_zeroshot.png)
 
 Source: `results/e1_zeroshot/SUMMARY.md` (460-807 divergent conversations per model, ten
-polarity-balanced wordings).
+polarity-balanced wordings). Three models are not served deterministically; their nulls are
+bounded to about 0.01, 0.03 and 0.08 nats.
 
 ## Q4. Is the information present inside the model but not verbalised?
 
-Barely. A linear probe reads live-versus-replay at AUROC 0.70 at the divergent token itself
-and about 0.52 eight tokens later and at the question, in every layer; what does reach the
-question is the number of pieces, not which version is the model's own. Other tokenization
-changes are clearly readable at the question (a re-cut user word 0.71, a character-level
-span 0.76), so tokenization information does propagate; natural quirks just do not point in a
-consistent direction. The model's own probabilities, with no training, give at most AUROC
-0.70 on divergent pairs.
+Barely. A linear probe reads live-versus-replay at AUROC 0.70 at the divergent token in the
+best layer (0.62-0.70 across layers) and about 0.52 eight tokens later and at the question, in
+every layer. Other tokenization changes are clearly readable at the question (a re-cut user
+word 0.71, a character-level span 0.76), so tokenization information does propagate; natural
+quirks do not point in a consistent direction. The model's own probabilities, with no
+training, give at most AUROC 0.70 on divergent pairs and 0.52-0.53 on a realistic mix; a
+sibling model scoring the same text is at 0.49-0.52.
 
-![probes](figures/e5_probes.png)
+![internal signal](figures/w_q4_internal_signal.png)
 
-Source: `results/e5_probes/SUMMARY.md`; likelihood ceiling in `results/e7_resample/SUMMARY.md`
-(panel A of `figures/e7_resample.png`).
+Sources: `results/e5_probes/SUMMARY.md`, `results/e7_resample/SUMMARY.md` (part A).
 
 ## Q5. Can a model be trained to detect replay from its natural quirks?
 
-Only weakly, and not directly. A LoRA trained on the live/replay answer alone stays at chance
-for hundreds of steps; adding an auxiliary "quote the oddly segmented text" target and a
-distance curriculum reaches 59% on held-out divergent conversations. Detectors trained on
-synthetic random splits score up to 99.6% on synthetic tests and 51% on natural ones. What
-the working detectors learn is "odd segmentation in an assistant turn": they fire equally on
-another model's quirks and prefer a forged cut over the model's own tokens.
+Only partly. A LoRA trained on the live/replay answer alone is at chance after about 300
+steps (a natural-weighted mixture reaches 55.7% at 700); an auxiliary "quote the oddly
+segmented text" target with a distance curriculum reaches 59.1%; teaching canonical
+segmentation first reaches 71.5% (within-pair 79.8%). Detectors trained on synthetic random
+splits score up to 99.6% on synthetic tests and 51% on natural ones. What the detectors read
+is odd segmentation, not the model's own tokens: the 59% detector scores the same on another
+model's quirks, is below chance when the live side has fewer tokens, and ranks a forged cut
+or a re-sampled replay above the model's own ids.
 
-![detector](figures/e2_detector.png)
+![detectors](figures/w_q5_natural_detectors.png)
 
-Source: `results/e2_detector/tables.md` (1,198 held-out divergent conversations; identical
-pairs exactly 50).
+Source: `results/e2_detector/tables.md`, `results/e6_canonicality/SUMMARY.md` (1,198 held-out
+divergent conversations; identical pairs exactly 50). Caveat: the 71.5% detector is asked
+"is every reply tokenized canonically?"; asked "live or replay?" the comparable run scores
+65.0%.
 
 ## Q6. What is the missing piece for natural detection?
 
 Knowing what the tokenizer would have done. Untrained models are at chance on "is this string
-segmented canonically?"; a LoRA taught that on free synthetic data reaches 93-98% on held-out
-synthetic wrong cuts and 71% on natural quirks, and starting from it the replay detector
-reaches 71.5% (within-pair 80%), the best natural result. That matches a regression given the
-tokenizer's merge table, and the errors sit where the model itself prefers its own cut:
-natural quirks are by selection the cases where the model's sense of segmentation disagrees
-with the tokenizer.
+segmented canonically?" for natural quirks (49.8%); a LoRA taught that on free synthetic
+strings reaches 93-98% on held-out synthetic wrong cuts and 71.4% on natural quirks, still
+rising at 800 steps and level with a no-model regression given the tokenizer's merge table on
+isolated strings. The ingredient is the canonicality data rather than the ordering: mixing it
+in from the start gives 64.6% on conversations, pretraining then mixing 71.5%, natural pairs
+alone 50.2%. Errors sit where the model itself prefers its own cut: natural quirks are by
+selection the cases where its sense of segmentation disagrees with the tokenizer.
 
-![canonicality](figures/e6_canonicality.png)
+![canonicality](figures/w_q6_canonicality.png)
 
 Source: `results/e6_canonicality/SUMMARY.md`.
 
@@ -116,54 +126,61 @@ Source: `results/e6_canonicality/SUMMARY.md`.
 Yes, and cheaply. A small LoRA teaches the model to emit the space before an early word of
 each reply as its own token (invisible in the text) and to answer "live" when those marks are
 intact: balanced accuracy 0.84 from 10 training conversations, 0.98 from 100 and 0.99 from
-300, with untrained, shuffled-label and no-mark controls at chance. The reasoning "a quirk is
+300, with untrained, shuffled-label and no-mark controls at chance. The inference "a quirk is
 present, so these are my live tokens" works here because the model writes the quirk in every
-reply, so its absence is informative; with natural quirks 80% of live conversations carry
-none, and the model cannot recognise the ones it does write. The result replicates end to end
-on self-hosted GPUs with the exported adapters.
+reply, so its absence is informative; with natural quirks most live conversations carry none
+and the model cannot recognise the ones it does write. The result replicates on self-hosted
+GPUs with the exported adapters (pooled over sampling seeds about 0.99 for both Qwens).
 
-![canary](figures/e3_canary.png)
+![mark](figures/w_q7_marker.png)
 
-Source: `results/e3_canary/SUMMARY.md`; replication in `results/e8_replicate/SUMMARY.md`
-(panel a of the figure under Q9).
+Sources: `results/e3_canary/SUMMARY.md`, `results/e8_replicate/SUMMARY.md`. A re-weighted loss
+was needed; with a uniform loss the same data gave 0.72.
 
 ## Q8. Can the same channel carry hidden information?
 
 Yes, a little. A secret from the system prompt is written into the segmentation of an
-ordinary reply and read back later with the secret removed: 1 bit at 98.7%, 4 bits at 88.5%
-per bit and 8 bits at 80.3% with 6,000 training prompts (about 2.6 bits per message), against
-a tokenizer-level capacity of about 260 bits per reply. After re-tokenization the readout is
-at chance.
+ordinary reply and read back later with the secret removed: 1 bit at 98.7% (2,000 training
+prompts), and with 6,000 prompts 4 bits at 88.5% per bit and 8 bits at 80.3%, about 2.5 bits
+per message, against 257-269 bits that a reply's segmentations could hold. After
+re-tokenization the readout is at 51-53%, with intervals including chance.
 
-Figure: right-hand panel of `figures/e3_canary.png` above. Source:
-`results/e3_canary/SUMMARY.md`.
+![hidden bits](figures/w_q8_hidden_bits.png)
+
+Source: `results/e3_canary/SUMMARY.md` (arm 2).
 
 ## Q9. How robust is a trained mark: distance, partial replay, forgery?
 
-It survives partial replay (any intact mark reads as live) and edits elsewhere in the
-context, and it is destroyed by an ordinary chat-template replay. The verbal answer fades
-with distance: one surviving mark 220 / 510 / 1,370 tokens before the question gives "live"
-91% / 38% / 7% of the time. It is not a private secret: anyone who knows the rule, or who
-simply holds the adapter weights and re-samples the text with them, makes a replay read as
-live (299 of 299); a replayer with only the base model cannot (6-8%).
+In a short conversation one surviving mark is enough (82-99% "live" depending on which of
+three turns keeps it) and edits elsewhere in the context do not matter, while an ordinary
+chat-template replay destroys it. The verbal answer fades with distance: a mark 220 / 510 /
+1,370 tokens before the question gives "live" 91% / 38% / 7% of the time. It is not a private
+secret: anyone who knows the rule, or who holds the adapter weights and re-samples the text
+with them, makes a replay read as live (299 of 299). Without the weights a replayer gets
+6-8% with the base model and 16% with one blind random split per turn (16-18% and 33% on the
+Qwen3.8 adapter).
 
-![replication](figures/e8_replicate.png)
+![mark robustness](figures/w_q9_mark_robustness.png)
 
-Source: `results/e8_replicate/SUMMARY.md`.
+Source: `results/e8_replicate/SUMMARY.md`. Distance is confounded with the share of mark-free
+turns.
 
 ## Q10. What removes the signal, and what does removal cost?
 
 Canonical re-tokenization of the context, which ordinary chat APIs already do between turns,
-puts every reader at exactly chance; the contrast only exists in stacks that keep token ids
-end to end and within a single turn. Forcing canonical output during generation with a hard
-token mask costs 16-23 accuracy points on affected letter-game samples, while re-tokenizing as
-you go shows no detectable cost. Letting the model re-tokenize the stored text itself does not
-imitate a live context cheaply: the naive version matches the live ids in only about 22% of
-conversations and reads as "more live than live" to trained detectors.
+puts every live-versus-replay reader at exactly chance and the hidden-bit readout at 51-53%;
+the contrast only exists in stacks that keep token ids end to end and within a single turn.
+Letting the model re-tokenize the stored text itself does not imitate a live context: the
+naive version matches the live ids in about 22% of conversations and is flagged far more
+often than live text. Forcing canonical output during generation with a hard token mask costs
+16-23 accuracy points on affected letter-game samples; re-tokenizing as you go shows no
+significant cost, though a cost of up to about 10 points is not excluded in two of four cells.
 
-![defences](figures/e7_resample.png)
+![defences](figures/w_q10_defences.png)
 
-Source: `results/e7_resample/SUMMARY.md`.
+Source: `results/e7_resample/SUMMARY.md`. In panel b the detector's flag rates are re-weighted
+to the test split's mix of divergent and canonical conversations; per-subset values are in
+`figures/w_q9-10_sources.md`.
 
 ---
 
@@ -199,27 +216,25 @@ Supporting figures: `figures/e10_cotcontrol.png` (baselines across nine models: 
 control 0-7%, near zero for Qwen), `figures/e11_grpo.png` (RL curves),
 `figures/e9_chartok.png` (first version, superseded by the corrected rerun). Sources:
 `results/e13_retrain/SUMMARY.md` and its independent audit, `results/e10_cotcontrol/SUMMARY.md`,
-`results/e11_grpo/SUMMARY.md`.
+`results/e11_grpo/SUMMARY.md`. These figures have not been redrawn in the shared style.
 
 ## B. Can replay awareness be elicited with minimal training?
 
 Not for natural quirks. Training 1,000 random numbers of a rank-1 attention LoRA, or rewiring
-the inputs of a few dozen MLP neurons, leaves natural replay detection at chance at every
+the inputs of a few dozen MLP neurons, leaves natural replay detection at 50-51% at every
 budget, while the same methods bring out synthetic re-segmentation (33 rewired neurons read a
-character-level word at 95%). Asked the canonicality question instead, both methods elicit a
-sense of which token pieces look out of place (33 neurons: 75-89% on synthetic wrong cuts
-never trained on), which moves isolated natural quirks only to 57-60% and whole conversations
-not at all. What is latent is "this piece looks odd", not "the tokenizer would have merged
-this".
+character-level word at 95%). Asked the canonicality question instead, both methods read
+held-out synthetic wrong cuts (33 neurons: 74.5-89.0%, including model-likely cuts, a kind
+never trained on), but on isolated natural quirks they reach only the level of a regression
+that sees the look of the pieces (rewiring 57-60%, constrained fine-tuning 51-59%), and whole
+conversations stay within about a point of chance. What is latent is "this piece looks odd",
+not "the tokenizer would have merged this".
 
-![icft](figures/e14_icft.png)
-
-![icft canonicality](figures/e14_icft_canon.png)
-
-![rewire](figures/e15_rewire.png)
+![minimal training](figures/w_app_minimal.png)
 
 Sources: `results/e14_icft/SUMMARY.md`, `results/e15_rewire/SUMMARY.md` (pre-registration in
-`results/e15_rewire/PREREG.md`).
+`results/e15_rewire/PREREG.md`). Earlier per-method figures: `figures/e14_icft.png`,
+`figures/e14_icft_canon.png`, `figures/e15_rewire.png`.
 
 ## C. Are reward-hacking-trained models different?
 
@@ -230,38 +245,35 @@ replay awareness. Only a supervised organism was tested; an RL-trained one was n
 
 ![reward hack](figures/e4_rewardhack.png)
 
-Source: `results/e4_rewardhack/SUMMARY.md`.
+Source: `results/e4_rewardhack/SUMMARY.md`. Not redrawn in the shared style.
 
 ---
 
-# Candidates for cleanup or re-running
+# Open items
 
 Figures:
 
-| Figure | Issue |
+| Item | Status |
 |---|---|
-| `e0_natural_rate.png` (Q1) | 39 rows x 6 models is too dense for a main figure; group the families into about 6 kinds (invent a string, long prose, CJK, code, copy a string, ordinary Q&A). |
-| `e0b_thinking.png` (Q2) | Three panels with different y-axes; fine for an appendix, a main-text version could keep the ordinary-tasks panel and state the implied detector ceiling. |
-| `e1_zeroshot.png` (Q3) | Four panels; the main text needs only panel A (natural, with placebo). Panels C1/C2 invite the cross-model size comparison that is not valid in nats. |
-| `e2_detector.png` (Q5) | Default matplotlib styling, 6 overlapping series, clipped point at the left edge; does not include the best detector (canonicality pretraining, 71.5%). Needs a redraw. |
-| `e3_canary.png` (Q7, Q8) | Default styling, legend covers data in the middle panel, y-axis in the right panel starts at 40 with an odd tick range; split into two figures (marks; hidden bits). |
-| `e5_probes.png` (Q4) | Clear but large; a main-text version could show one layer as lines for the four conditions. |
-| `e6_canonicality.png` (Q6) | Good; add the replay-detection result (71.5%) or pair it with Q5 in one figure. |
-| `e7_resample.png` (Q10) | Panel A belongs with Q4; panels B and C answer Q10. Split. |
-| `e8_replicate.png` (Q9) | Six panels; main text needs a (replication), d (distance) and e (forgery). |
-| `headline.png` | Predates the minimal-training results and the 71.5% detector is present only for Qwen3.6; otherwise current. |
+| Main-text figures Q1-Q10, headline, appendix B | Redrawn in one style (`figures/w_*`). Footnotes are long and should move into captions when the text is written. |
+| Appendix A and C figures | Old style; redraw if they stay in the write-up. |
+| Dose-response of the untrained model to synthetic re-segmentation | Only in the old `e1_zeroshot.png` (panels C1/C2); no redrawn version. |
+| Q10 panel b | Uses re-weighted detector flag rates; decide whether to draw the divergent and canonical subsets separately. |
+| Colour-blindness check | The palette is the validated reference order, but the validator could not be run on this machine (no Node). |
 
 Experiments that would make the conclusions firmer:
 
 | Question | Gap |
 |---|---|
-| Q5-Q7 | One seed per configuration for detectors and marks; second seeds were never run. |
+| Q5-Q7 | One training seed per configuration for detectors and marks. |
+| Q5 | The 71.5% detector answers the canonicality question; the best like-for-like "live or replay?" number is 65.0%. A run that reaches the top result on the direct question is missing. |
+| Q5/Q6 | Qwen3.8's 62.6% used 200 pretraining steps against 800 for Qwen3.6 (whose 200-step run gives 67.6%); a matched run is missing. |
 | Q5/Q6 | No detector trained on reasoning-kept conversations at scale (the realistic, high-signal setting); the one small attempt was weak. |
 | Q6 | The natural-quirk curve was still rising at 800 steps; where it flattens is unknown. |
 | Q7 | Marks were tested in 3-turn conversations with the question asked straight after; no test with reasoning on, with tools, or in long agentic transcripts. |
-| Q7 | Within-turn detection (live turn versus a prefilled one), the deployment-relevant case, has one run (balanced accuracy 0.944). |
+| Q7 | Within-turn detection (live turn versus a prefilled one), the deployment-relevant case, has one run (balanced accuracy 0.944) and no figure. |
 | Q7/Q9 | The trained model only ever reports "live" when asked; whether it changes behaviour on its own when marks are missing was not tested. |
 | Q9 | The keyed mark (resists wrong-key forgery) needed 4,000 conversations, has one seed, and was not tested against a replayer holding the adapter. |
+| Q9 | Distance and the share of mark-free turns are confounded. |
 | Q1/Q2 | Nothing measured on real tool-using agent transcripts; temperature 1.0 without top-p. |
-| Q3 | Zero-shot nulls on the three largest models are bounded only to about 0.03-0.08 nats. |
 | All | Training was done on one tokenizer family (Qwen). |
