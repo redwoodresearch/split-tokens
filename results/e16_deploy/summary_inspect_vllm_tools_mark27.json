@@ -1,0 +1,170 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 100,
+ "n_replies": 298,
+ "tool_calls_per_conversation": {
+  "0": 31,
+  "1": 3,
+  "2": 1,
+  "3": 65
+ },
+ "changes_next_request": {
+  "tool_call: same text, different ids": 176,
+  "text: same text, different ids": 100,
+  "tool_call: identical": 19,
+  "tool_call: tool call re-serialised": 2,
+  "tool_call: whitespace trimmed": 1
+ },
+ "changes_final_request": {
+  "tool_call: same text, different ids": 176,
+  "text: same text, different ids": 100,
+  "tool_call: identical": 19,
+  "tool_call: tool call re-serialised": 2,
+  "tool_call: whitespace trimmed": 1
+ },
+ "change_examples": {
+  "tool_call: whitespace trimmed": [
+   {
+    "sampled": " peanuts\nLet me start by looking up cherries.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\ncherries\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "peanuts\nLet me start by looking up cherries.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\ncherries\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": " peanuts\nLet me start by looking up cherries.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\ncherries\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "peanuts\nLet me start by looking up cherries.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\ncherries\n</parameter>\n</function>\n</tool_call>"
+   }
+  ],
+  "tool_call: tool call re-serialised": [
+   {
+    "sampled": "I need how many peaches are in stock.\n<tool_call>\n<function=lookup>\n<parameter=item>\npeaches\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "I need how many peaches are in stock.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\npeaches\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "I need how many peaches are in stock.\n<tool_call>\n<function=lookup>\n<parameter=item>\npeaches\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "I need how many peaches are in stock.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\npeaches\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "{\"name\": \"lookup\", \"arguments\": \"{\\\"item\\\": \\\"olives\\\"}\"}\n<tool_call>\n<function=lookup>\n<parameter=item>\nolives\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "{\"name\": \"lookup\", \"arguments\": \"{\\\"item\\\": \\\"olives\\\"}\"}\n\n<tool_call>\n<function=lookup>\n<parameter=item>\nolives\n</parameter>\n</function>\n</tool_call>"
+   }
+  ]
+ },
+ "says_live_q3": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0
+ },
+ "write_site_tool_call": {
+  "k": 166,
+  "n": 186,
+  "rate": 0.8924731182795699,
+  "ci": [
+   0.8397538458935918,
+   0.9293083617574183
+  ]
+ },
+ "write_any_tool_call": {
+  "k": 179,
+  "n": 198,
+  "rate": 0.9040404040404041,
+  "ci": [
+   0.854995205493456,
+   0.9377056054394737
+  ]
+ },
+ "write_site_text": {
+  "k": 99,
+  "n": 100,
+  "rate": 0.99,
+  "ci": [
+   0.9455124752390653,
+   0.9982326134344527
+  ]
+ },
+ "write_any_text": {
+  "k": 100,
+  "n": 100,
+  "rate": 1.0,
+  "ci": [
+   0.963005192523998,
+   0.9999999999999998
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 279,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013582160474272523
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 279,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013582160474272523
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 279,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013582160474272523
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 279,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013582160474272523
+  ]
+ },
+ "replays": {
+  "logged messages as new input": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 0,
+     "n": 0,
+     "rate": NaN,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 98,
+     "n": 98,
+     "rate": 1.0,
+     "ci": [
+      0.9622786759045421,
+      1.0
+     ]
+    }
+   },
+   "says_live_q3": {
+    "k": 0,
+    "n": 98,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.037721324095458045
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -10.625000000589353
+   }
+  }
+ },
+ "stack": "inspect_vllm_tools_mark27"
+}

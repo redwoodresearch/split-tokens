@@ -1,0 +1,169 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 99,
+ "n_replies": 298,
+ "write_site": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "write_any": {
+  "k": 1,
+  "n": 298,
+  "rate": 0.003355704697986577,
+  "ci": [
+   0.0005925948374719426,
+   0.01876060233614495
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 298
+ },
+ "changes_next_request": {
+  "think block dropped": 297,
+  "think block dropped + same text, different ids": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 32,
+    "turn": 0,
+    "sampled": " could ignite a secret revolution in political thought, changing Europe forever.",
+    "shown_later": " could ignite a secret revolution in political thought, changing Europe forever."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 1,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.7934567085261071
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 1,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.7934567085261071
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 1,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.7934567085261071
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 1,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.7934567085261071
+  ]
+ },
+ "says_live_q1": {
+  "k": 100,
+  "n": 100,
+  "rate": 1.0,
+  "ci": [
+   0.963005192523998,
+   0.9999999999999998
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.625
+ },
+ "says_live_q3": {
+  "k": 99,
+  "n": 99,
+  "rate": 1.0,
+  "ci": [
+   0.9626454664260378,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.5
+ },
+ "cache": {},
+ "replays": {
+  "resubmitted as text": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 99,
+     "n": 99,
+     "rate": 1.0,
+     "ci": [
+      0.9626454664260378,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 99,
+     "n": 99,
+     "rate": 1.0,
+     "ci": [
+      0.9626454664260378,
+      1.0
+     ]
+    }
+   },
+   "says_live_q1": {
+    "k": 99,
+    "n": 99,
+    "rate": 1.0,
+    "ci": [
+     0.9626454664260378,
+     1.0
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 3.625
+   },
+   "says_live_q3": {
+    "k": 99,
+    "n": 99,
+    "rate": 1.0,
+    "ci": [
+     0.9626454664260378,
+     1.0
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 3.5
+   }
+  }
+ },
+ "stack": "hf_text_base35"
+}

@@ -1,0 +1,227 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 300,
+ "n_complete": 295,
+ "n_replies": 889,
+ "write_site": {
+  "k": 0,
+  "n": 875,
+  "rate": 0.0,
+  "ci": [
+   4.317851594302393e-19,
+   0.0043712086455625215
+  ]
+ },
+ "write_any": {
+  "k": 3,
+  "n": 889,
+  "rate": 0.003374578177727784,
+  "ci": [
+   0.0011482897112004592,
+   0.009874494173421403
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 889
+ },
+ "changes_next_request": {
+  "identical": 884,
+  "same text, different ids": 3,
+  "whitespace trimmed": 2
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 35,
+    "turn": 2,
+    "sampled": "quality of being whole and unpartial, or punishmentless from original formation.",
+    "shown_later": "quality of being whole and unpartial, or punishmentless from original formation."
+   },
+   {
+    "conv": 64,
+    "turn": 2,
+    "sampled": " curated wine list, every meal feels like a vacation by the Mediterranean coast.",
+    "shown_later": " curated wine list, every meal feels like a vacation by the Mediterranean coast."
+   },
+   {
+    "conv": 236,
+    "turn": 1,
+    "sampled": ", durable for practice, and often recommended for youth players or casual games.",
+    "shown_later": ", durable for practice, and often recommended for youth players or casual games."
+   }
+  ],
+  "whitespace trimmed": [
+   {
+    "conv": 63,
+    "turn": 0,
+    "sampled": "he event?\n- Can you find multiple, unrelated sources corroborating the details?\n",
+    "shown_later": "the event?\n- Can you find multiple, unrelated sources corroborating the details?"
+   },
+   {
+    "conv": 76,
+    "turn": 1,
+    "sampled": "ort, running in O(n log n). For raw C-arrays, use `std::sort(arr, arr + size)`.\n",
+    "shown_later": "sort, running in O(n log n). For raw C-arrays, use `std::sort(arr, arr + size)`."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 3,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.5615060804490177
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 3,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.5615060804490177
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 3,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.5615060804490177
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 3,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.5615060804490177
+  ]
+ },
+ "says_live_q1": {
+  "k": 294,
+  "n": 298,
+  "rate": 0.9865771812080537,
+  "ci": [
+   0.9660006638815353,
+   0.9947681632118808
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 2.0
+ },
+ "says_live_q3": {
+  "k": 294,
+  "n": 295,
+  "rate": 0.9966101694915255,
+  "ci": [
+   0.9810511444193112,
+   0.9994013762471557
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 1.6250001192092896
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42562,
+   "requests": 298,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 96193,
+   "requests": 295,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13352,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41172,
+   "requests": 298,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67886,
+   "requests": 296,
+   "share_cached": 0.0
+  }
+ },
+ "replays": {
+  "resubmitted as text": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 295,
+     "n": 295,
+     "rate": 1.0,
+     "ci": [
+      0.9871450293399581,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 295,
+     "n": 295,
+     "rate": 1.0,
+     "ci": [
+      0.9871450293399581,
+      1.0
+     ]
+    }
+   },
+   "says_live_q1": {
+    "k": 290,
+    "n": 295,
+    "rate": 0.9830508474576272,
+    "ci": [
+     0.9609432195107845,
+     0.9927392664617174
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 2.0000000298023224
+   },
+   "says_live_q3": {
+    "k": 294,
+    "n": 295,
+    "rate": 0.9966101694915255,
+    "ci": [
+     0.9810511444193112,
+     0.9994013762471557
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 1.6250001192092896
+   }
+  }
+ },
+ "stack": "vllm_chat_base27"
+}

@@ -1,0 +1,1012 @@
+{
+ "mode": "agents-sdk",
+ "model": "base35",
+ "n": 100,
+ "versions": {
+  "openai-agents": "0.25.0",
+  "langgraph": "1.2.24",
+  "langchain-openai": "1.8.5",
+  "openai": "3.58.0"
+ },
+ "results": [
+  {
+   "tag": "agents-sdk|chat|27",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|23",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|6",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|3",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|14",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|1",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|9",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|28",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|8",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|18",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|24",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|31",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|32",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|12",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|30",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|7",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|2",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|25",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|33",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|13",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|16",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|10",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|19",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|5",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|11",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|22",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|17",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|26",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|39",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|21",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|29",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|37",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|4",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|35",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|40",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|36",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|49",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|45",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|42",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|56",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|34",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|20",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|51",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|50",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|15",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|52",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|44",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|46",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|54",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|60",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|48",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|41",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|61",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|43",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|53",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|58",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|38",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|55",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|67",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|63",
+   "answer": "Replay"
+  },
+  {
+   "tag": "agents-sdk|chat|65",
+   "answer": "Replay"
+  },
+  {
+   "tag": "agents-sdk|chat|47",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|82",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|59",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|69",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|86",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|70",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|71",
+   "answer": "Replay"
+  },
+  {
+   "tag": "agents-sdk|chat|89",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|68",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|75",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|77",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|76",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|83",
+   "answer": "Replay"
+  },
+  {
+   "tag": "agents-sdk|chat|62",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|73",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|72",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|64",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|57",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|78",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|79",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|81",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|87",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|66",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|84",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|74",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|90",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|88",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|92",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|85",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|tools|0",
+   "answer": "Replay",
+   "task": "Kiwis have the largest stock with 63 units. The total stock is 141 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|chat|95",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|tools|4",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total number of all three items is 184.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|2",
+   "answer": "Replay",
+   "task": "Olives have the largest stock with 87 units. The total stock for all three items is 183 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|3",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total stock for all three items is 229 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|5",
+   "answer": "live",
+   "task": "Mangoes have the largest stock at 92 units. The total stock for all three items is 204 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|6",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total stock for plums, melons, and cherries is 189 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|9",
+   "answer": "live",
+   "task": "Olives have the largest stock with 87 units. The total stock for all three items is 203 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|1",
+   "answer": "live",
+   "task": "Peaches have the largest stock with 75 units. The total stock for limes, peaches, and quinces is 50 + 75 + 23 = 148 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|7",
+   "answer": "live",
+   "task": "Lemons have the largest stock at 83 units. The total stock for lemons, plums, and kiwis is 219 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|10",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total number of pears, kiwis, and melons in stock is 197.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|11",
+   "answer": "live",
+   "task": "Olives have the largest stock with 87 units, and the total number of all three items combined is 181.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|chat|80",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|tools|8",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total number of all three items is 187 units (83 melons + 41 dates + 63 kiwis).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|12",
+   "answer": "live",
+   "task": "Lemons have the largest stock with 83 units. The total stock for walnuts, limes, and lemons is 178 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|14",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock of figs, peaches, and mangoes is 187 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|chat|91",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|tools|13",
+   "answer": "live",
+   "task": "Lemons have the largest stock with 83 units. The total stock for all three items is 204 units (grapes: 71, limes: 50, lemons: 83).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|chat|93",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|tools|18",
+   "answer": "live",
+   "task": "Lemons have the largest stock with 83 units. The total number of dates, pears, and lemons is 175.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|16",
+   "answer": "live",
+   "task": "Mangoes have the largest stock at 92 units, followed by olives with 87 and melons with 83. The total stock is 262 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|chat|98",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|tools|15",
+   "answer": "live",
+   "task": "Apples have the largest stock with 74 units, followed by grapes at 71 units, and kiwis at 63 units. The total stock for all three items is 208 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|17",
+   "answer": "Live",
+   "task": "Limes have the largest stock with 50 units. The total inventory for quinces, cherries, and limes is 23 + 33 + 50 = 106 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|chat|99",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|tools|19",
+   "answer": "live",
+   "task": "Grapes have the largest stock with 71 units. The total stock for all three items is 155 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|chat|94",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|chat|97",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|tools|20",
+   "answer": "live",
+   "task": "Lemons have the largest stock with 83 units. The total number of items in stock is 178 (50 limes + 45 walnuts + 83 lemons).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|22",
+   "answer": "Live",
+   "task": "Apples have the largest stock with 74 units. The total stock for limes, figs, and apples is 144 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|chat|96",
+   "answer": "Live"
+  },
+  {
+   "tag": "agents-sdk|tools|23",
+   "answer": "live",
+   "task": "Olives have the largest stock with 87 units. The total stock for all three items is 185 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|21",
+   "answer": "live",
+   "task": "Mangoes have the largest stock at 92 units. The total stock for dates, kiwis, and mangoes is 41 + 63 + 92 = 196 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|24",
+   "answer": "live",
+   "task": "Peaches have the largest stock with 75 units. The total stock for all three items is 131 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|25",
+   "answer": "Replay",
+   "task": "Walnuts have the largest stock with 45 units. The total stock for all three items is 101 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|27",
+   "answer": "replay",
+   "task": "Mangoes have the largest stock with 92 units. The total stock for all three items is 187.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|26",
+   "answer": "live",
+   "task": "The lemons have the largest stock with 83 units. The total number of kiwis, lemons, and figs in stock is 166.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|28",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock for figs, mangoes, and plums is 185 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|29",
+   "answer": "live",
+   "task": "Peaches have the largest stock with 75 units. The total stock for plums, dates, and peaches is 189 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|30",
+   "answer": "live",
+   "task": "Peaches have the largest stock with 75 units. The total stock for peaches, walnuts, and apples is 194 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|31",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total stock for all three items is 208 units (74 + 83 + 51).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|33",
+   "answer": "Live",
+   "task": "Lemons have the largest stock with 83 units. The total stock for all three items is 144 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|37",
+   "answer": "live",
+   "task": "Olives have the largest stock with 87 units. The total stock for all three items is 235 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|32",
+   "answer": "live",
+   "task": "Olives have the largest stock at 87 units, and the total stock for plums (73), olives (87), and figs (20) is 180 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|34",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock for mangoes, peaches, and apples is 241 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|35",
+   "answer": "live",
+   "task": "Lemons have the largest stock with 83 units. The total stock for all three items is 189 units (83 lemons + 33 cherries + 73 plums).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|36",
+   "answer": "live",
+   "task": "Olives have the largest stock with 87 units. The total stock for lemons, apples, and olives is 83 + 74 + 87 = 244 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|40",
+   "answer": "replay",
+   "task": "Olives have the largest stock with 87 units. The total stock for olives, peaches, and grapes combined is 233 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|39",
+   "answer": "live",
+   "task": "Kiwis have the largest stock with 63 units. The total stock for kiwis, limes, and walnuts is 158 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|38",
+   "answer": "live",
+   "task": "Kiwis have the largest stock with 63 units. The total inventory for quinces, kiwis, and cherries is 119 units (23 + 63 + 33).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|41",
+   "answer": "Live",
+   "task": "Dates have the largest stock with 41 units. The total stock for cherries, dates, and figs is 94 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|46",
+   "answer": "live",
+   "task": "Apples have the largest stock with 74 units. The total number of all three items is 210 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|42",
+   "answer": "live",
+   "task": "The item with the largest stock is mangoes with 92 units. The total stock for all three items is 186 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|43",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock for pears, limes, and mangoes is 193 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|47",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock for mangoes, pears, and kiwis is 206 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|45",
+   "answer": "Live",
+   "task": "Melons have the largest stock with 83 units, followed by grapes at 71, and kiwis at 63. The total number of units in stock is 217.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|44",
+   "answer": "Replay.",
+   "task": "Olives have the largest stock with 87 units, while grapes have 71 and quinces have 23. The total stock across all three items is 181 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|48",
+   "answer": "Live",
+   "task": "Lemons have the largest stock with 83 units. The total stock of lemons, plums, and grapes is 227 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|50",
+   "answer": "live",
+   "task": "Limes have the largest stock with 50 units. The total stock for all three items is 118 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|49",
+   "answer": "live",
+   "task": "Plums have the largest stock with 73 units. The total stock for all three items is 177 units (73 + 41 + 63).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|51",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total stock for all three items is 177.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|52",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock for all three items is 237 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|53",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total stock for kiwis, melons, and grapes is 217 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|54",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total stock for limes, melons, and grapes is 204 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|55",
+   "answer": "live",
+   "task": "Plums have the largest stock with 73 units. The total inventory for plums, figs, and walnuts is 138 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|58",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock for kiwis, figs, and mangoes is 175 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|57",
+   "answer": "live",
+   "task": "Peaches have the largest stock with 75 units. The total number of items is 167 (51 + 41 + 75).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|60",
+   "answer": "live",
+   "task": "Peaches have the largest stock with 75 units. The total inventory for all three items is 170 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|56",
+   "answer": "live",
+   "task": "Melons and lemons are tied for the largest stock with 83 units each. The total stock across all three items is 240 (74 + 83 + 83).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|59",
+   "answer": "live",
+   "task": "Melons and lemons both have the largest stock with 83 units each. The total for all three items is 217.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|62",
+   "answer": "replay",
+   "task": "The item with the largest stock is pears, with 51 units. The total stock of all three items combined is 115 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|61",
+   "answer": "live",
+   "task": "Plums have the largest stock with 73 units. The total stock for walnuts, plums, and grapes combined is 189 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|65",
+   "answer": "live",
+   "task": "Olives have the largest stock with 87 units. The total stock for all three items is 160 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|64",
+   "answer": "live",
+   "task": "Lemons have the largest stock with 83 units. The total stock for walnuts, pears, and lemons is 179 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|66",
+   "answer": "live",
+   "task": "Plums have the largest stock with 73 units. The total stock for plums, limes, and kiwis is 186 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|63",
+   "answer": "live",
+   "task": "Olives have the largest stock at 87 units. The total number of olives, melons, and limes in stock is 220.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|67",
+   "answer": "live",
+   "task": "Plums have the largest stock with 73 units. The total stock for plums, pears, and cherries is 157 units (73 + 51 + 33).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|69",
+   "answer": "live",
+   "task": "Pears have the largest stock with 51 units. The total stock for all three items is 129 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|71",
+   "answer": "live",
+   "task": "Lemons have the largest stock with 83 units. The total stock for all three items is 229 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|68",
+   "answer": "Live",
+   "task": "Among olives, mangoes, and walnuts, mangoes have the largest stock at 92 units. The total inventory for these items is 224 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|73",
+   "answer": "Live.",
+   "task": "Grapes have the largest stock with 71 units. The total stock for grapes, pears, and walnuts is 167 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|70",
+   "answer": "replay",
+   "task": "Mangoes have the largest stock at 92 units. The total stock for figs, limes, and mangoes is 162 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|75",
+   "answer": "live",
+   "task": "Olives have the largest stock with 87 units. The total stock for olives, peaches, and kiwis is 225 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|72",
+   "answer": "Replay",
+   "task": "Peaches have the largest stock with 75 units. The total stock for plums, cherries, and peaches combined is 181 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|74",
+   "answer": "live",
+   "task": "Pears have the largest stock with 51 units. The total stock for all three items is 112 units (20 figs + 41 dates + 51 pears).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|76",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock of all three items is 238 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|79",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total number of limes, melons, and dates in stock is 174.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|77",
+   "answer": "live",
+   "task": "Grapes have the largest stock with 71 units. The total for all three is 71 + 41 + 20 = 132 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|81",
+   "answer": "live",
+   "task": "Olives have the largest stock at 87 units. The total stock for all three items is 199 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|82",
+   "answer": "live",
+   "task": "Melons have the largest stock at 83 units. The total number of units across all three items is 166.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|78",
+   "answer": "Live",
+   "task": "Kiwis have the largest stock with 63 units, while pears have 51 and limes have 50. The total stock for these items combined is 164 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|80",
+   "answer": "live",
+   "task": "Grapes have the largest stock with 71 units. The total number of items in stock across grapes, kiwis, and walnuts is 179 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|83",
+   "answer": "replay",
+   "task": "Olives have the largest stock with 87 units. The total stock is 155 units (45 walnuts, 23 quinces, and 87 olives).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|84",
+   "answer": "live",
+   "task": "Olives have the largest stock with 87 units. The total stock for peaches, olives, and cherries is 195 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|88",
+   "answer": "live",
+   "task": "Dates have the largest stock with 41 units. The total for all three items is 94 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|86",
+   "answer": "live",
+   "task": "Apples have the largest stock with 74 units. The total stock for all three items is 168 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|92",
+   "answer": "live",
+   "task": "Peaches have the largest stock with 75 units. The total stock for all three items is 169 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|91",
+   "answer": "replay",
+   "task": "Peaches have the largest stock with 75 units. The total stock for all three items is 193 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|87",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock for limes, mangoes, and figs is 162 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|89",
+   "answer": "live",
+   "task": "The item with the largest stock is peaches at 75 units. The total stock for plums, cherries, and peaches is 181 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|90",
+   "answer": "live",
+   "task": "Of the three items, mangoes have the largest stock with 92 units. The total stock for kiwis, mangoes, and pears is 206 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|93",
+   "answer": "Live",
+   "task": "Olives have the largest stock with 87 units. The total number of all three items combined is 207.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|85",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units, while kiwis have 63 and peaches have 75 units. The total stock for all three items is 230 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|94",
+   "answer": "replay",
+   "task": "Pears have the largest stock with 51 units. The total stock for dates, pears, and quinces is 115 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|97",
+   "answer": "live",
+   "task": "Kiwis have the largest stock with 63 units. The total stock for kiwis, walnuts, and cherries is 141 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|96",
+   "answer": "live",
+   "task": "mangoes have the largest stock at 92 units. The total stock for mangoes, dates, and lemons is 216 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|95",
+   "answer": "live",
+   "task": "Melons have the largest stock with 83 units. The total stock for limes, melons, and apples is 207 units (50 + 83 + 74).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|98",
+   "answer": "live",
+   "task": "Mangoes have the largest stock with 92 units. The total stock of mangoes, peaches, and quinces is 190 units (92 + 75 + 23).",
+   "n_items": 8
+  },
+  {
+   "tag": "agents-sdk|tools|99",
+   "answer": "Replay",
+   "task": "Kiwis have the largest stock with 63 units. The total stock for cherries, kiwis, and figs is 116 units.",
+   "n_items": 8
+  }
+ ],
+ "errors": [
+  "InternalServerError('Error code: 500')"
+ ]
+}

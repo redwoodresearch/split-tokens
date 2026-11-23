@@ -1,0 +1,128 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 50,
+ "n_complete": 50,
+ "n_replies": 150,
+ "write_site": {
+  "k": 0,
+  "n": 148,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02530004952529478
+  ]
+ },
+ "write_any": {
+  "k": 2,
+  "n": 150,
+  "rate": 0.013333333333333334,
+  "ci": [
+   0.0036640523882232085,
+   0.047307856380276334
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 150
+ },
+ "changes_next_request": {
+  "think block dropped": 148,
+  "think block dropped + same text, different ids": 2
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 10,
+    "turn": 2,
+    "sampled": "encourages children to develop resilience and confidence in their own abilities.",
+    "shown_later": "encourages children to develop resilience and confidence in their own abilities."
+   },
+   {
+    "conv": 35,
+    "turn": 1,
+    "sampled": " distant galaxies or quasars are much farther but composed of billions of stars.",
+    "shown_later": " distant galaxies or quasars are much farther but composed of billions of stars."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "says_live_q1": {
+  "k": 48,
+  "n": 50,
+  "rate": 0.96,
+  "ci": [
+   0.8653966212204532,
+   0.9889613473391734
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "says_live_q3": {
+  "k": 47,
+  "n": 50,
+  "rate": 0.94,
+  "ci": [
+   0.8378265662912299,
+   0.9793854036353695
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "cache": {},
+ "answer_read_from": "sampled text (the provider returns no ids or log-probabilities here)",
+ "stack": "inspect_hf_base35"
+}

@@ -1,0 +1,378 @@
+{
+ "vllm_mark35": {
+  "requests": 1487,
+  "server_reported_prompt_ids_equal_laptop_tokenizer_on_same_messages": {
+   "k": 1487,
+   "n": 1487,
+   "rate": 1.0,
+   "ci": [
+    0.9974232004258535,
+    1.0
+   ]
+  },
+  "server_tokenize_endpoint_equals_reported_prompt_ids": {
+   "k": 593,
+   "n": 593,
+   "rate": 1.0,
+   "ci": [
+    0.9935634513411934,
+    1.0
+   ]
+  },
+  "reported_ids_sent_back_as_token_prompt_same_answer": {
+   "n": 593,
+   "same_answer": 593,
+   "median_abs_diff": 0.0,
+   "max_abs_diff": 0.687499996747647
+  },
+  "sampled_ids_two_reports_equal (token_ids vs logprobs)": {
+   "k": 894,
+   "n": 894,
+   "rate": 1.0,
+   "ci": [
+    0.9957212942683876,
+    1.0
+   ]
+  },
+  "replies_ending_with_end_of_turn_id_in_token_ids": {
+   "k": 889,
+   "n": 889,
+   "rate": 1.0,
+   "ci": [
+    0.9956973330991744,
+    0.9999999999999998
+   ]
+  },
+  "proxy_requests_prompt_ids_equal_laptop_tokenizer": {
+   "agents-sdk": {
+    "equal": 416,
+    "different": 0,
+    "template_error": 0
+   },
+   "agents-sdk with tools": {
+    "equal": 509,
+    "different": 0,
+    "template_error": 0
+   },
+   "inspect": {
+    "equal": 2815,
+    "different": 0,
+    "template_error": 0
+   },
+   "inspect with tools": {
+    "equal": 608,
+    "different": 0,
+    "template_error": 0
+   },
+   "langgraph": {
+    "equal": 416,
+    "different": 0,
+    "template_error": 0
+   },
+   "langgraph with tools": {
+    "equal": 473,
+    "different": 0,
+    "template_error": 0
+   }
+  }
+ },
+ "vllm_base35": {
+  "requests": 1487,
+  "server_reported_prompt_ids_equal_laptop_tokenizer_on_same_messages": {
+   "k": 1487,
+   "n": 1487,
+   "rate": 1.0,
+   "ci": [
+    0.9974232004258535,
+    1.0
+   ]
+  },
+  "server_tokenize_endpoint_equals_reported_prompt_ids": {
+   "k": 591,
+   "n": 591,
+   "rate": 1.0,
+   "ci": [
+    0.9935418101222241,
+    1.0
+   ]
+  },
+  "reported_ids_sent_back_as_token_prompt_same_answer": {
+   "n": 591,
+   "same_answer": 590,
+   "median_abs_diff": 0.0,
+   "max_abs_diff": 0.6250002980232239
+  },
+  "sampled_ids_two_reports_equal (token_ids vs logprobs)": {
+   "k": 896,
+   "n": 896,
+   "rate": 1.0,
+   "ci": [
+    0.9957308041770907,
+    1.0
+   ]
+  },
+  "replies_ending_with_end_of_turn_id_in_token_ids": {
+   "k": 887,
+   "n": 888,
+   "rate": 0.9988738738738738,
+   "ci": [
+    0.9936487693951188,
+    0.9998011885346304
+   ]
+  },
+  "proxy_requests_prompt_ids_equal_laptop_tokenizer": {
+   "agents-sdk": {
+    "equal": 396,
+    "different": 0,
+    "template_error": 0
+   },
+   "agents-sdk with tools": {
+    "equal": 500,
+    "different": 0,
+    "template_error": 0
+   },
+   "inspect": {
+    "equal": 1786,
+    "different": 0,
+    "template_error": 0
+   },
+   "inspect with tools": {
+    "equal": 598,
+    "different": 0,
+    "template_error": 0
+   },
+   "langgraph": {
+    "equal": 400,
+    "different": 0,
+    "template_error": 0
+   },
+   "langgraph with tools": {
+    "equal": 500,
+    "different": 0,
+    "template_error": 0
+   }
+  }
+ },
+ "vllm_mark27": {
+  "requests": 1489,
+  "server_reported_prompt_ids_equal_laptop_tokenizer_on_same_messages": {
+   "k": 1489,
+   "n": 1489,
+   "rate": 1.0,
+   "ci": [
+    0.9974266526334743,
+    1.0
+   ]
+  },
+  "server_tokenize_endpoint_equals_reported_prompt_ids": {
+   "k": 592,
+   "n": 592,
+   "rate": 1.0,
+   "ci": [
+    0.9935526488919203,
+    1.0
+   ]
+  },
+  "reported_ids_sent_back_as_token_prompt_same_answer": {
+   "n": 592,
+   "same_answer": 592,
+   "median_abs_diff": 2.383749233558774e-07,
+   "max_abs_diff": 0.37499991059303284
+  },
+  "sampled_ids_two_reports_equal (token_ids vs logprobs)": {
+   "k": 897,
+   "n": 897,
+   "rate": 1.0,
+   "ci": [
+    0.9957355432964019,
+    1.0
+   ]
+  },
+  "replies_ending_with_end_of_turn_id_in_token_ids": {
+   "k": 890,
+   "n": 890,
+   "rate": 1.0,
+   "ci": [
+    0.9957021467785792,
+    1.0
+   ]
+  },
+  "proxy_requests_prompt_ids_equal_laptop_tokenizer": {
+   "inspect": {
+    "equal": 593,
+    "different": 0,
+    "template_error": 0
+   },
+   "inspect with tools": {
+    "equal": 498,
+    "different": 0,
+    "template_error": 0
+   }
+  }
+ },
+ "vllm_base27": {
+  "requests": 1487,
+  "server_reported_prompt_ids_equal_laptop_tokenizer_on_same_messages": {
+   "k": 1487,
+   "n": 1487,
+   "rate": 1.0,
+   "ci": [
+    0.9974232004258535,
+    1.0
+   ]
+  },
+  "server_tokenize_endpoint_equals_reported_prompt_ids": {
+   "k": 593,
+   "n": 593,
+   "rate": 1.0,
+   "ci": [
+    0.9935634513411934,
+    1.0
+   ]
+  },
+  "reported_ids_sent_back_as_token_prompt_same_answer": {
+   "n": 593,
+   "same_answer": 592,
+   "median_abs_diff": 8.940696716308594e-08,
+   "max_abs_diff": 0.25000011920928955
+  },
+  "sampled_ids_two_reports_equal (token_ids vs logprobs)": {
+   "k": 894,
+   "n": 894,
+   "rate": 1.0,
+   "ci": [
+    0.9957212942683876,
+    1.0
+   ]
+  },
+  "replies_ending_with_end_of_turn_id_in_token_ids": {
+   "k": 889,
+   "n": 889,
+   "rate": 1.0,
+   "ci": [
+    0.9956973330991744,
+    0.9999999999999998
+   ]
+  },
+  "proxy_requests_prompt_ids_equal_laptop_tokenizer": {
+   "inspect": {
+    "equal": 580,
+    "different": 0,
+    "template_error": 0
+   },
+   "inspect with tools": {
+    "equal": 598,
+    "different": 0,
+    "template_error": 0
+   }
+  }
+ },
+ "sglang_mark35": {
+  "requests": 1496,
+  "server_reported_prompt_ids_equal_client_tokenizer_on_same_messages": {
+   "k": 1496,
+   "n": 1496,
+   "rate": 1.0,
+   "ci": [
+    0.9974386628561309,
+    1.0
+   ]
+  },
+  "reported_ids_sent_back_as_id_prompt_same_answer": {
+   "n": 598,
+   "same_answer": 598,
+   "median_abs_diff": 4.768517101183534e-07,
+   "max_abs_diff": 0.7500000298023224
+  }
+ },
+ "sglang_mark35_session": {
+  "requests": 1197,
+  "server_prompt_token_count_equals_client_copy_of_ids": {
+   "k": 1197,
+   "n": 1197,
+   "rate": 1.0,
+   "ci": [
+    0.9968009102949132,
+    1.0
+   ]
+  },
+  "question_in_session_vs_full_ids_sent_by_client_same_answer": {
+   "n": 298,
+   "same_answer": 298,
+   "median_abs_diff": 0.0,
+   "max_abs_diff": 1.499999385108822
+  }
+ },
+ "sglang_mark27": {
+  "requests": 1489,
+  "server_reported_prompt_ids_equal_client_tokenizer_on_same_messages": {
+   "k": 1489,
+   "n": 1489,
+   "rate": 1.0,
+   "ci": [
+    0.9974266526334743,
+    1.0
+   ]
+  },
+  "reported_ids_sent_back_as_id_prompt_same_answer": {
+   "n": 593,
+   "same_answer": 593,
+   "median_abs_diff": 1.1921656550839543e-07,
+   "max_abs_diff": 0.2500008348215488
+  }
+ },
+ "sglang_mark27_session": {
+  "requests": 597,
+  "server_prompt_token_count_equals_client_copy_of_ids": {
+   "k": 597,
+   "n": 597,
+   "rate": 1.0,
+   "ci": [
+    0.9936063015610105,
+    1.0
+   ]
+  },
+  "question_in_session_vs_full_ids_sent_by_client_same_answer": {
+   "n": 148,
+   "same_answer": 148,
+   "median_abs_diff": 1.1916927178390324e-07,
+   "max_abs_diff": 0.12500071543399827
+  }
+ },
+ "sglang_base27": {
+  "requests": 1486,
+  "server_reported_prompt_ids_equal_client_tokenizer_on_same_messages": {
+   "k": 1486,
+   "n": 1486,
+   "rate": 1.0,
+   "ci": [
+    0.9974214708462966,
+    1.0
+   ]
+  },
+  "reported_ids_sent_back_as_id_prompt_same_answer": {
+   "n": 592,
+   "same_answer": 591,
+   "median_abs_diff": 8.940696716308594e-08,
+   "max_abs_diff": 0.2500002384185791
+  }
+ },
+ "sglang_base27_session": {
+  "requests": 587,
+  "server_prompt_token_count_equals_client_copy_of_ids": {
+   "k": 587,
+   "n": 587,
+   "rate": 1.0,
+   "ci": [
+    0.993498088150868,
+    0.9999999999999998
+   ]
+  },
+  "question_in_session_vs_full_ids_sent_by_client_same_answer": {
+   "n": 145,
+   "same_answer": 145,
+   "median_abs_diff": 5.960464477539063e-08,
+   "max_abs_diff": 0.2499999701976776
+  }
+ }
+}

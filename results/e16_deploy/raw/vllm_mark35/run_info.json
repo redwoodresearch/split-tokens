@@ -1,0 +1,506 @@
+{
+ "tag": "vllm_mark35",
+ "cmd": [
+  "vllm",
+  "serve",
+  "/vol/models/mark35",
+  "--served-model-name",
+  "mark35",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-prompt-tokens-details",
+  "--enable-auto-tool-choice",
+  "--tool-call-parser",
+  "qwen3_xml"
+ ],
+ "boot_seconds": 228.0874524116516,
+ "jobs": [
+  {
+   "argv": [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/e3",
+    "--model",
+    "mark35"
+   ],
+   "rc": 0,
+   "seconds": 34.91047286987305,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "replay",
+    "--out",
+    "/vol/out/vllm_mark35/e3",
+    "--model",
+    "mark35"
+   ],
+   "rc": 0,
+   "seconds": 6.7033116817474365,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "verify",
+    "--out",
+    "/vol/out/vllm_mark35/e3",
+    "--model",
+    "mark35"
+   ],
+   "rc": 0,
+   "seconds": 13.074206590652466,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/e3",
+    "--model",
+    "mark35",
+    "--tokenizer",
+    "/vol/models/mark35"
+   ],
+   "rc": 0,
+   "seconds": 58.955857038497925,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/default",
+    "--model",
+    "mark35",
+    "--preset",
+    "default"
+   ],
+   "rc": 0,
+   "seconds": 38.79249119758606,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/e3",
+    "--model",
+    "mark35",
+    "--turns",
+    "15",
+    "--name",
+    "long",
+    "--n",
+    "60"
+   ],
+   "rc": 0,
+   "seconds": 46.45302867889404,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/inspect_test",
+    "--model",
+    "vllm/mark35",
+    "--n",
+    "6",
+    "--conc",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 10.057626962661743,
+   "tail": "log /vol/out/vllm_mark35/inspect_test/logs_rollout/2026-11-23T21-50-57-00-00_e16-rollout_CbwedtqZeb63aNGZ28tsbd.eval success {'accuracy': 0.0} samples 6 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/inspect",
+    "--model",
+    "vllm/mark35",
+    "--n",
+    "300",
+    "--conc",
+    "64"
+   ],
+   "rc": 0,
+   "seconds": 43.7262487411499,
+   "tail": "log /vol/out/vllm_mark35/inspect/logs_rollout/2026-11-23T21-51-14-00-00_e16-rollout_UnMeUyFK3YyJcGwTpnTNfb.eval success {'accuracy': 0.016666666666666666} samples 300 dropped 6 error None stop reasons ['max_tokens', 'stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "tools",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/inspect_test",
+    "--model",
+    "vllm/mark35",
+    "--n",
+    "6",
+    "--conc",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 9.950496435165405,
+   "tail": "log /vol/out/vllm_mark35/inspect_test/logs_tools/2026-11-23T21-51-59-00-00_e16-tools_9PS7uzNd7ja3KjQaSBhD5d.eval success {'accuracy': 0.0} samples 6 dropped 0 error None stop reasons ['stop'] tool calls [0, 3] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "tools",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/inspect",
+    "--model",
+    "vllm/mark35",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 21.98711609840393,
+   "tail": "log /vol/out/vllm_mark35/inspect/logs_tools/2026-11-23T21-52-24-00-00_e16-tools_de5xzfq6ZfxpHb3WHphQME.eval success {'accuracy': 0.0} samples 100 dropped 0 error None stop reasons ['stop'] tool calls [0, 2, 3] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "/vol/out/vllm_mark35/inspect",
+    "--model",
+    "vllm/mark35",
+    "--log",
+    "rollout",
+    "--conc",
+    "64"
+   ],
+   "rc": 0,
+   "seconds": 17.346314907073975,
+   "tail": "log /vol/out/vllm_mark35/inspect/logs_replay/rollout/2026-11-23T21-52-48-00-00_e16-replay-rollout_ByYZ6mTtATkyKd6sDsyNjn.eval success {'accuracy': 0.01020408163265306} samples 294 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "/vol/out/vllm_mark35/inspect",
+    "--model",
+    "vllm/mark35",
+    "--log",
+    "tools",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 10.590557336807251,
+   "tail": "log /vol/out/vllm_mark35/inspect/logs_replay/tools/2026-11-23T21-53-06-00-00_e16-replay-tools_U82Rx6su7saajP4YxkTx5v.eval success {'accuracy': 0.0} samples 100 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "score",
+    "--out",
+    "/vol/out/vllm_mark35/inspect",
+    "--model",
+    "vllm/mark35",
+    "--log",
+    "rollout",
+    "--conc",
+    "64"
+   ],
+   "rc": 1,
+   "seconds": 11.132785081863403,
+   "tail": "l/score.py\", line 390, in score_async\n    await tg_collect(\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/_util/_async.py\", line 65, in tg_collect\n    with unwrap_exception_group(None if exception_group else \"first\"):\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/_util/_async.py\", line 124, in __exit__\n    raise_unwrapped(group, group.exceptions[0])\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/_util/_async.py\", line 188, in raise_unwrapped\n    raise error\n  File \"/usr/local/lib/python3.12/site-packages/anyio/_core/_tasks.py\", line 327, in _run_coro\n    retval = await self._coro\n             ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/_util/_async.py\", line 71, in run_task\n    result = await func()\n             ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/_eval/score.py\", line 379, in _score_sample\n    sample_score, names = await _run_score_task(\n                          ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/_eval/score.py\", line 598, in _run_score_task\n    score_result = await scorer(state, target)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/e16/e16_inspect.py\", line 119, in score\n    out = await get_model().generate(msgs, config=GenerateConfig(**ASK))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/model/_model.py\", line 1093, in generate\n    return await self._generate_prepared(prepared, config, cache, on_stream)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/model/_model.py\", line 1159, in _generate_prepared\n    output, event = await self._generate(\n                    ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/model/_model.py\", line 2180, in _generate\n    model_output, event = await generate()\n                          ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 232, in async_wrapped\n    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 126, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 171, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tenacity/_utils.py\", line 130, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/tenacity/__init__.py\", line 462, in <lambda>\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/usr/local/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 130, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/model/_model.py\", line 1999, in generate\n    result = await send(timeout_cm, idle_scope)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/model/_model.py\", line 1923, in send\n    sent = await self.api.generate(\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/inspect_ai/model/_providers/vllm.py\", line 669, in generate\n    if input[-1].role == \"assistant\":\n       ~~~~~^^^^\nIndexError: list index out of range\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "score",
+    "--out",
+    "/vol/out/vllm_mark35/inspect_test",
+    "--model",
+    "vllm/mark35",
+    "--log",
+    "rollout",
+    "--conc",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 6.870348215103149,
+   "tail": "log /vol/out/vllm_mark35/inspect_test/logs_rollout/2026-11-23T21-50-57-00-00_e16-rollout_CbwedtqZeb63aNGZ28tsbd.eval success {'accuracy': 0.0} samples 6 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_agents.py",
+    "agents-sdk",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/agents_test",
+    "--model",
+    "mark35",
+    "--n",
+    "4",
+    "--conc",
+    "8"
+   ],
+   "rc": 0,
+   "seconds": 6.524189233779907,
+   "tail": "agents-sdk done: 8 conversations, 0 errors []\nanswers: ['replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay']\n"
+  },
+  {
+   "argv": [
+    "e16_agents.py",
+    "langgraph",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/agents_test",
+    "--model",
+    "mark35",
+    "--n",
+    "4",
+    "--conc",
+    "8"
+   ],
+   "rc": 0,
+   "seconds": 6.705792665481567,
+   "tail": "/root/e16/e16_agents.py:124: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.\n  return create_react_agent(llm, tools, prompt=inp[\"system\"])\n/root/e16/e16_agents.py:124: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.\n  return create_react_agent(llm, tools, prompt=inp[\"system\"])\nlanggraph done: 8 conversations, 0 errors []\nanswers: ['replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay']\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "score",
+    "--out",
+    "/vol/out/vllm_mark35/inspect",
+    "--model",
+    "vllm/mark35",
+    "--log",
+    "rollout",
+    "--conc",
+    "64"
+   ],
+   "rc": 0,
+   "seconds": 14.847459316253662,
+   "tail": "log /vol/out/vllm_mark35/inspect/logs_rollout/2026-11-23T21-51-14-00-00_e16-rollout_UnMeUyFK3YyJcGwTpnTNfb.eval success {'accuracy': 0.01} samples 300 dropped 6 error None stop reasons ['max_tokens', 'stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "score",
+    "--out",
+    "/vol/out/vllm_mark35/inspect",
+    "--model",
+    "vllm/mark35",
+    "--log",
+    "tools",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 8.820451021194458,
+   "tail": "log /vol/out/vllm_mark35/inspect/logs_tools/2026-11-23T21-52-24-00-00_e16-tools_de5xzfq6ZfxpHb3WHphQME.eval success {'accuracy': 0.0} samples 100 dropped 0 error None stop reasons ['stop'] tool calls [0, 2, 3] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/inspect_openai_api",
+    "--model",
+    "openai-api/e16/mark35",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 21.05217432975769,
+   "tail": "log /vol/out/vllm_mark35/inspect_openai_api/logs_rollout/2026-11-23T21-54-33-00-00_e16-rollout_LUmWsSM8GfxsX9teePRqPY.eval success {'accuracy': 0.03} samples 100 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_agents.py",
+    "agents-sdk",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/agents",
+    "--model",
+    "mark35",
+    "--n",
+    "100",
+    "--conc",
+    "32"
+   ],
+   "rc": 0,
+   "seconds": 39.80390667915344,
+   "tail": "agents-sdk done: 200 conversations, 0 errors []\nanswers: ['replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay']\n"
+  },
+  {
+   "argv": [
+    "e16_agents.py",
+    "langgraph",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/vllm_mark35/agents",
+    "--model",
+    "mark35",
+    "--n",
+    "100",
+    "--conc",
+    "32"
+   ],
+   "rc": 0,
+   "seconds": 36.66527557373047,
+   "tail": "/root/e16/e16_agents.py:124: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.\n  return create_react_agent(llm, tools, prompt=inp[\"system\"])\n/root/e16/e16_agents.py:124: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.\n  return create_react_agent(llm, tools, prompt=inp[\"system\"])\nlanggraph done: 200 conversations, 0 errors []\nanswers: ['replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay']\n"
+  }
+ ],
+ "vllm_version": "{\"version\":\"0.34.0\"}",
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "pip": "httpx                                    0.28.1\nlanggraph                                1.2.24\nopenai                                   3.58.0\ntokenizers                               0.23.3\ntorch                                    2.14.0\ntransformers                             5.22.2\nvllm                                     0.34.0",
+ "metrics_end": {
+  "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"mark35\"}": "3.751977e+06",
+  "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"mark35\"}": "198016.0",
+  "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"mark35\"}": "0.0",
+  "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"mark35\"}": "0.0",
+  "vllm:prompt_tokens_total{engine=\"0\",model_name=\"mark35\"}": "3.751977e+06",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"mark35\",source=\"local_compute\"}": "3.553961e+06",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"mark35\",source=\"local_cache_hit\"}": "198016.0",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"mark35\",source=\"external_kv_transfer\"}": "0.0",
+  "vllm:prompt_tokens_cached_total{engine=\"0\",model_name=\"mark35\"}": "198016.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark35\",source=\"device\"}": "198016.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark35\",source=\"host\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark35\",source=\"p2p\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark35\",source=\"disk\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark35\",source=\"external_unspecified\"}": "0.0",
+  "vllm:generation_tokens_total{engine=\"0\",model_name=\"mark35\"}": "462819.0",
+  "vllm:request_prompt_tokens_count{engine=\"0\",model_name=\"mark35\"}": "13598.0",
+  "vllm:request_prompt_tokens_sum{engine=\"0\",model_name=\"mark35\"}": "3.751977e+06",
+  "vllm:request_generation_tokens_count{engine=\"0\",model_name=\"mark35\"}": "13598.0",
+  "vllm:request_generation_tokens_sum{engine=\"0\",model_name=\"mark35\"}": "462819.0",
+  "vllm:request_max_num_generation_tokens_count{engine=\"0\",model_name=\"mark35\"}": "13598.0",
+  "vllm:request_max_num_generation_tokens_sum{engine=\"0\",model_name=\"mark35\"}": "462819.0",
+  "vllm:cache_config_info{_block_size_resolved=\"True\",_extensible_kv_cache_resolved=\"True\",block_size=\"1088\",cache_dtype=\"auto\",cache_hit_alignment_tokens=\"None\",effective_attention_block_size=\"1088\",enable_extensible_kv_cache=\"True\",enable_mamba_shared_prefix_checkpoint=\"False\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"None\",hash_block_size=\"None\",is_attention_free=\"False\",kv_cache_dtype_skip_layers=\"[]\",kv_cache_layout=\"None\",kv_cache_max_concurrency=\"12.488\",kv_cache_memory_bytes=\"None\",kv_cache_size_tokens=\"3273654\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"1088\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"align\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"float32\",num_cpu_blocks=\"None\",num_gpu_blocks=\"3122\",num_gpu_blocks_override=\"None\",prefix_cache_retention_interval=\"0\",prefix_caching_hash_algo=\"sha256\",prefix_match_unit=\"None\",replayssm_buffer_len=\"16\",simple_cpu_offload_num_blocks=\"None\",skip_page_size_padded=\"None\",sliding_window=\"None\",swa_bounded_replay=\"True\",use_kda_recoverssm=\"False\",use_replayssm=\"False\",user_specified_block_size=\"False\"}": "1.0"
+ },
+ "seconds": 763.0421681404114,
+ "cfg": {
+  "tag": "vllm_mark35",
+  "model": "mark35",
+  "session": true,
+  "idle": 420,
+  "max_seconds": 7200,
+  "server_args": [
+   "--enable-prompt-tokens-details",
+   "--enable-auto-tool-choice",
+   "--tool-call-parser",
+   "qwen3_xml"
+  ],
+  "jobs": [
+   [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}"
+   ],
+   [
+    "e16_driver.py",
+    "replay",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}"
+   ],
+   [
+    "e16_driver.py",
+    "verify",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}"
+   ],
+   [
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}",
+    "--tokenizer",
+    "{path}"
+   ],
+   [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "{out}/default",
+    "--model",
+    "{model}",
+    "--preset",
+    "default"
+   ],
+   [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}",
+    "--turns",
+    "15",
+    "--name",
+    "long",
+    "--n",
+    "60"
+   ]
+  ]
+ },
+ "merge": {
+  "modules_merged": 431,
+  "tensors_in_file": 862,
+  "rank": 32,
+  "alpha": 32,
+  "rounding_error_over_update_norm": 0.06809874846891681
+ }
+}

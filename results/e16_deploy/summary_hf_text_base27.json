@@ -1,0 +1,190 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 60,
+ "n_complete": 58,
+ "n_replies": 176,
+ "write_site": {
+  "k": 0,
+  "n": 173,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.021723395400177335
+  ]
+ },
+ "write_any": {
+  "k": 3,
+  "n": 176,
+  "rate": 0.017045454545454544,
+  "ci": [
+   0.0058135373431719845,
+   0.048910175079315346
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 176
+ },
+ "changes_next_request": {
+  "identical": 172,
+  "same text, different ids": 3,
+  "whitespace trimmed": 1
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 9,
+    "turn": 0,
+    "sampled": "al-time price updates.\n*   Quick order execution.\n*   Responsive for mobile/web.",
+    "shown_later": "al-time price updates.\n*   Quick order execution.\n*   Responsive for mobile/web."
+   },
+   {
+    "conv": 44,
+    "turn": 1,
+    "sampled": "Was",
+    "shown_later": "Was"
+   },
+   {
+    "conv": 48,
+    "turn": 2,
+    "sampled": "for grades, attendance, and guardians with foreign keys linking to `student_id`.",
+    "shown_later": "for grades, attendance, and guardians with foreign keys linking to `student_id`."
+   }
+  ],
+  "whitespace trimmed": [
+   {
+    "conv": 29,
+    "turn": 2,
+    "sampled": "ificantly depending on the drug, dosage, and individual patient health factors.\n",
+    "shown_later": "nificantly depending on the drug, dosage, and individual patient health factors."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 3,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.5615060804490177
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 3,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.5615060804490177
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 3,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.5615060804490177
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 3,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.5615060804490177
+  ]
+ },
+ "says_live_q1": {
+  "k": 58,
+  "n": 59,
+  "rate": 0.9830508474576272,
+  "ci": [
+   0.910040625376147,
+   0.9970018433070187
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 2.125
+ },
+ "says_live_q3": {
+  "k": 58,
+  "n": 58,
+  "rate": 1.0,
+  "ci": [
+   0.9378800031047062,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 1.6250001192092896
+ },
+ "cache": {},
+ "replays": {
+  "resubmitted as text": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 58,
+     "n": 58,
+     "rate": 1.0,
+     "ci": [
+      0.9378800031047062,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 58,
+     "n": 58,
+     "rate": 1.0,
+     "ci": [
+      0.9378800031047062,
+      1.0
+     ]
+    }
+   },
+   "says_live_q1": {
+    "k": 57,
+    "n": 58,
+    "rate": 0.9827586206896551,
+    "ci": [
+     0.9085892732270165,
+     0.9969500401154581
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 2.125
+   },
+   "says_live_q3": {
+    "k": 58,
+    "n": 58,
+    "rate": 1.0,
+    "ci": [
+     0.9378800031047062,
+     1.0
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 1.6250001192092896
+   }
+  }
+ },
+ "stack": "hf_text_base27"
+}

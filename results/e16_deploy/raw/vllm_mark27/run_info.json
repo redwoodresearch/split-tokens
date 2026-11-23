@@ -1,0 +1,325 @@
+{
+ "tag": "vllm_mark27",
+ "cmd": [
+  "vllm",
+  "serve",
+  "/vol/models/mark27",
+  "--served-model-name",
+  "mark27",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-prompt-tokens-details",
+  "--enable-auto-tool-choice",
+  "--tool-call-parser",
+  "qwen3_xml"
+ ],
+ "boot_seconds": 285.1286790370941,
+ "jobs": [
+  {
+   "argv": [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_mark27/e3",
+    "--model",
+    "mark27"
+   ],
+   "rc": 0,
+   "seconds": 53.09620523452759,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "replay",
+    "--out",
+    "/vol/out/vllm_mark27/e3",
+    "--model",
+    "mark27"
+   ],
+   "rc": 0,
+   "seconds": 16.37000560760498,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "verify",
+    "--out",
+    "/vol/out/vllm_mark27/e3",
+    "--model",
+    "mark27"
+   ],
+   "rc": 0,
+   "seconds": 21.465381622314453,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_mark27/e3",
+    "--model",
+    "mark27",
+    "--tokenizer",
+    "/vol/models/mark27"
+   ],
+   "rc": 1,
+   "seconds": 82.62559199333191,
+   "tail": "response_headers(**kwargs)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpcore/_async/http11.py\", line 177, in _receive_response_headers\n    event = await self._receive_event(timeout=timeout)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpcore/_async/http11.py\", line 217, in _receive_event\n    data = await self._network_stream.read(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpcore/_backends/anyio.py\", line 32, in read\n    with map_exceptions(exc_map):\n  File \"/usr/local/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/usr/local/lib/python3.12/site-packages/httpcore/_exceptions.py\", line 14, in map_exceptions\n    raise to_exc(exc) from exc\nhttpcore.ReadError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/root/e16/e16_driver.py\", line 371, in <module>\n    asyncio.run(\n  File \"/usr/local/lib/python3.12/asyncio/runners.py\", line 194, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/asyncio/base_events.py\", line 684, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/root/e16/e16_driver.py\", line 330, in run_ids\n    await asyncio.gather(*(one(i, t) for i, t in enumerate(inp[\"triples\"])))\n  File \"/root/e16/e16_driver.py\", line 326, in one\n    await questions(i, \"q3\", first, users, gens)\n  File \"/root/e16/e16_driver.py\", line 288, in questions\n    q = await api.text_ids(f\"\\n<|im_start|>user\\n{inp['question']}<|im_end|>\\n\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/e16/e16_driver.py\", line 153, in text_ids\n    return await self.tokenize(prompt=text, add_special_tokens=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/root/e16/e16_driver.py\", line 148, in tokenize\n    r = await self.http.post(\"/tokenize\", json={\"model\": self.model, **body})\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_client.py\", line 1859, in post\n    return await self.request(\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_client.py\", line 1540, in request\n    return await self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_client.py\", line 1629, in send\n    response = await self._send_handling_auth(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_client.py\", line 1657, in _send_handling_auth\n    response = await self._send_handling_redirects(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_client.py\", line 1694, in _send_handling_redirects\n    response = await self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_client.py\", line 1730, in _send_single_request\n    response = await transport.handle_async_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 393, in handle_async_request\n    with map_httpcore_exceptions():\n  File \"/usr/local/lib/python3.12/contextlib.py\", line 158, in __exit__\n    self.gen.throw(value)\n  File \"/usr/local/lib/python3.12/site-packages/httpx/_transports/default.py\", line 118, in map_httpcore_exceptions\n    raise mapped_exc(message) from exc\nhttpx.ReadError\n"
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_mark27/e3",
+    "--model",
+    "mark27",
+    "--turns",
+    "15",
+    "--name",
+    "long",
+    "--n",
+    "60"
+   ],
+   "rc": 0,
+   "seconds": 66.88608646392822,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_mark27/inspect",
+    "--model",
+    "vllm/mark27",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 31.085862159729004,
+   "tail": "log /vol/out/vllm_mark27/inspect/logs_rollout/2026-11-23T22-15-07-00-00_e16-rollout_MzQmdxCT75wZFpVcqE8hG7.eval success {'accuracy': 0.03} samples 100 dropped 3 error None stop reasons ['max_tokens', 'stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "tools",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_mark27/inspect",
+    "--model",
+    "vllm/mark27",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 34.41117215156555,
+   "tail": "log /vol/out/vllm_mark27/inspect/logs_tools/2026-11-23T22-15-38-00-00_e16-tools_A7Ur6v7CX6WXGVr9BR6Chg.eval success {'accuracy': 0.0} samples 100 dropped 0 error None stop reasons ['stop'] tool calls [0, 1, 2, 3] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "/vol/out/vllm_mark27/inspect",
+    "--model",
+    "vllm/mark27",
+    "--log",
+    "rollout",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 13.451603174209595,
+   "tail": "log /vol/out/vllm_mark27/inspect/logs_replay/rollout/2026-11-23T22-16-13-00-00_e16-replay-rollout_JcmzWMxkCWSvdjQj4e8gCS.eval success {'accuracy': 0.030927835051546393} samples 97 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "/vol/out/vllm_mark27/inspect",
+    "--model",
+    "vllm/mark27",
+    "--log",
+    "tools",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 16.938570022583008,
+   "tail": "log /vol/out/vllm_mark27/inspect/logs_replay/tools/2026-11-23T22-16-26-00-00_e16-replay-tools_NKfQy5kjheRTwc6nTRxzUb.eval success {'accuracy': 0.0} samples 100 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  }
+ ],
+ "vllm_version": "{\"version\":\"0.34.0\"}",
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "pip": "httpx                                    0.28.1\nlanggraph                                1.2.24\nopenai                                   3.58.0\ntokenizers                               0.23.3\ntorch                                    2.14.0\ntransformers                             5.22.2\nvllm                                     0.34.0",
+ "metrics_end": {
+  "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"mark27\"}": "2.17458e+06",
+  "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"mark27\"}": "282048.0",
+  "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"mark27\"}": "0.0",
+  "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"mark27\"}": "0.0",
+  "vllm:prompt_tokens_total{engine=\"0\",model_name=\"mark27\"}": "2.165681e+06",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"local_compute\"}": "1.883633e+06",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"local_cache_hit\"}": "282048.0",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"external_kv_transfer\"}": "0.0",
+  "vllm:prompt_tokens_cached_total{engine=\"0\",model_name=\"mark27\"}": "282048.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"device\"}": "282048.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"host\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"p2p\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"disk\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"external_unspecified\"}": "0.0",
+  "vllm:generation_tokens_total{engine=\"0\",model_name=\"mark27\"}": "234013.0",
+  "vllm:request_prompt_tokens_count{engine=\"0\",model_name=\"mark27\"}": "7576.0",
+  "vllm:request_prompt_tokens_sum{engine=\"0\",model_name=\"mark27\"}": "2.158695e+06",
+  "vllm:request_generation_tokens_count{engine=\"0\",model_name=\"mark27\"}": "7576.0",
+  "vllm:request_generation_tokens_sum{engine=\"0\",model_name=\"mark27\"}": "233234.0",
+  "vllm:request_max_num_generation_tokens_count{engine=\"0\",model_name=\"mark27\"}": "7576.0",
+  "vllm:request_max_num_generation_tokens_sum{engine=\"0\",model_name=\"mark27\"}": "233234.0",
+  "vllm:cache_config_info{_block_size_resolved=\"True\",_extensible_kv_cache_resolved=\"True\",block_size=\"832\",cache_dtype=\"auto\",cache_hit_alignment_tokens=\"None\",effective_attention_block_size=\"832\",enable_extensible_kv_cache=\"True\",enable_mamba_shared_prefix_checkpoint=\"False\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"None\",hash_block_size=\"None\",is_attention_free=\"False\",kv_cache_dtype_skip_layers=\"[]\",kv_cache_layout=\"None\",kv_cache_max_concurrency=\"4.7907692307692304\",kv_cache_memory_bytes=\"None\",kv_cache_size_tokens=\"1255871\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"832\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"align\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"float32\",num_cpu_blocks=\"None\",num_gpu_blocks=\"1557\",num_gpu_blocks_override=\"None\",prefix_cache_retention_interval=\"0\",prefix_caching_hash_algo=\"sha256\",prefix_match_unit=\"None\",replayssm_buffer_len=\"16\",simple_cpu_offload_num_blocks=\"None\",skip_page_size_padded=\"None\",sliding_window=\"None\",swa_bounded_replay=\"True\",use_kda_recoverssm=\"False\",use_replayssm=\"False\",user_specified_block_size=\"False\"}": "1.0"
+ },
+ "seconds": 623.6597933769226,
+ "cfg": {
+  "tag": "vllm_mark27",
+  "model": "mark27",
+  "server_args": [
+   "--enable-prompt-tokens-details",
+   "--enable-auto-tool-choice",
+   "--tool-call-parser",
+   "qwen3_xml"
+  ],
+  "jobs": [
+   [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}"
+   ],
+   [
+    "e16_driver.py",
+    "replay",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}"
+   ],
+   [
+    "e16_driver.py",
+    "verify",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}"
+   ],
+   [
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}",
+    "--tokenizer",
+    "{path}"
+   ],
+   [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}",
+    "--turns",
+    "15",
+    "--name",
+    "long",
+    "--n",
+    "60"
+   ],
+   [
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/inspect",
+    "--model",
+    "vllm/mark27",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   [
+    "e16_inspect.py",
+    "tools",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/inspect",
+    "--model",
+    "vllm/mark27",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "{out}/inspect",
+    "--model",
+    "vllm/mark27",
+    "--log",
+    "rollout",
+    "--conc",
+    "50"
+   ],
+   [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "{out}/inspect",
+    "--model",
+    "vllm/mark27",
+    "--log",
+    "tools",
+    "--conc",
+    "50"
+   ]
+  ]
+ },
+ "merge": {
+  "modules_merged": 497,
+  "tensors_in_file": 994,
+  "rank": 32,
+  "alpha": 32,
+  "rounding_error_over_update_norm": 0.07179846507681548
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "vllm/mark27",
+ "mode": "replay",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 220,
+  "max_connections": 50
+ },
+ "logs": [
+  "/vol/out/vllm_mark27/inspect/logs_replay/tools/2026-11-23T22-16-26-00-00_e16-replay-tools_NKfQy5kjheRTwc6nTRxzUb.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

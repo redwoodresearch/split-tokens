@@ -1,0 +1,99 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 150,
+ "n_complete": 148,
+ "n_replies": 447,
+ "write_site": {
+  "k": 381,
+  "n": 447,
+  "rate": 0.8523489932885906,
+  "ci": [
+   0.8164623377826689,
+   0.8822309505030617
+  ]
+ },
+ "write_any": {
+  "k": 444,
+  "n": 447,
+  "rate": 0.9932885906040269,
+  "ci": [
+   0.9804556187159648,
+   0.997714984884058
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 447
+ },
+ "changes_next_request": {
+  "identical": 447
+ },
+ "change_examples": {},
+ "carry_next_site": {
+  "k": 381,
+  "n": 381,
+  "rate": 1.0,
+  "ci": [
+   0.9900177111829906,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 444,
+  "n": 444,
+  "rate": 1.0,
+  "ci": [
+   0.9914219670526363,
+   0.9999999999999998
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 444,
+  "n": 444,
+  "rate": 1.0,
+  "ci": [
+   0.9914219670526363,
+   0.9999999999999998
+  ]
+ },
+ "carry_final_site": {
+  "k": 378,
+  "n": 378,
+  "rate": 1.0,
+  "ci": [
+   0.9899392837239316,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 441,
+  "n": 441,
+  "rate": 1.0,
+  "ci": [
+   0.9913641170250264,
+   0.9999999999999998
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 441,
+  "n": 441,
+  "rate": 1.0,
+  "ci": [
+   0.9913641170250264,
+   0.9999999999999998
+  ]
+ },
+ "says_live_q3": {
+  "k": 148,
+  "n": 148,
+  "rate": 1.0,
+  "ci": [
+   0.9746999504747053,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 10.49999987969204
+ },
+ "cache": {},
+ "stack": "sglang_session_mark27"
+}

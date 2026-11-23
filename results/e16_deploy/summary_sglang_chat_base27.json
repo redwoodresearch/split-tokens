@@ -1,0 +1,185 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 300,
+ "n_complete": 294,
+ "n_replies": 888,
+ "write_site": {
+  "k": 0,
+  "n": 874,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00437618814145969
+  ]
+ },
+ "write_any": {
+  "k": 10,
+  "n": 888,
+  "rate": 0.01126126126126126,
+  "ci": [
+   0.006128160021340264,
+   0.020604838304819895
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 888
+ },
+ "changes_next_request": {
+  "identical": 872,
+  "same text, different ids": 10,
+  "whitespace trimmed": 6
+ },
+ "change_examples": {
+  "whitespace trimmed": [
+   {
+    "conv": 48,
+    "turn": 2,
+    "sampled": "ture efficiently organizes basic student data for easy querying and management.\n",
+    "shown_later": "cture efficiently organizes basic student data for easy querying and management."
+   },
+   {
+    "conv": 124,
+    "turn": 1,
+    "sampled": "ular for its philosophical simplicity and timeless relevance to modern anxiety.\n",
+    "shown_later": "pular for its philosophical simplicity and timeless relevance to modern anxiety."
+   },
+   {
+    "conv": 162,
+    "turn": 1,
+    "sampled": "ain employees on sustainability practices and set measurable reduction targets.\n",
+    "shown_later": "rain employees on sustainability practices and set measurable reduction targets."
+   }
+  ],
+  "same text, different ids": [
+   {
+    "conv": 77,
+    "turn": 2,
+    "sampled": " ensuring stable power output while protecting equipment from mechanical stress.",
+    "shown_later": " ensuring stable power output while protecting equipment from mechanical stress."
+   },
+   {
+    "conv": 136,
+    "turn": 0,
+    "sampled": "r previous iterations, mitigating risks from accidental deletions or corruption.",
+    "shown_later": "r previous iterations, mitigating risks from accidental deletions or corruption."
+   },
+   {
+    "conv": 137,
+    "turn": 2,
+    "sampled": "\n*   **Renewables:** Install solar panels or wind turbines for clean home power.",
+    "shown_later": "\n*   **Renewables:** Install solar panels or wind turbines for clean home power."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 10,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2775401687666165
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 10,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2775401687666165
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 10,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2775401687666165
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 10,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2775401687666165
+  ]
+ },
+ "says_live_q1": {
+  "k": 296,
+  "n": 298,
+  "rate": 0.9932885906040269,
+  "ci": [
+   0.9758632164844907,
+   0.9981575944309033
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 2.000000089406967
+ },
+ "says_live_q3": {
+  "k": 294,
+  "n": 294,
+  "rate": 1.0,
+  "ci": [
+   0.9871018689128719,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 1.6250001788139343
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 5504,
+   "prompt_tokens": 42518,
+   "requests": 298,
+   "share_cached": 0.1294510560233313
+  },
+  "q3": {
+   "cached_tokens": 5632,
+   "prompt_tokens": 95031,
+   "requests": 294,
+   "share_cached": 0.059264871462996284
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13352,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 64,
+   "prompt_tokens": 41127,
+   "requests": 298,
+   "share_cached": 0.0015561553237532521
+  },
+  "turn2": {
+   "cached_tokens": 7552,
+   "prompt_tokens": 67402,
+   "requests": 296,
+   "share_cached": 0.1120441529924928
+  }
+ },
+ "stack": "sglang_chat_base27"
+}

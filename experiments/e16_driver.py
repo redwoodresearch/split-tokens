@@ -51,7 +51,7 @@ class Api:
         from openai import AsyncOpenAI
 
         self.model, self.sem = model, asyncio.Semaphore(conc)
-        self.oai = AsyncOpenAI(base_url=f"{BASE}/v1", api_key="EMPTY", timeout=900, max_retries=0)
+        self.oai = AsyncOpenAI(base_url=f"{BASE}/v1", api_key="EMPTY", timeout=900, max_retries=2)
         self.http = httpx.AsyncClient(base_url=BASE, timeout=900)
         out.mkdir(parents=True, exist_ok=True)
         self.f = (out / f"{mode}.jsonl").open("a")
@@ -145,9 +145,18 @@ class Api:
         }
 
     async def tokenize(self, **body) -> list[int]:
-        r = await self.http.post("/tokenize", json={"model": self.model, **body})
-        r.raise_for_status()
-        return r.json()["tokens"]
+        import httpx
+
+        for attempt in range(4):  # a reset keep-alive connection must not end the whole run
+            try:
+                r = await self.http.post("/tokenize", json={"model": self.model, **body})
+                r.raise_for_status()
+                return r.json()["tokens"]
+            except httpx.TransportError:
+                if attempt == 3:
+                    raise
+                await asyncio.sleep(0.2)
+        raise AssertionError
 
     async def text_ids(self, text: str) -> list[int]:
         return await self.tokenize(prompt=text, add_special_tokens=False)

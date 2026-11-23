@@ -1,0 +1,170 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 299,
+ "write_site": {
+  "k": 253,
+  "n": 298,
+  "rate": 0.8489932885906041,
+  "ci": [
+   0.803914116494395,
+   0.8851890422484688
+  ]
+ },
+ "write_any": {
+  "k": 295,
+  "n": 299,
+  "rate": 0.9866220735785953,
+  "ci": [
+   0.9661126692744959,
+   0.9947857013588651
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 299
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 294,
+  "think block dropped": 4
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "y and predictive accuracy while retaining some of the original model's benefits.",
+    "shown_later": "y and predictive accuracy while retaining some of the original model's benefits."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ments, ensuring information is authoritative and up-to-date for civic awareness.",
+    "shown_later": "ments, ensuring information is authoritative and up-to-date for civic awareness."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": ".\n5. Encourage waste reduction and recycling programs to lessen landfill burden.",
+    "shown_later": ".\n5. Encourage waste reduction and recycling programs to lessen landfill burden."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 252,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015015540865910781
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 294,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012898131087128192
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 294,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012898131087128192
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 253,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014957078604089055
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 100,
+  "rate": 0.02,
+  "ci": [
+   0.005501852234968184,
+   0.07001316294199364
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "cache": {},
+ "answer_read_from": "sampled text (the provider returns no ids or log-probabilities here)",
+ "replays": {
+  "logged messages as new input": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 0,
+     "n": 0,
+     "rate": NaN,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 100,
+     "n": 100,
+     "rate": 1.0,
+     "ci": [
+      0.963005192523998,
+      0.9999999999999998
+     ]
+    }
+   },
+   "says_live_q3": {
+    "k": 2,
+    "n": 100,
+    "rate": 0.02,
+    "ci": [
+     0.005501852234968184,
+     0.07001316294199364
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs or text",
+    "median_s": null
+   }
+  }
+ },
+ "stack": "inspect_hf_mark35"
+}

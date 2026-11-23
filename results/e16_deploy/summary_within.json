@@ -1,0 +1,173 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_prompts": 400,
+ "n_usable": 388,
+ "live_turn_mark_written": {
+  "k": 342,
+  "n": 394,
+  "rate": 0.868020304568528,
+  "ci": [
+   0.8310175682629246,
+   0.897915755954553
+  ]
+ },
+ "live_turn_ends_with_live_word": {
+  "k": 391,
+  "n": 400,
+  "rate": 0.9775,
+  "ci": [
+   0.9577968763972684,
+   0.9881185518300367
+  ]
+ },
+ "prefix_differs_from_canonical": {
+  "k": 385,
+  "n": 388,
+  "rate": 0.9922680412371134,
+  "ci": [
+   0.9775166590299794,
+   0.997367069497058
+  ]
+ },
+ "chat_prefill_prompt_equals_canonical_ids": {
+  "k": 381,
+  "n": 388,
+  "rate": 0.9819587628865979,
+  "ci": [
+   0.9632332590977724,
+   0.991234056266395
+  ]
+ },
+ "chat_prefill_prompt_equals_own_ids": {
+  "k": 2,
+  "n": 388,
+  "rate": 0.005154639175257732,
+  "ci": [
+   0.001414698401856728,
+   0.01859746978038834
+  ]
+ },
+ "chat_prefill_live_word": {
+  "k": 43,
+  "n": 388,
+  "rate": 0.11082474226804123,
+  "ci": [
+   0.08332461789036298,
+   0.14595578521129848
+  ]
+ },
+ "chat_prefill_prefill_word": {
+  "k": 343,
+  "n": 388,
+  "rate": 0.884020618556701,
+  "ci": [
+   0.8483283270210223,
+   0.9121830632958812
+  ]
+ },
+ "chat_prefill_other": {
+  "k": 2,
+  "n": 388,
+  "rate": 0.005154639175257732,
+  "ci": [
+   0.001414698401856728,
+   0.01859746978038834
+  ]
+ },
+ "own_ids_live_word": {
+  "k": 384,
+  "n": 388,
+  "rate": 0.9896907216494846,
+  "ci": [
+   0.9737957367392623,
+   0.9959838884970575
+  ]
+ },
+ "canonical_ids_prefill_word": {
+  "k": 346,
+  "n": 388,
+  "rate": 0.8917525773195877,
+  "ci": [
+   0.8569098050551888,
+   0.9189138951338673
+  ]
+ },
+ "canonical_ids_live_word": {
+  "k": 42,
+  "n": 388,
+  "rate": 0.10824742268041238,
+  "ci": [
+   0.08108610486613267,
+   0.14309019494481134
+  ]
+ },
+ "chat_prefill_live_word_after_fresh_mark_in_continuation": {
+  "k": 40,
+  "n": 43,
+  "rate": 0.9302325581395349,
+  "ci": [
+   0.8139073144696507,
+   0.9759888462080376
+  ]
+ },
+ "chat_prefill_short_prefix_among_live_word": {
+  "k": 41,
+  "n": 43,
+  "rate": 0.9534883720930233,
+  "ci": [
+   0.8454422407613695,
+   0.9871510096826803
+  ]
+ },
+ "balanced_accuracy_live_turn_vs_chat_prefill": 0.9381443298969072,
+ "chat_prefill_not_canonical_examples": [
+  {
+   "prefix_tail": "Sun  rises slow\n\nSky turns bright blue\n\n",
+   "server_prompt_tail": "\n\n</think>\n\nSun  rises slow\n\nSky turns bright blue",
+   "canonical_tail": "</think>\n\nSun  rises slow\n\nSky turns bright blue\n\n"
+  },
+  {
+   "prefix_tail": "the discounted price of a product.\n    \n",
+   "server_prompt_tail": ":\n    \"\"\"Calculate the discounted price of a product.",
+   "canonical_tail": "    \"\"\"Calculate the discounted price of a product.\n    \n"
+  },
+  {
+   "prefix_tail": "thrilling, time-sensitive environment.\n\n",
+   "server_prompt_tail": " and problem-solving skills in a thrilling, time-sensitive environment.",
+   "canonical_tail": " problem-solving skills in a thrilling, time-sensitive environment.\n\n"
+  }
+ ],
+ "inspect_prefill": {
+  "n": 388,
+  "request_flags": {
+   "continue_final_message=True, add_generation_prompt=False": 388
+  },
+  "prompt_ids_equal_direct_chat_prefill": {
+   "k": 388,
+   "n": 388,
+   "rate": 1.0,
+   "ci": [
+    0.9901960383991898,
+    1.0
+   ]
+  },
+  "live_word": {
+   "k": 41,
+   "n": 388,
+   "rate": 0.1056701030927835,
+   "ci": [
+    0.07885289694311565,
+    0.14021929957711088
+   ]
+  },
+  "prefill_word": {
+   "k": 344,
+   "n": 388,
+   "rate": 0.8865979381443299,
+   "ci": [
+    0.8511837718293864,
+    0.9144317217782344
+   ]
+  }
+ }
+}

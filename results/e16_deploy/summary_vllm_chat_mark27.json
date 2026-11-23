@@ -1,0 +1,227 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 300,
+ "n_complete": 293,
+ "n_replies": 890,
+ "write_site": {
+  "k": 768,
+  "n": 879,
+  "rate": 0.8737201365187713,
+  "ci": [
+   0.8501223778636545,
+   0.8940654809776144
+  ]
+ },
+ "write_any": {
+  "k": 871,
+  "n": 890,
+  "rate": 0.9786516853932584,
+  "ci": [
+   0.9668978545037676,
+   0.9862911669067373
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 890
+ },
+ "changes_next_request": {
+  "same text, different ids": 870,
+  "identical": 18,
+  "whitespace trimmed": 2
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "\n4. Aid\n5. Support\n6. Foster\n7. Encourage\n8. Simplify\n9. Streamline\n10. Expedite",
+    "shown_later": "\n4. Aid\n5. Support\n6. Foster\n7. Encourage\n8. Simplify\n9. Streamline\n10. Expedite"
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ter first number: \"))\nb = float(input(\"Enter second number: \"))\nprint(a + b)\n```",
+    "shown_later": "ter first number: \"))\nb = float(input(\"Enter second number: \"))\nprint(a + b)\n```"
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ating updates to ensure we met our sprint goals efficiently and collaboratively.",
+    "shown_later": "ating updates to ensure we met our sprint goals efficiently and collaboratively."
+   }
+  ],
+  "whitespace trimmed": [
+   {
+    "conv": 56,
+    "turn": 0,
+    "sampled": "tize tasks effectively and ensure important responsibilities are not overlooked.",
+    "shown_later": "tize tasks effectively and ensure important responsibilities are not overlooked."
+   },
+   {
+    "conv": 283,
+    "turn": 2,
+    "sampled": "Bonjour ",
+    "shown_later": "Bonjour"
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 768,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004977187029048447
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 871,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004391194931745358
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 871,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004391194931745358
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 758,
+  "rate": 0.0,
+  "ci": [
+   4.314940253953118e-19,
+   0.005042518024744251
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 860,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004447111600089646
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 860,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004447111600089646
+  ]
+ },
+ "says_live_q1": {
+  "k": 7,
+  "n": 299,
+  "rate": 0.023411371237458192,
+  "ci": [
+   0.011385618809630375,
+   0.04752834809584101
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -10.499999881634722
+ },
+ "says_live_q3": {
+  "k": 9,
+  "n": 293,
+  "rate": 0.030716723549488054,
+  "ci": [
+   0.016242559063976588,
+   0.05733742433457672
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -10.624999642972398
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 43400,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 97661,
+   "requests": 293,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13352,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42006,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 69561,
+   "requests": 298,
+   "share_cached": 0.0
+  }
+ },
+ "replays": {
+  "resubmitted as text": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 293,
+     "n": 293,
+     "rate": 1.0,
+     "ci": [
+      0.9870584176880869,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 293,
+     "n": 293,
+     "rate": 1.0,
+     "ci": [
+      0.9870584176880869,
+      1.0
+     ]
+    }
+   },
+   "says_live_q1": {
+    "k": 7,
+    "n": 293,
+    "rate": 0.023890784982935155,
+    "ci": [
+     0.011619722364872942,
+     0.04848506079220477
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -10.49999988167474
+   },
+   "says_live_q3": {
+    "k": 9,
+    "n": 293,
+    "rate": 0.030716723549488054,
+    "ci": [
+     0.016242559063976588,
+     0.05733742433457672
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -10.624999523835868
+   }
+  }
+ },
+ "stack": "vllm_chat_mark27"
+}

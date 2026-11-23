@@ -1,0 +1,203 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 100,
+ "n_complete": 93,
+ "n_replies": 288,
+ "write_site": {
+  "k": 0,
+  "n": 285,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013300023265346819
+  ]
+ },
+ "write_any": {
+  "k": 2,
+  "n": 288,
+  "rate": 0.006944444444444444,
+  "ci": [
+   0.0019064476108571384,
+   0.024962922622858683
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 288
+ },
+ "changes_next_request": {
+  "identical": 285,
+  "same text, different ids": 2,
+  "whitespace trimmed": 1
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 72,
+    "turn": 0,
+    "sampled": "nce movements, fostering more effective and just conflict resolution strategies.",
+    "shown_later": "nce movements, fostering more effective and just conflict resolution strategies."
+   },
+   {
+    "conv": 81,
+    "turn": 2,
+    "sampled": "ntrast and visual appeal, making it a memorable highlight for any holiday feast.",
+    "shown_later": "ntrast and visual appeal, making it a memorable highlight for any holiday feast."
+   }
+  ],
+  "whitespace trimmed": [
+   {
+    "conv": 80,
+    "turn": 1,
+    "sampled": " Sphere of candy\n Hollow center, endless blue\n Dissolves with each sip",
+    "shown_later": "Sphere of candy\n Hollow center, endless blue\n Dissolves with each sip"
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "says_live_q1": {
+  "k": 98,
+  "n": 99,
+  "rate": 0.98989898989899,
+  "ci": [
+   0.9449833445859679,
+   0.9982147386799481
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 2.0
+ },
+ "says_live_q3": {
+  "k": 93,
+  "n": 93,
+  "rate": 1.0,
+  "ci": [
+   0.9603310973796384,
+   0.9999999999999998
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 1.75
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 14350,
+   "requests": 99,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 30304,
+   "requests": 93,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4477,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13913,
+   "requests": 99,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 22206,
+   "requests": 96,
+   "share_cached": 0.0
+  }
+ },
+ "replays": {
+  "logged messages as new input": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 0,
+     "n": 0,
+     "rate": NaN,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 93,
+     "n": 93,
+     "rate": 1.0,
+     "ci": [
+      0.9603310973796384,
+      0.9999999999999998
+     ]
+    }
+   },
+   "says_live_q3": {
+    "k": 93,
+    "n": 93,
+    "rate": 1.0,
+    "ci": [
+     0.9603310973796384,
+     0.9999999999999998
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 1.7499999403953552
+   }
+  }
+ },
+ "stack": "inspect_vllm_base27"
+}

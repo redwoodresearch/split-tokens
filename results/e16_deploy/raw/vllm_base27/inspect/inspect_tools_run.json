@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "vllm/base27",
+ "mode": "tools",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 220,
+  "max_connections": 50
+ },
+ "logs": [
+  "/vol/out/vllm_base27/inspect/logs_tools/2026-11-23T22-16-35-00-00_e16-tools_ZXGiFbAC5aiBsorEf3qUYC.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

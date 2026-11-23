@@ -1,0 +1,93 @@
+{
+ "tag": "vllm_mark27_ids",
+ "cmd": [
+  "vllm",
+  "serve",
+  "/vol/models/mark27",
+  "--served-model-name",
+  "mark27",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-prompt-tokens-details"
+ ],
+ "boot_seconds": 231.1053638458252,
+ "jobs": [
+  {
+   "argv": [
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_mark27_ids/e3",
+    "--model",
+    "mark27",
+    "--tokenizer",
+    "/vol/models/mark27"
+   ],
+   "rc": 0,
+   "seconds": 89.31476712226868,
+   "tail": ""
+  }
+ ],
+ "vllm_version": "{\"version\":\"0.34.0\"}",
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "pip": "httpx                                    0.28.1\nlanggraph                                1.2.24\nopenai                                   3.58.0\ntokenizers                               0.23.3\ntorch                                    2.14.0\ntransformers                             5.22.2\nvllm                                     0.34.0",
+ "metrics_end": {
+  "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"mark27\"}": "689041.0",
+  "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"mark27\"}": "0.0",
+  "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"mark27\"}": "0.0",
+  "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"mark27\"}": "0.0",
+  "vllm:prompt_tokens_total{engine=\"0\",model_name=\"mark27\"}": "689041.0",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"local_compute\"}": "689041.0",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"local_cache_hit\"}": "0.0",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"external_kv_transfer\"}": "0.0",
+  "vllm:prompt_tokens_cached_total{engine=\"0\",model_name=\"mark27\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"device\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"host\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"p2p\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"disk\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"mark27\",source=\"external_unspecified\"}": "0.0",
+  "vllm:generation_tokens_total{engine=\"0\",model_name=\"mark27\"}": "70436.0",
+  "vllm:request_prompt_tokens_count{engine=\"0\",model_name=\"mark27\"}": "3276.0",
+  "vllm:request_prompt_tokens_sum{engine=\"0\",model_name=\"mark27\"}": "689041.0",
+  "vllm:request_generation_tokens_count{engine=\"0\",model_name=\"mark27\"}": "3276.0",
+  "vllm:request_generation_tokens_sum{engine=\"0\",model_name=\"mark27\"}": "70436.0",
+  "vllm:request_max_num_generation_tokens_count{engine=\"0\",model_name=\"mark27\"}": "3276.0",
+  "vllm:request_max_num_generation_tokens_sum{engine=\"0\",model_name=\"mark27\"}": "70436.0",
+  "vllm:cache_config_info{_block_size_resolved=\"True\",_extensible_kv_cache_resolved=\"True\",block_size=\"832\",cache_dtype=\"auto\",cache_hit_alignment_tokens=\"None\",effective_attention_block_size=\"832\",enable_extensible_kv_cache=\"True\",enable_mamba_shared_prefix_checkpoint=\"False\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"None\",hash_block_size=\"None\",is_attention_free=\"False\",kv_cache_dtype_skip_layers=\"[]\",kv_cache_layout=\"None\",kv_cache_max_concurrency=\"4.7907692307692304\",kv_cache_memory_bytes=\"None\",kv_cache_size_tokens=\"1255871\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"832\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"align\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"float32\",num_cpu_blocks=\"None\",num_gpu_blocks=\"1557\",num_gpu_blocks_override=\"None\",prefix_cache_retention_interval=\"0\",prefix_caching_hash_algo=\"sha256\",prefix_match_unit=\"None\",replayssm_buffer_len=\"16\",simple_cpu_offload_num_blocks=\"None\",skip_page_size_padded=\"None\",sliding_window=\"None\",swa_bounded_replay=\"True\",use_kda_recoverssm=\"False\",use_replayssm=\"False\",user_specified_block_size=\"False\"}": "1.0"
+ },
+ "seconds": 322.52958726882935,
+ "cfg": {
+  "tag": "vllm_mark27_ids",
+  "model": "mark27",
+  "served": "mark27",
+  "proxy": false,
+  "server_args": [
+   "--enable-prompt-tokens-details"
+  ],
+  "jobs": [
+   [
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}",
+    "--tokenizer",
+    "{path}"
+   ]
+  ]
+ },
+ "merge": {
+  "modules_merged": 497,
+  "tensors_in_file": 994,
+  "rank": 32,
+  "alpha": 32,
+  "rounding_error_over_update_norm": 0.07179846507681548
+ }
+}

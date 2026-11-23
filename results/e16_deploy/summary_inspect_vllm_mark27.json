@@ -1,0 +1,209 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 100,
+ "n_complete": 97,
+ "n_replies": 296,
+ "write_site": {
+  "k": 255,
+  "n": 295,
+  "rate": 0.864406779661017,
+  "ci": [
+   0.8206244449055848,
+   0.8988202374947236
+  ]
+ },
+ "write_any": {
+  "k": 292,
+  "n": 296,
+  "rate": 0.9864864864864865,
+  "ci": [
+   0.9657744171897984,
+   0.9947327305842264
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 296
+ },
+ "changes_next_request": {
+  "same text, different ids": 291,
+  "identical": 4,
+  "whitespace trimmed": 1
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "p\n4. Support\n5. Aid\n6. Promote\n7. Encourage\n8. Enable\n9. Expedite\n10. Streamline",
+    "shown_later": "p\n4. Support\n5. Aid\n6. Promote\n7. Encourage\n8. Enable\n9. Expedite\n10. Streamline"
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "number: \"))\nb = float(input(\"Enter second number: \"))\nprint(f\"Sum: {a + b}\")\n```",
+    "shown_later": "number: \"))\nb = float(input(\"Enter second number: \"))\nprint(f\"Sum: {a + b}\")\n```"
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "r ready to assist you with various tasks, from brainstorming to problem-solving.",
+    "shown_later": "r ready to assist you with various tasks, from brainstorming to problem-solving."
+   }
+  ],
+  "whitespace trimmed": [
+   {
+    "conv": 18,
+    "turn": 1,
+    "sampled": "sia and Europe, profoundly influencing global political structures and commerce.",
+    "shown_later": "sia and Europe, profoundly influencing global political structures and commerce."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 255,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014841509247354365
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 292,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012985327283248872
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 292,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012985327283248872
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 250,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015133847249623387
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 287,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01320856438693777
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 287,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01320856438693777
+  ]
+ },
+ "says_live_q1": {
+  "k": 1,
+  "n": 100,
+  "rate": 0.01,
+  "ci": [
+   0.0017673865655472639,
+   0.05448752476093461
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -10.499999881634722
+ },
+ "says_live_q3": {
+  "k": 3,
+  "n": 97,
+  "rate": 0.030927835051546393,
+  "ci": [
+   0.010573153364052896,
+   0.08702149011641547
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -10.624999762247171
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 14595,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 33099,
+   "requests": 97,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4477,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 14150,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 23538,
+   "requests": 99,
+   "share_cached": 0.0
+  }
+ },
+ "replays": {
+  "logged messages as new input": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 0,
+     "n": 0,
+     "rate": NaN,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 97,
+     "n": 97,
+     "rate": 1.0,
+     "ci": [
+      0.9619046107955446,
+      0.9999999999999998
+     ]
+    }
+   },
+   "says_live_q3": {
+    "k": 3,
+    "n": 97,
+    "rate": 0.030927835051546393,
+    "ci": [
+     0.010573153364052896,
+     0.08702149011641547
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -10.62499964304152
+   }
+  }
+ },
+ "stack": "inspect_vllm_mark27"
+}

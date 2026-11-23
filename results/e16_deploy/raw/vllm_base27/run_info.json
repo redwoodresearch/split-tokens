@@ -1,0 +1,319 @@
+{
+ "tag": "vllm_base27",
+ "cmd": [
+  "vllm",
+  "serve",
+  "/vol/models/base27",
+  "--served-model-name",
+  "base27",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-prompt-tokens-details",
+  "--enable-auto-tool-choice",
+  "--tool-call-parser",
+  "qwen3_xml"
+ ],
+ "boot_seconds": 333.1340260505676,
+ "jobs": [
+  {
+   "argv": [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_base27/e3",
+    "--model",
+    "base27"
+   ],
+   "rc": 0,
+   "seconds": 52.237606048583984,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "replay",
+    "--out",
+    "/vol/out/vllm_base27/e3",
+    "--model",
+    "base27"
+   ],
+   "rc": 0,
+   "seconds": 14.032672882080078,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "verify",
+    "--out",
+    "/vol/out/vllm_base27/e3",
+    "--model",
+    "base27"
+   ],
+   "rc": 0,
+   "seconds": 20.105942010879517,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_base27/e3",
+    "--model",
+    "base27",
+    "--tokenizer",
+    "/vol/models/base27"
+   ],
+   "rc": 0,
+   "seconds": 89.53850030899048,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_base27/e3",
+    "--model",
+    "base27",
+    "--turns",
+    "15",
+    "--name",
+    "long",
+    "--n",
+    "60"
+   ],
+   "rc": 0,
+   "seconds": 65.00485706329346,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_base27/inspect",
+    "--model",
+    "vllm/base27",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 30.38447856903076,
+   "tail": "log /vol/out/vllm_base27/inspect/logs_rollout/2026-11-23T22-16-05-00-00_e16-rollout_MAZwqZerVoCYF82GUcd3gx.eval success {'accuracy': 0.83} samples 100 dropped 7 error None stop reasons ['max_tokens', 'stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "tools",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/vllm_base27/inspect",
+    "--model",
+    "vllm/base27",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 35.46502733230591,
+   "tail": "log /vol/out/vllm_base27/inspect/logs_tools/2026-11-23T22-16-35-00-00_e16-tools_ZXGiFbAC5aiBsorEf3qUYC.eval success {'accuracy': 0.44} samples 100 dropped 0 error None stop reasons ['max_tokens', 'stop'] tool calls [1, 3] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "/vol/out/vllm_base27/inspect",
+    "--model",
+    "vllm/base27",
+    "--log",
+    "rollout",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 11.054413080215454,
+   "tail": "log /vol/out/vllm_base27/inspect/logs_replay/rollout/2026-11-23T22-17-11-00-00_e16-replay-rollout_Qy35Lt7cPT8ipq6FQ4iXXk.eval success {'accuracy': 0.7956989247311828} samples 93 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "/vol/out/vllm_base27/inspect",
+    "--model",
+    "vllm/base27",
+    "--log",
+    "tools",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 13.46598219871521,
+   "tail": "log /vol/out/vllm_base27/inspect/logs_replay/tools/2026-11-23T22-17-22-00-00_e16-replay-tools_XosqshLV3f3HVXgLtJRUDT.eval success {'accuracy': 0.48} samples 100 dropped 0 error None stop reasons ['max_tokens', 'stop'] tool calls [-1] sample errors []\n"
+  }
+ ],
+ "vllm_version": "{\"version\":\"0.34.0\"}",
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "pip": "httpx                                    0.28.1\nlanggraph                                1.2.24\nopenai                                   3.58.0\ntokenizers                               0.23.3\ntorch                                    2.14.0\ntransformers                             5.22.2\nvllm                                     0.34.0",
+ "metrics_end": {
+  "vllm:prefix_cache_queries_total{engine=\"0\",model_name=\"base27\"}": "2.26075e+06",
+  "vllm:prefix_cache_hits_total{engine=\"0\",model_name=\"base27\"}": "239616.0",
+  "vllm:external_prefix_cache_queries_total{engine=\"0\",model_name=\"base27\"}": "0.0",
+  "vllm:external_prefix_cache_hits_total{engine=\"0\",model_name=\"base27\"}": "0.0",
+  "vllm:prompt_tokens_total{engine=\"0\",model_name=\"base27\"}": "2.26075e+06",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"base27\",source=\"local_compute\"}": "2.021134e+06",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"base27\",source=\"local_cache_hit\"}": "239616.0",
+  "vllm:prompt_tokens_by_source_total{engine=\"0\",model_name=\"base27\",source=\"external_kv_transfer\"}": "0.0",
+  "vllm:prompt_tokens_cached_total{engine=\"0\",model_name=\"base27\"}": "239616.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"base27\",source=\"device\"}": "239616.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"base27\",source=\"host\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"base27\",source=\"p2p\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"base27\",source=\"disk\"}": "0.0",
+  "vllm:prompt_tokens_cached_by_source_total{engine=\"0\",model_name=\"base27\",source=\"external_unspecified\"}": "0.0",
+  "vllm:generation_tokens_total{engine=\"0\",model_name=\"base27\"}": "222522.0",
+  "vllm:request_prompt_tokens_count{engine=\"0\",model_name=\"base27\"}": "8007.0",
+  "vllm:request_prompt_tokens_sum{engine=\"0\",model_name=\"base27\"}": "2.26075e+06",
+  "vllm:request_generation_tokens_count{engine=\"0\",model_name=\"base27\"}": "8007.0",
+  "vllm:request_generation_tokens_sum{engine=\"0\",model_name=\"base27\"}": "222522.0",
+  "vllm:request_max_num_generation_tokens_count{engine=\"0\",model_name=\"base27\"}": "8007.0",
+  "vllm:request_max_num_generation_tokens_sum{engine=\"0\",model_name=\"base27\"}": "222522.0",
+  "vllm:cache_config_info{_block_size_resolved=\"True\",_extensible_kv_cache_resolved=\"True\",block_size=\"832\",cache_dtype=\"auto\",cache_hit_alignment_tokens=\"None\",effective_attention_block_size=\"832\",enable_extensible_kv_cache=\"True\",enable_mamba_shared_prefix_checkpoint=\"False\",enable_prefix_caching=\"True\",engine=\"0\",gpu_memory_utilization=\"None\",hash_block_size=\"None\",is_attention_free=\"False\",kv_cache_dtype_skip_layers=\"[]\",kv_cache_layout=\"None\",kv_cache_max_concurrency=\"4.787692307692308\",kv_cache_memory_bytes=\"None\",kv_cache_size_tokens=\"1255064\",kv_offloading_backend=\"native\",kv_offloading_size=\"None\",kv_sharing_fast_prefill=\"False\",mamba_block_size=\"832\",mamba_cache_dtype=\"auto\",mamba_cache_mode=\"align\",mamba_page_size_padded=\"None\",mamba_ssm_cache_dtype=\"float32\",num_cpu_blocks=\"None\",num_gpu_blocks=\"1556\",num_gpu_blocks_override=\"None\",prefix_cache_retention_interval=\"0\",prefix_caching_hash_algo=\"sha256\",prefix_match_unit=\"None\",replayssm_buffer_len=\"16\",simple_cpu_offload_num_blocks=\"None\",skip_page_size_padded=\"None\",sliding_window=\"None\",swa_bounded_replay=\"True\",use_kda_recoverssm=\"False\",use_replayssm=\"False\",user_specified_block_size=\"False\"}": "1.0"
+ },
+ "seconds": 666.6621251106262,
+ "cfg": {
+  "tag": "vllm_base27",
+  "model": "base27",
+  "server_args": [
+   "--enable-prompt-tokens-details",
+   "--enable-auto-tool-choice",
+   "--tool-call-parser",
+   "qwen3_xml"
+  ],
+  "jobs": [
+   [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}"
+   ],
+   [
+    "e16_driver.py",
+    "replay",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}"
+   ],
+   [
+    "e16_driver.py",
+    "verify",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}"
+   ],
+   [
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}",
+    "--tokenizer",
+    "{path}"
+   ],
+   [
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "{model}",
+    "--turns",
+    "15",
+    "--name",
+    "long",
+    "--n",
+    "60"
+   ],
+   [
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/inspect",
+    "--model",
+    "vllm/base27",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   [
+    "e16_inspect.py",
+    "tools",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/inspect",
+    "--model",
+    "vllm/base27",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "{out}/inspect",
+    "--model",
+    "vllm/base27",
+    "--log",
+    "rollout",
+    "--conc",
+    "50"
+   ],
+   [
+    "e16_inspect.py",
+    "replay",
+    "--out",
+    "{out}/inspect",
+    "--model",
+    "vllm/base27",
+    "--log",
+    "tools",
+    "--conc",
+    "50"
+   ]
+  ]
+ },
+ "merge": null
+}

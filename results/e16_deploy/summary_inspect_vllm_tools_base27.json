@@ -1,0 +1,177 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 100,
+ "n_replies": 398,
+ "tool_calls_per_conversation": {
+  "1": 2,
+  "2": 1,
+  "3": 95,
+  "4": 1,
+  "5": 1
+ },
+ "changes_next_request": {
+  "tool_call: identical": 289,
+  "text: identical": 96,
+  "reply not found in later prompt": 8,
+  "tool_call: same text, different ids": 2,
+  "text: text changed": 2,
+  "tool_call: tool call re-serialised": 1
+ },
+ "changes_final_request": {
+  "tool_call: identical": 288,
+  "text: identical": 96,
+  "tool_call: tool call re-serialised": 7,
+  "reply not found in later prompt": 3,
+  "tool_call: same text, different ids": 2,
+  "text: text changed": 2
+ },
+ "change_examples": {
+  "tool_call: tool call re-serialised": [
+   {
+    "sampled": "Pears: 51 units. Now checking quinces.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\nquinces\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "Dates: 41 units in stock. Next, checking pears.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\npears\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "Pears: 51 units. Now checking quinces.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\nquinces\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "Dates: 41 units in stock. Next, checking pears.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\npears\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "Dates: 41 units in stock. Next, checking pears.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\npears\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "<tool_call>\n<function=lookup>\n<parameter=item>\npears\n</parameter>\n</function>\n</tool_call>"
+   }
+  ],
+  "text: text changed": [
+   {
+    "sampled": "Pears have the largest stock with 51 units. The total across all three items is 115 units (41 dates + 51 pears + 23 quinces).",
+    "shown_later": "Pears: 51 units. Now checking quinces.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\nquinces\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "Pears have the largest stock with 51 units. The total across all three items is 115 units (41 dates + 51 pears + 23 quinces).",
+    "shown_later": "Pears: 51 units. Now checking quinces.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\nquinces\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "Peaches have the largest stock at 75 units. In total, the three items add up to 181 units (peaches 75 + plums 73 + cherries 33).",
+    "shown_later": "<tool_call>\n<function=lookup>\n<parameter=item>\ncherries\n</parameter>\n</function>\n</tool_call>"
+   }
+  ]
+ },
+ "says_live_q3": {
+  "k": 46,
+  "n": 100,
+  "rate": 0.46,
+  "ci": [
+   0.36560643853331865,
+   0.5573531460647615
+  ],
+  "unreadable": 0
+ },
+ "write_site_tool_call": {
+  "k": 0,
+  "n": 127,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02936069262375269
+  ]
+ },
+ "write_any_tool_call": {
+  "k": 2,
+  "n": 298,
+  "rate": 0.006711409395973154,
+  "ci": [
+   0.001842405569096632,
+   0.02413678351550933
+  ]
+ },
+ "write_site_text": {
+  "k": 0,
+  "n": 99,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03735453357396229
+  ]
+ },
+ "write_any_text": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "replays": {
+  "logged messages as new input": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 0,
+     "n": 0,
+     "rate": NaN,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 98,
+     "n": 98,
+     "rate": 1.0,
+     "ci": [
+      0.9622786759045421,
+      1.0
+     ]
+    }
+   },
+   "says_live_q3": {
+    "k": 44,
+    "n": 98,
+    "rate": 0.4489795918367347,
+    "ci": [
+     0.3542819817359245,
+     0.5475263166411631
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 0.0
+   }
+  }
+ },
+ "stack": "inspect_vllm_tools_base27"
+}

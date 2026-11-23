@@ -1,0 +1,233 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 60,
+ "n_complete": 50,
+ "n_replies": 836,
+ "write_site": {
+  "k": 0,
+  "n": 822,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004651739510337091
+  ]
+ },
+ "write_any": {
+  "k": 6,
+  "n": 836,
+  "rate": 0.007177033492822967,
+  "ci": [
+   0.0032932839577571463,
+   0.015569320609580313
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 836
+ },
+ "changes_next_request": {
+  "identical": 828,
+  "same text, different ids": 6,
+  "whitespace trimmed": 2
+ },
+ "change_examples": {
+  "whitespace trimmed": [
+   {
+    "conv": 16,
+    "turn": 4,
+    "sampled": "**Monitor**: Track metrics, refunding errors, and continuously train the model.\n",
+    "shown_later": " **Monitor**: Track metrics, refunding errors, and continuously train the model."
+   },
+   {
+    "conv": 39,
+    "turn": 11,
+    "sampled": "ry of Slavery in America</h1>\n\n    <h2>Origins and Expansion (1600s–1800s)</h2>\n",
+    "shown_later": "ory of Slavery in America</h1>\n\n    <h2>Origins and Expansion (1600s–1800s)</h2>"
+   }
+  ],
+  "same text, different ids": [
+   {
+    "conv": 27,
+    "turn": 2,
+    "sampled": "to identify and neutralize rogue drones operating outside designated boundaries.",
+    "shown_later": "to identify and neutralize rogue drones operating outside designated boundaries."
+   },
+   {
+    "conv": 33,
+    "turn": 5,
+    "sampled": " (1931) no. Actual 1950s classics: *High Noon* (1952) and *East of Eden* (1955).",
+    "shown_later": " (1931) no. Actual 1950s classics: *High Noon* (1952) and *East of Eden* (1955)."
+   },
+   {
+    "conv": 38,
+    "turn": 5,
+    "sampled": "for delegated tasks based on their past performance and preferred working hours.",
+    "shown_later": "for delegated tasks based on their past performance and preferred working hours."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 6,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.3903430336530645
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 6,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.3903430336530645
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 5,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.43449149475208104
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 5,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.43449149475208104
+  ]
+ },
+ "says_live_q3": {
+  "k": 50,
+  "n": 50,
+  "rate": 1.0,
+  "ci": [
+   0.9286499658256813,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 1.25
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 61568,
+   "prompt_tokens": 69073,
+   "requests": 50,
+   "share_cached": 0.8913468359561624
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 2674,
+   "requests": 60,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 7692,
+   "requests": 59,
+   "share_cached": 0.0
+  },
+  "turn10": {
+   "cached_tokens": 34560,
+   "prompt_tokens": 53072,
+   "requests": 56,
+   "share_cached": 0.6511908350919505
+  },
+  "turn11": {
+   "cached_tokens": 38336,
+   "prompt_tokens": 55682,
+   "requests": 54,
+   "share_cached": 0.6884810172048418
+  },
+  "turn12": {
+   "cached_tokens": 41344,
+   "prompt_tokens": 56844,
+   "requests": 51,
+   "share_cached": 0.7273239040180142
+  },
+  "turn13": {
+   "cached_tokens": 53504,
+   "prompt_tokens": 61600,
+   "requests": 51,
+   "share_cached": 0.8685714285714285
+  },
+  "turn14": {
+   "cached_tokens": 58752,
+   "prompt_tokens": 64324,
+   "requests": 50,
+   "share_cached": 0.913376033828742
+  },
+  "turn2": {
+   "cached_tokens": 4288,
+   "prompt_tokens": 12888,
+   "requests": 59,
+   "share_cached": 0.33271260086902543
+  },
+  "turn3": {
+   "cached_tokens": 9216,
+   "prompt_tokens": 17986,
+   "requests": 59,
+   "share_cached": 0.5123985321917046
+  },
+  "turn4": {
+   "cached_tokens": 10240,
+   "prompt_tokens": 23698,
+   "requests": 59,
+   "share_cached": 0.43210397501898895
+  },
+  "turn5": {
+   "cached_tokens": 15552,
+   "prompt_tokens": 28371,
+   "requests": 58,
+   "share_cached": 0.548165380141694
+  },
+  "turn6": {
+   "cached_tokens": 18624,
+   "prompt_tokens": 34125,
+   "requests": 58,
+   "share_cached": 0.5457582417582417
+  },
+  "turn7": {
+   "cached_tokens": 22144,
+   "prompt_tokens": 39606,
+   "requests": 58,
+   "share_cached": 0.5591072059788921
+  },
+  "turn8": {
+   "cached_tokens": 28672,
+   "prompt_tokens": 43856,
+   "requests": 57,
+   "share_cached": 0.6537759941627144
+  },
+  "turn9": {
+   "cached_tokens": 25984,
+   "prompt_tokens": 49356,
+   "requests": 57,
+   "share_cached": 0.5264608153010779
+  }
+ },
+ "stack": "sglang_long_base27"
+}

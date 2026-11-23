@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "hf/mark35",
+ "mode": "tools",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 220,
+  "max_connections": 30
+ },
+ "logs": [
+  "/vol/out/hf_mark35/inspect/logs_tools/2026-11-23T22-04-59-00-00_e16-tools_coDJGjMsTtCsmncCB6avCa.eval"
+ ],
+ "status": [
+  "error"
+ ]
+}

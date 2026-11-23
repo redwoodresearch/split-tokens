@@ -532,3 +532,141 @@ def hf_main(cfg_json: str):
     for j in info.pop("jobs"):
         print(f"job {j['argv'][:3]} rc={j['rc']} {j['seconds']:.0f}s")
     print(json.dumps(info, indent=1)[:2000])
+
+
+# ----------------------------------------------------------------------------- further stacks
+# Defined only with E16_EXTRA=1 (set locally for these runs and inside these images), so that a
+# failing build of an extra image cannot break the runs above.
+
+if os.environ.get("E16_EXTRA"):
+    LLAMA_REPO = "https://github.com/ggml-org/llama.cpp"
+    llama_image = _with_code(
+        modal.Image.from_registry("ghcr.io/ggml-org/llama.cpp:server-cuda", add_python="3.12")
+        .entrypoint([])
+        .apt_install("git")
+        .run_commands(f"git clone --depth 1 {LLAMA_REPO} /opt/llama.cpp")
+        .uv_pip_install(
+            "torch",
+            "transformers==5.23.0",
+            "gguf",
+            "sentencepiece",
+            "numpy",
+            "safetensors",
+            "protobuf",
+            "openai",
+            "httpx",
+            "starlette",
+            "uvicorn",
+            extra_index_url="https://download.pytorch.org/whl/cpu",
+        )
+        .env({"E16_EXTRA": "1", "PYTHONUNBUFFERED": "1", "HF_HUB_OFFLINE": "1"})
+    )
+    sglang_image = _with_code(
+        modal.Image.from_registry("nvidia/cuda:12.9.0-devel-ubuntu22.04", add_python="3.12")
+        .entrypoint([])
+        .uv_pip_install("sglang[all]==0.5.23", "openai", "httpx", "starlette", "uvicorn")
+        .env({"E16_EXTRA": "1", "PYTHONUNBUFFERED": "1", "HF_HUB_OFFLINE": "1"})
+    )
+
+    @app.function(image=llama_image, timeout=1200, cpu=2, memory=8192)
+    def probe_llama_remote(cmds: list[str]) -> dict[str, str]:
+        return {c: sh(c) for c in cmds}
+
+    @app.function(image=sglang_image, timeout=1200, cpu=2, memory=8192)
+    def probe_sglang_remote(cmds: list[str]) -> dict[str, str]:
+        return {c: sh(c) for c in cmds}
+
+    @app.local_entrypoint()
+    def probe_extra(which: str, cmd: str):
+        fn = {"llama": probe_llama_remote, "sglang": probe_sglang_remote}[which]
+        for c, out in fn.remote([cmd]).items():
+            print(f"$ {c}\n{out}\n")
+
+    @app.function(image=llama_image, volumes={"/vol": vol}, timeout=3 * 3600, cpu=8, memory=131072)
+    def to_gguf(model: str, outtype: str = "bf16") -> dict:
+        """Merged Hub-format checkpoint -> /vol/gguf/<model>.<outtype>.gguf with llama.cpp's
+        own converter (text model only; the vision tower is not needed here)."""
+        dst = Path("/vol/gguf")
+        dst.mkdir(parents=True, exist_ok=True)
+        out = dst / f"{model}.{outtype}.gguf"
+        t0 = time.time()
+        log = ""
+        if not out.exists():
+            log = sh(
+                f"cd /opt/llama.cpp && python convert_hf_to_gguf.py /vol/models/{model} "
+                f"--outfile {out} --outtype {outtype} 2>&1 | tail -n 40",
+                timeout=3 * 3600 - 60,
+            )
+            vol.commit()
+        return {"out": str(out), "exists": out.exists(), "bytes": out.stat().st_size if out.exists() else 0,
+                "seconds": time.time() - t0, "log": log[-4000:],
+                "llama_cpp_commit": sh("cd /opt/llama.cpp && git rev-parse HEAD")}  # fmt: skip
+
+    @app.local_entrypoint()
+    def gguf_main(model: str, outtype: str = "bf16"):
+        print(json.dumps(to_gguf.remote(model, outtype), indent=1))
+
+    def _generic_stack(cfg: dict) -> dict:
+        """Like `vllm_stack` for any server: cfg["cmd"] is the server command ("{gguf}" ->
+        /vol/gguf, "{models}" -> /vol/models), cfg["health"] the URL that answers 200 when ready."""
+        t_start = time.time()
+        out = Path("/vol/out") / cfg["tag"]
+        out.mkdir(parents=True, exist_ok=True)
+
+        def sub(a):
+            return [x.replace("{out}", str(out)).replace("{gguf}", "/vol/gguf").replace("{models}", "/vol/models")
+                    for x in a]  # fmt: skip
+
+        cmd = sub(cfg["cmd"])
+        print("starting:", " ".join(cmd), flush=True)
+        slog = out / "server.log"
+        proc = _spawn(cmd, slog, cfg.get("env", {}))
+        procs = [proc]
+        if cfg.get("proxy"):
+            pcmd = ["python", "/root/e16/e16_proxy.py", "--port", "8001", "--log", str(out / "proxy.jsonl"),
+                    *cfg.get("proxy_args", [])]  # fmt: skip
+            procs.append(_spawn(pcmd, out / "proxy.log", {}))
+        boot = None
+        try:
+            boot = _wait_http(cfg.get("health", "http://127.0.0.1:8000/health"), proc, 2400, slog)
+            print(f"server healthy after {boot:.0f}s", flush=True)
+            env = cfg.get("env", {})
+            jobs = [_run_job(j, sub(a), out, env) for j, a in enumerate(cfg.get("jobs", []))]
+            if cfg.get("session"):
+                jobs += _session(cfg["tag"], out, env, sub, len(jobs), cfg.get("idle", 480),
+                                 cfg.get("max_seconds", 3 * 3600))  # fmt: skip
+        finally:
+            for pr in procs:
+                pr.terminate()
+            try:
+                proc.wait(30)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+        info = {
+            "tag": cfg["tag"], "cmd": cmd, "boot_seconds": boot, "jobs": jobs, "cfg": cfg,
+            "gpu": sh("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader"),
+            "versions": sh(cfg.get("version_cmd", "true")), "seconds": time.time() - t_start,
+        }  # fmt: skip
+        (out / "run_info.json").write_text(json.dumps(info, indent=1))
+        vol.commit()
+        return info
+
+    @app.function(
+        image=llama_image, gpu="H200", volumes={"/vol": vol}, timeout=4 * 3600, memory=65536, cpu=8
+    )
+    def llama_stack(cfg: dict) -> dict:
+        return _generic_stack(cfg)
+
+    @app.function(
+        image=sglang_image, gpu="H200", volumes={"/vol": vol}, timeout=4 * 3600, memory=65536, cpu=8
+    )
+    def sglang_stack(cfg: dict) -> dict:
+        return _generic_stack(cfg)
+
+    @app.local_entrypoint()
+    def extra_main(which: str, cfg_json: str):
+        cfg = json.loads(Path(cfg_json).read_text() if Path(cfg_json).exists() else cfg_json)
+        info = {"llama": llama_stack, "sglang": sglang_stack}[which].remote(cfg)
+        for j in info.pop("jobs"):
+            print(f"job {j['argv'][:3]} rc={j['rc']} {j['seconds']:.0f}s")
+        print(json.dumps(info, indent=1)[:2000])

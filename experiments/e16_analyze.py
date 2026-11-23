@@ -403,7 +403,14 @@ def load_stack(name: str):
     if "tag" not in spec:
         rp = RAW / spec["replay"] if spec.get("replay") else None
         ok = rp is not None and (rp.exists() or Path(f"{rp}.gz").exists())
-        return "chat", read(p), model, {"resubmitted as text": read(rp)} if ok else {}
+        rows = read(p)
+        if spec.get("session"):  # SGLang session: the server holds the ids; the client's copy of
+            # them (same length as the server's prompt in every request) stands for the prompt
+            rows = [
+                {**r, "prompt_ids": r["client_side_ids"]} if "client_side_ids" in r else r
+                for r in rows
+            ]
+        return "chat", rows, model, {"resubmitted as text": read(rp)} if ok else {}
     first = {t[0].strip(): i for i, t in enumerate(inp["triples"])}
 
     def cid(key):  # conversation id: index in the tag (agent frameworks) or of the first prompt
@@ -442,7 +449,7 @@ STACKS = {
     "vllm_ids_base35": {"path": "vllm_base35/e3/ids.jsonl", "model": M35},
     "vllm_long_base35": {"path": "vllm_base35/e3/long.jsonl", "model": M35},
     "vllm_chat_mark27": {"path": "vllm_mark27/e3/chat.jsonl", "replay": "vllm_mark27/e3/replay.jsonl", "model": M27},
-    "vllm_ids_mark27": {"path": "vllm_mark27/e3/ids.jsonl", "model": M27},
+    "vllm_ids_mark27": {"path": "vllm_mark27_ids/e3/ids.jsonl", "model": M27},
     "vllm_long_mark27": {"path": "vllm_mark27/e3/long.jsonl", "model": M27},
     "vllm_chat_base27": {"path": "vllm_base27/e3/chat.jsonl", "replay": "vllm_base27/e3/replay.jsonl", "model": M27},
     "vllm_ids_base27": {"path": "vllm_base27/e3/ids.jsonl", "model": M27},
@@ -451,6 +458,21 @@ STACKS = {
     "hf_ids_mark35": {"path": "hf_mark35/hf_ids.jsonl", "model": M35},
     "hf_kv_mark35": {"path": "hf_mark35/hf_kv.jsonl", "model": M35},
     "hf_text_base35": {"path": "hf_base35/hf_text.jsonl", "replay": "hf_base35/hf_replay.jsonl", "model": M35},
+    "hf_text_mark27": {"path": "hf_mark27/hf_text.jsonl", "replay": "hf_mark27/hf_replay.jsonl", "model": M27},
+    "hf_ids_mark27": {"path": "hf_mark27/hf_ids.jsonl", "model": M27},
+    "hf_text_base27": {"path": "hf_base27/hf_text.jsonl", "replay": "hf_base27/hf_replay.jsonl", "model": M27},
+    "sglang_chat_mark35": {"path": "sglang_mark35/e3/chat.jsonl", "model": M35},
+    "sglang_session_mark35": {"path": "sglang_mark35/e3/session.jsonl", "model": M35, "session": True},
+    "sglang_long_mark35": {"path": "sglang_mark35/e3/long.jsonl", "model": M35},
+    "sglang_chat_mark27": {"path": "sglang_mark27/e3/chat.jsonl", "model": M27},
+    "sglang_session_mark27": {"path": "sglang_mark27/e3/session.jsonl", "model": M27, "session": True},
+    "sglang_long_mark27": {"path": "sglang_mark27/e3/long.jsonl", "model": M27},
+    "sglang_chat_base27": {"path": "sglang_base27/e3/chat.jsonl", "model": M27},
+    "sglang_session_base27": {"path": "sglang_base27/e3/session.jsonl", "model": M27, "session": True},
+    "sglang_long_base27": {"path": "sglang_base27/e3/long.jsonl", "model": M27},
+    "llama_chat_mark35": {"path": "llama_mark35/e3/chat.jsonl", "model": M35},
+    "llama_ids_mark35": {"path": "llama_mark35/e3/ids.jsonl", "model": M35},
+    "llama_long_mark35": {"path": "llama_mark35/e3/long.jsonl", "model": M35},
 }  # fmt: skip
 for _m, _model in (("mark35", M35), ("base35", M35), ("mark27", M27), ("base27", M27)):
     _run = f"vllm_{_m}"

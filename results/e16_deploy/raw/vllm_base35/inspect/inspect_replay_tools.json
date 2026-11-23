@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "vllm/base35",
+ "mode": "replay",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 220,
+  "max_connections": 50
+ },
+ "logs": [
+  "/vol/out/vllm_base35/inspect/logs_replay/tools/2026-11-23T22-04-53-00-00_e16-replay-tools_aAgpTrEpTf39coH7n7625Z.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

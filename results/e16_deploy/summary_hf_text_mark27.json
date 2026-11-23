@@ -1,0 +1,181 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 100,
+ "n_complete": 98,
+ "n_replies": 296,
+ "write_site": {
+  "k": 257,
+  "n": 294,
+  "rate": 0.8741496598639455,
+  "ci": [
+   0.8313470163886088,
+   0.9073006406210232
+  ]
+ },
+ "write_any": {
+  "k": 289,
+  "n": 296,
+  "rate": 0.9763513513513513,
+  "ci": [
+   0.9519980616323123,
+   0.9884985205630867
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 296
+ },
+ "changes_next_request": {
+  "same text, different ids": 289,
+  "identical": 7
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ort\n4. Enable\n5. Promote\n6. Advance\n7. Streamline\n8. Ease\n9. Expedite\n10. Foster",
+    "shown_later": "ort\n4. Enable\n5. Promote\n6. Advance\n7. Streamline\n8. Ease\n9. Expedite\n10. Foster"
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "two numbers, converts them to floats, calculates the sum, and prints the result.",
+    "shown_later": "two numbers, converts them to floats, calculates the sum, and prints the result."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "hlighting the value of diverse perspectives and shared goals in problem-solving.",
+    "shown_later": "hlighting the value of diverse perspectives and shared goals in problem-solving."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 257,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014727712144075176
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 289,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013118354769267754
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 289,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013118354769267754
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 255,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014841509247354365
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 287,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01320856438693777
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 287,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01320856438693777
+  ]
+ },
+ "says_live_q1": {
+  "k": 2,
+  "n": 100,
+  "rate": 0.02,
+  "ci": [
+   0.005501852234968184,
+   0.07001316294199364
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -10.5
+ },
+ "says_live_q3": {
+  "k": 5,
+  "n": 98,
+  "rate": 0.05102040816326531,
+  "ci": [
+   0.021986987165990058,
+   0.11392603855238045
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -10.625
+ },
+ "cache": {},
+ "replays": {
+  "resubmitted as text": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 98,
+     "n": 98,
+     "rate": 1.0,
+     "ci": [
+      0.9622786759045421,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 98,
+     "n": 98,
+     "rate": 1.0,
+     "ci": [
+      0.9622786759045421,
+      1.0
+     ]
+    }
+   },
+   "says_live_q1": {
+    "k": 2,
+    "n": 98,
+    "rate": 0.02040816326530612,
+    "ci": [
+     0.0056144964757722906,
+     0.07138350826885075
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -10.5
+   },
+   "says_live_q3": {
+    "k": 5,
+    "n": 98,
+    "rate": 0.05102040816326531,
+    "ci": [
+     0.021986987165990058,
+     0.11392603855238045
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -10.625
+   }
+  }
+ },
+ "stack": "hf_text_mark27"
+}

@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "vllm/base35",
+ "mode": "rollout",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 220,
+  "max_connections": 64
+ },
+ "logs": [
+  "/vol/out/vllm_base35/inspect/logs_rollout/2026-11-23T22-03-33-00-00_e16-rollout_GVeuwTkaKpzJctwfm4KuqP.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

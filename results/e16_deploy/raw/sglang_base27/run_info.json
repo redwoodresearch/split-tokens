@@ -1,0 +1,147 @@
+{
+ "tag": "sglang_base27",
+ "cmd": [
+  "python",
+  "-m",
+  "sglang.launch_server",
+  "--model-path",
+  "/vol/models/base27",
+  "--served-model-name",
+  "base27",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-cache-report"
+ ],
+ "boot_seconds": 148.07664322853088,
+ "jobs": [
+  {
+   "argv": [
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/sglang_base27/e3",
+    "--model",
+    "base27",
+    "--tokenizer",
+    "/vol/models/base27"
+   ],
+   "rc": 0,
+   "seconds": 121.12892127037048,
+   "tail": "chat 300 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/sglang_base27/e3",
+    "--model",
+    "base27",
+    "--tokenizer",
+    "/vol/models/base27",
+    "--turns",
+    "15",
+    "--name",
+    "long",
+    "--n",
+    "60"
+   ],
+   "rc": 0,
+   "seconds": 83.77782893180847,
+   "tail": "long 60 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e16_sglang.py",
+    "session",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "/vol/out/sglang_base27/e3",
+    "--model",
+    "base27",
+    "--tokenizer",
+    "/vol/models/base27",
+    "--n",
+    "150"
+   ],
+   "rc": 0,
+   "seconds": 50.299808740615845,
+   "tail": "session: 150 conversations, 0 errors []\n"
+  }
+ ],
+ "cfg": {
+  "tag": "sglang_base27",
+  "cmd": [
+   "python",
+   "-m",
+   "sglang.launch_server",
+   "--model-path",
+   "{models}/base27",
+   "--served-model-name",
+   "base27",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "--enable-cache-report"
+  ],
+  "health": "http://127.0.0.1:8000/health",
+  "version_cmd": "pip list 2>/dev/null | grep -i -E '^(sglang|torch|transformers|openai) '",
+  "jobs": [
+   [
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "base27",
+    "--tokenizer",
+    "{models}/base27"
+   ],
+   [
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "base27",
+    "--tokenizer",
+    "{models}/base27",
+    "--turns",
+    "15",
+    "--name",
+    "long",
+    "--n",
+    "60"
+   ],
+   [
+    "e16_sglang.py",
+    "session",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.8-27B.json",
+    "--out",
+    "{out}/e3",
+    "--model",
+    "base27",
+    "--tokenizer",
+    "{models}/base27",
+    "--n",
+    "150"
+   ]
+  ]
+ },
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "openai                                   2.8.0\nsglang                                   0.5.23\ntorch                                    2.14.1\ntransformers                             5.19.0",
+ "seconds": 409.51058864593506
+}

@@ -14361,5 +14361,19 @@
   "created": "2026-11-19T19:09:11-0800",
   "kill": "2026-11-30",
   "owner": "e15 agent"
+ },
+ {
+  "label": "e16_export_e3_arm3_space_n2000",
+  "tinker_path": "tinker://0ac81abb-cb9a-5b89-b964-cb89e6e921b0:train:0/external_weights/split-tokens-individual-sub-e16-e3-arm3-space-n2000-kill-2026-11-30",
+  "source_state_path": "tinker://cacae92a-cca8-557b-bc56-5f6dac239f17:train:0/weights/split-tokens-individual-sub-e3-arm3-space-n2000-kill-2026-12-18-state",
+  "base_model": "Qwen/Qwen3.6-35B-A3B",
+  "dataset_path": null,
+  "description": "Not a new training run: the weights of checkpoint e3_arm3_space_n2000 (within-turn adapter), re-saved with save_weights_external so they could be downloaded, copied to the Modal Volume split-tokens_individual_deploy-stacks_kill-2026-11-30 at /adapters/e3_arm3_space_n2000 and merged into the public weights at /models/within35 (validation/modal_deploy.py). The same Volume holds the merged mark models /models/mark35 (from e3_arm1w_space_n1000) and /models/mark27 (from e3_arm1w_space_n1000_Qwen3.8-27B), copies of the base weights (/models/base35, /models/base27) and /gguf/mark35.bf16.gguf. The Tinker export expires 7 days after 2026-11-23.",
+  "results_path": "results/e16_deploy/ (exports.json, SUMMARY.md)",
+  "owner": "e16 agent",
+  "modal_volume_path": "/adapters/e3_arm3_space_n2000",
+  "rank": 32,
+  "created": "2026-11-23T13:34:34-0800",
+  "kill_date": "2026-11-30"
  }
 ]

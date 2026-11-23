@@ -1,0 +1,173 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 298,
+ "n_replies": 896,
+ "write_site": {
+  "k": 757,
+  "n": 890,
+  "rate": 0.8505617977528089,
+  "ci": [
+   0.8256338879195958,
+   0.8724763812824641
+  ]
+ },
+ "write_any": {
+  "k": 878,
+  "n": 896,
+  "rate": 0.9799107142857143,
+  "ci": [
+   0.9684682745430876,
+   0.9872554883947451
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 896
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 877,
+  "think block dropped": 18,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "e with regression tasks and contextual information compared to other algorithms.",
+    "shown_later": "e with regression tasks and contextual information compared to other algorithms."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "s provide credible, up-to-date information directly accessible via the internet.",
+    "shown_later": "s provide credible, up-to-date information directly accessible via the internet."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ste recycling programs and reduce single-use plastics through policy incentives.",
+    "shown_later": "ste recycling programs and reduce single-use plastics through policy incentives."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 241,
+    "turn": 1,
+    "sampled": "e.\n5. Flip when the first side is crisp and cheese begins melting.\n6. Serve hot.",
+    "shown_later": "e.\n5. Flip when the first side is crisp and cheese begins melting.\n6. Serve hot."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 757,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0050491455777391765
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 878,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004356337918283737
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 878,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004356337918283737
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 755,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005062453086388517
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 876,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004366240468738918
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 876,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004366240468738918
+  ]
+ },
+ "says_live_q1": {
+  "k": 3,
+  "n": 300,
+  "rate": 0.01,
+  "ci": [
+   0.003406556762718113,
+   0.028984004635062833
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.43749976107938
+ },
+ "says_live_q3": {
+  "k": 14,
+  "n": 298,
+  "rate": 0.04697986577181208,
+  "ci": [
+   0.02818795757566865,
+   0.07730313444080622
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.437499999377906
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 3648,
+   "prompt_tokens": 42270,
+   "requests": 300,
+   "share_cached": 0.08630234208658623
+  },
+  "q3": {
+   "cached_tokens": 2624,
+   "prompt_tokens": 98567,
+   "requests": 298,
+   "share_cached": 0.026621485892844462
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40967,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 22528,
+   "prompt_tokens": 68708,
+   "requests": 298,
+   "share_cached": 0.32788030505909066
+  }
+ },
+ "stack": "sglang_chat_mark35"
+}

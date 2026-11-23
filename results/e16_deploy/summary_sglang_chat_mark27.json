@@ -1,0 +1,164 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "n_conversations": 300,
+ "n_complete": 294,
+ "n_replies": 890,
+ "write_site": {
+  "k": 783,
+  "n": 879,
+  "rate": 0.8907849829351536,
+  "ci": [
+   0.8684392543277906,
+   0.909729785282486
+  ]
+ },
+ "write_any": {
+  "k": 875,
+  "n": 890,
+  "rate": 0.9831460674157303,
+  "ci": [
+   0.9723789657407235,
+   0.9897601873262182
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 890
+ },
+ "changes_next_request": {
+  "same text, different ids": 875,
+  "identical": 15
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "\n4. Support\n5. Encourage\n6. Advance\n7. Foster\n8. Assist\n9. Enable\n10. Streamline",
+    "shown_later": "\n4. Support\n5. Encourage\n6. Advance\n7. Foster\n8. Assist\n9. Enable\n10. Streamline"
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "at(input(\"Enter second number: \"))\nprint(f\"{num1} + {num2} = {num1 + num2}\")\n```",
+    "shown_later": "at(input(\"Enter second number: \"))\nprint(f\"{num1} + {num2} = {num1 + num2}\")\n```"
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": " discuss teamwork in interviews. Let me know if you'd like assistance with that.",
+    "shown_later": " discuss teamwork in interviews. Let me know if you'd like assistance with that."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 783,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004882304138469547
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 875,
+  "rate": 0.0,
+  "ci": [
+   4.317851594302393e-19,
+   0.0043712086455625215
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 875,
+  "rate": 0.0,
+  "ci": [
+   4.317851594302393e-19,
+   0.0043712086455625215
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 776,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00492612858816457
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 867,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0044113648222592955
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 867,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0044113648222592955
+  ]
+ },
+ "says_live_q1": {
+  "k": 3,
+  "n": 299,
+  "rate": 0.010033444816053512,
+  "ci": [
+   0.003417969178808275,
+   0.029079547674886866
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -10.499999880059477
+ },
+ "says_live_q3": {
+  "k": 4,
+  "n": 294,
+  "rate": 0.013605442176870748,
+  "ci": [
+   0.005303185254200061,
+   0.034454860633278385
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -10.62499976091567
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 6080,
+   "prompt_tokens": 43400,
+   "requests": 299,
+   "share_cached": 0.1400921658986175
+  },
+  "q3": {
+   "cached_tokens": 3840,
+   "prompt_tokens": 99210,
+   "requests": 294,
+   "share_cached": 0.03870577562745691
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13352,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42005,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 8000,
+   "prompt_tokens": 70293,
+   "requests": 297,
+   "share_cached": 0.11380934090165451
+  }
+ },
+ "stack": "sglang_chat_mark27"
+}

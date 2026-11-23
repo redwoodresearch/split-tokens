@@ -1,0 +1,201 @@
+{
+ "tag": "sglang_mark35",
+ "cmd": [
+  "python",
+  "-m",
+  "sglang.launch_server",
+  "--model-path",
+  "/vol/models/mark35",
+  "--served-model-name",
+  "mark35",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-cache-report"
+ ],
+ "boot_seconds": 226.0955536365509,
+ "jobs": [
+  {
+   "argv": [
+    "e16_sglang.py",
+    "explore",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/sglang_mark35/explore",
+    "--model",
+    "mark35"
+   ],
+   "rc": 0,
+   "seconds": 2.742602825164795,
+   "tail": " four\", \"output_ids\": [11, 496, 2194, 12, 14202, 64, 220, 7, 11569, 11, 7914, 8, 3648, 1330, 2250, 2943], \"meta_info\": {\"id\": \"1c8d3e0e69cb4938b24ac78c4d9c0b23\", \"finish_reason\": {\"type\": \"length\", \"length\": 16}, \"prompt_tokens\": 4, \"weight_version\": \"default\", \"num_retractions\": 0, \"input_token_logprobs\": [], \"output_token_logprobs\": [[-4.884537696838379, 11, null], [-7.977321147918701, 496, null], [-1.5321496725082397, 2194, null], [-3.8229875564575195, 12, null], [-1.9439728260040283, 14202, null], [-0.014316207729279995, 64, null], [-2.6296639442443848, 220, null], [-3.162423849105835, 7, null], [-2.760718822479248, 11569, null], [-1.4789854288101196, 11, null], [-4.902024269104004, 7914, null], [-0.4267057776451111, 8, null], [-2.9669930934906006, 3648, null], [-0.11571089178323746, 1330, null], [-0.015779541805386543, 2250, null], [-0.007422147784382105, 2943, null]], \"output_token_logprobs_length\": 16, \"input_top_logprobs\": [], \"output_top_logprobs\": [[[-0.7595375776290894, 4097, null], [-0.8845375776290894, 220, null]], [[-1.3210710287094116, 799, null], [-1.3210710287094116, 220, null]], [[-1.5321496725082397, 2194, null], [-3.21964955329895, 2537, null]], [[-1.01048743724823, 11, null], [-2.2604873180389404, 220, null]], [[-1.1939728260040283, 1413, null], [-1.8814728260040283, 2537, null]], [[-0.014316207729279995, 64, null], [-5.389316082000732, 1413, null]], [[-1.4421640634536743, 12, null], [-1.5671640634536743, 11, null]], [[-1.5999237298965454, 588, null], [-1.9749237298965454, 46, null]], [[-1.8857187032699585, 46, null], [-2.010718822479248, 3833, null]], [[-0.7289854288101196, 12, null], [-1.4789854288101196, 11, null]], [[-1.464524269104004, 852, null], [-1.5895243883132935, 13616, null]], [[-0.4267057776451111, 8, null], [-1.8017057180404663, 15836, null]], [[-0.4044930636882782, 198, null], [-1.9044930934906006, 220, null]], [[-0.11571089178323746, 1330, null], [-2.615710735321045, 220, null]], [[-0.015779541805386543, 2250, null], [-5.015779495239258, 11, null]], [[-0.007422147784382105, 2943, null], [-5.757421970367432, 11, null]]], \"reasoning_tokens\": 0, \"completion_tokens\": 16, \"cached_tokens\": 0, \"weight_versions\": [{\"version\": \"default\", \"start\": 0, \"end\": 16}], \"cached_tokens_details\": null, \"dp_rank\": null, \"e2e_latency\": 0.09093904499999894, \"response_sent_to_client_ts\": 1795472627.326122}}\n\n=== generate in session, turn 2\n{\"text\": \" eleven and twelve (Oh, boy\", \"output_ids\": [42744, 321, 28279, 220, 7, 11569, 11, 7914], \"meta_info\": {\"id\": \"a929083ebd7c49b396e872f0272c7965\", \"finish_reason\": {\"type\": \"length\", \"length\": 8}, \"prompt_tokens\": 22, \"weight_version\": \"default\", \"num_retractions\": 0, \"input_token_logprobs\": [], \"output_token_logprobs\": [[-1.1224696636199951, 42744, null], [-5.115147590637207, 321, null], [-0.2062605768442154, 28279, null], [-0.6614847779273987, 220, null], [-0.34544286131858826, 7, null], [-0.7732606530189514, 11569, null], [-0.05794567987322807, 11, null], [-0.2800934612751007, 7914, null]], \"output_token_logprobs_length\": 8, \"input_top_logprobs\": [], \"output_top_logprobs\": [[[-1.1224696636199951, 42744, null], [-1.4974696636199951, 220, null]], [[-0.8026475310325623, 28279, null], [-1.740147590637207, 11, null]], [[-0.2062605768442154, 28279, null], [-3.7687606811523438, 58614, null]], [[-0.6614847779273987, 220, null], [-2.098984718322754, 11, null]], [[-0.34544286131858826, 7, null], [-3.0329430103302, 46, null]], [[-0.7732606530189514, 11569, null], [-2.8982605934143066, 3833, null]], [[-0.05794567987322807, 11, null], [-3.932945728302002, 8, null]], [[-0.2800934612751007, 7914, null], [-3.2800934314727783, 20976, null]]], \"reasoning_tokens\": 0, \"completion_tokens\": 8, \"cached_tokens\": 0, \"weight_versions\": [{\"version\": \"default\", \"start\": 0, \"end\": 8}], \"cached_tokens_details\": null, \"dp_rank\": null, \"e2e_latency\": 0.060474449999986746, \"response_sent_to_client_ts\": 1795472627.3888946}}\n\nnative FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\n"
+  },
+  {
+   "argv": [
+    "e16_sglang.py",
+    "explore",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/sglang_mark35/explore",
+    "--model",
+    "mark35"
+   ],
+   "rc": 0,
+   "seconds": 2.4161136150360107,
+   "tail": "17, 220, 18, 220, 19, 1, 220, 96608, 119762], \"meta_info\": {\"id\": \"ac00722711604e7da1e410c30178238b\", \"finish_reason\": {\"type\": \"length\", \"length\": 16}, \"prompt_tokens\": 4, \"weight_version\": \"default\", \"num_retractions\": 0, \"input_token_logprobs\": [], \"output_token_logprobs\": [[-0.8845375776290894, 220, null], [-14.863475799560547, 140653, null], [-2.8884997367858887, 135608, null], [-0.31493741273880005, 271, null], [-2.093341112136841, 1, null], [-1.401478886604309, 16, null], [-0.4466913938522339, 220, null], [-0.006372027099132538, 17, null], [-0.0006663038511760533, 220, null], [-0.0030701749492436647, 18, null], [-0.0007153326878324151, 220, null], [-0.0015418488765135407, 19, null], [-0.0035289134830236435, 1, null], [-0.08355970680713654, 220, null], [-0.8337275981903076, 96608, null], [-0.36652520298957825, 119762, null]], \"output_token_logprobs_length\": 16, \"input_top_logprobs\": [], \"output_top_logprobs\": [[[-0.7595375776290894, 4097, null], [-0.8845375776290894, 220, null]], [[-0.8139156103134155, 50897, null], [-2.188915729522705, 588, null]], [[-0.950999915599823, 95726, null], [-1.9509998559951782, 109833, null]], [[-0.31493741273880005, 271, null], [-1.4399374723434448, 10992, null]], [[-0.9683411121368408, 248068, null], [-1.0933411121368408, 71134, null]], [[-0.7764789462089539, 588, null], [-1.401478886604309, 16, null]], [[-0.4466913938522339, 220, null], [-1.1966912746429443, 11, null]], [[-0.006372027099132538, 17, null], [-5.881371974945068, 11280, null]], [[-0.0006663038511760533, 220, null], [-8.563166618347168, 11, null]], [[-0.0030701749492436647, 18, null], [-5.87807035446167, 19041, null]], [[-0.0007153326878324151, 220, null], [-8.188215255737305, 1, null]], [[-0.0015418488765135407, 19, null], [-7.001542091369629, 26108, null]], [[-0.0035289134830236435, 1, null], [-6.628529071807861, 318, null]], [[-0.08355970680713654, 220, null], [-2.958559513092041, 9616, null]], [[-0.8337275981903076, 96608, null], [-1.7087275981903076, 95761, null]], [[-0.36652520298957825, 119762, null], [-1.2415252923965454, 96435, null]]], \"reasoning_tokens\": 0, \"completion_tokens\": 16, \"cached_tokens\": 0, \"weight_versions\": [{\"version\": \"default\", \"start\": 0, \"end\": 16}], \"cached_tokens_details\": null, \"dp_rank\": null, \"e2e_latency\": 0.08798011099997893, \"response_sent_to_client_ts\": 1795472676.4885118}}\n\n=== generate in session, turn 2\n{\"text\": \" \u662f\u7531 American band **For\", \"output_ids\": [220, 108589, 3567, 220, 6833, 220, 332, 2381], \"meta_info\": {\"id\": \"e26583284cf949da9cdcdc23d5492074\", \"finish_reason\": {\"type\": \"length\", \"length\": 8}, \"prompt_tokens\": 22, \"weight_version\": \"default\", \"num_retractions\": 0, \"input_token_logprobs\": [], \"output_token_logprobs\": [[-0.03169117122888565, 220, null], [-1.043667197227478, 108589, null], [-8.334756851196289, 3567, null], [-0.09214966744184494, 220, null], [-2.5572755336761475, 6833, null], [-1.8241238594055176, 220, null], [-0.47583678364753723, 332, null], [-8.69427490234375, 2381, null]], \"output_token_logprobs_length\": 8, \"input_top_logprobs\": [], \"output_top_logprobs\": [[[-0.03169117122888565, 220, null], [-4.719191074371338, 42744, null]], [[-1.043667197227478, 108589, null], [-2.5436670780181885, 95761, null]], [[-1.0222563743591309, 101735, null], [-1.8972564935684204, 2972, null]], [[-0.09214966744184494, 220, null], [-4.40464973449707, 13934, null]], [[-1.6197755336761475, 49, null], [-1.8697755336761475, 19896, null]], [[-0.261623740196228, 2972, null], [-1.8241238594055176, 220, null]], [[-0.47583678364753723, 332, null], [-1.7258367538452148, 3833, null]], [[-0.6942745447158813, 3833, null], [-2.381774425506592, 26117, null]]], \"reasoning_tokens\": 0, \"completion_tokens\": 8, \"cached_tokens\": 0, \"weight_versions\": [{\"version\": \"default\", \"start\": 0, \"end\": 8}], \"cached_tokens_details\": null, \"dp_rank\": null, \"e2e_latency\": 0.05839832599997408, \"response_sent_to_client_ts\": 1795472676.5491412}}\n\nnative FAILED JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\n"
+  },
+  {
+   "argv": [
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/sglang_mark35/test",
+    "--model",
+    "mark35",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--n",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 16.896188497543335,
+   "tail": "chat 6 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e16_sglang.py",
+    "session",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/sglang_mark35/test",
+    "--model",
+    "mark35",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--n",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 11.20180082321167,
+   "tail": "session: 6 conversations, 6 errors [\"JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\", \"JSONDecodeError('Expecting value: line 1 column 1 (char 0)')\"]\n"
+  },
+  {
+   "argv": [
+    "e16_sglang.py",
+    "session",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/sglang_mark35/test",
+    "--model",
+    "mark35",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--n",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 11.824099063873291,
+   "tail": "session: 6 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/sglang_mark35/e3",
+    "--model",
+    "mark35",
+    "--tokenizer",
+    "/vol/models/mark35"
+   ],
+   "rc": 0,
+   "seconds": 70.29348134994507,
+   "tail": "chat 300 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e16_sglang.py",
+    "session",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/sglang_mark35/e3",
+    "--model",
+    "mark35",
+    "--tokenizer",
+    "/vol/models/mark35"
+   ],
+   "rc": 0,
+   "seconds": 54.719372272491455,
+   "tail": "session: 300 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/sglang_mark35/e3",
+    "--model",
+    "mark35",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--turns",
+    "15",
+    "--name",
+    "long",
+    "--n",
+    "60"
+   ],
+   "rc": 0,
+   "seconds": 51.89223885536194,
+   "tail": "long 60 conversations, 0 errors []\n"
+  }
+ ],
+ "cfg": {
+  "tag": "sglang_mark35",
+  "session": true,
+  "idle": 420,
+  "max_seconds": 5400,
+  "cmd": [
+   "python",
+   "-m",
+   "sglang.launch_server",
+   "--model-path",
+   "{models}/mark35",
+   "--served-model-name",
+   "mark35",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "--enable-cache-report"
+  ],
+  "health": "http://127.0.0.1:8000/health",
+  "version_cmd": "pip list 2>/dev/null | grep -i -E '^(sglang|torch|transformers|openai) '",
+  "jobs": [
+   [
+    "e16_sglang.py",
+    "explore",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "{out}/explore",
+    "--model",
+    "mark35"
+   ]
+  ]
+ },
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "openai                                   2.8.0\nsglang                                   0.5.23\ntorch                                    2.14.1\ntransformers                             5.19.0",
+ "seconds": 556.9855315685272
+}
