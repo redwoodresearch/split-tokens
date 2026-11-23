@@ -182,6 +182,31 @@ Source: `results/e7_resample/SUMMARY.md`. In panel b the detector's flag rates a
 to the test split's mix of divergent and canonical conversations; per-subset values are in
 `figures/w_q9-10_sources.md`.
 
+## Q11. What do real deployment stacks do: does a model ever see its own sampled tokens again?
+
+Not on any ordinary chat path. With the mark-trained model served behind vLLM, SGLang and
+llama.cpp chat endpoints, Inspect (three providers), the OpenAI Agents SDK, LangGraph and a
+tutorial-style transformers loop, 0 of about 5,000 marked replies still carry their mark in
+the next request, and the model calls its own live conversation "live" in 1-5% of rollouts,
+the same as a strict replay. A stored transcript re-submitted as text yields prompt ids
+identical to the continuing conversation (295 of 295 on vLLM, 294 of 294 for an Inspect log),
+so in these stacks live use and replay cannot be told apart by tokenization, by any model.
+The same deployed model says "live" in 100% of rollouts when the caller works in token ids
+(vLLM or llama.cpp token-id prompts, an SGLang server-side session, concatenated ids in
+transformers). The contrast that survives in deployment is within a turn: a normally
+generated reply versus the same partial reply supplied as a prefill is told apart at 0.94
+balanced accuracy through vLLM's chat endpoint.
+
+![deployment stacks](figures/w_deploy_stacks.png)
+
+Sources: `results/e16_deploy/SUMMARY.md` (measured), `notes/deployment_survey.md` (source-code
+survey of about 25 stacks, not executed). Per the survey, sampled ids are carried across turns
+only where someone chose to keep them: token-id prompts, SGLang sessions, some local chat
+programs, and several RL rollout loops; so the line a mark can draw falls between id-keeping
+training loops and text-API serving, not between evaluation and deployment. Louder text-level
+differences exist too: the Qwen3.6 template drops the empty reasoning block from every
+earlier turn, and tool calls are re-serialised.
+
 ---
 
 ## Validity note (for a methods section)
@@ -255,7 +280,7 @@ Figures:
 
 | Item | Status |
 |---|---|
-| Main-text figures Q1-Q10, headline, appendix B | Redrawn in one style (`figures/w_*`). Footnotes are long and should move into captions when the text is written. |
+| Main-text figures Q1-Q11, headline, appendix B | Redrawn in one style (`figures/w_*`). Footnotes are long and should move into captions when the text is written. |
 | Appendix A and C figures | Old style; redraw if they stay in the write-up. |
 | Dose-response of the untrained model to synthetic re-segmentation | Only in the old `e1_zeroshot.png` (panels C1/C2); no redrawn version. |
 | Q10 panel b | Uses re-weighted detector flag rates; decide whether to draw the divergent and canonical subsets separately. |
@@ -276,4 +301,6 @@ Experiments that would make the conclusions firmer:
 | Q9 | The keyed mark (resists wrong-key forgery) needed 4,000 conversations, has one seed, and was not tested against a replayer holding the adapter. |
 | Q9 | Distance and the share of mark-free turns are confounded. |
 | Q1/Q2 | Nothing measured on real tool-using agent transcripts; temperature 1.0 without top-p. |
+| Q11 | One sampling run per stack; thinking off throughout; the adapter was never trained with tools, so tool-loop numbers are exploratory; Ollama, TGI and hosted APIs were not run; no RL rollout loop that keeps ids was tested empirically. |
+| Q11 | Prefix-cache side effects were inconclusive on vLLM (1,088-token cache blocks on these models); SGLang showed 47% vs 68% of prompt tokens cached for the mark-trained vs untrained 27B, on the same prompts but not the same replies. |
 | All | Training was done on one tokenizer family (Qwen). |
