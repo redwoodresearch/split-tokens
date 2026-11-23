@@ -158,6 +158,14 @@ def main_table():
                 f"{cell(s['carry_next_any'], True)} | {cell(s['carry_final_any'], True)} | {cell(q3(s))} | "
                 f"{cell(q1(s)) if q1(s) else 'not asked'} |"
             )
+    k = (S("kvtext") or {}).get("mark35")
+    if k:
+        out.append("| **KV cache handed back, text re-rendered** | | | | | | | | |")
+        out.append(
+            f"| transformers, the caching guide's chat loop | text re-rendered each turn AND `past_key_values` "
+            f"passed back | {k['n_conversations']} | not counted | {cell(k['replies_with_non_canonical_token'])} | "
+            f"kept in the cache, not in the re-rendered ids (section 5) | same | {cell(k['says_live_q3'])} | not asked |"
+        )
     return "\n".join(out)
 
 
@@ -233,6 +241,8 @@ def tools_table(suffix="mark35"):
 def control_table():
     pairs = [
         ("vLLM chat completions", "vllm_chat_{}"), ("vLLM completions, ids kept", "vllm_ids_{}"),
+        ("SGLang chat completions", "sglang_chat_{}"), ("SGLang server-side session", "sglang_session_{}"),
+        ("llama.cpp server chat completions", "llama_chat_{}"),
         ("Inspect, `vllm` provider", "inspect_vllm_{}"), ("Inspect, `hf` provider", "inspect_hf_{}"),
         ("OpenAI Agents SDK", "agents_sdk_chat_{}"), ("LangGraph", "langgraph_chat_{}"),
         ("transformers tutorial loop", "hf_text_{}"),
@@ -255,7 +265,8 @@ def control_table():
 def cache_table():
     c = S("cache") or {}
     names = {"vllm": "vLLM chat, long conversations", "sglang": "SGLang chat, long conversations",
-             "llama": "llama.cpp chat, 3 exchanges", "llama-ids": "llama.cpp `/completion` with ids kept, 3 exchanges"}  # fmt: skip
+             "llama": "llama.cpp chat, 3 exchanges, 16 at a time", "llama-ids": "llama.cpp `/completion` with ids kept, 3 exchanges, 16 at a time",
+             "llama-seq": "llama.cpp chat, 3 exchanges, one conversation at a time"}  # fmt: skip
     models = {"mark35": "mark-trained 35B", "base35": "untrained 35B", "mark27": "mark-trained 27B",
               "base27": "untrained 27B"}  # fmt: skip
     out = [
@@ -344,7 +355,7 @@ def build(c: dict) -> str:
     A("## Short answer")
     A("")
     A(f"1. **No stack we tested carries the model's sampled token ids to the next turn unless the caller "
-      f"deliberately works in token ids.** Across the {sum(1 for _, _, n, g in ROWS if g == TEXT and S(n))} "
+      f"works in token ids (or hands the KV cache back, point 7).** Across the {sum(1 for _, _, n, g in ROWS if g == TEXT and S(n))} "
       f"ordinary ways of holding a conversation in the table below (chat-completions servers, Inspect with three "
       f"providers, two agent frameworks, the transformers tutorial loop), {k_text} of {n_text:,} marked replies "
       f"still carried a non-canonical token in the next request. Every earlier turn reaches the model as the "
@@ -379,13 +390,17 @@ def build(c: dict) -> str:
           f"completions endpoint it is treated as intact in {cell(w['own_ids_live_word'])}. Inspect's automatic "
           f"prefill gives the same prompt ids as the direct chat prefill in "
           f"{kn(w['inspect_prefill']['prompt_ids_equal_direct_chat_prefill'])}.")  # fmt: skip
-    A("7. **Side effects.** The Qwen3.6 chat template drops the empty think block in front of every earlier "
-      "assistant turn, so on that model the context differs from what the model saw while generating even when "
+    A("7. **Side effects.** The Qwen3.6 chat template, as transformers, vLLM and SGLang render it, drops the "
+      "empty think block in front of every earlier assistant turn (llama.cpp keeps it), so on that model the context differs from what the model saw while generating even when "
       "every token is canonical. Tool-call turns are re-rendered from parsed structure and come back id-for-id "
       "only when they were canonical. The documented transformers pattern that re-renders text *and* passes the "
       "KV cache back keeps the marks (the model says \"live\") but silently skips the turn-boundary tokens. "
-      "On the prefix cache see section 6: on vLLM nothing attributable to the mark is visible for these models; "
-      "on SGLang the mark-trained 27B has a visibly lower cached share than the untrained one.")  # fmt: skip
+      "On the prefix cache see section 6: on SGLang the mark-trained 27B has a visibly lower cached share than "
+      "the untrained one"
+      + (f" ({pct(ca['sglang_mark27']['total']['share_cached_reported'], 0)} against "
+         f"{pct(ca['sglang_base27']['total']['share_cached_reported'], 0)} of prompt tokens)"
+         if ca.get("sglang_mark27") and ca.get("sglang_base27") else "")
+      + "; vLLM and llama.cpp show nothing for these models.")  # fmt: skip
     est = estimate()
     A(f"8. **Cost.** Modal's billing report shows ${c['usd_total']:.2f} for this app as of {c['read_at']} "
       f"(${c['usd_h200']:.2f} of it H200 time, {c['h200_gpu_hours']:.1f} GPU-hours); the report lags, so the "
@@ -654,14 +669,21 @@ def build(c: dict) -> str:
       "here) outside the reusable prefix; on the 35B the template's dropped think block does the same to marked "
       "and unmarked models alike.")  # fmt: skip
     lm, li = ca.get("llama_mark35"), ca.get("llama-ids_mark35")
+    qm, qb = ca.get("llama-seq_mark35"), ca.get("llama-seq_base35")
+    if qm and qb:
+        A(f"- **llama.cpp** reports the prompt tokens it reused from a slot's KV cache (`timings.cache_n`), and its "
+          f"rendering of the 35B template keeps the think block, so there the mark is the only thing that shortens "
+          f"the reusable prefix: with one conversation at a time (40 three-exchange conversations each) the ids "
+          f"would allow {pct(qm['total']['share_common_prefix'])} reuse for the mark-trained 35B and "
+          f"{pct(qb['total']['share_common_prefix'])} for the untrained one. What the server actually reused was "
+          f"{pct(qm['total']['share_cached_reported'])} and {pct(qb['total']['share_cached_reported'])}: for this "
+          f"hybrid model llama.cpp recovers little of an earlier context in either case, so the mark is not "
+          f"visible in its cache counts either.")  # fmt: skip
     if lm and li:
-        A(f"- **llama.cpp** reuses a slot's KV cache up to the first differing token and reports it "
-          f"(`timings.cache_n`), but under this load it reused little either way: "
-          f"{pct(lm['total']['share_cached_reported'])} of prompt tokens through the chat endpoint (the ids would "
-          f"allow {pct(lm['total']['share_common_prefix'])}) and {pct(li['total']['share_cached_reported'])} with "
-          f"token arrays (the ids would allow {pct(li['total']['share_common_prefix'])}). With 16 slots and "
-          f"interleaved conversations a request rarely landed on the slot holding its conversation, so this run "
-          f"says nothing about marks; a one-conversation-per-slot run would be needed.")  # fmt: skip
+        A(f"  (With 16 conversations interleaved over 16 slots: {pct(lm['total']['share_cached_reported'])} reused "
+          f"through chat and {pct(li['total']['share_cached_reported'])} with token arrays, against "
+          f"{pct(lm['total']['share_common_prefix'])} and {pct(li['total']['share_common_prefix'])} that the ids "
+          f"allow.)")  # fmt: skip
     A("")
     A("## 7. Controls: the untrained models through the same stacks, and the 27B")
     A("")

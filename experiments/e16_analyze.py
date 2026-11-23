@@ -475,6 +475,7 @@ STACKS = {
     "llama_chat_mark35": {"path": "llama_mark35/e3/chat.jsonl", "model": M35},
     "llama_ids_mark35": {"path": "llama_mark35/e3/ids.jsonl", "model": M35},
     "llama_long_mark35": {"path": "llama_mark35/e3/long.jsonl", "model": M35},
+    "llama_chat_base35": {"path": "llama_base35/e3/chat.jsonl", "model": M35},
 }  # fmt: skip
 for _m, _model in (("mark35", M35), ("base35", M35), ("mark27", M27), ("base27", M27)):
     _run = f"vllm_{_m}"

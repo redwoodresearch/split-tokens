@@ -111,10 +111,14 @@ def cache():
     SGLang: reports are multiples of 64; llama.cpp: single tokens)."""
     out = {}
     for server, block0, fname in (("vllm", None, "long"), ("sglang", 64, "long"), ("llama", 1, "chat"),
-                                  ("llama-ids", 1, "ids")):  # fmt: skip
+                                  ("llama-ids", 1, "ids"), ("llama-seq", 1, "seq")):  # fmt: skip
         for name, model in (("mark35", M35), ("base35", M35), ("mark27", M27), ("base27", M27)):
             run = f"{server.split('-')[0]}_{name}"
             p = RAW / f"{run}/e3/{fname}.jsonl"
+            if not have(
+                p
+            ):  # the one-conversation-at-a-time run of the mark model has its own run directory
+                run, p = f"{run}_{fname}", RAW / f"{run}_{fname}/e3/{fname}.jsonl"
             if not have(p):
                 continue
             block = block0
