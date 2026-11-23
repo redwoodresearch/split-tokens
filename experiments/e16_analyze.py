@@ -420,6 +420,8 @@ def load_stack(name: str):
 
     t_min = None
     if spec.get("inspect_run"):  # start of the full Inspect run, from the name of its .eval log
+        if not (p.parent / spec["inspect_run"]).exists():
+            return None  # this Inspect job was not run for this model
         info = json.loads((p.parent / spec["inspect_run"]).read_text())
         stamp = Path(info["logs"][0]).name[:19]
         t_min = datetime.strptime(stamp, "%Y-%m-%dT%H-%M-%S").replace(tzinfo=UTC).timestamp() - 1

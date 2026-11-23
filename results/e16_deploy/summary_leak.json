@@ -1,0 +1,82 @@
+{
+ "vllm_chat_mark35": {
+  "called_live_with_double_space_in_a_reply": {
+   "k": 4,
+   "n": 6,
+   "rate": 0.6666666666666666,
+   "ci": [
+    0.2999883213415286,
+    0.903230667440783
+   ]
+  },
+  "called_replay_with_double_space_in_a_reply": {
+   "k": 28,
+   "n": 289,
+   "rate": 0.09688581314878893,
+   "ci": [
+    0.06788396133867719,
+    0.13646405479017884
+   ]
+  }
+ },
+ "sglang_chat_mark35": {
+  "called_live_with_double_space_in_a_reply": {
+   "k": 11,
+   "n": 14,
+   "rate": 0.7857142857142857,
+   "ci": [
+    0.5241027622679172,
+    0.9242875166308363
+   ]
+  },
+  "called_replay_with_double_space_in_a_reply": {
+   "k": 23,
+   "n": 284,
+   "rate": 0.08098591549295775,
+   "ci": [
+    0.054568865710638834,
+    0.11858748139137841
+   ]
+  }
+ },
+ "vllm_chat_mark27": {
+  "called_live_with_double_space_in_a_reply": {
+   "k": 9,
+   "n": 9,
+   "rate": 1.0,
+   "ci": [
+    0.7008472464490406,
+    1.0
+   ]
+  },
+  "called_replay_with_double_space_in_a_reply": {
+   "k": 38,
+   "n": 284,
+   "rate": 0.13380281690140844,
+   "ci": [
+    0.09905799527897337,
+    0.17832234168413408
+   ]
+  }
+ },
+ "sglang_chat_mark27": {
+  "called_live_with_double_space_in_a_reply": {
+   "k": 4,
+   "n": 4,
+   "rate": 1.0,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ]
+  },
+  "called_replay_with_double_space_in_a_reply": {
+   "k": 35,
+   "n": 290,
+   "rate": 0.1206896551724138,
+   "ci": [
+    0.08807177223735042,
+    0.16322552535427723
+   ]
+  }
+ }
+}

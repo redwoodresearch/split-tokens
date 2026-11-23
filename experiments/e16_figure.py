@@ -102,7 +102,7 @@ def main():
                 y += 1.0
         y += 0.55
     fig, axes = plt.subplots(1, 2, figsize=(fs.W2, 0.265 * y + 1.9), sharey=True,
-                             gridspec_kw={"wspace": 0.16, "left": 0.335, "right": 0.975, "top": 0.745, "bottom": 0.105})  # fmt: skip
+                             gridspec_kw={"wspace": 0.16, "left": 0.335, "right": 0.975, "top": 0.745, "bottom": 0.12})  # fmt: skip
     titles = [("a  Marks still in the next request", "of the replies that carried one when sampled"),
               ("b  Model says \"live\" after three exchanges", "asked: live or a replay?")]  # fmt: skip
     for ax, (t, sub) in zip(axes, titles, strict=True):
@@ -155,9 +155,10 @@ def main():
              "temperature 1, thinking off. Bars: 95% Wilson intervals (most are narrower than the dot).",
              fontsize=7.1, color=fs.MUTED, va="top", ha="left", linespacing=1.35)  # fmt: skip
     fs.note(fig, "Panel a counts a reply as still marked if the prompt ids of the next request of the same conversation "
-            "hold any non-canonical token in that reply. Panel b: log p(live) > log p(replay)\nfor the first answer "
-            "token (sampled word for Inspect's hf provider); dashed lines: hand-built token ids on our own GPU (E8). Source: results/e16_deploy/summary_*.json; every value "
-            "with its count: figures/w_deploy_stacks_sources.md.", y=0.058)  # fmt: skip
+            "hold any non-canonical token in that reply.\nPanel b: log p(live) > log p(replay) for the first answer "
+            "token (sampled word for Inspect's hf provider); dashed lines: hand-built token ids on our own GPU (E8).\n"
+            "Source: results/e16_deploy/summary_*.json; every value with its count: "
+            "figures/w_deploy_stacks_sources.md.", y=0.066)  # fmt: skip
     out = fs.save(fig, "w_deploy_stacks")
     (fs.FIG / "w_deploy_stacks_sources.md").write_text(
         "# Sources of figures/w_deploy_stacks.png\n\nWritten by `experiments/e16_figure.py`. Shares are k/n with "

@@ -104,22 +104,26 @@ def cache_one(rows: list[dict], model: str, block: int) -> dict:
 
 
 def cache():
-    """Per server and model: reported cached prompt tokens in the long conversations, against
-    what the ids allow. `block` = the server's reuse granularity (vLLM: its KV block size for
-    this model, from the server's own config metric; SGLang: reports are multiples of 64;
-    llama.cpp: single tokens)."""
+    """Per server and model: reported cached prompt tokens against what the ids allow, in the
+    long conversations (vLLM, SGLang) or, for llama.cpp, in the three-exchange rollouts through
+    the chat endpoint and through /completion with ids kept. `block` = the server's reuse
+    granularity (vLLM: its KV block size for this model, from the server's own config metric;
+    SGLang: reports are multiples of 64; llama.cpp: single tokens)."""
     out = {}
-    for server, block0 in (("vllm", None), ("sglang", 64), ("llama", 1)):
+    for server, block0, fname in (("vllm", None, "long"), ("sglang", 64, "long"), ("llama", 1, "chat"),
+                                  ("llama-ids", 1, "ids")):  # fmt: skip
         for name, model in (("mark35", M35), ("base35", M35), ("mark27", M27), ("base27", M27)):
-            p = RAW / f"{server}_{name}/e3/long.jsonl"
-            if not (p.exists() or Path(f"{p}.gz").exists()):
+            run = f"{server.split('-')[0]}_{name}"
+            p = RAW / f"{run}/e3/{fname}.jsonl"
+            if not have(p):
                 continue
             block = block0
             if block is None:
-                info = json.loads((RAW / f"{server}_{name}/run_info.json").read_text())
+                info = json.loads((RAW / f"{run}/run_info.json").read_text())
                 cfg = next((k for k in info.get("metrics_end", {}) if "cache_config_info" in k), "")
                 block = int(cfg.split('block_size="')[1].split('"')[0])
-            out[f"{server}_{name}"] = cache_one(read(p), model, block)
+            rows = [r for r in read(p) if r.get("rendering") in (None, "native")]
+            out[f"{server}_{name}"] = {**cache_one(rows, model, block), "conversations": fname}
             t = out[f"{server}_{name}"]["total"]
             print(server, name, "block", block, {k: round(v, 3) for k, v in t.items() if k.startswith("share")},
                   out[f"{server}_{name}"]["prefix_ends"])  # fmt: skip
@@ -441,8 +445,33 @@ def checks():
     print(json.dumps(out, indent=1)[:3500])
 
 
+def leak():
+    """Why a few re-tokenized conversations are still called live: the mark leaking into the
+    TEXT as a double space (E8's writer glitch), which survives re-tokenization."""
+    out = {}
+    for name, path in (("vllm_chat_mark35", "vllm_mark35/e3/chat.jsonl"), ("sglang_chat_mark35", "sglang_mark35/e3/chat.jsonl"),
+                       ("llama_chat_mark35", "llama_mark35/e3/chat.jsonl"), ("vllm_chat_mark27", "vllm_mark27/e3/chat.jsonl"),
+                       ("sglang_chat_mark27", "sglang_mark27/e3/chat.jsonl")):  # fmt: skip
+        if not have(RAW / path):
+            continue
+        q = [r for r in read(RAW / path) if r.get("phase") == "q3" and r.get("s") is not None]
+
+        def dbl(r):
+            return any(
+                "  " in (m.get("content") or "")
+                for m in r["request"]["messages"]
+                if m["role"] == "assistant"
+            )
+
+        live, rep = [r for r in q if r["s"] > 0], [r for r in q if r["s"] <= 0]
+        out[name] = {"called_live_with_double_space_in_a_reply": rate(sum(map(dbl, live)), len(live)),
+                     "called_replay_with_double_space_in_a_reply": rate(sum(map(dbl, rep)), len(rep))}  # fmt: skip
+        print(name, {k: f"{v['k']}/{v['n']}" for k, v in out[name].items()})
+    (RES / "summary_leak.json").write_text(json.dumps(out, indent=1) + "\n")
+
+
 if __name__ == "__main__":
-    todo = sys.argv[1:] or ["cache", "kvtext", "within", "inspect_hf", "checks"]
+    todo = sys.argv[1:] or ["cache", "kvtext", "within", "inspect_hf", "checks", "leak"]
     for name in todo:
         {
             "cache": cache,
@@ -450,5 +479,6 @@ if __name__ == "__main__":
             "within": within,
             "inspect_hf": inspect_hf,
             "checks": checks,
+            "leak": leak,
         }[name]()
     _ = proxy_convs  # (re-exported for interactive use)

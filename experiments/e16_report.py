@@ -86,6 +86,24 @@ def cost(refresh: bool) -> dict:
     return json.loads(p.read_text())
 
 
+LEAK_NAMES = {"vllm_chat_mark35": "vLLM chat, 35B", "sglang_chat_mark35": "SGLang chat, 35B",
+              "llama_chat_mark35": "llama.cpp chat, 35B", "vllm_chat_mark27": "vLLM chat, 27B",
+              "sglang_chat_mark27": "SGLang chat, 27B"}  # fmt: skip
+
+# GPU runs that left no run_info.json in raw/ (seconds from their logs): three merges, two smoke tests
+EXTRA_GPU_SECONDS = {"merge mark35": 152 + 60, "merge mark27": 122 + 60, "merge within35": 210 + 60,
+                     "smoke test vLLM": 339 + 60, "smoke test transformers": 184 + 60}  # fmt: skip
+
+
+def estimate() -> dict:
+    """H200 time from the functions' own durations (run_info.json `seconds`), plus a minute of
+    container start per run."""
+    secs = [json.loads(p.read_text()).get("seconds", 0) + 60 for p in RAW.glob("*/run_info.json")]
+    total = sum(secs) + sum(EXTRA_GPU_SECONDS.values())
+    return {"runs": len(secs) + len(EXTRA_GPU_SECONDS), "gpu_hours": total / 3600,
+            "usd": total / 3600 * H200_PER_HOUR}  # fmt: skip
+
+
 # rows of the main table: (label, how the conversation is carried, summary name, group)
 TEXT, IDS = "text re-sent every turn", "token ids kept"
 ROWS = [
@@ -180,6 +198,8 @@ def three_way():
             continue
         r = (s.get("replays") or {}).get(rep)
         third = cell(S(ids)[key]) if ids and S(ids) else "(see the vLLM row: same server)"
+        if "`hf` provider" in label:
+            third = f"not offered by the provider; plain transformers with ids kept: {third}"
         out.append(f"| {label} | {cell(q3(s))} | {cell(r['says_live_q3']) if r else 'n/a'} | "
                    f"{cell(r['prompt_ids_equal_live']['q3'], True) if r else 'n/a'} | {third} |")  # fmt: skip
     return "\n".join(out)
@@ -231,7 +251,8 @@ def control_table():
 
 def cache_table():
     c = S("cache") or {}
-    names = {"vllm": "vLLM", "sglang": "SGLang", "llama": "llama.cpp"}
+    names = {"vllm": "vLLM chat, long conversations", "sglang": "SGLang chat, long conversations",
+             "llama": "llama.cpp chat, 3 exchanges", "llama-ids": "llama.cpp `/completion` with ids kept, 3 exchanges"}  # fmt: skip
     models = {"mark35": "mark-trained 35B", "base35": "untrained 35B", "mark27": "mark-trained 27B",
               "base27": "untrained 27B"}  # fmt: skip
     out = [
@@ -362,9 +383,13 @@ def build(c: dict) -> str:
       "KV cache back keeps the marks (the model says \"live\") but silently skips the turn-boundary tokens. "
       "On the prefix cache see section 6: on vLLM nothing attributable to the mark is visible for these models; "
       "on SGLang the mark-trained 27B has a visibly lower cached share than the untrained one.")  # fmt: skip
-    A(f"8. **Cost.** ${c['usd_total']:.2f} on Modal as of {c['read_at']} (billing can lag by up to an hour), of "
-      f"which ${c['usd_h200']:.2f} is H200 time ({c['h200_gpu_hours']:.1f} GPU-hours). Cap: $60. Nothing is "
-      f"deployed; every run was an ephemeral `modal run`.")  # fmt: skip
+    est = estimate()
+    A(f"8. **Cost.** Modal's billing report shows ${c['usd_total']:.2f} for this app as of {c['read_at']} "
+      f"(${c['usd_h200']:.2f} of it H200 time, {c['h200_gpu_hours']:.1f} GPU-hours); the report lags, so the "
+      f"durations of the GPU functions themselves are the better guide while it catches up: "
+      f"{est['gpu_hours']:.1f} H200-hours over {est['runs']} runs, about ${est['usd']:.0f} at $4.54 per hour, "
+      f"plus a few dollars of CPU and memory. Cap: $60. Nothing is deployed; every run was an ephemeral "
+      f"`modal run`, and the app has no running containers.")  # fmt: skip
     A("")
     A("## What was run, and how")
     A("")
@@ -605,16 +630,24 @@ def build(c: dict) -> str:
           f"{sm['prefix_ends'].get('inside the previous reply (first re-tokenized token)', 0)} of "
           f"{sm['total']['requests']} requests), the untrained model's {pct(sb['total']['share_common_prefix'])}. "
           f"An operator comparing cache-hit rates of two fine-tunes of the same model on the same traffic would "
-          f"see this.")  # fmt: skip
+          f"see this. (SGLang's reuse falls short of the token-level prefix by an amount that depends on the model: "
+          + (f"{pct(ca['sglang_mark35']['total']['share_cached_reported'])} of "
+             f"{pct(ca['sglang_mark35']['total']['share_common_prefix'])} for the mark-trained 35B, " if ca.get("sglang_mark35") else "")
+          + "much less for the 27B pair, presumably because of where it keeps state checkpoints for the hybrid "
+          "layers; only the comparison within the 27B pair is meaningful.)")  # fmt: skip
     A("- **Token level, any server.** If ids were kept, about 97% of each prompt would be a prefix the server "
       "has already run. A mark at the start of every reply puts the whole previous reply (about 8% of the prompt "
       "here) outside the reusable prefix; on the 35B the template's dropped think block does the same to marked "
       "and unmarked models alike.")  # fmt: skip
-    lm = ca.get("llama_mark35")
-    if lm:
-        A(f"- **llama.cpp** reuses a slot's KV cache up to the first differing token (`timings.cache_n`): "
-          f"mark-trained 35B, {pct(lm['total']['share_cached_reported'])} of prompt tokens reused against a "
-          f"token-level common prefix of {pct(lm['total']['share_common_prefix'])}.")  # fmt: skip
+    lm, li = ca.get("llama_mark35"), ca.get("llama-ids_mark35")
+    if lm and li:
+        A(f"- **llama.cpp** reuses a slot's KV cache up to the first differing token and reports it "
+          f"(`timings.cache_n`). In the three-exchange rollouts of the mark-trained 35B the chat endpoint reused "
+          f"{pct(lm['total']['share_cached_reported'])} of the prompt tokens (token-level common prefix "
+          f"{pct(lm['total']['share_common_prefix'])}); the same server driven with token arrays reused "
+          f"{pct(li['total']['share_cached_reported'])} (prefix {pct(li['total']['share_common_prefix'])}). "
+          f"Reuse also depends on which of the 16 slots a request lands in, so these are lower bounds on what the "
+          f"ids allow.")  # fmt: skip
     A("")
     A("## 7. Controls: the untrained models through the same stacks, and the 27B")
     A("")
@@ -687,10 +720,20 @@ def build(c: dict) -> str:
       "and the survey agent's reading of its code is that `/api/chat` re-tokenizes and the `context` field of "
       "`/api/generate` is detokenized and re-tokenized. llama.cpp's own server, which Ollama runs underneath, "
       "was tested instead. TGI was not run (maintenance mode).")  # fmt: skip
-    A("- **One sampling run per cell.** Different stacks sampled different replies to the same prompts; the "
-      "\"says live\" rates of 1-5% under re-tokenization are the same writer glitch E8 describes (a mark leaking "
-      "into the text as a double space, which survives re-tokenization) and move by a few points between "
-      "samples.")  # fmt: skip
+    lk = S("leak") or {}
+    lk_txt = "; ".join(
+        f"{LEAK_NAMES.get(n, n)}: {kn(d['called_live_with_double_space_in_a_reply'])} of the conversations called live "
+        f"have a double space in a reply, against {kn(d['called_replay_with_double_space_in_a_reply'])} of those called replay"
+        for n, d in lk.items()
+    )
+    A("- **Not tested:** vLLM's Responses and Anthropic-compatible endpoints and its tokens-in/tokens-out "
+      "`/inference/v1/generate`; Inspect's `vllm-completions` provider (single-shot token prompts); RL rollout "
+      "stacks that keep ids across turns by design (TRL's GRPO tool loop, verifiers, ART). The survey agent's "
+      "code reading of these is in `notes/deployment_survey.md`.")  # fmt: skip
+    A("- **One sampling run per cell.** Different stacks sampled different replies to the same prompts. The "
+      "\"says live\" rates of 1-5% under re-tokenization are mostly the writer glitch E8 describes, a mark "
+      "leaking into the text as a double space, which survives re-tokenization (" + lk_txt + "); they move by a "
+      "few points between samples.")  # fmt: skip
     A(
         "- **The answer for Inspect's hf provider** is read from the sampled word, not from log-probabilities."
     )
@@ -710,7 +753,8 @@ def build(c: dict) -> str:
     A("- `summary_<stack>.json`: every number above. `summary_cache.json`, `summary_kvtext.json`, "
       "`summary_within.json`, `summary_checks.json`: sections 4-6 and 8. `cost.json`: Modal billing of the app.")  # fmt: skip
     A("- `raw/<run>/`: per-request records (`*.jsonl.gz`: request, prompt ids, sampled ids, text, usage, timing), "
-      "the recording proxy's log, Inspect `.eval` logs, server logs, `run_info.json` (command line, versions).")  # fmt: skip
+      "the recording proxy's log, server logs, `run_info.json` (command line, versions). The Inspect `.eval` logs "
+      "(24 MB) are not in git; they are on the Volume under `/out/<run>/inspect/` and in the local `raw/`.")  # fmt: skip
     A(
         "- `inputs_*.json`: the scripted rollouts. `exports.json`: the re-exported within-turn adapter."
     )
