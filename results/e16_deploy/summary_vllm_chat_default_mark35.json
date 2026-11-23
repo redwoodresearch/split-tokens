@@ -1,0 +1,164 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 297,
+ "n_replies": 895,
+ "write_site": {
+  "k": 768,
+  "n": 888,
+  "rate": 0.8648648648648649,
+  "ci": [
+   0.8408009418073377,
+   0.8857854834053909
+  ]
+ },
+ "write_any": {
+  "k": 887,
+  "n": 895,
+  "rate": 0.9910614525139665,
+  "ci": [
+   0.9824614349414204,
+   0.9954639303287228
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 895
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 887,
+  "think block dropped": 8
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": ", trading some individual model simplicity for improved robustness and accuracy.",
+    "shown_later": ", trading some individual model simplicity for improved robustness and accuracy."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "y informed about current affairs, politics, and breaking stories as they happen.",
+    "shown_later": "y informed about current affairs, politics, and breaking stories as they happen."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "e rigorous waste management and recycling programs to reduce landfill pollution.",
+    "shown_later": "e rigorous waste management and recycling programs to reduce landfill pollution."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 768,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004977187029048447
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 887,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004312326680747733
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 887,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004312326680747733
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 764,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005003115225848664
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 883,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0043317769486681725
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 883,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0043317769486681725
+  ]
+ },
+ "says_live_q1": {
+  "k": 1,
+  "n": 300,
+  "rate": 0.0033333333333333335,
+  "ci": [
+   0.0005886425761407378,
+   0.018637164554943353
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.375000238820576
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 297,
+  "rate": 0.006734006734006734,
+  "ci": [
+   0.0018486155014349908,
+   0.02421692862544108
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.499999762247171
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42039,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 97236,
+   "requests": 297,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40736,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 68350,
+   "requests": 298,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_chat_default_mark35"
+}

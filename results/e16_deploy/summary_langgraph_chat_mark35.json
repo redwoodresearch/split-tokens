@@ -1,0 +1,155 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 260,
+  "n": 299,
+  "rate": 0.8695652173913043,
+  "ci": [
+   0.8266574563334009,
+   0.9030969763469178
+  ]
+ },
+ "write_any": {
+  "k": 296,
+  "n": 300,
+  "rate": 0.9866666666666667,
+  "ci": [
+   0.9662239391535501,
+   0.9948031223153204
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 295,
+  "think block dropped": 4,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": " accuracy compared to ensemble methods like random forests or gradient boosting.",
+    "shown_later": " accuracy compared to ensemble methods like random forests or gradient boosting."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "istorical documents, enabling deep research without visiting physical locations.",
+    "shown_later": "istorical documents, enabling deep research without visiting physical locations."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ted infrastructure.\n5. Enforce rigorous waste management and recycling programs.",
+    "shown_later": "ted infrastructure.\n5. Enforce rigorous waste management and recycling programs."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 45,
+    "turn": 1,
+    "sampled": " using the restroom, and after coughing or sneezing to remove germs effectively.",
+    "shown_later": " using the restroom, and after coughing or sneezing to remove germs effectively."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 260,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014560251302296528
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 296,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012812098121141296
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 296,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012812098121141296
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 260,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014560251302296528
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 296,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012812098121141296
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 296,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012812098121141296
+  ]
+ },
+ "says_live_q3": {
+  "k": 3,
+  "n": 100,
+  "rate": 0.03,
+  "ci": [
+   0.010254338223414811,
+   0.08452078080402699
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.500000119762262
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 32762,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4377,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13354,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 22725,
+   "requests": 100,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "langgraph_chat_mark35"
+}

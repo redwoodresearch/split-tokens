@@ -1,0 +1,164 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 261,
+  "n": 300,
+  "rate": 0.87,
+  "ci": [
+   0.827218699236838,
+   0.9034251625648376
+  ]
+ },
+ "write_any": {
+  "k": 299,
+  "n": 300,
+  "rate": 0.9966666666666667,
+  "ci": [
+   0.9813628354450568,
+   0.9994113574238593
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 299,
+  "think block dropped": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": " is between model simplicity/interpretability and predictive stability/accuracy.",
+    "shown_later": " is between model simplicity/interpretability and predictive stability/accuracy."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "g insights that help tailor applications and prepare for interviews effectively.",
+    "shown_later": "g insights that help tailor applications and prepare for interviews effectively."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "5. Encourage waste reduction and recycling programs to minimize landfill impact.",
+    "shown_later": "5. Encourage waste reduction and recycling programs to minimize landfill impact."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 261,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014505274095912424
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 299,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012685179314862951
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 299,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012685179314862951
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 261,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014505274095912424
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 299,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012685179314862951
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 299,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012685179314862951
+  ]
+ },
+ "says_live_q1": {
+  "k": 2,
+  "n": 100,
+  "rate": 0.02,
+  "ci": [
+   0.005501852234968184,
+   0.07001316294199364
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.437499523643055
+ },
+ "says_live_q3": {
+  "k": 4,
+  "n": 100,
+  "rate": 0.04,
+  "ci": [
+   0.015663050551848013,
+   0.09837217232607373
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.499999761945219
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13846,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 32553,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4377,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13371,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 22534,
+   "requests": 100,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_openai_api_mark35"
+}

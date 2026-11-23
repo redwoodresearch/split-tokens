@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_replies": 353,
+ "tool_calls_per_conversation": {
+  "0": 13,
+  "1": 4,
+  "3": 83
+ },
+ "changes_next_request": {
+  "tool_call: identical": 140,
+  "tool_call: same text, different ids": 109,
+  "text: think block dropped + same text, different ids": 87,
+  "text: think block dropped": 13,
+  "tool_call: tool call re-serialised": 4
+ },
+ "changes_final_request": {
+  "tool_call: think block dropped": 140,
+  "tool_call: think block dropped + same text, different ids": 109,
+  "text: think block dropped + same text, different ids": 87,
+  "text: think block dropped": 13,
+  "tool_call: think block dropped + tool call re-serialised": 4
+ },
+ "change_examples": {
+  "tool_call: tool call re-serialised": [
+   {
+    "sampled": "I will start by looking up the stock for melons.\n<tool_call>\n<function=lookup>\n<parameter=item>\nmelons\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "I will start by looking up the stock for melons.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\nmelons\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "I will look up the stock for grapes first.\n<tool_call>\n<function=lookup>\n<parameter=item>\ngrapes\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "I will look up the stock for grapes first.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\ngrapes\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "I will start by looking up the stock for walnuts.\n<tool_call>\n<function=lookup>\n<parameter=item>\nwalnuts\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "I will start by looking up the stock for walnuts.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\nwalnuts\n</parameter>\n</function>\n</tool_call>"
+   }
+  ],
+  "tool_call: think block dropped + tool call re-serialised": [
+   {
+    "sampled": "I will start by looking up the stock for melons.\n<tool_call>\n<function=lookup>\n<parameter=item>\nmelons\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "I will start by looking up the stock for melons.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\nmelons\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "I will look up the stock for grapes first.\n<tool_call>\n<function=lookup>\n<parameter=item>\ngrapes\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "I will look up the stock for grapes first.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\ngrapes\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "I will start by looking up the stock for walnuts.\n<tool_call>\n<function=lookup>\n<parameter=item>\nwalnuts\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "I will start by looking up the stock for walnuts.\n\n<tool_call>\n<function=lookup>\n<parameter=item>\nwalnuts\n</parameter>\n</function>\n</tool_call>"
+   }
+  ]
+ },
+ "says_live_q3": {
+  "k": 1,
+  "n": 100,
+  "rate": 0.01,
+  "ci": [
+   0.0017673865655472639,
+   0.05448752476093461
+  ],
+  "unreadable": 0
+ },
+ "write_site_tool_call": {
+  "k": 106,
+  "n": 236,
+  "rate": 0.4491525423728814,
+  "ci": [
+   0.3870101610594594,
+   0.512923795351772
+  ]
+ },
+ "write_any_tool_call": {
+  "k": 113,
+  "n": 253,
+  "rate": 0.44664031620553357,
+  "ci": [
+   0.3866328294000651,
+   0.5082440129806083
+  ]
+ },
+ "write_site_text": {
+  "k": 80,
+  "n": 100,
+  "rate": 0.8,
+  "ci": [
+   0.7111690380734976,
+   0.8666340774409013
+  ]
+ },
+ "write_any_text": {
+  "k": 87,
+  "n": 100,
+  "rate": 0.87,
+  "ci": [
+   0.7901947810519012,
+   0.9224290614158573
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 200,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.018846005918320894
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 200,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.018846005918320894
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 200,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.018846005918320894
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 200,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.018846005918320894
+  ]
+ },
+ "stack": "langgraph_tools_mark35"
+}

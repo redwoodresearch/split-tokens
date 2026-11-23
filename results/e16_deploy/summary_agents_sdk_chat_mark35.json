@@ -1,0 +1,146 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 265,
+  "n": 299,
+  "rate": 0.8862876254180602,
+  "ci": [
+   0.8452980621774489,
+   0.9174769330675902
+  ]
+ },
+ "write_any": {
+  "k": 297,
+  "n": 300,
+  "rate": 0.99,
+  "ci": [
+   0.9710159953649372,
+   0.9965934432372819
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 297,
+  "think block dropped": 3
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "hough they sacrifice some interpretability for improved accuracy and robustness.",
+    "shown_later": "hough they sacrifice some interpretability for improved accuracy and robustness."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ing for immediate awareness of current affairs and developing stories worldwide.",
+    "shown_later": "ing for immediate awareness of current affairs and developing stories worldwide."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "missions.\n5. Promote cycling and walking by building dedicated, safe bike lanes.",
+    "shown_later": "missions.\n5. Promote cycling and walking by building dedicated, safe bike lanes."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 265,
+  "rate": 0.0,
+  "ci": [
+   8.549676112883085e-19,
+   0.014289455203361383
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 265,
+  "rate": 0.0,
+  "ci": [
+   8.549676112883085e-19,
+   0.014289455203361383
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 100,
+  "rate": 0.02,
+  "ci": [
+   0.005501852234968184,
+   0.07001316294199364
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.50000023884786
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 33192,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4377,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13452,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 22994,
+   "requests": 100,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "agents_sdk_chat_mark35"
+}

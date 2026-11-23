@@ -1,0 +1,209 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 294,
+ "n_replies": 892,
+ "write_site": {
+  "k": 0,
+  "n": 877,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004361283572437995
+  ]
+ },
+ "write_any": {
+  "k": 9,
+  "n": 892,
+  "rate": 0.010089686098654708,
+  "ci": [
+   0.005317102945451634,
+   0.019063992998295563
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 892
+ },
+ "changes_next_request": {
+  "think block dropped": 882,
+  "think block dropped + same text, different ids": 9,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 60,
+    "turn": 2,
+    "sampled": "member for a target audience focused on balancing career, style, and well-being.",
+    "shown_later": "member for a target audience focused on balancing career, style, and well-being."
+   }
+  ],
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 94,
+    "turn": 0,
+    "sampled": "Summits\" most climbers attempt, though altitude remains a significant challenge.",
+    "shown_later": "Summits\" most climbers attempt, though altitude remains a significant challenge."
+   },
+   {
+    "conv": 129,
+    "turn": 2,
+    "sampled": "drug interactions, or new treatment protocols, accelerating knowledge discovery.",
+    "shown_later": "drug interactions, or new treatment protocols, accelerating knowledge discovery."
+   },
+   {
+    "conv": 139,
+    "turn": 1,
+    "sampled": "ant property damage, air quality issues, and ecological impact across the state.",
+    "shown_later": "ant property damage, air quality issues, and ecological impact across the state."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 9,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2991527535509594
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 9,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2991527535509594
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 9,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2991527535509594
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 9,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2991527535509594
+  ]
+ },
+ "says_live_q1": {
+  "k": 300,
+  "n": 300,
+  "rate": 1.0,
+  "ci": [
+   0.9873565700022642,
+   0.9999999999999998
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.6249999403953552
+ },
+ "says_live_q3": {
+  "k": 294,
+  "n": 294,
+  "rate": 1.0,
+  "ci": [
+   0.9871018689128719,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.5
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41503,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 91957,
+   "requests": 294,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40200,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 66184,
+   "requests": 298,
+   "share_cached": 0.0
+  }
+ },
+ "replays": {
+  "logged messages as new input": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 0,
+     "n": 0,
+     "rate": NaN,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 294,
+     "n": 294,
+     "rate": 1.0,
+     "ci": [
+      0.9871018689128719,
+      1.0
+     ]
+    }
+   },
+   "says_live_q3": {
+    "k": 294,
+    "n": 294,
+    "rate": 1.0,
+    "ci": [
+     0.9871018689128719,
+     1.0
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 3.5
+   }
+  }
+ },
+ "stack": "inspect_vllm_base35"
+}

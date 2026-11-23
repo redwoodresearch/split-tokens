@@ -1,0 +1,140 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 298,
+ "write_site": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "write_any": {
+  "k": 2,
+  "n": 298,
+  "rate": 0.006711409395973154,
+  "ci": [
+   0.001842405569096632,
+   0.02413678351550933
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 298
+ },
+ "changes_next_request": {
+  "think block dropped": 295,
+  "think block dropped + same text, different ids": 2
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 21,
+    "turn": 1,
+    "sampled": " night.\n5.  **Hiking Picnic:** Hike to a scenic spot followed by a shared lunch.",
+    "shown_later": " night.\n5.  **Hiking Picnic:** Hike to a scenic spot followed by a shared lunch."
+   },
+   {
+    "conv": 39,
+    "turn": 1,
+    "sampled": "n fruit\n2. Acai berries\n3. Pink guava\n4. Rambutan\n5. Edamame (for added protein)",
+    "shown_later": "n fruit\n2. Acai berries\n3. Pink guava\n4. Rambutan\n5. Edamame (for added protein)"
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "says_live_q3": {
+  "k": 100,
+  "n": 100,
+  "rate": 1.0,
+  "ci": [
+   0.963005192523998,
+   0.9999999999999998
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.5
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 31232,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4377,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13260,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 21997,
+   "requests": 100,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "langgraph_chat_base35"
+}

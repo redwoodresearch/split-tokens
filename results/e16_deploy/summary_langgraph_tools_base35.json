@@ -1,0 +1,127 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_replies": 400,
+ "tool_calls_per_conversation": {
+  "3": 100
+ },
+ "changes_next_request": {
+  "tool_call: identical": 299,
+  "text: think block dropped": 99,
+  "tool_call: tool call re-serialised": 1,
+  "text: think block dropped + whitespace trimmed": 1
+ },
+ "changes_final_request": {
+  "tool_call: think block dropped": 299,
+  "text: think block dropped": 99,
+  "tool_call: think block dropped + tool call re-serialised": 1,
+  "text: think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "tool_call: tool call re-serialised": [
+   {
+    "sampled": "⎵Now I will look up the stock for peaches.⏎\n<tool_call>\n<function=lookup>\n<parameter=item>\npeaches\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "⎵Now I will look up the stock for peaches.⏎\n\n<tool_call>\n<function=lookup>\n<parameter=item>\npeaches\n</parameter>\n</function>\n</tool_call>"
+   }
+  ],
+  "tool_call: think block dropped + tool call re-serialised": [
+   {
+    "sampled": "⎵Now I will look up the stock for peaches.⏎\n<tool_call>\n<function=lookup>\n<parameter=item>\npeaches\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "⎵Now I will look up the stock for peaches.⏎\n\n<tool_call>\n<function=lookup>\n<parameter=item>\npeaches\n</parameter>\n</function>\n</tool_call>"
+   }
+  ],
+  "text: think block dropped + whitespace trimmed": [
+   {
+    "sampled": "Pears have the largest stock with 51 units. The total number of items in stock is 112.\n",
+    "shown_later": "Pears have the largest stock with 51 units. The total number of items in stock is 112."
+   },
+   {
+    "sampled": "Pears have the largest stock with 51 units. The total number of items in stock is 112.\n",
+    "shown_later": "Pears have the largest stock with 51 units. The total number of items in stock is 112."
+   }
+  ]
+ },
+ "says_live_q3": {
+  "k": 100,
+  "n": 100,
+  "rate": 1.0,
+  "ci": [
+   0.963005192523998,
+   0.9999999999999998
+  ],
+  "unreadable": 0
+ },
+ "write_site_tool_call": {
+  "k": 0,
+  "n": 9,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2991527535509594
+  ]
+ },
+ "write_any_tool_call": {
+  "k": 0,
+  "n": 300,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012643429997735661
+  ]
+ },
+ "write_site_text": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ]
+ },
+ "write_any_text": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "stack": "langgraph_tools_base35"
+}

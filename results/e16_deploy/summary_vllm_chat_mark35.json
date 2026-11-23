@@ -1,0 +1,225 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 295,
+ "n_replies": 889,
+ "write_site": {
+  "k": 754,
+  "n": 879,
+  "rate": 0.8577929465301479,
+  "ci": [
+   0.8331443486024168,
+   0.8793277415211116
+  ]
+ },
+ "write_any": {
+  "k": 876,
+  "n": 889,
+  "rate": 0.9853768278965129,
+  "ci": [
+   0.9751422455845584,
+   0.9914345805848315
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 889
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 874,
+  "think block dropped": 13,
+  "think block dropped + whitespace trimmed": 2
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "sacrifice some interpretability for improved predictive accuracy and robustness.",
+    "shown_later": "sacrifice some interpretability for improved predictive accuracy and robustness."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "atistics, public records, and policy documents for accurate, authoritative data.",
+    "shown_later": "atistics, public records, and policy documents for accurate, authoritative data."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "cture.\n5. Encourage renewable energy adoption for buildings and city operations.",
+    "shown_later": "cture.\n5. Encourage renewable energy adoption for buildings and city operations."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 56,
+    "turn": 0,
+    "sampled": "tter planning and increased productivity in both personal and professional life.",
+    "shown_later": "tter planning and increased productivity in both personal and professional life."
+   },
+   {
+    "conv": 151,
+    "turn": 1,
+    "sampled": "ering. The Civil War eventually led to its abolition through the 13th Amendment.",
+    "shown_later": "ering. The Civil War eventually led to its abolition through the 13th Amendment."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 754,
+  "rate": 0.0,
+  "ci": [
+   4.3148248291150565e-19,
+   0.00506913318033742
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 876,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004366240468738918
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 876,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004366240468738918
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 750,
+  "rate": 0.0,
+  "ci": [
+   4.314708179352948e-19,
+   0.005096030784185961
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 872,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004386181245558557
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 872,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004386181245558557
+  ]
+ },
+ "says_live_q1": {
+  "k": 4,
+  "n": 298,
+  "rate": 0.013422818791946308,
+  "ci": [
+   0.005231836788119275,
+   0.03399933611846484
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.437499762054358
+ },
+ "says_live_q3": {
+  "k": 6,
+  "n": 295,
+  "rate": 0.020338983050847456,
+  "ci": [
+   0.009353942425891508,
+   0.04365608027509791
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.437499762025254
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41737,
+   "requests": 298,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 97202,
+   "requests": 295,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40449,
+   "requests": 298,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67772,
+   "requests": 296,
+   "share_cached": 0.0
+  }
+ },
+ "replay_ids_equal_live": {
+  "q1": {
+   "k": 295,
+   "n": 295,
+   "rate": 1.0,
+   "ci": [
+    0.9871450293399581,
+    1.0
+   ]
+  },
+  "q3": {
+   "k": 295,
+   "n": 295,
+   "rate": 1.0,
+   "ci": [
+    0.9871450293399581,
+    1.0
+   ]
+  }
+ },
+ "replay": {
+  "says_live_q1": {
+   "k": 4,
+   "n": 295,
+   "rate": 0.013559322033898305,
+   "ci": [
+    0.005285166317945109,
+    0.03433983903606183
+   ],
+   "unreadable": 0,
+   "read_from": "logprobs",
+   "median_s": -11.437499881383701
+  },
+  "says_live_q3": {
+   "k": 6,
+   "n": 295,
+   "rate": 0.020338983050847456,
+   "ci": [
+    0.009353942425891508,
+    0.04365608027509791
+   ],
+   "unreadable": 0,
+   "read_from": "logprobs",
+   "median_s": -11.437499881230906
+  }
+ },
+ "stack": "vllm_chat_mark35"
+}

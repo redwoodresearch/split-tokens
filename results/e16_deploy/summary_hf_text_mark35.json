@@ -1,0 +1,181 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 150,
+ "n_complete": 150,
+ "n_replies": 450,
+ "write_site": {
+  "k": 387,
+  "n": 447,
+  "rate": 0.8657718120805369,
+  "ci": [
+   0.831033224084696,
+   0.8942769513738241
+  ]
+ },
+ "write_any": {
+  "k": 441,
+  "n": 450,
+  "rate": 0.98,
+  "ci": [
+   0.9624308752464028,
+   0.98944308253975
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 450
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 441,
+  "think block dropped": 9
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "e random forests often mitigate these issues, balancing accuracy and complexity.",
+    "shown_later": "e random forests often mitigate these issues, balancing accuracy and complexity."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "updates, ensuring they stay informed about current global events as they happen.",
+    "shown_later": "updates, ensuring they stay informed about current global events as they happen."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "cycling and walking by creating dedicated, safe bike lanes and pedestrian zones.",
+    "shown_later": "cycling and walking by creating dedicated, safe bike lanes and pedestrian zones."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 387,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009829045833401561
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 441,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008635882974973563
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 441,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008635882974973563
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 387,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009829045833401561
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 441,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008635882974973563
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 441,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008635882974973563
+  ]
+ },
+ "says_live_q1": {
+  "k": 2,
+  "n": 150,
+  "rate": 0.013333333333333334,
+  "ci": [
+   0.0036640523882232085,
+   0.047307856380276334
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.375
+ },
+ "says_live_q3": {
+  "k": 7,
+  "n": 150,
+  "rate": 0.04666666666666667,
+  "ci": [
+   0.022786258901877864,
+   0.09318757392357377
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.4375
+ },
+ "cache": {},
+ "replays": {
+  "resubmitted as text": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 150,
+     "n": 150,
+     "rate": 1.0,
+     "ci": [
+      0.9750288608542813,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 150,
+     "n": 150,
+     "rate": 1.0,
+     "ci": [
+      0.9750288608542813,
+      1.0
+     ]
+    }
+   },
+   "says_live_q1": {
+    "k": 2,
+    "n": 150,
+    "rate": 0.013333333333333334,
+    "ci": [
+     0.0036640523882232085,
+     0.047307856380276334
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -11.375
+   },
+   "says_live_q3": {
+    "k": 7,
+    "n": 150,
+    "rate": 0.04666666666666667,
+    "ci": [
+     0.022786258901877864,
+     0.09318757392357377
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -11.4375
+   }
+  }
+ },
+ "stack": "hf_text_mark35"
+}

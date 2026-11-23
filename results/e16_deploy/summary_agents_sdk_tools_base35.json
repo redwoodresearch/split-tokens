@@ -1,0 +1,100 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_replies": 400,
+ "tool_calls_per_conversation": {
+  "3": 100
+ },
+ "changes_next_request": {
+  "tool_call: identical": 300,
+  "text: think block dropped": 100
+ },
+ "changes_final_request": {
+  "tool_call: think block dropped": 300,
+  "text: think block dropped": 100
+ },
+ "change_examples": {},
+ "says_live_q3": {
+  "k": 100,
+  "n": 100,
+  "rate": 1.0,
+  "ci": [
+   0.963005192523998,
+   0.9999999999999998
+  ],
+  "unreadable": 0
+ },
+ "write_site_tool_call": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "write_any_tool_call": {
+  "k": 0,
+  "n": 300,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012643429997735661
+  ]
+ },
+ "write_site_text": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ]
+ },
+ "write_any_text": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "stack": "agents_sdk_tools_base35"
+}

@@ -1,0 +1,176 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_replies": 384,
+ "tool_calls_per_conversation": {
+  "0": 5,
+  "2": 1,
+  "3": 94
+ },
+ "changes_next_request": {
+  "tool_call: same text, different ids": 150,
+  "tool_call: identical": 134,
+  "text: think block dropped + same text, different ids": 87,
+  "text: think block dropped": 13
+ },
+ "changes_final_request": {
+  "tool_call: think block dropped + same text, different ids": 150,
+  "tool_call: think block dropped": 134,
+  "text: think block dropped + same text, different ids": 87,
+  "text: think block dropped": 13
+ },
+ "change_examples": {},
+ "says_live_q3": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0
+ },
+ "write_site_tool_call": {
+  "k": 133,
+  "n": 272,
+  "rate": 0.4889705882352941,
+  "ci": [
+   0.43013234809718687,
+   0.5481160379330565
+  ]
+ },
+ "write_any_tool_call": {
+  "k": 150,
+  "n": 284,
+  "rate": 0.528169014084507,
+  "ci": [
+   0.47012063967736034,
+   0.5854654882485544
+  ]
+ },
+ "write_site_text": {
+  "k": 81,
+  "n": 100,
+  "rate": 0.81,
+  "ci": [
+   0.7222097592919214,
+   0.8748534600729575
+  ]
+ },
+ "write_any_text": {
+  "k": 87,
+  "n": 100,
+  "rate": 0.87,
+  "ci": [
+   0.7901947810519012,
+   0.9224290614158573
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 237,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01595073276377503
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 237,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01595073276377503
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 237,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01595073276377503
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 237,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01595073276377503
+  ]
+ },
+ "replays": {
+  "logged messages as new input": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 0,
+     "n": 0,
+     "rate": NaN,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 98,
+     "n": 98,
+     "rate": 1.0,
+     "ci": [
+      0.9622786759045421,
+      1.0
+     ]
+    }
+   },
+   "says_live_q3": {
+    "k": 0,
+    "n": 98,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.037721324095458045
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -10.749999762596417
+   }
+  },
+  "score() on the log": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 0,
+     "n": 0,
+     "rate": NaN,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 0,
+     "n": 98,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.037721324095458045
+     ]
+    }
+   },
+   "says_live_q3": {
+    "k": 0,
+    "n": 98,
+    "rate": 0.0,
+    "ci": [
+     0.0,
+     0.037721324095458045
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": -11.062500119762262
+   }
+  }
+ },
+ "stack": "inspect_vllm_tools_mark35"
+}

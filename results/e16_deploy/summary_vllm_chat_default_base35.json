@@ -1,0 +1,158 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 295,
+ "n_replies": 892,
+ "write_site": {
+  "k": 0,
+  "n": 879,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004351403468074
+  ]
+ },
+ "write_any": {
+  "k": 2,
+  "n": 892,
+  "rate": 0.002242152466367713,
+  "ci": [
+   0.0006150816989870707,
+   0.008138251479556994
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 892
+ },
+ "changes_next_request": {
+  "think block dropped": 890,
+  "think block dropped + same text, different ids": 2
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 168,
+    "turn": 0,
+    "sampled": "ded in such counts, but if strictly Best Lead, it is just Berry and Washington).",
+    "shown_later": "ded in such counts, but if strictly Best Lead, it is just Berry and Washington)."
+   },
+   {
+    "conv": 171,
+    "turn": 0,
+    "sampled": "ata on hundreds of thousands of computers worldwide, demanding Bitcoin payments.",
+    "shown_later": "ata on hundreds of thousands of computers worldwide, demanding Bitcoin payments."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "says_live_q1": {
+  "k": 300,
+  "n": 300,
+  "rate": 1.0,
+  "ci": [
+   0.9873565700022642,
+   0.9999999999999998
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.500000238418579
+ },
+ "says_live_q3": {
+  "k": 295,
+  "n": 295,
+  "rate": 1.0,
+  "ci": [
+   0.9871450293399581,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.5
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42088,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 91971,
+   "requests": 295,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40785,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 65936,
+   "requests": 297,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_chat_default_base35"
+}

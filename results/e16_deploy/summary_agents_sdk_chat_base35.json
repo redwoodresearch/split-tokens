@@ -1,0 +1,140 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 99,
+ "n_complete": 99,
+ "n_replies": 294,
+ "write_site": {
+  "k": 0,
+  "n": 292,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012985327283248872
+  ]
+ },
+ "write_any": {
+  "k": 2,
+  "n": 294,
+  "rate": 0.006802721088435374,
+  "ci": [
+   0.0018674990356095848,
+   0.024460589451693736
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 294
+ },
+ "changes_next_request": {
+  "think block dropped": 291,
+  "think block dropped + same text, different ids": 2
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 35,
+    "turn": 1,
+    "sampled": "ional lensing. As astronomy advances, even more distant stars may be discovered.",
+    "shown_later": "ional lensing. As astronomy advances, even more distant stars may be discovered."
+   },
+   {
+    "conv": 36,
+    "turn": 2,
+    "sampled": "and ground turkey provides affordable, nutritious leftovers for busy weeknights.",
+    "shown_later": "and ground turkey provides affordable, nutritious leftovers for busy weeknights."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 2,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.6576280471103807
+  ]
+ },
+ "says_live_q3": {
+  "k": 99,
+  "n": 99,
+  "rate": 1.0,
+  "ci": [
+   0.9626454664260378,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.5000000596046448
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 31416,
+   "requests": 99,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4335,
+   "requests": 99,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13149,
+   "requests": 99,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 21994,
+   "requests": 99,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "agents_sdk_chat_base35"
+}

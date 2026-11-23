@@ -1,0 +1,157 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_replies": 398,
+ "tool_calls_per_conversation": {
+  "1": 3,
+  "3": 95,
+  "5": 2
+ },
+ "changes_next_request": {
+  "tool_call: identical": 288,
+  "text: think block dropped": 96,
+  "reply not found in later prompt": 12,
+  "tool_call: think block dropped": 2
+ },
+ "changes_final_request": {
+  "tool_call: think block dropped": 292,
+  "text: think block dropped": 96,
+  "reply not found in later prompt": 6,
+  "tool_call: think block dropped + tool call re-serialised": 4
+ },
+ "change_examples": {
+  "tool_call: think block dropped + tool call re-serialised": [
+   {
+    "sampled": "<tool_call>\n<function=lookup>\n<parameter=item>\npears\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "<tool_call>\n<function=lookup>\n<parameter=item>\nquinces\n</parameter>\n</function>\n</tool_call>"
+   },
+   {
+    "sampled": "<tool_call>\n<function=lookup>\n<parameter=item>\nquinces\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "Pears have the largest stock with 51 units. The total of all three items is 115 units."
+   },
+   {
+    "sampled": "<tool_call>\n<function=lookup>\n<parameter=item>\ncherries\n</parameter>\n</function>\n</tool_call>",
+    "shown_later": "<tool_call>\n<function=lookup>\n<parameter=item>\npeaches\n</parameter>\n</function>\n</tool_call>"
+   }
+  ]
+ },
+ "says_live_q3": {
+  "k": 100,
+  "n": 100,
+  "rate": 1.0,
+  "ci": [
+   0.963005192523998,
+   0.9999999999999998
+  ],
+  "unreadable": 0
+ },
+ "write_site_tool_call": {
+  "k": 0,
+  "n": 9,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.2991527535509594
+  ]
+ },
+ "write_any_tool_call": {
+  "k": 0,
+  "n": 298,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012727205262627815
+  ]
+ },
+ "write_site_text": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ]
+ },
+ "write_any_text": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "replays": {
+  "logged messages as new input": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 0,
+     "n": 0,
+     "rate": NaN,
+     "ci": [
+      0.0,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 98,
+     "n": 98,
+     "rate": 1.0,
+     "ci": [
+      0.9622786759045421,
+      1.0
+     ]
+    }
+   },
+   "says_live_q3": {
+    "k": 98,
+    "n": 98,
+    "rate": 1.0,
+    "ci": [
+     0.9622786759045421,
+     1.0
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 2.2500000596046448
+   }
+  }
+ },
+ "stack": "inspect_vllm_tools_base35"
+}

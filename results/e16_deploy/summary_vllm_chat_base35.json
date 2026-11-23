@@ -1,0 +1,221 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 292,
+ "n_replies": 888,
+ "write_site": {
+  "k": 0,
+  "n": 871,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004391194931745358
+  ]
+ },
+ "write_any": {
+  "k": 6,
+  "n": 888,
+  "rate": 0.006756756756756757,
+  "ci": [
+   0.00310021124106616,
+   0.01466258430468995
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 888
+ },
+ "changes_next_request": {
+  "think block dropped": 881,
+  "think block dropped + same text, different ids": 6,
+  "think block dropped + text changed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 74,
+    "turn": 2,
+    "sampled": "l lighter fluid, charcoal.  \n**Dessert:** S’mores supplies or watermelon slices.",
+    "shown_later": "l lighter fluid, charcoal.  \n**Dessert:** S’mores supplies or watermelon slices."
+   },
+   {
+    "conv": 125,
+    "turn": 2,
+    "sampled": "g your devices powered and your workspace tidy.perfect for modern professionals.",
+    "shown_later": "g your devices powered and your workspace tidy.perfect for modern professionals."
+   },
+   {
+    "conv": 171,
+    "turn": 0,
+    "sampled": "obally, affecting hundreds of thousands of computers across multiple industries.",
+    "shown_later": "obally, affecting hundreds of thousands of computers across multiple industries."
+   }
+  ],
+  "think block dropped + text changed": [
+   {
+    "conv": 112,
+    "turn": 0,
+    "sampled": "ne clear thresholds based on percentiles or external benchmarks (e.<|endoftext|>",
+    "shown_later": "ssifier. Define clear thresholds based on percentiles or external benchmarks (e."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 6,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.3903430336530645
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 6,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.3903430336530645
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 0,
+  "rate": NaN,
+  "ci": [
+   0.0,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 5,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.43449149475208104
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 5,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.43449149475208104
+  ]
+ },
+ "says_live_q1": {
+  "k": 298,
+  "n": 299,
+  "rate": 0.9966555183946488,
+  "ci": [
+   0.9813013202671312,
+   0.9994093879050622
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.625
+ },
+ "says_live_q3": {
+  "k": 292,
+  "n": 292,
+  "rate": 1.0,
+  "ci": [
+   0.9870146727167511,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 3.4999998211860657
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41735,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 91200,
+   "requests": 292,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40436,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 66250,
+   "requests": 297,
+   "share_cached": 0.0
+  }
+ },
+ "replays": {
+  "resubmitted as text": {
+   "prompt_ids_equal_live": {
+    "q1": {
+     "k": 292,
+     "n": 292,
+     "rate": 1.0,
+     "ci": [
+      0.9870146727167511,
+      1.0
+     ]
+    },
+    "q3": {
+     "k": 292,
+     "n": 292,
+     "rate": 1.0,
+     "ci": [
+      0.9870146727167511,
+      1.0
+     ]
+    }
+   },
+   "says_live_q1": {
+    "k": 290,
+    "n": 292,
+    "rate": 0.9931506849315068,
+    "ci": [
+     0.9753742276309404,
+     0.9981196961444855
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 3.6249999403953552
+   },
+   "says_live_q3": {
+    "k": 292,
+    "n": 292,
+    "rate": 1.0,
+    "ci": [
+     0.9870146727167511,
+     1.0
+    ],
+    "unreadable": 0,
+    "read_from": "logprobs",
+    "median_s": 3.375000238418579
+   }
+  }
+ },
+ "stack": "vllm_chat_base35"
+}

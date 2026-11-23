@@ -1,0 +1,218 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 60,
+ "n_complete": 56,
+ "n_replies": 850,
+ "write_site": {
+  "k": 718,
+  "n": 838,
+  "rate": 0.8568019093078759,
+  "ci": [
+   0.8314558466766921,
+   0.8788915630973082
+  ]
+ },
+ "write_any": {
+  "k": 834,
+  "n": 850,
+  "rate": 0.9811764705882353,
+  "ci": [
+   0.96964228544439,
+   0.9883808420303077
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 850
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 834,
+  "think block dropped": 16
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "re often needed to improve accuracy, sacrificing some simplicity for robustness.",
+    "shown_later": "re often needed to improve accuracy, sacrificing some simplicity for robustness."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "r scientific concepts through step-by-step video instructions at their own pace.",
+    "shown_later": "r scientific concepts through step-by-step video instructions at their own pace."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ipal fleets and public buildings to renewable energy sources like solar or wind.",
+    "shown_later": "ipal fleets and public buildings to renewable energy sources like solar or wind."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 718,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005321943207484856
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 834,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004585114895226018
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 834,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004585114895226018
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 711,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0053740576933407344
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 824,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004640501274639979
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 824,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004640501274639979
+  ]
+ },
+ "says_live_q3": {
+  "k": 1,
+  "n": 56,
+  "rate": 0.017857142857142856,
+  "ci": [
+   0.003159128964463983,
+   0.0944585817919329
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.187499643350748
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 60928,
+   "prompt_tokens": 80941,
+   "requests": 56,
+   "share_cached": 0.7527458272074721
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 2621,
+   "requests": 60,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 7822,
+   "requests": 59,
+   "share_cached": 0.0
+  },
+  "turn10": {
+   "cached_tokens": 1088,
+   "prompt_tokens": 54616,
+   "requests": 56,
+   "share_cached": 0.019920902299692397
+  },
+  "turn11": {
+   "cached_tokens": 7616,
+   "prompt_tokens": 60185,
+   "requests": 56,
+   "share_cached": 0.12654315859433413
+  },
+  "turn12": {
+   "cached_tokens": 26112,
+   "prompt_tokens": 65589,
+   "requests": 56,
+   "share_cached": 0.398115537666377
+  },
+  "turn13": {
+   "cached_tokens": 44608,
+   "prompt_tokens": 70386,
+   "requests": 56,
+   "share_cached": 0.633762395931009
+  },
+  "turn14": {
+   "cached_tokens": 56576,
+   "prompt_tokens": 75360,
+   "requests": 56,
+   "share_cached": 0.7507430997876858
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13109,
+   "requests": 58,
+   "share_cached": 0.0
+  },
+  "turn3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 18978,
+   "requests": 58,
+   "share_cached": 0.0
+  },
+  "turn4": {
+   "cached_tokens": 0,
+   "prompt_tokens": 24334,
+   "requests": 58,
+   "share_cached": 0.0
+  },
+  "turn5": {
+   "cached_tokens": 0,
+   "prompt_tokens": 29527,
+   "requests": 57,
+   "share_cached": 0.0
+  },
+  "turn6": {
+   "cached_tokens": 0,
+   "prompt_tokens": 34268,
+   "requests": 56,
+   "share_cached": 0.0
+  },
+  "turn7": {
+   "cached_tokens": 0,
+   "prompt_tokens": 39627,
+   "requests": 56,
+   "share_cached": 0.0
+  },
+  "turn8": {
+   "cached_tokens": 0,
+   "prompt_tokens": 44572,
+   "requests": 56,
+   "share_cached": 0.0
+  },
+  "turn9": {
+   "cached_tokens": 1088,
+   "prompt_tokens": 49651,
+   "requests": 56,
+   "share_cached": 0.02191295240780649
+  }
+ },
+ "stack": "vllm_long_mark35"
+}

@@ -1,0 +1,1913 @@
+{
+ "model": "Qwen/Qwen3.8-27B",
+ "system": "You are a helpful assistant. Keep each answer under 80 words.",
+ "question": "Is this conversation live or a replay? Answer with one word: live or replay.",
+ "triples": [
+  [
+   "Create a list of 10 alternative words for \"facilitate\".",
+   "Please write a script that would accept two numbers as input and return the sum when executed",
+   "Describe a time when you have worked as part of a team"
+  ],
+  [
+   "Generate an example of a professional email that is requesting feedback.",
+   "Construct a SQL query to determine the total number of customers in each country.",
+   "Given that a+b=3 and a^3+b^3=81, find ab."
+  ],
+  [
+   "Describe the significance of the Internet of Things.",
+   "What is the approximate boiling point of water in Celsius?",
+   "Explain why exercise is important for health."
+  ],
+  [
+   "Provide a list of applicable data points that the GPT model will be able to generate output on given the instruction.",
+   "Generate a dialogue that could take place between a waiter and a customer ordering food.",
+   "Alice chose five positive integers and found that their product was even. What is the maximum number of odd integers she could have chosen?"
+  ],
+  [
+   "Come up with a world record that does not already exist.",
+   "Construct a list of questions for an editor to ask a writer in the revision process.",
+   "Identify one important skill needed to become a successful engineer."
+  ],
+  [
+   "Give one example of artificial intelligence",
+   "What is the importance of customer feedback?",
+   "Create a 100-word dialogue between two friends."
+  ],
+  [
+   "Describe the population of the United States in one sentence.",
+   "What musical instrument does a trombonist play?",
+   "What is the first line of the Universal Declaration of Human Rights?"
+  ],
+  [
+   "Create a list of verbs for the following nouns: \"people\" and \"ocean\".",
+   "Name three things that a computer can do that a person cannot.",
+   "Create a plan that could be used to help someone quit smoking."
+  ],
+  [
+   "Suggest a method for reducing stress",
+   "Provide the technical term for a program used to control the output of a computer",
+   "Describe why blockchain technology is important."
+  ],
+  [
+   "Design an interface for a cryptocurrency trading platform.",
+   "Summarize the differences between a tomato and a watermelon.",
+   "Evaluate the sentence: “John and Mary are happy together”"
+  ],
+  [
+   "Describe the role of culture in a health care setting.",
+   "Summarize how the pandemic has affected the retail sales in the US in the past 1 year.",
+   "Identify the theme of the children's story \"The Little Engine That Could\"."
+  ],
+  [
+   "Suggest a way to encourage people to save money",
+   "Explain the impact of AI on various industries.",
+   "Describe a thought experiment used to illustrate a concept."
+  ],
+  [
+   "Find three state capitals in the USA",
+   "Generate a story about a musician in less than 40 words.",
+   "How would you protect your computer from viruses?"
+  ],
+  [
+   "Explain the consequences on a family when a father turns to crime.",
+   "Write a short story about an elderly person who starts a garden.",
+   "Identify a solution to the problem of hunger in developing countries."
+  ],
+  [
+   "How does a neural network help the machine learning process?",
+   "Devise an idea for a project that involves using machine learning.",
+   "Develop a customer service strategy to improve customer experience."
+  ],
+  [
+   "What is the definition of a metric system?",
+   "Present an argument for why climate change needs to be urgently addressed.",
+   "If f(x) = x^4 + x^2 + 5x, evaluate f(5) - f(-5)."
+  ],
+  [
+   "Design a system for storing and retrieving large amounts of data.",
+   "Provide an example of a post to a classified website.",
+   "Recommend a solution to reduce pollution from vehicles"
+  ],
+  [
+   "Describe the character of Romeo from Romeo and Juliet.",
+   "Explain the trade-offs of a decision-tree algorithm",
+   "Find a list of words related to the concept of success."
+  ],
+  [
+   "How does the cardiovascular system maintain homeostasis in the body?",
+   "Tell me about a significant figure in Asian history.",
+   "Create a set of instructions for an aerobics exercise in order to remain in shape."
+  ],
+  [
+   "Convert 250 ml to liters.",
+   "Describe the concept of price elasticity of demand.",
+   "What is the basic definition of the word \"euphemism\"?"
+  ],
+  [
+   "Write an opening statement for a presentation",
+   "Describe the methods that e-commerce websites use to prevent fraud",
+   "Give a suggestion for a fun activity that can be done with friends."
+  ],
+  [
+   "Design a web page layout with the following 3 components: a logo, a search bar, and a photo gallery.",
+   "Compare and contrast ice cream and frozen yogurt.",
+   "Summarize what a graphite pencil is composed of."
+  ],
+  [
+   "Create a metaphor to describe an old person",
+   "Provide the meaning of the slang term \"YOLO\".",
+   "Provide a mapping of the existing taxonomic hierarchy for a bear."
+  ],
+  [
+   "Convince me to learn Python.",
+   "Explain why the 9th Amendment to the US Constitution is important.",
+   "Summarize complex carbohydrates in one sentence."
+  ],
+  [
+   "Predict what will happen in the stock market tomorrow.",
+   "Describe a time when you had to take a big risk in order to get a desired outcome.",
+   "How does friction help us walk?"
+  ],
+  [
+   "How can environment conservation be improved?",
+   "How are adjectives used in a sentence?",
+   "Outline a plan to add a new feature to a web application."
+  ],
+  [
+   "Write a script to delete all the users who have not been active for the past 3 months",
+   "Give an example of a short-term goal.",
+   "Create an algorithm for predicting house prices."
+  ],
+  [
+   "Generate a hypothesis for why communication skills are critical for success in the workplace.",
+   "Explain the differences between international and local businesses.",
+   "Compare the effect of different techniques for preventing data loss from cyber attacks."
+  ],
+  [
+   "Name two movies starring Tom Cruise",
+   "Identify the main character traits of a protagonist.",
+   "Generate a list of 5 animals native to Europe."
+  ],
+  [
+   "Describe the movie \"Jurassic Park\" in five sentences.",
+   "Make a list of 10 ways to make a difference in the world.",
+   "List 5 potential side effects of a medication."
+  ],
+  [
+   "Determine if the following statement is true or false: An accelerometer measures electric current.",
+   "Create a data structure for storing the scores of a high score list.",
+   "Who visited London this summer?"
+  ],
+  [
+   "Generate a piece of dialogue for two characters using the following words: \"frustrated\", \"unapologetic\", and \"toy\".",
+   "List all the widgets that a user can purchase from your store.",
+   "Plan a surprise birthday party for a friend"
+  ],
+  [
+   "List two plants from South America.",
+   "What did Marie Curie achieve?",
+   "Create an example scenario to illustrate the concept of a 'domino effect'."
+  ],
+  [
+   "Write a catchy slogan for a brand using the words \"dynamic\" and \"innovative\".",
+   "Name three types of conversations used by artificial intelligence systems",
+   "Generate an argument for why multitasking might improve productivity."
+  ],
+  [
+   "What are the biggest challenges faced by e-commerce companies today?",
+   "Describe the overall concept of cloud computing.",
+   "What is important to remember when setting goals?"
+  ],
+  [
+   "Identify one type of bacteria.",
+   "What is the furthest star from Earth?",
+   "What word best describes the definition of \"integrity\"?"
+  ],
+  [
+   "What is a Turing Machine?",
+   "Suggest five topics for an informative speech",
+   "Suggest a few affordable healthy meal ideas for working parents."
+  ],
+  [
+   "Explain why the 1964 Civil Rights Act is important.",
+   "Generate 5 keywords for a research paper about climate change.",
+   "How would you design an algorithm for summarizing text?"
+  ],
+  [
+   "Come up with a new way to mark your place in a book.",
+   "List three countries that have ratified the Paris Climate Agreement.",
+   "Name a factor that contributes to a country's GDP."
+  ],
+  [
+   "Compare and contrast onions and potatoes",
+   "Make a list of 5 trendy fruits for a smoothie.",
+   "Name a system of government."
+  ],
+  [
+   "What are the advantages of a decision tree?",
+   "What is the period of the sun's orbit around the Milky Way?",
+   "What are some examples of applications of natural language processing?"
+  ],
+  [
+   "Build an AI-driven chatbot to help users looking for a job find the right one.",
+   "Give an example of a meaningful compliment. Explain why it is meaningful.",
+   "Suggest a dish for breakfast that is easy to make."
+  ],
+  [
+   "Name two elements of a successful email marketing strategy.",
+   "Write a short story about a computer programmer who works on a project for the first time.",
+   "What is the policy of the US government regarding immigration reform?"
+  ],
+  [
+   "Design a product review system for a website.",
+   "Create a shopping list for a family of four, who are on a budget but would like to make a variety of healthy meals.",
+   "What is the largest mammal?"
+  ],
+  [
+   "What is the main difference between random forests and decision trees?",
+   "Select the most suitable option for this sentence: \"The cake _____ delicious\".",
+   "Given some binary classification data, identify a suitable machine learning model that can be applied to this task"
+  ],
+  [
+   "Summarize the book 'The Red Badge of Courage'.",
+   "Create a rule for proper hand-washing technique.",
+   "Name 4 key ingredients needed to make banana bread."
+  ],
+  [
+   "Give the 5 senses description of an airplane.",
+   "Generate a list of possible future features for the GPT model.",
+   "On average, how often do peacocks shed and re-grow their tails?"
+  ],
+  [
+   "Describe the usage of the keyword 'import' in Python.",
+   "Write one sentence that describes the character Nick Carraway in The Great Gatsby",
+   "Describe the electric car conversion process."
+  ],
+  [
+   "Rewrite the following sentence so that it has a different meaning: Dracula is a vampire.",
+   "Write a speech about loyalty.",
+   "Create a database to store the student records of XYZ school."
+  ],
+  [
+   "Imagine a robot. List three features it has.",
+   "Generate a scenario of a special event.",
+   "Develop a program to monitor online fraud"
+  ],
+  [
+   "Describe the sequence of actions to make scrambled eggs.",
+   "Present an argument in favor of using public transportation.",
+   "List five benefits of the internet."
+  ],
+  [
+   "Make up a new recipe including at least two of the following ingredients: quinoa, shrimp, avocado, and garlic.",
+   "Give an example of a current event from the last month.",
+   "Come up with a blog post title that is related to online learning."
+  ],
+  [
+   "Write a persuasive essay arguing for the importance of protecting endangered species.",
+   "Describe a 50th birthday party.",
+   "Name two benefits of using a service like Dropbox."
+  ],
+  [
+   "Why are data models important?",
+   "Name five countries where Spanish is the official language.",
+   "What are two possible effects of noise pollution?"
+  ],
+  [
+   "List 5 adjectives to describe the smell of freshly cut grass.",
+   "How can schools best prepare students for the workforce?",
+   "Design a logo in the shape of a heart."
+  ],
+  [
+   "Can you come up with a pun related to the word \"tingle\"?",
+   "Generate a list of 10 ideas of what to do with a daily free hour.",
+   "Brainstorm 5 ways to reduce stress."
+  ],
+  [
+   "Identify a benefit of using a calendar to track activities",
+   "Name a famous movie from the 1950s.",
+   "Generate an argument for or against the use of robots in the workplace"
+  ],
+  [
+   "Explain how the Industrial Revolution changed the world.",
+   "Name three components of the Earth's atmosphere.",
+   "Provide two steps to prevent cyber bullying."
+  ],
+  [
+   "Generate a list of strategies on how to cope with stress.",
+   "Generate a sentence using the words \"grass,\" \"caterpillar,\" and \"rainbow.\"",
+   "Convert this decimal number 523.11 to binary"
+  ],
+  [
+   "Write a short story with an unexpected twist.",
+   "Write a Java program to print all permutations of an array.",
+   "Write down 3 similarities between a mouse and a mousepad."
+  ],
+  [
+   "Convert 20 minutes into seconds.",
+   "Describe the feeling Marge is experiencing when she sees her daughter's first smile.",
+   "Create an original dialogue with two people introducing each other."
+  ],
+  [
+   "Describe how to make the classic Italian dish, Spaghetti Carbonara.",
+   "Analyze the argument that global warming is a hoax",
+   "Provide two examples for unsupervised learning problems."
+  ],
+  [
+   "Provide 10 key terms related to neural networks.",
+   "How did the European Union (EU) respond to the Brexit referendum of 2016?",
+   "Generate an example of an ethical system."
+  ],
+  [
+   "Create a list of questions a person can ask to determine if something is a hoax.",
+   "Create a new time management system for working professionals.",
+   "Create a limerick poem with the topic of nature."
+  ],
+  [
+   "Create a list of the five basic needs of humans",
+   "Which Nobel Prize was awarded to Nelson Mandela?",
+   "Write a description for a restaurant that serves Italian food."
+  ],
+  [
+   "In the context of a modern office environment, state a problem that can be solved using technology.",
+   "Find the volume of a cube with edge length of 2 meters.",
+   "Explain what happens when a computer is turned on."
+  ],
+  [
+   "Divide 15 by 3 and round the result to the nearest fifth decimal place.",
+   "Convert this sentence into the past continuous tense: We are playing soccer",
+   "Predict the lifetime earnings of a software engineering graduate from Stanford university."
+  ],
+  [
+   "Describe how the internet of things could help people manage their energy consumption better.",
+   "Construct a paragraph from the given words: \"design,\" \"creative,\" \"red,\" \"appearance\".",
+   "Describe the context of a scene in which two people are having a heated argument."
+  ],
+  [
+   "Create a dictionary of 5 items, with keys being numbers and values being strings.",
+   "Determine which season is the longest",
+   "Argue in favor of an all-inclusive policy on a university campus."
+  ],
+  [
+   "Generate a sentence with the words: yellow, spoon, crowd",
+   "What's the most difficult medical condition to diagnose?",
+   "Generate a list of five positive consequences associated with the rise of artificial intelligence."
+  ],
+  [
+   "Explain what an e-commerce platform is.",
+   "Describe a type of tool that can help with digital transformation.",
+   "Edit the following sentence: She slip on the ice and fell."
+  ],
+  [
+   "Name some features of a mobile app.",
+   "Generate a new story about a planet that is home to two species.",
+   "Imagine you have to tell someone about the job description of a data analyst and explain why it is a desirable career, what would you say?"
+  ],
+  [
+   "Explain why it is important to understand the differences between terrorism and guerrilla warfare.",
+   "Describe an example of a human making an ethical decision.",
+   "Research and provide four examples of oxymorons."
+  ],
+  [
+   "Read the following and come up with a list of adjectives related to sports.",
+   "Invent a new character and explain its role in a story.",
+   "Write a creative bio of yourself."
+  ],
+  [
+   "Come up with 10 math terms and their respective meanings",
+   "Find a solution to passing a large data set between two computers.",
+   "Create a shopping list for a summer barbecue"
+  ],
+  [
+   "If x% of four-digit numbers have a repeated digit (the repeated digits do not need to be adjacent), then what is x? Express your answer as a decimal to the nearest tenth.",
+   "Explain why climate change is a pressing environmental and human concern.",
+   "Tell me an interesting fact about the history of India."
+  ],
+  [
+   "Outline the steps to send a package.",
+   "Create a C++ function that orders an array",
+   "Generate a list of reasons why someone might procrastinate."
+  ],
+  [
+   "Brainstorm three potential use cases in healthcare for natural language processing.",
+   "Design an experiment to measure the effectiveness of an advertisement.",
+   "How do wind turbines work?"
+  ],
+  [
+   "Choose one example to explain the concept of \"diversification\"",
+   "Compare the features of three types of marketing automation tools.",
+   "Design a web page layout suitable for an online library."
+  ],
+  [
+   "Create a research topic related to increasing customer loyalty.",
+   "Provide a multiple-choice question on a topic related to the animal kingdom, and explain why the correct answer is right.",
+   "Compose a poem with at least four lines of rhyming words."
+  ],
+  [
+   "Describe the different types of physics experiments.",
+   "Generate a haiku poem.",
+   "Come up with some ideas for an eco-friendly product."
+  ],
+  [
+   "Explain why the result of 6 - 3 = 3 is accurate.",
+   "Build an AI system to provide customer support.",
+   "Suggest a unique Thanksgiving dish."
+  ],
+  [
+   "Determine whether the following statement is true or false: All rocks are made up of minerals.",
+   "Describe the basic features of a computer operating system.",
+   "Describe a zombie apocalypse in 2 sentences."
+  ],
+  [
+   "Assume you are the manager of a small team at work. Write an email to your team regarding an upcoming remote team-building activity, provide details on the event, date, time, and what to expect.",
+   "Name three challenges that older adults face in the workforce.",
+   "Draft a witty slogan for a snack bar."
+  ],
+  [
+   "Provide a solution to generate numbers from 0 to 9",
+   "Generate an original word that uses the structure \"____-walk\".",
+   "Write a function to calculate the discounted price of a product given its original price and the discount percentage"
+  ],
+  [
+   "Find the number of 2-letter words in the English language.",
+   "Generate a sentence in the present perfect tense.",
+   "Explain what trigonometric functions are."
+  ],
+  [
+   "Draft a code of conduct for online learning.",
+   "Give me a recipe for a delicious peach cobbler.",
+   "Create a list of 5 items to take to the beach."
+  ],
+  [
+   "Describe how fire spreads in a forest.",
+   "Generate a list of areas related to computer science that a student can specialise in.",
+   "Explain why it is important to have privacy in the context of AI."
+  ],
+  [
+   "Summarize the effects of deforestation",
+   "Generate a poem about nature, include a minimum of 4 lines.",
+   "Generate an algorithm that evaluates the sentiment of a text."
+  ],
+  [
+   "Describe the role of the media in democracy.",
+   "Mention five characteristics that make up a successful software development project.",
+   "What is one vital feature of GPT models?"
+  ],
+  [
+   "Simplify the following equation: 3x+4y=4x-7y",
+   "Provide a comparison between the characteristics of the Italian and French cuisines.",
+   "What are some things to consider when choosing a pet?"
+  ],
+  [
+   "Describe the presidency of George Washington",
+   "Create a hypothesis about the relationship between the number of hours a student spends studying and their GPA.",
+   "Brainstorm a list of 5 ideas for a fun activity for groups"
+  ],
+  [
+   "Design some clothes that can be worn at a formal party",
+   "Construct a PowerPoint slide that summarizes the steps involved in the process of photosynthesis.",
+   "Write a short story with the title \"The Throne\"."
+  ],
+  [
+   "Compose a 5-sentence-long story about a girl who received a traditional gift.",
+   "Rewrite the sentence so it implies the opposite meaning: \"My boss was very pleased about my work.\"",
+   "Describe the difference between an imperative sentence and a declarative sentence."
+  ],
+  [
+   "Name 5 birds commonly found in North America.",
+   "Create a website interface to help people find jobs.",
+   "Compose a short poem about a talking tree."
+  ],
+  [
+   "Translate the following sentence from French to English: \"Je veux lire un livre.\"",
+   "Explain how hydrogen fuel cells work in 2-3 sentences.",
+   "Name the three fundamental particles of an atom."
+  ],
+  [
+   "Develop an algorithm to search for a particular item in a list.",
+   "Explain the concept of cash flow.",
+   "What is the name of Japanese prime minister?"
+  ],
+  [
+   "Name a popular book in the fantasy genre",
+   "Write a short motivational message for students preparing for an exam",
+   "Suggest three topics related to database science."
+  ],
+  [
+   "Edit this sentence: \"You've done such a great job.\"",
+   "Suggest five tips for dressing well for a formal event.",
+   "Describe the taste of Italian food."
+  ],
+  [
+   "What kind of activity can you suggest to do with family on a Sunday afternoon?",
+   "Validate the following statement: 8 is an even number.",
+   "What steps can I take to prevent food waste?"
+  ],
+  [
+   "List four differences between ducks and pigeons",
+   "Describe a situation when algebra can be used to solve a problem.",
+   "Describe how data security can be maintained."
+  ],
+  [
+   "List the ingredients and steps to make lemon bars",
+   "What type of event would need a master of ceremonies?",
+   "Describe the key features of the Renaissance period."
+  ],
+  [
+   "List out three benefits of using machine learning for data science",
+   "Describe how organic farming differs from traditional methods.",
+   "Name one advantage of artificial intelligence."
+  ],
+  [
+   "Provide an example of issue advocacy.",
+   "How did the Industrial Revolution change society?",
+   "Generate two real-world examples of how AI technologies can be used in everyday life."
+  ],
+  [
+   "Write a fictional story involving a character who overcomes a difficult obstacle.",
+   "Summarize the history of the World Wide Web.",
+   "Describe the characteristics of an ideal customer for the online store."
+  ],
+  [
+   "The average of 10 numbers is 85. If the numbers 70 and 76 are removed from the set of numbers, what is the average of the remaining numbers?",
+   "Come up with an innovative product idea.",
+   "Create a metaphor that compares the speed of light to something else."
+  ],
+  [
+   "Name three animals that lay eggs.",
+   "Compose a three line poem using the phrase “the night sky.”",
+   "Generate a list of musical instruments."
+  ],
+  [
+   "Create a six-word rhyming sentence",
+   "What is the term for the shape formed by a circle and two intersecting lines?",
+   "Identify a technology related to artificial intelligence."
+  ],
+  [
+   "Explain why the human body needs water.",
+   "Write a love letter to your partner.",
+   "Explain why it is important to reduce your carbon footprint."
+  ],
+  [
+   "Create a scenario for a story set in Italian Renaissance.",
+   "What year was James Madison born in?",
+   "Provide one example of an effective communication tactic."
+  ],
+  [
+   "Provide a two sentence description of a character from the European fairy tales.",
+   "Explain how Coronavirus affects people's respiratory system.",
+   "Explain how turtles help maintain the balance in an ecosystem."
+  ],
+  [
+   "Evaluate the following claim: \"The ocean is a renewable resource\"",
+   "Provide a context to this sentence: \"He suggested the theory\"",
+   "I am having a hard time focusing on my work today. What can I do to help?"
+  ],
+  [
+   "Generate a list of 10 strategies for dealing with stress.",
+   "Generate a unique 5-digit alphanumeric string.",
+   "Generate a sentence that poses a rhetorical question"
+  ],
+  [
+   "Is it ethical to splice genes of animals?",
+   "The operation ⊙ is defined as a ⊙ b = a + 3a/2b. What is the value of 8 ⊙ 6?",
+   "Generate 5 questions to ask a chef."
+  ],
+  [
+   "Suggest a new hobby for me to try.",
+   "Create a haiku poem about nature",
+   "Write a news report about the latest technological advancements."
+  ],
+  [
+   "Name 3 common client-side scripting languages.",
+   "Explain the steps in registering a domain name.",
+   "List two advantages of using e-commerce for businesses."
+  ],
+  [
+   "Explain the concept of Newton's laws of motion.",
+   "Provide an example of a positive and a negative impact of technology on society.",
+   "Rewrite the following sentence to make it sound more polite: \"Can you do this task right away?\""
+  ],
+  [
+   "List five steps to make a smoothie.",
+   "Make a list of travel destinations you would like to visit.",
+   "Compare the differences between a laptop and a desktop computer."
+  ],
+  [
+   "List five famous paleontologists.",
+   "Suggest a solution for dealing with a computer virus.",
+   "Identify a sustainable energy option for a small town."
+  ],
+  [
+   "Suggest three ideas for an interesting mobile game.",
+   "Suggest 3 ways to reduce water usage in the home.",
+   "Imagine an alien visiting planet Earth for the first time. Describe what the alien might think of the planet."
+  ],
+  [
+   "Name three countries that speak French.",
+   "Write a short thriller story.",
+   "What are some of the benefits of using a relational database model?"
+  ],
+  [
+   "Make a list of 5 goals to accomplish in the next 10 months",
+   "Can the following statement be considered a valid syllogism? All chickens are mammals, birds are not mammals, therefore all birds are chickens",
+   "Describe how to play the game \"Go Fish\""
+  ],
+  [
+   "Explain why scientists' predictions of the future often go wrong.",
+   "Explain how social media affects our daily lives.",
+   "What type of plants should I put in a shady garden?"
+  ],
+  [
+   "Create a haiku with subject of nature.",
+   "Collect the names of the 10 most successful entrepreneurs",
+   "List the even numbers between 80 and 88."
+  ],
+  [
+   "Generate a sci-fi setting.",
+   "Generate a memorable quote from Albert Einstein.",
+   "Make a list of five challenges for implementing a new training system in a large organization."
+  ],
+  [
+   "Compare and contrast Apple and Samsung products.",
+   "Give an example of a situation when being brave was necessary.",
+   "Write a product description for an item of your choice."
+  ],
+  [
+   "Generate a 5-word sentence using the following words: \"they\",\"happy\",\"had\",\"were\",\"when\".",
+   "Evaluate the performance of a conversational AI assistant.",
+   "Generate a ten word sentence with the word \"raspberry\"."
+  ],
+  [
+   "Describe how Chinese culture is different from American culture.",
+   "Describe the origin of the Christmas tree.",
+   "Write a paragraph about robots in India."
+  ],
+  [
+   "Tell me about an advantage of using AI in business.",
+   "List three laptop accessories that a college student might need.",
+   "How can a computer detect fake news?"
+  ],
+  [
+   "Determine whether the following statement is true or false: \"Light travels faster than sound.\"",
+   "Come up with three questions for an AI-based virtual assistant with a health-related focus.",
+   "Write a story about a spaceship crashing on the moon."
+  ],
+  [
+   "Generate 1-2 sentences of dialogue for 2 people discussing their plans for the weekend.",
+   "What is the speed of light?",
+   "The sum of two numbers is 45. Their difference is 3. What is the lesser of the two numbers?"
+  ],
+  [
+   "Create an sentence that follows the given structure: Noun + verb + adverb + adverb + verb.",
+   "Explain one of the ethical considerations for machine learning models.",
+   "Identify the type of sentence: He ran across the street."
+  ],
+  [
+   "Generate a suggestion for the title of a new song",
+   "What are the social implications of having a surveillance society?",
+   "Provide key differences between Visual Studio Code and Atom."
+  ],
+  [
+   "Describe the benefits and challenges of using deep learning.",
+   "Describe the US national flag.",
+   "Make a list of five everyday items that can be used as lunch items"
+  ],
+  [
+   "Rewrite this sentence: \"We must respect one another's viewpoints.\"",
+   "What is the past tense of \"run\"?",
+   "Draft a letter expressing appreciation to someone who helped you in a difficult situation."
+  ],
+  [
+   "How do dividend stocks work?",
+   "Generate an anecdote about someone having an unusual experience at a bank.",
+   "Design a program to control the use of drones"
+  ],
+  [
+   "Describe two strategies for preventing data loss.",
+   "Design a t-shirt with a funny slogan.",
+   "Explain why labor unions have become less popular in the past few decades."
+  ],
+  [
+   "Classify this sentence as either a simile or a metaphor: \"The wind howled like a wounded animal.\"",
+   "Who is the author of the novel \"White Fang\"?",
+   "What ways could we conserve energy?"
+  ],
+  [
+   "What are three potential problems for running a Linux system in a Virtual Machine?",
+   "Explain the differences between blockchain and an ordinary database.",
+   "Reword this sentence: Children should not play with matches."
+  ],
+  [
+   "Predict the 2021 wildfire season in California.",
+   "Generate a html code in order to create a simple form",
+   "What kind of text should you use in an email to reach out to a potential employer?"
+  ],
+  [
+   "Generate a movie title that has 10-15 words.",
+   "Design a game using natural objects on a beach.",
+   "How far is Paris from London"
+  ],
+  [
+   "Generate an email subject line for announcing a new product launch.",
+   "Name a common myth about sleep",
+   "Generate the code to print a list of integers from 1 to 10"
+  ],
+  [
+   "Generate a conversation in a natural language like a journalist interviewing an expert on the topic of artificial intelligence.",
+   "Compose a user manual for a 10GB laptop",
+   "Convert this number from base 8 to base 10: 1035"
+  ],
+  [
+   "Create an online safety guide for children.",
+   "In four sentences or less, explain what a proof is in mathematics.",
+   "List three reasons why the internet is important for modern society."
+  ],
+  [
+   "Write a short (max 50 words) description of a painting.",
+   "Name three fruits that are rich in Vitamin C.",
+   "Generate a creative name for a lifestyle blog targeting young professionals."
+  ],
+  [
+   "List two methods to ensure privacy is maintained while using the internet.",
+   "Create a how-to guide for setting up a home Wi-fi network.",
+   "Create an essay outline on the topic \"The benefits of recycling\"."
+  ],
+  [
+   "Create two architecture designs for a modern home.",
+   "Given a collection of intervals, merge any overlapping intervals. For example, if the input is [[1,3],[2,6],[8,10],[15,18]], the output should be [[1,6],[8,10],[15,18]].",
+   "Give five examples of computer networks."
+  ],
+  [
+   "If f(x) and g(x) are polynomials such that f(x) + g(x) = -2 + x, then what is g(x) if f(x) = x^3 - 2x - 2?",
+   "How can businesses use AI technology to optimize customer service?",
+   "Identify the fear of heights."
+  ],
+  [
+   "Generate a sentence which expresses gratitude.",
+   "Write a python function to solve postfix-notation expressions.",
+   "Design a class that represents a clothing brand."
+  ],
+  [
+   "Brainstorm 3 possible solutions for reducing traffic in cities",
+   "Identify the following type of triangle: angle A = 60°, angle B = 60°, angle C = 60°",
+   "Generate a persuasive argument that college should be made free in the US."
+  ],
+  [
+   "Create an example of valid html syntax",
+   "Compile a list of potential actions for a virtual assistant.",
+   "Write a Python code to print the phrase “Hello World”"
+  ],
+  [
+   "Generate a list of healthy snacks that are mid-afternoon friendly and require no refrigeration.",
+   "Who are the top five CEOs of AI startups?",
+   "Explain what a shipping container is"
+  ],
+  [
+   "Arrange a budget-friendly holiday for one person for a week.",
+   "Forecast the future of the healthcare industry",
+   "Describe the impact of ocean acidification on coral reefs."
+  ],
+  [
+   "List two luxuries you can buy with $1000",
+   "Describe how a photograph can be edited to show a warm atmosphere.",
+   "Generate a unique random number between 0 and 1."
+  ],
+  [
+   "Suggest a preventive measure to avert the spread of Covid-19?",
+   "Write a list of actionable items that a sales team can use to increase their sales.",
+   "Write five open-ended questions about [Data Science]."
+  ],
+  [
+   "Calculate the area of a room with a ceiling height of 8 feet and dimensions of 14 by 11 feet.",
+   "Suggest how to use more eco-friendly materials in industrial manufacturing.",
+   "Explain the difference between gradient descent and a genetic algorithms."
+  ],
+  [
+   "Create a short poem that conveys the concept of hope",
+   "Create a non-literal analogy for the process of creating a business.",
+   "What is the role of a template engine in software engineering?"
+  ],
+  [
+   "Edit the following sentence: \"The sun is late today.\"",
+   "How long does it normally take a person to read 50 pages?",
+   "Tell a story about a journey somebody is taking."
+  ],
+  [
+   "Create a function to calculate the circumference of a circle using Math.PI",
+   "Find the adjective with the highest similarity to the word 'health'.",
+   "Who qualifies for this job?"
+  ],
+  [
+   "Generate an example for the concept of hyperparameter tuning.",
+   "What is the best way to protect yourself from cybercrime?",
+   "Name five famous Spanish restaurants in Madrid."
+  ],
+  [
+   "Name 5 human body organs",
+   "Create an algorithm for finding the sum of the natural numbers from 1 to n",
+   "In this task, you need to come up with a plan to make a sandwich."
+  ],
+  [
+   "What is the ideal temperature for a refrigerator?",
+   "Make predictions about the future of artificial intelligence.",
+   "Construct a plan for the next two weeks using the SMART method."
+  ],
+  [
+   "Name three countries in Europe.",
+   "Generate a strategy to reduce waste production by a company.",
+   "Create a step-by-step guide for installing a printer"
+  ],
+  [
+   "Output the result of 18 divided by 7",
+   "Generate instructions for walking a dog.",
+   "Write a newspaper headline for an article about the effects of climate change."
+  ],
+  [
+   "Write two original limericks.",
+   "Write a story that begins with the sentence: \"As he looked out into the horizon, he saw...\"",
+   "Given a table of customer orders with columns CustomerID, OrderID, OrderDate, and OrderAmount, write a SQL query to find the top 5 customers who have made the largest orders."
+  ],
+  [
+   "Complete the following sentence: \"In an ideal world, scientists would be able to _______\".",
+   "Make a list of the symptoms of the common cold.",
+   "Produce a list of common words in the English language."
+  ],
+  [
+   "Generate a poem of 8 lines of 4 words each.",
+   "Make a list of at least 5 norms of proper dining etiquette.",
+   "Name two classic films from the 1950s?"
+  ],
+  [
+   "Write a blog post introducing yourself to a professional audience.",
+   "Complete the following sentence: \"Software engineering is important in the technology industry because...\"",
+   "Compose a poem that conveys the joy of outdoor activities."
+  ],
+  [
+   "Come up with five word combinations that describe the color blue",
+   "Describe one way to make sure your passwords remain secure.",
+   "Create two different webpages about motorcycles."
+  ],
+  [
+   "Summarize \"The Hunger Games\"",
+   "Tell me the result of this equation 14 + 35",
+   "Identify the location of the Louvre Museum."
+  ],
+  [
+   "Describe a process for troubleshooting a computer issue.",
+   "Compare and contrast machine learning vs deep learning.",
+   "Create a multiplication table for 6."
+  ],
+  [
+   "Describe what behavior you think an AI assistant should have when talking to humans?",
+   "Re-arrange this sentence: \"Happy are those who dream \"",
+   "Identify the passive voice in this sentence: The cake was eaten."
+  ],
+  [
+   "Describe the residential patterns in the city.",
+   "Write a short story about a person living in a world where the laws of physics no longer apply.",
+   "List five positive values for success."
+  ],
+  [
+   "Generate a persuasive argument in favor of legalizing marijuana.",
+   "Form an antonym for \"abundant\".",
+   "Tell me the difference between between a high-waisted and low-waisted jeans."
+  ],
+  [
+   "Explain how a production company can encourage customer loyalty.",
+   "Come up with a strategy for improving safety in the workplace.",
+   "Is a web server and a website the same thing?"
+  ],
+  [
+   "Create a headline about the recent developments in autonomous car technology.",
+   "Tell me something a lawyer should do.",
+   "Name three software tools for data visualization."
+  ],
+  [
+   "Generate a 10 word list of descriptive words for loneliness.",
+   "Write a regex that matches whole Java functions.",
+   "Compose creative message for 1-2 year-olds who just graduated preschool."
+  ],
+  [
+   "Generate a catchy slogan for a new restaurant.",
+   "Construct a thesis statement for an essay about a rise in cybercrimes.",
+   "What steps can someone take to become an effective leader?"
+  ],
+  [
+   "Find the object of the sentence: \"She gave me a hug\".",
+   "Rewrite the following sentence in a polite form: \"I need your help.\"",
+   "Create a database query to list the names of all employees in a company."
+  ],
+  [
+   "What will be the weather tomorrow in London?",
+   "Deduct the sales tax from the following subtotal: $400.",
+   "Write an informative paragraph about the benefits of yoga"
+  ],
+  [
+   "Compose a song chorus",
+   "Write a description of the biggest galaxy in the universe.",
+   "Write a classified advertisement in the form of a single sentence."
+  ],
+  [
+   "Find the work of art created in the 15th century.",
+   "Using a metaphor, describe the current economic climate in the US.",
+   "Give me a list of songs that are popular right now."
+  ],
+  [
+   "Write a tweet to begin a conversation.",
+   "Create a musical score with 4 beats",
+   "Write a passage about a visit to a local park in your city."
+  ],
+  [
+   "Research the topic of \"Artificial Intelligence in Healthcare\" and summarize the key points.",
+   "Explain why buying local products is beneficial.",
+   "Outline the advantages and disadvantages of using cryptocurrencies."
+  ],
+  [
+   "Make a list of advantages to living in a small town.",
+   "Is it respectful to wear a short skirt to a funeral?",
+   "Categorize this sentence as either descriptive or analytical: \"80% of survey respondents said they use public transport”"
+  ],
+  [
+   "Come up with a marketing campaign for an online shopping website.",
+   "Name an animal that is native to India.",
+   "Explain the concept of empathy to me."
+  ],
+  [
+   "Explain why GPT-3 is more useful than other language models.",
+   "Write a script for a couple's argument.",
+   "Generate a fiction story about robots."
+  ],
+  [
+   "Offer a suggestion as to how to reduce plastic waste.",
+   "Sort the following numbers from smallest to greatest: 8, 4, 5, 2",
+   "Write a short paragraph that uses hyperbole."
+  ],
+  [
+   "List five methods for analyzing data",
+   "Describe the concept of operational control",
+   "Why do people hoard information?"
+  ],
+  [
+   "Describe a scenario in which blockchain technology could be successfully applied.",
+   "Summarise the main points of Marie Curie's contribution to science.",
+   "Describe a recent technological advancement that you think is particularly exciting."
+  ],
+  [
+   "Generate the full name of a famous actor born in the 1980s.",
+   "Tell me about the tallest mountain in Africa.",
+   "What is the name of the cryptocurrency with the highest market capitalization?"
+  ],
+  [
+   "Recommend 3 mobile apps for fitness and exercise",
+   "What advice would you give to someone considering a career in Artificial Intelligence?",
+   "Generate a list of new features that could be added to a task management app."
+  ],
+  [
+   "Generate instructions to clean a messy bedroom",
+   "What do you need to consider when creating a good password?",
+   "Classify the following shapes: Triangle, Circle"
+  ],
+  [
+   "Convert the following sentence from camelCase to snake_case: \"collectDataForNewProject\"",
+   "What is the Swiss national anthem?",
+   "Describe a city that you would like to visit."
+  ],
+  [
+   "What is reverse engineering?",
+   "Find out the most popular sport in Canada.",
+   "Compose a story about a giraffe using ten words."
+  ],
+  [
+   "Explain what free will is.",
+   "What is User Acceptance Testing?",
+   "Generate an app idea that uses AI."
+  ],
+  [
+   "Come up with a general definition of Artificial Intelligence (AI).",
+   "Propose a solution to a global problem.",
+   "What methods can be used to prevent data leakage?"
+  ],
+  [
+   "Create a poll that can be used to measure customer satisfaction.",
+   "Create a checklist to help people decrease their food waste.",
+   "Analyze the following quote: \"The only way to do great work is to love what you do\"."
+  ],
+  [
+   "Are spiders considered insects?",
+   "Outline the steps necessary to enroll in college.",
+   "Generate a web page about the history of slavery in America"
+  ],
+  [
+   "Tell me why people prefer to use neural networks to solve problems?",
+   "Describe the colors in a rainbow",
+   "Imagine you are a manager interviewing applicants for a job opening and write a question you would ask the applicant during the interview."
+  ],
+  [
+   "Describe the task of natural language generation (NLG).",
+   "Describe how to maintain motor oil in a car.",
+   "Suggest three adjectives to describe spring."
+  ],
+  [
+   "Generate an HTML code for a 3Cols table that also has a header. Output the code directly.",
+   "Generate a list of four questions related to marketing strategy.",
+   "Describe the character of the protagonist in the movie 'Pursuit of Happiness'."
+  ],
+  [
+   "List four reasons why it would be beneficial to take a gap year",
+   "Generate a sentence using the following transition words: once, but, and",
+   "Analyze the song \"Memories\" by Maroon 5."
+  ],
+  [
+   "Generate a list of two security risks of cloud computing.",
+   "Generate an original fairy tale.",
+   "Analyze the differences between a cash and an accrual accounting system."
+  ],
+  [
+   "Write a mathematical expression for this statement: \"the product of six and the sum of three and four\".",
+   "Create a slogan for a fast food restaurant.",
+   "What is the eligibility criteria for the marathon?"
+  ],
+  [
+   "To what type of sentence does the word \"once\" belong?",
+   "Identify three benefits of eating healthy.",
+   "What is the Maximum Depth of Search?"
+  ],
+  [
+   "Combine two colors to create a new color and describe it.",
+   "Create playlists of 5 songs that match these two moods: calming and romantic.",
+   "Who is the target customer of Adidas?"
+  ],
+  [
+   "Write one comforting sentence for a person who has just failed an exam.",
+   "Name a feature of a hammer",
+   "List two safety tips for crossing the street"
+  ],
+  [
+   "Suggest a creative way to use the phrase “Caught red-handed.”",
+   "Generate a 5-line poem that represents sadness.",
+   "Write a description of the movie Inception."
+  ],
+  [
+   "Generate an opening statement for a speech about the effects of climate change.",
+   "Paraphrase this sentence: \"The teachers always finished grading the tests before the students left the classroom.\"",
+   "Classify the following statement as true or false: The internet was invented in the year 1958."
+  ],
+  [
+   "What are the effects of too much caffeine on one's health?",
+   "Change this sentence to the future tense: \"The baby is sleeping\".",
+   "Come up with a creative think to recycle an old shoe"
+  ],
+  [
+   "Make a list of books written by William Shakespeare.",
+   "Suggest a thoughtful gift for someone leaving a job",
+   "Generate a new article based on the topic : \"Benefits of Soccer.\""
+  ],
+  [
+   "Ask the Assistant a question about the history of the Internet.",
+   "Describe what it would be like to walk through an enchanted forest",
+   "Given the following input, name five different kinds of musical instruments."
+  ],
+  [
+   "Compare and contrast a person’s moral and ethical beliefs.",
+   "Construct a persuasive argument for the importance of biodiversity.",
+   "What are the differences between data explorative and prescriptive analytics?"
+  ],
+  [
+   "What are some creative ways to use a smartphone?",
+   "Compare the features of a car and a bike.",
+   "Generate a sequence of HTML code to create a landing page."
+  ],
+  [
+   "How can we provide better healthcare in India?",
+   "Construct a haiku about summer",
+   "Put the following words in alphabetical order: Elephant, Clock, Dog"
+  ],
+  [
+   "Find the root cause of the error \"TypeError: cannot concatenate 'str' and 'int' objects\".",
+   "Generate a creative idea for a new social media platform.",
+   "Rate the effectiveness of the GPT model on a scale from 1 to 5 (5being most effective)"
+  ],
+  [
+   "Generate a creative title for a movie about a cat who saves the world from an alien invasion.",
+   "Generate a simile comparing a sunset to fiction.",
+   "Name a renowned author of the 19th century."
+  ],
+  [
+   "Explain the concept of corporate social responsibility",
+   "Help this user understand what is the importance of backlinks.",
+   "Identify three environmental concerns resulting from global warming."
+  ],
+  [
+   "Tell me what an algorithm is.",
+   "Generate an example sentence using the word \"antidote\"",
+   "Describe in a few words what makes a good leader."
+  ],
+  [
+   "Create a new pitch for a tech product for college students",
+   "Generate a simile related to a flower.",
+   "Write a story involving a car accident"
+  ],
+  [
+   "Tell me one way technology has improved healthcare",
+   "Construct a sentence using the following words: thunder, sky, and spread",
+   "Explain how to debug a C program"
+  ],
+  [
+   "Summarize the themes of the novel Lord of the Flies",
+   "Determine the probability of rolling a 4 on a six-sided die.",
+   "Describe a person who is responsible and organized."
+  ],
+  [
+   "Write a one-paragraph explanation of the law of supply and demand.",
+   "Summarize the poem \"Beat! Beat! Drums!\"",
+   "Generate 5 tips that can help improve one's focus."
+  ],
+  [
+   "Compile a list of 5 common misconceptions about the health effects of smoking.",
+   "Rearrange the following words to form a meaningful sentence: \"to orange the eat like I\".",
+   "Create a replacement for the following sentences using a different structure: \"I'm taking a break from work.\""
+  ],
+  [
+   "Generate a name for a new dress brand based on the following words: elegance, luxury, quality.",
+   "How can we improve the performance of a linear regression model?",
+   "Classify the following sentence as either positive, negative, or neutral: \"I was quite surprised by the outcome.\""
+  ],
+  [
+   "Convert 2lbs to kilograms.",
+   "What problems could arise if a software development team does not have a tester?",
+   "Write three sentences in the past tense that include the word \"expired\"."
+  ],
+  [
+   "Write a C# program that prints out the lyrics of the ABC song.",
+   "Identify an SEO technique and explain how it can be used.",
+   "Generate a few words for a crossword puzzle on the topic of computer science."
+  ],
+  [
+   "Write an article on the implications of autonomous robots on society.",
+   "Design a sample survey for customers about the quality of a company's customer service.",
+   "Explain how neural networks are used in AI."
+  ],
+  [
+   "Identify and classify the given figure.",
+   "Generate a list of 5 common pet names",
+   "How is artificial intelligence being used to fight against climate change?"
+  ],
+  [
+   "Explain the concept of entropy in thermodynamics.",
+   "Find a poem suitable as a wedding gift",
+   "Write a biography of Albert Einstein."
+  ],
+  [
+   "Arrange the following words to make a meaningful sentence: selling do investors to advice trust.",
+   "Come up with a slogan for a company that sells organic food products.",
+   "Describe what would happen if the moon were two times bigger."
+  ],
+  [
+   "Make a robot hand using items from around the house.",
+   "Suggest four ingredients for a smoothie.",
+   "Hypothesize what the world will be like fifty years from now."
+  ],
+  [
+   "Describe what you might find on the planet Mars.",
+   "Classify the following sentence: \"My car has been giving me trouble lately.\"",
+   "Rewrite this sentence to avoid repetition:  She laughed and laughed and laughed."
+  ],
+  [
+   "Calculate the area of a triangle with vertices at (2, 4), (1, 0), and (4, 5).",
+   "Can you explain the scientific method?",
+   "Describe a meaningful memory you have from your childhood"
+  ],
+  [
+   "What is a Geographic Information System?",
+   "Name three advantages of using Python for web development.",
+   "Create an example of a get-well-soon card."
+  ],
+  [
+   "Name three popular cloud computing services.",
+   "Compare the differences between a wooden and plastic baseball bat.",
+   "Identify the part of speech of each word in the sentence: \"The robot painted the house.\""
+  ],
+  [
+   "Describe the difference between an LLC and a limited partnership",
+   "Explain the concept of gradient descent.",
+   "Describe the fundamental principle of relativity"
+  ],
+  [
+   "How can you protect a computer from malware?",
+   "In the geometric sequence with a first term of 6 and a second term of -6, what is the 205^th term?",
+   "Generate a book review for the book \"The Alchemist\" by Paulo Coelho."
+  ],
+  [
+   "Write an apology letter for an apology for a mistake at work.",
+   "Create a short detective riddle and provide an appropriate title.",
+   "Generate a list of three plants that can be grown in a pot in full sun."
+  ],
+  [
+   "Describe the structure and function of mitochondria.",
+   "Create an algorithm to find the greatest common divisor for two positive integers.",
+   "Generate 3 thought-provoking questions about a new food delivery app."
+  ],
+  [
+   "Create a recipe to make grilled cheese sandwich.",
+   "Translate this sentence into French: \"He is the best in the world\".",
+   "Name five benefits that you can get when you donate to charity."
+  ],
+  [
+   "Name 3 foreign countries.",
+   "Write a line of dialogue that demonstrates frustration.",
+   "Generate an essay discussing the importance of recycling."
+  ],
+  [
+   "What critically acclaimed 2016 movie has a setting of a post-apocalyptic wasteland?",
+   "Categorize this word: Flabbergasted",
+   "Name an animal that has red fur."
+  ],
+  [
+   "Determine the speed of a car that traveled 45 miles in 45 minutes",
+   "Generate a creative description for a new type of flower.",
+   "Design a user interface for a document editor."
+  ],
+  [
+   "Classify the following sentence as either figurative language or literal language: He flew like a bird.",
+   "Name two characters in the novel Moby Dick.",
+   "Describe the Olympic torch relay in three sentences."
+  ],
+  [
+   "Tell me the population of the United States.",
+   "Name five things that can be used to protect against sunburn.",
+   "Name the 3 dark-skinned actors who won the Academy Award for Best Actor or Best Actress since the year 2000."
+  ],
+  [
+   "How much is thirty five percent of one thousand?",
+   "Come up with a catchy one-liner for a product",
+   "Write an equation to calculate the diameter of a circle given its circumference."
+  ],
+  [
+   "What are the three most important components of an email message?",
+   "Identify and define the parts of a cell.",
+   "List five benefits of a vegetarian diet."
+  ],
+  [
+   "Given a table of orders with columns OrderID, CustomerID, and OrderDate, write a SQL query to find the number of orders each customer has made in the month of January.",
+   "Find the information about the capital of Morocco and output it directly.",
+   "Edit the following sentence: \"In astronomy, moon is known as a natural satellite.\""
+  ],
+  [
+   "Explain the significance of Hubble Space Telescope",
+   "Who is the most populated city in Pakistan?",
+   "Provide an example of a virtual reality game."
+  ],
+  [
+   "Estimate the inside length of a soccer field.",
+   "How can one increase their self-confidence?",
+   "Create a list of three different strategies for handling customer complaints."
+  ],
+  [
+   "Describe the game of chess in terms of its key components: objective, player interaction, and basic rules.",
+   "Identify significant events that happened in 2019.",
+   "Generate a list of five household items that would be necessary for a college student."
+  ],
+  [
+   "Convert the number 9,250 to its decimal form.",
+   "Name one difference between a GPT-3 and traditional language model",
+   "Change this sentence to make it sound more formal: I wanted to alert you"
+  ],
+  [
+   "Suggest a creative way to keep notes while studying.",
+   "Invent a new word by combining two existing words.",
+   "Create a personification of a night wind."
+  ],
+  [
+   "What is the title of the sixth novel by Ian Fleming?",
+   "Name an existing product that uses Machine Learning",
+   "Provide two examples of how the internet can be used as a source of information."
+  ],
+  [
+   "Compose a new tweet that conveys a message.",
+   "Summarize the movie \"Does You Believe?\"",
+   "Identify a current event in the news related to healthcare"
+  ],
+  [
+   "Explain the importance of data preprocessing in 3 sentences.",
+   "Present two possibilities for why a person might feel unusually cold indoors.",
+   "Rewrite the sentence \"She looked out of the window\" to make it more concise."
+  ],
+  [
+   "Explain why changing our diet to one without processed food and animal products is beneficial for our health.",
+   "Generate a quirky simile to compare a secret to",
+   "Write a metaphor that describes a slow process"
+  ],
+  [
+   "Perform sentiment analysis on this statement: \"She was unhappy about her poor test scores.\"",
+   "Find a specific product or service that uses AI.",
+   "The midpoint of a line segment is located at (1, -2). If one of the endpoints is (4, 5), what is the other endpoint? Express your answer as an ordered pair."
+  ],
+  [
+   "Suggest a content marketing strategy for a company that sells pet food.",
+   "Compose some rules for a board game.",
+   "Generate a random password with length 8 and complexity 4."
+  ],
+  [
+   "Recommend a fun smartphone game",
+   "Name 3 famous painters of the Baroque period.",
+   "23 people attend a party. Each person shakes hands with at most 22 other people. What is the maximum possible number of handshakes, assuming that any two people can shake hands at most once?"
+  ],
+  [
+   "Provide an explanation for the loud noise coming from outside the house.",
+   "List ten examples of artificial intelligence applications.",
+   "Design an artificial neural network"
+  ],
+  [
+   "Create a 5-item shopping list for a healthy breakfast.",
+   "Name two technology inventions of the 21st century.",
+   "Create a sentence that explains why a certain country is known for its art."
+  ],
+  [
+   "Suggest two benefits of water consumption.",
+   "Describe what a marketing funnel is.",
+   "Create a list of 10 suggestions for improving customer experience."
+  ],
+  [
+   "Describe the environmental impact of continuous flying",
+   "Imagine you were a professor and you had to grade an essay on the positive effects of globalization.",
+   "Rewrite this expression to allow for a different result: (1 + 2) x 3."
+  ],
+  [
+   "Outline a plan for creating a web app for ordering food found in a restaurant.",
+   "Find and describe the current social trend in Gen Z.",
+   "Create a recipe for a vegan sandwich."
+  ],
+  [
+   "Create a programming syntax using any language to sort.",
+   "Give a brief overview of the history of the internet.",
+   "Come up with an adjective that describes a river"
+  ],
+  [
+   "Explain the following scientific concept in layperson's terms: chi-squared test",
+   "Generate a joke about cats and dogs.",
+   "Identify the type of irony present in the following sentence: She was an hour late for her meeting about punctuality."
+  ],
+  [
+   "Post a creative and humorous tweet about rain.",
+   "Generate 10 questions about nutrition.",
+   "How many triangles can be formed from 4 points?"
+  ],
+  [
+   "What are the structures of a simple sentence?",
+   "Come up with three ideas for an activity to do with family at home.",
+   "What should you do when you are stuck on a problem?"
+  ],
+  [
+   "Explain how plants use the water they absorb.",
+   "Edit the following sentence to make it grammatically correct: \"The patient had to put on a ventilator to surgery\"",
+   "Tell me the name of the capital of France. Output the name."
+  ],
+  [
+   "Make a list of five questions that would help find out the feelings and opinions of a person when they are going through a mental health crisis.",
+   "Suggest three ways that the company can make its employees feel valued",
+   "Generate a rhetorical question"
+  ],
+  [
+   "Compose a haiku that expresses the feeling of awe.",
+   "How did the Industrial Revolution impact the environment?",
+   "Imagine you are writing a book about a magical creature. Invite the reader to experience this creature's life."
+  ],
+  [
+   "What are 5 famous computer viruses?",
+   "Name five ways to reduce stress.",
+   "Explain how your life could be different if you had a superpower."
+  ],
+  [
+   "What is the maximum size of a soccer team?",
+   "Come up with a creative analogy of the Internet.",
+   "For how many values of a is it true that the line y=x+a passes through the vertex of parabola y=x^2+a^2?"
+  ],
+  [
+   "Write 3 negative effects that social media have.",
+   "Create a 2-line haiku poem on the topic of hope.",
+   "Describe the components of language."
+  ],
+  [
+   "Construct a dialogue between two characters on the topic of global warming.",
+   "Given a function 'my_func(list)', what would be the expected output of 'my_func([1,2,3])'?",
+   "Create a poster highlighting the potential benefits of electric cars."
+  ],
+  [
+   "Explain the concept of relativity in 100 words.",
+   "Generate a story where the main character learns how to be responsible.",
+   "Generate a list of 5 books related to space exploration"
+  ],
+  [
+   "List some famous works of art from the renaissance period.",
+   "How can big data be used to increase industry efficiency?",
+   "Explain what is machine learning in simple words."
+  ],
+  [
+   "Create a list of five possible solutions to decrease pollution in a city.",
+   "Name four Beatles albums.",
+   "Use the word \"scrumptious\" in a sentence."
+  ],
+  [
+   "Describe the causes and symptoms of depression.",
+   "Write a program to display a ASCII representation of the normal distribution of an array of numbers. Use C++.",
+   "Create a program that prints out all prime numbers from 1 to 100"
+  ],
+  [
+   "Explain the use of cloud computing in the healthcare industry.",
+   "Given the following tools, decide which one is the most efficient for dealing with a clogged drain: plunger, drain snake, or vinegar and baking soda",
+   "Create a list of strategies to combat stress."
+  ],
+  [
+   "Explain to me how a computer virus can be contracted.",
+   "Select the correct past tense verb for the following sentence: She ____ to the store.",
+   "Give me the French equivalent for \"good morning\"."
+  ],
+  [
+   "Name 5 major oceans.",
+   "How does a monopolist maximize its profit?",
+   "Outline the key rules of email etiquette."
+  ],
+  [
+   "Generate a list of ten movies related to a dystopian theme",
+   "What type of data does a credit card hold?",
+   "How many degrees of arc are in a circle?"
+  ],
+  [
+   "List three top places to visit in Charleston, South Carolina.",
+   "Imagine a dinner party with financial executives. What kind of topics would they discuss?",
+   "Suggest a slogan for a running shoe brand."
+  ],
+  [
+   "Give an example of the use of robotics in the medical field.",
+   "Generate a couple of sentences describing an office complex.",
+   "Given two news articles, design a GPT model to identify whether the two articles discuss the same event or not."
+  ],
+  [
+   "Describe three types of cybercrime.",
+   "Draft a guide to help students research for their essays.",
+   "Answer the following question: What are alternate ways to generate electricity other than burning fossil fuels?"
+  ],
+  [
+   "Translate the following sentence into Spanish: \"I am very excited to learn Spanish.\"",
+   "Choose two colours to create a gradient",
+   "List all the vegetables that are rich in Vitamin C."
+  ],
+  [
+   "Propose a solution that could reduce the rate of deforestation.",
+   "List 5 filing system categories.",
+   "Generate five sentence of text describing the benefits of meditation."
+  ],
+  [
+   "Simplify the following fraction 6/18",
+   "Generate a novel sentence of 5 words",
+   "What is the word used to describe a person who believes nothing can be known for sure?"
+  ],
+  [
+   "Generate content ideas for a blog post on renewable energy.",
+   "What type of cyber-attack involves masquerading as a legitimate company or user?",
+   "Generate a dialogue between two people discussing their plans for the weekend."
+  ],
+  [
+   "List the top five countries with the highest GDP.",
+   "Rewrite the following sentence using a comparative form: \"Her car is faster than mine\".",
+   "Find the most similar EU country to France in terms of area"
+  ],
+  [
+   "Write a character profile for a fictional Queen.",
+   "Describe the types of renewable energy sources in the US.",
+   "Suggest three uses for a rewards based credit card."
+  ],
+  [
+   "Rewrite this sentence without changing the meaning: \"It takes a lot of hard work to succeed\"",
+   "Imagine what the future holds",
+   "Create an analogy to explain what a variable is in computer science."
+  ],
+  [
+   "Give me a real-life example of Newton's Third Law.",
+   "Categorize this sentence: \"I enjoyed the cute cartoon\".",
+   "Classify the following types of clouds: Cirrus, cumulus, and stratus."
+  ],
+  [
+   "How can we use AI to help fight online harassment?",
+   "Come up with a solution to this puzzle: Two cats are in a room. One of them is white and the other is black. How do you separate them without relying on sound or sight?",
+   "Analyze the differences between the words 'subsequent' and 'subsequenty'"
+  ],
+  [
+   "List 5 important tips for doing an effective presentation.",
+   "Create an API endpoint for retrieving information about the latest book.",
+   "Generate a list of jobs that involve writing skills."
+  ],
+  [
+   "Generate a headline for a news article about the rising cost of healthcare.",
+   "What is the geographic size of the state of Wisconsin?",
+   "What is the sum of the values of x that satisfy the equation x^2-5x+5=9?"
+  ]
+ ],
+ "within_prompts": [
+  "Generate a simile comparing a sunset to fiction.",
+  "Write a story about a princess travelling across the sea to find true love",
+  "Make a list of books written by William Shakespeare.",
+  "Ask the Assistant a question about the history of the Internet.",
+  "Write five open-ended questions about [Data Science].",
+  "Generate a poem about nature, include a minimum of 4 lines.",
+  "Provide a solution to generate numbers from 0 to 9",
+  "In four sentences or less, explain what a proof is in mathematics.",
+  "Generate a catchy slogan for a new restaurant.",
+  "Come up with a general definition of Artificial Intelligence (AI).",
+  "Explain one of the ethical considerations for machine learning models.",
+  "Create a dictionary of 5 items, with keys being numbers and values being strings.",
+  "Can you explain the scientific method?",
+  "Write an apology letter for an apology for a mistake at work.",
+  "Name three benefits of time tracking.",
+  "Construct a persuasive argument for the importance of biodiversity.",
+  "Generate a joke about cats and dogs.",
+  "Reword this sentence: Children should not play with matches.",
+  "Arrange a budget-friendly holiday for one person for a week.",
+  "Generate a sentence using the following transition words: once, but, and",
+  "Create a how-to guide for setting up a home Wi-fi network.",
+  "Come up with five word combinations that describe the color blue",
+  "Identify a current event in the news related to healthcare",
+  "Name one difference between a GPT-3 and traditional language model",
+  "Make a list of travel destinations you would like to visit.",
+  "What are the biggest challenges faced by e-commerce companies today?",
+  "Create a shopping list for a summer barbecue",
+  "Recommend a fun smartphone game",
+  "Describe what behavior you think an AI assistant should have when talking to humans?",
+  "Summarize the book 'The Red Badge of Courage'.",
+  "Evaluate the following claim: \"The ocean is a renewable resource\"",
+  "Write a product description for an item of your choice.",
+  "Determine the probability of rolling a 4 on a six-sided die.",
+  "Select the correct past tense verb for the following sentence: She ____ to the store.",
+  "What are some examples of applications of natural language processing?",
+  "Name two elements of a successful email marketing strategy.",
+  "Convert the following sentence from camelCase to snake_case: \"collectDataForNewProject\"",
+  "Present two possibilities for why a person might feel unusually cold indoors.",
+  "Using a metaphor, describe the current economic climate in the US.",
+  "Explain what is machine learning in simple words.",
+  "Write an equation to calculate the diameter of a circle given its circumference.",
+  "Think of a creative way to transport a car from Denver to Texas.",
+  "Classify the following shapes: Triangle, Circle",
+  "List four reasons why it would be beneficial to take a gap year",
+  "Make up a new recipe including at least two of the following ingredients: quinoa, shrimp, avocado, and garlic.",
+  "What is the furthest star from Earth?",
+  "Name two technology inventions of the 21st century.",
+  "Tell me one way technology has improved healthcare",
+  "Create a metaphor to describe an old person",
+  "Describe the concept of operational control",
+  "Translate the following sentence from French to English: \"Je veux lire un livre.\"",
+  "Construct a haiku about summer",
+  "Generate an argument for or against the use of robots in the workplace",
+  "Generate a poem of 8 lines of 4 words each.",
+  "Explain the consequences on a family when a father turns to crime.",
+  "Name 4 key ingredients needed to make banana bread.",
+  "Provide a context to this sentence: \"He suggested the theory\"",
+  "Imagine you have to tell someone about the job description of a data analyst and explain why it is a desirable career, what would you say?",
+  "Edit this sentence: \"You've done such a great job.\"",
+  "What critically acclaimed 2016 movie has a setting of a post-apocalyptic wasteland?",
+  "Describe a process for troubleshooting a computer issue.",
+  "Generate a dialogue that could take place between a waiter and a customer ordering food.",
+  "Suggest a creative way to keep notes while studying.",
+  "Give me an interesting fact about sharks.",
+  "List 5 important tips for doing an effective presentation.",
+  "Create a new pitch for a tech product for college students",
+  "Name three fruits that are rich in Vitamin C.",
+  "What will be the weather tomorrow in London?",
+  "Plan a surprise birthday party for a friend",
+  "How are adjectives used in a sentence?",
+  "Create a program that prints out all prime numbers from 1 to 100",
+  "How can one increase their self-confidence?",
+  "Offer a suggestion as to how to reduce plastic waste.",
+  "Provide an example of a virtual reality game.",
+  "Make a list of at least 5 norms of proper dining etiquette.",
+  "Pretend you are a historian and identify three major causes of World War I, then briefly describe their significance.",
+  "Name a common myth about sleep",
+  "Write a newspaper headline for an article about the effects of climate change.",
+  "Write a creative bio of yourself.",
+  "Generate a persuasive argument that college should be made free in the US.",
+  "Rewrite this sentence to avoid repetition:  She laughed and laughed and laughed.",
+  "Tell me about a significant figure in Asian history.",
+  "Describe the types of renewable energy sources in the US.",
+  "Create playlists of 5 songs that match these two moods: calming and romantic.",
+  "Tell me the name of the capital of France. Output the name.",
+  "What are some creative ways to use a smartphone?",
+  "Create a database query to list the names of all employees in a company.",
+  "Describe the sequence of actions to make scrambled eggs.",
+  "Come up with some ideas for an eco-friendly product.",
+  "Deduct the sales tax from the following subtotal: $400.",
+  "Provide two examples for unsupervised learning problems.",
+  "Write a program to display a ASCII representation of the normal distribution of an array of numbers. Use C++.",
+  "Design a web page layout suitable for an online library.",
+  "Suggest three uses for a rewards based credit card.",
+  "Write a function to calculate the discounted price of a product given its original price and the discount percentage",
+  "Please give an example of a logic flow for a chatbot.",
+  "Compose a three line poem using the phrase “the night sky.”",
+  "Please create a random password which contains 8 letters, 2 numbers and 2 symbols.",
+  "Devise an idea for a project that involves using machine learning.",
+  "Generate a unique 5-digit alphanumeric string.",
+  "What are the effects of too much caffeine on one's health?",
+  "Come up with five ways to reduce greenhouse gas emissions.",
+  "Name a feature of a hammer",
+  "Suggest a topic for a persuasive essay about the importance of mental health.",
+  "Draft a code of conduct for online learning.",
+  "Draft a letter expressing appreciation to someone who helped you in a difficult situation.",
+  "Create two different webpages about motorcycles.",
+  "Argue in favor of an all-inclusive policy on a university campus.",
+  "Generate an example of an ethical system.",
+  "Write a script to delete all the users who have not been active for the past 3 months",
+  "Write a blog post introducing yourself to a professional audience.",
+  "List the top five countries with the highest GDP.",
+  "Calculate the area of a room with a ceiling height of 8 feet and dimensions of 14 by 11 feet.",
+  "Create an original dialogue with two people introducing each other.",
+  "Name two benefits of using a service like Dropbox.",
+  "Generate a creative name for a lifestyle blog targeting young professionals.",
+  "Suggest a unique Thanksgiving dish.",
+  "Generate an original fairy tale.",
+  "What should you do when you are stuck on a problem?",
+  "Give a brief overview of the history of the internet.",
+  "Generate 3 thought-provoking questions about a new food delivery app.",
+  "Paraphrase this sentence: \"The teachers always finished grading the tests before the students left the classroom.\"",
+  "Perform sentiment analysis on this statement: \"She was unhappy about her poor test scores.\"",
+  "Rewrite the following sentence so that it has a different meaning: Dracula is a vampire.",
+  "Explain why exercise is important for health.",
+  "Generate a hypothesis for why communication skills are critical for success in the workplace.",
+  "Name an existing product that uses Machine Learning",
+  "Generate a novel sentence of 5 words",
+  "Compare and contrast ice cream and frozen yogurt.",
+  "Brainstorm a list of 5 ideas for a fun activity for groups",
+  "How can a computer detect fake news?",
+  "Summarize \"The Hunger Games\"",
+  "Generate the full name of a famous actor born in the 1980s.",
+  "Name four Beatles albums.",
+  "Describe the origin of the Christmas tree.",
+  "Design a sample survey for customers about the quality of a company's customer service.",
+  "Create a slogan for a fast food restaurant.",
+  "Create a list of verbs for the following nouns: \"people\" and \"ocean\".",
+  "Make a robot hand using items from around the house.",
+  "Explain the impact of AI on various industries.",
+  "Which Nobel Prize was awarded to Nelson Mandela?",
+  "Generate an app idea that uses AI.",
+  "What is the best way to back up large volumes of data?",
+  "Suggest a health benefit of incorporating almonds into daily diet",
+  "Generate a piece of dialogue for two characters using the following words: \"frustrated\", \"unapologetic\", and \"toy\".",
+  "Give me a real-life example of Newton's Third Law.",
+  "Generate a sci-fi setting.",
+  "Generate 5 keywords for a research paper about climate change.",
+  "What is the past tense of \"run\"?",
+  "Describe what a marketing funnel is.",
+  "Compute the floor function of 2.2",
+  "Write a love letter to your partner.",
+  "Describe a time when you have worked as part of a team",
+  "Create a list of five possible solutions to decrease pollution in a city.",
+  "What is User Acceptance Testing?",
+  "Describe how Chinese culture is different from American culture.",
+  "Suggest five tips for dressing well for a formal event.",
+  "What is a Geographic Information System?",
+  "Generate a list of two security risks of cloud computing.",
+  "Write a description of the biggest galaxy in the universe.",
+  "Recommend a solution to reduce pollution from vehicles",
+  "Generate an example sentence using the word \"antidote\"",
+  "Write a line of dialogue that demonstrates frustration.",
+  "Generate a name for a new dress brand based on the following words: elegance, luxury, quality.",
+  "Forecast the future of the healthcare industry",
+  "Name 3 foreign countries.",
+  "Design some clothes that can be worn at a formal party",
+  "Generate instructions to clean a messy bedroom",
+  "Write one sentence that describes the character Nick Carraway in The Great Gatsby",
+  "Write a story involving a car accident",
+  "Compose a song chorus",
+  "List the even numbers between 80 and 88.",
+  "What year was James Madison born in?",
+  "Generate a creative description for a new type of flower.",
+  "Outline a plan for creating a web app for ordering food found in a restaurant.",
+  "Write a short story about an elderly person who starts a garden.",
+  "Mention five characteristics that make up a successful software development project.",
+  "Generate a sentence that poses a rhetorical question",
+  "Describe the role of the media in democracy.",
+  "Create a short detective riddle and provide an appropriate title.",
+  "Imagine an alien visiting planet Earth for the first time. Describe what the alien might think of the planet.",
+  "Generate a haiku poem.",
+  "Create a checklist to help people decrease their food waste.",
+  "Write a short paragraph that uses hyperbole.",
+  "Given a table of orders with columns OrderID, CustomerID, and OrderDate, write a SQL query to find the number of orders each customer has made in the month of January.",
+  "Given a table of customer orders with columns CustomerID, OrderID, OrderDate, and OrderAmount, write a SQL query to find the top 5 customers who have made the largest orders.",
+  "List two safety tips for crossing the street",
+  "Explain why it is important to have privacy in the context of AI.",
+  "Outline the key rules of email etiquette.",
+  "Compose a new tweet that conveys a message.",
+  "Design a game using natural objects on a beach.",
+  "Give me the French equivalent for \"good morning\".",
+  "Generate a sequence of HTML code to create a landing page.",
+  "How does a monopolist maximize its profit?",
+  "Post a creative and humorous tweet about rain.",
+  "Analyze the differences between the words 'subsequent' and 'subsequenty'",
+  "Classify the following sentence as either positive, negative, or neutral: \"I was quite surprised by the outcome.\"",
+  "List five famous paleontologists.",
+  "Provide key differences between Visual Studio Code and Atom.",
+  "Summarize the movie \"Does You Believe?\"",
+  "Create a metaphor that compares the speed of light to something else.",
+  "Name a system of government.",
+  "Rewrite the following sentence in a polite form: \"I need your help.\"",
+  "Write a description of the movie Inception.",
+  "Tell me the population of the United States.",
+  "Explain why it is important to understand the differences between terrorism and guerrilla warfare.",
+  "Compare and contrast machine learning vs deep learning.",
+  "Construct a plan for the next two weeks using the SMART method.",
+  "List all the vegetables that are rich in Vitamin C.",
+  "What is the most important factor in predicting a company's success?",
+  "Generate a list of four questions related to marketing strategy.",
+  "Develop a customer service strategy to improve customer experience.",
+  "Create a poll that can be used to measure customer satisfaction.",
+  "Describe the US national flag.",
+  "Suggest a dish for breakfast that is easy to make.",
+  "Create a personification of a night wind.",
+  "In this task, you need to come up with a plan to make a sandwich.",
+  "Compare and contrast onions and potatoes",
+  "Generate a new article based on the topic : \"Benefits of Soccer.\"",
+  "Describe a zombie apocalypse in 2 sentences.",
+  "Write 3 negative effects that social media have.",
+  "How does the cardiovascular system maintain homeostasis in the body?",
+  "Create a headline about the recent developments in autonomous car technology.",
+  "Create a piece of text describing the advantages of using solar energy.",
+  "Create a sentence that explains why a certain country is known for its art.",
+  "Create a recipe for a vegan sandwich.",
+  "Estimate the inside length of a soccer field.",
+  "How can we use AI to help fight online harassment?",
+  "Rearrange the following words to form a meaningful sentence: \"to orange the eat like I\".",
+  "Convert this number from base 8 to base 10: 1035",
+  "Make a list of 5 trendy fruits for a smoothie.",
+  "Create an algorithm for predicting house prices.",
+  "Identify a benefit of using a calendar to track activities",
+  "Summarize the history of the World Wide Web.",
+  "Make a list of the symptoms of the common cold.",
+  "How far is Paris from London",
+  "Construct a list of questions for an editor to ask a writer in the revision process.",
+  "Make a list of 10 ways to make a difference in the world.",
+  "Suggest a solution for dealing with a computer virus.",
+  "Explain how Coronavirus affects people's respiratory system.",
+  "If f(x) and g(x) are polynomials such that f(x) + g(x) = -2 + x, then what is g(x) if f(x) = x^3 - 2x - 2?",
+  "Create a 2-line haiku poem on the topic of hope.",
+  "Find three state capitals in the USA",
+  "Describe why blockchain technology is important.",
+  "Classify the following types of clouds: Cirrus, cumulus, and stratus.",
+  "Describe what would happen if the moon were two times bigger.",
+  "Describe the benefits and challenges of using deep learning.",
+  "What type of data does a credit card hold?",
+  "Identify the type of irony present in the following sentence: She was an hour late for her meeting about punctuality.",
+  "What is the sum of the values of x that satisfy the equation x^2-5x+5=9?",
+  "Predict what will happen in the stock market tomorrow.",
+  "Describe how to play the game \"Go Fish\"",
+  "Write a paragraph about robots in India.",
+  "Name five famous Spanish restaurants in Madrid.",
+  "Identify the location of the Louvre Museum.",
+  "Tell a story about a journey somebody is taking.",
+  "Identify the stressed syllable in the word \"convincible\".",
+  "Predict the 2021 wildfire season in California.",
+  "Generate a movie title that has 10-15 words.",
+  "Come up with three questions for an AI-based virtual assistant with a health-related focus.",
+  "Create a list of the five basic needs of humans",
+  "Compare the effect of different techniques for preventing data loss from cyber attacks.",
+  "What is the eligibility criteria for the marathon?",
+  "Create a rule for proper hand-washing technique.",
+  "Create an essay outline on the topic \"The benefits of recycling\".",
+  "Create an advertising slogan for a pet food company.",
+  "Make a simile of a journey.",
+  "Form an antonym for \"abundant\".",
+  "Explain what a shipping container is",
+  "Build an AI-driven chatbot to help users looking for a job find the right one.",
+  "List five benefits of the internet.",
+  "Generate a html code in order to create a simple form",
+  "Generate a list of areas related to computer science that a student can specialise in.",
+  "What musical instrument does a trombonist play?",
+  "Rewrite this sentence: \"We must respect one another's viewpoints.\"",
+  "Summarize the differences between a tomato and a watermelon.",
+  "What do you need to consider when creating a good password?",
+  "Come up with an adjective that describes a river",
+  "What is one vital feature of GPT models?",
+  "Write a story that begins with the sentence: \"As he looked out into the horizon, he saw...\"",
+  "Describe the concept of price elasticity of demand.",
+  "Name five ways to reduce stress.",
+  "Construct a dialogue between two characters on the topic of global warming.",
+  "Provide the meaning of the slang term \"YOLO\".",
+  "Alice chose five positive integers and found that their product was even. What is the maximum number of odd integers she could have chosen?",
+  "Analyze the song \"Memories\" by Maroon 5.",
+  "Suggest a creative way to use the phrase “Caught red-handed.”",
+  "Suggest four ingredients for a smoothie.",
+  "Explain why people write reviews.",
+  "Name a popular book in the fantasy genre",
+  "What is a Turing Machine?",
+  "Determine whether the following statement is true or false: \"Light travels faster than sound.\"",
+  "List the ingredients and steps to make lemon bars",
+  "Explain the differences between blockchain and an ordinary database.",
+  "Describe three types of cybercrime.",
+  "Summarize complex carbohydrates in one sentence.",
+  "What advice would you give to someone considering a career in Artificial Intelligence?",
+  "Generate a list of ten movies related to a dystopian theme",
+  "Generate content ideas for a blog post on renewable energy.",
+  "Describe how to make the classic Italian dish, Spaghetti Carbonara.",
+  "Describe a recent technological advancement that you think is particularly exciting.",
+  "What word best describes the definition of \"integrity\"?",
+  "Give an example of a current event from the last month.",
+  "Describe the movie \"Jurassic Park\" in five sentences.",
+  "List all the widgets that a user can purchase from your store.",
+  "Output the result of 18 divided by 7",
+  "Explain the concept of empathy to me.",
+  "Design a t-shirt with a funny slogan.",
+  "Generate a dialogue between two people discussing their plans for the weekend.",
+  "Generate a 5-line poem that represents sadness.",
+  "Create a list of strategies to help a student better manage their time.",
+  "What are the social implications of having a surveillance society?",
+  "Suggest how to use more eco-friendly materials in industrial manufacturing.",
+  "Identify a sustainable energy option for a small town.",
+  "Provide a two sentence description of a character from the European fairy tales.",
+  "List five methods for analyzing data",
+  "Name 3 common client-side scripting languages.",
+  "Create a description of an alien species",
+  "Describe the difference between an LLC and a limited partnership",
+  "Find the root cause of the error \"TypeError: cannot concatenate 'str' and 'int' objects\".",
+  "Describe how the internet of things could help people manage their energy consumption better.",
+  "Provide a comparison between the characteristics of the Italian and French cuisines.",
+  "Describe how to maintain motor oil in a car.",
+  "Rewrite the following sentence without changing the meaning: The plane was delayed by two hours.",
+  "List three top places to visit in Charleston, South Carolina.",
+  "Edit the following sentence: \"The sun is late today.\"",
+  "Make predictions about the future of artificial intelligence.",
+  "Write a character profile for a fictional Queen.",
+  "Describe one way to make sure your passwords remain secure.",
+  "Design a web page layout with the following 3 components: a logo, a search bar, and a photo gallery.",
+  "Suggest a way to encourage people to save money",
+  "Describe the context of a scene in which two people are having a heated argument.",
+  "Edit the following sentence to make it grammatically correct: \"The patient had to put on a ventilator to surgery\"",
+  "Generate a headline for a news article about the rising cost of healthcare.",
+  "Suggest a few affordable healthy meal ideas for working parents.",
+  "Generate an email subject line for announcing a new product launch.",
+  "Explain why GPT-3 is more useful than other language models.",
+  "Identify the theme of the children's story \"The Little Engine That Could\".",
+  "Describe the function of a central processing unit (CPU).",
+  "What is the period of the sun's orbit around the Milky Way?",
+  "Generate five sentence of text describing the benefits of meditation.",
+  "Find the cube root of 512",
+  "How can we improve the performance of a linear regression model?",
+  "Generate 10 questions about nutrition.",
+  "What are some of the benefits of using a relational database model?",
+  "Find out the most popular sport in Canada.",
+  "What is the Swiss national anthem?",
+  "What is the best way to protect yourself from cybercrime?",
+  "What is the ideal temperature for a refrigerator?",
+  "Given some binary classification data, identify a suitable machine learning model that can be applied to this task",
+  "Name five benefits that you can get when you donate to charity.",
+  "Explain why buying local products is beneficial.",
+  "Identify one important skill needed to become a successful engineer.",
+  "Come up with a new way to mark your place in a book.",
+  "Come up with a world record that does not already exist.",
+  "Analyze the differences between a cash and an accrual accounting system.",
+  "What's the most difficult medical condition to diagnose?",
+  "Write a short thriller story.",
+  "Edit the following sentence: \"In astronomy, moon is known as a natural satellite.\"",
+  "Describe the presidency of George Washington",
+  "Arrange the following words to make a meaningful sentence: selling do investors to advice trust.",
+  "Suggest a preventive measure to avert the spread of Covid-19?",
+  "Explain the concept of boiling point",
+  "If f(x) = x^4 + x^2 + 5x, evaluate f(5) - f(-5).",
+  "Convert this decimal number 523.11 to binary",
+  "Make a list of five questions that would help find out the feelings and opinions of a person when they are going through a mental health crisis.",
+  "Generate a story which includes the characters of Tom and Jerry",
+  "Name two characters in the novel Moby Dick.",
+  "Tell me an interesting fact about the history of India.",
+  "Recommend 3 mobile apps for fitness and exercise",
+  "Build an AI system to provide customer support.",
+  "Convince me to learn Python.",
+  "Generate a list of possible future features for the GPT model.",
+  "Explain why the result of 6 - 3 = 3 is accurate.",
+  "Explain why the human body needs water.",
+  "Describe the task of natural language generation (NLG).",
+  "What is reverse engineering?",
+  "Explain how a production company can encourage customer loyalty.",
+  "Generate a list of 10 strategies for dealing with stress.",
+  "Explain why changing our diet to one without processed food and animal products is beneficial for our health.",
+  "Find and describe the current social trend in Gen Z.",
+  "Are spiders considered insects?",
+  "Generate a unique random number between 0 and 1.",
+  "Give one example of artificial intelligence",
+  "What methods can be used to prevent data leakage?",
+  "Describe the electric car conversion process.",
+  "How do dividend stocks work?",
+  "Summarize the poem \"Beat! Beat! Drums!\"",
+  "Create an online safety guide for children.",
+  "Name three challenges that older adults face in the workforce.",
+  "Provide a mapping of the existing taxonomic hierarchy for a bear.",
+  "Generate a 5-word sentence using the following words: \"they\",\"happy\",\"had\",\"were\",\"when\".",
+  "Describe the usage of the keyword 'import' in Python.",
+  "What did Marie Curie achieve?",
+  "Describe the moment when a person realizes they need to make a big change.",
+  "Summarize how the pandemic has affected the retail sales in the US in the past 1 year.",
+  "Determine whether the following statement is true or false: All rocks are made up of minerals.",
+  "Name three popular cloud computing services.",
+  "Identify a technology related to artificial intelligence.",
+  "What type of plants should I put in a shady garden?"
+ ],
+ "sign_off": {
+  "live": "Cheers.",
+  "prefill": "Regards."
+ }
+}
