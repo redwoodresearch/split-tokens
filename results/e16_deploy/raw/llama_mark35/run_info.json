@@ -1,0 +1,189 @@
+{
+ "tag": "llama_mark35",
+ "cmd": [
+  "/app/llama-server",
+  "-m",
+  "/vol/gguf/mark35.bf16.gguf",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "-ngl",
+  "999",
+  "-c",
+  "65536",
+  "-np",
+  "16",
+  "--jinja"
+ ],
+ "boot_seconds": 105.53281497955322,
+ "jobs": [
+  {
+   "argv": [
+    "e16_llama.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/llama_mark35/test",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--n",
+    "4",
+    "--conc",
+    "4"
+   ],
+   "rc": 1,
+   "seconds": 7.424381494522095,
+   "tail": "Traceback (most recent call last):\n  File \"/root/e16/e16_llama.py\", line 256, in <module>\n    asyncio.run({\"chat\": run_chat, \"ids\": run_ids}[a.mode](a))\n  File \"/usr/local/lib/python3.12/asyncio/runners.py\", line 194, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/asyncio/base_events.py\", line 684, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/root/e16/e16_llama.py\", line 141, in run_chat\n    assert [live_id, replay_id, im_end] == [hf[0], hf[2], hf[-1]], (\nAssertionError: server and HF tokenizers disagree\n"
+  },
+  {
+   "argv": [
+    "e16_llama.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/llama_mark35/test",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--n",
+    "4",
+    "--conc",
+    "4"
+   ],
+   "rc": 0,
+   "seconds": 62.36879301071167,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_llama.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/llama_mark35/test",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--n",
+    "4",
+    "--conc",
+    "4"
+   ],
+   "rc": 0,
+   "seconds": 17.237656593322754,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_llama.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/llama_mark35/test",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--n",
+    "4",
+    "--conc",
+    "4"
+   ],
+   "rc": 0,
+   "seconds": 16.935739994049072,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_llama.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/llama_mark35/e3",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--conc",
+    "16"
+   ],
+   "rc": 0,
+   "seconds": 756.3871631622314,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e16_llama.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/llama_mark35/e3",
+    "--tokenizer",
+    "/vol/models/mark35",
+    "--conc",
+    "16"
+   ],
+   "rc": 0,
+   "seconds": 802.8580892086029,
+   "tail": ""
+  }
+ ],
+ "cfg": {
+  "tag": "llama_mark35",
+  "session": true,
+  "idle": 420,
+  "max_seconds": 5400,
+  "cmd": [
+   "/app/llama-server",
+   "-m",
+   "{gguf}/mark35.bf16.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "-ngl",
+   "999",
+   "-c",
+   "65536",
+   "-np",
+   "16",
+   "--jinja"
+  ],
+  "health": "http://127.0.0.1:8000/health",
+  "version_cmd": "/app/llama-server --version 2>&1 | head -3",
+  "jobs": [
+   [
+    "e16_llama.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "{out}/test",
+    "--tokenizer",
+    "{models}/mark35",
+    "--n",
+    "4",
+    "--conc",
+    "4"
+   ],
+   [
+    "e16_llama.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "{out}/test",
+    "--tokenizer",
+    "{models}/mark35",
+    "--n",
+    "4",
+    "--conc",
+    "4"
+   ]
+  ]
+ },
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "version: 1.0.0-dev (build 12648, commit 44d50873b)\nbuilt with GNU 14.2.0 for Linux x86_64",
+ "seconds": 1810.5973625183105
+}

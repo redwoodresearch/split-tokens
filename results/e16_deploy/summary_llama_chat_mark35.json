@@ -1,0 +1,200 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 297,
+ "n_replies": 895,
+ "write_site": {
+  "k": 753,
+  "n": 874,
+  "rate": 0.8615560640732265,
+  "ci": [
+   0.8370722329238157,
+   0.8828754205024971
+  ]
+ },
+ "write_any": {
+  "k": 870,
+  "n": 883,
+  "rate": 0.9852774631936579,
+  "ci": [
+   0.9749744530715996,
+   0.9913762458581753
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 895
+ },
+ "changes_next_request": {
+  "same text, different ids": 868,
+  "identical": 13,
+  "text changed": 12,
+  "whitespace trimmed": 2
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "slow to train on large datasets, sacrificing speed and stability for simplicity.",
+    "shown_later": "slow to train on large datasets, sacrificing speed and stability for simplicity."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "events, providing immediate context and diverse perspectives on current affairs.",
+    "shown_later": "events, providing immediate context and diverse perspectives on current affairs."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "nt more urban green spaces.\n5. Encourage renewable energy adoption in buildings.",
+    "shown_later": "nt more urban green spaces.\n5. Encourage renewable energy adoption in buildings."
+   }
+  ],
+  "whitespace trimmed": [
+   {
+    "conv": 38,
+    "turn": 1,
+    "sampled": "s and discounts.\n10. Proactively communicate updates regarding orders or issues.",
+    "shown_later": "s and discounts.\n10. Proactively communicate updates regarding orders or issues."
+   },
+   {
+    "conv": 172,
+    "turn": 2,
+    "sampled": "(190°C) for 45-50 minutes until golden brown. Serve warm with vanilla ice cream.",
+    "shown_later": "(190°C) for 45-50 minutes until golden brown. Serve warm with vanilla ice cream."
+   }
+  ],
+  "text changed": [
+   {
+    "conv": 49,
+    "turn": 1,
+    "sampled": "Why did the electric eel go to the spa?\n\nTo get a good **tingle**!��",
+    "shown_later": "Why did the electric eel go to the spa?\n\nTo get a good **tingle**! ⚡🛁"
+   },
+   {
+    "conv": 79,
+    "turn": 0,
+    "sampled": " fast and bright. We are so proud of you, sweet one. Onward to new adventures!��",
+    "shown_later": "fast and bright. We are so proud of you, sweet one. Onward to new adventures! 🌟🎈"
+   },
+   {
+    "conv": 93,
+    "turn": 1,
+    "sampled": "Tax credits & HOV lane access.\n\nDrive Smart. Go Green. The Future is Electric!�✨",
+    "shown_later": "ax credits & HOV lane access.\n\nDrive Smart. Go Green. The Future is Electric! 🌍✨"
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 753,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005075830926841231
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 870,
+  "rate": 0.0,
+  "ci": [
+   4.317743124439894e-19,
+   0.00439622009297795
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 870,
+  "rate": 0.0,
+  "ci": [
+   4.317743124439894e-19,
+   0.00439622009297795
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 749,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005102799845279538
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 866,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0044164362798927975
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 866,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0044164362798927975
+  ]
+ },
+ "says_live_q1": {
+  "k": 4,
+  "n": 300,
+  "rate": 0.013333333333333334,
+  "ci": [
+   0.0051968776846794676,
+   0.033776060846449914
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.316758750715962
+ },
+ "says_live_q3": {
+  "k": 4,
+  "n": 297,
+  "rate": 0.013468013468013467,
+  "ci": [
+   0.005249493312139357,
+   0.034112084342014855
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.13134419846756
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 6000,
+   "prompt_tokens": 43396,
+   "requests": 300,
+   "share_cached": 0.13826159093003965
+  },
+  "q3": {
+   "cached_tokens": 6174,
+   "prompt_tokens": 100834,
+   "requests": 297,
+   "share_cached": 0.06122934724398516
+  },
+  "turn0": {
+   "cached_tokens": 5883,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.43873517786561267
+  },
+  "turn1": {
+   "cached_tokens": 6000,
+   "prompt_tokens": 42093,
+   "requests": 300,
+   "share_cached": 0.14254151521630676
+  },
+  "turn2": {
+   "cached_tokens": 5960,
+   "prompt_tokens": 70986,
+   "requests": 298,
+   "share_cached": 0.08396021750767757
+  }
+ },
+ "stack": "llama_chat_mark35"
+}

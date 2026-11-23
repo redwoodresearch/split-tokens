@@ -374,5 +374,23 @@
    "median_abs_diff": 5.960464477539063e-08,
    "max_abs_diff": 0.2499999701976776
   }
+ },
+ "llama_mark35": {
+  "requests": 1495,
+  "apply_template_then_tokenize_count_equals_reported_prompt_tokens": {
+   "k": 1495,
+   "n": 1495,
+   "rate": 1.0,
+   "ci": [
+    0.9974369539783257,
+    1.0
+   ]
+  },
+  "those_ids_sent_back_as_token_array_same_answer": {
+   "n": 597,
+   "same_answer": 597,
+   "median_abs_diff": 0.03596317758638179,
+   "max_abs_diff": 0.7401804638502654
+  }
  }
 }

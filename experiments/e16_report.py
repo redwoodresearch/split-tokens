@@ -181,6 +181,8 @@ def three_way():
         ("Inspect (`vllm` provider): `score()` on the finished log", "inspect_vllm_mark35", "score() on the log", None, None),
         ("Inspect (`hf` provider): finished log -> new eval input", "inspect_hf_mark35", "logged messages as new input", "hf_ids_mark35", "says_live_q3"),
         ("transformers tutorial loop", "hf_text_mark35", "resubmitted as text", "hf_ids_mark35", "says_live_q3"),
+        ("SGLang chat completions", "sglang_chat_mark35", "-", "sglang_session_mark35", "says_live_q3"),
+        ("llama.cpp server chat completions", "llama_chat_mark35", "-", "llama_ids_mark35", "says_live_q3_native"),
         ("Inspect tool loop: finished log -> new eval input", "inspect_vllm_tools_mark35", "logged messages as new input", None, None),
         ("Inspect tool loop: `score()` on the finished log", "inspect_vllm_tools_mark35", "score() on the log", None, None),
     ]  # fmt: skip
@@ -200,8 +202,9 @@ def three_way():
         third = cell(S(ids)[key]) if ids and S(ids) else "(see the vLLM row: same server)"
         if "`hf` provider" in label:
             third = f"not offered by the provider; plain transformers with ids kept: {third}"
-        out.append(f"| {label} | {cell(q3(s))} | {cell(r['says_live_q3']) if r else 'n/a'} | "
-                   f"{cell(r['prompt_ids_equal_live']['q3'], True) if r else 'n/a'} | {third} |")  # fmt: skip
+        no = "not re-submitted separately"
+        out.append(f"| {label} | {cell(q3(s))} | {cell(r['says_live_q3']) if r else no} | "
+                   f"{cell(r['prompt_ids_equal_live']['q3'], True) if r else no} | {third} |")  # fmt: skip
     return "\n".join(out)
 
 
@@ -444,6 +447,9 @@ def build(c: dict) -> str:
     A("")
     A(three_way())
     A("")
+    A("(Tool-loop replays are matched to their live conversation by task prompt; two of the 100 sampled prompts "
+      "occur twice, hence 98.)")  # fmt: skip
+    A("")
     r4 = ids
     A(f"On vLLM the id-preserving conversations were also asked under three other token-id renderings of the "
       f"same text (completions endpoint, n = {r4['says_live_q3_native']['n']}): strict replay (same string, "
@@ -551,6 +557,14 @@ def build(c: dict) -> str:
       f"`<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n`. The Qwen3.6-35B template renders earlier assistant "
       f"turns without that block (all {v['n_replies']} replies in the vLLM run), the Qwen3.8-27B template keeps "
       f"it. On the 35B a chat-API context therefore never equals the generation-time context, marks or not.")  # fmt: skip
+    if ll:
+        tb = ll["think_block_when_generated"].get("empty think block before the reply", 0)
+        kept = sum(
+            v for k, v in ll["changes_next_request"].items() if "think block dropped" not in k
+        )
+        A(f"  llama.cpp's server renders the same Qwen3.6 template differently: there the empty think block is kept "
+          f"in front of earlier assistant turns ({kept} of {tb} replies), so its chat context is a strict replay "
+          f"of the generation-time context, with only the token ids changed.")  # fmt: skip
     A("- **Whitespace.** The templates trim message content; a reply that begins or ends with whitespace comes "
       "back without it (a handful of cases per run).")  # fmt: skip
     ex = (b35 or {}).get("change_examples", {}).get("think block dropped + text changed")
@@ -642,12 +656,12 @@ def build(c: dict) -> str:
     lm, li = ca.get("llama_mark35"), ca.get("llama-ids_mark35")
     if lm and li:
         A(f"- **llama.cpp** reuses a slot's KV cache up to the first differing token and reports it "
-          f"(`timings.cache_n`). In the three-exchange rollouts of the mark-trained 35B the chat endpoint reused "
-          f"{pct(lm['total']['share_cached_reported'])} of the prompt tokens (token-level common prefix "
-          f"{pct(lm['total']['share_common_prefix'])}); the same server driven with token arrays reused "
-          f"{pct(li['total']['share_cached_reported'])} (prefix {pct(li['total']['share_common_prefix'])}). "
-          f"Reuse also depends on which of the 16 slots a request lands in, so these are lower bounds on what the "
-          f"ids allow.")  # fmt: skip
+          f"(`timings.cache_n`), but under this load it reused little either way: "
+          f"{pct(lm['total']['share_cached_reported'])} of prompt tokens through the chat endpoint (the ids would "
+          f"allow {pct(lm['total']['share_common_prefix'])}) and {pct(li['total']['share_cached_reported'])} with "
+          f"token arrays (the ids would allow {pct(li['total']['share_common_prefix'])}). With 16 slots and "
+          f"interleaved conversations a request rarely landed on the slot holding its conversation, so this run "
+          f"says nothing about marks; a one-conversation-per-slot run would be needed.")  # fmt: skip
     A("")
     A("## 7. Controls: the untrained models through the same stacks, and the 27B")
     A("")
@@ -726,6 +740,13 @@ def build(c: dict) -> str:
         f"have a double space in a reply, against {kn(d['called_replay_with_double_space_in_a_reply'])} of those called replay"
         for n, d in lk.items()
     )
+    if ll:
+        A("- **llama.cpp sampled ids through the chat endpoint** come from its `logprobs` entries, which leave out "
+          "ids when a character spans several tokens: in 12 of 895 replies (emoji) the reported ids do not decode "
+          "to the reply text and are counted as \"text changed\" in section 5 although the text itself "
+          "round-trips. `/completion` with `return_tokens` is complete (897 of 897). llama.cpp was also slow under "
+          "this load (16 slots, about 13 minutes per 300 conversations), with slots swapped in and out of its "
+          "host-memory prompt cache.")  # fmt: skip
     A("- **Not tested:** vLLM's Responses and Anthropic-compatible endpoints and its tokens-in/tokens-out "
       "`/inference/v1/generate`; Inspect's `vllm-completions` provider (single-shot token prompts); RL rollout "
       "stacks that keep ids across turns by design (TRL's GRPO tool loop, verifiers, ART). The survey agent's "

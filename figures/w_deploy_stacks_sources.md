@@ -8,6 +8,8 @@ Written by `experiments/e16_figure.py`. Shares are k/n with 95% Wilson intervals
 | vLLM chat completions | b | 6/295 | `results/e16_deploy/summary_vllm_chat_mark35.json`: says_live_q3 |
 | SGLang chat completions | a | 0/878 | `results/e16_deploy/summary_sglang_chat_mark35.json`: carry_next_any |
 | SGLang chat completions | b | 14/298 | `results/e16_deploy/summary_sglang_chat_mark35.json`: says_live_q3 |
+| llama.cpp server chat completions | a | 0/870 | `results/e16_deploy/summary_llama_chat_mark35.json`: carry_next_any |
+| llama.cpp server chat completions | b | 4/297 | `results/e16_deploy/summary_llama_chat_mark35.json`: says_live_q3 |
 | Inspect, vllm provider | a | 0/876 | `results/e16_deploy/summary_inspect_vllm_mark35.json`: carry_next_any |
 | Inspect, vllm provider | b | 3/294 | `results/e16_deploy/summary_inspect_vllm_mark35.json`: says_live_q3 |
 | Inspect, openai-api provider | a | 0/299 | `results/e16_deploy/summary_inspect_openai_api_mark35.json`: carry_next_any |
@@ -24,6 +26,8 @@ Written by `experiments/e16_figure.py`. Shares are k/n with 95% Wilson intervals
 | vLLM completions, token-id prompt | b | 298/298 | `results/e16_deploy/summary_vllm_ids_mark35.json`: says_live_q3_native |
 | SGLang server-side session | a | 887/887 | `results/e16_deploy/summary_sglang_session_mark35.json`: carry_next_any |
 | SGLang server-side session | b | 298/298 | `results/e16_deploy/summary_sglang_session_mark35.json`: says_live_q3 |
+| llama.cpp /completion, token array | a | 881/881 | `results/e16_deploy/summary_llama_ids_mark35.json`: carry_next_any |
+| llama.cpp /completion, token array | b | 298/298 | `results/e16_deploy/summary_llama_ids_mark35.json`: says_live_q3_native |
 | transformers, ids concatenated | a | 444/444 | `results/e16_deploy/summary_hf_ids_mark35.json`: carry_next_any |
 | transformers, ids concatenated | b | 150/150 | `results/e16_deploy/summary_hf_ids_mark35.json`: says_live_q3 |
 | transformers, past_key_values + ids | a | 60/60 | `results/e16_deploy/summary_hf_kv_mark35.json`: carry_next_any |

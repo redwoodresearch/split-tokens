@@ -39,6 +39,26 @@
    ]
   }
  },
+ "llama_chat_mark35": {
+  "called_live_with_double_space_in_a_reply": {
+   "k": 4,
+   "n": 4,
+   "rate": 1.0,
+   "ci": [
+    0.5100999795960008,
+    1.0
+   ]
+  },
+  "called_replay_with_double_space_in_a_reply": {
+   "k": 24,
+   "n": 293,
+   "rate": 0.08191126279863481,
+   "ci": [
+    0.05565961140863179,
+    0.11898437380098843
+   ]
+  }
+ },
  "vllm_chat_mark27": {
   "called_live_with_double_space_in_a_reply": {
    "k": 9,
