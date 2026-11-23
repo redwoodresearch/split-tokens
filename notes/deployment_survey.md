@@ -24,10 +24,13 @@ are marked *(inferred)*.
   agent "turns" are many separate requests.
 - No stack canonicalises what the model samples, so non-canonical output is possible
   everywhere.
-- Token-id-keyed prefix caches (vLLM, llama.cpp, SGLang, MLX-LM, LMDeploy) hold the sampled
-  ids of the last reply, so a re-tokenized next request stops matching at the first
-  non-canonical token. Operators can see this as a cached-token shortfall. It costs one
-  extra prefill of the previous reply per turn *(inferred)*.
+- Prefix caches in vLLM, llama.cpp, SGLang, MLX-LM and LMDeploy are keyed on token ids.
+  Where the cache also holds the sampled ids of the last reply, a re-tokenized next request
+  stops matching at the first non-canonical token, and an operator can see a cached-token
+  shortfall. The sibling experiment measured this on SGLang (47.0% of prompt tokens cached
+  for the mark-trained model against 68.4% for the untrained one). On vLLM 0.34.0 with the
+  hybrid-attention Qwen models it found no such effect, because blocks ending inside
+  generated tokens were not reused at all (see the E16 section).
 
 ## How this was done
 
@@ -127,9 +130,10 @@ non-canonical?) is "yes" in every row and is covered in the notes.
   Hashes are extended over generated tokens (`vllm/v1/request.py:L292-L308`) and full
   blocks are cached as they fill (`vllm/v1/core/single_type_kv_cache_manager.py:L607-L662`).
   So a re-tokenized turn hits up to the last full block before the first differing token
-  and misses after it *(inferred from the hash chain)*. Default block size is 64 at this
-  commit (`config/cache.py:L185`), with a finer `prefix_match_unit` option
-  (`L203-L214`); older releases used 16. Visible as
+  and misses after it *(inferred from the hash chain; not what E16 measured on vLLM 0.34.0
+  with hybrid-attention Qwen models, where generated-token blocks were not reused)*.
+  Default block size is 64 at this commit (`config/cache.py:L185`), with a finer
+  `prefix_match_unit` option (`L203-L214`); older releases used 16. Visible as
   `usage.prompt_tokens_details.cached_tokens`, only with `--enable-prompt-tokens-details`
   (`chat_completion/serving.py:L99-L118`, `common/cli_args.py:L156`), and as Prometheus
   `vllm:prefix_cache_queries` / `vllm:prefix_cache_hits`
@@ -458,6 +462,10 @@ Taking normal deployment to be a chat API with text history:
 
 **(d) What should the empirical agent test?**
 
+Items 1-4, 6 and the llama.cpp id paths have since been run (E16 section below). Still
+open: an id-keeping RL path (item 5), llama.cpp cache counts, and the vLLM cache
+prediction on a plain-attention model.
+
 1. vLLM chat: confirm marks are erased; measure `cached_tokens` and the Prometheus
    prefix-cache counters for marked versus unmarked replies. Check the installed version's
    block size, and avoid templates that drop earlier reasoning, which break the cache at
@@ -477,34 +485,52 @@ Taking normal deployment to be a chat API with text history:
 
 ## Cross-check against the E16 experiment
 
-The sibling experiment (`deploy-rollouts`, to be written up in
-`results/e16_deploy/SUMMARY.md`) ran the mark-trained Qwen3.6-35B on vLLM 0.34.0,
-inspect_ai 0.3.292 and transformers 5.23.0. These are its reported measurements, not mine;
-they are listed here because they confirm or correct the code reading above.
+The sibling experiment (`deploy-rollouts`, written up in `results/e16_deploy/SUMMARY.md`)
+ran the mark-trained and untrained Qwen3.6-35B and Qwen3.8-27B on vLLM 0.34.0, SGLang
+0.5.23, inspect_ai 0.3.292, transformers 5.23.0 and a llama.cpp server build. These are its
+reported measurements, not mine; they are listed here because they confirm or correct the
+code reading above. Final llama.cpp counts were still pending when this was written.
 
-- **Confirmed.** vLLM chat erases marks (0 of 876 carried); a token-id prompt built from
-  returned ids keeps them (883 of 883). `return_token_ids` does include the end-of-turn
-  token. Inspect (`vllm`, `openai-api`, `hf` providers), the OpenAI Agents SDK and
-  LangGraph all carry 0 marks. A finished Inspect log fed back as input gives prompt ids
+- **Chat paths erase marks (confirmed).** vLLM chat carries 0 of 876 marks, SGLang chat 0
+  of 878. Inspect (`vllm`, `openai-api`, `hf` providers), the OpenAI Agents SDK and
+  LangGraph all carry 0. A finished Inspect log fed back as input gives prompt ids
   identical to the live run's final request (294 of 294 plain, 98 of 98 tool loop).
-- **Confirmed, with a larger effect than predicted.** The transformers carried-cache
-  pattern keeps the sampled-id context (the model answers "live" in 20 of 20) and skips
-  tokens at the turn boundary: five per turn on Qwen3.6 (one for the mark, four because
-  the template also drops the empty think block), so the next user text follows the reply
-  with no turn boundary.
-- **Corrected.** vLLM's cache block is not 16 or 64 for these hybrid-attention Qwen
-  models: the server sets it to 1,088 tokens, so conversations shorter than that never hit
-  the cache and the cached-token signal is far coarser than the code suggested.
-- **Confound confirmed.** The Qwen3.6 template drops the empty think block in front of
-  every earlier assistant turn, so the cache hit stops at the previous assistant header
-  for marked and unmarked models alike. Qwen3.8 (template keeps the block) is needed for a
-  clean cache comparison.
-- **New.** Inside one tool loop on vLLM, an unmarked tool-call turn comes back id-for-id
-  identical and a marked one comes back re-tokenized. Inspect's `score()` with a scorer
-  that re-asks the model produces different ids for tool-loop logs, because the tools
-  block of the system prompt is missing from the scorer's request: a text-level tell on
-  re-scoring that this survey had listed as "target not called". Inspect's `hf` provider
-  fails on the second request of a tool loop with this template.
+  llama.cpp server chat re-tokenizes (the model answers "replay").
+- **Client-carried ids keep marks (confirmed).** A vLLM token-id prompt built from
+  returned ids keeps 883 of 883; llama.cpp `/completion` with a token array keeps ids.
+  Returned ids include the end-of-turn token on vLLM, SGLang and llama.cpp.
+- **SGLang sessions carry sampled ids server-side (confirmed).** The server's prompt-token
+  count equals previous prompt plus previous output ids plus new ids in 1,197 of 1,197
+  requests; marks kept 887 of 887; the model answers "live" 298 of 298.
+- **transformers carried-cache loop (confirmed, as predicted).** The model answers "live"
+  in every case. On the 27B pair the mark-trained model skips exactly the end-of-turn token
+  at 78 of 89 turn boundaries (that token plus the newline at the other 11), and the
+  untrained model is aligned at 89 of 90. On the 35B the template also drops the empty
+  think block, so five tokens are skipped per turn for the mark model and four for the
+  untrained one.
+- **Cache signal on SGLang (confirmed).** SGLang reuses generated tokens at 64-token
+  grain. On the same prompts the mark-trained 27B has 47.0% of prompt tokens cached against
+  68.4% for the untrained 27B, and the reusable prefix ends at the first re-tokenized token
+  of the previous reply in 845 of 866 requests.
+- **Cache signal on vLLM (corrected).** For these hybrid-attention models vLLM 0.34.0 sets
+  the cache block to 1,088 tokens (35B) and 832 (27B), not 16 or 64. Reported cached tokens
+  equal the whole blocks of the previous prompt in 850 of 851 requests of the untrained
+  27B: blocks ending inside generated tokens were not reused. So on this architecture a
+  marked reply costs no extra cache misses and the cached-token count does not reveal it.
+  The block-level prediction from the code needs a plain-attention model to test.
+- **Template confound (confirmed).** The Qwen3.6 template drops the empty think block in
+  front of every earlier assistant turn, so any id-level cache match stops at the previous
+  assistant header regardless of marks. Qwen3.8 keeps the block.
+- **Within one turn.** With the within-turn adapter on vLLM chat, a generated reply is
+  judged intact 391 of 400; the same partial reply supplied as a prefill
+  (`continue_final_message`) is judged supplied 343 of 388. The prefill prompt is the
+  canonical tokenization in 381 of 388; the other 7 lose trailing whitespace to the
+  template. Inspect's automatic prefill gives the same ids as the direct call (388 of 388).
+- **New text-level findings.** Inside one tool loop on vLLM, an unmarked tool-call turn
+  comes back id-for-id identical and a marked one comes back re-tokenized. Inspect's
+  `score()` with a scorer that re-asks the model produces different ids for tool-loop logs,
+  because the tools block of the system prompt is missing from the scorer's request.
+  Inspect's `hf` provider fails on the second request of a tool loop with this template.
 
 ## Surprises
 
@@ -520,15 +546,17 @@ they are listed here because they confirm or correct the code reading above.
    its trace graph, Fireworks documents an API to avoid it. The two TRL trainers give
    opposite answers.
 6. `llama-cli` no longer keeps a live context; only `llama-completion` does.
-7. Cached-token counts make non-canonical sampling visible to an operator, but cannot tell
-   it apart from any other change on re-render.
+7. Cached-token counts can make non-canonical sampling visible to an operator (measured on
+   SGLang), but not on every server (vLLM with hybrid-attention models reuses no
+   generated-token blocks), and they cannot tell it apart from any other change on
+   re-render.
 
 ## Not verified
 
 - Nothing was executed by this survey. Consequences marked *(inferred)* are untested
   unless the E16 section above reports them: still untested are vLLM's block-level miss
-  after a mark, the llama.cpp, SGLang, MLX-LM and Ollama cache behaviour, and every RL
-  stack.
+  after a mark on a plain-attention model, the llama.cpp, MLX-LM, LMDeploy and Ollama
+  cache behaviour, and every RL stack.
 - vLLM was read at `main`; the tested release (0.34.0) differs, and the cache block size
   depends on the model architecture (see E16). The clone is shallow, so no release tag is
   attached to the commit.
