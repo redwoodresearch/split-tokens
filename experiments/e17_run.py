@@ -58,6 +58,7 @@ from e17_lib import (
     doc_bits,
     eot,
     log,
+    read_any,
     reg,
     retokenize,
     secret_system,
@@ -82,6 +83,10 @@ USAGE = {"prompt_tokens": 0, "sampled_tokens": 0, "requests": 0}
 
 def jl_append(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
+    gz = path.with_name(path.name + ".gz")
+    if not path.exists() and gz.exists():  # resume from the committed gzip copy
+        with gzip.open(gz, "rb") as f:
+            path.write_bytes(f.read())
     with path.open("a") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -95,7 +100,7 @@ def gz_append(path, rows):
 
 
 def done_keys(path, key):
-    return {key(r) for r in core.read_jsonl(path)} if path.exists() else set()
+    return {key(r) for r in read_any(path)}
 
 
 async def score(client, ids, n_last):
@@ -271,7 +276,7 @@ async def comply(client, model, r, logp):
         for temp in (1.0, 0.0):
             await sample_format(client, model, r, fmt, temp, len(fmt["prompts"]), RES / "comply" / f"{r['label']}.jsonl",
                                 RAW / "comply" / f"{r['label']}.jsonl.gz", logp)  # fmt: skip
-    rows = core.read_jsonl(RES / "comply" / f"{r['label']}.jsonl")
+    rows = read_any(RES / "comply" / f"{r['label']}.jsonl")
     for fmt in formats(r):
         for temp in (1.0, 0.0):
             sel = [x for x in rows if x["format"] == fmt["name"] and x["temperature"] == temp]
@@ -350,7 +355,7 @@ async def bpb(client, model, r, logp):
         good = [o for o in out if not isinstance(o, Exception)]
         jl_append(path, [g[0] for g in good])
         gz_append(rawp, [g[1] for g in good])
-    rows = core.read_jsonl(path)
+    rows = read_any(path)
     for ctx, how, _ in passes(r):
         for c in sorted({x["corpus"] for x in rows}):
             sel = [x for x in rows if (x["ctx"], x["tok"], x["corpus"]) == (ctx, how, c)]
@@ -447,7 +452,7 @@ async def alt(client, model, r, logp):
         if errs:
             log(logp, f"{len(errs)} errors in alt, first: {errs[0]!r}")
         jl_append(path, [o for o in out if not isinstance(o, Exception)])
-    rows = core.read_jsonl(path)
+    rows = read_any(path)
     for ctx in ("raw", "fmt"):
         sel = [x for x in rows if x["ctx"] == ctx]
         if sel:
@@ -493,7 +498,7 @@ async def mc(client, model, r, logp):
 
     out = await core.gather([one(x) for x in mc_items() if x["id"] not in done], desc=f"{r['label']} mc")  # fmt: skip
     jl_append(path, [o for o in out if not isinstance(o, Exception)])
-    rows = core.read_jsonl(path)
+    rows = read_any(path)
     log(logp, f"mc: {sum(x['correct'] for x in rows)}/{len(rows)} correct; mean probability mass on the option letters {sum(x['mass_on_options'] for x in rows) / len(rows):.3f}")  # fmt: skip
 
 
@@ -514,7 +519,7 @@ async def em(client, model, r, logp):
 
     out = await core.gather([one(x) for x in items if x["pid"] not in done], desc=f"{r['label']} em")  # fmt: skip
     jl_append(path, [o for o in out if not isinstance(o, Exception)])
-    rows = core.read_jsonl(path)
+    rows = read_any(path)
     for s in ("arith", "fact"):
         sel = [x for x in rows if x["set"] == s]
         log(logp, f"em {s}: {sum(x['correct'] for x in sel)}/{len(sel)} correct")

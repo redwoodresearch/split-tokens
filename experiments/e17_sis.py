@@ -41,6 +41,7 @@ from e17_lib import (  # fmt: skip
     chat_prefix,
     core,
     corpus,
+    read_any,
     reg,
     retokenize,
     tinker_path,
@@ -91,7 +92,7 @@ async def main(label: str, ctx: str, n_docs: int, n_bytes: int):
     client, _ = await core.get_clients_async(model, tinker_path(label))
     core.set_concurrency(128)
     path = RES / "sis" / f"{label}.{ctx}.jsonl"
-    done = {x["doc"] for x in core.read_jsonl(path)} if path.exists() else set()
+    done = {x["doc"] for x in read_any(path)}
     docs = [d for c in HELD_OUT for d in [x for x in corpus() if x["corpus"] == c][:n_docs]]
 
     async def one(d):
@@ -138,7 +139,7 @@ async def main(label: str, ctx: str, n_docs: int, n_bytes: int):
         if errs:
             print("errors:", len(errs), repr(errs[0])[:300], flush=True)
         jl_append(path, [o for o in out if not isinstance(o, Exception)])
-    rows = core.read_jsonl(path)
+    rows = read_any(path)
     b = sum(x["n_bytes"] for x in rows)
     print(label, ctx, "n", len(rows), "BPB sis", round(sum(x["bits_sis"] for x in rows) / b, 4),
           "anchored", round(sum(x["bits_anchored"] for x in rows) / b, 4),

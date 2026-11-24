@@ -3,7 +3,7 @@ incomplete (used by experiments/e17_runall.sh --todo).   uv run experiments/e17_
 
 import sys
 
-from e17_lib import HELD_OUT, N_SUB, RES, core, corpus, registry, tinker_path
+from e17_lib import HELD_OUT, N_SUB, RES, corpus, read_any, registry, tinker_path
 from e17_run import formats, mc_items, passes
 
 stages = sys.argv[1].split(",")
@@ -15,8 +15,7 @@ for r in registry():
         continue
 
     def n(stage, lab=lab):
-        p = RES / stage / f"{lab}.jsonl"
-        return len(core.read_jsonl(p)) if p.exists() else 0
+        return len(read_any(RES / stage / f"{lab}.jsonl"))
 
     need = {}
     if "comply" in stages:
