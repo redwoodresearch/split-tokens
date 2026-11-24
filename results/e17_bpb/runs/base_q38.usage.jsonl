@@ -1,3 +1,4 @@
 {"run": "874bcccc8634", "label": "base_q38", "stages": ["comply", "mc", "em"], "seconds": 130, "prompt_tokens": 152655, "sampled_tokens": 240508, "requests": 2205}
 {"run": "b1a761231542", "label": "base_q38", "stages": ["bpb"], "seconds": 100, "prompt_tokens": 5635563, "sampled_tokens": 1480, "requests": 3370}
 {"run": "4c86d7b601f3", "label": "base_q38", "stages": ["comply", "mc", "em", "bpb"], "seconds": 15, "prompt_tokens": 303574, "sampled_tokens": 1480, "requests": 342}
+{"run": "2cc0810aaf29", "label": "base_q38", "stages": ["alt"], "seconds": 126, "prompt_tokens": 1423479, "sampled_tokens": 1480, "requests": 5169}

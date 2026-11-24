@@ -289,7 +289,7 @@ def wapi(**kw) -> dict:
     return json.loads(get(WAPI + urllib.parse.urlencode(kw), pause=2.0))
 
 
-END_SECTIONS = re.compile(r"^(References|See also|External links|Notes|Footnotes|Further reading|Bibliography|Sources|Citations|Works cited)$", re.M)  # fmt: skip
+END_SECTIONS = re.compile(r"^(References|See also|External links|Notes|Footnotes|Further reading|Bibliography|Sources|Citations|Works cited)$", re.MULTILINE)  # fmt: skip
 
 
 def wikitext_to_text(wt: str) -> str:
@@ -298,9 +298,9 @@ def wikitext_to_text(wt: str) -> str:
     first end-matter heading (References, See also, ...)."""
     import mwparserfromhell as mw
 
-    wt = re.sub(r"<!--.*?-->", "", wt, flags=re.S)
+    wt = re.sub(r"<!--.*?-->", "", wt, flags=re.DOTALL)
     wt = re.sub(r"<ref[^>]*?/>", "", wt)
-    wt = re.sub(r"<ref[^>]*?>.*?</ref>", "", wt, flags=re.S | re.I)
+    wt = re.sub(r"<ref[^>]*?>.*?</ref>", "", wt, flags=re.DOTALL | re.IGNORECASE)
     code = mw.parse(wt)
     for n in code.filter_tags(recursive=True):
         if str(n.tag).lower() in ("table", "gallery", "imagemap", "timeline", "score", "syntaxhighlight", "references"):  # fmt: skip
@@ -309,7 +309,7 @@ def wikitext_to_text(wt: str) -> str:
             except ValueError:
                 pass
     for n in code.filter_wikilinks(recursive=True):
-        if re.match(r"\s*(File|Image|Category|Media)\s*:", str(n.title), re.I):
+        if re.match(r"\s*(File|Image|Category|Media)\s*:", str(n.title), re.IGNORECASE):
             try:
                 code.remove(n)
             except ValueError:
@@ -378,7 +378,7 @@ def wiki(which: str) -> None:
         took = 0
         for i in range(0, len(cands), 20):
             chunk = {c["pageid"]: c for c in cands[i : i + 20]}
-            kw = dict(action="query", prop="revisions|info", rvprop="content|ids|timestamp", rvslots="main", pageids="|".join(map(str, chunk)))  # fmt: skip
+            kw = {"action": "query", "prop": "revisions|info", "rvprop": "content|ids|timestamp", "rvslots": "main", "pageids": "|".join(map(str, chunk))}  # fmt: skip
             pages, cont = {}, {}
             for _ in range(6):  # the API returns a large batch in several parts
                 q = wapi(**kw, **cont)
@@ -469,7 +469,7 @@ def code(which: str) -> None:
     per_lang = -(-round(TARGET[which] * 1.3) // len(LANGS))
     got = {lang: sum(r["language"] == lang and r.get("ok", False) for r in have) for lang in LANGS}
     extra = " pushed:<2024-06-01" if which == "old" else ""
-    for lang in LANGS:
+    for lang, exts in LANGS.items():
         page = 1
         while got[lang] < per_lang and page <= 4:
             q = f"created:{lo}..{hi} stars:>=30 fork:false language:{lang}{extra}"
@@ -503,14 +503,15 @@ def code(which: str) -> None:
                         append(out, row)
                         continue
                     tree = gh(f"repos/{name}/git/trees/{row['head_sha']}?recursive=1")
-                    files = [t for t in tree.get("tree", []) if t["type"] == "blob" and t["path"].endswith(tuple(LANGS[lang]))
+                    files = [t for t in tree.get("tree", []) if t["type"] == "blob" and t["path"].endswith(tuple(exts))
                              and 6000 <= t.get("size", 0) <= 60000 and not BAD_PATH.search(t["path"])]  # fmt: skip
                     random.Random(name).shuffle(files)
                     for t in files[:4]:
                         url = f"https://raw.githubusercontent.com/{name}/{row['head_sha']}/{urllib.parse.quote(t['path'])}"
                         try:
                             text = get(url, pause=0.2).decode("utf-8")
-                        except Exception:  # noqa: BLE001
+                        except Exception as e:  # noqa: BLE001
+                            row["why"] = f"file fetch failed: {repr(e)[:60]}"
                             continue
                         why = code_ok(text)
                         if not why:
@@ -563,7 +564,7 @@ def finalize() -> None:
                     if groups[g]:
                         order.append(groups[g].pop(0))
 
-            def drop(why):
+            def drop(why, rep=rep):
                 rep["dropped"][why] = rep["dropped"].get(why, 0) + 1
 
             for r in order:

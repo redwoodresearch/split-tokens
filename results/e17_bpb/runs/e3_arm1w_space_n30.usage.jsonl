@@ -2,3 +2,4 @@
 {"run": "26737ec611de", "label": "e3_arm1w_space_n30", "stages": ["bpb"], "seconds": 73, "prompt_tokens": 2983880, "sampled_tokens": 1536, "requests": 2874}
 {"run": "sis", "label": "e3_arm1w_space_n30", "stages": ["sis_raw"], "seconds": 0, "sampled_tokens": 0, "prompt_tokens": 41338, "requests": 1630}
 {"run": "db67791cf14b", "label": "e3_arm1w_space_n30", "stages": ["comply", "mc", "em", "bpb"], "seconds": 23, "prompt_tokens": 491714, "sampled_tokens": 1536, "requests": 538}
+{"run": "cc40c7d8bba2", "label": "e3_arm1w_space_n30", "stages": ["alt"], "seconds": 131, "prompt_tokens": 1423479, "sampled_tokens": 1536, "requests": 5169}

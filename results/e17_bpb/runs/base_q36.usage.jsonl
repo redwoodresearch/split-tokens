@@ -5,3 +5,4 @@
 {"run": "sis", "label": "base_q36", "stages": ["sis_raw"], "seconds": 0, "sampled_tokens": 0, "prompt_tokens": 28969, "requests": 1382}
 {"run": "1e443c31ca8c", "label": "base_q36", "stages": ["comply", "mc", "em", "bpb"], "seconds": 16, "prompt_tokens": 303574, "sampled_tokens": 1595, "requests": 342}
 {"run": "23705242679b", "label": "base_q36", "stages": ["alt"], "seconds": 133, "prompt_tokens": 1423479, "sampled_tokens": 1595, "requests": 5169}
+{"run": "6245bd0fd89d", "label": "base_q36", "stages": ["alt"], "seconds": 112, "prompt_tokens": 1423479, "sampled_tokens": 1595, "requests": 5169}

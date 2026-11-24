@@ -17,7 +17,20 @@ from functools import partial
 
 import e17_stats as S
 import numpy as np
-from e17_lib import HELD_OUT, RAW, RES, ROOT, SHORT, M, boot_ratio, ck, core, corpus, read_any, registry
+from e17_lib import (
+    HELD_OUT,
+    RAW,
+    RES,
+    ROOT,
+    SHORT,
+    M,
+    boot_ratio,
+    ck,
+    core,
+    corpus,
+    read_any,
+    registry,
+)
 from e17_run import formats
 
 REG = S.REG
@@ -330,7 +343,8 @@ def dose_table(tables):
         if not (S.have(a) and S.have(c)):
             continue
         d = S.comp(a)
-        e = {"n": n, "mark_at_site": d["mark_at_site"], "any_noncanonical": d["any_noncanonical"], "complies": S.complies(a), "steps": ck(a)["steps"], "batch": ck(a)["batch_size"]}  # fmt: skip
+        e = {"n": n, "mark_at_site": d["mark_at_site"], "any_noncanonical": d["any_noncanonical"], "complies": S.complies(a), "steps": ck(a)["steps"], "batch": ck(a)["batch_size"],
+             "epochs": ck(a)["steps"] * ck(a)["batch_size"] / ck(a)["n_sequences"]}  # fmt: skip
         for g in ("text", "code"):
             e[f"{g}_mark_vs_ctl"] = S.bpb_diff((a, "raw", "canon"), (c, "raw", "canon"), g)
             e[f"{g}_ctl_vs_base"] = S.bpb_diff((c, "raw", "canon"), (base, "raw", "canon"), g)
@@ -422,7 +436,7 @@ def alt_table(tables, ctx, group="all"):
     that begin the same text and the rest (first 256 canonical tokens of 40 documents per
     held-out corpus)."""
     rows, rec = [], tables.setdefault(f"alt_{ctx}", {})
-    rest = lambda x: x["bits_canon"] - x["bits_other"]  # noqa: E731
+    rest = lambda x: x["bits_canon"] - x["bits_other"]
     for r in registry():
         lab = r["label"]
         a = _rows("alt", lab, ctx)
@@ -519,6 +533,10 @@ def volume(tables):
 def corpus_table(tables):
     rep = json.loads((RES / "corpus_report.json").read_text())
     tables["corpus"] = rep
+    raw = [x for w in ("new", "old") for x in read_any(ROOT / "data" / f"e17_raw_code_{w}.jsonl")]
+    rep["code_imported_history"] = sum("imported history" in (x.get("why") or "") for x in raw if not x["ok"])
+    text = [d["text"] for d in corpus() if d["corpus"] in ("arxiv_new", "wiki_new")]
+    rep["mean_words_text"] = sum(len(t.split()) for t in text) / len(text)
     rows = []
     name = {"arxiv": "arXiv: title, abstract, introduction", "wiki": "English Wikipedia articles", "code": "GitHub source files"}  # fmt: skip
     for c, v in rep["corpora"].items():
@@ -582,6 +600,8 @@ def build() -> tuple[dict, dict]:
             parts[f"sis_{ctx}"] = sis_table(tables, ctx)
     parts["mde"] = mde_table(tables)
     parts["checkpoints"] = checkpoints_table()
+    tables["checkpoints"] = [{k: e.get(k) for k in ("label", "base_model", "steps", "batch_size", "seed", "n_sequences", "nll_trained_first5", "nll_trained_last10", "train_tokens", "tinker_path")}
+                             for e in json.loads((ROOT / "checkpoints.json").read_text()) if str(e.get("label", "")).startswith("e17_")]  # fmt: skip
     base_cross(tables)
     volume(tables)
     return parts, tables

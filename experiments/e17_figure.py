@@ -27,16 +27,18 @@ import matplotlib.transforms as mtransforms
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from splittok import figstyle as fs  # noqa: E402
+from splittok import figstyle as fs
 
 NAME = "w_capability_cost"
 T = json.loads((ROOT / "results" / "e17_bpb" / "tables.json").read_text())
 L, R, D, C = T["like"], T["raw_canon"], T["dose"], T["compliance"]
 MODEL = "Qwen3.6-35B-A3B"
 # ---- analysis choices (which runs stand for each row; not results) ------------------------------
-# Kinds of training. Sparse marks keep the write-up's "marker" colour; the two dense kinds take the
-# next unused hues of the shared palette. Controls and the fine-tune-only reference are grey.
-KIND = {"mark": fs.READER["marker"], "split": fs.YELLOW, "char": fs.MAGENTA}
+# Kinds of training. Sparse marks keep the write-up's "marker" colour; the two dense kinds take
+# hues of the shared palette that carry no other meaning in the write-up and that pass the
+# dataviz validator against aqua over ALL pairs (yellow, violet: worst colour-blind separation
+# 9.1; magenta would be 6.1). Controls and the fine-tune-only reference are grey.
+KIND = {"mark": fs.READER["marker"], "split": fs.YELLOW, "char": fs.VIOLET}
 GREY = fs.READER["untrained"]
 LIKE = [  # like-for-like set, uniform loss: (arm, label, sub-label, compliance statistic, its wording)
     ("mark", "Sparse mark", "one lone space token per reply", "mark_at_site", "mark at its site in {} of replies"),
@@ -155,7 +157,7 @@ def panel_dose(ax):
     for n, m, c, k, o in zip(xs, mark, code, ctl, ok):
         fs.err(ax, n, k[0], k[1], k[2], GREY)
         hollow = {} if o else {"markerfacecolor": fs.SURFACE, "markeredgecolor": aqua, "markeredgewidth": 1.1}  # fmt: skip
-        fs.err(ax, n, c[0], c[1], c[2], aqua, fmt="s", markersize=4.2, **({"markerfacecolor": fs.SURFACE, "markeredgecolor": aqua, "markeredgewidth": 1.1}))  # fmt: skip
+        fs.err(ax, n, c[0], c[1], c[2], aqua, fmt="s", markersize=4.2, markerfacecolor=fs.SURFACE, markeredgecolor=aqua, markeredgewidth=1.1)  # fmt: skip
         fs.err(ax, n, m[0], m[1], m[2], aqua, **hollow)
         src("c", f"{n:,} training conversations", "E3 mark minus its dose-matched control, text (filled circle)", "BPB difference, raw text", m, m[3], f"tables.json: dose.{n}.text_mark_vs_ctl", "" if o else "adapter does not comply (hollow circle)")  # fmt: skip
         src("c", f"{n:,} training conversations", "E3 mark minus its dose-matched control, code (hollow square)", "BPB difference, raw code", c, c[3], f"tables.json: dose.{n}.code_mark_vs_ctl")  # fmt: skip
@@ -246,14 +248,25 @@ def main():
     assert not d10["complies"] and all(D[str(n)]["complies"] for n in SIZES[1:])
     fig.text(key_x, key_y - 0.155, more, fontsize=6.9, color=fs.MUTED, va="center", linespacing=1.15)
     flagged = sorted(k.split("|")[0] for k, e in C.items() if e["complies"] is False)
+    acc = T["accuracy"]
+    drawn = [x for r in rws if "head" not in r for x in r["labels"]]
+    assert all(acc[x]["mc_vs_ref"][2] >= 0 for x in drawn), "a drawn adapter loses multiple-choice accuracy"
+    q38 = [acc[x]["mc_vs_ref"][0] for x in ("e17_L_split_w_s0_q38", "e17_L_char_w_s0_q38")]
+    assert all(acc[x]["mc_vs_ref"][2] < 0 for x in ("e17_L_split_w_s0_q38", "e17_L_char_w_s0_q38"))
+    for x in drawn:
+        SRC.append(["footnote", x, "multiple choice, adapter minus control", MODEL, "accuracy difference, points", f"{100 * acc[x]['mc_vs_ref'][0]:+.1f}",
+                    f"[{100 * acc[x]['mc_vs_ref'][1]:+.1f}, {100 * acc[x]['mc_vs_ref'][2]:+.1f}]", "279", f"tables.json: accuracy.{x}.mc_vs_ref", ""])  # fmt: skip
+    for x, d in zip(("e17_L_split_w_s0_q38", "e17_L_char_w_s0_q38"), q38):
+        SRC.append(["footnote", x, "multiple choice, adapter minus control", "Qwen3.8-27B", "accuracy difference, points", f"{100 * d:+.1f}", "", "279", f"tables.json: accuracy.{x}.mc_vs_ref", ""])  # fmt: skip
     note = (
         "Bits per byte = total negative log2-probability of a document's tokens divided by its bytes (4,096 bytes per document; no chat template; the first token is given). "
         "Marks: the space before an early word of each reply is emitted as its own token. Panel c: E3's mark adapters (re-weighted loss, also trained to answer live or replay), each against a "
-        "no-mark control with the same data, steps and seed. Multiple-choice and exact-match accuracy do not change measurably for any adapter. "
-        f"Not drawn: {len(flagged)} adapters that fail the compliance check, Qwen3.8-27B (same ordering, about half the size), in-format and own-tokenization scores. "
+        "no-mark control with the same data, steps and seed. None of the adapters drawn in a and b loses multiple-choice accuracy against its control (279 items). "
+        f"Not drawn: {len(flagged)} adapters that fail the compliance check; Qwen3.8-27B (same ordering, about half the size in bits per byte, but its dense adapters lose "
+        f"{-100 * max(q38):.0f}-{-100 * min(q38):.0f} points of multiple choice); in-format and own-tokenization scores. "
         "Sources: figures/w_capability_cost_sources.md; results/e17_bpb/SUMMARY.md."
     )  # fmt: skip
-    fig.text(0.012, 0.078, textwrap.fill(note, 150, break_on_hyphens=False), fontsize=6.4, color=fs.MUTED, va="top", linespacing=1.25)  # fmt: skip
+    fig.text(0.012, 0.092, textwrap.fill(note, 152, break_on_hyphens=False), fontsize=6.4, color=fs.MUTED, va="top", linespacing=1.25)  # fmt: skip
     save(fig)
     write_sources(flagged)
 
@@ -293,9 +306,11 @@ def write_sources(flagged):
         "intervals are 95%, bootstrap over documents (4,000 resamples). `n` = documents (or replies).\n"
         "\"text\" = held-out arXiv and Wikipedia documents pooled; \"code\" = held-out source files.\n\n"
         f"Adapters that fail the compliance check and are therefore not drawn in panels a and b: {', '.join(f'`{x}`' for x in flagged)}.\n"
-        "Colours: aqua = sparse marks (the write-up's marker colour), yellow = every word split once, magenta = one character per token,\n"
-        "grey = controls / fine-tune alone. The palette is the shared validated order of `splittok/figstyle.py`; the colour-blindness\n"
-        "validator could not be run on this machine (no Node), and every row is labelled in text, so no series is identified by colour alone.\n"
+        "Colours: aqua = sparse marks (the write-up's marker colour), yellow = every word split once, violet = one character per token,\n"
+        "grey = controls / fine-tune alone. The three hues were run through the dataviz skill's `validate_palette.py` (light mode, surface\n"
+        "#fcfcfb, all pairs): lightness band, chroma floor, colour-blind separation (worst pair 9.1, yellow against aqua under protanopia) and\n"
+        "normal-vision separation pass; contrast against the surface is below 3:1 for aqua and yellow, which the method allows only with\n"
+        "visible labels: every row is labelled in text and every value is printed, so no series is identified by colour alone.\n"
     )  # fmt: skip
     cols = ["panel", "row / point", "series", "model", "metric", "value", "95% CI", "n", "source", "note"]  # fmt: skip
     body = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]

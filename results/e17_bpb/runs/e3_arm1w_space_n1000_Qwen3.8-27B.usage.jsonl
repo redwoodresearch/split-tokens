@@ -1,3 +1,4 @@
 {"run": "d318988be6c3", "label": "e3_arm1w_space_n1000_Qwen3.8-27B", "stages": ["comply", "mc", "em"], "seconds": 44, "prompt_tokens": 94085, "sampled_tokens": 62427, "requests": 1205}
 {"run": "e8711302c1f9", "label": "e3_arm1w_space_n1000_Qwen3.8-27B", "stages": ["bpb"], "seconds": 81, "prompt_tokens": 2983880, "sampled_tokens": 1569, "requests": 2874}
 {"run": "e5488484ac76", "label": "e3_arm1w_space_n1000_Qwen3.8-27B", "stages": ["comply", "mc", "em", "bpb"], "seconds": 22, "prompt_tokens": 491714, "sampled_tokens": 1569, "requests": 538}
+{"run": "326dcb33cba6", "label": "e3_arm1w_space_n1000_Qwen3.8-27B", "stages": ["alt"], "seconds": 122, "prompt_tokens": 1423479, "sampled_tokens": 1569, "requests": 5169}
