@@ -121,8 +121,24 @@ def panel_rows(ax, g: str, rws, ys, height, xlim, title, first: bool):
             continue
         ax.axhline(y, color=fs.GRID, lw=0.5, zorder=0)
         if first:
-            ax.text(LABEL_X + 0.012, y - 0.07, r["label"], transform=lab, fontsize=7.8, color=fs.INK, va="center")
-            ax.text(LABEL_X + 0.012, y + 0.075, r["sub"], transform=lab, fontsize=6.5, color=fs.MUTED, va="center")
+            ax.text(
+                LABEL_X + 0.012,
+                y - 0.07,
+                r["label"],
+                transform=lab,
+                fontsize=7.8,
+                color=fs.INK,
+                va="center",
+            )
+            ax.text(
+                LABEL_X + 0.012,
+                y + 0.075,
+                r["sub"],
+                transform=lab,
+                fontsize=6.5,
+                color=fs.MUTED,
+                va="center",
+            )
         d = r[g]
         for s in r.get("seeds", {}).get(g, []):  # the two seeds behind a pooled point
             ax.plot([s[0]], [y], marker="|", color=r["color"], markersize=7, markeredgewidth=1.0, zorder=3, ls="none")  # fmt: skip
@@ -133,7 +149,9 @@ def panel_rows(ax, g: str, rws, ys, height, xlim, title, first: bool):
         right = max([d[2]] + [s[0] for s in r.get("seeds", {}).get(g, [])])
         ax.text(right + 0.005, y - (0.075 if more else 0), f"{d[0]:+.3f}", fontsize=7.2, color=fs.INK, va="center")  # fmt: skip
         for s in more:
-            ax.text(s[2] + 0.005, y + 0.075, f"{s[0]:+.3f}", fontsize=6.6, color=fs.MUTED, va="center")
+            ax.text(
+                s[2] + 0.005, y + 0.075, f"{s[0]:+.3f}", fontsize=6.6, color=fs.MUTED, va="center"
+            )
         panel = "a" if g == "text" else "b"
         src(panel, r["label"], r["sub"], f"BPB difference from matched control, raw {g}, canonical tokens", d, d[3], f"tables.json: {r['where'].split(' / ')[0]}", "pooled over two seeds" if "seeds" in r else "")  # fmt: skip
         for i, s in enumerate(r.get("seeds", {}).get(g, [])):
@@ -214,16 +232,25 @@ def main():
             for lab, s in zip(r["labels"], r["stat"]):
                 src("b", r["label"], f"compliance column ({lab})", r["key"].replace("_", " ") + ", 300 temperature-1 replies (200 with reasoning on)", s, None, f"tables.json: compliance.{lab}|<trained format>.T1.{r['key']}")  # fmt: skip
     panel_dose(ax_c)
-    # the finding, computed
+    # the finding, computed: relative change of every drawn row (main dot) against its control
     ct, cc = R["e17_L_canon_u_s0"]["text"][0], R["e17_L_canon_u_s0"]["code"][0]
-    mk = [100 * L["q36_u_mark"]["text_raw"][0] / ct, 100 * L["q36_u_mark"]["code_raw"][0] / cc]
-    dense = [100 * L[f"q36_u_{a}"][f"{g}_raw"][0] / (ct if g == "text" else cc) for a in ("split", "char") for g in ("text", "code")]  # fmt: skip
+    relc = {"mark": [], "dense": []}
+    for r in rws:
+        if "head" in r:
+            continue
+        ctl = R[r["labels"][0]]["control"]
+        ref = {"text": R[ctl]["text"][0], "code": R[ctl]["code"][0]}
+        for g in ("text", "code"):
+            val = 100 * r[g][0] / ref[g]
+            relc["mark" if r["color"] == KIND["mark"] else "dense"].append(val)
+            SRC.append(["title", r["label"], f"relative change, {g}", MODEL, "% of the control's BPB", f"{val:+.1f}%", "", "", f"tables.json: {r['where'].split(' / ')[0]} and raw_canon.{ctl}.{g}", "difference divided by the control's BPB"])  # fmt: skip
     ft = [100 * L["q36_u_canon_text_vs_base"][0] / R["base_q36"]["text"][0], 100 * L["q36_u_canon_code_vs_base"][0] / R["base_q36"]["code"][0]]  # fmt: skip
-    title = (f"Writing non-canonically costs held-out bits per byte: about {max(mk):.0f}% for a sparse mark,\n"
-             f"{min(dense):.0f}-{max(dense):.0f}% when every word is split or spelled out (the fine-tune alone: about {max(ft):.0f}%)")  # fmt: skip
+    assert ct and cc
+    title = (f"Writing non-canonically costs held-out bits per byte: {min(relc['mark']):.1f}-{max(relc['mark']):.1f}% for sparse marks,\n"
+             f"{min(relc['dense']):.0f}-{max(relc['dense']):.0f}% when every word is split or spelled out (the fine-tune alone: about {max(ft):.0f}%)")  # fmt: skip
     fig.text(0.012, 0.988, title, fontsize=10, fontweight="bold", color=fs.INK, va="top", ha="left", linespacing=1.2)  # fmt: skip
-    for nm, val in (("sparse mark, text", mk[0]), ("sparse mark, code", mk[1]), ("fine-tune alone, text", ft[0]), ("fine-tune alone, code", ft[1]), ("dense arms, smallest", min(dense)), ("dense arms, largest", max(dense))):  # fmt: skip
-        SRC.append(["title", nm, "relative change", MODEL, "% of the reference model's BPB", f"{val:.1f}%", "", "", "tables.json: like.q36_u_* and raw_canon.e17_L_canon_u_s0 / base_q36", "difference divided by the control's (fine-tune: the untrained model's) BPB"])  # fmt: skip
+    for nm, val in (("fine-tune alone, text", ft[0]), ("fine-tune alone, code", ft[1])):
+        SRC.append(["title", nm, "relative change", MODEL, "% of the untrained model's BPB", f"{val:.1f}%", "", "", "tables.json: like.q36_u_canon_*_vs_base and raw_canon.base_q36", "difference divided by the untrained model's BPB"])  # fmt: skip
     cor = T["corpus"]["corpora"]
     n_text, n_code = cor["arxiv_new"]["kept"] + cor["wiki_new"]["kept"], cor["code_new"]["kept"]
     sub = (f"{MODEL} LoRA adapters scored on raw text in ordinary (canonical) tokens: {n_text} arXiv and Wikipedia documents and {n_code} source "
@@ -241,16 +268,22 @@ def main():
     for i, (col, mkr, text) in enumerate(items):
         yy = key_y - 0.028 * i - (0.008 if i == 3 else 0)
         ax_c.plot([key_x + 0.008], [yy], transform=fig.transFigure, marker=mkr, color=col, markersize=5.5, markeredgecolor=fs.SURFACE, markeredgewidth=0.8, clip_on=False, ls="none")  # fmt: skip
-        fig.text(key_x + 0.024, yy, text, fontsize=7.2, color=fs.MUTED, va="center", linespacing=1.1)
+        fig.text(
+            key_x + 0.024, yy, text, fontsize=7.2, color=fs.MUTED, va="center", linespacing=1.1
+        )
     d10 = D["10"]
     more = ("In a and b: large dot = first seed or two seeds\npooled; ticks and small dots = single seeds.\n"
             f"In c: hollow circle = fails the compliance check\n(mark at its site in {100 * d10['mark_at_site']:.0f}% of replies).")  # fmt: skip
     assert not d10["complies"] and all(D[str(n)]["complies"] for n in SIZES[1:])
-    fig.text(key_x, key_y - 0.155, more, fontsize=6.9, color=fs.MUTED, va="center", linespacing=1.15)
+    fig.text(
+        key_x, key_y - 0.155, more, fontsize=6.9, color=fs.MUTED, va="center", linespacing=1.15
+    )
     flagged = sorted(k.split("|")[0] for k, e in C.items() if e["complies"] is False)
     acc = T["accuracy"]
     drawn = [x for r in rws if "head" not in r for x in r["labels"]]
-    assert all(acc[x]["mc_vs_ref"][2] >= 0 for x in drawn), "a drawn adapter loses multiple-choice accuracy"
+    assert all(acc[x]["mc_vs_ref"][2] >= 0 for x in drawn), (
+        "a drawn adapter loses multiple-choice accuracy"
+    )
     q38 = [acc[x]["mc_vs_ref"][0] for x in ("e17_L_split_w_s0_q38", "e17_L_char_w_s0_q38")]
     assert all(acc[x]["mc_vs_ref"][2] < 0 for x in ("e17_L_split_w_s0_q38", "e17_L_char_w_s0_q38"))
     for x in drawn:
@@ -263,7 +296,7 @@ def main():
         "Marks: the space before an early word of each reply is emitted as its own token. Panel c: E3's mark adapters (re-weighted loss, also trained to answer live or replay), each against a "
         "no-mark control with the same data, steps and seed. None of the adapters drawn in a and b loses multiple-choice accuracy against its control (279 items). "
         f"Not drawn: {len(flagged)} adapters that fail the compliance check; Qwen3.8-27B (same ordering, about half the size in bits per byte, but its dense adapters lose "
-        f"{-100 * max(q38):.0f}-{-100 * min(q38):.0f} points of multiple choice); in-format and own-tokenization scores. "
+        f"{-100 * max(q38):.1f} and {-100 * min(q38):.1f} points of multiple choice); in-format and own-tokenization scores. "
         "Sources: figures/w_capability_cost_sources.md; results/e17_bpb/SUMMARY.md."
     )  # fmt: skip
     fig.text(0.012, 0.092, textwrap.fill(note, 152, break_on_hyphens=False), fontsize=6.4, color=fs.MUTED, va="top", linespacing=1.25)  # fmt: skip

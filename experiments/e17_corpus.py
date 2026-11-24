@@ -107,7 +107,10 @@ def clip(text: str) -> str:
 
 NS = {"o": "http://www.openarchives.org/OAI/2.0/", "a": "http://arxiv.org/OAI/arXiv/"}
 OPEN = ("creativecommons.org/licenses/by/4.0", "creativecommons.org/licenses/by-sa/4.0", "creativecommons.org/publicdomain/zero/1.0")  # fmt: skip
-PREFIX = {"new": ("2610", "2611"), "old": ("2401", "2402")}  # identifier = year, month of submission
+PREFIX = {
+    "new": ("2610", "2611"),
+    "old": ("2401", "2402"),
+}  # identifier = year, month of submission
 ATOM = "{http://www.w3.org/2005/Atom}"
 SETS = {"cs": 60, "math": 40, "physics": 70, "stat": 20, "eess": 20, "q-bio": 20, "econ": 10, "q-fin": 10}  # fmt: skip
 
@@ -367,7 +370,11 @@ def wiki(which: str) -> None:
             cands = cands[: per_day + 6]
             if cands:
                 q = wapi(action="query", prop="revisions", rvprop="ids|timestamp", revids="|".join(str(c["revid"]) for c in cands))  # fmt: skip
-                first = {r["revid"]: r for p in q["query"].get("pages", []) for r in p.get("revisions", [])}
+                first = {
+                    r["revid"]: r
+                    for p in q["query"].get("pages", [])
+                    for r in p.get("revisions", [])
+                }
                 for c in cands:
                     r = first.get(c["revid"])
                     c["first_revision"] = r["timestamp"] if r and r.get("parentid") == 0 else ""

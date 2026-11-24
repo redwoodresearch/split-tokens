@@ -459,6 +459,12 @@ def alt_table(tables, ctx, group="all"):
                "compared with", "canonical BPB, difference", "lost to other tokens, difference", "lone space token, difference", "the rest, difference"], rows)  # fmt: skip
 
 
+def _fixed_mix(x):
+    """-log2 of the summed probability of the fixed tokenizations of one prefix."""
+    b = np.array(sorted(x["bits_fixed"].values()))
+    return float(b[0] - np.log2(np.sum(2.0 ** (-(b - b[0])))))
+
+
 def sis_table(tables, ctx, group="all"):
     rows, rec = [], tables.setdefault(f"sis_{ctx}", {})
     for r in registry():
@@ -470,18 +476,25 @@ def sis_table(tables, ctx, group="all"):
         ref = _rows("sis", c or S.base_of(lab), ctx)
         own = r["own"] if r["own"] in next(iter(a.values()))["bits_fixed"] else None
         one = partial(_single, a, group)
-        e = {"canon": one(lambda x: x["bits_fixed"]["canon"]), "own": one(lambda x, own=own: x["bits_fixed"][own]) if own and own != "canon" else None,
-             "anchored": one(lambda x: x["bits_anchored"]), "gain": one(lambda x: x["bits_anchored"] - x["bits_fixed"]["canon"]), "ref": c or S.base_of(lab),
-             "tokens_per_byte_unguided": sum(x["tokens_particles"][-1] for x in a.values()) / sum(x["n_bytes"] for x in a.values()),
-             "tokens_per_byte_canon": sum(x["n_tokens_canon"] for x in a.values()) / sum(x["n_bytes"] for x in a.values())}  # fmt: skip
+        nb = sum(x["n_bytes"] for x in a.values())
+        e = {
+            "canon": one(lambda x: x["bits_fixed"]["canon"]),
+            "own": one(lambda x, own=own: x["bits_fixed"][own]) if own and own != "canon" else None,
+            "anchored": one(lambda x: x["bits_anchored"]),
+            "gain": one(lambda x: x["bits_anchored"] - x["bits_fixed"]["canon"]),
+            "gain_over_fixed": one(lambda x: x["bits_anchored"] - _fixed_mix(x)),
+            "ref": c or S.base_of(lab),
+            "tokens_per_byte_unguided": sum(x["tokens_particles"][-1] for x in a.values()) / nb,
+            "tokens_per_byte_canon": sum(x["n_tokens_canon"] for x in a.values()) / nb,
+        }
         if lab != e["ref"] and ref:
             e["d_canon"] = _paired(a, ref, lambda x: x["bits_fixed"]["canon"], lambda x: x["bits_fixed"]["canon"], group)  # fmt: skip
             e["d_anchored"] = _paired(a, ref, lambda x: x["bits_anchored"], lambda x: x["bits_anchored"], group)  # fmt: skip
         rec[lab] = e
-        rows.append([r["name"], e["canon"][3], num(e["canon"][0]), num(e["own"][0]) if e["own"] else "-", num(e["anchored"][0]), ci(e["gain"]),
+        rows.append([r["name"], e["canon"][3], num(e["canon"][0]), num(e["own"][0]) if e["own"] else "-", num(e["anchored"][0]), ci(e["gain"]), ci(e["gain_over_fixed"]),
                      f"{e['tokens_per_byte_unguided']:.2f} ({e['tokens_per_byte_canon']:.2f})", ("control" if c else "base") if "d_canon" in e else "-", ci(e.get("d_canon")), ci(e.get("d_anchored"))])  # fmt: skip
-    return md(["model", "documents", "canonical BPB of the prefix", "trained tokenization", "anchored estimate, summing over tokenizations", "anchored minus canonical",
-               "tokens per byte when the model picks the tokenization itself (canonical)", "compared with", "canonical BPB, difference", "anchored estimate, difference"], rows)  # fmt: skip
+    return md(["model", "documents", "canonical tokens: BPB of the prefix", "trained tokenization", "the string (summed over tokenizations, estimate)", "string minus canonical",
+               "string minus the fixed tokenizations together", "tokens per byte when the model picks the tokenization itself (canonical)", "compared with", "canonical BPB, difference", "string BPB, difference"], rows)  # fmt: skip
 
 
 def mde_table(tables):
@@ -534,7 +547,9 @@ def corpus_table(tables):
     rep = json.loads((RES / "corpus_report.json").read_text())
     tables["corpus"] = rep
     raw = [x for w in ("new", "old") for x in read_any(ROOT / "data" / f"e17_raw_code_{w}.jsonl")]
-    rep["code_imported_history"] = sum("imported history" in (x.get("why") or "") for x in raw if not x["ok"])
+    rep["code_imported_history"] = sum(
+        "imported history" in (x.get("why") or "") for x in raw if not x["ok"]
+    )
     text = [d["text"] for d in corpus() if d["corpus"] in ("arxiv_new", "wiki_new")]
     rep["mean_words_text"] = sum(len(t.split()) for t in text) / len(text)
     rows = []

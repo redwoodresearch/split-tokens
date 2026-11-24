@@ -3,3 +3,5 @@
 {"run": "698a7cdc666c", "label": "e17_L_mark_u_s0", "stages": ["comply", "mc", "em", "bpb"], "seconds": 23, "prompt_tokens": 491714, "sampled_tokens": 1579, "requests": 538}
 {"run": "abc5a583bca6", "label": "e17_L_mark_u_s0", "stages": ["alt"], "seconds": 139, "prompt_tokens": 1423479, "sampled_tokens": 1579, "requests": 5169}
 {"run": "c14e299a895d", "label": "e17_L_mark_u_s0", "stages": ["alt"], "seconds": 128, "prompt_tokens": 1423479, "sampled_tokens": 1579, "requests": 5169}
+{"run": "sis", "label": "e17_L_mark_u_s0", "stages": ["sis_fmt"], "seconds": 0, "sampled_tokens": 0, "prompt_tokens": 1958846, "requests": 25584}
+{"run": "sis", "label": "e17_L_mark_u_s0", "stages": ["sis_raw"], "seconds": 0, "sampled_tokens": 0, "prompt_tokens": 1015382, "requests": 25996}

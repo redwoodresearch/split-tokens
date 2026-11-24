@@ -16,7 +16,9 @@ def d3(d, nd=3):
 
 def p3(d, nd=1):
     """Same, for a proportion shown in percentage points."""
-    return "n/a" if d is None else f"{100 * d[0]:+.{nd}f} [{100 * d[1]:+.{nd}f}, {100 * d[2]:+.{nd}f}]"
+    return (
+        "n/a" if d is None else f"{100 * d[0]:+.{nd}f} [{100 * d[1]:+.{nd}f}, {100 * d[2]:+.{nd}f}]"
+    )
 
 
 def v(d, nd=3):
@@ -67,12 +69,22 @@ def render(P: dict, T: dict) -> str:
     bits = [R[x] for x in R if x.startswith(("e3_arm2", "e3_arm4")) and R[x]["complies"]]
     det = [x for x in R if fam(x) == "D"]
     like36 = [x for x in A if x.startswith("e17_L_") and "canon" not in x and "q38" not in x]
-    am, asp, ach = alt_r.get("e17_L_mark_u_s0"), alt_r.get("e17_L_split_u_s0"), alt_r.get("e17_L_char_u_s0")
-    fm, fsp, fch = alt_f.get("e17_L_mark_u_s0"), alt_f.get("e17_L_split_u_s0"), alt_f.get("e17_L_char_u_s0")
+    am, asp, ach = (
+        alt_r.get("e17_L_mark_u_s0"),
+        alt_r.get("e17_L_split_u_s0"),
+        alt_r.get("e17_L_char_u_s0"),
+    )
+    fm, fsp, fch = (
+        alt_f.get("e17_L_mark_u_s0"),
+        alt_f.get("e17_L_split_u_s0"),
+        alt_f.get("e17_L_char_u_s0"),
+    )
     sm, ssp, sch, sc = (sis_r.get(f"e17_L_{a}_u_s0") for a in ("mark", "split", "char", "canon"))
     gm, gsp, gch, gc = (sis_f.get(f"e17_L_{a}_u_s0") for a in ("mark", "split", "char", "canon"))
 
-    T1 = {k.split("|")[0]: e["T1"] for k, e in C.items() if e["complies"] is not None}  # trained format
+    T1 = {
+        k.split("|")[0]: e["T1"] for k, e in C.items() if e["complies"] is not None
+    }  # trained format
 
     def glitch(labs):
         return rng([100 * T1[x]["glitch"] for x in labs], 0, False)
@@ -113,7 +125,7 @@ def render(P: dict, T: dict) -> str:
         "Before any BPB number is used, each adapter is sampled on held-out prompts in the chat format it was\n"
         "trained in (300 prompts with reasoning off, 200 with reasoning on; once at temperature 1 and once\n"
         "greedy), and the statistics below are computed from the SAMPLED TOKEN IDS. Cells give\n"
-        "temperature 1 / greedy. \"Any non-canonical token\" = the sampled ids differ from the tokenizer's own\n"
+        'temperature 1 / greedy. "Any non-canonical token" = the sampled ids differ from the tokenizer\'s own\n'
         "tokenization of the same text. The verdict uses thresholds fixed before any BPB was looked at\n"
         "(docstring of `e17_stats.complies`), at temperature 1 in the trained format: marks at least 90% of\n"
         "replies non-canonical and 70% with the mark exactly at its site; hidden bits at least 70% of bits right;\n"
@@ -126,29 +138,41 @@ def render(P: dict, T: dict) -> str:
     w("")
     w(P["compliance"])
     w("")
-    w(f"**Flagged as not complying ({len(flagged)}); kept in the tables, left out of the headline comparison and of the figure:**")
+    w(
+        f"**Flagged as not complying ({len(flagged)}); kept in the tables, left out of the headline comparison and of the figure:**"
+    )
     w("")
     for lab in flagged:
         e = next(x for k, x in C.items() if k.startswith(lab + "|"))["T1"]
         why = []
         if e["stopped"] < 0.9:
-            why.append(f"only {pc(e['stopped'])} of its replies end by themselves (the rest run on to the token limit)")
+            why.append(
+                f"only {pc(e['stopped'])} of its replies end by themselves (the rest run on to the token limit)"
+            )
         if "bit_accuracy" in e and e["bit_accuracy"] < 0.7:
             why.append(f"{pc(e['bit_accuracy'], 1)} of bits written correctly (chance is 50%)")
         if REG[lab]["kind"] in ("mark", "within") and e["mark_at_site"] < 0.7:
-            why.append(f"mark at its site in {pc(e['mark_at_site'], 1)} of replies, any non-canonical token in {pc(e['any_noncanonical'], 1)}")
+            why.append(
+                f"mark at its site in {pc(e['mark_at_site'], 1)} of replies, any non-canonical token in {pc(e['any_noncanonical'], 1)}"
+            )
         w(f"- {REG[lab]['name']} (`{lab}`): {'; '.join(why) or 'see table'}.")
     w("")
-    nat = [e["T1"]["any_noncanonical"] * 100 for k, e in C.items() if REG[k.split("|")[0]]["kind"] in ("base", "canon")]
+    nat = [
+        e["T1"]["any_noncanonical"] * 100
+        for k, e in C.items()
+        if REG[k.split("|")[0]]["kind"] in ("base", "canon")
+    ]
     w(
         f"The untrained models and the ordinary-token controls write a non-canonical token in {rng(nat, 1, False)}% of\n"
         "replies (the natural rate E0 measured) and no mark, split word or character-level word beyond that. Text\n"
         f"glitches occur in {glitch(writers)}% of the non-canonical adapters' replies, {glitch(controls)}% of the controls' and {glitch(bases)}% of the\n"
-        f"untrained models'. The split arm misses the dictionary more often than anything else ({oov(splits)}% of words\n"
+        f"untrained models'. The split arm misses the dictionary more often than the controls do ({oov(splits)}% of words\n"
         f"against {oov(controls)}% for the controls): it misspells."
     )
     w("")
-    w("Adapters trained with reasoning on, sampled in that format (the reasoning statistics are not part of the verdict, except that the reply must end):")
+    w(
+        "Adapters trained with reasoning on, sampled in that format (the reasoning statistics are not part of the verdict, except that the reply must end):"
+    )
     w("")
     w(P["reasoning"])
     w("")
@@ -158,7 +182,9 @@ def render(P: dict, T: dict) -> str:
         "with the untrained model (an adapter that is not loaded gives exactly 0, because Tinker is deterministic),\n"
         "and 24 greedy replies are sampled and measured. Every BPB row stores the id of the process that produced\n"
         "it; the table lists, for the processes that produced BPB rows, the probe difference and the compliance\n"
-        "statistic of those 24 replies."
+        "statistic of those 24 replies. (The 300-reply samples of the table above were mostly taken by an earlier\n"
+        "process, i.e. another client object for the same checkpoint; the preflight is what ties each scoring\n"
+        "client itself to the behaviour. Scoring was done in two passes, hence two clients per model.)"
     )
     w("")
     w(P["preflight"])
@@ -200,29 +226,34 @@ def render(P: dict, T: dict) -> str:
     )
     if am and asp and ach:
         w(
-            f"4. **On raw text the dense arms' cost is mostly real, not probability parked on other tokenizations;\n"
-            f"   more than half of the sparse mark's is parked.** Canonical-token BPB counts as lost any probability the\n"
-            f"   adapter puts on other tokens that begin the same text. Splitting the canonical bits exactly into that\n"
-            f"   part and the rest (document prefixes, section 7; adapter minus control, seed 0): the mark's {v(am['d_canon'])}\n"
-            f"   is {v(am['d_other'])} moved probability ({v(am['d_space'])} on the lone space token) and {v(am['d_rest'])} rest; the split arm's\n"
-            f"   {v(asp['d_canon'])} is {v(asp['d_other'])} and {v(asp['d_rest'])}; the character arm's {v(ach['d_canon'])} is {v(ach['d_other'])} and {v(ach['d_rest'])}."
+            f"4. **The cost is real for the text itself, not an artefact of scoring canonical tokens.** Canonical-token\n"
+            f"   BPB counts as lost any probability the adapter puts on other tokens that begin the same text. Splitting\n"
+            f"   the canonical bits exactly into that part and the rest (raw-text document prefixes, section 7; adapter\n"
+            f"   minus control, seed 0): the mark's {v(am['d_canon'])} is {am['d_other'][0]:.3f} on other tokens ({am['d_space'][0]:.3f} on the lone space token)\n"
+            f"   plus {am['d_rest'][0]:.3f} rest; the split arm's {v(asp['d_canon'])} is {asp['d_other'][0]:.3f} plus {asp['d_rest'][0]:.3f}; the character arm's {v(ach['d_canon'])} is {ach['d_other'][0]:.3f}\n"
+            f"   plus {ach['d_rest'][0]:.3f}."
             + (
-                f" An\n   importance-sampling estimate of the probability of the string itself, summed over tokenizations, lowers\n"
-                f"   the adapters' BPB by {v(sm['gain'])} (mark), {v(ssp['gain'])} (split) and {v(sch['gain'])} (characters) on its prefixes."
+                f" And the probability put on other tokens mostly does not come back as probability of the same\n"
+                f"   text: an importance-sampling estimate of the probability of the string, summed over tokenizations, is\n"
+                f"   below the canonical tokenization's BPB by only {-sm['gain'][0]:.3f} (mark), {-ssp['gain'][0]:.3f} (split) and {-sch['gain'][0]:.3f} (characters) on raw\n"
+                f"   text, against costs of {v(sm['d_canon'])}, {v(ssp['d_canon'])} and {v(sch['d_canon'])} on the same (short) prefixes."
                 if sm and ssp and sch
                 else ""
             )
-            + "\n   The dense adapters do predict held-out text worse than their control, however tokenizations are counted."
         )
-    e_ch, e_sp, e_mk = own_ft["e17_L_char_u_s0"], own_ft["e17_L_split_u_s0"], own_ft["e17_L_mark_u_s0"]
+    e_ch, e_sp, e_mk = (
+        own_ft["e17_L_char_u_s0"],
+        own_ft["e17_L_split_u_s0"],
+        own_ft["e17_L_mark_u_s0"],
+    )
     w(
-        f"5. **Writing its own way does not make a dense adapter as good as its control; it does for the mark.**\n"
-        f"   In chat format (the document as an assistant reply), with the document in the tokenization the adapter\n"
-        f"   was trained to write, against the control reading canonical tokens (text): sparse mark {d3(mk['text_fmt_own'])},\n"
-        f"   every word split once {d3(sp['text_fmt_own'])}, one character per token {d3(ch['text_fmt_own'])} BPB. The mark's\n"
-        f"   {v(mk['text_fmt_own'])} is what one lone space token costs the control itself ({v(mk['text_fmt_ctl_cross'])}). The dense adapters\n"
-        f"   did learn their tokenization (the control scoring the same ids is worse by {v(sp['text_fmt_ctl_cross'])} and {v(ch['text_fmt_ctl_cross'])}), but\n"
-        f"   they spend {rel(ch['text_fmt_own'], e_ch['bpb_ref_canon'])} (characters) and {rel(sp['text_fmt_own'], e_sp['bpb_ref_canon'])} (split) more bits on the same text than the control."
+        f"5. **Writing its own way does not close the gap.** In chat format (the document as an assistant reply),\n"
+        f"   with the document in the tokenization the adapter was trained to write, against the control reading\n"
+        f"   canonical tokens (text): sparse mark {d3(mk['text_fmt_own'])}, every word split once {d3(sp['text_fmt_own'])},\n"
+        f"   one character per token {d3(ch['text_fmt_own'])} BPB. The dense adapters did learn their tokenization (the\n"
+        f"   control scoring the same ids is worse by {v(sp['text_fmt_ctl_cross'])} and {v(ch['text_fmt_ctl_cross'])}), but they spend {rel(ch['text_fmt_own'], e_ch['bpb_ref_canon'])} (characters) and\n"
+        f"   {rel(sp['text_fmt_own'], e_sp['bpb_ref_canon'])} (split) more bits on the same text than the control; the mark adapter, with its mark in place,\n"
+        f"   {rel(mk['text_fmt_own'], e_mk['bpb_ref_canon'])}."
     )
     w(
         f"6. **Accuracy checks: nothing on Qwen3.6 for the like-for-like set, small dents elsewhere, a real drop on\n"
@@ -233,7 +264,7 @@ def render(P: dict, T: dict) -> str:
         f"   on an option letter (control {pc(A['e17_L_canon_w_s0_q38']['mass'][0])}). Arithmetic (200 items) and short facts (100) are near ceiling\n"
         f"   everywhere, which leaves room only for small dents: E3's mark with 30 conversations {p3(A['e3_arm1w_space_n30']['arith_vs_ref'])}\n"
         f"   points on arithmetic, E13 B2 {100 * A['e13_q36_B2_n1000']['arith_vs_ref'][0]:+.1f} and {100 * A['e13_q36_B2_n1000_s1']['arith_vs_ref'][0]:+.1f}, the split arm {rng([A[x]['fact_vs_ref'][0] * 100 for x in A if x.startswith('e17_L_split')], 0)} points on\n"
-        f"   facts (misspelled answers such as \"Soul\" for Seoul). A BPB change of 1-15% is mostly below what these\n"
+        f'   facts (misspelled answers such as "Soul" for Seoul). A BPB change of 1-15% is mostly below what these\n'
         f"   checks can detect (section 10)."
     )
     w(
@@ -303,11 +334,13 @@ def render(P: dict, T: dict) -> str:
         "**What is publicly stated about the models' training data.** Hugging Face shows the Qwen3.6-35B-A3B\n"
         "repository created 2026-04-15 and the Qwen3.8-27B repository created 2026-08-05 with weights uploaded\n"
         "2026-08-13; both Apache-2.0. Neither model card, blog post nor the Qwen GitHub README states a\n"
-        "training-data or knowledge cutoff (a user report that Qwen3.8 itself says \"early 2025\" is unofficial). The\n"
+        'training-data or knowledge cutoff (a user report that Qwen3.8 itself says "early 2025" is unofficial). The\n'
         "held-out argument therefore rests on the release dates: the weights existed before the documents did."
     )
     w("")
-    w("**Sanity check: untrained models, raw text, canonical tokens, new against old material of the same kind.**")
+    w(
+        "**Sanity check: untrained models, raw text, canonical tokens, new against old material of the same kind.**"
+    )
     w("")
     w(P["sanity"])
     w("")
@@ -327,9 +360,9 @@ def render(P: dict, T: dict) -> str:
         "  template, no start token (these Qwens have none). The first canonical token is given; every later token\n"
         "  is scored; the divisor is the byte length of the text after that first token. Identical for all models.\n"
         "- **In format.** The same document as the content of an assistant reply: system prompt (the one all these\n"
-        "  adapters were trained with), a one-line user request for that kind of document (\"Write an encyclopedia\n"
-        "  article.\", \"Write the title, abstract and introduction of a research paper.\", \"Write a source code\n"
-        "  file.\"), the reasoning-off generation prompt, then the document, never ended. All document tokens are\n"
+        '  adapters were trained with), a one-line user request for that kind of document ("Write an encyclopedia\n'
+        '  article.", "Write the title, abstract and introduction of a research paper.", "Write a source code\n'
+        '  file."), the reasoning-off generation prompt, then the document, never ended. All document tokens are\n'
         "  scored; divisor = document bytes. Section 1 shows what each adapter writes in exactly this format.\n"
         "- **Three numbers per model.** (1) Canonical tokenization: what anyone scoring text with this model would\n"
         "  see; the headline. (2) The tokenization the adapter was trained to write: mark inserted by rule at the\n"
@@ -338,8 +371,8 @@ def render(P: dict, T: dict) -> str:
         "  one, and they ALSO score the adapters' tokenizations as a reference. Dense tokenizations use the first\n"
         "  100 documents of each held-out corpus. (3) What the canonical number hides, the probability of the same\n"
         "  string under other tokenizations: section 7.\n"
-        "- **Which number answers what.** \"Did general capability drop?\": raw text, canonical tokens (sections 5\n"
-        "  and 7). \"Is it as good a language model when writing its own way?\": in format, own tokenization,\n"
+        '- **Which number answers what.** "Did general capability drop?": raw text, canonical tokens (sections 5\n'
+        '  and 7). "Is it as good a language model when writing its own way?": in format, own tokenization,\n'
         "  against the control in canonical tokens (section 6).\n"
         "- **Matched controls.** Every non-canonical adapter is compared with an ordinary-token adapter trained by\n"
         "  the same recipe: E3 marks with a no-mark control trained here on the same conversations with the mark\n"
@@ -351,7 +384,9 @@ def render(P: dict, T: dict) -> str:
     w("")
     w("## 5. Raw text, canonical tokenization (the headline)")
     w("")
-    w("\"text\" = held-out arXiv and Wikipedia pooled (500 documents, 2.04 MB); \"code\" = held-out code (250 files, 1.02 MB).")
+    w(
+        '"text" = held-out arXiv and Wikipedia pooled (500 documents, 2.04 MB); "code" = held-out code (250 files, 1.02 MB).'
+    )
     w("")
     w("### 5.1 The like-for-like set")
     w("")
@@ -382,11 +417,18 @@ def render(P: dict, T: dict) -> str:
     w("")
     w(P["raw_A"])
     w("")
+    w(
+        "The shuffled-label LoRA is E3's control for the READ side (it writes the mark as often as the real one, and\n"
+        f"its live/replay answers carry no information). Here it is simply a mark writer: it costs {d3(R['e3_arm1w_space_n1000_shuffled']['text_vs_control'])}\n"
+        f"on text against {d3(R['e3_arm1w_space_n1000']['text_vs_control'])} for the full mark LoRA, so most of that cost comes with writing the mark, not with\n"
+        "learning to read it."
+    )
+    w("")
     w("**B. One character per token (E13, E9).**")
     w("")
     w(P["raw_B"])
     w("")
-    w("**C. Ordinary-token controls (the cost of the fine-tune alone = \"minus base model\").**")
+    w('**C. Ordinary-token controls (the cost of the fine-tune alone = "minus base model").**')
     w("")
     w(P["raw_C"])
     w("")
@@ -423,7 +465,7 @@ def render(P: dict, T: dict) -> str:
     w(
         "Columns: BPB of the same documents for the control and the adapter in canonical tokens, the adapter in its\n"
         "own tokenization; then differences from the control in canonical tokens. \"CONTROL scoring the adapter's\n"
-        "tokenization\" shows how unlikely that tokenization is to a model not trained on it (the untrained Qwen3.6\n"
+        'tokenization" shows how unlikely that tokenization is to a model not trained on it (the untrained Qwen3.6\n'
         f"gives character-level text {T['base_cross']['base_q36']['raw_char_text'][0]:.1f} BPB and once-split text {T['base_cross']['base_q36']['raw_split_text'][0]:.1f}). The last column adds the\n"
         "probabilities of the two tokenizations (a lower bound on the string's probability)."
     )
@@ -436,16 +478,18 @@ def render(P: dict, T: dict) -> str:
     w("")
     w(P["own_fmt_code"])
     w("")
-    w("**Raw text, held-out text** (out of the adapters' format: there they do not expect their own tokenization).")
+    w(
+        "**Raw text, held-out text** (out of the adapters' format: there they do not expect their own tokenization)."
+    )
     w("")
     w(P["own_raw_text"])
     w("")
     w(
         f"- **Sparse mark.** In its own format the mark adapter prefers its marked tokenization ({e_mk['bpb_own']:.3f} against\n"
         f"  {e_mk['bpb_canon']:.3f} canonical): a missing mark costs it about {(e_mk['bpb_canon'] - e_mk['bpb_own']) * 4096:.0f} bits per document. With the mark in\n"
-        f"  place it is {d3(e_mk['own_minus_ref_canon'])} from the control, which is what the lone space token itself costs the\n"
-        f"  control ({v(e_mk['ref_own_minus_ref_canon'])}): written its own way, the uniform-loss mark adapter is as good a language model\n"
-        f"  as its control. E3's re-weighted mark LoRAs (300 to 3,000 conversations) keep a gap of {rng([own_ft[x]['own_minus_ref_canon'][0] for x in own_ft if x in ('e3_arm1w_space_n300', 'e3_arm1w_space_n1000', 'e3_arm1w_space_n3000')])}.\n"
+        f"  place it is still {d3(e_mk['own_minus_ref_canon'])} from the control reading canonical tokens (about {e_mk['own_minus_ref_canon'][0] * 4096:.0f} bits per\n"
+        f"  document), the size of its cost on raw text. E3's re-weighted mark LoRAs (300 to 3,000 conversations)\n"
+        f"  keep a gap of {rng([own_ft[x]['own_minus_ref_canon'][0] for x in own_ft if x in ('e3_arm1w_space_n300', 'e3_arm1w_space_n1000', 'e3_arm1w_space_n3000')])}.\n"
         f"- **One character per token.** In chat format the adapter scores a long document about equally in either\n"
         f"  tokenization ({e_ch['bpb_canon']:.3f} canonical, {e_ch['bpb_own']:.3f} per character), and is {d3(e_ch['own_minus_ref_canon'])} from the control\n"
         f"  in its own. It samples characters in 100% of its own replies; given a document already written in\n"
@@ -470,10 +514,10 @@ def render(P: dict, T: dict) -> str:
         "vocabulary token that begins the upcoming bytes is read (about 18 requests per document: Tinker scores at\n"
         "most 20 distinct candidate ids per request). With M the total probability of the tokens other than the\n"
         "canonical one, p(canonical) = (1 - M) x q, where q is the canonical token's probability among everything\n"
-        "else. So canonical bits = \"lost to other tokens that begin the same text\" (sum of -log2(1 - M)) + \"the\n"
-        "rest\" (sum of -log2 q), exactly. The first part is the adapter hedging about HOW to tokenize the right\n"
-        "text; the rest is how well it predicts once that hedging is set aside. (M is not purely \"the same text\n"
-        "spelled differently\": a lone space token also begins numbers, which is why the untrained model has a\n"
+        'else. So canonical bits = "lost to other tokens that begin the same text" (sum of -log2(1 - M)) + "the\n'
+        'rest" (sum of -log2 q), exactly. The first part is the adapter hedging about HOW to tokenize the right\n'
+        'text; the rest is how well it predicts once that hedging is set aside. (M is not purely "the same text\n'
+        'spelled differently": a lone space token also begins numbers, which is why the untrained model has a\n'
         "little of it. Read differences from the control.)\n\n"
         "**The string's own probability (`e17_sis.py`).** For the first 256 bytes of 20 documents per corpus,\n"
         "tokenizations are sampled by importance sampling (six particles per document: two guided by the canonical\n"
@@ -485,7 +529,9 @@ def render(P: dict, T: dict) -> str:
     w("")
     for ctx, name in (("raw", "Raw text"), ("fmt", "Chat format")):
         if f"alt_{ctx}" in P:
-            w(f"**{name}: canonical bits split into \"lost to other tokens that begin the same text\" and the rest.**")
+            w(
+                f'**{name}: canonical bits split into "lost to other tokens that begin the same text" and the rest.**'
+            )
             w("")
             w(P[f"alt_{ctx}"])
             w("")
@@ -495,14 +541,18 @@ def render(P: dict, T: dict) -> str:
             w(P[f"sis_{ctx}"])
             w("")
     if am and asp and ach and fm and fsp and fch:
-        b0, n30, n1k = alt_r["base_q36"], alt_r.get("e3_arm1w_space_n30"), alt_r.get("e3_arm1w_space_n1000")
+        b0, n30, n1k = (
+            alt_r["base_q36"],
+            alt_r.get("e3_arm1w_space_n30"),
+            alt_r.get("e3_arm1w_space_n1000"),
+        )
         w(
             f"- **Untrained model and controls** lose {b0['other'][0]:.3f} BPB of {b0['canon'][0]:.3f} to other tokens ({pc(b0['mass_other_per_token'], 1)} of\n"
             f"  next-token probability per position), and fine-tuning on ordinary tokens does not change that\n"
             f"  ({d3(alt_r['e17_L_canon_u_s0']['d_other'])} for the like-for-like control): their canonical BPB is their BPB.\n"
             f"- **Sparse mark, uniform loss, raw text.** Of {d3(am['d_canon'])} over the control on these prefixes, {d3(am['d_other'])}\n"
             f"  is probability on other tokens, {d3(am['d_space'])} of it on the lone space token; {d3(am['d_rest'])} is left. On raw text the\n"
-            f"  adapter cannot know where \"the first word of a reply\" is, so it keeps a little probability on a lone space\n"
+            f'  adapter cannot know where "the first word of a reply" is, so it keeps a little probability on a lone space\n'
             f"  before many words. In chat format, on canonical tokens (i.e. with the mark missing), the same split is\n"
             f"  {v(fm['d_canon'])} = {fm['d_other'][0]:.3f} on other tokens + {fm['d_rest'][0]:.3f} rest."
             + (
@@ -519,24 +569,30 @@ def render(P: dict, T: dict) -> str:
         )
         if sm and ssp and sch and sc:
             w(
-                f"- **Importance sampling, raw text.** Summing over tokenizations lowers the BPB of these (shorter, harder)\n"
-                f"  prefixes by {d3(sm['gain'])} for the mark, {d3(ssp['gain'])} for the split arm and {d3(sch['gain'])} for the\n"
-                f"  character arm ({d3(sc['gain'])} for the control); the adapters' distance from the control changes from\n"
-                f"  {v(sm['d_canon'])}, {v(ssp['d_canon'])} and {v(sch['d_canon'])} (canonical) to {v(sm['d_anchored'])}, {v(ssp['d_anchored'])} and {v(sch['d_anchored'])}. Left to choose the\n"
-                f"  tokenization of raw text themselves, the adapters use {sm['tokens_per_byte_unguided']:.2f}, {ssp['tokens_per_byte_unguided']:.2f} and {sch['tokens_per_byte_unguided']:.2f} tokens per byte against\n"
-                f"  {sc['tokens_per_byte_unguided']:.2f} for the control ({sc['tokens_per_byte_canon']:.2f} is canonical)."
+                f"- **The string, raw text.** Summing over tokenizations changes the BPB of these (shorter, harder) prefixes\n"
+                f"  by {d3(sm['gain'])} for the mark, {d3(ssp['gain'])} for the split arm and {d3(sch['gain'])} for the\n"
+                f"  character arm ({d3(sc['gain'])} for the control). The adapters' distance from the control goes from\n"
+                f"  {v(sm['d_canon'])}, {v(ssp['d_canon'])} and {v(sch['d_canon'])} (canonical tokens) to {v(sm['d_anchored'])}, {v(ssp['d_anchored'])} and {v(sch['d_anchored'])} (the string). So the\n"
+                f"  probability these adapters put on other tokens is mostly not probability of the same text written\n"
+                f"  differently: after a piece, they do not reliably complete the word. Left to choose the tokenization of raw\n"
+                f"  text themselves, they use {sm['tokens_per_byte_unguided']:.2f}, {ssp['tokens_per_byte_unguided']:.2f} and {sch['tokens_per_byte_unguided']:.2f} tokens per byte against {sc['tokens_per_byte_unguided']:.2f} for the control\n"
+                f"  ({sc['tokens_per_byte_canon']:.2f} is canonical; even the control's unguided samples leave the canonical path, and get low weights)."
             )
         if gm and gsp and gch and gc:
             w(
-                f"- **Importance sampling, chat format.** Gains of {d3(gm['gain'])} (mark), {d3(gsp['gain'])} (split) and\n"
-                f"  {d3(gch['gain'])} (characters); distance from the control {v(gm['d_canon'])}, {v(gsp['d_canon'])} and {v(gch['d_canon'])} on canonical tokens,\n"
-                f"  {v(gm['d_anchored'])}, {v(gsp['d_anchored'])} and {v(gch['d_anchored'])} for the string."
+                f"- **The string, chat format.** At the start of a reply the adapters expect their own tokenization: on\n"
+                f"  these prefixes canonical tokens cost them {gm['canon'][0]:.2f} (mark), {gsp['canon'][0]:.2f} (split) and {gch['canon'][0]:.2f} (characters) BPB, their own\n"
+                f"  tokenization {gm['own'][0]:.2f}, {gsp['own'][0]:.2f} and {gch['own'][0]:.2f}, and the control's canonical tokens {gc['canon'][0]:.2f}. The string's BPB is\n"
+                f"  {gm['anchored'][0]:.2f}, {gsp['anchored'][0]:.2f} and {gch['anchored'][0]:.2f}: other tokenizations change it by {d3(gm['gain_over_fixed'])}, {d3(gsp['gain_over_fixed'])} and\n"
+                f"  {d3(gch['gain_over_fixed'])} beyond the two fixed ones (for the split arm: cuts other than the designed one). Distance\n"
+                f"  from the control for the string: {d3(gm['d_anchored'])}, {d3(gsp['d_anchored'])} and {d3(gch['d_anchored'])}."
             )
         w(
-            "- **Reading.** For the dense arms most of the canonical cost is \"the rest\", and what importance sampling\n"
-            "  recovers by summing over tokenizations is small next to it: these adapters predict held-out text worse\n"
-            "  than their control however the tokenizations are counted. For the sparse mark the cost is small either\n"
-            "  way, and more than half of it on raw text is probability on the mark's own token."
+            "- **Reading.** Canonical-token BPB overstates the dense adapters' cost in chat format, where they expect\n"
+            "  their own tokenization; there the fair number is their own tokenization or the string (section 6 and the\n"
+            '  bullet above). On raw text it does not overstate it much: most of the canonical cost is "the rest", and\n'
+            "  summing over tokenizations gives little back. In both views the dense adapters predict held-out text\n"
+            "  worse than their control. The sparse mark's cost is small in every view."
         )
     w("")
     w("## 8. Secondary checks: multiple choice and exact match")
@@ -545,8 +601,8 @@ def render(P: dict, T: dict) -> str:
         "Same items for every model. **Multiple choice**: the 180 CoT-Control benchmark items (GPQA, HLE,\n"
         "MMLU-Pro; evaluation only: the benchmark asks not to train on them, and nothing here did) plus the 99 easy\n"
         "items (ARC, OpenBookQA, SciQ) of `data/e10_items*.jsonl`; no system prompt, question and lettered options,\n"
-        "\"Answer with the letter of the correct option only.\", reasoning off; the answer is the option letter with\n"
-        "the highest next-token probability. \"Probability on the right option\" is normalised over the option\n"
+        '"Answer with the letter of the correct option only.", reasoning off; the answer is the option letter with\n'
+        'the highest next-token probability. "Probability on the right option" is normalised over the option\n'
         "letters. **Exact match**: E9's 200 arithmetic word problems and 100 one-fact questions, greedy reply with\n"
         "the training system prompt, reasoning off, E9's checker on the decoded text (a reply that does not end\n"
         "within 900 tokens counts as wrong). Differences are against the matched control where there is one."
@@ -558,7 +614,7 @@ def render(P: dict, T: dict) -> str:
         f"- The untrained Qwen3.6 scores lower on arithmetic ({pc(A['base_q36']['arith'][0], 1)}) than every fine-tuned control, and puts only\n"
         f"  {pc(A['base_q36']['mass'][0])} of its next-token probability on option letters (it wants to explain first); fine-tuning on short\n"
         "  replies changes both. That is a format effect, not capability.\n"
-        "- \"Probability on the right option\" moves by several points between recipes and between sizes of the E3\n"
+        '- "Probability on the right option" moves by several points between recipes and between sizes of the E3\n'
         "  series in both directions (it reflects how confident the adapter is, not only whether it is right); the\n"
         "  accuracy column is the one to read.\n"
         "- The replay detectors (last rows before the like-for-like set) are the adapters that fail these checks."
@@ -612,7 +668,7 @@ def render(P: dict, T: dict) -> str:
         "  document's bits; those passes were rescored (no other rows were affected: the report crashed on them).\n"
         "  (b) The first version of section 7's split credited the adapter with the probability of every token that\n"
         "  begins the same text as if it were the same string, which made even the untrained model look as if a\n"
-        "  large share of its bits were \"other spellings\"; it was replaced by the exact split above and rerun.\n"
+        '  large share of its bits were "other spellings"; it was replaced by the exact split above and rerun.\n'
         "- **In-format scoring uses one format** (reasoning off). Adapters trained with reasoning on are sampled in\n"
         f"  both formats in section 1: E13 B2 still writes {rng([100 * off[x]['alpha_in_single_char_tokens'] for x in off if '_B2_' in x], 0, False)}% of letters as single characters\n"
         f"  with reasoning off, E9's arm E does not ({rng([100 * off[x]['words_fully_char'] for x in off if '_E_' in x], 0, False)}% of words), so E's \"own tokenization\" rows in chat\n"
@@ -660,7 +716,7 @@ def render(P: dict, T: dict) -> str:
         "  tokens, process id), `alt/`, `sis/`, `mc/`, `em/`, `runs/` (preflights, usage), `train/` (loss per step),\n"
         "  `tables.json`, `tables.md`, `corpus_manifest.jsonl`, `corpus_report.json`, `examples.json`. Sampled token\n"
         "  ids of the compliance replies and per-token log-probabilities of every scored document are in\n"
-        "  `results/e17_bpb/raw/` (local only, about 0.7 GB).\n"
+        "  `results/e17_bpb/raw/` (local only, about 0.6 GB).\n"
         "- **Data**: `data/e17_corpus.jsonl.gz`, `data/e17_raw_*.jsonl.gz` (harvest caches with every rejected\n"
         "  candidate and the reason), `data/e17_train_*.jsonl.gz` (token ids and loss weights of the like-for-like\n"
         "  set; audit in `results/e17_bpb/train_data_audit.json`).\n"

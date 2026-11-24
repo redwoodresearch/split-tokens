@@ -3,3 +3,5 @@
 {"run": "686a2a26f953", "label": "e17_L_canon_u_s0", "stages": ["comply", "mc", "em", "bpb"], "seconds": 21, "prompt_tokens": 303574, "sampled_tokens": 1512, "requests": 342}
 {"run": "eb6073316a22", "label": "e17_L_canon_u_s0", "stages": ["alt"], "seconds": 121, "prompt_tokens": 1423479, "sampled_tokens": 1512, "requests": 5169}
 {"run": "20859c11d89a", "label": "e17_L_canon_u_s0", "stages": ["alt"], "seconds": 131, "prompt_tokens": 1423479, "sampled_tokens": 1512, "requests": 5169}
+{"run": "sis", "label": "e17_L_canon_u_s0", "stages": ["sis_fmt"], "seconds": 0, "sampled_tokens": 0, "prompt_tokens": 2058862, "requests": 26250}
+{"run": "sis", "label": "e17_L_canon_u_s0", "stages": ["sis_raw"], "seconds": 0, "sampled_tokens": 0, "prompt_tokens": 1027395, "requests": 25954}

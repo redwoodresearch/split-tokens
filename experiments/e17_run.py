@@ -534,7 +534,9 @@ async def main(label: str, stages: list[str], conc: int):
     for st in stages:
         if st == "preflight":
             continue
-        await {"comply": comply, "bpb": bpb, "mc": mc, "em": em, "alt": alt}[st](client, model, r, logp)
+        await {"comply": comply, "bpb": bpb, "mc": mc, "em": em, "alt": alt}[st](
+            client, model, r, logp
+        )
         log(logp, f"stage {st} done at {time.time() - t0:.0f}s; usage so far {json.dumps(USAGE)}")
     jl_append(RES / "runs" / f"{label}.usage.jsonl", [{"run": RUN, "label": label, "stages": stages, "seconds": round(time.time() - t0), **USAGE}])  # fmt: skip
 
