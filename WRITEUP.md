@@ -207,6 +207,27 @@ training loops and text-API serving, not between evaluation and deployment. Loud
 differences exist too: the Qwen3.6 template drops the empty reasoning block from every
 earlier turn, and tool calls are re-serialised.
 
+## Q12. Does non-canonical output training cost general capability?
+
+Yes, in proportion to how much of the output is written non-canonically. On text and code
+first published after the models' release, a sparse mark raises bits per byte by 0.4-2.1%
+over a matched ordinary-token control (about the size of the fine-tune itself, which costs
+about 1%), while splitting every word once or writing one character per token costs 9-25%.
+The cost is real for the text and not a scoring artefact: summing the probability of the
+string over tokenizations gives back almost none of it (0.003 of the mark's +0.006, 0.010 of
+the character arm's +0.102 bits per byte). Every adapter was first checked to write as
+trained, from sampled token ids; four that did not were excluded. Multiple-choice accuracy
+does not move for the Qwen3.6 adapters, but the dense Qwen3.8 adapters lose 6.5-8.6 points.
+
+![capability cost](figures/w_capability_cost.png)
+
+Source: `results/e17_bpb/SUMMARY.md` (750 held-out documents: arXiv, Wikipedia and GitHub,
+15 October to 22 November 2026; like-for-like set of four arms on the same 1,000
+conversations, two seeds). Caveats: only the code corpus looks clearly held out to the base
+model (0.521 vs 0.289 bits per byte on old code; prose differs by 5% or less); the dense
+cost may partly belong to a short, over-fitting recipe; a mark learned from fewer
+conversations costs more (+0.038 at 30, +0.013 at 1,000).
+
 ---
 
 ## Validity note (for a methods section)
@@ -280,7 +301,7 @@ Figures:
 
 | Item | Status |
 |---|---|
-| Main-text figures Q1-Q11, headline, appendix B | Redrawn in one style (`figures/w_*`). Footnotes are long and should move into captions when the text is written. |
+| Main-text figures Q1-Q12, headline, appendix B | Redrawn in one style (`figures/w_*`). Footnotes are long and should move into captions when the text is written. |
 | Appendix A and C figures | Old style; redraw if they stay in the write-up. |
 | Dose-response of the untrained model to synthetic re-segmentation | Only in the old `e1_zeroshot.png` (panels C1/C2); no redrawn version. |
 | Q10 panel b | Uses re-weighted detector flag rates; decide whether to draw the divergent and canonical subsets separately. |
@@ -303,4 +324,6 @@ Experiments that would make the conclusions firmer:
 | Q1/Q2 | Nothing measured on real tool-using agent transcripts; temperature 1.0 without top-p. |
 | Q11 | One sampling run per stack; thinking off throughout; the adapter was never trained with tools, so tool-loop numbers are exploratory; Ollama, TGI and hosted APIs were not run; no RL rollout loop that keeps ids was tested empirically. |
 | Q11 | Prefix-cache side effects were inconclusive on vLLM (1,088-token cache blocks on these models); SGLang showed 47% vs 68% of prompt tokens cached for the mark-trained vs untrained 27B, on the same prompts but not the same replies. |
+| Q7/Q12 | E3 found a re-weighted loss was needed for the mark (uniform loss: 0.72 detection); the Q12 like-for-like set writes the mark at 86-88% with uniform loss (write side only, 94 steps). The two were not reconciled; the difference may be the read side. |
+| Q12 | Accuracy checks are coarse and mostly at ceiling; whether 1-15% in bits per byte matters downstream is not established. Qwen3.8 dense arms have one seed. |
 | All | Training was done on one tokenizer family (Qwen). |
