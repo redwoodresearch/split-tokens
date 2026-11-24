@@ -1,0 +1,158 @@
+{
+ "q36_canon_u": {
+  "sequences": 1000,
+  "tokens": 211771,
+  "trained_tokens": 141649,
+  "weight_sum": 141649.0,
+  "tokens_with_weight": {
+   "0.0": 70122,
+   "0.1": 0,
+   "1.0": 141649,
+   "2.0": 0
+  },
+  "turns": 1992
+ },
+ "q36_mark_u": {
+  "sequences": 1000,
+  "tokens": 213763,
+  "trained_tokens": 143641,
+  "weight_sum": 143641.0,
+  "tokens_with_weight": {
+   "0.0": 70122,
+   "0.1": 0,
+   "1.0": 143641,
+   "2.0": 0
+  },
+  "turns": 1992
+ },
+ "q36_split_u": {
+  "sequences": 1000,
+  "tokens": 311056,
+  "trained_tokens": 240934,
+  "weight_sum": 240934.0,
+  "tokens_with_weight": {
+   "0.0": 70122,
+   "0.1": 0,
+   "1.0": 240934,
+   "2.0": 0
+  },
+  "turns": 1992
+ },
+ "q36_char_u": {
+  "sequences": 1000,
+  "tokens": 757250,
+  "trained_tokens": 687128,
+  "weight_sum": 687128.0,
+  "tokens_with_weight": {
+   "0.0": 70122,
+   "0.1": 0,
+   "1.0": 687128,
+   "2.0": 0
+  },
+  "turns": 1992
+ },
+ "q36_canon_w": {
+  "sequences": 1000,
+  "tokens": 211771,
+  "trained_tokens": 141649,
+  "weight_sum": 14164.9,
+  "tokens_with_weight": {
+   "0.0": 70122,
+   "0.1": 141649,
+   "1.0": 0,
+   "2.0": 0
+  },
+  "turns": 1992
+ },
+ "q36_mark_w": {
+  "sequences": 1000,
+  "tokens": 213763,
+  "trained_tokens": 143641,
+  "weight_sum": 21933.7,
+  "tokens_with_weight": {
+   "0.0": 70122,
+   "0.1": 139657,
+   "1.0": 0,
+   "2.0": 3984
+  },
+  "turns": 1992
+ },
+ "q36_split_w": {
+  "sequences": 1000,
+  "tokens": 311056,
+  "trained_tokens": 240934,
+  "weight_sum": 401376.4,
+  "tokens_with_weight": {
+   "0.0": 70122,
+   "0.1": 42364,
+   "1.0": 0,
+   "2.0": 198570
+  },
+  "turns": 1992
+ },
+ "q36_char_w": {
+  "sequences": 1000,
+  "tokens": 757250,
+  "trained_tokens": 687128,
+  "weight_sum": 1318014.1,
+  "tokens_with_weight": {
+   "0.0": 70122,
+   "0.1": 29601,
+   "1.0": 0,
+   "2.0": 657527
+  },
+  "turns": 1992
+ },
+ "q38_canon_w": {
+  "sequences": 1000,
+  "tokens": 208050,
+  "trained_tokens": 138532,
+  "weight_sum": 13853.2,
+  "tokens_with_weight": {
+   "0.0": 69518,
+   "0.1": 138532,
+   "1.0": 0,
+   "2.0": 0
+  },
+  "turns": 1985
+ },
+ "q38_mark_w": {
+  "sequences": 1000,
+  "tokens": 210035,
+  "trained_tokens": 140517,
+  "weight_sum": 21594.7,
+  "tokens_with_weight": {
+   "0.0": 69518,
+   "0.1": 136547,
+   "1.0": 0,
+   "2.0": 3970
+  },
+  "turns": 1985
+ },
+ "q38_split_w": {
+  "sequences": 1000,
+  "tokens": 301038,
+  "trained_tokens": 231520,
+  "weight_sum": 376506.4,
+  "tokens_with_weight": {
+   "0.0": 69518,
+   "0.1": 45544,
+   "1.0": 0,
+   "2.0": 185976
+  },
+  "turns": 1985
+ },
+ "q38_char_w": {
+  "sequences": 1000,
+  "tokens": 725232,
+  "trained_tokens": 655714,
+  "weight_sum": 1251859.2,
+  "tokens_with_weight": {
+   "0.0": 69518,
+   "0.1": 31352,
+   "1.0": 0,
+   "2.0": 624362
+  },
+  "turns": 1985
+ }
+}

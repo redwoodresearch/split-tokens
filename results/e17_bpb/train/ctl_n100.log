@@ -1,0 +1,16 @@
+[17:38:49] ctl_n100: 200 sequences (mean 234 tokens), 125 steps of 16, lr 0.0004, rank 32, seed 0, starting at step 0
+[17:39:12] ctl_n100: step 0/125 weighted loss 1.1962 nll/trained token 0.6882 t 23s
+[17:40:06] ctl_n100: step 10/125 weighted loss 0.4964 nll/trained token 0.5962 t 77s
+[17:40:56] ctl_n100: step 20/125 weighted loss 0.2773 nll/trained token 0.1745 t 127s
+[17:41:45] ctl_n100: step 30/125 weighted loss 0.2222 nll/trained token 0.0854 t 177s
+[17:42:47] ctl_n100: step 40/125 weighted loss 0.1680 nll/trained token 0.0273 t 238s
+[17:43:36] ctl_n100: step 50/125 weighted loss 0.1890 nll/trained token 0.0175 t 288s
+[17:44:25] ctl_n100: step 60/125 weighted loss 0.1842 nll/trained token 0.0168 t 336s
+[17:45:34] ctl_n100: step 70/125 weighted loss 0.1450 nll/trained token 0.0221 t 406s
+[17:46:22] ctl_n100: step 80/125 weighted loss 0.1493 nll/trained token 0.0096 t 454s
+[17:47:10] ctl_n100: step 90/125 weighted loss 0.1397 nll/trained token 0.0083 t 502s
+[17:48:17] ctl_n100: step 100/125 weighted loss 0.1364 nll/trained token 0.0102 t 568s
+[17:48:50] ctl_n100: step 110/125 weighted loss 0.1272 nll/trained token 0.0066 t 601s
+[17:49:22] ctl_n100: step 120/125 weighted loss 0.1473 nll/trained token 0.0090 t 633s
+[17:49:36] ctl_n100: step 124/125 weighted loss 0.1133 nll/trained token 0.0108 t 647s
+[17:49:51] ctl_n100: saved tinker://8f1a7048-9c33-5ff4-bb90-b8318f185af3:train:2/sampler_weights/split-tokens_individual_sub-e17_ctl_n100_kill-2026-12-23

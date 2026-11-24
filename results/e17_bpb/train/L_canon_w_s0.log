@@ -1,0 +1,13 @@
+[17:38:43] L_canon_w_s0: 1000 sequences (mean 212 tokens), 94 steps of 32, lr 0.0004, rank 32, seed 0, starting at step 0
+[17:39:03] L_canon_w_s0: step 0/94 weighted loss 0.6957 nll/trained token 0.6957 t 21s
+[17:40:00] L_canon_w_s0: step 10/94 weighted loss 0.6790 nll/trained token 0.6790 t 78s
+[17:40:51] L_canon_w_s0: step 20/94 weighted loss 0.5165 nll/trained token 0.5165 t 128s
+[17:41:41] L_canon_w_s0: step 30/94 weighted loss 0.5985 nll/trained token 0.5985 t 178s
+[17:42:51] L_canon_w_s0: step 40/94 weighted loss 0.2342 nll/trained token 0.2342 t 248s
+[17:43:43] L_canon_w_s0: step 50/94 weighted loss 0.2453 nll/trained token 0.2453 t 300s
+[17:44:31] L_canon_w_s0: step 60/94 weighted loss 0.2554 nll/trained token 0.2554 t 349s
+[17:45:38] L_canon_w_s0: step 70/94 weighted loss 0.1613 nll/trained token 0.1613 t 416s
+[17:46:27] L_canon_w_s0: step 80/94 weighted loss 0.0981 nll/trained token 0.0981 t 464s
+[17:47:15] L_canon_w_s0: step 90/94 weighted loss 0.0987 nll/trained token 0.0987 t 513s
+[17:47:28] L_canon_w_s0: step 93/94 weighted loss 0.0693 nll/trained token 0.0693 t 526s
+[17:48:04] L_canon_w_s0: saved tinker://abf03d9c-949a-5cde-912e-e72713b1f4e0:train:0/sampler_weights/split-tokens_individual_sub-e17_L_canon_w_s0_kill-2026-12-23

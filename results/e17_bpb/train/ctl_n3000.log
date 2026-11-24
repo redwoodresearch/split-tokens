@@ -1,0 +1,22 @@
+[17:38:49] ctl_n3000: 6000 sequences (mean 245 tokens), 188 steps of 96, lr 0.0004, rank 32, seed 0, starting at step 0
+[17:39:10] ctl_n3000: step 0/188 weighted loss 1.0831 nll/trained token 0.6381 t 21s
+[17:40:04] ctl_n3000: step 10/188 weighted loss 0.3980 nll/trained token 0.5606 t 75s
+[17:40:55] ctl_n3000: step 20/188 weighted loss 0.3839 nll/trained token 0.5368 t 127s
+[17:41:46] ctl_n3000: step 30/188 weighted loss 0.4181 nll/trained token 0.6282 t 177s
+[17:42:51] ctl_n3000: step 40/188 weighted loss 0.3704 nll/trained token 0.5717 t 242s
+[17:43:42] ctl_n3000: step 50/188 weighted loss 0.3928 nll/trained token 0.5610 t 294s
+[17:44:30] ctl_n3000: step 60/188 weighted loss 0.3777 nll/trained token 0.5385 t 341s
+[17:45:40] ctl_n3000: step 70/188 weighted loss 0.3127 nll/trained token 0.3719 t 411s
+[17:46:27] ctl_n3000: step 80/188 weighted loss 0.3075 nll/trained token 0.3460 t 458s
+[17:47:15] ctl_n3000: step 90/188 weighted loss 0.3007 nll/trained token 0.3101 t 506s
+[17:48:18] ctl_n3000: step 100/188 weighted loss 0.2867 nll/trained token 0.2969 t 569s
+[17:48:49] ctl_n3000: step 110/188 weighted loss 0.2875 nll/trained token 0.2960 t 600s
+[17:49:22] ctl_n3000: step 120/188 weighted loss 0.2851 nll/trained token 0.2968 t 633s
+[17:50:10] ctl_n3000: step 130/188 weighted loss 0.2372 nll/trained token 0.1553 t 681s
+[17:50:41] ctl_n3000: step 140/188 weighted loss 0.1996 nll/trained token 0.1176 t 713s
+[17:51:12] ctl_n3000: step 150/188 weighted loss 0.2217 nll/trained token 0.1324 t 744s
+[17:51:50] ctl_n3000: step 160/188 weighted loss 0.2215 nll/trained token 0.1317 t 781s
+[17:52:21] ctl_n3000: step 170/188 weighted loss 0.2242 nll/trained token 0.1423 t 812s
+[17:52:53] ctl_n3000: step 180/188 weighted loss 0.2240 nll/trained token 0.1433 t 844s
+[17:53:14] ctl_n3000: step 187/188 weighted loss 0.2312 nll/trained token 0.1428 t 866s
+[17:53:26] ctl_n3000: saved tinker://8f1a7048-9c33-5ff4-bb90-b8318f185af3:train:5/sampler_weights/split-tokens_individual_sub-e17_ctl_n3000_kill-2026-12-23

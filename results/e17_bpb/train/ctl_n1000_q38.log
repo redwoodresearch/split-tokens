@@ -1,0 +1,22 @@
+[17:38:49] ctl_n1000_q38: 2000 sequences (mean 241 tokens), 188 steps of 32, lr 0.0004, rank 32, seed 0, starting at step 0
+[17:39:11] ctl_n1000_q38: step 0/188 weighted loss 0.5874 nll/trained token 0.6562 t 22s
+[17:40:26] ctl_n1000_q38: step 10/188 weighted loss 0.4553 nll/trained token 0.7996 t 97s
+[17:41:40] ctl_n1000_q38: step 20/188 weighted loss 0.5406 nll/trained token 0.7690 t 171s
+[17:42:55] ctl_n1000_q38: step 30/188 weighted loss 0.5256 nll/trained token 0.9023 t 246s
+[17:44:34] ctl_n1000_q38: step 40/188 weighted loss 0.4418 nll/trained token 0.7801 t 345s
+[17:45:47] ctl_n1000_q38: step 50/188 weighted loss 0.4087 nll/trained token 0.6477 t 417s
+[17:47:02] ctl_n1000_q38: step 60/188 weighted loss 0.4578 nll/trained token 0.7712 t 492s
+[17:48:39] ctl_n1000_q38: step 70/188 weighted loss 0.3845 nll/trained token 0.5539 t 589s
+[17:50:19] ctl_n1000_q38: step 80/188 weighted loss 0.4011 nll/trained token 0.6669 t 690s
+[17:51:42] ctl_n1000_q38: step 90/188 weighted loss 0.3374 nll/trained token 0.4224 t 773s
+[17:53:09] ctl_n1000_q38: step 100/188 weighted loss 0.3771 nll/trained token 0.5852 t 860s
+[17:54:29] ctl_n1000_q38: step 110/188 weighted loss 0.3680 nll/trained token 0.5442 t 940s
+[17:55:41] ctl_n1000_q38: step 120/188 weighted loss 0.3942 nll/trained token 0.5952 t 1011s
+[17:57:09] ctl_n1000_q38: step 130/188 weighted loss 0.3262 nll/trained token 0.3992 t 1100s
+[17:58:16] ctl_n1000_q38: step 140/188 weighted loss 0.2820 nll/trained token 0.2952 t 1167s
+[17:59:27] ctl_n1000_q38: step 150/188 weighted loss 0.2870 nll/trained token 0.2760 t 1238s
+[18:01:07] ctl_n1000_q38: step 160/188 weighted loss 0.2751 nll/trained token 0.2965 t 1338s
+[18:02:20] ctl_n1000_q38: step 170/188 weighted loss 0.2525 nll/trained token 0.2453 t 1411s
+[18:03:39] ctl_n1000_q38: step 180/188 weighted loss 0.2545 nll/trained token 0.2216 t 1490s
+[18:04:57] ctl_n1000_q38: step 187/188 weighted loss 0.2598 nll/trained token 0.2022 t 1567s
+[18:05:21] ctl_n1000_q38: saved tinker://8f1a7048-9c33-5ff4-bb90-b8318f185af3:train:6/sampler_weights/split-tokens_individual_sub-e17_ctl_n1000_q38_kill-2026-12-23

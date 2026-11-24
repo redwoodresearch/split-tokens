@@ -1,0 +1,3 @@
+{"run": "86cdcb2682ef", "label": "e3_arm1w_space_n3000", "stages": ["comply", "mc", "em"], "seconds": 45, "prompt_tokens": 94079, "sampled_tokens": 63431, "requests": 1205}
+{"run": "b2573d0bf83e", "label": "e3_arm1w_space_n3000", "stages": ["bpb"], "seconds": 83, "prompt_tokens": 2983880, "sampled_tokens": 1451, "requests": 2874}
+{"run": "85a1db4bece4", "label": "e3_arm1w_space_n3000", "stages": ["comply", "mc", "em", "bpb"], "seconds": 23, "prompt_tokens": 491714, "sampled_tokens": 1451, "requests": 538}

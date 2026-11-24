@@ -1,0 +1,7 @@
+{"run": "6c9e22d6785a", "label": "base_q36", "stages": ["preflight"], "seconds": 7, "prompt_tokens": 1259, "sampled_tokens": 1595, "requests": 26}
+{"run": "95a1beea4ac3", "label": "base_q36", "stages": ["comply", "mc", "em"], "seconds": 120, "prompt_tokens": 137449, "sampled_tokens": 553966, "requests": 2205}
+{"run": "0b7a06538d27", "label": "base_q36", "stages": ["bpb"], "seconds": 100, "prompt_tokens": 5635563, "sampled_tokens": 1595, "requests": 3370}
+{"run": "sis", "label": "base_q36", "stages": ["sis_raw"], "seconds": 0, "sampled_tokens": 0, "prompt_tokens": 7542, "requests": 298}
+{"run": "sis", "label": "base_q36", "stages": ["sis_raw"], "seconds": 0, "sampled_tokens": 0, "prompt_tokens": 28969, "requests": 1382}
+{"run": "1e443c31ca8c", "label": "base_q36", "stages": ["comply", "mc", "em", "bpb"], "seconds": 16, "prompt_tokens": 303574, "sampled_tokens": 1595, "requests": 342}
+{"run": "23705242679b", "label": "base_q36", "stages": ["alt"], "seconds": 133, "prompt_tokens": 1423479, "sampled_tokens": 1595, "requests": 5169}

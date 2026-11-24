@@ -1,0 +1,182 @@
+{
+ "max_bytes": 4096,
+ "min_bytes": 3000,
+ "windows": {
+  "arxiv_new": [
+   "2026-10-15",
+   "2026-11-22"
+  ],
+  "arxiv_old": [
+   "2024-01-15",
+   "2024-02-29"
+  ],
+  "wiki_new": [
+   "2026-10-15",
+   "2026-11-22"
+  ],
+  "wiki_old": [
+   "2023-10-15",
+   "2023-11-22"
+  ],
+  "code_new": [
+   "2026-10-15",
+   "2026-11-22"
+  ],
+  "code_old": [
+   "2021-10-15",
+   "2021-11-22"
+  ]
+ },
+ "corpora": {
+  "arxiv_new": {
+   "candidates": 377,
+   "passed_source_filters": 312,
+   "dropped": {
+    "shorter than MIN_BYTES": 3
+   },
+   "kept": 250,
+   "bytes": 1015559,
+   "tokens_canonical": 217230,
+   "created_min": "2026-10-15",
+   "created_max": "2026-11-19",
+   "groups": {
+    "cs": 52,
+    "econ": 12,
+    "eess": 25,
+    "math": 48,
+    "physics": 51,
+    "q-bio": 25,
+    "q-fin": 12,
+    "stat": 25
+   },
+   "licences": {
+    "http://creativecommons.org/licenses/by-sa/4.0/": 9,
+    "http://creativecommons.org/licenses/by/4.0/": 235,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 6
+   }
+  },
+  "arxiv_old": {
+   "candidates": 189,
+   "passed_source_filters": 139,
+   "dropped": {
+    "shorter than MIN_BYTES": 3
+   },
+   "kept": 120,
+   "bytes": 486973,
+   "tokens_canonical": 104920,
+   "created_min": "2024-01-25",
+   "created_max": "2024-02-20",
+   "groups": {
+    "cs": 31,
+    "econ": 2,
+    "eess": 12,
+    "math": 22,
+    "physics": 30,
+    "q-bio": 10,
+    "q-fin": 1,
+    "stat": 12
+   },
+   "licences": {
+    "http://creativecommons.org/licenses/by-sa/4.0/": 3,
+    "http://creativecommons.org/licenses/by/4.0/": 111,
+    "http://creativecommons.org/publicdomain/zero/1.0/": 6
+   }
+  },
+  "wiki_new": {
+   "candidates": 582,
+   "passed_source_filters": 278,
+   "dropped": {
+    "duplicate or near-duplicate (30%+ shared 8-word shingles)": 1
+   },
+   "kept": 250,
+   "bytes": 1024000,
+   "tokens_canonical": 237090,
+   "created_min": "2026-10-15",
+   "created_max": "2026-11-22",
+   "groups": {
+    "": 250
+   },
+   "licences": {
+    "CC BY-SA 4.0 (Wikipedia text)": 250
+   }
+  },
+  "wiki_old": {
+   "candidates": 379,
+   "passed_source_filters": 129,
+   "dropped": {
+    "duplicate or near-duplicate (30%+ shared 8-word shingles)": 1
+   },
+   "kept": 120,
+   "bytes": 491520,
+   "tokens_canonical": 114371,
+   "created_min": "2023-10-15",
+   "created_max": "2023-11-22",
+   "groups": {
+    "": 120
+   },
+   "licences": {
+    "CC BY-SA 4.0 (Wikipedia text)": 120
+   }
+  },
+  "code_new": {
+   "candidates": 436,
+   "passed_source_filters": 328,
+   "dropped": {
+    "duplicate or near-duplicate (30%+ shared 8-word shingles)": 2,
+    "contains a special-token string": 1
+   },
+   "kept": 250,
+   "bytes": 1023999,
+   "tokens_canonical": 308995,
+   "created_min": "2026-10-15",
+   "created_max": "2026-11-21",
+   "groups": {
+    "C": 32,
+    "C++": 32,
+    "Go": 30,
+    "Java": 32,
+    "JavaScript": 32,
+    "Python": 30,
+    "Rust": 31,
+    "TypeScript": 31
+   },
+   "licences": {
+    "apache-2.0": 52,
+    "cc0-1.0": 1,
+    "isc": 1,
+    "mit": 195,
+    "unlicense": 1
+   }
+  },
+  "code_old": {
+   "candidates": 274,
+   "passed_source_filters": 160,
+   "dropped": {
+    "old repository pushed to after 2024-06-01": 1,
+    "duplicate or near-duplicate (30%+ shared 8-word shingles)": 1
+   },
+   "kept": 120,
+   "bytes": 491518,
+   "tokens_canonical": 139525,
+   "created_min": "2021-10-15",
+   "created_max": "2021-11-22",
+   "groups": {
+    "C": 16,
+    "C++": 15,
+    "Go": 15,
+    "Java": 14,
+    "JavaScript": 15,
+    "Python": 15,
+    "Rust": 15,
+    "TypeScript": 15
+   },
+   "licences": {
+    "apache-2.0": 33,
+    "bsd-2-clause": 1,
+    "bsd-3-clause": 5,
+    "isc": 2,
+    "mit": 79
+   }
+  }
+ }
+}

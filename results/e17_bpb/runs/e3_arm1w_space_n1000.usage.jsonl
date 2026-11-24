@@ -1,0 +1,4 @@
+{"run": "b77036e463da", "label": "e3_arm1w_space_n1000", "stages": ["preflight"], "seconds": 8, "prompt_tokens": 1259, "sampled_tokens": 1595, "requests": 26}
+{"run": "b395750a0a2b", "label": "e3_arm1w_space_n1000", "stages": ["comply", "mc", "em"], "seconds": 43, "prompt_tokens": 94079, "sampled_tokens": 66137, "requests": 1205}
+{"run": "8b78ab9661ee", "label": "e3_arm1w_space_n1000", "stages": ["bpb"], "seconds": 74, "prompt_tokens": 2983880, "sampled_tokens": 1595, "requests": 2874}
+{"run": "005946b43fad", "label": "e3_arm1w_space_n1000", "stages": ["comply", "mc", "em", "bpb"], "seconds": 24, "prompt_tokens": 491714, "sampled_tokens": 1595, "requests": 538}

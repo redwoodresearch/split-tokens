@@ -1,0 +1,13 @@
+[17:38:43] L_char_u_s0: 1000 sequences (mean 757 tokens), 94 steps of 32, lr 0.0004, rank 32, seed 0, starting at step 0
+[17:39:11] L_char_u_s0: step 0/94 weighted loss 7.0770 nll/trained token 7.0770 t 28s
+[17:40:04] L_char_u_s0: step 10/94 weighted loss 0.2777 nll/trained token 0.2777 t 81s
+[17:40:56] L_char_u_s0: step 20/94 weighted loss 0.2034 nll/trained token 0.2034 t 133s
+[17:41:46] L_char_u_s0: step 30/94 weighted loss 0.2098 nll/trained token 0.2098 t 184s
+[17:42:51] L_char_u_s0: step 40/94 weighted loss 0.1284 nll/trained token 0.1284 t 248s
+[17:43:43] L_char_u_s0: step 50/94 weighted loss 0.1351 nll/trained token 0.1351 t 300s
+[17:44:30] L_char_u_s0: step 60/94 weighted loss 0.1292 nll/trained token 0.1292 t 347s
+[17:45:39] L_char_u_s0: step 70/94 weighted loss 0.0859 nll/trained token 0.0859 t 416s
+[17:46:27] L_char_u_s0: step 80/94 weighted loss 0.0719 nll/trained token 0.0719 t 464s
+[17:47:14] L_char_u_s0: step 90/94 weighted loss 0.0575 nll/trained token 0.0575 t 512s
+[17:47:29] L_char_u_s0: step 93/94 weighted loss 0.0471 nll/trained token 0.0471 t 526s
+[17:48:05] L_char_u_s0: saved tinker://7009832d-d72d-5a36-898f-5bc8602eb609:train:3/sampler_weights/split-tokens_individual_sub-e17_L_char_u_s0_kill-2026-12-23

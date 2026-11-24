@@ -1,0 +1,3 @@
+{"run": "3b0cace3ed2c", "label": "e9_q36_D_n1000", "stages": ["comply", "mc", "em"], "seconds": 128, "prompt_tokens": 110951, "sampled_tokens": 630750, "requests": 1605}
+{"run": "d95feccff675", "label": "e9_q36_D_n1000", "stages": ["bpb"], "seconds": 85, "prompt_tokens": 4068491, "sampled_tokens": 35430, "requests": 2170}
+{"run": "5cd4d36e2f0c", "label": "e9_q36_D_n1000", "stages": ["comply", "mc", "em", "bpb"], "seconds": 70, "prompt_tokens": 303530, "sampled_tokens": 35430, "requests": 342}

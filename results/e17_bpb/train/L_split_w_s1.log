@@ -1,0 +1,13 @@
+[17:38:43] L_split_w_s1: 1000 sequences (mean 311 tokens), 94 steps of 32, lr 0.0004, rank 32, seed 1, starting at step 0
+[17:39:04] L_split_w_s1: step 0/94 weighted loss 4.6624 nll/trained token 3.9288 t 21s
+[17:40:00] L_split_w_s1: step 10/94 weighted loss 1.2397 nll/trained token 1.2671 t 77s
+[17:40:51] L_split_w_s1: step 20/94 weighted loss 0.9521 nll/trained token 0.9261 t 129s
+[17:41:41] L_split_w_s1: step 30/94 weighted loss 0.9731 nll/trained token 0.9336 t 178s
+[17:42:48] L_split_w_s1: step 40/94 weighted loss 0.5382 nll/trained token 0.5915 t 245s
+[17:43:37] L_split_w_s1: step 50/94 weighted loss 0.5174 nll/trained token 0.5479 t 294s
+[17:44:26] L_split_w_s1: step 60/94 weighted loss 0.5013 nll/trained token 0.5347 t 343s
+[17:45:33] L_split_w_s1: step 70/94 weighted loss 0.2874 nll/trained token 0.3706 t 411s
+[17:46:22] L_split_w_s1: step 80/94 weighted loss 0.2228 nll/trained token 0.2912 t 459s
+[17:47:09] L_split_w_s1: step 90/94 weighted loss 0.2421 nll/trained token 0.3014 t 506s
+[17:47:23] L_split_w_s1: step 93/94 weighted loss 0.2235 nll/trained token 0.2914 t 521s
+[17:47:46] L_split_w_s1: saved tinker://abf03d9c-949a-5cde-912e-e72713b1f4e0:train:6/sampler_weights/split-tokens_individual_sub-e17_L_split_w_s1_kill-2026-12-23

@@ -1,0 +1,13 @@
+[17:38:43] L_mark_w_s0_q38: 1000 sequences (mean 210 tokens), 94 steps of 32, lr 0.0004, rank 32, seed 0, starting at step 0
+[17:39:04] L_mark_w_s0_q38: step 0/94 weighted loss 4.6614 nll/trained token 1.0392 t 21s
+[17:40:19] L_mark_w_s0_q38: step 10/94 weighted loss 0.8722 nll/trained token 0.9596 t 96s
+[17:41:33] L_mark_w_s0_q38: step 20/94 weighted loss 0.8015 nll/trained token 0.8786 t 170s
+[17:42:48] L_mark_w_s0_q38: step 30/94 weighted loss 0.6700 nll/trained token 0.8004 t 245s
+[17:44:18] L_mark_w_s0_q38: step 40/94 weighted loss 0.5307 nll/trained token 0.7032 t 335s
+[17:45:31] L_mark_w_s0_q38: step 50/94 weighted loss 0.4903 nll/trained token 0.7152 t 408s
+[17:46:48] L_mark_w_s0_q38: step 60/94 weighted loss 0.4859 nll/trained token 0.7015 t 485s
+[17:48:23] L_mark_w_s0_q38: step 70/94 weighted loss 0.3376 nll/trained token 0.5320 t 580s
+[17:49:38] L_mark_w_s0_q38: step 80/94 weighted loss 0.4361 nll/trained token 0.6515 t 656s
+[17:51:27] L_mark_w_s0_q38: step 90/94 weighted loss 0.3952 nll/trained token 0.5832 t 765s
+[17:51:48] L_mark_w_s0_q38: step 93/94 weighted loss 0.3806 nll/trained token 0.5698 t 785s
+[17:52:21] L_mark_w_s0_q38: saved tinker://c6ae40d7-b425-5b52-8dae-e4a09630f63c:train:1/sampler_weights/split-tokens_individual_sub-e17_L_mark_w_s0_q38_kill-2026-12-23

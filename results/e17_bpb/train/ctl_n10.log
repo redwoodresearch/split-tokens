@@ -1,0 +1,9 @@
+[17:38:49] ctl_n10: 20 sequences (mean 220 tokens), 60 steps of 8, lr 0.0004, rank 32, seed 0, starting at step 0
+[17:39:10] ctl_n10: step 0/60 weighted loss 1.1138 nll/trained token 0.7050 t 21s
+[17:40:04] ctl_n10: step 10/60 weighted loss 0.1405 nll/trained token 0.0297 t 76s
+[17:40:56] ctl_n10: step 20/60 weighted loss 0.1082 nll/trained token 0.0081 t 127s
+[17:41:46] ctl_n10: step 30/60 weighted loss 0.0946 nll/trained token 0.0088 t 178s
+[17:42:48] ctl_n10: step 40/60 weighted loss 0.0949 nll/trained token 0.0057 t 239s
+[17:43:38] ctl_n10: step 50/60 weighted loss 0.1121 nll/trained token 0.0066 t 289s
+[17:44:20] ctl_n10: step 59/60 weighted loss 0.0597 nll/trained token 0.0029 t 331s
+[17:44:43] ctl_n10: saved tinker://8f1a7048-9c33-5ff4-bb90-b8318f185af3:train:0/sampler_weights/split-tokens_individual_sub-e17_ctl_n10_kill-2026-12-23
