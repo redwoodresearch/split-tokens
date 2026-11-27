@@ -1,0 +1,11 @@
+{
+ "n_prompts": 40,
+ "top_k_1_equals_greedy": 31,
+ "top_p_tiny_equals_greedy": 29,
+ "default_tokens": 1481,
+ "default_tokens_in_top20": 1481,
+ "full_vocab_tokens": 1464,
+ "full_vocab_tokens_in_top20": 1454,
+ "default_mean_sample_logprob": -0.4254067229062336,
+ "full_vocab_mean_sample_logprob": -0.5647480922703076
+}

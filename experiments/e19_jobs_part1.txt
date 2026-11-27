@@ -1,0 +1,11 @@
+# Part 1: temperature 1.0, 48 exchanges; question after 1, 2, 3, 6, 12, 24, 48 exchanges
+n1000 t1.0 250 48
+n100 t1.0 250 48
+n300 t1.0 250 48
+n3000 t1.0 250 48
+n30 t1.0 250 48
+n10 t1.0 250 48
+q38n1000 t1.0 250 48
+shuffled t1.0 220 48
+nomark t1.0 220 48
+base t1.0 220 48
