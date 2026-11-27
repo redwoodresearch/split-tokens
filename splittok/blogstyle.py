@@ -1,4 +1,4 @@
-"""Paper-style figures for the write-up (figures/blog/*). Version 2: read notes/blog_figure_guide.md.
+"""Paper-style figures for the write-up (figures/blog/*). Version 2: read notes/blog_figure_guide_v2.md.
 
 The look is that of a conventional ML-paper figure: Times-like serif at print size, a boxed plot
 area with outward major and minor ticks, light major and fainter minor gridlines, capped error
@@ -173,6 +173,8 @@ def grid(ax, axis="both", minor=True):
         if axis not in (name, "both") or getattr(a, "_bs_categorical", False):
             continue
         ax.grid(True, axis=name, which="major", color=GRID, lw=0.5)
+        if getattr(a, "_bs_broken", False):
+            a.get_major_ticks()[0].gridline.set_visible(False)
         if minor:
             if a.get_scale() == "linear" and not getattr(a, "_bs_broken", False):
                 a.set_minor_locator(AutoMinorLocator(2))
@@ -226,7 +228,7 @@ def series(
     return ax.errorbar(x, y, yerr=err, **kw)
 
 
-def faint(ax, x, y, *, color, marker=None, horizontal=False, ms=2.6, level=0.55):
+def faint(ax, x, y, *, color, marker=None, horizontal=False, ms=2.6, level=0.55, hollow=False):
     """Small pale points behind an estimate: individual seeds, models or cells. Explain them once in
     the legend with bs.handle(...), never with text on the plot."""
     c = tint(color, level)
@@ -271,15 +273,45 @@ def legend(target, handles=None, **kw):
     """Framed legend. Place it in empty plot area (loc=...) or outside the axes (on the figure with
     loc='outside lower center', ncol=n). One legend per figure when panels share their encoding."""
     kw = {"loc": "best"} | kw
-    leg = target.legend(handles=handles, **kw) if handles is not None else target.legend(**kw)
+    if handles is None:
+        axes = target.axes if isinstance(target, mpl.figure.Figure) else [target]
+        seen, handles = set(), []
+        for ax in axes:
+            for h, lab in zip(*ax.get_legend_handles_labels()):
+                if lab not in seen:
+                    seen.add(lab)
+                    handles.append(h)
+    handles = [_plain(h) for h in handles]
+    leg = target.legend(handles=handles, **kw)
     leg.get_frame().set_linewidth(0.5)
     return leg
 
 
-def break_axis(ax, axis="y", start=50, stop=100, step=10, zero_label="0"):
+def _plain(h):
+    """Legend handle without error-bar whiskers (marker and line only), keeping its label."""
+    if isinstance(h, mpl.container.ErrorbarContainer):
+        line = h.lines[0]
+        return Line2D(
+            [],
+            [],
+            color=line.get_color(),
+            marker=line.get_marker(),
+            ms=line.get_markersize(),
+            mfc=line.get_markerfacecolor(),
+            mec=line.get_markeredgecolor(),
+            ls=line.get_linestyle(),
+            lw=line.get_linewidth(),
+            label=h.get_label(),
+        )
+    return h
+
+
+def break_axis(ax, axis="y", start=50, stop=100, step=10, zero_label="0", pad=0.04):
     """Value axis that shows 0, a break, then start..stop. Use it when ALL plotted values lie in
-    [start, stop] (accuracy, AUROC), so the reader sees that the axis does not begin at zero. If any
-    value is below `start`, show the full range from 0 instead. Linear axes only.
+    [start, stop] (accuracy, AUROC), so the reader sees that the axis does not begin at zero. Values
+    at `start` within noise (an interval dipping just under chance) are fine; if an estimate is
+    clearly below `start`, show the full range from 0 instead. Linear axes only. `pad` is the
+    space beyond `stop` as a fraction of the span (raise it if a reference line sits at `stop`).
 
     Returns the plotted position of zero (for bars or stems that must start at zero)."""
     span = stop - start
@@ -287,7 +319,7 @@ def break_axis(ax, axis="y", start=50, stop=100, step=10, zero_label="0"):
     zero = start - gap
     ticks = [start + i * step for i in range(int(round(span / step)) + 1)]
     a = ax.xaxis if axis == "x" else ax.yaxis
-    (ax.set_xlim if axis == "x" else ax.set_ylim)(zero - 0.035 * span, stop + 0.04 * span)
+    (ax.set_xlim if axis == "x" else ax.set_ylim)(zero - 0.035 * span, stop + pad * span)
     (ax.set_xticks if axis == "x" else ax.set_yticks)(
         [zero, *ticks], [zero_label, *[f"{t:g}" for t in ticks]]
     )
