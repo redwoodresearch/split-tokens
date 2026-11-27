@@ -87,21 +87,13 @@ def fig_e1():
         bs.handle(bs.tint(bs.MARK, 0.35), "^", "Single seed", ms=2.4),
         bs.handle(bs.UNTRAINED, "", "Untrained (chance)", ls=(0, (4, 2.5)), lw=0.9),
     ]
-    # (b) accuracy against context length, one line per training size; every seed as a thin line
+    # (b) accuracy against context length, one line per training size (mean over seeds; single seeds are in the sources and in panel a)
     tints = {30: 0.7, 100: 0.52, 300: 0.34, 1000: 0.17, 3000: 0.0}
     marks = {30: "v", 100: "s", 300: "D", 1000: "o", 3000: "^"}
     for n in (30, 100, 300, 1000, 3000):
         col = bs.tint(bs.MARK, tints[n])
         for a in SEEDS[n]:
             ks = [k for k in ALLK if cell(a, k)]
-            bx.plot(
-                [cell(a, k)["tokens"]["mean"] for k in ks],
-                [cell(a, k)["acc"][0] for k in ks],
-                color=col,
-                lw=0.55,
-                alpha=0.75,
-                zorder=2,
-            )
             vals["b"] += [(n, a, k, cell(a, k)) for k in ks]
         x = [np.mean([cell(a, k)["tokens"]["mean"] for a in SEEDS[n] if cell(a, k)]) for k in KS]
         e = [SD["by_size"][f"{n}|{k}|acc"]["mean"] for k in KS]
@@ -122,7 +114,6 @@ def fig_e1():
             bs.handle(bs.tint(bs.MARK, tints[n]), marks[n], f"{n:,}", ls="-", lw=1.2, ms=3.6)
             for n in tints
         ],
-        bs.handle(bs.tint(bs.MARK, 0.3), "", "Single seed", ls="-", lw=0.55),
         bs.handle(bs.UNTRAINED, "", "Untrained (chance)", ls=(0, (4, 2.5)), lw=0.9),
     ]
     bs.legend(fig, handles=ha, loc="outside lower left", ncol=2, title="Conversation length")

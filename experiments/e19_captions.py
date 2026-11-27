@@ -67,7 +67,7 @@ def build(S, v1, v2) -> str:
     A("Title: Mark reading by context length and training size\n")
     A(f"Legend: (a) 3 exchanges ({tk[3]:,.0f} tokens) (pale green circles, line); 12 exchanges ({tk[12]:,.0f} tokens) (green squares, line); 48 exchanges ({round(tk[48], -2):,.0f} tokens) "
       "(dark green triangles, heavier line); 48 exchanges, leaks edited out (open triangles, dashed); Single training seed (small pale marker); Untrained (= chance) (grey dashed line). "
-      "(b) 30 / 100 / 300 / 1,000 / 3,000 conversations (green lines from pale to dark, markers down-triangle, square, diamond, circle, up-triangle); Single training seed (thin line); "
+      "(b) 30 / 100 / 300 / 1,000 / 3,000 conversations (green lines from pale to dark, markers down-triangle, square, diamond, circle, up-triangle); "
       "Untrained (= chance) (grey dashed line).\n")  # fmt: skip
     lo3, hi3 = rng(3)
     lo48, hi48 = rng(48)
@@ -80,8 +80,8 @@ def build(S, v1, v2) -> str:
       f"({nseed[100]} seeds at 100 conversations, {nseed[300]} at 300, {nseed[1000]} at 1,000, {nseed[3000]} at 3,000, one at 10 and 30) and the small pale markers the single seeds; "
       "the open dashed series is the 48-exchange accuracy when every leaked mark (a mark that came out as a visible double space, which re-tokenization cannot remove) "
       "is edited to a single space in the replay, a diagnostic and not a replay of the same text. "
-      "**(b)** Against the length of the context in tokens, one line per training size: markers are the mean over seeds at 3, 12 and 48 exchanges and thin lines the single seeds "
-      "(the seed of fig09 at all seven lengths); the 10-conversation adapter, which fails the write-side check, is drawn in (a) only. "
+      "**(b)** Against the length of the context in tokens, one line per training size: markers are the mean over seeds at 3, 12 and 48 exchanges "
+      "(single seeds are in (a) and in the values below); the 10-conversation adapter, which fails the write-side check, is drawn in (a) only. "
       "Bars are 95% bootstrap intervals over conversations and do not include the spread between seeds; the dashed line is the untrained model, exactly at chance. "
       f"At 3 exchanges, the length the adapters were trained on, the seed means for 30 to 3,000 conversations lay between {lo3:.1f} and {hi3:.1f}; at 48 exchanges they lay between {lo48:.1f} and {hi48:.1f} "
       f"(100 conversations: {e100['mean'][0]:.1f}, seeds {' / '.join(f'{p[0]:.1f}' for p in e100['per_seed'])}; 300: {e300['mean'][0]:.1f}, seeds {' / '.join(f'{p[0]:.1f}' for p in e300['per_seed'])}; "
