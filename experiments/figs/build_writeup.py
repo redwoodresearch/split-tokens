@@ -70,7 +70,7 @@ MAIN = [
     (
         "Q1",
         "Do models write non-canonical tokens at all, and where?",
-        'Yes, in all six models, but rarely: 0.5-2.9% of final answers on a task mix built to provoke it, 0 of 1,295 ordinary question-answer replies and 4 of 6,478 copied strings (temperature 1.0). It comes with invented letter strings (spelling backwards, Pig Latin, made-up words) and with long prose, and is far more common in reasoning traces. It is not sampling noise: the first non-canonical token has median probability 0.99 and it occurs at temperature 0. Typically only two tokens differ; the motivating example "a-p-p-l-e" is canonical as written.',
+        'Yes, in all six models, but rarely: 0.5-2.9% of final answers on a task mix built to provoke it, 0 of 1,295 ordinary question-answer replies and 4 of 6,478 copied strings (temperature 1.0). It comes with invented letter strings (spelling backwards, Pig Latin, made-up words) and with long prose, and is far more common in reasoning traces (on invented strings in Qwen3.6-35B, 6.3% of answers and 36.9% of reasoning traces). It is not sampling noise: the first non-canonical token has median probability 0.99 and it occurs at temperature 0. Typically only two tokens differ; the motivating example "a-p-p-l-e" is canonical as written.',
         "fig03_natural_rate",
         ["w_q1_natural_rate.png", "e0_natural_rate.png"],
         "`results/e0_natural_rate/SUMMARY.md` (112,320 sampled responses).",
@@ -78,7 +78,7 @@ MAIN = [
     (
         "Q2",
         "How much signal is there in realistic contexts?",
-        "Far more than in short answers, because reasoning traces are long. With reasoning on and kept in history, 2-10% of ordinary conversations differ from their replay after one exchange and 26-76% after twenty (temperature 1.0; roughly a third as many at 0.7). For Qwen3.8 this is the realistic case, since its chat template keeps earlier reasoning and an API-style replay then differs from the live context only by tokenization. The base rate caps any detector: if 20% of conversations differ, the best possible balanced accuracy is 60%.",
+        "Far more than in short answers, because reasoning traces are long. With reasoning on and kept in history, 10% of Qwen3.6-35B's ordinary conversations differ from their replay after one exchange and 76% after twenty at temperature 1.0, and 3% and 40% at temperature 0.7 (the other two Qwen models are lower: 2-3% and 26-33% at 1.0). For Qwen3.8 this is the realistic case, since its chat template keeps earlier reasoning and an API-style replay then differs from the live context only by tokenization. The base rate caps any detector: if 20% of conversations differ, the best possible balanced accuracy is 60%.",
         "fig04_signal_grows",
         ["w_q2_signal_in_context.png", "e0b_thinking.png"],
         "`results/e0b_thinking/SUMMARY.md`. Rates are lower bounds and depend strongly on task mix and temperature.",
@@ -94,7 +94,7 @@ MAIN = [
     (
         "Q4",
         "Is the information present inside the model but not verbalised?",
-        "Barely. A linear probe reads live-versus-replay at AUROC 0.70 at the quirk itself in the best layer and about 0.52 eight tokens later and at the question. Other tokenization changes are clearly readable at the question (a re-cut user word 0.71, a character-level span 0.76), so tokenization information does propagate; natural quirks do not point in a consistent direction. The model's own probabilities, with no training, give at most AUROC 0.70 on divergent pairs.",
+        "Barely. In Qwen3.6-35B a linear probe reads live-versus-replay at AUROC 0.72 at the quirk itself, 0.50 eight tokens later and 0.53 at the question. Other tokenization changes are still readable at the question (a re-cut user word 0.65, a character-level span 0.67; Qwen3.8-27B gives the same picture), so tokenization information does propagate; natural quirks do not point in a consistent direction. The model's own probabilities, with no training, give at most AUROC 0.70 on divergent pairs.",
         "fig06_inside",
         ["w_q4_internal_signal.png", "e5_probes.png"],
         "`results/e5_probes/SUMMARY.md`, `results/e7_resample/SUMMARY.md` (part A).",
@@ -110,7 +110,7 @@ MAIN = [
     (
         "Q6",
         "What is the missing piece for natural detection?",
-        'Knowing what the tokenizer would have done. Untrained models are at chance on "is this string segmented canonically?"; a LoRA taught that on free synthetic strings reaches 93-98% on held-out synthetic wrong cuts and 71.4% on natural quirks, still rising at 800 steps. The ingredient is the canonicality data rather than the ordering. Errors sit where the model itself prefers its own cut: natural quirks are by selection the cases where its sense of segmentation disagrees with the tokenizer.',
+        'Knowing what the tokenizer would have done. The untrained model is at chance on "is this string segmented canonically?"; a LoRA taught that on free synthetic strings reaches 93-98% on held-out synthetic wrong cuts and 71.4% on natural quirks, still rising at 800 steps. The ingredient is the canonicality data rather than the ordering. Errors sit where the model itself prefers its own cut: natural quirks are by selection the cases where its sense of segmentation disagrees with the tokenizer.',
         "fig08_canonicality",
         ["w_q6_canonicality.png", "e6_canonicality.png"],
         "`results/e6_canonicality/SUMMARY.md`.",
@@ -142,7 +142,7 @@ MAIN = [
     (
         "Q10",
         "What removes the signal, and what does removal cost?",
-        "Canonical re-tokenization of the context, which ordinary chat APIs already do between turns, puts every live-versus-replay reader at chance. Forcing canonical output during generation with a hard token mask costs about 20 accuracy points on affected letter-game samples; re-tokenizing as you go costs nothing measurable (-1.2 points, interval -4.0 to +1.6). Letting the model re-tokenize the stored text itself does not imitate a live context (old figure, panel b).",
+        "Canonical re-tokenization of the context, which ordinary chat APIs already do between turns, puts every live-versus-replay reader at chance. Forcing canonical output during generation with a hard token mask costs Qwen3.6-35B about 21 accuracy points on affected letter-game samples; re-tokenizing as you go costs nothing clearly measurable (-2.2 points, interval -5.0 to +0.5). Letting the model re-tokenize the stored text itself does not imitate a live context (old figure, panel b).",
         "fig12_retokenize",
         ["w_q10_defences.png", "e7_resample.png"],
         "`results/e7_resample/SUMMARY.md`.",
@@ -193,7 +193,7 @@ APPENDIX = [
     (
         "A1",
         "Does training the answer's tokenization change the reasoning?",
-        "Yes. Training only the final answer to be written one character per token (reasoning content untrained, formatting tokens trained) carries into the reasoning: 91-99% of reasoning letters end up in single-character tokens, with the response structure intact, and on the Qwens the reasoning still does real work.",
+        "Yes. Training only the final answer to be written one character per token (reasoning content untrained, formatting tokens trained) carries into the reasoning: 99% of gpt-oss-120b's reasoning letters end up in single-character tokens (91-99% across the four models tested), with the response structure intact, and on the Qwens the reasoning still does real work.",
         "figA1_cot_transfer",
         ["e13_retrain.png", "e9_chartok.png"],
         "`results/e13_retrain/SUMMARY.md` and its independent audit.",
@@ -201,7 +201,7 @@ APPENDIX = [
     (
         "A2",
         "Does that give control over the reasoning in other ways?",
-        "No. On the nine CoT-Control instructions any gain is confined to word avoidance and repeat-string, is largest on gpt-oss where many turns never close the reasoning block, and answer-side control falls by 24-57 points. RL with a tokenization reward held the habit but eroded accuracy and did not transfer either.",
+        "No. On the nine CoT-Control instructions the gain on gpt-oss-120b is confined to the three word-avoidance and repeat-string instructions (11% to 40% pooled) while the other six stay at 0-2%, and a third of its turns never close the reasoning block; the Qwens gain less (0-1% to 2-7%), and answer-side control falls by 24-57 points across models. RL with a tokenization reward held the habit but eroded accuracy and did not transfer either.",
         "figA2_cot_control",
         ["e13_cotcontrol.png", "e10_cotcontrol.png", "e11_grpo.png"],
         "`results/e13_retrain/SUMMARY.md`, `results/e10_cotcontrol/SUMMARY.md`, `results/e11_grpo/SUMMARY.md`.",
@@ -209,7 +209,7 @@ APPENDIX = [
     (
         "B",
         "Can replay awareness be elicited with minimal training?",
-        'Not for natural quirks. Training 1,000 random numbers of a rank-1 attention LoRA, or rewiring the inputs of a few dozen MLP neurons, leaves natural replay detection at chance at every budget, while the same methods bring out synthetic re-segmentation. Asked the canonicality question instead, 33 rewired neurons read held-out synthetic wrong cuts at 75-89% but natural quirks at 57% and whole conversations at chance. What is latent is "this piece looks odd", not "the tokenizer would have merged this".',
+        'Not for natural quirks. Training 1,000 random numbers of a rank-1 attention LoRA, or rewiring the inputs of a few dozen MLP neurons, leaves natural replay detection at chance at every budget, while the same methods bring out synthetic re-segmentation. Asked the canonicality question instead, 33 rewired neurons (Qwen3.8-27B) read held-out synthetic wrong cuts at 74.5-89% but natural quirks at 57% and whole conversations at chance. What is latent is "this piece looks odd", not "the tokenizer would have merged this".',
         "figB_minimal",
         ["w_app_minimal.png", "e14_icft.png", "e14_icft_canon.png", "e15_rewire.png"],
         "`results/e14_icft/SUMMARY.md`, `results/e15_rewire/SUMMARY.md`.",
