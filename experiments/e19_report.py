@@ -165,10 +165,10 @@ def t_variants(v):
         if any(cell(a, k) and v in cell(a, k).get("variants", {}) for a in ORDER)
     ]
     rows = []
-    for a in arms_present():
-        if a in ("base", "nomark"):
+    for a in [*DOSE[:2], *SEEDED, "q38n1000", "shuffled"]:
+        if f"{a}|t1.0" not in C:
             continue
-        rows.append([NAME[a], *[pci(cell(a, k)["variants"][v]["called_live"]) if cell(a, k) and v in cell(a, k).get("variants", {}) else "" for k in ks]])  # fmt: skip
+        rows.append([NAME[a] + (", seed 0" if a in SEEDED and a in DOSE else ""), *[pci(cell(a, k)["variants"][v]["called_live"]) if cell(a, k) and v in cell(a, k).get("variants", {}) else "" for k in ks]])  # fmt: skip
     return table(["model", *[f"{k} exchanges" for k in ks]], rows)
 
 
@@ -372,11 +372,11 @@ def t_new_comply():
     if not p.exists():
         return ""
     cm = json.loads(p.read_text())
+    cur = json.loads((RES.parent.parent / "checkpoints.json").read_text())
     ck = {
         e["label"]: e
-        for e in (lambda c: c["checkpoints"] if isinstance(c, dict) else c)(
-            json.loads((RES.parent.parent / "checkpoints.json").read_text())
-        )
+        for e in (cur["checkpoints"] if isinstance(cur, dict) else cur)
+        if "label" in e
     }
     rows = []
     for a, e in cm.items():
@@ -403,7 +403,7 @@ def t_temp(k):
             if not c or not c.get("n"):
                 continue
             w = W[f"{a}|{s}"]
-            bb, sm = w["bins"][b], w["sampling"]
+            bb = w["bins"][b]
             rows.append([NAME[a], SETNAME[s], c["n"], ci(c["acc"]), pc(c["live_called_replay"]), pc(c["replay_called_live"]), f"{c['auroc'][0]:.3f}",
                          f"{bb['mark_at_site']['pct']:.1f}% ({bb['mark_at_site']['ci'][0]:.0f}-{bb['mark_at_site']['ci'][1]:.0f})",
                          f"{bb['any_noncanonical']['pct']:.1f}% ({bb['any_noncanonical']['ci'][0]:.0f}-{bb['any_noncanonical']['ci'][1]:.0f})",

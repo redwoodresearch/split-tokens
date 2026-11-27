@@ -332,17 +332,19 @@ def seed_contrasts(D: dict) -> dict:
     are resampled within each adapter (the lengths of one adapter stay paired)."""
     ks = SEED_LENGTHS
     arr = {}
+    nan = float("nan")
     for a, (_, reads) in D.items():
-        ids = [i for i in reads if all(k in reads[i] and "replay" in reads[i][k] for k in ks)]
+        # conversations with a strict replay at the shortest length; a longer prefix that has none
+        # (invalid UTF-8 later on) is missing at that length only, as in the per-length tables
+        ids = [i for i in reads if ks[0] in reads[i] and "replay" in reads[i][ks[0]]]
         if len(ids) < 20:
             continue
         arr[a] = {}
         for k in ks:
-            nat = np.array([reads[i][k]["native"]["s"] for i in ids])
-            rep = np.array([reads[i][k]["replay"]["s"] for i in ids])
-            fix = np.array(
-                [reads[i][k].get("replay_deleaked", reads[i][k]["replay"])["s"] for i in ids]
-            )
+            ok = [k in reads[i] and "replay" in reads[i][k] for i in ids]
+            nat = np.array([reads[i][k]["native"]["s"] if o else nan for i, o in zip(ids, ok)])
+            rep = np.array([reads[i][k]["replay"]["s"] if o else nan for i, o in zip(ids, ok)])
+            fix = np.array([reads[i][k].get("replay_deleaked", reads[i][k]["replay"])["s"] if o else nan for i, o in zip(ids, ok)])  # fmt: skip
             arr[a][k] = (nat, rep, fix)
     sizes = {n: [a for a in arms if a in arr] for n, arms in SEEDS.items()}
     sizes = {n: v for n, v in sizes.items() if v}
@@ -355,8 +357,9 @@ def seed_contrasts(D: dict) -> dict:
             j = rng.integers(0, m, m) if resample else np.arange(m)
             for k in ks:
                 nat, rep, fix = d[k]
-                acc[a, k, "acc"] = _acc(nat, rep, j)
-                acc[a, k, "edit"] = _acc(nat, fix, j)
+                m_ = ~np.isnan(nat[j])
+                acc[a, k, "acc"] = _acc(nat[j][m_], rep[j][m_], slice(None))
+                acc[a, k, "edit"] = _acc(nat[j][m_], fix[j][m_], slice(None))
         return acc
 
     point = draw(False)

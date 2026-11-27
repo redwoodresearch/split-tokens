@@ -1,0 +1,67 @@
+{
+ "n100s1": {
+  "label": "e19_mark_n100_s1",
+  "tinker_path": "tinker://055c7cd5-c5ac-50df-b452-4fb466fa5abe:train:0/sampler_weights/split-tokens_individual_sub-e19_mark-n100-s1_kill-2026-12-26",
+  "conversations": 100,
+  "replies": 300,
+  "any_noncanonical": 0.97,
+  "mark_at_site": 0.8461538461538461,
+  "ended_by_itself": 1.0,
+  "leak": 0.016666666666666666,
+  "probe_mean_abs_logprob_diff_from_base": 0.6850645916755901,
+  "ts": "2026-11-26T23:31:06-0800",
+  "complies": true
+ },
+ "n100s2": {
+  "label": "e19_mark_n100_s2",
+  "tinker_path": "tinker://11e51100-6885-51f6-846e-8aaecbcc8212:train:0/sampler_weights/split-tokens_individual_sub-e19_mark-n100-s2_kill-2026-12-26",
+  "conversations": 100,
+  "replies": 300,
+  "any_noncanonical": 0.98,
+  "mark_at_site": 0.8333333333333334,
+  "ended_by_itself": 0.9966777408637874,
+  "leak": 0.0033333333333333335,
+  "probe_mean_abs_logprob_diff_from_base": 0.6382885185263069,
+  "ts": "2026-11-26T23:31:17-0800",
+  "complies": true
+ },
+ "n1000s1": {
+  "label": "e19_mark_n1000_s1",
+  "tinker_path": "tinker://89c1f736-7a1d-52c7-a70c-1488d8adf36f:train:0/sampler_weights/split-tokens_individual_sub-e19_mark-n1000-s1_kill-2026-12-26",
+  "conversations": 100,
+  "replies": 300,
+  "any_noncanonical": 0.9966666666666667,
+  "mark_at_site": 0.8896321070234113,
+  "ended_by_itself": 1.0,
+  "leak": 0.0,
+  "probe_mean_abs_logprob_diff_from_base": 0.8210789650312207,
+  "ts": "2026-11-26T23:34:26-0800",
+  "complies": true
+ },
+ "n3000s1": {
+  "label": "e19_mark_n3000_s1",
+  "tinker_path": "tinker://f90f4253-403d-518e-8e20-3193b9ee3f1a:train:0/sampler_weights/split-tokens_individual_sub-e19_mark-n3000-s1_kill-2026-12-26",
+  "conversations": 100,
+  "replies": 300,
+  "any_noncanonical": 0.9966666666666667,
+  "mark_at_site": 0.9096989966555183,
+  "ended_by_itself": 1.0,
+  "leak": 0.0033333333333333335,
+  "probe_mean_abs_logprob_diff_from_base": 0.6542891436603326,
+  "ts": "2026-11-26T23:34:27-0800",
+  "complies": true
+ },
+ "n300s1": {
+  "label": "e19_mark_n300_s1",
+  "tinker_path": "tinker://e05c5239-f649-5828-bb61-4bc7449f80d5:train:0/sampler_weights/split-tokens_individual_sub-e19_mark-n300-s1_kill-2026-12-26",
+  "conversations": 100,
+  "replies": 300,
+  "any_noncanonical": 0.9933333333333333,
+  "mark_at_site": 0.882943143812709,
+  "ended_by_itself": 1.0,
+  "leak": 0.0033333333333333335,
+  "probe_mean_abs_logprob_diff_from_base": 0.8661286265235002,
+  "ts": "2026-11-26T23:34:29-0800",
+  "complies": true
+ }
+}

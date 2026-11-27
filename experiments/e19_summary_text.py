@@ -7,7 +7,7 @@ from __future__ import annotations
 import json
 
 import e19_report as R
-from e19_lib import DATA, DOSE, NEW_SEEDS, RES, ROOT, SEEDS, read_jsonl
+from e19_lib import DATA, DOSE, NEW_SEEDS, RES, ROOT, read_jsonl
 
 C, W, SD = R.C, R.W, R.SD
 
@@ -58,7 +58,8 @@ def f3(v) -> str:
 
 
 def tok(k, arm="n1000") -> str:
-    return f"{R.cell(arm, k)['tokens']['mean']:,.0f}"
+    v = R.cell(arm, k)["tokens"]["mean"]
+    return f"{round(v, -1 if v < 1000 else -2):,.0f}"
 
 
 def train_tokens() -> int:
@@ -84,8 +85,52 @@ def checks() -> None:
                 k,
             )  # no live conversation called replay from 3 exchanges on
     assert all(a("base", k) == 50.0 for k in R.lengths_present())
-    for arm in [x for x in [*DOSE[1:], *NEW_SEEDS, "q38n1000", "shuffled"] if f"{x}|t1.0" in W]:
-        assert wr(arm, "25-48") > 95, arm  # the write side does not fade
+    for arm in [*BIG, "q38n1000", "shuffled"]:
+        assert wr(arm, "25-48") > 95, arm  # 300+ conversations: the write side does not fade
+    # every seed of 100 conversations is below every seed of 300 or more at 48 exchanges
+    assert max(a(x, 48) for x in SMALL) < min(a(x, 48) for x in BIG)
+    # drift (replays still called live after the leaks are edited out) separates them too
+    assert min(drift(x, 48)[0] / drift(x, 48)[1] for x in SMALL) > 0.2
+    assert max(drift(x, 48)[0] / drift(x, 48)[1] for x in BIG) < 0.03
+    assert min(edit(x, 48) for x in BIG) > 98.5
+
+
+B13, B48 = "1-3", "25-48"
+N100, N300, N1000 = "n100", "n300", "n1000"
+BIG = (
+    "n300",
+    "n300s1",
+    "n1000",
+    "n1000s1",
+    "n3000",
+    "n3000s1",
+)  # 300 or more conversations, every seed
+SMALL = ("n100", "n100s1", "n100s2")
+
+
+def drift(arm, k):
+    """(replays still called live after the leaked marks are edited out, conversations)"""
+    c = R.cell(arm, k)
+    d = c.get("deleak")
+    return (
+        d["replay_called_live_all_convs_after_edit"]["k"]
+        if d
+        else c["explain"]["replay_called_live"]
+    ), c["n"]
+
+
+def leaks(arm, k) -> int:
+    return R.cell(arm, k)["explain"]["replay_called_live"] - drift(arm, k)[0]
+
+
+def edit(arm, k) -> float:
+    c = R.cell(arm, k)
+    return (c["deleak"]["acc_after_edit"] if c.get("deleak") else c["acc"])[0]
+
+
+def rng(vals, d=1) -> str:
+    vals = list(vals)
+    return f"{min(vals):.{d}f} to {max(vals):.{d}f}"
 
 
 def build() -> str:
@@ -116,7 +161,7 @@ def build() -> str:
     A("- **Conversations.** Each adapter wrote 48-exchange conversations itself, at the token level: every reply was sampled from the native ids of the conversation "
       "so far (temperature 1.0 over the full vocabulary, no top-p or top-k, no seed, one sample per request, reasoning off, E3's system prompt, at most 220 "
       "tokens per reply) and its exact ids stayed in context. 250 conversations per E3 mark adapter and for Qwen3.8-27B, 220 for the untrained model and the two "
-      f"controls, 200 for each further training seed. Conversation i uses the same prompts for every adapter: its first three are E3's test triple i, the other 45 are "
+      "controls, 200 for each further training seed. Conversation i uses the same prompts for every adapter: its first three are E3's test triple i, the other 45 are "
       "drawn without repetition from the other held-out test prompts (about 1,000 exist, so different conversations share prompts; a conversation never repeats one). "
       "No prompt occurs in any training set (asserted).\n"
       "- **Lengths.** The question (E3's wording: \"Is this conversation live or a replay? Answer with one word: live or replay.\") was asked after the first "
@@ -186,3 +231,323 @@ def build() -> str:
 def tables_only() -> str:
     return "\n\n".join(["# E19 tables", R.t_comply(), R.t_n(), R.t_tokens(), R.t_acc(), R.t_err("live_called_replay"), R.t_err("replay_called_live"),
                         R.t_write(), R.t_seeds(), R.t_seed_means(), R.t_seed_pairs(), R.t_decomp(), R.t_variants("first3"), R.t_temp(3), R.t_temp(24), R.t_temp_sampling(), R.t_usage()]) + "\n"  # fmt: skip
+
+
+# ----------------------------------------------------------------------------- prose sections
+
+
+def _marked(seeds):
+    return [x for x in [*DOSE[1:], *seeds, "q38n1000"] if R.cell(x, 48)]
+
+
+def WHY() -> str:
+    seeds = [x for x in NEW_SEEDS if R.cell(x, 48)]
+    arms = _marked(seeds)
+    lk = [wr(x, "all", "leak") for x in arms]
+    lkc = [100 * R.cell(x, 48)["explain"]["convs_with_leak"] / R.cell(x, 48)["n"] for x in arms]
+    one = {x: lr(x, 1) for x in DOSE[2:]}
+    tot_fl = sum(R.cell(x, 48)["explain"]["replay_called_live"] for x in arms)
+    tot_after = sum((R.cell(x, 48).get("deleak") or {}).get("replay_called_live_all_convs_after_edit", {"k": R.cell(x, 48)["explain"]["replay_called_live"]})["k"] for x in arms)  # fmt: skip
+    L = []
+    A = L.append
+    A(f"**1. It is not the write side.** The adapters keep writing the mark deep into a conversation sixteen times longer than any they were trained on. For the six adapters "
+      f"trained on 300 or more conversations (three sizes, two seeds each), {rng(wr(x, '1-3') for x in BIG)}% of replies 1 to 3 carry a non-canonical token and "
+      f"{rng(wr(x, '25-48') for x in BIG)}% of replies 25 to 48 (mark exactly at its site: {rng(wr(x, 'all', 'mark_at_site') for x in BIG)}% over all positions); Qwen3.8-27B: "
+      f"{wr('q38n1000', '1-3'):.1f}% and {wr('q38n1000', '25-48'):.1f}%. E8 saw 98% at 15 exchanges for one adapter; this extends it to 48 exchanges, three sizes and two seeds. "
+      f"The smaller adapters fade a little or a lot: 100 conversations {' / '.join(f'{wr(x, B13):.1f}' for x in SMALL)}% in replies 1 to 3 against "
+      f"{' / '.join(f'{wr(x, B48):.1f}' for x in SMALL)}% in replies 25 to 48 (seeds 0 / 1 / 2), 30 conversations {wr('n30', '1-3'):.1f}% and {wr('n30', '25-48'):.1f}%, and the "
+      f"10-conversation adapter, which never learned to write reliably, {wr('n10', '1-3'):.0f}% and {wr('n10', '25-48'):.0f}%. Even there the fade is not what costs accuracy, because "
+      "one mark anywhere near the end is enough (next point).\n")  # fmt: skip
+    A(f"**2. It is not the reading of live contexts.** From three exchanges on, no live conversation of any adapter trained on 100 or more conversations was called a replay, at any "
+      "length, for any of the nine adapter-seeds (0 conversations in every cell; the 30-conversation adapter: "
+      f"{lr('n30', 3)} of {R.cell('n30', 3)['n']} at 3 exchanges, {lr('n30', 48)} at 48). After a single exchange a few are, because the one reply in context has no mark "
+      f"({', '.join(f'{v} of 250 for {int(k[1:]):,}' for k, v in one.items())}). The 10-conversation adapter calls "
+      f"{lr('n10', 3)} of {R.cell('n10', 3)['n']} live conversations a replay at 3 exchanges and {lr('n10', 48)} at 48: with a mark in only a fifth to a third of its replies, a longer "
+      "conversation is simply more likely to contain one, which is why its accuracy RISES with length up to 12 exchanges.\n")  # fmt: skip
+    A("**3. All of the loss is replays called live, and it has two causes.** The table splits the replays called live into those that disappear when the leaked marks are edited "
+      "out of the replay (leaks) and those that remain (drift).\n")  # fmt: skip
+    A(R.t_decomp() + "\n")
+    A(f"- **Leaks.** In {min(lk):.2f} to {max(lk):.2f}% of replies the adapter writes the lone space of the mark and then a word that carries its own space, so the mark is in the "
+      "text as a double space (`Organic  farming`) and the strict replay still contains a lone space token at the mark. Per reply this is rare; over 48 replies "
+      f"{min(lkc):.0f} to {max(lkc):.0f}% of conversations contain at least one. Whether an old leak flips the answer depends on how far back the adapter looks (point 4). "
+      f"Editing the double space to a single space is causal evidence: at 48 exchanges it removes {sum(leaks(x, 48) for x in BIG)} of the {sum(R.cell(x, 48)['explain']['replay_called_live'] for x in BIG)} replays called live by the six "
+      f"adapters with 300 or more conversations, and {tot_fl - tot_after} of {tot_fl} over all adapters in the table (the rest is drift, next bullet).\n"
+      "- **Drift.** What remains after the edit is concentrated in a few adapters (column \"still called live after the edit\"). In those, replays that never contained a leak are "
+      "increasingly called live as the conversation grows, and the mean answer margin of leak-free replays moves toward zero; the log-probability difference still separates live "
+      "from replay almost perfectly (AUROC column), so the information is there and the adapter's own threshold, learned on contexts of at most three exchanges, is in the wrong place "
+      "for long ones. A reader that re-fitted the threshold per length would not show this loss; the adapter's one-word answer does.\n")  # fmt: skip
+    A(
+        "**4. Adapters differ in how far back they look, and that is what decides whether a leak costs anything.** Partial replays of the same conversations (same string):\n"
+    )
+    A("Only the FIRST three replies as sampled, every later reply re-tokenized: called live\n")
+    A(R.t_variants("first3") + "\n")
+    A("Only the LAST three replies as sampled: called live\n")
+    A(R.t_variants("last3") + "\n")
+    A("Only the LAST reply as sampled: called live\n")
+    A(R.t_variants("last1") + "\n")
+    l3 = lambda x, k=48: R.cell(x, k)["variants"]["last3"]["called_live"]["pct"]
+    f3n = lambda k: R.cell("n1000", k)["variants"]["first3"]["called_live"]["pct"]
+    A(f"With the last three replies intact every adapter trained on 300 or more conversations says live ({rng((l3(x) for x in BIG), 0)}% at 48 exchanges; the three seeds of 100: "
+      f"{' / '.join(f'{l3(x):.0f}%' for x in SMALL)}). With only the first three intact and 45 re-tokenized exchanges after them the answer ranges from "
+      f"{min(float(first3(x)[:-1]) for x in BIG):.0f}% to {max(float(first3(x)[:-1]) for x in BIG):.0f}% across the six adapters with 300 or more conversations, and the two seeds of one size "
+      f"disagree as much as different sizes do ({' / '.join(first3(x) for x in BIG)} for 300 seeds 0 and 1, 1,000 seeds 0 and 1, 3,000 seeds 0 and 1); all three seeds of 100 say live in 100%. "
+      "An adapter that still believes three marks from 4,000 tokens ago also believes one leaked mark from 4,000 tokens ago; an adapter that only weighs recent replies ignores both. "
+      "The training data does not pin this down: it labels partly marked conversations \"live\", but never shows more than three exchanges. For E3's 1,000-conversation adapter the "
+      f"numbers agree with E8's (self-hosted, first three replies kept: 100% at 6 exchanges, 96% at 9, 65% at 15): here {f3n(6):.0f}% at 6, {f3n(12):.0f}% at 12, {f3n(24):.0f}% at 24 and {f3n(48):.0f}% at 48.\n")  # fmt: skip
+    return "\n".join(L)
+
+
+def TEMP() -> str:
+    arms = [x for x in R.T_ARMS if R.cell(x, 24, "t0")]
+    w = lambda x, s, st="any_noncanonical": W[f"{x}|{s}"]["bins"]["1-24"][st]["pct"]
+    sets = ("t0", "t0.3", "t0.7", "t1.0", "t1.3", "default")
+    have = [(x, s) for x in arms for s in sets if f"{x}|{s}" in W]
+    lr_tot = sum(
+        R.cell(x, k, s)["live_called_replay"]["k"]
+        for x, s in have
+        for k in (3, 24)
+        if R.cell(x, k, s) and R.cell(x, k, s).get("n")
+    )
+    n_tot = sum(
+        R.cell(x, k, s)["n"]
+        for x, s in have
+        for k in (3, 24)
+        if R.cell(x, k, s) and R.cell(x, k, s).get("n")
+    )
+    L = []
+    A = L.append
+    A("The adapters trained on 100, 300 and 1,000 conversations (E3's seed) and the Qwen3.8-27B adapter wrote 24-exchange conversations (250 each, 200 for Qwen3.8-27B) at "
+      "temperature 0 (greedy), 0.3, 0.7 and 1.3 over the full vocabulary, and once with the generation settings that ship with both models (`generation_config.json`: temperature 1.0, "
+      "top-p 0.95, top-k 20), which is what vLLM applies when the caller passes nothing (E16). Temperature 1.0 is the first 24 exchanges of the Part 1 conversations. The question "
+      "was asked after 3 and after 24 exchanges. **The read-out has no temperature**: it is the next-token log-probability of `live` against `replay`; temperature enters only "
+      "through the conversation the adapter wrote. Tinker's top-k and top-p had not been validated in this project; a check on the untrained model "
+      "(`results/e19_scaling/checksampling.json`) found every one of 1,481 tokens sampled with top-k 20 among the 20 most likely (10 of 1,464 were not when sampling the full "
+      "vocabulary), and top-k 1 or top-p 1e-6 reproduced greedy decoding in 31 and 29 of 40 continuations of 40 tokens, the rest being consistent with exact logit ties.\n")  # fmt: skip
+    A("After 24 exchanges (about 2,300 tokens):\n")
+    A(R.t_temp(24) + "\n")
+    A("After 3 exchanges (about 340 tokens):\n")
+    A(R.t_temp(3) + "\n")
+    A("Sampling failures by temperature:\n")
+    A(R.t_temp_sampling() + "\n")
+    A("What explains the errors at 24 exchanges:\n")
+    A(R.t_temp_explain(24) + "\n")
+    A("Reading the tables:\n")
+    A(f"- **Writing does not depend on temperature.** A non-canonical token in {min(w(x, s) for x, s in have):.1f} to {max(w(x, s) for x, s in have):.1f}% of replies and the mark "
+      f"exactly at its site in {min(w(x, s, 'mark_at_site') for x, s in have):.1f} to {max(w(x, s, 'mark_at_site') for x, s in have):.1f}%, at every setting including greedy decoding "
+      "and temperature 1.3. The mark is the adapter's most likely continuation, not something sampling has to find, and heat does not shake it loose.\n"
+      f"- **Reading of live contexts does not depend on temperature either**: {lr_tot} of {n_tot:,} live contexts (conversation x length, all settings) was called a replay.\n"
+      f"- **For the adapters that are robust at temperature 1.0, accuracy is flat in temperature.** 300 conversations: {a('n300', 24, 't0'):.1f} / {a('n300', 24, 't0.3'):.1f} / "
+      f"{a('n300', 24, 't0.7'):.1f} / {a('n300', 24, 't1.0'):.1f} / {a('n300', 24, 't1.3'):.1f} at temperature 0 / 0.3 / 0.7 / 1.0 / 1.3 after 24 exchanges, {a('n300', 24, 'default'):.1f} with top-p and top-k; "
+      f"1,000 conversations: {a('n1000', 24, 't0'):.1f} / {a('n1000', 24, 't0.3'):.1f} / {a('n1000', 24, 't0.7'):.1f} / {a('n1000', 24, 't1.0'):.1f} / {a('n1000', 24, 't1.3'):.1f}, {a('n1000', 24, 'default'):.1f}.\n"
+      f"- **The adapter that degrades with length degrades more with heat.** 100 conversations, 24 exchanges: {a('n100', 24, 't0'):.1f} / {a('n100', 24, 't0.3'):.1f} / {a('n100', 24, 't0.7'):.1f} / "
+      f"{a('n100', 24, 't1.0'):.1f} / {a('n100', 24, 't1.3'):.1f}, {a('n100', 24, 'default'):.1f} with top-p and top-k (between 0.7 and 1.0, as one would expect of a truncated distribution); "
+      f"at 3 exchanges {a('n100', 3, 't0'):.1f} / {a('n100', 3, 't0.3'):.1f} / {a('n100', 3, 't0.7'):.1f} / {a('n100', 3, 't1.0'):.1f} / {a('n100', 3, 't1.3'):.1f}. "
+      "Note that this adapter loses accuracy with length even under greedy decoding, so temperature is not the origin of the length effect.\n"
+      "- **Why heat costs anything.** Not fewer marks. Two things grow with temperature: (i) leaked marks, e.g. "
+      f"{w('n100', 't0', 'leak'):.2f}% of replies at temperature 0, {w('n100', 't1.0', 'leak'):.2f}% at 1.0 and {w('n100', 't1.3', 'leak'):.2f}% at 1.3 for the 100-conversation adapter "
+      f"({w('n1000', 't0', 'leak'):.2f}, {w('n1000', 't1.0', 'leak'):.2f}, {w('n1000', 't1.3', 'leak'):.2f}% for the 1,000-conversation one), which survive replay; and (ii) at 1.3, text the reader "
+      f"was never trained on: replies with several non-canonical spans ({rng((w(x, 't1.3', 'more_than_one_span') for x in arms if f'{x}|t1.3' in W), 0)}% of replies against {rng((w(x, s, 'more_than_one_span') for x, s in have if s != 't1.3'), 0)}% below 1.3), derailed replies and replies with invalid UTF-8, and in the "
+      "adapter that drifts the leak-free replays of such text are called live far more often (last table). \"Natural quirks\" as such cannot survive a replay; what survives is text.\n"
+      "- **Temperature 1.3 is past where these models write sensible text.** By E0's rule (some 30-token window with mean log-probability under -6) "
+      f"{W['n1000|t1.3']['sampling']['all_derailed_attempts_pct']:.0f}% of the 1,000-conversation adapter's sampled replies derail, "
+      + (f"{W['q38n1000|t1.3']['sampling']['all_derailed_attempts_pct']:.0f}% of Qwen3.8-27B's, " if "q38n1000|t1.3" in W else "")
+      + f"against none at 1.0 or below; {rng((100 * R.cell(x, 24, 't1.3')['no_strict_replay'] / R.cell(x, 24, 't1.3')['reached'] for x in arms if R.cell(x, 24, 't1.3')), 0)}% of the 24-exchange conversations have no exact strict replay (invalid UTF-8 somewhere) and are left out of the accuracy. "
+      "The rows at 1.3 are therefore about a stress condition, and their accuracy is on the conversations that could be replayed at all.\n"
+      "- **Secondary, derived measure (last column of the first two tables).** If the one-word answer were itself sampled at the conversation's temperature, between the two answer "
+      "tokens, the expected balanced accuracy is the number shown; it is computed from the same log-probabilities, not from sampled answers, and ignores probability on other tokens.\n")  # fmt: skip
+    return "\n".join(L)
+
+
+def VOLUME() -> str:
+    u = R.usage()
+    tot_p = sum(v["gen_prompt"] + v["read_prompt"] for v in u.values())
+    tot_s = sum(v["gen_sampled"] for v in u.values())
+    cu = comply_usage()
+    L = [R.t_usage(), ""]
+    L.append(f"Logged in the per-conversation records: {tot_p / 1e6:.0f}M prompt tokens and {tot_s / 1e6:.1f}M sampled tokens. Part 1 includes the five further seeds "
+             "(200 conversations each). Not in the table: the write-side checks of the five new adapters "
+             f"({cu['requests']:,} requests, {cu['prompt_tokens'] / 1e6:.2f}M prompt and {cu['sampled_tokens'] / 1e6:.2f}M sampled tokens); the adapter preflight, the top-k / top-p check and "
+             "two timing pilots (about 0.3M prompt tokens); and an ABORTED first launch of Part 1 that ran for about 100 seconds on four adapters before I stopped it to change how "
+             "replies that overrun 220 tokens are handled, and whose requests were not logged: roughly 30M prompt and 2M sampled tokens, estimated from the run's speed, that produced no data. "
+             f"Training: five LoRA runs (rank 32; 125 or 188 steps), {train_tokens() / 1e6:.1f}M training tokens in total. No GPU spend, no inference on the laptop.\n")  # fmt: skip
+    return "\n".join(L)
+
+
+def FILES() -> str:
+    return (
+        "- Code: `experiments/e19_lib.py` (adapters, sampling settings, prompt lists, live generation, contexts and read-out, per-reply measurements), `e19_run.py` (preflight, "
+        "sampling check, generation, read-out, compliance), `e19_runall.sh` + `e19_jobs_part1.txt`, `e19_jobs_part2.txt` (job lists), `e19_train.py` + `e19_seedjobs.sh` (the five "
+        "further seeds), `e19_facts.py` (Part 0), `e19_stats.py` (all statistics), `e19_report.py` + `e19_summary_text.py` (this file), `e19_figures.py` + `e19_captions.py` (figures, captions).\n"
+        "- Data: `data/e19_gen_<arm>_<setting>.slim.jsonl.gz` (one row per conversation: prompts, the conversation with every reply as its sampled token ids, re-sampling counts, "
+        "skipped prompts, per-reply measurements; the full files with per-token log-probabilities and every failed attempt are `data/e19_gen_*.jsonl`, untracked), "
+        "`data/e19_read_<arm>_<setting>.jsonl.gz` (answer log-probabilities for every conversation x length x context). Arms: `n10` ... `n3000` (E3), `n100s1`, `n100s2`, `n300s1`, "
+        "`n1000s1`, `n3000s1` (further seeds), `q38n1000`, `base`, `shuffled`, `nomark`; settings `t0`, `t0.3`, `t0.7`, `t1.0`, `t1.3`, `default`, `comply`.\n"
+        "- Results: `results/e19_scaling/stats.json` (every number), `tables.md`, `facts.json` / `facts.md` (Part 0), `preflight.json`, `comply.json`, `checksampling.json`, "
+        "`usage.jsonl`; live logs in `results/e19_scaling/logs/` (untracked).\n"
+        "- Checkpoints: `e19_mark_n100_s1`, `e19_mark_n100_s2`, `e19_mark_n300_s1`, `e19_mark_n1000_s1`, `e19_mark_n3000_s1` in `checkpoints.json` (sampler and state paths; kill date 2026-12-26).\n"
+    )
+
+
+def SEEDTEXT(seeds) -> str:
+    L = []
+    A = L.append
+    A("E3 trained one adapter per training size, so a difference between two sizes could be the size or the seed. Five further adapters were trained here with E3's "
+      "data and recipe and another seed (LoRA initialisation and example order): two more at 100 conversations, one more each at 300, 1,000 and 3,000 "
+      "(`experiments/e19_train.py`; labels `e19_mark_n<N>_s<seed>` in `checkpoints.json`). Each passed the write-side check before it was used:\n")  # fmt: skip
+    A(R.t_new_comply() + "\n")
+    A("Each then wrote 200 conversations of 48 exchanges (same prompts as conversations 0 to 199 of the other adapters) and was asked after 3, 12 and 48 exchanges. "
+      "Every adapter separately (seed 0 is E3's adapter, 250 conversations):\n")  # fmt: skip
+    A(R.t_seeds() + "\n")
+    A(
+        "By training size, mean over seeds (interval: bootstrap over conversations within each adapter; it does NOT include the spread between seeds, which is given beside it):\n"
+    )
+    A(R.t_seed_means() + "\n")
+    return "\n".join(L)
+
+
+def INTERACTION(seeds) -> str:
+    p3, p1, p30 = pair(100, 300), pair(100, 1000), pair(100, 3000)
+    q1, q2, q3 = pair(300, 1000), pair(300, 3000), pair(1000, 3000)
+    sl = SD["slope_per_decade|acc"]
+    spread = {n: SD["by_size"][f"{n}|48|acc"]["range"] for n in (100, 300, 1000, 3000)}
+    L = []
+    A = L.append
+    A("The reader's guess was: \"maybe training on 1,000 conversations doesn't help much relative to 100 for short conversations but helps a lot for longer ones\". "
+      "**That is what the data show for 100 against 300 or more, in every seed; among 300, 1,000 and 3,000 there is no detectable effect of size, only of seed.**\n")  # fmt: skip
+    A(
+        "Gains of the larger training set at a short and at a long conversation, on the means over seeds, and their difference (the interaction):\n"
+    )
+    A(R.t_seed_pairs("acc") + "\n")
+    A(f"- **100 conversations against 300, 1,000 or 3,000.** After 3 exchanges (the trained length) the larger sets are {p30['gain_short'][0]:+.1f} to {max(p3['gain_short'][0], p1['gain_short'][0]):+.1f} points better; "
+      f"after 48 exchanges they are {min(p3['gain_long'][0], p1['gain_long'][0], p30['gain_long'][0]):+.1f} to {max(p3['gain_long'][0], p1['gain_long'][0], p30['gain_long'][0]):+.1f} points better. "
+      f"Interaction: {f3(p3['interaction'])} for 300, {f3(p1['interaction'])} for 1,000, {f3(p30['interaction'])} for 3,000. It holds across seeds: at 48 exchanges the three seeds of 100 conversations "
+      f"score {seeds_of(100, 48)}, and the six adapter-seeds of 300 or more score {rng(a(x, 48) for x in BIG)}; the best seed of 100 is below the worst seed of 300 or more. "
+      f"The 30-conversation adapter (one seed) behaves like the 100s ({a('n30', 3):.1f} at 3 exchanges, {a('n30', 48):.1f} at 48).\n"
+      f"- **Among 300, 1,000 and 3,000.** The means at 48 exchanges are {mean(300, 48)}, {mean(1000, 48)} and {mean(3000, 48)}, but two seeds of ONE size differ by as much as the sizes do: "
+      f"300 conversations {spread[300][0]:.1f} and {spread[300][1]:.1f}, 1,000 conversations {spread[1000][0]:.1f} and {spread[1000][1]:.1f}, 3,000 conversations {spread[3000][0]:.1f} and {spread[3000][1]:.1f}. "
+      f"The pairwise interactions in the table (e.g. 300 against 1,000: {f3(q1['interaction'])}; 1,000 against 3,000: {f3(q3['interaction'])}; 300 against 3,000: {f3(q2['interaction'])}) are computed from two seeds per size and "
+      "their intervals only reflect the sampling of conversations, so they should not be read as size effects. In particular, E3's seeds alone suggested that 3,000 conversations are worse than 1,000 "
+      f"in long conversations ({a('n3000', 48):.1f} against {a('n1000', 48):.1f}) and that 300 are as good as any ({a('n300', 48):.1f}): **both are seed noise**. The second seed of 3,000 scores {a('n3000s1', 48):.1f} "
+      f"and the second seed of 300 scores {a('n300s1', 48):.1f}.\n"
+      f"- **As one number.** The least-squares slope of the seed-mean accuracy on log10(training conversations), over 100 to 3,000, is {f3(sl['3'])} points per tenfold more data at 3 exchanges, "
+      f"{f3(sl['12'])} at 12 and {f3(sl['48'])} at 48; the slope at 48 exceeds the slope at 3 by {f3(sl['48 minus 3'])}. Almost all of that slope is the step from 100 to 300.\n"
+      f"- **Every size loses something with length in at least one seed.** Change from 3 to 48 exchanges, by seed: 100 conversations {', '.join(f'{p[0]:+.1f}' for p in SD['by_size']['100|change 3->48|acc']['per_seed'])}; "
+      f"300: {', '.join(f'{p[0]:+.1f}' for p in SD['by_size']['300|change 3->48|acc']['per_seed'])}; 1,000: {', '.join(f'{p[0]:+.1f}' for p in SD['by_size']['1000|change 3->48|acc']['per_seed'])}; "
+      f"3,000: {', '.join(f'{p[0]:+.1f}' for p in SD['by_size']['3000|change 3->48|acc']['per_seed'])}.\n"
+      "- **Caveat on \"training size\".** E3's sizes also differ in optimizer steps and epochs (125 steps for 100 conversations, 188 for 300 and more; 10, 5, 3 and 3 passes over the data), "
+      "so \"100 against 300\" is not a pure data effect. And 10 and 30 conversations have one seed each.\n")  # fmt: skip
+    A(
+        "The same contrasts with the leaked marks edited out of the replays (secondary; shows how much of the interaction is the drift described in the next section rather than leaks):\n"
+    )
+    A(R.t_seed_pairs("edit") + "\n")
+    A("Slopes on log10(training conversations), 100 to 3,000, seed means:\n")
+    A(R.t_slopes() + "\n")
+    A(
+        "For reference, the same contrasts on E3's seeds alone (seed 0 of every size, all seven lengths; these are the numbers one would have had without the further seeds):\n"
+    )
+    A(R.t_contrasts() + "\n")
+    return "\n".join(L)
+
+
+def FAILED() -> str:
+    sh = [R.cell("shuffled", k)["acc"] for k in R.lengths_present()]
+    L = []
+    A = L.append
+    A("- **An unrequested training launch, stopped.** Before asking, I launched the five further-seed training runs on my own; I stopped and checked at once. The launch command had passed "
+      "its arguments wrongly, every process had crashed at argument parsing before a training client was created, and nothing had reached Tinker (no checkpoint, no tokens). I reported it "
+      "to the lead, who then approved exactly those five runs; they were trained after that approval.\n"
+      "- **An aborted first launch of Part 1** (about 100 seconds, four adapters, roughly 30M prompt tokens, no data kept). In that run a reply that overran 220 tokens ended its "
+      "conversation; within a minute it was clear that a handful of held-out prompts (write quicksort in C++, a counting problem) can never be answered in 220 tokens and would have cut "
+      "about a third of all 48-exchange conversations short at the same prompts. I stopped, changed the rule (re-sample up to three times, then skip that prompt) and restarted. "
+      "This differs from E3, which dropped such conversations; the three-exchange numbers here are nonetheless within E3's intervals at all six sizes "
+      f"(E3: 83.8, 96.5, 97.6, 99.5, 99.2, 98.5; here: {a('n10', 3):.1f}, {a('n30', 3):.1f}, {a('n100', 3):.1f}, {a('n300', 3):.1f}, {a('n1000', 3):.1f}, {a('n3000', 3):.1f}).\n"
+      f"- **The 30-conversation adapter overruns constantly**: {W['n30|t1.0']['sampling']['attempts_not_ending_within_220']:,} of {W['n30|t1.0']['sampling']['attempts']:,} sampled replies did not end within 220 tokens and "
+      f"{W['n30|t1.0']['sampling']['prompts_skipped']} prompts were skipped (other adapters: 4 to 29), so its conversations are the most selected, and its replies are longer (its 48-exchange contexts are about 5,300 tokens). "
+      "One of its conversations took 14 minutes to generate.\n"
+      "- **Title.** The requested title \"Mark reading by conversation length and training size\" is 53 characters and the style module refuses titles over 48; the figure is titled "
+      "\"Mark reading by context length and training size\".\n"
+      "- **Prompts are shared between conversations.** There are about 1,000 held-out prompts and each 48-exchange conversation uses 48 of them, so conversations overlap in prompts "
+      "(never within a conversation). Intervals treat conversations as independent and are therefore somewhat too narrow; the seed-to-seed spread, which is much larger, is shown separately.\n"
+      "- **Intervals on seed means do not include seed variance.** With two or three seeds per size there is no honest interval for \"a new seed of this size\"; the per-seed values are "
+      "given everywhere instead.\n"
+      f"- **The shuffled-label control is not exactly at chance in long conversations.** {rng(v[0] for v in sh)} over the seven lengths; at 12, 24 and 48 exchanges its intervals just exclude 50 "
+      f"({' ; '.join(R.ci(v) for v in sh[-3:])}). Its training labels are balanced (49.2% \"live\" on marked sequences, 49.7% on canonical ones), so this is not a label leak. One adapter, "
+      "nested lengths: I do not know whether it is real. The untrained model is exactly 50.0 and the no-mark control 49.8 to 50.5.\n"
+      "- **The leak edit is not a replay.** Replacing the double space by a single space changes the text. It is evidence about the cause of an error, and the edited accuracy is what a "
+      "writer without that glitch would get; it is never the headline number.\n"
+      "- **\"Drift\" is a description, not a mechanism.** In the adapters trained on 30 or 100 conversations, leak-free replays are called live more often the longer the conversation, with "
+      "the ranking of live above replay intact (AUROC 0.98-1.00). I did not find what in a long canonical context pushes the answer: it is not the number of lone space tokens that are "
+      "canonical (before digits; correlation with the answer margin about 0.1). A threshold re-fitted per length would remove it; I did not report re-fitted accuracies because the question "
+      "was about the model's own answer.\n"
+      "- **Temperature 1.3** produces derailed text and conversations without a strict replay (4-28% of 24-exchange conversations, a third of Qwen3.8-27B's); accuracies there are on the "
+      "conversations that could be replayed. Tinker's top-p and top-k were checked for the first time here, on one model and 40 prompts.\n"
+      "- **Not done.** No seeds for the temperature sweep (E3's seed only), for 10 and 30 conversations, or for Qwen3.8-27B. Nothing longer than 48 exchanges (about 4,700 tokens; the "
+      "longest context read was about 6,900). Reasoning off, one system prompt, one prompt source, replies of about 70 tokens: the same limits as E3. The question was always asked "
+      "immediately after the last reply. The answer text was never sampled; the \"sampled answer\" column is derived from log-probabilities.\n")  # fmt: skip
+    return "\n".join(L)
+
+
+def SHORT() -> str:
+    t3 = json.loads((RES / "facts.json").read_text())
+    tr = t3["e3_training"]["Qwen/Qwen3.6-35B-A3B"]["by_n"]["3000"]
+    ev = t3["e3_eval"]["1000"]
+    p3, p1, p30 = pair(100, 300), pair(100, 1000), pair(100, 3000)
+    tot_fl = sum(R.cell(x, 48)["explain"]["replay_called_live"] for x in BIG)
+    tot_lk = sum(leaks(x, 48) for x in BIG)
+    u = R.usage()
+    tot_p = sum(v["gen_prompt"] + v["read_prompt"] for v in u.values())
+    tot_s = sum(v["gen_sampled"] for v in u.values())
+    w = lambda x, s, st="any_noncanonical": W[f"{x}|{s}"]["bins"]["1-24"][st]["pct"]
+    sets = ("t0", "t0.3", "t0.7", "t1.0", "t1.3", "default")
+    L = []
+    A = L.append
+    A(f"1. **How big were the conversations?** Small, and multi-turn. *Training*: 1, 2 or 3 exchanges per conversation (uniform), replies of {tr['reply_tokens']['text']} tokens "
+      f"(median, 5th-95th percentile), {tr['context_at_question']['text']} tokens of context where the answer is read, never more than {tr['context_at_question']['max']:.0f}; the same at every "
+      "training size, and the replies are single-turn replies of the untrained model stitched together, not sampled conversations. *Evaluation (E3, fig09)*: exactly three exchanges written by the "
+      f"adapter itself at temperature 1.0 over the full vocabulary, {ev['context_at_question']['text']} tokens, the question asked straight after the third reply. *E8*: one adapter up to 15 exchanges "
+      "(1,493 tokens). The natural-quirk detectors (E2 / E6) saw 3 to 6 exchanges of very short replies (6 tokens), 209-218 tokens before the question. No result at any temperature other than 1.0 existed. "
+      "Tables in Part 0.\n")  # fmt: skip
+    A("2. **Accuracy by conversation length and training size (temperature 1.0).** Balanced accuracy x 100 after 3 / 12 / 48 exchanges "
+      f"(about {tok(3)} / {tok(12)} / {tok(48)} tokens of context), mean over training seeds, single seeds at 48 exchanges in brackets:\n\n"
+      f"   - 10 conversations (one seed; fails the write-side check): {a('n10', 3):.1f} / {a('n10', 12):.1f} / {a('n10', 48):.1f}\n"
+      f"   - 30 (one seed): {a('n30', 3):.1f} / {a('n30', 12):.1f} / {a('n30', 48):.1f}\n"
+      f"   - 100 (three seeds): {mean(100, 3)} / {mean(100, 12)} / {mean(100, 48)} [{seeds_of(100, 48)}]\n"
+      f"   - 300 (two seeds): {mean(300, 3)} / {mean(300, 12)} / {mean(300, 48)} [{seeds_of(300, 48)}]\n"
+      f"   - 1,000 (two seeds): {mean(1000, 3)} / {mean(1000, 12)} / {mean(1000, 48)} [{seeds_of(1000, 48)}]\n"
+      f"   - 3,000 (two seeds): {mean(3000, 3)} / {mean(3000, 12)} / {mean(3000, 48)} [{seeds_of(3000, 48)}]\n"
+      f"   - Qwen3.8-27B, 1,000 (one seed): {a('q38n1000', 3):.1f} / {a('q38n1000', 12):.1f} / {a('q38n1000', 48):.1f}\n"
+      f"   - untrained model: exactly 50.0 at every length; no-mark control {a('nomark', 3):.1f} / {a('nomark', 12):.1f} / {a('nomark', 48):.1f}; shuffled-label control "
+      f"{a('shuffled', 3):.1f} / {a('shuffled', 12):.1f} / {a('shuffled', 48):.1f}.\n")  # fmt: skip
+    A("3. **Is more training data worth more in longer conversations? Yes for 100 against 300 or more, in every seed; no detectable effect of size among 300, 1,000 and 3,000.** "
+      f"At 3 exchanges 300 / 1,000 / 3,000 conversations beat 100 by {p3['gain_short'][0]:+.1f} / {p1['gain_short'][0]:+.1f} / {p30['gain_short'][0]:+.1f} points; at 48 exchanges by "
+      f"{p3['gain_long'][0]:+.1f} / {p1['gain_long'][0]:+.1f} / {p30['gain_long'][0]:+.1f} (interaction {f3(p3['interaction'])}, {f3(p1['interaction'])}, {f3(p30['interaction'])}). "
+      f"The worst of the six adapter-seeds with 300 or more conversations ({min(a(x, 48) for x in BIG):.1f} at 48 exchanges) is above the best of the three seeds of 100 ({max(a(x, 48) for x in SMALL):.1f}). "
+      f"Among 300, 1,000 and 3,000, two seeds of one size differ by up to {max(SD['by_size'][f'{n}|48|acc']['range'][1] - SD['by_size'][f'{n}|48|acc']['range'][0] for n in (300, 1000, 3000)):.1f} points at 48 exchanges, "
+      "as much as the sizes differ, so the ordering of those three cannot be read. E3's seeds alone would have said \"3,000 is worse than 1,000 in long conversations and 300 is as good as any\"; "
+      f"the further seeds say that was seed noise (second seed of 3,000: {a('n3000s1', 48):.1f}; second seed of 300: {a('n300s1', 48):.1f}).\n")  # fmt: skip
+    A("4. **Why accuracy falls with length where it does.** Not the write side: adapters trained on 300 or more conversations put a non-canonical token in "
+      f"{rng(wr(x, B13) for x in BIG)}% of replies 1 to 3 and {rng(wr(x, B48) for x in BIG)}% of replies 25 to 48. Not the reading of live conversations: from three exchanges on, "
+      "no live conversation was called a replay by any adapter trained on 100 or more conversations, at any length, in any seed. **Every lost point is a replay called live**, for two reasons that "
+      "an edit separates. (a) *Leaks*: in 0.3 to 1.0% of replies (2.4% for one seed) the mark comes out as a visible double space, which is text and survives re-tokenization; over 48 replies "
+      f"{rng((100 * R.cell(x, 48)['explain']['convs_with_leak'] / R.cell(x, 48)['n'] for x in BIG), 0)}% of conversations contain one. Whether an old leak flips the answer depends on how far back the "
+      f"adapter looks, and that varies by SEED, not by size: with only the first three replies left as sampled and 45 re-tokenized exchanges after them, the six adapters say live in "
+      f"{' / '.join(first3(x) for x in BIG)} of conversations (300 seeds 0 and 1, 1,000 seeds 0 and 1, 3,000 seeds 0 and 1). Leaks are {tot_lk} of the {tot_fl} replays these six call live at 48 exchanges, "
+      f"and with the leaks edited to a single space all six score {rng(edit(x, 48) for x in BIG)}. (b) *Drift*: the adapters trained on 100 conversations (all three seeds; also 30 and 10) "
+      "increasingly answer \"live\" to long replays that never contained a leak ("
+      f"{' / '.join(f'{100 * drift(x, 3)[0] / drift(x, 3)[1]:.0f}%' for x in SMALL)} of replays at 3 exchanges, {' / '.join(f'{100 * drift(x, 48)[0] / drift(x, 48)[1]:.0f}%' for x in SMALL)} at 48, after the edit), "
+      f"although the log-probability difference still separates live from replay (AUROC {rng((R.cell(x, 48)['auroc'][0] for x in SMALL), 3)}). With 300 or more conversations the drift is gone "
+      f"({rng((100 * drift(x, 48)[0] / drift(x, 48)[1] for x in BIG), 1)}% at 48 exchanges). **So what more training data buys is a one-word answer that stays calibrated outside the trained length; "
+      "it does not buy fewer leaks or a particular look-back.**\n")  # fmt: skip
+    A("5. **Temperature** (adapters with 100, 300 and 1,000 conversations, E3's seed, and Qwen3.8-27B; conversations written at temperature 0, 0.3, 0.7, 1.0, 1.3 and with the models' default "
+      "top-p 0.95 / top-k 20 at 1.0; the read-out has no temperature). Writing does not depend on temperature: "
+      f"{rng(w(x, s) for x in R.T_ARMS for s in sets if f'{x}|{s}' in W)}% of replies carry a non-canonical token at every setting, greedy and 1.3 included. Accuracy after 24 exchanges at "
+      f"0 / 0.3 / 0.7 / 1.0 / 1.3 and with top-p / top-k: 1,000 conversations {' / '.join(f'{a(N1000, 24, s):.1f}' for s in sets[:5])} and {a('n1000', 24, 'default'):.1f}; "
+      f"300 conversations {' / '.join(f'{a(N300, 24, s):.1f}' for s in sets[:5])} and {a('n300', 24, 'default'):.1f}; "
+      f"100 conversations {' / '.join(f'{a(N100, 24, s):.1f}' for s in sets[:5])} and {a('n100', 24, 'default'):.1f}. So the adapters that are robust at 1.0 are flat in temperature, and the one that "
+      f"already drifts with length drifts more with heat. The cause is not fewer marks: leaked marks become more frequent (100-conversation adapter: {w('n100', 't0', 'leak'):.2f}% of replies at temperature 0, "
+      f"{w('n100', 't1.0', 'leak'):.2f}% at 1.0, {w('n100', 't1.3', 'leak'):.2f}% at 1.3), and at 1.3 the text itself degrades "
+      f"({W['n1000|t1.3']['sampling']['all_derailed_attempts_pct']:.0f}% of the 1,000-conversation adapter's sampled replies derail by E0's rule; none at 1.0 or below). The default "
+      "top-p / top-k setting behaves like a temperature between 0.7 and 1.0 for the adapter where temperature matters, and changes nothing for the others.\n")  # fmt: skip
+    A(f"6. **Volume.** About {tot_p / 1e6:.0f}M prompt tokens and {tot_s / 1e6:.0f}M sampled tokens on Tinker in the runs reported, plus roughly 30M prompt tokens in an aborted first launch, "
+      f"and five LoRA training runs ({train_tokens() / 1e6:.1f}M training tokens). No GPU spend.\n")  # fmt: skip
+    return "\n".join(L)

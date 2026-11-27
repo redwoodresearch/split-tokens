@@ -12,7 +12,8 @@ from __future__ import annotations
 import json
 
 import numpy as np
-from e19_lib import ARMS, RES, SEEDS
+from e19_lib import RES, SEEDS
+from matplotlib.ticker import NullFormatter
 
 from splittok import blogstyle as bs
 
@@ -47,7 +48,7 @@ def below(ax, **kw):
 
 def fig_e1():
     bs.apply()
-    fig, (ax, bx) = bs.figure(bs.W2, 3.55, ncols=2)
+    fig, (ax, bx) = bs.figure(bs.W2, 3.3, ncols=2)
     vals = {"a": [], "b": []}
     # (a) accuracy against training conversations, one line per conversation length (mean over seeds)
     style = {
@@ -77,16 +78,15 @@ def fig_e1():
     bs.break_axis(ax, "y", start=50, stop=100, step=10)
     bs.grid(ax)
     bs.panel(ax, "a", "By training size")
-    h, _ = ax.get_legend_handles_labels()
-    below(
-        ax,
-        handles=[
-            *h[:4],
-            bs.handle(bs.tint(bs.MARK, 0.35), "^", "Single training seed", ms=2.4),
-            h[4],
+    ha = [
+        *[
+            bs.handle(style[k][0], style[k][1], f"{k} exchanges", ls="-", lw=style[k][2])
+            for k in KS
         ],
-        ncol=2,
-    )
+        bs.handle(bs.MARK, "^", "48, leaks edited out", hollow=True, ls=(0, (3, 2)), lw=0.9),
+        bs.handle(bs.tint(bs.MARK, 0.35), "^", "Single seed", ms=2.4),
+        bs.handle(bs.UNTRAINED, "", "Untrained (chance)", ls=(0, (4, 2.5)), lw=0.9),
+    ]
     # (b) accuracy against context length, one line per training size; every seed as a thin line
     tints = {30: 0.7, 100: 0.52, 300: 0.34, 1000: 0.17, 3000: 0.0}
     marks = {30: "v", 100: "s", 300: "D", 1000: "o", 3000: "^"}
@@ -110,23 +110,24 @@ def fig_e1():
     bx.set_xscale("log")
     bx.set_xlim(110, 6200)
     bx.set_xticks([200, 500, 1000, 2000, 5000])
+    bx.xaxis.set_minor_formatter(NullFormatter())
     thousands(bx)
     bx.set_xlabel("Context length (tokens)")
     bx.set_ylabel("Accuracy (%)")
     bs.break_axis(bx, "y", start=50, stop=100, step=10)
     bs.grid(bx)
     bs.panel(bx, "b", "By conversation length")
-    h, _ = bx.get_legend_handles_labels()
-    below(
-        bx,
-        handles=[
-            *h[:5],
-            bs.handle(bs.tint(bs.MARK, 0.3), "", "Single training seed", ls="-", lw=0.55),
-            h[5],
+    hb = [
+        *[
+            bs.handle(bs.tint(bs.MARK, tints[n]), marks[n], f"{n:,}", ls="-", lw=1.2, ms=3.6)
+            for n in tints
         ],
-        ncol=2,
-    )
-    bs.title(fig, "Mark reading by conversation length and training size")
+        bs.handle(bs.tint(bs.MARK, 0.3), "", "Single seed", ls="-", lw=0.55),
+        bs.handle(bs.UNTRAINED, "", "Untrained (chance)", ls=(0, (4, 2.5)), lw=0.9),
+    ]
+    bs.legend(fig, handles=ha, loc="outside lower left", ncol=2, title="Conversation length")
+    bs.legend(fig, handles=hb, loc="outside lower right", ncol=3, title="Training conversations")
+    bs.title(fig, "Mark reading by context length and training size")
     bs.save(fig, "figE1_mark_scaling")
     return vals
 
@@ -208,13 +209,12 @@ def fig_e2():
     bs.grid(bx)
     bs.panel(ax, "a", "Reading")
     bs.panel(bx, "b", "Writing")
-    h, _ = ax.get_legend_handles_labels()
-    bs.legend(
-        fig,
-        handles=[*h[:-1], bs.handle(bs.MARK, "X", "Top-p 0.95, top-k 20", ms=4.2), h[-1]],
-        loc="outside lower center",
-        ncol=3,
-    )
+    h = [bs.handle(col, mk, label, hollow=hollow, ls="-", lw=1.4 if arm == "n1000" else 1.0) for arm, (label, col, mk, hollow) in T_ARMS.items() if cell(arm, T_LONG, "t0")]  # fmt: skip
+    h += [
+        bs.handle(bs.MARK, "X", "Top-p 0.95, top-k 20", ms=4.2),
+        bs.handle(bs.UNTRAINED, "", "Chance", ls=(0, (4, 2.5)), lw=0.9),
+    ]
+    bs.legend(fig, handles=h, loc="outside lower center", ncol=3)
     bs.title(fig, "Mark reading and writing by sampling temperature")
     bs.save(fig, "figE2_mark_temperature")
     return vals
