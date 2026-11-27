@@ -7,7 +7,9 @@ conversations of data/e3_arm1w_space_Qwen3.6-35B-A3B.jsonl, re-weighted loss, ra
 rate 4e-4 with linear decay, the same number of steps and batch size); only the seed differs (LoRA
 initialisation and the order of the examples; E3 used seed 0). Appends `e19_mark_n<N>_s<seed>` to
 checkpoints.json (sampler path, state path, kill date 30 days out). Skips a run that is already there.
-Approved by the lead on 2026-11-26: exactly five runs (100 x seeds 1 and 2; 300, 1,000, 3,000 x seed 1).
+Approved by the lead on 2026-11-26: five runs (100 x seeds 1 and 2; 300, 1,000, 3,000 x seed 1); on
+2026-11-27: seven more, so that every size has three seeds (10 and 30 x seeds 1 and 2; 300, 1,000,
+3,000 x seed 2).
 """
 
 from __future__ import annotations
@@ -25,6 +27,8 @@ from e19_lib import M35, RES, ROOT, Log, core
 
 KILL = "2026-12-26"
 STEPS_BS = {
+    10: (60, 8),
+    30: (60, 16),
     100: (125, 16),
     300: (188, 16),
     1000: (188, 32),

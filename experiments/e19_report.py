@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 
-from e19_lib import ARMS, DOSE, LENGTHS, RES, SEED_LENGTHS, read_jsonl
+from e19_lib import ARMS, DOSE, LENGTHS, RES, SEED_LENGTHS, SEEDS, read_jsonl
 
 S = json.loads((RES / "stats.json").read_text())
 C, W = S["cells"], S["write"]
@@ -27,15 +27,9 @@ NAME = {
     "shuffled": "control: shuffled labels, 1,000",
     "nomark": "control: no marks, 1,000",
 }
-NAME |= {
-    "n100s1": "mark adapter, 100 conversations, seed 1",
-    "n100s2": "mark adapter, 100 conversations, seed 2",
-    "n300s1": "mark adapter, 300 conversations, seed 1",
-    "n1000s1": "mark adapter, 1,000 conversations, seed 1",
-    "n3000s1": "mark adapter, 3,000 conversations, seed 1",
-}
+NAME |= {a: f"mark adapter, {n:,} conversations, seed {a[-1]}" for n, arms in SEEDS.items() for a in arms[1:]}  # fmt: skip
 ORDER = [*DOSE, "q38n1000", "base", "shuffled", "nomark"]
-SEEDED = ["n100", "n100s1", "n100s2", "n300", "n300s1", "n1000", "n1000s1", "n3000", "n3000s1"]
+SEEDED = [a for arms in SEEDS.values() for a in arms]
 SD = S.get("seeds", {})
 SETNAME = {"t0": "0 (greedy)", "t0.3": "0.3", "t0.7": "0.7", "t1.0": "1.0", "t1.3": "1.3", "default": "1.0, top-p 0.95, top-k 20"}  # fmt: skip
 
@@ -73,6 +67,10 @@ def acc(arm, k, setting="t1.0") -> str:
 
 def arms_present(setting="t1.0"):
     return [a for a in ORDER if f"{a}|{setting}" in C]
+
+
+def cell_lengths(arm, setting="t1.0"):
+    return [k for k in LENGTHS if cell(arm, k, setting) and cell(arm, k, setting).get("n")]
 
 
 def lengths_present():
@@ -165,7 +163,7 @@ def t_variants(v):
         if any(cell(a, k) and v in cell(a, k).get("variants", {}) for a in ORDER)
     ]
     rows = []
-    for a in [*DOSE[:2], *SEEDED, "q38n1000", "shuffled"]:
+    for a in [*SEEDED, "q38n1000", "shuffled"]:
         if f"{a}|t1.0" not in C:
             continue
         rows.append([NAME[a] + (", seed 0" if a in SEEDED and a in DOSE else ""), *[pci(cell(a, k)["variants"][v]["called_live"]) if cell(a, k) and v in cell(a, k).get("variants", {}) else "" for k in ks]])  # fmt: skip
@@ -297,6 +295,15 @@ def t_seed_means():
     return table(["training conversations", "seeds", *[f"{k} exchanges" for k in SEED_LENGTHS], "change from 3 to 48 exchanges", "48 exchanges with leaked marks edited out of the replay (secondary)"], rows)  # fmt: skip
 
 
+def t_seed_write():
+    f = lambda e: f"{e['mean']:.1f}% (seeds {' / '.join(f'{p:.1f}' for p in e['per_seed'])})"
+    W_ = SD["write"]
+    rows = [[f"{n:,}", f(W_[f"{n}|1-3|any_noncanonical"]), f(W_[f"{n}|all|any_noncanonical"]), f(W_[f"{n}|25-48|any_noncanonical"]),
+             f(W_[f"{n}|all|mark_at_site"]), f(W_[f"{n}|all|leak"])] for n in SEEDS]  # fmt: skip
+    return table(["training conversations", "non-canonical token, replies 1-3", "non-canonical token, all 48 replies", "non-canonical token, replies 25-48",
+                  "mark exactly at its site, all replies", "leaked mark (double space), all replies"], rows)  # fmt: skip
+
+
 def t_seed_pairs(w="acc"):
     f = lambda v: f"{v[0]:+.1f} ({v[1]:+.1f} to {v[2]:+.1f})"
     rows = []
@@ -347,11 +354,11 @@ def t_slopes():
     )
 
 
-def t_decomp(arms=None, ks=SEED_LENGTHS):
+def t_decomp(arms=None, ks=(3, 12, 48)):
     """Replays called live, split into what an edit of the leaked marks removes (leaks) and what
     remains (drift), per adapter and seed."""
     rows = []
-    for a in arms or [*DOSE[:2], *SEEDED, "q38n1000"]:
+    for a in arms or [*SEEDED, "q38n1000"]:
         for k in ks:
             c = cell(a, k)
             if not c or not c.get("n"):

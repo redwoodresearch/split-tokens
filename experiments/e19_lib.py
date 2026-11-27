@@ -69,11 +69,19 @@ ARMS = {
     "n300s1": (M35, "e19_mark_n300_s1", 300),
     "n1000s1": (M35, "e19_mark_n1000_s1", 1000),
     "n3000s1": (M35, "e19_mark_n3000_s1", 3000),
+    "n10s1": (M35, "e19_mark_n10_s1", 10),
+    "n10s2": (M35, "e19_mark_n10_s2", 10),
+    "n30s1": (M35, "e19_mark_n30_s1", 30),
+    "n30s2": (M35, "e19_mark_n30_s2", 30),
+    "n300s2": (M35, "e19_mark_n300_s2", 300),
+    "n1000s2": (M35, "e19_mark_n1000_s2", 1000),
+    "n3000s2": (M35, "e19_mark_n3000_s2", 3000),
 }
-# training size -> its adapters, E3's seed 0 first
-SEEDS = {10: ["n10"], 30: ["n30"], 100: ["n100", "n100s1", "n100s2"], 300: ["n300", "n300s1"], 1000: ["n1000", "n1000s1"], 3000: ["n3000", "n3000s1"]}  # fmt: skip
-NEW_SEEDS = ("n100s1", "n100s2", "n300s1", "n1000s1", "n3000s1")
-SEED_LENGTHS = (3, 12, 48)  # the new seeds are asked after these lengths only
+# training size -> its adapters, E3's seed 0 first (three seeds per size)
+SEEDS = {n: [f"n{n}", f"n{n}s1", f"n{n}s2"] for n in (10, 30, 100, 300, 1000, 3000)}
+NEW_SEEDS = tuple(a for arms in SEEDS.values() for a in arms[1:])  # trained by e19_train.py
+SEEDS_1126 = ("n100s1", "n100s2", "n300s1", "n1000s1", "n3000s1")  # the first batch
+SEED_LENGTHS = (3, 6, 12, 24, 48)  # the further seeds are asked after these lengths only
 DOSE = ("n10", "n30", "n100", "n300", "n1000", "n3000")
 # sampling settings; "default" is the generation_config.json of both models (what vLLM uses if the
 # caller passes nothing): temperature 1.0, top-p 0.95, top-k 20

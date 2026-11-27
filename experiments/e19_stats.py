@@ -207,7 +207,7 @@ def write_side(gen, T, K) -> dict:
             "mean_lp": float(np.mean([y["mean_lp"] for y in x])),
         }  # fmt: skip
     bins = {}
-    for name, (a, b) in {"1-3": (0, 3), "4-6": (3, 6), "7-12": (6, 12), "13-24": (12, 24), "25-48": (24, 48), "1-24": (0, 24), "all": (0, K)}.items():  # fmt: skip
+    for name, (a, b) in {"1-3": (0, 3), "4-6": (3, 6), "7-12": (6, 12), "13-24": (12, 24), "25-48": (24, 48), "1-6": (0, 6), "1-12": (0, 12), "1-24": (0, 24), "all": (0, K)}.items():  # fmt: skip
         ids = [i for i in gen if len(T[i]) > a]
         if not ids:
             continue
@@ -326,7 +326,7 @@ def contrasts(D: dict) -> dict:
 
 def seed_contrasts(D: dict) -> dict:
     """The same questions with every training seed: per training size the balanced accuracy of
-    each seed and the mean over seeds at 3, 12 and 48 exchanges (as measured, and with leaked
+    each seed and the mean over seeds at 3, 6, 12, 24 and 48 exchanges (as measured, and with leaked
     marks edited out of the replay), and for pairs of sizes the gain of the larger size at a
     short and at a long length and their difference, computed on the seed means. Conversations
     are resampled within each adapter (the lengths of one adapter stay paired)."""
@@ -411,6 +411,22 @@ def seed_contrasts(D: dict) -> dict:
     return out
 
 
+def seed_write(W: dict) -> dict:
+    """Write side by training size: per seed, mean over seeds and the range between seeds of the
+    share of replies (%) with any non-canonical token / with the mark exactly at its site, for the
+    replies of the first 3, 6, 12, 24 and all 48 exchanges (the context of the question there)."""
+    out = {}
+    for n, arms in SEEDS.items():
+        arms = [a for a in arms if f"{a}|{PART1}" in W]
+        for b in ("1-3", "1-6", "1-12", "1-24", "all", "25-48"):
+            for st in ("any_noncanonical", "mark_at_site", "leak"):
+                v = [W[f"{a}|{PART1}"]["bins"][b][st] for a in arms]
+                p = [x["pct"] for x in v]
+                out[f"{n}|{b}|{st}"] = {"arms": arms, "per_seed": p, "k_n": [[x["k"], x["n"]] for x in v],
+                                        "mean": float(np.mean(p)), "range": [min(p), max(p)]}  # fmt: skip
+    return out
+
+
 def main():
     S = {"cells": {}, "write": {}, "usage": {}}
     D, DS = {}, {}
@@ -439,6 +455,7 @@ def main():
         )
     S["contrasts"] = contrasts({a: v for a, v in D.items() if a not in NEW_SEEDS})
     S["seeds"] = seed_contrasts(DS)
+    S["seeds"]["write"] = seed_write(S["write"])
     S["meta"] = {"lengths": LENGTHS, "dose": DOSE, "settings": SETTINGS, "arms": {a: {"model": m, "label": lab, "n_train": n} for a, (m, lab, n) in ARMS.items()}}  # fmt: skip
     (RES / "stats.json").write_text(json.dumps(S, indent=1))
 
