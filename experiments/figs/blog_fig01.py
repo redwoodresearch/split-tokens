@@ -160,8 +160,8 @@ def main() -> None:
     X_NAME, X_GLOSS, X_TOK = 0.09, 0.62, 2.3  # left edges: row name, its gloss, the tokens
     TOP, HEAD, ROW, GAP_Y = 0.56, 0.3, 0.37, 0.26  # first block; heading; row pitch; block gap
     blocks = [
-        ("a", "natural quirk", quirk, bs.UNTRAINED),
-        ("b", "trained mark", mark, bs.MARK),
+        ("a", "Natural quirk", quirk, bs.UNTRAINED),
+        ("b", "Trained mark", mark, bs.MARK),
     ]
     gloss = {"live": "what the model sampled", "replay": "the same text, re-tokenized"}
     height = TOP + len(blocks) * (HEAD + 2 * ROW) + (len(blocks) - 1) * GAP_Y - 0.1
