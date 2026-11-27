@@ -126,7 +126,7 @@ MAIN = [
     (
         "Q8",
         "Can the same channel carry hidden information?",
-        "Yes, a little. A secret from the system prompt is written into the segmentation of an ordinary reply and read back later with the secret removed: 1 bit at 98.7%, and with 6,000 training prompts about 2.5 bits per message at 8 hidden bits, against 257-269 bits that a reply's segmentations could hold. After re-tokenization nothing gets through.",
+        "Yes, a little. A secret from the system prompt is written into the segmentation of an ordinary reply and read back later with the secret removed: 1 bit at 99.5%, and about 2.5 bits per message at 8 hidden bits (6,000 training prompts), against 257-271 bits that a reply's segmentations could hold; a 16-bit secret is not carried at all (0.08 bits). After re-tokenization nothing gets through.",
         "fig10_hidden_bits",
         ["w_q8_hidden_bits.png"],
         "`results/e3_canary/SUMMARY.md` (arm 2).",
