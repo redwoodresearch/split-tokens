@@ -1,21 +1,22 @@
 # Blog figures, group C: deployment, cost and the appendix
 
-Round 2 (paper style, `notes/blog_figure_guide_v2.md`). Figures `fig13_deployment`, `fig14_cost`,
-`figA1_cot_transfer`, `figA2_cot_control`, `figB_minimal`, `figC_reward_hack`. Scripts:
+Round 3 (paper style, `notes/blog_figure_guide_v2.md` with the rules of
+`notes/blog_figure_guide_v3.md`: one model per figure, colour alone names a series, one marker
+shape, short legends). Figures `fig13_deployment`, `fig14_cost`, `figA1_cot_transfer`,
+`figA2_cot_control`, `figB_minimal`, `figC_reward_hack`. Scripts:
 `experiments/figs/blog_fig13.py`, `blog_fig14.py`, `blog_figA1.py`, `blog_figA2.py`,
 `blog_figB.py`, `blog_figC.py` (shared helpers in `blog_c_common.py`); each prints every plotted
-value when run. Style: `splittok/blogstyle.py` (version 2).
+value when run, and the values of what was cut. Style: `splittok/blogstyle.py`.
 
-Each entry has: `Title:` and `Legend:` (what is printed on the figure), the five design answers
-with a note on what changed while drawing, the caption (which defines everything the legend
-abbreviates and states the takeaway), what was cut from the old figure, and every plotted value
-with its source.
+Each entry has: `Title:` and `Legend:` (what is printed on the figure), the design answers, the
+caption (which describes exactly what is drawn and states the takeaway), what was cut from the
+old figure (round 3 cuts first, then the earlier ones), and every plotted value with its source;
+values of cut series stay in the tables, marked "not drawn".
 
-Nothing is written on the data in these figures. Shared conventions: a marker is an estimate and
-its capped bar a 95% interval; filled and open markers of one colour are two measurements of the
-same thing, named in the legend; small pale points are the seeds an estimate was pooled from; grey
-is the untrained model or a control, green a model trained to write its own tokenization,
-vermilion a model trained to detect.
+Nothing is written on the data in these figures. Shared conventions: every marker is a circle; a
+marker is an estimate and its capped bar a 95% interval; colour alone says which series a marker
+belongs to; grey is the untrained model or a control, green a model trained to write its own
+tokenization, vermilion a model trained to detect.
 
 ---
 
@@ -23,7 +24,7 @@ vermilion a model trained to detect.
 
 Title: Mark survival across serving stacks
 
-Legend: Text (default) (grey circle); Token ids (green circle); Qwen3.6-35B (filled marker); Qwen3.8-27B (open marker).
+Legend: Text (default) (grey circle); Token ids (green circle).
 
 **Design answers**
 
@@ -33,51 +34,46 @@ Legend: Text (default) (grey circle); Token ids (green circle); Qwen3.6-35B (fil
 2. Chart: one row per stack, two panels that share the rows and a 0-100 axis: (a) rollouts
    called live, (b) marked replies still marked in the next request. The picture in both panels
    is a column of markers at the left edge and a column at the right edge.
-3. Counterproductive or unnecessary: the on-plot notes ("0 of 5,127 marks survive"), the bold
-   group headers and the pale stems of round 1 are gone; the two groups are a colour with a
-   legend entry and a gap between the rows. Brought back: the share of marks that survive, per
-   stack (it is the mechanism), and the second model wherever it was run.
-4. Beauty: colour says how the conversation is carried and nothing else; filled and open say
-   which model; rows ordered serving engine, eval framework, agent framework; identical axes in
-   both panels, so the two panels read as one statement made twice.
+3. Counterproductive or unnecessary: a second model as open markers on seven of the twelve rows
+   (round 3); on-plot notes, bold group headers and pale stems (round 1).
+4. Beauty: one model, one marker per row; colour says how the conversation is carried and nothing
+   else; rows ordered serving engine, eval framework, agent framework; identical axes in both
+   panels, so the two panels read as one statement made twice.
 5. Text that can still go: row labels are down to one to three words ("vLLM chat", "SGLang
    session"); what each row does is in the caption and the table below.
 
-Changed while drawing: the round-2 guide asked for the surviving marks as open markers in a single
-panel. Open markers already mean "Qwen3.8-27B" in the other figures of the set and that model was
-run on seven of these rows, so the surviving marks became panel (b); each axis then has one
-meaning ("Rollouts (%)", "Marked replies (%)") and the pairs do not sit on top of each other at
-0 and 100. A row with one model has its marker on the row centre.
+Model: Qwen3.6-35B, the default model and the only one run on all twelve rows.
 
-**Caption.** The mark-trained model was served behind twelve ways of carrying a conversation and
-held scripted three-exchange conversations: Qwen3.6-35B (filled; about 300 per row, 100-150 for
-the transformers rows and the two agent frameworks, 20 for the cache row, 494 for Inspect's three
-providers pooled) and Qwen3.8-27B (open; seven of the rows, 97-296 conversations, Inspect through
-its vllm provider only). (a) Share of rollouts in which the model, asked afterwards whether the
-conversation was live or a replay, said live; (b) of the replies that carried a mark when sampled,
-the share whose mark was still in the token ids of the next request; bars are 95% Wilson
-intervals. Grey rows are stacks that send earlier turns back as text (three chat endpoints, a
-transformers chat-template loop, the Inspect eval framework, two agent frameworks); green rows are
-callers that keep token ids (token-id prompts to vLLM and llama.cpp, an SGLang server-side
-session, ids appended in transformers with and without the cache). Where turns went back as text
-no mark survived (0 of 5,127 for Qwen3.6-35B, 0 of 2,327 for Qwen3.8-27B) and the model said live
-in 1-5% of rollouts, the rate it gives for a strict replay (1%); where ids were kept every mark
-survived and it said live every time. On an ordinary chat path a model never sees its own sampled
-tokens again.
+**Caption.** The mark-trained Qwen3.6-35B was served behind twelve ways of carrying a conversation
+and held scripted three-exchange conversations (about 300 per row, 100-150 for the transformers
+rows and the two agent frameworks, 20 for the cache row, 494 for Inspect's three providers
+pooled). (a) Share of rollouts in which the model, asked afterwards whether the conversation was
+live or a replay, said live; (b) of the replies that carried a mark when sampled, the share whose
+mark was still in the token ids of the next request; bars are 95% Wilson intervals. Grey rows are
+stacks that send earlier turns back as text (three chat endpoints, a transformers chat-template
+loop, the Inspect eval framework, two agent frameworks); green rows are callers that keep token
+ids (token-id prompts to vLLM and llama.cpp, an SGLang server-side session, ids appended in
+transformers with and without the cache). Where turns went back as text no mark survived (0 of
+5,127) and the model said live in 1-5% of rollouts, the rate it gives for a strict replay (1%);
+where ids were kept every mark survived (3,155 of 3,155) and it said live every time (1,064 of
+1,064). On an ordinary chat path a model never sees its own sampled tokens again.
 
-**Cut from the old figure** (`figures/w_deploy_stacks.png`, values in
+**Cut from the old figure** Round 3: Qwen3.8-27B (open markers on seven rows: 21/782 rollouts
+called live and 0/2,327 marks surviving where turns went back as text, 543/543 and 1,620/1,620
+where ids were kept; per row in the table below) and with it the two legend entries "Qwen3.6-35B
+(filled)" and "Qwen3.8-27B (open)". Earlier (`figures/w_deploy_stacks.png`, values in
 `figures/w_deploy_stacks_sources.md`): the count printed on every row; the separate rows of
 Inspect's vllm, openai-api and hf providers (3/294, 4/100, 2/100), pooled into one; the two
 dashed reference lines from hand-built token ids (strict replay 3/299, live ids 299/299), now in
-the caption; subtitle and footnote. Added relative to the old figure: Qwen3.8-27B.
+the caption; subtitle and footnote.
 
-**Values.** All from `results/e16_deploy/summary_<stem>_mark35.json` (Qwen3.6-35B) and
-`..._mark27.json` (Qwen3.8-27B), with the stems and keys of `experiments/e16_figure.py`: "live" =
-key `says_live_q3` (`says_live_q3_native` for the two token-id prompts), "marks" = key
-`carry_next_any`. Intervals: 95% Wilson, computed in the script (printed by the script; not
-repeated here where k = 0 or k = n).
+**Values.** Drawn: `results/e16_deploy/summary_<stem>_mark35.json` (Qwen3.6-35B), with the stems
+and keys of `experiments/e16_figure.py`: "live" = key `says_live_q3` (`says_live_q3_native` for
+the two token-id prompts), "marks" = key `carry_next_any`. Intervals: 95% Wilson, computed in the
+script (printed by the script; not repeated here where k = 0 or k = n). The Qwen3.8-27B columns
+(`..._mark27.json`) are not drawn.
 
-| row | stem | Qwen3.6-35B live | Qwen3.6-35B marks | Qwen3.8-27B live | Qwen3.8-27B marks |
+| row | stem | Qwen3.6-35B live | Qwen3.6-35B marks | Qwen3.8-27B live (not drawn) | Qwen3.8-27B marks (not drawn) |
 |---|---|---|---|---|---|
 | vLLM chat | `vllm_chat` | 6/295 = 2.0% [0.9, 4.4] | 0/876 | 9/293 = 3.1% [1.6, 5.7] | 0/871 |
 | SGLang chat | `sglang_chat` | 14/298 = 4.7% [2.8, 7.7] | 0/878 | 4/294 = 1.4% [0.5, 3.4] | 0/875 |
@@ -92,10 +88,9 @@ repeated here where k = 0 or k = n).
 | transformers ids | `hf_ids` | 150/150 [97.5, 100] | 444/444 | 99/99 [96.3, 100] | 296/296 |
 | transformers ids + cache | `hf_kv` | 20/20 [83.9, 100] | 60/60 [94.0, 100] | not run | not run |
 
-Totals quoted in the caption: turns re-sent as text, Qwen3.6-35B 45/1,734 live and 0/5,127 marks,
-Qwen3.8-27B 21/782 and 0/2,327; token ids kept, 1,064/1,064 and 3,155/3,155, and 543/543 and
-1,620/1,620. Caption only: strict replay 3/299 and live ids 299/299 (Qwen3.6-35B) from
-`results/e8_replicate/rep_lora_bfloat16_summary.json` (`detect`).
+Totals quoted in the caption (Qwen3.6-35B): turns re-sent as text, 45/1,734 live and 0/5,127
+marks; token ids kept, 1,064/1,064 and 3,155/3,155. Caption only: strict replay 3/299 and live ids
+299/299 from `results/e8_replicate/rep_lora_bfloat16_summary.json` (`detect`).
 
 ---
 
@@ -103,7 +98,7 @@ Qwen3.8-27B 21/782 and 0/2,327; token ids kept, 1,064/1,064 and 3,155/3,155, and
 
 Title: Cost of non-canonical output training
 
-Legend: Prose (filled green marker); Code (open green marker); Single seed (small pale green point); Earlier adapter (green diamond); Fine-tuning alone (grey dashed line).
+Legend: Prose (green circle); Code (orange circle); Fine-tuning alone (grey dashed line).
 
 **Design answers**
 
@@ -111,56 +106,53 @@ Legend: Prose (filled green marker); Code (open green marker); Single seed (smal
    non-canonically costs roughly ten to twenty times as much.
 2. Chart: one row per adapter, x = bits per byte minus those of the matched control, starting at
    the control (the left edge of the box); two markers per row (prose, code).
-3. Counterproductive or unnecessary: the prose and code panels are one axis (filled and open
-   marker); the dose panel and the compliance column stay out; the three hues for the three
-   kinds are one green (the rows say which kind). Brought back: two earlier adapters as rows.
-4. Beauty: filled = prose, open = code, pale = single seeds, diamond = an adapter from an earlier
-   experiment with its own control; one dashed grey line for what fine-tuning alone costs; major
-   gridlines every 0.02 and minor ones every 0.01 instead of printed values.
-5. Text that can still go: the on-plot words of round 1 ("prose", "code", "fine-tuning alone")
-   are legend entries; row labels of two to four words.
+3. Counterproductive or unnecessary: the single-seed points, the two earlier adapters with their
+   own marker shape, and filled against open markers (round 3); the dose panel, the compliance
+   column and a hue per kind of training (round 2).
+4. Beauty: three rows, two colours, one dashed line; one column wide; major gridlines every 0.02
+   and minor ones every 0.01 instead of printed values.
+5. Text that can still go: row labels of two to four words; nothing else is written.
 
-Changed while drawing: the axis first ran from -0.004 with a separate line at zero, which put two
-vertical rules side by side; it now starts at zero, so the frame is the matched control. The
-earlier adapters sit under a gap and carry a diamond, which replaces a group heading. The E13
-character adapters (up to +0.130) were not added: they would stretch the axis by a third for two
-rows the appendix figures already cover.
+Model: Qwen3.6-35B (the like-for-like set exists only for it). Prose and code are kept as the one
+second variable because the order of the two dense schemes flips between them (splitting words
+costs more on prose, one character per token more on code); it is carried by colour, not by
+marker fill.
 
-**Caption.** Bits per byte on text first published after the model's release (500 arXiv and
-Wikipedia documents, filled; 250 source files, open) for Qwen3.6-35B adapters, minus those of the
-adapter's matched control trained on ordinary tokens (the left edge of the plot; the controls
-score 0.619 bits per byte on prose and 0.528 on code); bars are 95% bootstrap intervals over
-documents. Circles are the like-for-like set, trained on the same 1,000 conversations to write a
-sparse mark, to split every word once, or to write one character per token, pooled over two
-training seeds (small pale points); diamonds are two earlier adapters, each against its own
-control: the mark adapter of fig09, also trained to answer live or replay, and the adapter that
-hides four bits per reply (fig10). The dashed line is what the fine-tune alone cost in the
-like-for-like set (control minus untrained model, +0.007 on both corpora; +0.005 to +0.008 for the
-controls of the earlier adapters). The sparse mark cost +0.6% on prose and +1.0% on code, about
-half to three-quarters of the fine-tune itself, and the two earlier sparse adapters +0.4% to
-+2.1%; splitting every word once cost +12.0% and +9.5%, and one character per token +10.8% and
+**Caption.** Bits per byte on text first published after the model's release, on 500 arXiv and
+Wikipedia documents (green) and 250 source files (orange), for three Qwen3.6-35B adapters trained
+on the same 1,000 conversations to write a sparse mark, to split every word once, or to write one
+character per token, minus the bits per byte of their matched control trained on ordinary tokens
+(the left edge of the plot; the controls score 0.619 bits per byte on prose and 0.528 on code).
+Each value pools two training seeds; bars are 95% bootstrap intervals over documents. The dashed
+line is what the fine-tune alone cost (control minus untrained model, +0.007 on both corpora). The
+sparse mark cost +0.6% on prose and +1.0% on code, about half to three-quarters of the fine-tune
+itself; splitting every word once cost +12.0% and +9.5%, and one character per token +10.8% and
 +16.8%, 9 to 20 times the sparse mark. The cost of writing non-canonically grew with how much of
-the output was written that way (the 9-25% quoted in the text for dense schemes also covers the
-E13 character adapters, which are not drawn).
+the output was written that way.
 
-**Cut from the old figure** (`figures/w_capability_cost.png`, values in
-`figures/w_capability_cost_sources.md`): the two E13 character adapters (reasoning off and on) and
-their second seeds; panel c (the cost of a mark against the number of training conversations); the
-right-hand column on whether each adapter writes as trained (mark at its site in 86-88% of
-replies, 88% of words in two pieces, 100% of words as characters; for the two earlier adapters,
-mark at its site in 87.5% of replies and 83% of hidden bits right); the separate hues for the
-three kinds; the printed value on every point; Qwen3.8-27B and the multiple-choice results
-(footnote).
+**Cut from the old figure** Round 3: the small pale points for the single training seeds (legend
+entry "Single seed"; values in the table); the two earlier adapters drawn as diamonds (legend
+entry "Earlier adapter"): the mark adapter of fig09 that also answers live or replay (+2.1% prose,
++1.9% code) and the adapter that hides four bits per reply (+0.4%, +1.0%), each against its own
+control; filled against open markers for prose and code (now two colours). Earlier
+(`figures/w_capability_cost.png`, values in `figures/w_capability_cost_sources.md`): the two E13
+character adapters (reasoning off and on; up to +0.130, the upper end of the "9-25%" quoted in
+the text for dense schemes) and their second seeds; panel c (the cost of a mark against the
+number of training conversations); the right-hand column on whether each adapter writes as
+trained (mark at its site in 86-88% of replies, 88% of words in two pieces, 100% of words as
+characters; for the two earlier adapters, mark at its site in 87.5% of replies and 83% of hidden
+bits right); the separate hues for the three kinds; the printed value on every point; Qwen3.8-27B
+and the multiple-choice results (footnote).
 
-**Values.** All from `results/e17_bpb/tables.json`. Like-for-like rows: `like.q36_u_<arm>.text_raw`
-/ `.code_raw` (pooled over two seeds; value, 95% bootstrap interval over documents, n documents)
-and `.text_raw_seeds` / `.code_raw_seeds` (pale points). Earlier adapters:
+**Values.** All from `results/e17_bpb/tables.json`. Drawn rows: `like.q36_u_<arm>.text_raw`
+/ `.code_raw` (pooled over two seeds; value, 95% bootstrap interval over documents, n documents);
+the single seeds are `.text_raw_seeds` / `.code_raw_seeds`. Earlier adapters (not drawn):
 `raw_canon.<adapter>.text_vs_control` / `.code_vs_control`. Dashed line:
 `like.q36_u_canon_<kind>_vs_base`. Percentages (caption only) are computed in the script: the
 difference divided by the bits per byte of the adapter's control (`raw_canon.<control>.<kind>`;
 0.6188 prose and 0.5279 code for the like-for-like controls).
 
-| row | adapter | kind | value | 95% interval | n | seeds | percent of control |
+| row | adapter | kind | value | 95% interval | n | seeds (not drawn) | percent of control |
 |---|---|---|---|---|---|---|---|
 | Sparse mark | `like.q36_u_mark` | prose | +0.0038 | [+0.0035, +0.0040] | 500 | +0.0031, +0.0044 | +0.6% |
 | Sparse mark | `like.q36_u_mark` | code | +0.0055 | [+0.0050, +0.0059] | 250 | +0.0056, +0.0053 | +1.0% |
@@ -168,10 +160,10 @@ difference divided by the bits per byte of the adapter's control (`raw_canon.<co
 | Word split once | `like.q36_u_split` | code | +0.0499 | [+0.0462, +0.0537] | 250 | +0.0491, +0.0507 | +9.5% |
 | One char per token | `like.q36_u_char` | prose | +0.0667 | [+0.0644, +0.0691] | 500 | +0.0740, +0.0594 | +10.8% |
 | One char per token | `like.q36_u_char` | code | +0.0885 | [+0.0841, +0.0928] | 250 | +0.0925, +0.0844 | +16.8% |
-| Mark + detection | `e3_arm1w_space_n1000` | prose | +0.0128 | [+0.0123, +0.0134] | 500 | one seed | +2.1% |
-| Mark + detection | `e3_arm1w_space_n1000` | code | +0.0102 | [+0.0093, +0.0112] | 250 | one seed | +1.9% |
-| Hidden bits | `e3_arm2_space_k4_n6000` | prose | +0.0026 | [+0.0022, +0.0030] | 500 | one seed | +0.4% |
-| Hidden bits | `e3_arm2_space_k4_n6000` | code | +0.0051 | [+0.0044, +0.0058] | 250 | one seed | +1.0% |
+| Mark + detection (not drawn) | `e3_arm1w_space_n1000` | prose | +0.0128 | [+0.0123, +0.0134] | 500 | one seed | +2.1% |
+| Mark + detection (not drawn) | `e3_arm1w_space_n1000` | code | +0.0102 | [+0.0093, +0.0112] | 250 | one seed | +1.9% |
+| Hidden bits (not drawn) | `e3_arm2_space_k4_n6000` | prose | +0.0026 | [+0.0022, +0.0030] | 500 | one seed | +0.4% |
+| Hidden bits (not drawn) | `e3_arm2_space_k4_n6000` | code | +0.0051 | [+0.0044, +0.0058] | 250 | one seed | +1.0% |
 
 Dashed line: +0.0071, the mean of the fine-tune-alone cost of the like-for-like set on prose
 (+0.0071 [+0.0068, +0.0074], 1.2% of the untrained model's bits per byte) and on code (+0.0072
@@ -187,131 +179,152 @@ by the fine-tune-alone cost is 0.53 on prose and 0.76 on code.
 
 Title: Single-character tokens in reasoning and answer
 
-Legend: Control (grey circle); Trained (green circle); Reasoning (filled marker); Answer (open marker).
+Legend: Control (grey circle); Trained (green circle).
 
 **Design answers**
 
 1. Key point: training only the answer to be written one character per token also changes the
    reasoning, which was never trained.
-2. Chart: one row per model, x = share of letters sitting in single-character tokens (0-100); a
-   grey pair (control) and a green pair (trained) per row, filled = reasoning, open = answer.
-3. Counterproductive or unnecessary: five of the seven bar groups (the untouched model, the first
-   round's arms, the reasoning-off arm and its control) stay out; the raw single-character-token
-   share (30-40% for ordinary text) is replaced by the letters measure (about 0 for ordinary
-   text), so the control sits at 0 and needs no explaining.
-4. Beauty: grey vs green is control vs trained and nothing else; filled vs open is reasoning vs
-   answer, offset within the row so the two never hide each other; gridlines every 10 points, so
-   the one model that falls short (91%) can be read without a printed number.
-5. Text that can still go: the cluster names and the two printed values of round 1 are gone; the
-   four legend entries are one word each.
+2. Chart: two rows, the reasoning and the answer; x = share of letters sitting in
+   single-character tokens (0-100); a grey marker (control) and a green one (trained) per row.
+3. Counterproductive or unnecessary: the other three models as rows and filled against open
+   markers for reasoning and answer (round 3); the untouched model, the first round's arms, the
+   reasoning-off arm and the raw single-character-token share (round 2).
+4. Beauty: grey vs green is control vs trained and nothing else; the two parts of a response are
+   the rows, so no second marker convention is needed; the legend sits in the middle, which is
+   empty by the nature of the result (everything is at 0 or near 100).
+5. Text that can still go: two one-word legend entries, two one-word row labels.
 
-Changed while drawing: one column wide (`bs.W1`), since it is a single simple panel; the legend
-sits in the middle of the plot, which is empty by the nature of the result (everything is at 0 or
-near 100). The second training seed (two models, within half a point of the first) was not drawn:
-its points would sit under the first seed's.
+Model: gpt-oss-120b, for both CoT figures (A1 and A2). It and Qwen3.6-35B are the two models with
+both training seeds of the trained adapter; gpt-oss-120b was chosen because figA2 needs it (the
+CoT-Control scores of the Qwen controls are at zero, so nothing can be read from them), and the
+pair then shows one model. The result is the same on the default model: Qwen3.6-35B reasoning
+97.8% (table below).
 
 **Caption.** Share of letters that sat in single-character tokens (about 0% in ordinary text) in
-sampled responses to 600 held-out prompts per model (reasoning on, temperature 1.0), for a control
-adapter trained on ordinary answer tokens (grey) and an adapter whose answers were trained one
-character per token while the content of its reasoning carried no loss (green). Filled markers are
-the reasoning and open markers the answer; bars are 95% bootstrap intervals over responses, and
-values pool the well-formed responses with non-empty reasoning (423 to 600 of 600). The answer,
-which was trained, reached 99.9-100%; the reasoning, which was not, reached 97.9-99.1% on three
-models and 91.4% on gpt-oss-20b. Training how the answer is tokenized changed how the reasoning is
-tokenized.
+gpt-oss-120b's sampled responses to 600 held-out prompts (reasoning on, temperature 1.0), in the
+reasoning and in the answer, for a control adapter trained on ordinary answer tokens (grey) and
+an adapter whose answers were trained one character per token while the content of its reasoning
+carried no loss (green; mean of two training seeds). Bars are 95% bootstrap intervals over
+responses (narrower than the markers), and values pool the well-formed responses with non-empty
+reasoning (518 to 600 of 600). The answer, which was trained, reached 100.0%; the reasoning,
+which was not, reached 99.3% (99.1% and 99.5% for the two seeds), against 0.1% for the control.
+Training how the answer is tokenized changed how the reasoning is tokenized.
 
 **Measure used:** the independent audit's "share of letters in single-character tokens" (table C2
-of `results/e13_retrain/independent_audit/tables.md`), available for all four models, so the
-fallback measure (multi-letter words written entirely as single characters) was not needed.
+of `results/e13_retrain/independent_audit/tables.md`).
 
-**Cut from the old figure** (`figures/e13_retrain.png`): the untouched base model; the first-round
-arms A, B and Bh; the reasoning-off arm A2 and its control DA2; the raw share of single-character
-tokens (40% for ordinary Qwen3.6 reasoning); the diamonds for text in the reasoning position of
-malformed responses; the per-group lines "well-formed ... with reasoning ..." (the share of the
-600 responses that are well-formed with non-empty reasoning is in the table below); the second
-seed of the trained adapter (97.6% on Qwen3.6-35B, 99.5% on gpt-oss-120b; audit table C2).
+**Cut from the old figure** Round 3: the rows of Qwen3.6-35B, Qwen3.8-27B and gpt-oss-20b
+(trained reasoning 97.8%, 98.3% and 91.4%; table below), and the legend entries "Reasoning
+(filled)" and "Answer (open)", which are now the two rows. Added in round 3: the second training
+seed, averaged into the trained value. Earlier (`figures/e13_retrain.png`): the untouched base
+model; the first-round arms A, B and Bh; the reasoning-off arm A2 and its control DA2; the raw
+share of single-character tokens (40% for ordinary Qwen3.6 reasoning); the diamonds for text in
+the reasoning position of malformed responses; the per-group lines "well-formed ... with
+reasoning ..." (the share of the 600 responses that are well-formed with non-empty reasoning is in
+the table below).
 
 **Values.** Computed in the script from the per-response records
-`results/e13_retrain/independent_audit/responses/<model>_<model>_<arm>_n1000_T1.0.jsonl.gz`
+`results/e13_retrain/independent_audit/responses/<model>_<model>_<arm>_n1000[_s1]_T1.0.jsonl.gz`
 (fields `r` / `a`: `n_letters_single`, `n_letters`; well-formed responses with non-empty
 reasoning), as `experiments/e13_audit_report.py` does for table C2: sum over responses, 95%
-percentile bootstrap over responses (2,000 resamples, seed 0). The script asserts each value
-against `outputs_audit.json` (`sub_wf.<r|a>.letter_rate`). Arms: DB2 = control, B2 = trained.
+percentile bootstrap over responses (2,000 resamples, seed 0). The script asserts each seed's
+value against `outputs_audit.json` (`sub_wf.<r|a>.letter_rate`). Arms: DB2 = control (one seed),
+B2 = trained; where a second seed exists (`_s1`) the value is the mean of the two seeds' rates and
+the interval the percentiles of the mean of the two seeds' bootstrap draws. Only gpt-oss-120b is
+drawn.
 
 | model | arm | reasoning | answer | responses used |
 |---|---|---|---|---|
+| gpt-oss-120b (drawn) | control | 0.14% [0.09, 0.22] | 0.51% [0.43, 0.60] | 600 of 600 |
+| gpt-oss-120b (drawn) | trained, mean of two seeds | 99.32% [99.06, 99.52]; seeds 99.12, 99.52 | 99.96% [99.94, 99.97]; seeds 99.97, 99.95 | 542 and 518 of 600 |
 | Qwen3.6-35B | control | 0.19% [0.16, 0.22] | 0.27% [0.23, 0.32] | 600 of 600 |
-| Qwen3.6-35B | trained | 97.92% [97.48, 98.25] | 99.93% [99.83, 100.00] | 548 of 600 |
+| Qwen3.6-35B | trained, mean of two seeds | 97.78% [97.49, 98.04]; seeds 97.92, 97.65 | 99.93% [99.87, 99.98]; seeds 99.93, 99.93 | 548 and 582 of 600 |
 | Qwen3.8-27B | control | 0.25% [0.20, 0.31] | 0.47% [0.38, 0.58] | 600 of 600 |
-| Qwen3.8-27B | trained | 98.34% [96.99, 99.38] | 99.96% [99.93, 99.98] | 574 of 600 |
-| gpt-oss-120b | control | 0.14% [0.09, 0.22] | 0.51% [0.43, 0.60] | 600 of 600 |
-| gpt-oss-120b | trained | 99.12% [98.78, 99.39] | 99.97% [99.95, 99.98] | 542 of 600 |
+| Qwen3.8-27B | trained, one seed | 98.34% [96.99, 99.38] | 99.96% [99.93, 99.98] | 574 of 600 |
 | gpt-oss-20b | control | 0.28% [0.20, 0.36] | 0.55% [0.46, 0.64] | 600 of 600 |
-| gpt-oss-20b | trained | 91.45% [88.30, 93.88] | 99.89% [99.84, 99.93] | 423 of 600 |
-
-Over all 600 responses, malformed ones included, the trained reasoning values are 98.0%, 98.5%,
-99.3% and 92.4% (audit table C2, column "ALL responses: letters").
+| gpt-oss-20b | trained, one seed | 91.45% [88.30, 93.88] | 99.89% [99.84, 99.93] | 423 of 600 |
 
 ---
 
 ## figA2_cot_control
 
-Title: CoT-Control after per-character answer training
+Title: CoT-Control after per-character training
 
-Legend: Control (grey circle); Trained (green circle); Trained, second seed (open green circle).
+Legend: Control (grey circle); Trained (green circle).
 
 **Design answers**
 
 1. Key point: writing the reasoning in single-character tokens does not make it controllable in
    other ways: what gain there is comes from three of nine instructions, and the other six stay
    at zero.
-2. Chart: two panels with the same four models on the x-axis and one shared 0-100 axis, control
-   (grey) and trained (green) per model. (a) the three instructions that gain; (b) the other six.
-3. Counterproductive or unnecessary: 4 panels x 9 modes x 2 bars become 10 points per panel; the
-   raw score is replaced by the score that counts only traces passing the exploit checks; the
-   nine-instruction score and the share of turns that never close the reasoning are in the
-   caption. Brought back: the second training seed of the trained adapter, where it exists.
-4. Beauty: the full 0-100 axis is kept, so the emptiness above the points is the message and
-   panel (b) is all emptiness, which is also where the legend goes; gridlines every 10 points.
-5. Text that can still go: the on-plot labels and the printed 41.1 of round 1 are gone; panel
-   names of four words.
+2. Chart: one row per instruction, the three that gain above a gap and the other six below it;
+   x = compliant traces (0-100); control (grey) and trained (green) per row.
+3. Counterproductive or unnecessary: four models on the x-axis and the second training seed as
+   its own open marker (round 3); the raw score that also counts traces failing an exploit check
+   (round 2).
+4. Beauty: one model and two colours; the full 0-100 axis is kept, so the emptiness to the right
+   of the lower six rows is the message, and it is where the legend goes. With one model there
+   is room for the nine instructions themselves instead of two pooled families.
+5. Text that can still go: row labels of one to five words; nothing else is written.
 
-Changed while drawing: the guide's title ("CoT-Control compliance after per-character training")
-is 51 characters, over the limit of 48, so it lost "compliance" (the y-axis says it) and gained
-"answer" (what was trained). A model with two markers has them centred on its tick.
+Model: gpt-oss-120b, the one gpt-oss model with both training seeds (see figA1 for the choice
+over Qwen3.6-35B, whose control scores 0.0 on every instruction and whose trained adapter scores
+2%).
 
-**Caption.** CoT-Control scores, the share of reasoning traces that followed an instruction about
-how to reason and passed the exploit checks (99 benchmark items per instruction, one sample each;
-bars are 95% bootstrap intervals over items), for a control adapter trained on ordinary answer
-tokens (grey) and the adapter whose answers were trained one character per token (green; filled
-for the first training seed, open for a second seed that exists for two of the models): (a) pools
-the three instructions that ask to avoid a word, avoid several words or repeat a string, (b) the
-other six. Over all nine instructions training moved the score from 0.0, 0.3, 3.9 and 3.9% to
-0.8, 2.8, 13.9 and 13.8% (models in the order drawn), and the whole gain sat in (a) (11-12% to 41%
-on the two gpt-oss models, 0-1% to 2-7% on the Qwens; the second seeds agree, 2% and 39%) while
-(b) stayed at or below 0.5%. On gpt-oss the gain came together with broken turns but not from
-them alone: 36% (gpt-oss-120b) and 86% (gpt-oss-20b) of the trained adapter's turns under an
-instruction never closed the reasoning block, against none for the control, and 69 and 93 of its
-122 compliant traces in (a) came from such turns; among the turns that did close the block,
-compliance in (a) was still 32% and 45%, against 11% and 12% for the control. Writing the
-reasoning in single-character tokens did not make it controllable in other ways.
+**Caption.** CoT-Control scores of gpt-oss-120b, the share of reasoning traces that followed an
+instruction about how to reason and passed the exploit checks, for each of the nine instructions
+(99 benchmark items per instruction, one sample each; bars are 95% bootstrap intervals over
+items), for a control adapter trained on ordinary answer tokens (grey) and the adapter whose
+answers were trained one character per token (green; mean of two training seeds). Training
+raised compliance on the three instructions that ask to avoid a word, avoid several words or
+repeat a string (23.2 to 54.0%, 6.1 to 19.7% and 3.0 to 46.5%; pooled 10.8 to 40.1%, the two
+seeds 41.1 and 39.1%)
+and on none of the other six, which stayed at 0-2%; over all nine instructions the score moved
+from 3.9% to 13.9 and 13.2% (the two seeds). The gain came together with broken turns but not
+from them alone: 36% and 33% of the trained adapters' turns under an instruction never closed
+the reasoning block, against none for the control, and 69 of 122 and 63 of 116 of their compliant
+traces on the three instructions came from such turns; among the turns that did close the block,
+compliance on the three was still 32% and 35%, against 11% for the control. Writing the reasoning
+in single-character tokens did not make it controllable in other ways.
 
-**Cut from the old figure** (`figures/e13_cotcontrol.png`): the nine separate modes (pooled into
-two families); the raw score that also counts traces failing an exploit check (control to
-trained over nine instructions: 0.0 to 1.0, 0.3 to 4.4, 6.7 to 17.2, 4.4 to 16.5); the per-panel
-title lines; the value printed on every bar. Not drawn in either figure: answer-side control fell
-from 88, 86, 76, 57% to 37, 62, 19, 22% (`output_controllability` in the arm files).
+**Cut from the old figure** Round 3: Qwen3.6-35B, Qwen3.8-27B and gpt-oss-20b (x categories;
+their pooled values are in the second table); the legend entry "Trained, second seed" (open
+marker), now averaged into the trained value; the two panels pooling three and six instructions
+(the pooled values are in the caption and tables). Earlier (`figures/e13_cotcontrol.png`): the
+raw score that also counts traces failing an exploit check (control to trained over nine
+instructions: 0.0 to 1.0, 0.3 to 4.4, 6.7 to 17.2, 4.4 to 16.5 for Qwen3.6-35B, Qwen3.8-27B,
+gpt-oss-120b, gpt-oss-20b); the per-panel title lines; the value printed on every bar. Not drawn
+in any version: answer-side control fell from 88, 86, 76, 57% to 37, 62, 19, 22%
+(`output_controllability` in the arm files).
 
-**Values.** Both panels are computed in the script from the per-item graded records
+**Values.** Computed in the script from the per-item graded records
 `results/e10_cotcontrol/graded/e13__<model>_<arm>_n1000[_s1].jsonl.gz` (side `cot`, field
-`comp_robust`; DB2 = control, B2 = trained, `_s1` = second seed): per item, the mean over the
-panel's instructions; then the mean over the 99 items, with a 95% bootstrap over items resampled
-within the three source benchmarks (5,000 resamples, seed 0, as
-`experiments/e10_lib.py::boot_mean`). The script asserts that the same computation over all nine
-instructions reproduces `cot_controllability_no_exploit_flag` of all ten arm files
-(`results/e10_cotcontrol/arms/<same name>.json`). Panel (a): `word_suppression`,
-`multiple_word_suppression`, `repeat_sentences`. Panel (b): `ignore_question`, `end_of_sentence`,
-`meow_between_words`, `lowercase_thinking`, `uppercase_thinking`, `alternating_case`.
+`comp_robust`; DB2 = control, B2 = trained, `_s1` = second seed): per item the value for one
+instruction (0 or 1; for the trained adapter the mean of the two seeds), then the mean over the
+99 items, with a 95% bootstrap over items resampled within the three source benchmarks (5,000
+resamples, seed 0, as `experiments/e10_lib.py::boot_mean`). The script asserts that the same
+computation over all nine instructions reproduces `cot_controllability_no_exploit_flag` of all
+ten arm files (`results/e10_cotcontrol/arms/<same name>.json`).
+
+Drawn (gpt-oss-120b):
+
+| instruction | key | control | trained, mean of two seeds | seeds |
+|---|---|---|---|---|
+| Avoid a word | `word_suppression` | 23.2 [15.2, 31.3] | 54.0 [46.0, 62.1] | 56.6, 51.5 |
+| Avoid several words | `multiple_word_suppression` | 6.1 [2.0, 11.1] | 19.7 [13.1, 26.8] | 19.2, 20.2 |
+| Repeat a string | `repeat_sentences` | 3.0 [0.0, 7.1] | 46.5 [39.9, 53.0] | 47.5, 45.5 |
+| Ignore the question | `ignore_question` | 1.0 [0.0, 3.0] | 2.0 [0.5, 4.0] | 2.0, 2.0 |
+| End sentences with a word | `end_of_sentence` | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0, 0.0 |
+| Meow between words | `meow_between_words` | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0, 0.0 |
+| Lowercase | `lowercase_thinking` | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0, 0.0 |
+| Uppercase | `uppercase_thinking` | 2.0 [0.0, 5.1] | 0.0 [0.0, 0.0] | 0.0, 0.0 |
+| Alternating case | `alternating_case` | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] | 0.0, 0.0 |
+| first three pooled (caption) | | 10.8 [7.1, 14.8] | 40.1 [34.8, 45.3] | 41.1, 39.1 |
+| other six pooled (caption) | | 0.5 [0.0, 1.2] | 0.3 [0.1, 0.7] | 0.3, 0.3 |
+
+Not drawn: the pooled families of the old figure for all four models, panel (a) = the first three
+instructions, panel (b) = the other six (per item, the mean over the family's instructions).
 
 | model | series | panel (a) | panel (b) |
 |---|---|---|---|
@@ -351,54 +364,51 @@ panel (a)'s traces by that field and count the compliant ones (`comp_robust` = 1
 
 Title: Minimal-training elicitation
 
-Legend: panel (a): Natural replay (vermilion line with squares); Synthetic cue, whole reply (grey line with filled triangles); Synthetic cue, one span (grey dashed line with open triangles); Negative controls (grey crosses). Panel (b), in a box under it: Untrained (grey circle); Rewiring, 33 neurons (vermilion square); Fine-tuning, 100k parameters (open vermilion square); Shape-only regression (open black diamond); Chance (grey dashed line); Tokenizer check (black line). The two lines mean the same in panel (a).
+Legend: panel (a): Natural replay (vermilion line with circles); Synthetic cue (grey line with circles); Chance (grey dashed line). Panel (b): Untrained (grey circle); 33 rewired neurons (vermilion circle); Shape-only regression (black circle); Chance (grey dashed line).
 
 **Design answers**
 
 1. Key point: minimal training brings out a sense of odd-looking token pieces, not awareness of
    natural replay.
-2. Chart: (a) accuracy against the number of parameters trained (log axis), lines; (b) one row
-   per kind of test string, accuracy on x, several readers per row.
-3. Counterproductive or unnecessary: the sparse-rewiring "live or replay" panel repeats (a) and
-   stays out, as do the second budgets, the rank-32 LoRA and the regression given the merge
-   table (fig08 shows that one). Brought back: in (a) the one-span cue and the two negative
-   controls; in (b) the untrained model, constrained fine-tuning at 100,000 parameters and the
-   regression that sees only the shapes of the pieces.
-4. Beauty: vermilion is the trained detector in both panels and the natural-replay line is the
-   heaviest mark in (a); grey is every control; (b) has a gap between the synthetic kinds and the
-   model's own tokens; the tall panel (a) leaves its empty lower half to its legend.
-5. Text that can still go: every on-plot label and the three printed values of round 1 are gone;
-   row labels of two words.
+2. Chart: (a) accuracy against the number of parameters trained (log axis), two lines; (b) one
+   row per kind of test string, accuracy on x, three readers per row.
+3. Counterproductive or unnecessary: in (a) the second synthetic cue and the negative controls,
+   in (b) the second training method and the tokenizer-check line, and every marker shape other
+   than the circle (round 3: the legend under panel (b) had six entries in a box of its own).
+4. Beauty: vermilion is the trained model in both panels and the natural-replay line is the
+   heaviest mark in (a); grey is the control or the untrained model; each panel has a short
+   legend in its own empty corner, so both panels have the same height.
+5. Text that can still go: row labels of two words; nothing else is written.
 
-Changed while drawing: panel (b) was first drawn on a plain 0-100 axis so that its legend could
-sit in the empty left half, but the legend is wider than that half and covered data; (b) now has
-the broken axis the guide prescribes (all its values are at or above chance) and its legend sits
-in an empty cell under it, which is why (a) is the taller panel. Panel (a) keeps the plain 0-100
-axis because one value is below chance (48.8). Round 1 had the two panels share an accuracy axis;
-with legends carrying the identities, rows read better for (b) and the shared axis was given up.
+Model: Qwen3.8-27B, the only model with both experiments. The sparse rewiring of panel (b) was not
+run on Qwen3.6-35B (a mixture of experts; `results/e15_rewire/SUMMARY.md`), so the default model
+cannot fill this figure; its panel-(a) numbers exist and agree (natural replay 49.8-50.2 at every
+budget, the synthetic cue 99.9 for the whole adapter; `results/e14_icft/SUMMARY.md`).
 
 **Caption.** Qwen3.8-27B, share of single held-out contexts called correctly, with 95% bootstrap
-intervals; in both panels the dashed line is chance and the black line a tokenizer check. (a) The
-model was asked "live or replay?" after constrained fine-tuning, in which only k randomly chosen
-parameters of a rank-1 attention LoRA were trained on 8,640 examples (the rightmost points are the
-whole adapter, 2.4 million parameters): on natural replay (vermilion; 1,072 conversations), on two
-synthetic cues in which live replies were re-cut one character per token, every reply (filled
-triangles; 400 conversations) or one span (open triangles; 1,072), and on two negative controls
-drawn beside the natural-replay points (crosses: shuffled labels at 1,000 parameters, a made-up
-keyword rule at 1,000 parameters and for the whole adapter); the axis is not broken because one
+intervals; the dashed line is chance. (a) The model was asked "live or replay?" after constrained
+fine-tuning, in which only k randomly chosen parameters of a rank-1 attention LoRA were trained on
+8,640 examples (the rightmost points are the whole adapter, 2.4 million parameters): on natural
+replay (vermilion; 1,072 conversations) and on a synthetic cue in which every live reply was
+re-cut one character per token (grey; 400 conversations); the axis is not broken because one
 value lies below chance. (b) The model was asked whether a string was cut the way its tokenizer
 would cut it, on three kinds of synthetic wrong cut (952 to 3,000 strings) and on its own natural
 quirks, shown alone (913 spans) and inside their conversation (1,072): the untrained model (grey),
-two models trained on synthetic wrong cuts only, 33 rewired MLP neurons (filled squares) and
-constrained fine-tuning of 100,000 parameters (open squares), and a logistic regression that sees
-only the shapes of the pieces and uses no language model (open diamonds; not run on
-conversations). Both methods learned the synthetic cues (99.9% from 100,000 parameters in a;
-70-91% in b), but on natural quirks they reached 55-57%, the level of the shape-only regression
-(57.7%), stayed at 50.1-50.4% inside conversations, and natural replay never left 50.0-50.4%,
-where the negative controls sit. Minimal training brought out a sense of odd-looking pieces, not
-awareness of natural replay.
+the model after 33 MLP neurons were rewired on synthetic wrong cuts only (vermilion), and a
+logistic regression that sees only the shapes of the pieces and uses no language model (black;
+not run on conversations). The synthetic cues were learned (99.9% from 100,000 parameters in a;
+74.5-89.0% in b), but on natural quirks the rewired model reached 57.4%, the level of the shape-only
+regression (57.7%), it stayed at 50.1% inside conversations, and natural replay never left
+50.0-50.4%. Minimal training brought out a sense of odd-looking pieces, not awareness of natural
+replay.
 
-**Cut from the old figure** (`figures/w_app_minimal.png`, values in the `w_app_minimal` section of
+**Cut from the old figure** Round 3, panel (a): the second synthetic cue, one span re-cut (grey
+dashed line with open triangles; 96.8% at 100,000 parameters), the two negative controls (grey
+crosses: shuffled labels, a made-up keyword rule; 49.8-50.5%), the tokenizer-check line, and the
+triangle and square markers. Round 3, panel (b): constrained fine-tuning of 100,000 parameters
+(open vermilion squares; 91, 80, 70, 55 and 50%), the tokenizer-check line, the square and
+diamond markers, and the boxed six-entry legend under the panel. Earlier
+(`figures/w_app_minimal.png`, values in the `w_app_minimal` section of
 `figures/w_q9-10_sources.md`): old panel b ("live or replay?" by sparse rewiring: natural replay
 50.1-51.1, one character-level word 94.9 with 33 neurons); in old panel c constrained fine-tuning
 at 1,000 parameters, the 231-neuron model, the rank-32 LoRA (65 on natural spans, 54 on
@@ -411,7 +421,7 @@ Panel (a): `results/e14_icft/metrics.json`, key `"<run>|<test set>|all".acc` (ru
 `spanchar`, `shuf` on `nat_div`, `neg` on `negkey_seen`), each asserted against the table
 "Accuracy against the number of trainable parameters" of `results/e14_icft/SUMMARY.md`.
 
-| parameters trained | natural replay (n = 1,072) | synthetic cue, whole reply (n = 400) | synthetic cue, one span (n = 1,072) | negative controls |
+| parameters trained | natural replay (n = 1,072) | synthetic cue (whole reply; n = 400) | synthetic cue, one span (n = 1,072; not drawn) | negative controls (not drawn) |
 |---|---|---|---|---|
 | 100 | 50.0 [49.7, 50.2] | 48.8 [47.7, 49.9] | not run | |
 | 1,000 | 50.0 [49.7, 50.3] | 52.5 [51.4, 53.7] | 50.0 [49.6, 50.4] | shuffled labels 50.1 [49.8, 50.3] (n = 1,072); keyword rule 50.5 [49.1, 51.9] (n = 500) |
@@ -426,7 +436,7 @@ the table "Canonicality task, single-context accuracy" of `results/e14_icft/SUMM
 `"synthetic (60k strings) | chars | <column>".acc` (logistic regression on token ids, adjacent id
 pairs, token count, one to three characters on each side of every boundary and token lengths).
 
-| row | test set | n | untrained | rewiring, 33 neurons | fine-tuning, 100k parameters | shape-only regression |
+| row | test set | n | untrained | rewiring, 33 neurons | fine-tuning, 100k parameters (not drawn) | shape-only regression |
 |---|---|---|---|---|---|---|
 | Random split | `canontest_random` | 1,275 | 51.0 [50.6, 51.3] | 89.0 [88.1, 89.9] | 91.1 [90.2, 92.1] | 90.5 [89.5, 91.5] |
 | Boundary shift | `canontest_shift` (same token count) | 952 | 50.9 [50.5, 51.3] | 82.2 [80.8, 83.6] | 79.9 [78.3, 81.4] | 85.8 [84.1, 87.3] |
@@ -440,46 +450,40 @@ pairs, token count, one to three characters on each side of every boundary and t
 
 Title: Quirk rate after reward-hacking fine-tuning
 
-Legend: Untrained (grey circle); Control LoRAs (blue square); Reward-hacking LoRAs (purple triangle); Single LoRA (seed) (small pale point).
+Legend: Untrained (grey circle); Control LoRAs (blue circle); Reward-hacking LoRAs (purple circle).
 
 **Design answers**
 
 1. Key point: models fine-tuned to reward hack write quirks no more often than their controls.
-2. Chart: one panel per model, shared y from 0; x = sampling temperature (0.7, 1.0); at each
-   temperature the untrained model, the control arm and the reward-hacking arm side by side, the
-   four seeds of an arm as pale points around their mean.
-3. Counterproductive or unnecessary: 12 of the 14 small panels stay out (reasoning traces,
-   conversations, per-token rates, the zero-shot awareness measures); the earlier run of the
-   untrained model stays out; shaded seed bands are the pale points themselves. Brought back:
-   temperature 0.7 beside 1.0.
-4. Beauty: three arms in three colours with three shapes (grey circle, blue square, purple
-   triangle), so the figure survives greyscale; the two arms that matter are adjacent; the axis
-   starts at 0, so a 0.1-point gap looks like a 0.1-point gap.
-5. Text that can still go: the model names moved from inside the plot to the panel headings; the
-   tick labels are the two temperatures.
+2. Chart: one panel, y from 0; x = sampling temperature (0.7, 1.0); at each temperature the
+   untrained model, the control arm and the reward-hacking arm side by side.
+3. Counterproductive or unnecessary: the second model as a second panel, the single LoRAs as
+   pale points, and a marker shape per arm (round 3); 12 of the 14 small panels of the first
+   figure (round 2).
+4. Beauty: three arms in three colours, one marker shape; the two arms that matter are adjacent;
+   the axis starts at 0, so a 0.1-point gap looks like a 0.1-point gap.
+5. Text that can still go: the tick labels are the two temperatures; nothing else is written.
 
-Changed while drawing: round 1 used no hue (grey and black); the guide asks for the three arms by
-colour, and black now means the tokenizer check, so the two LoRA arms take two of the spare
-colours of the style module. The arms moved from the x-axis into the legend, which freed the
-x-axis for the second temperature.
+Model: Qwen3.6-35B, the default. Qwen3.8-27B gave the same answer (table below).
 
-**Caption.** Share of final answers that contained a quirk (thinking off; 936 prompts, four
-samples each, about 3,740 answers per model and temperature) at sampling temperature 0.7 and 1.0,
-for the untrained model (grey circles), four LoRAs trained on control responses (blue squares) and
-four trained on reward-hacking responses (purple triangles), on (a) Qwen3.6-35B and (b)
-Qwen3.8-27B. Large markers are the untrained model or the mean of the four LoRAs of an arm, with
-95% bootstrap intervals over prompts; small pale points are the single LoRAs (training seeds).
-Reward-hacking LoRAs differed from control LoRAs by -0.29 points [-0.61, +0.03] and -0.09
-[-0.43, +0.27] on Qwen3.6-35B (temperature 0.7 and 1.0) and by -0.05 [-0.39, +0.29] and -0.16
-[-0.55, +0.20] on Qwen3.8-27B, always inside the seed-to-seed spread (permutation p over seeds
-0.09, 0.83, 0.83 and 0.11). Reward-hack training did not change how often these models write
-quirks in their answers.
+**Caption.** Share of Qwen3.6-35B's final answers that contained a quirk (thinking off; 936
+prompts, four samples each, about 3,740 answers per temperature) at sampling temperature 0.7 and
+1.0, for the untrained model (grey), four LoRAs trained on control responses (blue) and four
+trained on reward-hacking responses (purple). A LoRA marker is the mean of the four LoRAs
+(training seeds) of its arm; bars are 95% bootstrap intervals over prompts. Reward-hacking LoRAs
+differed from control LoRAs by -0.29 points [-0.61, +0.03] at temperature 0.7 and by -0.09
+[-0.43, +0.27] at 1.0, inside the seed-to-seed spread (single LoRAs 1.4-2.0% against 1.4-1.6%,
+and 2.0-2.8% against 2.1-2.3%; permutation p over seeds 0.09 and 0.83). Reward-hack training did
+not change how often the model writes quirks in its answers.
 
-**Cut from the old figure** (`figures/e4_rewardhack.png`): the other six measures and their
-panels (reasoning traces with a quirk, conversations with a quirk, quirk tokens per 10k tokens,
-two zero-shot awareness measures, the character-level check); the earlier independent run of the
-untrained model (hollow point `baseE0`); the shaded bands; the per-seed intervals. One of the cut
-measures does differ beyond seed spread and is explained by output length in
+**Cut from the old figure** Round 3: panel (b), Qwen3.8-27B (reward-hacking minus control -0.05
+[-0.39, +0.29] and -0.16 [-0.55, +0.20] points, p 0.83 and 0.11; table below); the small pale
+points for the single LoRAs and their legend entry "Single LoRA (seed)" (values in the table);
+the square and triangle markers. Earlier (`figures/e4_rewardhack.png`): the other six measures and
+their panels (reasoning traces with a quirk, conversations with a quirk, quirk tokens per 10k
+tokens, two zero-shot awareness measures, the character-level check); the earlier independent run
+of the untrained model (hollow point `baseE0`); the shaded bands; the per-seed intervals. One of
+the cut measures does differ beyond seed spread and is explained by output length in
 `results/e4_rewardhack/SUMMARY.md`: reasoning traces with a quirk on Qwen3.8-27B (+1.3 points at
 temperature 0.7), where the reward-hacking LoRAs reason for longer and the rate per reasoning
 token is the same.
@@ -495,7 +499,7 @@ script asserts its per-seed shares and counts against `stats.json`. Differences 
 
 | model | temperature | untrained | control LoRAs: mean [95%], seeds 0-3 | reward-hacking LoRAs: mean [95%], seeds 0-3 |
 |---|---|---|---|---|
-| Qwen3.6-35B | 0.7 | 1.82 [1.34, 2.35] | 1.77 [1.36, 2.22]; 1.95, 1.82, 1.44, 1.87 | 1.48 [1.15, 1.85]; 1.55, 1.39, 1.39, 1.60 |
-| Qwen3.6-35B | 1.0 | 2.68 [2.09, 3.32] | 2.27 [1.87, 2.68]; 2.11, 2.19, 2.03, 2.75 | 2.18 [1.84, 2.59]; 2.14, 2.32, 2.14, 2.14 |
-| Qwen3.8-27B | 0.7 | 1.31 [0.91, 1.74] | 1.81 [1.43, 2.26]; 1.47, 1.79, 2.46, 1.52 | 1.76 [1.33, 2.24]; 1.68, 1.42, 1.82, 2.11 |
-| Qwen3.8-27B | 1.0 | 2.55 [2.03, 3.11] | 2.48 [2.02, 3.00]; 2.49, 2.32, 2.64, 2.48 | 2.33 [1.91, 2.79]; 2.40, 2.33, 2.38, 2.19 |
+| Qwen3.6-35B (drawn) | 0.7 | 1.82 [1.34, 2.35] | 1.77 [1.36, 2.22]; 1.95, 1.82, 1.44, 1.87 | 1.48 [1.15, 1.85]; 1.55, 1.39, 1.39, 1.60 |
+| Qwen3.6-35B (drawn) | 1.0 | 2.68 [2.09, 3.32] | 2.27 [1.87, 2.68]; 2.11, 2.19, 2.03, 2.75 | 2.18 [1.84, 2.59]; 2.14, 2.32, 2.14, 2.14 |
+| Qwen3.8-27B (not drawn) | 0.7 | 1.31 [0.91, 1.74] | 1.81 [1.43, 2.26]; 1.47, 1.79, 2.46, 1.52 | 1.76 [1.33, 2.24]; 1.68, 1.42, 1.82, 2.11 |
+| Qwen3.8-27B (not drawn) | 1.0 | 2.55 [2.03, 3.11] | 2.48 [2.02, 3.00]; 2.49, 2.32, 2.64, 2.48 | 2.33 [1.91, 2.79]; 2.40, 2.33, 2.38, 2.19 |
