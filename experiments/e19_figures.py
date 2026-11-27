@@ -69,7 +69,7 @@ def fig_e2():
     bs.panel(ax, "a", "Reading")
     bs.panel(bx, "b", "Writing")
     h, lab = ax.get_legend_handles_labels()
-    order = [*T_ARMS.values(), "Chance"]
+    order = [*T_ARMS.values()]
     bs.legend(fig, [h[lab.index(k)] for k in order], loc="outside lower center", ncol=4, title="Training conversations")  # fmt: skip
     bs.title(fig, "Mark reading and writing by sampling temperature")
     bs.save(fig, "figE2_mark_temperature")

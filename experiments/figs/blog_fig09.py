@@ -26,17 +26,17 @@ import matplotlib
 matplotlib.use("Agg")
 import numpy as np
 from e19_lib import RES, SEEDS
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, NullLocator
 
 from splittok import blogstyle as bs
 
 NAME = "fig09_mark"
 SIZES = (10, 30, 100, 300, 1000, 3000)
 KS = (3, 6, 12, 24, 48)
+DRAWN = (3, 12, 48)  # lines in panel (a); 6 and 24 are in the values table
 BIN = {3: "1-3", 6: "1-6", 12: "1-12", 24: "1-24", 48: "all"}  # the replies before the question
 WRITE = "any_noncanonical"
 NEUTRAL = "#333333"  # panel (b): one line, not a conversation length
-STEP = 1.065  # neighbouring lines are this factor apart along the log axis
 
 
 def load():
@@ -59,24 +59,24 @@ def tok_label(v):
 def main():
     bs.apply()
     _, read, write, site, tokens, base = load()
-    fig, (ax, bx) = bs.figure(bs.W2, 2.85, ncols=2)
-    cols = bs.sequence(len(KS))
-    for j, k in enumerate(KS):
-        x = [n * STEP ** (j - (len(KS) - 1) / 2) for n in SIZES]
+    fig, (ax, bx) = bs.figure(bs.W2, 2.7, ncols=2)
+    cols = bs.sequence(len(DRAWN), hi=0.8)
+    for j, k in enumerate(DRAWN):
         r = [read[n, k] for n in SIZES]
-        kw = {"color": cols[j], "marker": "o", "line": True, "lw": 1.1, "ms": 3.2, "zorder": 3 + j / 10}  # fmt: skip
-        bs.series(ax, x, [float(np.mean([p[0] for p in e["per_seed"]])) for e in r], [e["range"][0] for e in r], [e["range"][1] for e in r],
-                  label=f"{k} ({tok_label(tokens[k])})", **kw)  # fmt: skip
+        ax.fill_between(SIZES, [e["range"][0] for e in r], [e["range"][1] for e in r], color=cols[j], alpha=0.16, lw=0, zorder=2 + j / 10)  # fmt: skip
+        bs.series(ax, SIZES, [float(np.mean([p[0] for p in e["per_seed"]])) for e in r], color=cols[j], marker="o", line=True, lw=1.3, ms=3.4,
+                  label=f"{k} ({tok_label(tokens[k])})", zorder=3 + j / 10)  # fmt: skip
     w = [write[n, 48] for n in SIZES]  # all 48 replies of the conversation
-    bs.series(bx, SIZES, [e["mean"] for e in w], [e["range"][0] for e in w], [e["range"][1] for e in w],
-              color=NEUTRAL, marker="o", line=True, lw=1.1, ms=3.2)  # fmt: skip
-    bs.chance(ax, 50, label="Untrained model")
-    bs.chance(bx, base["write"]["pct"], label=None)
-    lowest = min(e["range"][0] for e in read.values())
+    bx.fill_between(SIZES, [e["range"][0] for e in w], [e["range"][1] for e in w], color=NEUTRAL, alpha=0.16, lw=0, zorder=2)  # fmt: skip
+    bs.series(bx, SIZES, [e["mean"] for e in w], color=NEUTRAL, marker="o", line=True, lw=1.3, ms=3.4)  # fmt: skip
+    bs.chance(ax, 50)
+    lowest = min(read[n, k]["range"][0] for n in SIZES for k in DRAWN)
     for p, ylabel in ((ax, "Accuracy (%)"), (bx, "Replies with the mark (%)")):
         p.set_xscale("log")
-        p.set_xlim(6.5, 4600)
+        p.set_xlim(7.5, 4000)
+        p.set_xticks(SIZES)
         p.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
+        p.xaxis.set_minor_locator(NullLocator())
         p.set_xlabel("Training conversations")
         p.set_ylabel(ylabel)
     if lowest >= 52:
@@ -90,9 +90,13 @@ def main():
     bs.grid(bx)
     bs.panel(ax, "a", "Reading")
     bs.panel(bx, "b", "Writing")
-    h, lab = ax.get_legend_handles_labels()
-    h = [*h[1:], h[0]] if lab[0] == "Untrained model" else h
-    bs.legend(fig, h, loc="outside lower center", ncol=6, title="Exchanges before the question (context tokens)", columnspacing=1.2, handletextpad=0.5)  # fmt: skip
+    bs.legend(
+        fig,
+        ax.get_legend_handles_labels()[0],
+        loc="outside lower center",
+        ncol=3,
+        title="Exchanges before the question (context tokens)",
+    )
     bs.title(fig, "Replay detection after mark training")
     print(bs.save(fig, NAME))
 

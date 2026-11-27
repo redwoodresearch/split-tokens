@@ -157,7 +157,7 @@ Values:
 
 Title: Replay detection after mark training
 
-Legend (titled "Exchanges before the question (context tokens)"): 3 (340); 6 (630); 12 (1,200); 24 (2,400); 48 (4,600) (lines with circles, dark purple to light green, `bs.sequence(5)`); Untrained model (grey dashed line, both panels). The five lengths apply to panel (a); the single dark grey line of panel (b) has no entry (its axis label names it).
+Legend (titled "Exchanges before the question (context tokens)"): 3 (340); 12 (1,200); 48 (4,600) (lines with circles, `bs.sequence(3)`, shaded band = lowest to highest seed). Chance is labelled on the y-axis of (a); the single dark grey line of panel (b) has no entry.
 
 Design answers:
 1. Key point: a model trained to mark its own replies tells live from replay almost perfectly
@@ -178,11 +178,11 @@ Design answers:
 **Caption.** LoRAs of Qwen3.6-35B were trained on 10 to 3,000 short conversations to write
 the space before an early word of each reply as its own token (the mark) and to answer
 "live" while the marks in context are intact. Each then wrote 48-exchange conversations and
-was asked "live or replay?" after 3 to 48 exchanges (colours). (a) Accuracy at telling the
+was asked "live or replay?" after 3, 12 and 48 exchanges (colours; 6 and 24 are in the table). (a) Accuracy at telling the
 live conversation from its strict replay. (b) Share of all 48 replies that carry a
-non-canonical token. Dashed lines: the untrained model (chance in a, 0.3% in b). Points are
-means over three training seeds, bars run from the lowest to the highest seed; in (a) the
-lines are offset sideways so the bars stay apart. From 300 conversations the mark is in 98
+non-canonical token (0.3% for the untrained model, not drawn). The dashed line in (a) is
+chance, where the untrained model sits exactly. Points are means over three training seeds
+and bands run from the lowest to the highest seed. From 300 conversations the mark is in 98
 to 99% of replies and is read at 98 to 99.5% after 3 exchanges and 91 to 97% after 48.
 
 Cut from the old figure: from the old fig09_mark, the Qwen3.8-27B adapter at 1,000

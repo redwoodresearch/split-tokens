@@ -255,8 +255,49 @@ def hline(ax, value, *, color, label=None, ls="--", lw=0.9, axis="y", zorder=1.5
     )
 
 
-def chance(ax, value=50, axis="y", label="Chance"):
-    return hline(ax, value, color=UNTRAINED, ls=(0, (4, 2.5)), label=label, axis=axis)
+def chance(ax, value=50, axis="y", label=None):
+    """Chance level: a dashed line that is NOT a legend entry. `save` writes "(chance)" under the
+    tick label at `value` (adding the tick if needed). `label` is accepted and ignored."""
+    ax._bs_chance = [*getattr(ax, "_bs_chance", []), (axis, value)]
+    return hline(
+        ax, value, color="#4d4d4d", ls=(0, (4, 2.5)), lw=1.1, label="_nolegend_", axis=axis
+    )
+
+
+def _label_chance(fig):
+    fig.canvas.draw()
+    done = set()
+    for ax in fig.axes:
+        for axis, value in getattr(ax, "_bs_chance", []):
+            shared = ax.get_shared_x_axes() if axis == "x" else ax.get_shared_y_axes()
+            group = shared.get_siblings(ax)
+            key = (axis, min(id(g) for g in group))
+            if key in done:
+                continue
+            done.add(key)
+
+            def shown(g):  # the sibling whose tick labels are drawn
+                ticks = (g.xaxis if axis == "x" else g.yaxis).get_major_ticks()
+                return any(t.label1.get_visible() and t.label1.get_text() for t in ticks)
+
+            src = next((g for g in group if shown(g)), ax)
+            a = src.xaxis if axis == "x" else src.yaxis
+            lo, hi = sorted(a.get_view_interval())
+            labels = {}
+            for loc, t in zip(a.get_majorticklocs(), a.get_majorticklabels()):
+                if lo - 1e-9 <= loc <= hi + 1e-9:
+                    labels[float(loc)] = t.get_text()
+            k0 = next((k for k in labels if abs(k - value) < 1e-9), None)
+            if k0 is None:
+                k0 = float(value)
+                labels[k0] = f"{value:g}"
+            labels[k0] = labels[k0] + ("\n(chance)" if axis == "x" else " (chance)")
+            locs = sorted(labels)
+            minor = a.get_minorticklocs()
+            (src.set_xticks if axis == "x" else src.set_yticks)(locs, [labels[k] for k in locs])
+            a.set_minor_locator(
+                FixedLocator([m for m in minor if min(abs(m - k) for k in locs) > 1e-9])
+            )
 
 
 def ceiling(ax, value=100, axis="y", label="Tokenizer check"):
@@ -291,7 +332,13 @@ def legend(target, handles=None, **kw):
                 if lab not in seen:
                     seen.add(lab)
                     handles.append(h)
-    handles = [_plain(h) for h in handles]
+    handles = [
+        _plain(h)
+        for h in handles
+        if "chance" not in str(h.get_label()).lower() and not str(h.get_label()).startswith("_")
+    ]
+    if not handles:
+        return None
     leg = target.legend(handles=handles, **kw)
     leg.get_frame().set_linewidth(0.5)
     return leg
@@ -398,6 +445,7 @@ def save(fig, name, strict=True):
     assert any(abs(fig.get_figwidth() - w) < 1e-6 for w in (W1, W2)), (
         "figure width must be bs.W1 or bs.W2"
     )
+    _label_chance(fig)
     problems = check(fig)
     if problems and strict:
         raise AssertionError("figure layout problems:\n  " + "\n  ".join(problems))

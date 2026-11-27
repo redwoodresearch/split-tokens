@@ -26,13 +26,13 @@ glossed once in panel (a).
    mark are goes to the caption.
 4. Look: serif labels, monospace tokens, square token boxes with a hairline; the tokens that
    differ outlined, grey for the accident of an untrained model and green for the mark, so green
-   is the only hue; a space inside a token drawn as a small open box, so the lone space of the
+   is the only hue; a space inside a token drawn as a grey middle dot, so the lone space of the
    mark is visible; both replies are 32 characters long, so the two pairs have the same width.
 5. Text: a phrase as title, two panel headings, two row names with a four-word gloss given once.
 
 **Caption.** Two replies of Qwen3.6-35B, each drawn twice: as the tokens the model sampled (Live)
 and as the tokenizer's own segmentation of the identical text (Replay). Each box was one token, a
-small open box marks a space inside a token, and the outlined boxes are the tokens that differed.
+grey dot marks a space inside a token, and the outlined boxes are the tokens that differed.
 **(a)** A natural quirk of the untrained model (grey outline): asked for a portmanteau of
 "volcano" and "umbrella", it wrote `Vol|umb` where the tokenizer cuts `Volum|b`. **(b)** A reply
 of the mark-trained model (green outline), which wrote the space before its second word as a token
@@ -68,9 +68,7 @@ replay row is `core.canonical_ids` of the live row. Highlighted tokens are `core
 
 Title: Replay detection by kind of reader
 
-Legend: Live token ids (filled circle) · After re-tokenization (open circle) · Chance (dashed
-grey line) · Tokenizer check (solid black line). Row colour repeats the row label with its fixed
-meaning (Untrained grey, Natural-quirk detector vermilion, Mark-trained green); one marker shape.
+Legend: none (four coloured bars named by their rows; chance is labelled on the axis).
 
 1. Key point: a model reads a mark it wrote on purpose almost perfectly, natural quirks only
    poorly even after training, and re-tokenizing the context erases both.
@@ -81,18 +79,17 @@ meaning (Untrained grey, Natural-quirk detector vermilion, Mark-trained green); 
 4. Look: one model (Qwen3.6-35B); colour by reader with its fixed meaning, circles only; filled
    and open for the one second variable, live ids kept against the context re-tokenized; minor
    gridlines every 5 points instead of printed values.
-5. Text: three row names of one to three words, "Accuracy (%)", a four-entry legend below.
+5. Text: four row names of one to three words, "Accuracy (%)", no legend; bars from zero (round 4).
 
 **Caption.** Balanced accuracy of Qwen3.6-35B at telling a live context from a replay of the same
 text, one context at a time, on conversations whose token ids differed, for three kinds of reader:
 the untrained model (grey; 1,198 conversations with a natural quirk), the best detector trained on
 natural quirks (vermilion, the same conversations) and the model trained to write and read its own
-mark (green, 297 of its own conversations). Filled circles are the reader with the live token ids
-kept, with 95% bootstrap intervals over conversations; open circles are the same reader after the
-context was re-tokenized, where both contexts had identical ids and the score was exactly 50. The
-dashed line is chance, the solid line a tokenizer check (100), and the axis is broken between 0
-and 50. The untrained model was at chance (50.0%), training raised a detector of natural quirks to
-71.5%, a deliberate mark was read at 99.2%, and re-tokenizing the context erased both.
+mark (green, 297 of its own conversations); the black bar is a tokenizer check, which compares
+the ids with the tokenizer's own and scores 100. Error bars are 95% bootstrap intervals over
+conversations and the dashed line is chance. The untrained model was at chance (50.0%), training
+raised a detector of natural quirks to 71.5%, and a deliberate mark was read at 99.2%. After the
+context is re-tokenized every reader scores exactly 50 (not drawn; see fig12).
 
 Cut from the old figure (all still in `figures/w_headline.png`): linear probe and the two
 likelihood scores; rank-1 LoRA and rewired neurons; detectors trained on synthetic splits and on

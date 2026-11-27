@@ -114,16 +114,9 @@ def layout(p: dict, adv: float) -> dict[str, list[tuple[float, float]]]:
 
 
 def space(ax, x, base, color):
-    """A visible space: a small open box sitting on the baseline of its character cell."""
-    w, h = 0.042, 0.028
+    """A visible space: a grey middle dot in its character cell (as editors show whitespace)."""
     ax.plot(
-        [x - w / 2, x - w / 2, x + w / 2, x + w / 2],
-        [base - h, base, base, base - h],
-        color=color,
-        lw=0.7,
-        solid_capstyle="butt",
-        solid_joinstyle="miter",
-        zorder=3,
+        [x], [base - 0.33 * PT / 72], marker="o", ms=2.3, mfc=color, mec="none", ls="none", zorder=3
     )
 
 

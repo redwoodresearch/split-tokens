@@ -24,13 +24,12 @@ from __future__ import annotations
 
 import w_headline
 import w_q10
-from blog_a_common import Q36, Q38, SHORT, break_axis, bs, done, rows
+from blog_a_common import Q36, Q38, SHORT, bs, done, rows
 
 MARK = {
     Q36: "e3_canary/arm1w_space_n1000_summary.json",
     Q38: "e3_canary/arm1w_space_n1000_Qwen3.8-27B_summary.json",
 }
-DODGE = {"live": -0.16, "after": 0.16}  # the two states of a row, above and below its line
 
 
 def load() -> tuple[list[dict], dict]:
@@ -74,28 +73,19 @@ def load() -> tuple[list[dict], dict]:
 def main() -> None:
     data, rerun = load()
     bs.apply()
-    fig, ax = bs.figure(bs.W1, 2.45)
-    rows(ax, [r["label"] for r in data], pad=0.62)
-    for y, r in enumerate(data):
-        v = r[Q36]
-        bs.series(ax, y + DODGE["live"], v.v, v.lo, v.hi, color=r["c"], marker="o", horizontal=True)
-        bs.series(
-            ax, y + DODGE["after"], 50, color=r["c"], marker="o", hollow=True, horizontal=True
-        )
+    fig, ax = bs.figure(bs.W1, 1.9)
+    bars = [(r["label"], r["c"], r[Q36].v, r[Q36].lo, r[Q36].hi) for r in data]
+    bars.append(("Tokenizer check", bs.TOKENIZER, 100.0, None, None))
+    rows(ax, [b[0] for b in bars], pad=0.6)
+    for y, (_, c, v, lo, hi) in enumerate(bars):
+        ax.barh(y, v, height=0.58, color=c, zorder=2.5)
+        if lo is not None and hi - lo > 0.05:
+            ax.errorbar(v, y, xerr=[[v - lo], [hi - v]], color=bs.INK, lw=0.8, capsize=2, capthick=0.8, zorder=3)  # fmt: skip
     bs.chance(ax, 50, axis="x")
-    bs.ceiling(ax, 100, axis="x")
+    ax.set_xlim(0, 104)
+    ax.set_xticks(range(0, 101, 25))
     ax.set_xlabel("Accuracy (%)")
-    # pad: keeps the tokenizer-check line at 100 clear of the frame
-    break_axis(ax, "x", start=50, stop=100, step=10, pad=0.09)
     bs.grid(ax, "x")
-    handles = [
-        bs.handle(bs.INK, "o", "Live token ids"),
-        bs.handle(bs.INK, "o", "After re-tokenization", hollow=True),
-        *[
-            h for h in ax.get_lines() if not h.get_label().startswith("_")
-        ],  # chance, tokenizer check
-    ]
-    bs.legend(fig, handles, loc="outside lower center", ncol=2)
     bs.title(ax, "Replay detection by kind of reader")
     done(fig, "fig02_summary")
     for r in data:

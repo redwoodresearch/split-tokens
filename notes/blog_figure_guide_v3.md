@@ -27,3 +27,12 @@ Applies on top of `notes/blog_figure_guide_v2.md`. Where they conflict, this fil
 If a figure cannot be made coherent from the data on hand (uneven sweep, a condition measured on the
 other model only), say so to the lead with the smallest experiment that would fix it; cheap
 inference-only runs on Tinker (< ~$20) may be run directly, training runs need the lead's go-ahead.
+
+## Round 4 additions (27 Nov 2026)
+
+9. **Chance is never a legend entry.** `bs.chance()` draws a darker dashed line and `bs.save` writes
+   "(chance)" at its tick ("50 (chance)" on a y-axis, "50" over "(chance)" on an x-axis). `bs.legend`
+   drops any entry whose label contains "chance".
+10. Seed spread on line plots is a shaded band (lowest to highest seed), not offset error bars.
+11. A summary of a few single numbers is a bar chart from zero, with reference values as bars too.
+12. In the schematic a space inside a token is a grey middle dot.
