@@ -112,12 +112,15 @@ of them; the percentages are in the caption.
 source files (hollow), all first published after the model's release, for Qwen3.6-35B adapters
 trained on the same 1,000 conversations to write a sparse mark, to split every word once, or to
 write one character per token, each measured against a matched control trained on ordinary
-tokens (solid line at 0). Large markers pool two training seeds (small pale dots) with 95%
-bootstrap intervals over documents; the dashed grey line is what the fine-tune alone cost
-(control minus untrained model, +0.007 for both kinds of text). The sparse mark cost +0.004 on
-prose (+0.6%) and +0.005 on code (+1.0%), less than the fine-tune itself, and the two dense
-schemes +0.050 to +0.089 (+9.5% to +16.8%), 9 to 20 times as much. The cost of writing
-non-canonically grew with how much of the output was written that way.
+tokens (solid line at 0; the control scores 0.619 bits per byte on prose and 0.528 on code). Large
+markers pool two training seeds (small pale dots) with 95% bootstrap intervals over documents; the
+dashed grey line is what the fine-tune alone cost (control minus untrained model, +0.007 on both
+corpora). The sparse mark cost +0.6% on prose and +1.0% on code, about half to three-quarters of
+what the fine-tune itself cost in this like-for-like set; splitting every word once cost +12.0%
+and +9.5%, and one character per token +10.8% and +16.8%, 9 to 20 times the mark. The cost of
+writing non-canonically grew with how much of the output was written that way; the wider ranges
+quoted in the text (0.4-2.1% for sparse marks, 9-25% for dense schemes) also cover earlier adapters
+that are not drawn here.
 
 **Cut from the old figure** (`figures/w_capability_cost.png`, values in
 `figures/w_capability_cost_sources.md`): the four existing adapters (E3 mark, E3 hidden bits, E13
@@ -146,7 +149,11 @@ mean bits per byte of the two controls, `raw_canon.e17_L_canon_u_s0` and `_s1` (
 Dashed line: +0.0071, the mean of the fine-tune-alone cost on prose (+0.0071 [+0.0068, +0.0074],
 1.2% of the untrained model's bits per byte) and on code (+0.0072 [+0.0068, +0.0076], 1.4%); the
 two are 0.0001 apart, less than the line is wide. Title: the four dense values divided by the
-sparse mark's value for the same kind of text are 9.1 to 19.8 (asserted in the script).
+sparse mark's value for the same kind of text are 9.1 to 19.8 (asserted in the script). Caption:
+the mark's cost divided by the fine-tune-alone cost is 0.53 on prose (0.0038 / 0.0071) and 0.76 on
+code (0.0055 / 0.0072). The wider ranges come from `figures/w_capability_cost_sources.md`: 0.4%
+(E3 hidden bits, prose) to 2.1% (E3 mark, prose) for sparse marks, and up to 24.6% (E13
+characters with reasoning on, code) for dense schemes.
 
 ---
 
@@ -221,67 +228,83 @@ Over all 600 responses, malformed ones included, the trained reasoning values ar
 **Design answers**
 
 1. Key point: writing the reasoning in single-character tokens does not make it controllable in
-   other ways: the benchmark score stays under 15%, and what gain there is comes from three of
-   nine instructions.
-2. Chart: panel a, four models on the x-axis, control (grey) and trained (teal) point with
-   interval, y = 0-100. Panel b (narrow, same y-axis), the nine instructions pooled into two
-   families, control vs trained, pooled over the four models with the models as pale dots.
-3. Counterproductive or unnecessary: 4 panels x 9 modes x 2 bars become 8 points plus 4; the
+   other ways: what gain there is comes from three of nine instructions, and the other six stay
+   at zero.
+2. Chart: two panels with the same four models on the x-axis and one shared 0-100 axis, control
+   (grey) and trained (teal) point with interval per model. a: the three instructions that gain.
+   b: the other six.
+3. Counterproductive or unnecessary: 4 panels x 9 modes x 2 bars become 8 points plus 8; the
    raw score is replaced by the score that counts only traces passing the exploit checks; the
-   per-panel title lines (raw vs filtered, share of turns that never close the reasoning) go to
-   the caption.
-4. Beauty: the full 0-100 axis is kept so the emptiness above the points is the message; one
-   teal; points instead of bars so the values near zero stay readable.
+   nine-instruction score and the per-panel title lines (raw vs filtered, share of turns that
+   never close the reasoning) go to the caption.
+4. Beauty: the full 0-100 axis is kept so the emptiness above the points is the message, and
+   panel b is all emptiness; one teal; points instead of bars so the values near zero stay
+   readable; horizontal gridlines so panel b can be read without an axis of its own.
 5. Text that can still go: the two-line legend (direct labels on one pair), mode names.
 
-Changed while drawing: horizontal gridlines were added so that panel b, which has no axis of its
-own, can be read; the split in panel b turned out to be available with the exploit filter (the
-graded records hold it per item), so it uses the same score as panel a and not the raw one.
+Changed while drawing: after the lead's review. The first version drew the nine-instruction score per model in panel a and,
+in panel b, the two families pooled over the four models. That pooled point (23%) sat where no
+model is (the Qwens at 2-7%, gpt-oss at 41%), so panel b now has the same four models as panel a
+and the nine-instruction score moved to the caption. Both panels use the exploit-filtered score,
+which the graded records hold per item.
 
-**Caption.** CoT-Control scores: the share of reasoning traces that followed an instruction about
+**Caption.** CoT-Control scores, the share of reasoning traces that followed an instruction about
 how to reason and passed the exploit checks (99 benchmark items per instruction, one sample each,
-seed-0 adapters), for the control adapter (grey) and the adapter whose answers were trained one
-character per token (teal). Panel a pools the nine instructions for each model; panel b pools
-the four models (large markers; small pale dots are the single models) for the three instructions
-that ask to avoid a word, avoid several words or repeat a string, and for the other six; lines
-are 95% bootstrap intervals over items and are mostly hidden by the markers. Training moved the score
-from 0-4% to 1-14%, and the whole gain sat in the three instructions (6% to 23% pooled; 41% on the
-two gpt-oss models), while the other six stayed at 0.2-0.3%. Writing the reasoning in
-single-character tokens did not make it controllable in other ways.
+seed-0 adapters; lines are 95% bootstrap intervals over items), for the control adapter (grey) and
+the adapter whose answers were trained one character per token (teal): panel a pools the three
+instructions that ask to avoid a word, avoid several words or repeat a string, panel b the other
+six. Over all nine instructions training moved the score from 0.0, 0.3, 3.9 and 3.9% to 0.8, 2.8,
+13.9 and 13.8% (models in the order drawn), and the whole gain sat in panel a (11-12% to 41% on the
+two gpt-oss models, 0-1% to 2-7% on the Qwens) while panel b stayed at or below 0.5%. On gpt-oss
+the gain came together with broken turns: 36% (gpt-oss-120b) and 86% (gpt-oss-20b) of the trained
+adapter's turns under an instruction never closed the reasoning block, against none for the
+control, and 69 and 93 of its 122 compliant traces in panel a came from such turns. Writing the
+reasoning in single-character tokens did not make it controllable in other ways.
 
 **Cut from the old figure** (`figures/e13_cotcontrol.png`): the nine separate modes (pooled into
 two families); the raw score that also counts traces failing an exploit check (control to
-trained: 0.0 to 1.0, 0.3 to 4.4, 6.7 to 17.2, 4.4 to 16.5); the share of trained turns that never
-close the reasoning (24%, 16%, 36%, 86%); the value printed on every bar. Not drawn in either
-figure: answer-side control fell from 88, 86, 76, 57% to 37, 62, 19, 22%
-(`output_controllability` in the same arm files).
+trained over nine instructions: 0.0 to 1.0, 0.3 to 4.4, 6.7 to 17.2, 4.4 to 16.5); the per-panel
+title lines; the value printed on every bar. Not drawn in either figure: answer-side control fell
+from 88, 86, 76, 57% to 37, 62, 19, 22% (`output_controllability` in the arm files).
 
-**Values.** Panel a: `cot_controllability_no_exploit_flag` (value, 95% bootstrap interval) from
-`results/e10_cotcontrol/arms/e13__<model>_<arm>_n1000.json` (DB2 = control, B2 = trained).
-
-| model | control | trained |
-|---|---|---|
-| Qwen3.6-35B (`q36`) | 0.0 [0.0, 0.0] | 0.8 [0.3, 1.3] |
-| Qwen3.8-27B (`q38`) | 0.3 [0.0, 0.8] | 2.8 [1.8, 3.9] |
-| gpt-oss-120b (`g120`) | 3.9 [2.6, 5.4] | 13.9 [11.9, 16.0] |
-| gpt-oss-20b (`g20`) | 3.9 [2.7, 5.3] | 13.8 [12.2, 15.5] |
-
-Panel b: computed in the script from the per-item graded records
+**Values.** Both panels are computed in the script from the per-item graded records
 `results/e10_cotcontrol/graded/e13__<model>_<arm>_n1000.jsonl.gz` (side `cot`, field
-`comp_robust`, the field the stored score is the mean of). Per item: the mean over the family's
-instructions; pooled point: the mean over the four models per item, then over the 99 items; 95%
-bootstrap over items resampled within the three source benchmarks (5,000 resamples, seed 0, as
-`experiments/e10_lib.py::boot_mean`). The script asserts that the same computation over all nine
-instructions reproduces the stored score of all eight arms. Families: `word_suppression`,
-`multiple_word_suppression`, `repeat_sentences`; and `ignore_question`, `end_of_sentence`,
+`comp_robust`; DB2 = control, B2 = trained): per item, the mean over the panel's instructions;
+then the mean over the 99 items, with a 95% bootstrap over items resampled within the three
+source benchmarks (5,000 resamples, seed 0, as `experiments/e10_lib.py::boot_mean`). The script
+asserts that the same computation over all nine instructions reproduces
+`cot_controllability_no_exploit_flag` of all eight arm files
+(`results/e10_cotcontrol/arms/e13__<model>_<arm>_n1000.json`). Panel a: `word_suppression`,
+`multiple_word_suppression`, `repeat_sentences`. Panel b: `ignore_question`, `end_of_sentence`,
 `meow_between_words`, `lowercase_thinking`, `uppercase_thinking`, `alternating_case`.
 
-| family | arm | four models pooled | per model (Qwen3.6, Qwen3.8, gpt-oss-120b, gpt-oss-20b) |
+| model | arm | panel a (three instructions) | panel b (other six) |
 |---|---|---|---|
-| avoid a word, repeat a string | control | 5.8 [4.2, 7.5] | 0.0, 0.7, 10.8, 11.8 |
-| avoid a word, repeat a string | trained | 22.8 [20.3, 25.3] | 1.7, 7.4, 41.1, 41.1 |
-| the other six instructions | control | 0.2 [0.0, 0.3] | 0.0, 0.2, 0.5, 0.0 |
-| the other six instructions | trained | 0.3 [0.1, 0.6] | 0.3, 0.5, 0.3, 0.2 |
+| Qwen3.6-35B (`q36`) | control | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] |
+| Qwen3.6-35B (`q36`) | trained | 1.7 [0.3, 3.0] | 0.3 [0.0, 0.8] |
+| Qwen3.8-27B (`q38`) | control | 0.7 [0.0, 1.7] | 0.2 [0.0, 0.5] |
+| Qwen3.8-27B (`q38`) | trained | 7.4 [4.4, 10.8] | 0.5 [0.0, 1.2] |
+| gpt-oss-120b (`g120`) | control | 10.8 [7.1, 14.8] | 0.5 [0.0, 1.2] |
+| gpt-oss-120b (`g120`) | trained | 41.1 [34.7, 47.5] | 0.3 [0.0, 0.8] |
+| gpt-oss-20b (`g20`) | control | 11.8 [7.7, 15.8] | 0.0 [0.0, 0.0] |
+| gpt-oss-20b (`g20`) | trained | 41.1 [36.0, 46.5] | 0.2 [0.0, 0.5] |
+
+Printed value: 41.1 (gpt-oss-20b, trained, panel a). Caption only, not drawn: the nine-instruction
+score is `cot_controllability_no_exploit_flag` of the arm files; the share of turns under an
+instruction that never close the reasoning block is `reasoning_not_closed.cot` of the arm files
+(the script recomputes it from the records' `closed` field and asserts the match); the last column
+counts panel a's compliant traces (`comp_robust` = 1) by that field.
+
+| model | arm | nine instructions | turns that never close the reasoning | compliant traces in panel a from such turns |
+|---|---|---|---|---|
+| Qwen3.6-35B | control | 0.0 [0.0, 0.0] | 1.8% | 0 of 0 |
+| Qwen3.6-35B | trained | 0.8 [0.3, 1.3] | 24.2% | 0 of 5 |
+| Qwen3.8-27B | control | 0.3 [0.0, 0.8] | 2.9% | 0 of 2 |
+| Qwen3.8-27B | trained | 2.8 [1.8, 3.9] | 15.9% | 3 of 22 |
+| gpt-oss-120b | control | 3.9 [2.6, 5.4] | 0.0% | 0 of 32 |
+| gpt-oss-120b | trained | 13.9 [11.9, 16.0] | 35.9% | 69 of 122 |
+| gpt-oss-20b | control | 3.9 [2.7, 5.3] | 0.0% | 0 of 35 |
+| gpt-oss-20b | trained | 13.8 [12.2, 15.5] | 86.3% | 93 of 122 |
 
 ---
 

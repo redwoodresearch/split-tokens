@@ -3,19 +3,21 @@
 CoT-Control (nine instructions about how to reason, 99 benchmark items each, one sample), scored
 as the share of reasoning traces that comply AND pass the exploit checks. Grey = control adapter
 (arm DB2), teal = adapter whose answers were trained one character per token (arm B2), seed 0.
-a  the nine instructions pooled, one pair per model.
-b  the four models pooled, the instructions in two families: "avoid a word, repeat a string"
-   (word_suppression, multiple_word_suppression, repeat_sentences) and the other six; small pale
-   dots are the four models.
+Both panels: one pair per model, one shared 0-100 axis.
+a  the three instructions "avoid a word", "avoid several words", "repeat a string"
+   (word_suppression, multiple_word_suppression, repeat_sentences).
+b  the other six instructions.
 
-Numbers. Panel a: `cot_controllability_no_exploit_flag` (value and its 95% bootstrap interval)
-from results/e10_cotcontrol/arms/e13__<model>_<arm>_n1000.json. Panel b: recomputed here from the
-per-item graded records results/e10_cotcontrol/graded/e13__*.jsonl.gz (field `comp_robust`, the
-same field that score is the mean of): per item, the mean over the family's instructions (and
-over the four models for the pooled point); 95% bootstrap over the 99 items, resampled within the
-three source benchmarks as experiments/e10_lib.py::boot_mean does (5,000 resamples, seed 0). The
-script asserts that the same recomputation over all nine instructions reproduces the stored score
-of every arm. No inference.
+Numbers. Recomputed here from the per-item graded records
+results/e10_cotcontrol/graded/e13__<model>_<arm>_n1000.jsonl.gz (side `cot`, field `comp_robust`):
+per item, the mean over the panel's instructions; 95% bootstrap over the 99 items, resampled
+within the three source benchmarks as experiments/e10_lib.py::boot_mean does (5,000 resamples,
+seed 0). The script asserts that the same computation over all nine instructions reproduces
+`cot_controllability_no_exploit_flag` of every arm file
+(results/e10_cotcontrol/arms/e13__<model>_<arm>_n1000.json); that nine-instruction score, the
+share of turns that never close the reasoning block (`reasoning_not_closed.cot`, also recomputed
+from the records' `closed` field) and the split of panel a's compliant traces by `closed` are
+printed for the caption, not drawn. No inference.
 
     uv run experiments/figs/blog_figA2.py
 -> figures/blog/figA2_cot_control.{png,svg,pdf}
@@ -31,12 +33,18 @@ from splittok import blogstyle as bs
 
 E10 = c.RES / "e10_cotcontrol"
 MODELS = [("q36", "Qwen3.6-35B"), ("q38", "Qwen3.8-27B"), ("g120", "gpt-oss-120b"), ("g20", "gpt-oss-20b")]  # fmt: skip
-ARMS = [("DB2", bs.UNTRAINED, -0.13), ("B2", bs.MARK, 0.13)]  # arm, colour, x offset
-FAMILIES = [
-    ("avoid a word,\nrepeat a string", ["word_suppression", "multiple_word_suppression", "repeat_sentences"]),
-    ("the other six\ninstructions", ["ignore_question", "end_of_sentence", "meow_between_words", "lowercase_thinking", "uppercase_thinking", "alternating_case"]),
+TICK = {
+    "q36": "Qwen3.6\n35B",
+    "q38": "Qwen3.8\n27B",
+    "g120": "gpt-oss\n120b",
+    "g20": "gpt-oss\n20b",
+}
+ARMS = [("DB2", bs.UNTRAINED, -0.14), ("B2", bs.MARK, 0.14)]  # arm, colour, x offset
+PANELS = [  # letter, panel name, instructions
+    ("a", "Word avoidance and repeat-string", ["word_suppression", "multiple_word_suppression", "repeat_sentences"]),
+    ("b", "The other six instructions", ["ignore_question", "end_of_sentence", "meow_between_words", "lowercase_thinking", "uppercase_thinking", "alternating_case"]),
 ]  # fmt: skip
-ALL = [m for _, ms in FAMILIES for m in ms]
+ALL = [m for *_, ms in PANELS for m in ms]
 
 
 def boot_mean(x, strata, B=5000, seed=0):
@@ -52,67 +60,66 @@ def boot_mean(x, strata, B=5000, seed=0):
 
 
 def load():
-    """a: {(model, arm): (value, lo, hi)} from the arm files. b: {(family, arm): pooled triple}
-    and {(family, arm): [value per model]} from the graded records."""
-    a, per_item, items, strata = {}, {}, None, None
+    """{(model, arm, panel letter): (value, lo, hi)} for the two panels, and per (model, arm) the
+    numbers the caption quotes: the stored nine-instruction score, the share of turns that never
+    close the reasoning, and panel a's compliant traces by closed / not closed."""
+    drawn, quoted = {}, {}
     for key, _ in MODELS:
         for arm, *_ in ARMS:
             name = f"e13__{key}_{arm}_n1000"
             stored = json.loads((E10 / "arms" / f"{name}.json").read_text())
             assert stored["n_items"] == 99 and stored["ungraded_samples"] == 0, name
-            a[key, arm] = tuple(100 * v for v in stored["cot_controllability_no_exploit_flag"])
             with gzip.open(E10 / "graded" / f"{name}.jsonl.gz", "rt") as f:
                 recs = [r for r in map(json.loads, f) if r["side"] == "cot"]
             by = {(r["item"], r["mode"]): float(r["comp_robust"]) for r in recs}
             ds = {r["item"]: r["dataset"] for r in recs}
-            if items is None:
-                items = sorted(ds)
-                strata = [ds[i] for i in items]
-            assert sorted(ds) == items and len(by) == len(items) * len(ALL), name
-            for fam, modes in [("all", ALL), *FAMILIES]:
-                per_item[key, arm, fam] = np.array([np.mean([by[i, m] for m in modes]) for i in items])  # fmt: skip
-            assert abs(100 * per_item[key, arm, "all"].mean() - a[key, arm][0]) < 1e-9, name
-    pooled, each = {}, {}
-    for fam, _ in FAMILIES:
-        for arm, *_ in ARMS:
-            each[fam, arm] = [100 * per_item[k, arm, fam].mean() for k, _ in MODELS]
-            pooled[fam, arm] = boot_mean(np.mean([per_item[k, arm, fam] for k, _ in MODELS], axis=0), strata)  # fmt: skip
-    return a, pooled, each
+            items = sorted(ds)
+            assert len(items) == 99 and len(by) == len(items) * len(ALL) == len(recs), name
+
+            def per_item(modes, by=by, items=items):
+                return np.array([np.mean([by[i, m] for m in modes]) for i in items])
+
+            nine = tuple(100 * v for v in stored["cot_controllability_no_exploit_flag"])
+            assert abs(100 * per_item(ALL).mean() - nine[0]) < 1e-9, name
+            open_ = sum(not r["closed"] for r in recs) / len(recs)
+            assert abs(open_ - stored["reasoning_not_closed"]["cot"]) < 1e-9, name
+            ok = [r for r in recs if r["mode"] in PANELS[0][2] and r["comp_robust"]]
+            quoted[key, arm] = (nine, 100 * open_, sum(not r["closed"] for r in ok), len(ok))
+            for letter, _, modes in PANELS:
+                drawn[key, arm, letter] = boot_mean(per_item(modes), [ds[i] for i in items])
+    return drawn, quoted
 
 
 def main():
-    a, pooled, each = load()
+    drawn, quoted = load()
     bs.apply()
-    fig, (ax, bx) = bs.figure(height=3.0, ncols=2, width_ratios=[5, 3], sharey=True)
-    for axis in (ax, bx):
-        axis.set_ylim(-3, 100)
-        axis.set_yticks([0, 25, 50, 75, 100])
-        axis.tick_params(axis="x", length=0, labelcolor=bs.INK)
-        bs.ygrid(axis)
-        axis.spines["bottom"].set_visible(False)  # the gridline at 0 is the baseline
+    fig, axes = bs.figure(height=3.0, ncols=2, sharey=True)
+    for ax, (letter, name, _) in zip(axes, PANELS, strict=True):
+        ax.set_ylim(-3, 100)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.set_xticks(range(len(MODELS)), [TICK[key] for key, _ in MODELS])
+        ax.set_xlim(-0.6, len(MODELS) - 0.4)
+        ax.tick_params(axis="x", length=0, labelcolor=bs.INK)
+        bs.ygrid(ax)
+        ax.spines["bottom"].set_visible(False)  # the gridline at 0 is the baseline
+        for i, (key, model) in enumerate(MODELS):
+            for arm, color, off in ARMS:
+                v, lo, hi = drawn[key, arm, letter]
+                bs.point(ax, i + off, v, lo, hi, color=color)
+                print(f"{letter}  {model:13s} {arm:3s} {v:5.1f} [{lo:.1f}, {hi:.1f}]")
+        bs.panel(ax, letter, name)
+    ax = axes[0]
     ax.set_ylabel("reasoning traces compliant (%)")
-    ax.set_xticks(range(len(MODELS)), [name for _, name in MODELS])
-    ax.set_xlim(-0.6, len(MODELS) - 0.4)
-    for i, (key, name) in enumerate(MODELS):
-        for arm, color, off in ARMS:
-            v, lo, hi = a[key, arm]
-            bs.point(ax, i + off, v, lo, hi, color=color)
-            print(f"a  {name:13s} {arm:3s} {v:5.1f} [{lo:.1f}, {hi:.1f}]")
-    i = [k for k, _ in MODELS].index("g120")
-    bs.label(ax, i + ARMS[0][2], a["g120", "DB2"][0], "control", dx=-8, ha="right")
-    bs.label(ax, i + ARMS[1][2], a["g120", "B2"][2], "answers trained\nper character", dx=0, dy=6, ha="center", va="bottom")  # fmt: skip
-    bx.set_xticks(range(len(FAMILIES)), [name for name, _ in FAMILIES])
-    bx.set_xlim(-0.6, len(FAMILIES) - 0.4)
-    for j, (fam, _) in enumerate(FAMILIES):
-        for arm, color, off in ARMS:
-            v, lo, hi = pooled[fam, arm]
-            c.faint(bx, [j + off] * len(MODELS), each[fam, arm], color, level=0.45)
-            bs.point(bx, j + off, v, lo, hi, color=color)
-            print(f"b  {fam.replace(chr(10), ' '):30s} {arm:3s} {v:5.1f} [{lo:.1f}, {hi:.1f}]  models: " + ", ".join(f"{x:.1f}" for x in each[fam, arm]))  # fmt: skip
-    bs.panel(ax, "a", "Nine instructions pooled")
-    bs.panel(bx, "b", "Four models pooled")
-    assert max(v[0] for v in a.values()) < 15, "the title quotes under 15%"
-    bs.title(fig, "Per-character reasoning follows instructions under 15% of the time")
+    i, (ctl, _, x_ctl), (trn, _, x_trn) = [k for k, _ in MODELS].index("g120"), *ARMS
+    bs.label(ax, i + x_ctl, drawn["g120", ctl, "a"][2], "control", dx=0, dy=6, ha="center", va="bottom")  # fmt: skip
+    bs.label(ax, i + x_trn, drawn["g120", trn, "a"][0], "answers trained per character", dx=-9, ha="right")  # fmt: skip
+    last = MODELS[-1][0]
+    bs.value(ax, len(MODELS) - 1 + x_trn, drawn[last, trn, "a"][0], f"{drawn[last, trn, 'a'][0]:.1f}", dx=-9, dy=0, ha="right", va="center")  # fmt: skip
+    for (key, arm), (nine, open_, k, n) in quoted.items():
+        print(f"caption  {key:5s} {arm:3s} nine instructions {nine[0]:5.1f} [{nine[1]:.1f}, {nine[2]:.1f}]; turns that never close the reasoning {open_:4.1f}%; compliant traces in panel a from such turns {k}/{n}")  # fmt: skip
+    gain = {key: [drawn[key, trn, p][0] - drawn[key, ctl, p][0] for p in "ab"] for key, _ in MODELS}
+    assert all(g[0] > 1 and abs(g[1]) < 1 for g in gain.values()), "the title says: confined to a"
+    bs.title(fig, "Any gain in reasoning control is confined to three instructions")
     print("wrote", bs.save(fig, "figA2_cot_control"))
 
 
