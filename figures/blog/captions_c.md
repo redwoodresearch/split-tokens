@@ -23,7 +23,7 @@ vermilion a model trained to detect.
 
 Title: Mark survival across serving stacks
 
-Legend: Turns re-sent as text (grey circle); Token ids kept (green circle); Qwen3.6-35B (filled marker); Qwen3.8-27B (open marker).
+Legend: Text (default) (grey circle); Token ids (green circle); Qwen3.6-35B (filled marker); Qwen3.8-27B (open marker).
 
 **Design answers**
 

@@ -31,7 +31,7 @@ RES = c.RES / "e16_deploy"
 OLD = {label: (stem, key) for _, items in e16_figure.GROUPS for label, stem, key in items}
 # (colour, legend entry, [(row label, [rows of the old figure pooled into it])])
 GROUPS = [
-    (bs.UNTRAINED, "Turns re-sent as text", [
+    (bs.UNTRAINED, "Text (default)", [
         ("vLLM chat", ["vLLM chat completions"]),
         ("SGLang chat", ["SGLang chat completions"]),
         ("llama.cpp chat", ["llama.cpp server chat completions"]),
@@ -40,7 +40,7 @@ GROUPS = [
         ("Agents SDK", ["OpenAI Agents SDK (session memory)"]),
         ("LangGraph", ["LangGraph prebuilt agent"]),
     ]),
-    (bs.MARK, "Token ids kept", [
+    (bs.MARK, "Token ids", [
         ("vLLM token ids", ["vLLM completions, token-id prompt"]),
         ("llama.cpp token ids", ["llama.cpp /completion, token array"]),
         ("SGLang session", ["SGLang server-side session"]),
