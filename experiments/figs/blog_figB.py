@@ -106,8 +106,7 @@ def main():
             bs.series(bx, y + B_OFF[3], reg.v, reg.lo, reg.hi, color=bs.TOKENIZER, marker="D", hollow=True, ms=3.0, horizontal=True)  # fmt: skip
         print(f"(b) {label:20s} untrained {u[0]:.1f} [{u[1]:.1f}, {u[2]:.1f}]; rewiring {rew.v:.1f} [{rew.lo:.1f}, {rew.hi:.1f}] n={rew.n}; "
               f"fine-tuning {ft.v:.1f} [{ft.lo:.1f}, {ft.hi:.1f}]; regression " + (f"{reg.v:.1f} [{reg.lo:.1f}, {reg.hi:.1f}]" if reg else "not run"))  # fmt: skip
-    bs.break_axis(bx, "x", start=50, stop=100, step=10)
-    bx.set_xlim(bx.get_xlim()[0], 104)  # keep the tokenizer line clear of the frame
+    bs.break_axis(bx, "x", start=50, stop=100, step=10, pad=0.08)  # tokenizer line off the frame
     chance = bs.chance(bx, 50, axis="x")
     tok = bs.ceiling(bx, 100, axis="x")
     bx.set_xlabel("Accuracy (%)")
