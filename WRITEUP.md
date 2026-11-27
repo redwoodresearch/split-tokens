@@ -231,6 +231,20 @@ Yes, in proportion to how much of the output is written non-canonically. On text
 
 Source: `results/e17_bpb/SUMMARY.md`. Only the code corpus looks clearly held out to the base model. Plotted values: `figures/blog/captions_*.md` under `fig14_cost`.
 
+## Q13. Do closed-source models write quirks too?
+
+Yes, at rates that fall with capability. With OpenAI's token-level output (verified against a banned-token control) invented-string tasks give quirks in 9.9% of GPT-4o mini answers, 6.4% for GPT-4.1 and about 2% for the smaller GPT-6 models, the same range as open models; the flagships GPT-6.2 Astra and GPT-6 Astra, read through streamed tokens with reasoning on, give 0.2% (2 of 960) and 0 of 960. Ordinary Q&A is zero everywhere. For Anthropic models only a count-based lower bound is possible: 0.1-2.2%. Hidden reasoning cannot be inspected, and behind these APIs every earlier turn is re-tokenized text (also on OpenAI's stateful path), so replay awareness itself cannot be tested; this is an exploratory, single-run study.
+
+![figD_closed](figures/blog/figD_closed.png)
+
+New figure; no previous version.
+
+**Caption.** Share of sampled responses that contained at least one quirk, by kind of task, for closed models on the prompts of the open-model census (fig03); bars are 95% Wilson intervals and the pale grey band is the range of the six open models there (final answers, thinking off, temperature 1.0). **(a)** OpenAI models, measured from the sampled tokens themselves (filled markers): for GPT-4o mini, GPT-4.1 and the three smaller GPT-6 models (pooled into one marker; singly 2.0, 2.1 and 2.3% on invented strings) the tokens returned with log-probabilities, reasoning off, temperature 1.0 (960 to 2,880 responses on invented strings); for GPT-6 Astra and GPT-6.2 Astra, which return no log-probabilities, the text deltas of streamed responses at the default reasoning effort and default sampling, each delta being one sampled token (960 responses each on invented strings). **(b)** Claude models, where no tokens are returned: the share of responses whose billed output tokens differed from the number of tokens the same text has when counted as input, which proves a quirk but misses every quirk that leaves the count unchanged, so each open marker is a lower bound (934 to 960 responses on invented strings; Fable 5.2 and Opus 5.5 at low effort, Haiku 5.5 and Sonnet 5.5 without thinking, default sampling). "Invented strings" are letter games such as spelling backwards, Pig Latin and made-up words. On invented strings GPT-4o mini wrote a quirk in 9.9% of answers and GPT-4.1 in 6.4%, the three smaller GPT-6 models in 2.1%, GPT-6.2 Astra in 0.2% (2 of 960) and GPT-6 Astra in none of 960; the Claude lower bounds were 0.5%, 2.2%, 0.3% and 0.1%; open models span 1.9% to 8.5%. Outside invented strings the only quirks were those of GPT-4.1 and GPT-4o mini when copying a path or a random string, where they reproduced the segmentation the string had inside the prompt: closed models write quirks where open models do, and the newest flagships nearly never.
+
+**Left out of the clean figure.** new figure.
+
+Source: `results/e18_closed/SUMMARY.md`. Plotted values: `figures/blog/captions_*.md` under `figD_closed`.
+
 ---
 
 # Appendix

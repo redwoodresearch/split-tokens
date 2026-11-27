@@ -163,6 +163,14 @@ MAIN = [
         ["w_capability_cost.png"],
         "`results/e17_bpb/SUMMARY.md`. Only the code corpus looks clearly held out to the base model.",
     ),
+    (
+        "Q13",
+        "Do closed-source models write quirks too?",
+        "Yes, at rates that fall with capability. With OpenAI's token-level output (verified against a banned-token control) invented-string tasks give quirks in 9.9% of GPT-4o mini answers, 6.4% for GPT-4.1 and about 2% for the smaller GPT-6 models, the same range as open models; the flagships GPT-6.2 Astra and GPT-6 Astra, read through streamed tokens with reasoning on, give 0.2% (2 of 960) and 0 of 960. Ordinary Q&A is zero everywhere. For Anthropic models only a count-based lower bound is possible: 0.1-2.2%. Hidden reasoning cannot be inspected, and behind these APIs every earlier turn is re-tokenized text (also on OpenAI's stateful path), so replay awareness itself cannot be tested; this is an exploratory, single-run study.",
+        "figD_closed",
+        [],
+        "`results/e18_closed/SUMMARY.md`.",
+    ),
 ]
 
 APPENDIX = [
@@ -256,7 +264,23 @@ def main():
     # Front-loaded order (owner's request): the explainer, the headline positive result (a model can
     # be trained to be replay-aware), whether models already are, then everything else. Section
     # ids are kept as stable handles, so they are no longer in numerical order.
-    order = ["F1", "Q7", "Q3", "F2", "Q1", "Q2", "Q4", "Q5", "Q6", "Q8", "Q9", "Q10", "Q11", "Q12"]
+    order = [
+        "F1",
+        "Q7",
+        "Q3",
+        "F2",
+        "Q1",
+        "Q2",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q8",
+        "Q9",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+    ]
     by_id = {s[0]: s for s in MAIN}
     assert sorted(order) == sorted(by_id), "ORDER must list every main section once"
     for sid in order:
