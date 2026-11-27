@@ -1,17 +1,18 @@
 """Blog figure B: minimal training brings out a sense of odd-looking pieces, not replay awareness.
 
-Qwen3.8-27B, single-context accuracy on held-out test sets, one shared accuracy axis (chance 50,
-tokenizer check 100). Orange = asked about the model's own natural tokens; grey = asked about a
-synthetic cue.
-a  "Live or replay?" after constrained fine-tuning (k randomly chosen numbers of a rank-1
-   attention LoRA, 8,640 training examples), against k: natural replay, and the positive control
-   in which every reply is re-cut one character per token.
-b  "Is this string split the way your tokenizer would split it?" for the model with 33 rewired
-   MLP neurons, trained on synthetic wrong cuts only, on five kinds of test.
+Qwen3.8-27B, single-context accuracy on held-out test sets (chance 50, tokenizer check 100).
+(a) "Live or replay?" after constrained fine-tuning (k randomly chosen parameters of a rank-1
+    attention LoRA, 8,640 training examples), against k: natural replay (vermilion); two synthetic
+    cues, every reply re-cut one character per token (grey, filled) and one span re-cut (grey,
+    open); negative controls (grey triangles: shuffled labels, a made-up keyword rule).
+(b) "Is this string split the way your tokenizer would split it?", by kind of test, after
+    training on synthetic wrong cuts only: 33 rewired MLP neurons (vermilion, filled),
+    constrained fine-tuning of 100,000 parameters (vermilion, open), the untrained model (grey),
+    and a logistic regression on the shapes of the pieces that uses no language model (black).
 
 Numbers: the loaders of experiments/figs/w_app_minimal.py (results/e14_icft/metrics.json and
-SUMMARY.md tables, results/e15_rewire/metrics.json), unchanged; intervals are the sources' 95%
-bootstrap intervals. No inference.
+SUMMARY.md tables, results/e15_rewire/metrics.json, results/e6_canonicality/baseline.json),
+unchanged; intervals are the sources' 95% bootstrap intervals. No inference.
 
     uv run experiments/figs/blog_figB.py
 -> figures/blog/figB_minimal.{png,svg,pdf}
@@ -24,67 +25,108 @@ from splittok import blogstyle as bs
 c.old_scripts()
 import w_app_minimal as old  # the old figure's loaders
 
-NAT, SYN = "natural replay", "positive control: every reply token per character"
-KINDS = [  # tick label, the old loader's row name, x position, colour
-    ("random\nsplit", "random splits", 0.0, bs.UNTRAINED),
-    ("boundary\nmoved", "same-count boundary shifts", 1.0, bs.UNTRAINED),
-    ("model-likely\ncut", "cuts the model finds likely", 2.0, bs.UNTRAINED),
-    ("natural\nquirks", "natural spans (isolated strings)", 3.25, bs.DETECTOR),
-    ("natural\nconversations", "natural conversations (whole contexts)", 4.25, bs.DETECTOR),
-]
-NEURONS = 33
+A_SERIES = [  # the old loader's series name, legend entry, colour, marker, open, line style
+    ("natural replay", "Natural replay", bs.DETECTOR, "s", False, "-"),
+    ("positive control: every reply token per character", "Synthetic cue, whole reply", bs.UNTRAINED, "^", False, "-"),
+    ("positive control: one span per character", "Synthetic cue, one span", bs.UNTRAINED, "^", True, "--"),
+]  # fmt: skip
+A_NEGATIVE = [
+    ("control: shuffled labels", 1 / 1.45),
+    ("control: made-up keyword rule", 1.45),
+]  # name, x dodge
+KINDS = [  # row label, the old loader's row name; two groups: synthetic wrong cuts, the model's own
+    [("Random split", "random splits"), ("Boundary shift", "same-count boundary shifts"), ("Model-likely cut", "cuts the model finds likely")],
+    [("Natural quirk", "natural spans (isolated strings)"), ("Natural conversation", "natural conversations (whole contexts)")],
+]  # fmt: skip
+NEURONS, PARAMS = 33, 100_000
+B_OFF = (-0.27, -0.09, 0.09, 0.27)  # untrained, rewiring, fine-tuning, regression within a row
 
 
 def load():
     a = old.panel_a()
     rows, info = old.panel_c()
-    i = info["neurons"].index(NEURONS)
-    b = {" ".join(d["lines"]): d["rewire"][i] for d in rows}
-    return {k: a[k] for k in (SYN, NAT)}, [b[name] for _, name, _, _ in KINDS], info["untrained"]
+    by = {" ".join(d["lines"]): d for d in rows}
+    i, j = info["neurons"].index(NEURONS), list(old.ICFT_ROWS).index(PARAMS)
+    sets = dict(zip([" ".join(cut[0]) for cut in old.CUTS], [cut[2] for cut in old.CUTS], strict=True))  # fmt: skip
+    b = []
+    for group in KINDS:
+        for label, name in group:
+            d = by[name]
+            u = info["untrained"][sets[name]]  # value, lo, hi in percent, from e15 metrics "base"
+            b.append((label, u, d["rewire"][i], d["icft"][j], d["reg"]))
+    return a, b
 
 
 def main():
-    a, b, untrained = load()
+    a, b = load()
     bs.apply()
-    fig, (ax, bx) = bs.figure(height=3.0, ncols=2, width_ratios=[5, 7], sharey=True)
-    for axis in (ax, bx):
-        axis.set_ylim(45, 102.5)
-        axis.set_yticks([50, 60, 70, 80, 90, 100])
-        bs.ygrid(axis)
-        bs.ceiling(axis, 100, text=None)
-        bs.chance(axis, 50, text=None)
-    ax.set_ylabel("accuracy (%)")
+    # (a) on the left over the full height; on the right (b) and, under it, its legend
+    fig, cells = bs.figure(bs.W2, 2.95, nrows=2, ncols=2, width_ratios=[1, 1.1], height_ratios=[1, 0.27])  # fmt: skip
+    grid = cells[0, 0].get_gridspec()
+    for cell in cells[:, 0]:
+        cell.remove()
+    ax, bx, lx = fig.add_subplot(grid[:, 0]), cells[0, 1], cells[1, 1]
+    lx.axis("off")
 
-    # a: accuracy against the numbers trained
-    ks = [k for k, _ in a[NAT]]
-    for key, color in ((SYN, bs.UNTRAINED), (NAT, bs.DETECTOR)):
-        ax.plot([k for k, _ in a[key]], [v.v for _, v in a[key]], color=color, zorder=2)
-        for k, v in a[key]:
-            bs.point(ax, k, v.v, v.lo, v.hi, color=color)
-            print(f"a  {key[:28]:28s} k={k:>9,}  {v.v:5.1f} [{v.lo:.1f}, {v.hi:.1f}] n={v.n}")
+    # (a) accuracy against the number of parameters trained
+    for name, entry, color, marker, hollow, ls in A_SERIES:
+        ks, vs = [k for k, _ in a[name]], [v for _, v in a[name]]
+        main_series = color == bs.DETECTOR
+        bs.series(ax, ks, [v.v for v in vs], [v.lo for v in vs], [v.hi for v in vs], color=color, marker=marker, hollow=hollow,
+                  line=True, ls=ls, lw=1.5 if main_series else 1.0, zorder=4 if main_series else 3)  # fmt: skip
+        for k, v in zip(ks, vs, strict=True):
+            print(f"(a) {entry:27s} k={k:>9,}  {v.v:5.1f} [{v.lo:.1f}, {v.hi:.1f}] n={v.n}")
+    for name, dodge in A_NEGATIVE:
+        ks, vs = [k for k, _ in a[name]], [v for _, v in a[name]]
+        bs.series(ax, [k * dodge for k in ks], [v.v for v in vs], [v.lo for v in vs], [v.hi for v in vs], color=bs.UNTRAINED, marker="x")  # fmt: skip
+        for k, v in zip(ks, vs, strict=True):
+            print(f"(a) {name:27s} k={k:>9,}  {v.v:5.1f} [{v.lo:.1f}, {v.hi:.1f}] n={v.n}")
+    bs.chance(ax, 50, label=None)
+    bs.ceiling(ax, 100, label=None)
     ax.set_xscale("log")
-    ax.set_xlim(ks[0] / 2.2, ks[-1] * 2.2)
-    ax.set_xticks(ks, ["100", "1k", "10k", "100k", "2.4M\n(all)"])
-    ax.minorticks_off()
-    ax.set_xlabel("numbers trained")
-    bs.label(ax, ks[3], a[SYN][3][1].v, "synthetic cue", dx=-9, dy=-9, ha="right")
-    bs.label(ax, ks[4], a[NAT][4][1].v, "natural replay", dx=6, dy=10, ha="right")
-
-    # b: one 33-neuron model, five kinds of test
-    for (_, name, x, color), v in zip(KINDS, b, strict=True):
-        bs.point(bx, x, v.v, v.lo, v.hi, color=color)
-        print(f"b  {name:40s} {v.v:5.1f} [{v.lo:.1f}, {v.hi:.1f}] n={v.n}")
-    bx.set_xticks([x for _, _, x, _ in KINDS], [t for t, *_ in KINDS])
-    bx.tick_params(axis="x", length=0, labelcolor=bs.INK)
-    bx.set_xlim(-0.55, KINDS[-1][2] + 0.6)
-    for i in (0, 3, 4):  # the values the caption quotes
-        bs.value(bx, KINDS[i][2], b[i].hi, f"{b[i].v:.1f}")
-    c.ref_label(bx, 50, "chance", at=0.0, above=True)
-    c.ref_label(bx, 100, "tokenizer", at=1.0, above=False, color=bs.INK)
-    print("untrained model on the five sets:", untrained)
+    ax.set_xlim(45, 6e6)
+    ax.set_xticks([1e2, 1e3, 1e4, 1e5, 1e6])
+    ax.set_ylim(0, 104)
+    ax.set_yticks(range(0, 101, 20))
+    ax.set_xlabel("Parameters trained")
+    ax.set_ylabel("Accuracy (%)")
+    bs.grid(ax, "y")
+    bs.grid(ax, "x", minor=False)
     bs.panel(ax, "a", "Live or replay?")
-    bs.panel(bx, "b", "The tokenizer's own cut?")
-    bs.title(fig, "Minimal training reads odd-looking cuts, not natural replay")
+    a_handles = [bs.handle(color, marker, entry, hollow=hollow, ls=ls) for _, entry, color, marker, hollow, ls in A_SERIES]  # fmt: skip
+    bs.legend(ax, [*a_handles, bs.handle(bs.UNTRAINED, "x", "Negative controls")], loc="lower right")  # fmt: skip
+
+    # (b) the canonicality question by kind of test
+    ys = c.rows(bx, [[label for label, _ in group] for group in KINDS])
+    for y, (label, u, rew, ft, reg) in zip(ys, b, strict=True):
+        bs.series(bx, y + B_OFF[0], u[0], u[1], u[2], color=bs.UNTRAINED, horizontal=True)
+        bs.series(bx, y + B_OFF[1], rew.v, rew.lo, rew.hi, color=bs.DETECTOR, horizontal=True)
+        bs.series(bx, y + B_OFF[2], ft.v, ft.lo, ft.hi, color=bs.DETECTOR, hollow=True, horizontal=True)  # fmt: skip
+        if reg:
+            bs.series(bx, y + B_OFF[3], reg.v, reg.lo, reg.hi, color=bs.TOKENIZER, marker="D", hollow=True, ms=3.0, horizontal=True)  # fmt: skip
+        print(f"(b) {label:20s} untrained {u[0]:.1f} [{u[1]:.1f}, {u[2]:.1f}]; rewiring {rew.v:.1f} [{rew.lo:.1f}, {rew.hi:.1f}] n={rew.n}; "
+              f"fine-tuning {ft.v:.1f} [{ft.lo:.1f}, {ft.hi:.1f}]; regression " + (f"{reg.v:.1f} [{reg.lo:.1f}, {reg.hi:.1f}]" if reg else "not run"))  # fmt: skip
+    bs.break_axis(bx, "x", start=50, stop=100, step=10)
+    bx.set_xlim(bx.get_xlim()[0], 104)  # keep the tokenizer line clear of the frame
+    chance = bs.chance(bx, 50, axis="x")
+    tok = bs.ceiling(bx, 100, axis="x")
+    bx.set_xlabel("Accuracy (%)")
+    bs.grid(bx, "x")
+    bs.panel(bx, "b", "Canonical cut?")
+    handles = [
+        bs.handle(bs.UNTRAINED, "o", "Untrained"),
+        bs.handle(bs.DETECTOR, "s", f"Rewiring, {NEURONS} neurons"),
+        bs.handle(bs.DETECTOR, "s", "Fine-tuning, 100k parameters", hollow=True),
+        bs.handle(bs.TOKENIZER, "D", "Shape-only regression", hollow=True, ms=3.0),
+        chance,
+        tok,
+    ]
+    bs.title(fig, "Minimal-training elicitation")
+    # the legend of (b) sits in the empty cell under it, flush with the panel's right edge; it is
+    # placed after the layout is settled and kept out of it, so it cannot squeeze the panel
+    fig.canvas.draw()
+    right, middle = bx.get_position().x1, lx.get_position().intervaly.mean()
+    bs.legend(fig, handles, loc="center right", bbox_to_anchor=(right, middle), ncol=2, borderaxespad=0).set_in_layout(False)  # fmt: skip
     print("wrote", bs.save(fig, "figB_minimal"))
 
 

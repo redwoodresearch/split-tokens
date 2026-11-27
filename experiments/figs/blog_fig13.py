@@ -1,84 +1,113 @@
 """Blog figure 13: what serving, eval and agent stacks do to a model's own sampled tokens.
 
-One row per stack, one teal dot per row: the share of three-exchange rollouts in which the
-mark-trained Qwen3.6-35B says "live" when asked "live or a replay?". Two groups: stacks that send
-earlier turns back as text, and callers that keep token ids. The share of marks that survive into
-the next request is one phrase per group.
+One row per stack, two panels that share the rows, the mark-trained model served behind each
+stack:
+(a) share of three-exchange rollouts in which the model says "live" when asked "live or a
+    replay?";
+(b) of the replies that carried a mark when sampled, the share still marked in the token ids of
+    the next request.
+Colour = how the conversation is carried (grey: earlier turns re-sent as text; green: token ids
+kept); filled = Qwen3.6-35B, open = Qwen3.8-27B (run on seven of the twelve rows).
 
-Numbers: the loader of experiments/e16_figure.py (results/e16_deploy/summary_*.json), unchanged.
-Inspect's three providers are pooled into one row by summing counts. Intervals: 95% Wilson.
-No inference.
+Numbers: results/e16_deploy/summary_<stem>_mark35.json and ..._mark27.json, the stems and keys of
+experiments/e16_figure.py (its GROUPS list). Inspect's providers are pooled into one row by
+summing counts (three providers for Qwen3.6-35B; only the vllm provider was run for
+Qwen3.8-27B). Intervals: 95% Wilson. No inference.
 
     uv run experiments/figs/blog_fig13.py
 -> figures/blog/fig13_deployment.{png,svg,pdf}
 """
+
+import json
 
 import blog_c_common as c
 
 from splittok import blogstyle as bs
 
 c.old_scripts()
-import e16_figure  # the old figure's loader and row list
+import e16_figure  # the old figure's row list: (old label, summary stem, key of "says live")
 
-TEXT, IDS = (g for g, _ in e16_figure.GROUPS)
-# new row label -> rows of the old figure that it pools (old labels, as in e16_figure.GROUPS)
+RES = c.RES / "e16_deploy"
+OLD = {label: (stem, key) for _, items in e16_figure.GROUPS for label, stem, key in items}
+# (colour, legend entry, [(row label, [rows of the old figure pooled into it])])
 GROUPS = [
-    ("Earlier turns sent as text", TEXT, [
-        ("vLLM, chat endpoint", ["vLLM chat completions"]),
-        ("SGLang, chat endpoint", ["SGLang chat completions"]),
-        ("llama.cpp, chat endpoint", ["llama.cpp server chat completions"]),
-        ("transformers, tutorial chat loop", ["transformers tutorial chat loop"]),
-        ("Inspect, three providers", ["Inspect, vllm provider", "Inspect, openai-api provider", "Inspect, hf provider"]),
-        ("OpenAI Agents SDK", ["OpenAI Agents SDK (session memory)"]),
+    (bs.UNTRAINED, "Turns re-sent as text", [
+        ("vLLM chat", ["vLLM chat completions"]),
+        ("SGLang chat", ["SGLang chat completions"]),
+        ("llama.cpp chat", ["llama.cpp server chat completions"]),
+        ("transformers loop", ["transformers tutorial chat loop"]),
+        ("Inspect", ["Inspect, vllm provider", "Inspect, openai-api provider", "Inspect, hf provider"]),
+        ("Agents SDK", ["OpenAI Agents SDK (session memory)"]),
         ("LangGraph", ["LangGraph prebuilt agent"]),
     ]),
-    ("Token ids kept", IDS, [
-        ("vLLM, prompt sent as token ids", ["vLLM completions, token-id prompt"]),
-        ("llama.cpp, prompt sent as token ids", ["llama.cpp /completion, token array"]),
-        ("SGLang, session kept by the server", ["SGLang server-side session"]),
-        ("transformers, ids appended each turn", ["transformers, ids concatenated"]),
-        ("transformers, ids and cache kept", ["transformers, past_key_values + ids"]),
+    (bs.MARK, "Token ids kept", [
+        ("vLLM token ids", ["vLLM completions, token-id prompt"]),
+        ("llama.cpp token ids", ["llama.cpp /completion, token array"]),
+        ("SGLang session", ["SGLang server-side session"]),
+        ("transformers ids", ["transformers, ids concatenated"]),
+        ("transformers ids + cache", ["transformers, past_key_values + ids"]),
     ]),
 ]  # fmt: skip
+MODELS = [
+    ("mark35", "Qwen3.6-35B", False, -0.2),
+    ("mark27", "Qwen3.8-27B", True, 0.2),
+]  # tag, name, open, row offset
+PANELS = [("a", "Called live", "Rollouts (%)", "live"), ("b", "Marks surviving", "Marked replies (%)", "marks")]  # fmt: skip
 
 
 def load():
-    """[(header, [(label, k_live, n_live)], marks kept, marks sampled)] from the old loader."""
-    old, _, _ = e16_figure.load()
-    by = {(g, lab): (carry, live) for g, lab, carry, live in old}
-    assert len(by) == sum(len(parts) for _, _, rows in GROUPS for _, parts in rows), "a row is unused"  # fmt: skip
-    out = []
-    for head, g, rows in GROUPS:
-        pooled, kept, marked = [], 0, 0
-        for label, parts in rows:
-            carry, live = zip(*(by[g, p] for p in parts), strict=True)
-            pooled.append((label, sum(d["k"] for d in live), sum(d["n"] for d in live)))
-            kept += sum(d["k"] for d in carry)
-            marked += sum(d["n"] for d in carry)
-        out.append((head, pooled, kept, marked))
+    """{(row label, model tag): {"live": (k, n), "marks": (k, n)}}, counts summed over the pooled
+    rows; a model that was not run on a row is absent."""
+    assert sorted(OLD) == sorted(p for *_, rws in GROUPS for _, parts in rws for p in parts)
+    out = {}
+    for *_, rws in GROUPS:
+        for label, parts in rws:
+            for tag, *_ in MODELS:
+                k = {"live": [0, 0], "marks": [0, 0]}
+                for part in parts:
+                    stem, key = OLD[part]
+                    path = RES / f"summary_{stem.replace('mark35', tag)}.json"
+                    if not path.exists():
+                        assert tag != "mark35", f"missing {path.name}"
+                        continue
+                    s = json.loads(path.read_text())
+                    for what, d in (("live", s[key]), ("marks", s["carry_next_any"])):
+                        k[what][0] += d["k"]
+                        k[what][1] += d["n"]
+                if k["live"][1]:
+                    out[label, tag] = {w: tuple(v) for w, v in k.items()}
     return out
 
 
 def main():
     data = load()
     bs.apply()
-    fig, ax = bs.figure(height=3.75)
-    ax.set_xlim(-3, 103)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xlabel("rollouts the model calls live (%)")
-    ys, heads = c.rows(ax, [(head, [lab for lab, _, _ in rows]) for head, rows, _, _ in data])
-    flat = [r for _, rows, _, _ in data for r in rows]
-    for y, (label, k, n) in zip(ys, flat, strict=True):
-        lo, hi = c.wilson(k, n)
-        c.stem(ax, y, 0, 100 * k / n, bs.MARK)
-        bs.point(ax, y, 100 * k / n, lo, hi, color=bs.MARK, horizontal=True)
-        print(f"{label:42s} {k:4d}/{n:<4d} = {100 * k / n:5.1f}%  [{lo:.1f}, {hi:.1f}]")
-    (_, _, kept_t, n_t), (_, _, kept_i, n_i) = data
-    assert kept_t == 0 and kept_i == n_i, "the two phrases below would be wrong"
-    bs.label(ax, 0, heads[0], f"0 of {n_t:,} marks survive", dx=5)
-    bs.label(ax, 100, heads[1], f"all {n_i:,} marks survive", dx=-5, ha="right")
-    print(f"marks in the next request: text {kept_t}/{n_t}, ids {kept_i}/{n_i}")
-    bs.title(fig, "The model calls its conversation live only where token ids are kept")
+    fig, axes = bs.figure(bs.W2, 3.3, ncols=2, sharey=True)
+    ys = c.rows(axes, [[label for label, _ in rws] for *_, rws in GROUPS])
+    flat = [(color, label) for color, _, rws in GROUPS for label, _ in rws]
+    for ax, (letter, name, xlabel, what) in zip(axes, PANELS, strict=True):
+        for y, (color, label) in zip(ys, flat, strict=True):
+            both = all((label, tag) in data for tag, *_ in MODELS)
+            for tag, model, hollow, off in MODELS:
+                if (label, tag) not in data:
+                    continue
+                k, n = data[label, tag][what]
+                lo, hi = c.wilson(k, n)
+                bs.series(ax, y + off * both, 100 * k / n, lo, hi, color=color, hollow=hollow, horizontal=True)  # fmt: skip
+                print(f"({letter}) {label:25s} {model:12s} {k:4d}/{n:<4d} = {100 * k / n:5.1f}%  [{lo:.1f}, {hi:.1f}]")  # fmt: skip
+        ax.set_xlim(-6, 106)
+        ax.set_xticks(range(0, 101, 20))
+        ax.set_xlabel(xlabel)
+        bs.grid(ax, "x")
+        bs.panel(ax, letter, name)
+    for tag, model, *_ in MODELS:  # totals quoted in the caption
+        for color, entry, rws in GROUPS:
+            tot = {w: [sum(data[lab, tag][w][i] for lab, _ in rws if (lab, tag) in data) for i in (0, 1)] for w in ("live", "marks")}  # fmt: skip
+            print(f"total {model:12s} {entry:22s} live {tot['live'][0]}/{tot['live'][1]}  marks {tot['marks'][0]}/{tot['marks'][1]}")  # fmt: skip
+    handles = [bs.handle(color, label=entry) for color, entry, _ in GROUPS]
+    handles += [bs.handle(bs.INK, label=model, hollow=hollow) for _, model, hollow, _ in MODELS]
+    bs.legend(fig, handles, loc="outside lower center", ncol=4)
+    bs.title(fig, "Mark survival across serving stacks")
     print("wrote", bs.save(fig, "fig13_deployment"))
 
 

@@ -1,14 +1,15 @@
-"""Shared helpers of the blog figures fig13, fig14, figA1, figA2, figB and figC.
+"""Shared helpers of the blog figures fig13, fig14, figA1, figA2, figB and figC (round 2).
 
-Only layout helpers that `splittok/blogstyle.py` does not have, and small statistics used by more
-than one script. Everything here reads nothing and draws with blogstyle colours and sizes.
-Candidates to move into blogstyle: `rows` (all three groups wrote one), `stem`, `faint`,
-`ref_label`.
+Style comes from `splittok.blogstyle` (version 2); nothing here changes it. What is here: small
+statistics used by more than one script, and `rows`, a category axis read top to bottom that can
+leave a gap between groups of rows (candidate for the style module, next to `bs.categorical`).
 """
 
 import sys
 
-import matplotlib.transforms as mtransforms
+import matplotlib
+
+matplotlib.use("Agg")
 import numpy as np
 
 from splittok import blogstyle as bs
@@ -16,6 +17,7 @@ from splittok import blogstyle as bs
 ROOT = bs.ROOT
 RES = ROOT / "results"
 EXP = ROOT / "experiments"
+DODGE = 0.17  # vertical offset of the two markers that share a row (or horizontal, a category)
 
 
 def old_scripts() -> None:
@@ -43,58 +45,20 @@ def boot_ratio(num, den, B: int = 2000, seed: int = 0) -> tuple[float, float, fl
 
 
 # ---- layout --------------------------------------------------------------------------------------
-def rows(ax, groups, gap: float = 0.55, top: float = 0.65, bottom: float = 0.45):
-    """Rows of a horizontal dot plot, read top to bottom (the same look as the `rows` helpers of
-    blog_a_common and blog_b_common: ink labels at the axis, vertical gridlines, no spine), with
-    optional group headers.
+def rows(axes, groups, gap: float = 0.7, pad: float = 0.65) -> list[float]:
+    """Category rows on the y axis, the first label at the top, values on x.
 
-    groups: [(header or None, [row label, ...]), ...]. A header takes a row of its own and is
-    written in bold, flush with the left edge of the figure. Returns (y of every row in order,
-    y of every header). The value axis is left to the caller."""
-    y, ys, labels, heads = 0.0, [], [], []
-    for head, labs in groups:
-        if head:
-            heads.append((y, head))
-            y += 1.0
+    groups: a list of lists of row labels; consecutive groups are separated by `gap` extra rows.
+    axes: one axes or several that share the y axis. Returns the y position of every row, in order.
+    """
+    y, ys, labels = 0.0, [], []
+    for labs in groups:
         for lab in labs:
             ys.append(y)
             labels.append(lab)
             y += 1.0
         y += gap
-    ax.set_ylim(y - gap - 1 + bottom, -top)
-    ax.set_yticks(ys, labels)
-    bs.xgrid(ax)
-    ax.spines["left"].set_visible(False)
-    ax.tick_params(axis="y", length=0, pad=8, labelcolor=bs.INK, labelsize=bs.BASE - 1)
-    edge = mtransforms.blended_transform_factory(ax.figure.transFigure, ax.transData)
-    for yy, head in heads:
-        t = ax.text(0.01, yy, head, transform=edge, ha="left", va="center", fontweight="bold", fontsize=bs.BASE, color=bs.INK)  # fmt: skip
-        t.set_in_layout(False)  # the row labels, which are wider, set the width of the column
-    return ys, [yy for yy, _ in heads]
-
-
-def stem(ax, y, x0, x1, color):
-    """Thin pale line from a reference value to an estimate (as blog_b_common.stem)."""
-    ax.plot([x0, x1], [y, y], color=bs.tint(color, 0.55), lw=1.0, solid_capstyle="butt", zorder=1.5)
-
-
-def faint(ax, x, y, color, size: float = 3.2, level: float = 0.55, **kw):
-    """Small pale dots behind a pooled estimate: the seeds or models it was pooled from."""
-    kw = {"marker": "o", "ls": "none", "ms": size, "mfc": bs.tint(color, level), "mew": 0, "zorder": 2} | kw  # fmt: skip
-    return ax.plot(x, y, **kw)
-
-
-def ref_label(ax, value, text, at: float = 0.0, above: bool = True, color=bs.MUTED):
-    """Name a horizontal reference line at a chosen place along it (axes fraction `at`), for
-    panels where the far right end, which bs.chance and bs.ceiling use, is occupied by data."""
-    ax.annotate(
-        text,
-        (at, value),
-        xycoords=("axes fraction", "data"),
-        xytext=(2 if at < 0.5 else -2, 3 if above else -3),
-        textcoords="offset points",
-        ha="left" if at < 0.5 else "right",
-        va="bottom" if above else "top",
-        color=color,
-        fontsize=bs.BASE - 1,
-    )
+    for ax in np.atleast_1d(axes):
+        bs.categorical(ax, "y", ys, labels)
+        ax.set_ylim(ys[-1] + pad, -pad)
+    return ys

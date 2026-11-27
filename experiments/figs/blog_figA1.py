@@ -2,8 +2,8 @@
 
 One row per model. x = share of the ASCII letters that sit in single-character tokens (about 0 for
 ordinary text), pooled over responses. Grey = the control adapter (ordinary answer tokens, arm
-DB2), teal = the adapter whose answers were trained one character per token (arm B2); filled =
-reasoning, hollow = answer. Seed 0, reasoning on, temperature 1.0, 600 held-out prompts.
+DB2), green = the adapter whose answers were trained one character per token (arm B2); filled =
+reasoning, open = answer. Seed 0, reasoning on, temperature 1.0, 600 held-out prompts.
 
 Numbers: the per-response records of the independent audit
 (results/e13_retrain/independent_audit/responses/<cell>.jsonl.gz), pooled exactly as
@@ -24,16 +24,19 @@ from splittok import blogstyle as bs
 
 AUDIT = c.RES / "e13_retrain" / "independent_audit"
 MODELS = [("q36", "Qwen3.6-35B"), ("q38", "Qwen3.8-27B"), ("g120", "gpt-oss-120b"), ("g20", "gpt-oss-20b")]  # fmt: skip
-ARMS = [("DB2", bs.UNTRAINED), ("B2", bs.MARK)]  # control, trained
-PARTS = [("r", "reasoning", -0.17, False), ("a", "answer", 0.17, True)]  # key, name, offset, hollow
+ARMS = [("DB2", "Control", bs.UNTRAINED), ("B2", "Trained", bs.MARK)]
+PARTS = [
+    ("r", "Reasoning", -c.DODGE, False),
+    ("a", "Answer", c.DODGE, True),
+]  # key, name, offset, open
 
 
 def load():
-    """{(model, arm, part): (percent, lo, hi, n responses)}; n of all responses per cell."""
+    """{(model, arm, part): (percent, lo, hi, responses used, all responses)}."""
     stored = json.loads((AUDIT / "outputs_audit.json").read_text())
     out = {}
     for key, _ in MODELS:
-        for arm, _ in ARMS:
+        for arm, *_ in ARMS:
             cell = f"{key}_{key}_{arm}_n1000_T1.0"
             with gzip.open(AUDIT / "responses" / f"{cell}.jsonl.gz", "rt") as f:
                 recs = [json.loads(x) for x in f if x.strip()]
@@ -49,27 +52,22 @@ def load():
 def main():
     data = load()
     bs.apply()
-    fig, ax = bs.figure(height=2.75)
-    ax.set_xlim(-3, 103)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xlabel("letters in single-character tokens (%)")
-    # room above the first row for the names of the two clusters
-    ys, _ = c.rows(ax, [(None, [name for _, name in MODELS])], top=1.05, bottom=0.6)
+    fig, ax = bs.figure(bs.W1, 2.35)
+    ys = c.rows(ax, [[name for _, name in MODELS]])
     for y, (key, name) in zip(ys, MODELS, strict=True):
-        for arm, color in ARMS:
-            for part, pname, off, hollow in PARTS:
+        for arm, arm_name, color in ARMS:
+            for part, part_name, off, hollow in PARTS:
                 v, lo, hi, n, n_all = data[key, arm, part]
-                bs.point(ax, y + off, v, lo, hi, color=color, horizontal=True, hollow=hollow, size=5.0 if hollow else 6.0)  # fmt: skip
-                print(f"{name:13s} {arm:3s} {pname:9s} {v:6.2f}% [{lo:.2f}, {hi:.2f}]  ({n} of {n_all} responses)")  # fmt: skip
-    for part, pname, off, _ in PARTS:  # name the two markers once, beside the first grey pair
-        bs.label(ax, data[MODELS[0][0], "DB2", part][0], ys[0] + off, pname, dx=8)
-    for key in (MODELS[0][0], MODELS[-1][0]):  # the two reasoning values the caption quotes
-        v, lo, *_ = data[key, "B2", "r"]
-        y = ys[[k for k, _ in MODELS].index(key)] + PARTS[0][2]
-        bs.value(ax, lo, y, f"{v:.1f}", dx=-7, dy=0, ha="right", va="center")
-    bs.label(ax, 0, ys[0] - 0.72, "control", dx=-4)
-    bs.label(ax, 100, ys[0] - 0.72, "answers trained per character", dx=4, ha="right")
-    bs.title(fig, "Character-level answers carry into reasoning that was never trained")
+                bs.series(ax, y + off, v, lo, hi, color=color, hollow=hollow, horizontal=True)
+                print(f"{name:13s} {arm_name:8s} {part_name:9s} {v:6.2f}% [{lo:.2f}, {hi:.2f}]  ({n} of {n_all} responses)")  # fmt: skip
+    ax.set_xlim(-5, 105)
+    ax.set_xticks(range(0, 101, 20))
+    ax.set_xlabel("Letters in single-character tokens (%)")
+    bs.grid(ax, "x")
+    handles = [bs.handle(color, label=name) for _, name, color in ARMS]
+    handles += [bs.handle(bs.INK, label=name, hollow=hollow) for _, name, _, hollow in PARTS]
+    bs.legend(ax, handles, loc="center")
+    bs.title(fig, "Single-character tokens in reasoning and answer")
     print("wrote", bs.save(fig, "figA1_cot_transfer"))
 
 
