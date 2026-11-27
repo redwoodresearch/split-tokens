@@ -62,6 +62,14 @@ def tint(color, level=0.5):
     return mcolors.to_hex((r + (1 - r) * level, g + (1 - g) * level, b + (1 - b) * level))
 
 
+def sequence(n, lo=0.08, hi=0.86, cmap="viridis"):
+    """n colours for an ORDERED series (a sweep over one quantity), dark to light, from viridis
+    without its near-white end. Use with ONE marker shape for all lines."""
+    from matplotlib import colormaps
+
+    return [colormaps[cmap](lo + (hi - lo) * i / max(n - 1, 1)) for i in range(n)]
+
+
 def apply():
     mpl.rcParams.update(
         {
