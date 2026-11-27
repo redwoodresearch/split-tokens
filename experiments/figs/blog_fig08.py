@@ -2,9 +2,9 @@
 
 One panel: "is this string cut the way the tokenizer would cut it?", single-sequence accuracy
 on held-out strings by kind of wrong cut. Grey = untrained model, vermilion = the same model
-after a LoRA trained on synthetic wrong cuts only (`q36_canon_main@800`, `q38_canon_main@400`),
-filled = Qwen3.6-35B-A3B, open = Qwen3.8-27B, black diamond = a logistic regression given the
-tokenizer's merge table (no model; Qwen3.6's strings). Model values are recomputed from the
+after a LoRA trained on synthetic wrong cuts only (`q36_canon_main@800`), black = a logistic
+regression given the tokenizer's merge table (no model). One model (Qwen3.6-35B-A3B), one
+marker shape, colour = who judges. Model values are recomputed from the
 per-string records by the old Q6 loader (w_q58_lib.e6_span) and asserted against
 results/e6_canonicality/SUMMARY.md; the regression is read from baseline.json.
 
@@ -15,15 +15,15 @@ import blog_b_common as B
 from blog_b_common import L, bs
 
 NAME = "fig08_canonicality"
-RUNS = {"36": ("base_q36", "q36_canon_main@800"), "38": ("base_q38", "q38_canon_main@400")}
+BASE, TAUGHT = "base_q36", "q36_canon_main@800"
 REG = "synthetic (60k strings) | rank | "
-KINDS = [  # (row label, kind in the records, baseline.json column for Qwen3.6, for Qwen3.8)
-    ("Random split", "random", "syn/random", "syn/random"),
-    ("Boundary shift", "shift", "syn/shift", "syn/shift"),
-    ("Model-likely cut", "mlikely", "mlikely/q36", "mlikely/q38"),
-    ("Natural quirk", "natural", "natural/q36", "natural/q38"),
+KINDS = [  # (row label, kind in the records, baseline.json column)
+    ("Random split", "random", "syn/random"),
+    ("Boundary shift", "shift", "syn/shift"),
+    ("Model-likely cut", "mlikely", "mlikely/q36"),
+    ("Natural quirk", "natural", "natural/q36"),
 ]
-OFF = 0.24  # the two models sit this far above / below the row centre
+OFF = 0.2  # the regression sits this far below the row centre, the model above
 
 
 def regression(col: str) -> L.Est:
@@ -33,42 +33,31 @@ def regression(col: str) -> L.Est:
 
 def main():
     bs.apply()
-    data = []
-    for label, kind, c36, c38 in KINDS:
-        m = {
-            k: (L.e6_span(base, kind), L.e6_span(taught, kind))
-            for k, (base, taught) in RUNS.items()
-        }
-        data.append((label, m, regression(c36), regression(c38)))
-    fig, ax = bs.figure(bs.W2, 2.55)
+    data = [
+        (label, L.e6_span(BASE, kind), L.e6_span(TAUGHT, kind), regression(col))
+        for label, kind, col in KINDS
+    ]
+    fig, ax = bs.figure(bs.W2, 2.3)
     ys = B.rows(ax, [d[0] for d in data], top=0.7, bottom=0.7)
-    for y, (_, m, reg, _) in zip(ys, data, strict=True):
-        for k, dy, hollow in (("36", -OFF, False), ("38", OFF, True)):
-            B.est(ax, y + dy, m[k][0], bs.UNTRAINED, hollow=hollow)
-            B.est(ax, y + dy, m[k][1], bs.DETECTOR, hollow=hollow)
-        B.est(ax, y, reg, bs.TOKENIZER, marker="D", ms=3.4)
+    for y, (_, base, taught, reg) in zip(ys, data, strict=True):
+        B.est(ax, y - OFF, base, bs.UNTRAINED, marker="o")
+        B.est(ax, y - OFF, taught, bs.DETECTOR, marker="o")
+        B.est(ax, y + OFF, reg, bs.TOKENIZER, marker="o")
     bs.break_axis(ax, "x", start=50, stop=100, step=10)
-    ax.set_xlim(right=104.5)  # keep the tokenizer line clear of the frame
     chance = bs.chance(ax, 50, axis="x")
-    tok = bs.ceiling(ax, 100, axis="x")
     ax.set_xlabel("Accuracy (%)")
     bs.grid(ax)
     handles = [
         bs.handle(bs.UNTRAINED, "o", "Untrained"),
-        bs.handle(bs.DETECTOR, "s", "Taught on synthetic cuts"),
-        bs.handle(bs.TOKENIZER, "D", "Regression, no model", ms=3.4),
-        *B.models(),
+        bs.handle(bs.DETECTOR, "o", "Taught on synthetic cuts"),
+        bs.handle(bs.TOKENIZER, "o", "Regression, no model"),
         chance,
-        tok,
     ]
     bs.legend(fig, handles, loc="outside right center", ncol=1)
     bs.title(ax, "Recognising the tokenizer’s segmentation")
     print(bs.save(fig, NAME))
-    for label, m, r36, r38 in data:
-        for k in RUNS:
-            b, t = m[k]
-            print(f"  {label:17s} Qwen3.{'6' if k == '36' else '8'}: {b.v:5.1f} {b.ci()} -> {t.v:5.1f} {t.ci()}  n={b.n}")  # fmt: skip
-        print(f"  {label:17s} regression: {r36.v:5.1f} {r36.ci()} (Qwen3.6 strings), {r38.v:5.1f} {r38.ci()} (Qwen3.8)")  # fmt: skip
+    for label, b, t, r in data:
+        print(f"  {label:17s} {b.v:5.1f} {b.ci()} -> {t.v:5.1f} {t.ci()}  n={b.n}; regression {r.v:5.1f} {r.ci()}")  # fmt: skip
 
 
 if __name__ == "__main__":

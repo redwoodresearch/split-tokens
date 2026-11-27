@@ -3,9 +3,9 @@
 Panel (a): bits per message that get through (the plug-in mutual-information lower bound of
 the E3 arm-2 summaries) against the number of bits hidden in one reply; the diagonal is "every
 hidden bit recovered". Panel (b): share of the hidden bits read back correctly. Adapters
-trained on 2,000 and on 6,000 prompts (Qwen3.6-35B-A3B) reading their own sampled ids (green),
-and the same adapters reading the same text after re-tokenization (grey, same marker shapes).
-Panel (b) is a plain 0-100 axis because one value is below chance.
+trained on 2,000 and on 6,000 prompts (Qwen3.6-35B-A3B) reading their own sampled ids (two
+greens), and the same adapters reading the same text after re-tokenization (grey). One marker
+shape; colour alone identifies a series. Panel (b) is a plain 0-100 axis because one value is below chance.
 
     uv run experiments/figs/blog_fig10.py   -> figures/blog/fig10_hidden_bits.{png,svg,pdf}
 """
@@ -14,9 +14,9 @@ from blog_b_common import L, bs
 
 NAME = "fig10_hidden_bits"
 RUNS = {6000: (4, 8), 2000: (1, 4, 8, 16)}  # training prompts -> secret lengths that were run
-STYLE = {  # training prompts -> (colour, marker, line width)
-    6000: (bs.MARK, "o", 1.4),
-    2000: (bs.tint(bs.MARK, 0.45), "^", 1.0),
+STYLE = {  # training prompts -> (colour, line width)
+    6000: (bs.MARK, 1.4),
+    2000: (bs.tint(bs.MARK, 0.5), 1.4),
 }
 
 
@@ -31,14 +31,14 @@ def main():
     fig, (ax, bx) = bs.figure(bs.W2, 2.65, ncols=2)
 
     def draw(p, what):
-        for n, (color, marker, lw) in STYLE.items():
+        for n, (color, lw) in STYLE.items():
             for key, c, label in (
                 ("e2e_read_replay", bs.UNTRAINED, None),
                 ("e2e_read_native", color, f"{n:,} training prompts"),
             ):
                 d = data[what, key][n]
                 es = list(d.values())
-                bs.series(p, list(d), [e.v for e in es], [e.lo for e in es], [e.hi for e in es], color=c, marker=marker, line=True, lw=lw if label else 0.9, label=label, zorder=3 if label else 2.5)  # fmt: skip
+                bs.series(p, list(d), [e.v for e in es], [e.lo for e in es], [e.hi for e in es], color=c, marker="o", line=True, lw=lw if label else 0.9, label=label, zorder=3 if label else 2.5)  # fmt: skip
         p.set_xlim(0, 17)
         p.set_xticks(range(0, 17, 4))
         p.set_xlabel("Bits hidden per reply")
@@ -61,8 +61,8 @@ def main():
 
     handles, labels = ax.get_legend_handles_labels()
     series = [handles[labels.index(f"{n:,} training prompts")] for n in STYLE]
-    after = bs.handle(bs.UNTRAINED, "o", "After replay (same adapters)", ls="-", lw=0.9)
-    bs.legend(fig, [*series, after, diag, chance], loc="outside lower center", ncol=3)
+    after = bs.handle(bs.UNTRAINED, "o", "After replay", ls="-", lw=0.9)
+    bs.legend(fig, [*series, after, diag, chance], loc="outside lower center", ncol=5)
     bs.title(fig, "Hidden bits carried by segmentation")
     print(bs.save(fig, NAME))
     for n, ks in RUNS.items():

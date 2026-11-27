@@ -1,13 +1,12 @@
 """Blog fig12: effect of canonical re-tokenization, and what forcing it during generation costs.
 
-Panel (a): three readers with the live token ids kept (coloured; filled = Qwen3.6-35B-A3B,
-open = Qwen3.8-27B where the same reader exists) and after canonical re-tokenization of the
-context (grey crosses): the best detector of natural quirks (E6), the mark reader (E3, the
-1,000-conversation adapters) and the 8-bit hidden-bit readout (E3). Panel (b): change in
-exact-match accuracy on letter-game samples whose free output was not canonical, when
-canonical tokens are forced during generation; pooled over the four model x thinking cells of
-results/e7_resample/canon/ (the per-cell values, which reproduce stats.json, are the pale
-diamonds).
+One model (Qwen3.6-35B-A3B), one marker shape. Panel (a): three readers with the live token
+ids kept (vermilion = trained detector, green = mark-trained) and after canonical re-tokenization of the context (grey): the best detector
+of natural quirks (E6), the mark reader (E3, the 1,000-conversation adapter) and the 8-bit
+hidden-bit readout (E3). Panel (b): change in exact-match accuracy on letter-game samples
+whose free output was not canonical, when canonical tokens are forced during generation;
+pooled over the model's two cells of results/e7_resample/canon/ (thinking off and on; each
+cell is asserted against stats.json).
 
 Panel (b) decodes the committed token ids with the locally cached Qwen tokenizer (no network,
 no model): correctness is recomputed per sample exactly as experiments/e7_report.py does.
@@ -22,11 +21,10 @@ import numpy as np
 from blog_b_common import L, bs
 
 NAME = "fig12_retokenize"
-CELLS = [(m, t) for m in ("q38", "q36") for t in ("off", "on")]
-SLUG = {"q38": "Qwen3.8-27B", "q36": "Qwen3.6-35B-A3B"}
+CELLS = [("q36", t) for t in ("off", "on")]
+SLUG = {"q36": "Qwen3.6-35B-A3B"}
 MODES = {"mask": "Hard mask", "retok": "Re-tokenize as you go"}
 END, EOS, THINK_END = 248046, 248044, 248069  # token ids, as in e7_report.answer_text
-PALE = bs.tint(bs.TOKENIZER, 0.6)
 
 
 def decoder():
@@ -91,38 +89,25 @@ def forced_canonical():
         v, lo, hi = B.cluster_boot(
             lambda a, b: 100 * float(np.mean(b - a)), (free_ok, mode_ok), pid
         )
-        src = "pooled here from e7_resample/canon/*_{free," + mode + "}.jsonl.gz, 4 cells"
+        src = "pooled here from e7_resample/canon/*_{free," + mode + "}.jsonl.gz, 2 cells"
         est = L.Est(v, lo, hi, len(pid), src, f"cluster bootstrap over {len(set(pid))} prompts")
         out[mode] = (est, cells)
     return out
 
 
 def readers():
-    """(row label, colour, Qwen3.6 with live ids, Qwen3.8 with live ids or None, after)."""
+    """(row label, colour, with live ids, after re-tokenization)."""
     mark = lambda run: B.pct(L.mark_bal("e3", run))
     same = L.Est(50.0, None, None, None, "identical ids give identical outputs", "by construction")
     bits = "arm2_space_k8_n6000"
     conv = lambda run: L.e6_conv(run)["acc"]
     return [
-        (
-            "Natural-quirk detector",
-            bs.DETECTOR,
-            conv("q36_mixc_from_canon800"),
-            conv("q38_mixc_from_canon200"),
-            same,
-        ),
-        (
-            "Mark reader",
-            bs.MARK,
-            mark("arm1w_space_n1000"),
-            mark("arm1w_space_n1000_Qwen3.8-27B"),
-            same,
-        ),
+        ("Natural-quirk detector", bs.DETECTOR, conv("q36_mixc_from_canon800"), same),
+        ("Mark reader", bs.MARK, mark("arm1w_space_n1000"), same),
         (
             "Hidden bits (8)",
             bs.MARK,
             L.hidden_bits(bits, "e2e_read_native"),
-            None,
             L.hidden_bits(bits, "e2e_read_replay"),
         ),
     ]
@@ -136,11 +121,9 @@ def main():
     fig, (ax, bx) = bs.figure(bs.W2, 2.5, ncols=2, width_ratios=[1.15, 1])
 
     ys = B.rows(ax, [r[0] for r in rd])
-    for y, (_, color, e36, e38, after) in zip(ys, rd, strict=True):
-        B.est(ax, y, after, bs.UNTRAINED, marker="x", ms=4.0)
-        B.est(ax, y - B.DODGE, e36, color)
-        if e38 is not None:
-            B.est(ax, y + B.DODGE, e38, color, hollow=True)
+    for y, (_, color, live, after) in zip(ys, rd, strict=True):
+        B.est(ax, y, after, bs.UNTRAINED, marker="o")
+        B.est(ax, y, live, color, marker="o")
     bs.break_axis(ax, "x", start=50, stop=100, step=10)
     chance = bs.chance(ax, 50, axis="x")
     ax.set_xlabel("Accuracy (%)")
@@ -149,11 +132,7 @@ def main():
 
     ys = B.rows(bx, list(MODES.values()))
     for y, mode in zip(ys, MODES, strict=True):
-        est, cells = cost[mode]
-        for name, v, _ in cells:  # single cells just below the estimate, filled / open by model
-            mfc = bs.SURFACE if name.startswith("Qwen3.8") else PALE
-            bx.plot(v, y + B.DODGE, ls="none", marker="D", ms=3.0, mfc=mfc, mec=PALE, zorder=2)
-        B.est(bx, y - B.DODGE / 2, est, bs.TOKENIZER, marker="D", ms=3.6)
+        B.est(bx, y, cost[mode][0], bs.TOKENIZER, marker="o")
     bx.axvline(0, color=bs.INK, lw=0.6, zorder=1.5)
     bx.set_xlim(-32, 8)
     bx.set_xticks(range(-30, 1, 10))
@@ -162,18 +141,16 @@ def main():
     bs.panel(bx, "b", "Task accuracy")
 
     handles = [
-        *B.models(),
-        bs.handle(bs.UNTRAINED, "x", "After re-tokenization", ms=4.0),
+        bs.handle(bs.DETECTOR, "o", "Trained detector"),
+        bs.handle(bs.MARK, "o", "Mark-trained"),
+        bs.handle(bs.UNTRAINED, "o", "After re-tokenization"),
         chance,
-        bs.handle(bs.TOKENIZER, "D", "Pooled over four cells", ms=3.6),
-        bs.handle(PALE, "D", "Single cell", ms=3.0),
     ]
-    bs.legend(fig, handles, loc="outside lower center", ncol=3)
+    bs.legend(fig, handles, loc="outside lower center", ncol=4)
     bs.title(fig, "Effect of canonical re-tokenization")
     print(bs.save(fig, NAME))
-    for label, _, e36, e38, after in rd:
-        s38 = "-" if e38 is None else f"{e38.v:5.1f} {e38.ci()} n={e38.n}"
-        print(f"  a {label:24s} Qwen3.6 {e36.v:5.1f} {e36.ci()} n={e36.n}; Qwen3.8 {s38}; after {after.v:5.1f} {after.ci()}")  # fmt: skip
+    for label, _, live, after in rd:
+        print(f"  a {label:24s} {live.v:5.1f} {live.ci()} n={live.n}; after {after.v:5.1f} {after.ci()}")  # fmt: skip
     rerun = B.mark_selfhosted_pooled()  # quoted in the caption, not drawn
     print(f"  a mark reader, self-hosted re-runs pooled: {rerun.v:.1f} {rerun.ci()}  n={rerun.n}")
     for mode, (est, cells) in cost.items():
