@@ -84,8 +84,8 @@ def main() -> None:
     bs.chance(ax, 50, axis="x")
     bs.ceiling(ax, 100, axis="x")
     ax.set_xlabel("Accuracy (%)")
-    bs.break_axis(ax, "x", start=50, stop=100, step=10)
-    ax.set_xlim(right=104.5)  # keeps the tokenizer-check line clear of the frame
+    # pad: keeps the tokenizer-check line at 100 clear of the frame
+    bs.break_axis(ax, "x", start=50, stop=100, step=10, pad=0.09)
     bs.grid(ax, "x")
     handles = [
         bs.handle(bs.INK, "o", SHORT[Q36]),
