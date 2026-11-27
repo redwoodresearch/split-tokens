@@ -1,10 +1,10 @@
-"""Blog figure 3: where natural quirks occur.
+"""Blog figure 3: natural quirk rate by task.
 
 One panel. Share of sampled responses with at least one quirk (sampled ids != the tokenizer's own
 segmentation of the same text), temperature 1.0, by kind of task: in the final answer with thinking
-off (grey), and in the reasoning trace with thinking on (ink). Each large marker pools ALL responses
-of the six models (so the two small Qwens, sampled 2.5 times as often, weigh more) with a 95% Wilson
-interval; the small dots, in a tint of the same shade, are the six models one by one.
+off (grey circles), and in the reasoning trace with thinking on (blue squares). Each marker pools
+ALL responses of the six models (so the two small Qwens, sampled 2.5 times as often, weigh more)
+with a 95% Wilson interval; the small pale points are the six models one by one.
 
 Recomputed from `results/e0_natural_rate/responses.csv.gz` with the loader and the exclusions of
 the old figure (`w_q1.py`); the pooled counts are asserted against the per-model rows of
@@ -20,23 +20,27 @@ import re
 
 import w_q1
 from blog_a_common import ROOT, bs, done, rows
+from matplotlib.ticker import MultipleLocator
 
 from splittok.core import wilson_ci
 
 ROWS = {  # row label -> kinds of the old figure that it pools
-    "invent a letter string": ["Invent a letter string"],
-    "long prose": ["Long English prose"],
-    "CJK or mixed script": ["CJK / mixed script"],
-    "code": ["Code"],
-    "ordinary Q&A, copying": ["Ordinary Q&A", "Copy a given string"],
+    "Invented strings": ["Invent a letter string"],
+    "Long prose": ["Long English prose"],
+    "CJK / mixed script": ["CJK / mixed script"],
+    "Code": ["Code"],
+    "Q&A, copying": ["Ordinary Q&A", "Copy a given string"],
 }
 SERIES = {  # key -> (panel name in the old sources table, thinking, column, needs an answer)
     "answer": ("a  Final answers, thinking off", False, "div_answer", True),
     "reasoning": ("b  Reasoning traces, thinking on", True, "div_think", False),
 }
 DODGE = {"answer": -0.17, "reasoning": 0.17}  # the two estimates of a row, above and below its line
-SHADE = {"answer": bs.UNTRAINED, "reasoning": bs.INK}  # two filled shades, never hollow here
-DOTS = {"answer": bs.tint(bs.UNTRAINED, 0.4), "reasoning": bs.tint(bs.INK, 0.58)}  # single models
+# thinking off is the plain untrained model (grey); thinking on is a second condition (EXTRA blue)
+LOOK = {
+    "answer": ("Final answers", bs.UNTRAINED, "o"),
+    "reasoning": ("Reasoning traces", bs.EXTRA[2], "s"),
+}
 
 
 def old_counts() -> dict[tuple[str, str], tuple[int, int]]:
@@ -73,26 +77,22 @@ def load() -> dict:
 def main() -> None:
     stats = load()
     bs.apply()
-    fig, ax = bs.figure(height=3.15)
-    rows(ax, list(ROWS), pad=0.55)
-    for y, label in enumerate(ROWS):
-        for key, dy in DODGE.items():
-            s = stats[label, key]
-            ax.plot(s["models"], [y + dy] * 6, "o", ms=4.0, color=DOTS[key], mec="none", zorder=2, clip_on=False)  # fmt: skip
-            bs.point(ax, y + dy, s["v"], s["lo"], s["hi"], color=SHADE[key], horizontal=True, clip_on=False)  # fmt: skip
-    ax.set_xlim(-1.2, 41.5)
-    ax.set_xticks(range(0, 41, 10))
-    ax.set_xlabel("responses with a quirk (%)")
-    # the two series are named once, at the pooled markers of the first row, with their values
-    top, last = next(iter(ROWS)), len(ROWS) - 1
-    a, r = stats[top, "answer"], stats[top, "reasoning"]
-    bs.value(ax, a["v"], DODGE["answer"], f"{a['v']:.1f}", dy=7)
-    bs.label(ax, a["v"], DODGE["answer"], "final answers", dx=13, dy=7, va="bottom")
-    bs.value(ax, r["v"], DODGE["reasoning"], f"{r['v']:.1f}", dy=-8, va="top")
-    bs.label(ax, r["v"], DODGE["reasoning"], "reasoning traces", dx=15, dy=-8, va="top")
-    z = stats[list(ROWS)[last], "answer"]
-    bs.value(ax, z["v"], last + DODGE["answer"], f"{z['v']:.2f}", dx=9, dy=0, ha="left", va="center")  # fmt: skip
-    bs.title(fig, "Quirks come with made-up strings and long outputs, mostly in reasoning")
+    fig, ax = bs.figure(bs.W1, 2.5)
+    rows(ax, list(ROWS), pad=0.6)
+    ys, handles = range(len(ROWS)), []
+    for key, (name, color, marker) in LOOK.items():
+        d = [stats[label, key] for label in ROWS]
+        yy = [y + DODGE[key] for y in ys]
+        for y, s in zip(yy, d, strict=True):
+            bs.faint(ax, [y] * len(s["models"]), s["models"], color=color, marker=marker, horizontal=True)  # fmt: skip
+        handles.append(bs.series(ax, yy, [s["v"] for s in d], [s["lo"] for s in d], [s["hi"] for s in d], color=color, marker=marker, horizontal=True, label=name))  # fmt: skip
+    handles.append(bs.handle(bs.tint(bs.UNTRAINED, 0.55), "o", "Single models", ms=2.6))
+    ax.set_xlim(-1.5, 41.5)
+    ax.xaxis.set_major_locator(MultipleLocator(10))
+    ax.set_xlabel("Responses with a quirk (%)")
+    bs.grid(ax, "x")
+    bs.legend(ax, handles, loc="lower right")
+    bs.title(ax, "Natural quirk rate by task")
     done(fig, "fig03_natural_rate")
     for (label, key), s in stats.items():
         per = ", ".join(f"{v:.1f}" for v in s["models"])

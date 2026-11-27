@@ -1,9 +1,9 @@
-"""Blog figure 1 (schematic): the same reply text as two token sequences.
+"""Blog figure 1 (schematic): live and replayed tokenizations of one reply.
 
 Drawn, not plotted. Two real replies of Qwen3.6-35B-A3B, each shown twice: the token ids the model
 sampled ("live") and the tokenizer's own segmentation of the same text ("replay").
-a  a natural quirk: one divergent final answer from the E0 census (thinking off, temperature 1.0);
-b  a trained mark: one reply of the mark-trained LoRA from the E3 end-to-end records.
+(a) a natural quirk: one divergent final answer from the E0 census (thinking off, temperature 1.0);
+(b) a trained mark: one reply of the mark-trained LoRA from the E3 end-to-end records.
 Tokens are cut with the project's tokenizer helpers (`splittok.core`, tokenizer from the local
 Hugging Face cache); both rows of a pair are asserted to decode to the identical string, and the
 highlighted tokens are the ones `core.diff_spans` reports. The end-of-turn token, identical in both
@@ -20,7 +20,7 @@ import re
 
 from blog_a_common import RES, bs, done, inch_canvas
 from matplotlib import font_manager as fm
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import Rectangle
 
 from splittok import core
 
@@ -34,9 +34,9 @@ QUIRK = {  # a short final answer whose live ids differ from their re-tokenizati
 MARK = {"file": "e3_canary/arm1w_space_n1000_e2e.jsonl.gz", "i": 253, "turn": 3}
 
 MONO = ["Menlo", "DejaVu Sans Mono", "monospace"]
-PT = 11.0  # token text
-BOX_H, PAD, GAP = 0.27, 0.042, 0.036  # token box: height, padding left and right of its text, gap
-PLAIN = "#f1f2f4"  # fill of a token that is the same in both rows
+PT = 9.0  # token text
+BOX_H, PAD, GAP = 0.215, 0.034, 0.03  # token box: height, padding left and right of its text, gap
+PLAIN, EDGE = "#f3f3f3", "#bdbdbd"  # a token that is the same in both rows: fill and hairline
 
 
 def advance() -> float:
@@ -115,12 +115,12 @@ def layout(p: dict, adv: float) -> dict[str, list[tuple[float, float]]]:
 
 def space(ax, x, base, color):
     """A visible space: a small open box sitting on the baseline of its character cell."""
-    w, h = 0.05, 0.034
+    w, h = 0.042, 0.028
     ax.plot(
         [x - w / 2, x - w / 2, x + w / 2, x + w / 2],
         [base - h, base, base, base - h],
         color=color,
-        lw=0.9,
+        lw=0.7,
         solid_capstyle="butt",
         solid_joinstyle="miter",
         zorder=3,
@@ -133,22 +133,21 @@ def token_row(ax, x0, y, pieces, places, diff, accent, adv):
     for i, (piece, (left, width)) in enumerate(zip(pieces, places, strict=True)):
         hot = i in diff
         ax.add_patch(
-            FancyBboxPatch(
+            Rectangle(
                 (x0 + left, y - BOX_H / 2),
                 width,
                 BOX_H,
-                boxstyle="round,pad=0,rounding_size=0.035",
                 fc=bs.tint(accent, 0.86) if hot else PLAIN,
-                ec=accent if hot else "none",
-                lw=1.2 if hot else 0,
-                zorder=2,
+                ec=accent if hot else EDGE,
+                lw=1.0 if hot else 0.4,
+                zorder=2.5 if hot else 2,
             )
         )
         start = x0 + left + (width - len(piece) * adv) / 2
         for m in re.finditer(r" |[^ ]+", piece):  # a space, or a run of other characters
             x = start + m.start() * adv
             if m.group() == " ":
-                space(ax, x + adv / 2, base, bs.MUTED)
+                space(ax, x + adv / 2, base, bs.UNTRAINED)
             else:
                 ax.text(x, base, m.group(), family=MONO, fontsize=PT, ha="left", va="baseline", zorder=3)  # fmt: skip
 
@@ -157,27 +156,34 @@ def main() -> None:
     quirk, mark = load()
     bs.apply()
     adv = advance()
-    X_NAME, X_GLOSS, X_TOK = 0.09, 0.62, 2.3  # left edges: row name, its gloss, the tokens
-    TOP, HEAD, ROW, GAP_Y = 0.56, 0.3, 0.37, 0.26  # first block; heading; row pitch; block gap
     blocks = [
         ("a", "Natural quirk", quirk, bs.UNTRAINED),
         ("b", "Trained mark", mark, bs.MARK),
     ]
-    gloss = {"live": "what the model sampled", "replay": "the same text, re-tokenized"}
+    gloss = {"Live": "what the model sampled", "Replay": "the same text, re-tokenized"}
+    places = [layout(p, adv) for *_, p, _ in blocks]
+    row_w = max(left + width for pl in places for left, width in pl["live"] + pl["replay"])
+    NAME, GLOSS, TOK = (
+        0.0,
+        0.5,
+        1.95,
+    )  # left edges, from the left end of the block: name, gloss, tokens
+    x0 = (bs.W2 - (TOK + row_w)) / 2  # the block is centred on the canvas
+    TOP, HEAD, ROW, GAP_Y = 0.4, 0.26, 0.3, 0.17  # first heading; heading to row; row pitch; gap
     height = TOP + len(blocks) * (HEAD + 2 * ROW) + (len(blocks) - 1) * GAP_Y - 0.1
-    fig, ax = inch_canvas(height)
+    fig, ax = inch_canvas(bs.W2, height)
     y = TOP
-    for letter, name, p, accent in blocks:
-        places = layout(p, adv)
-        ax.text(X_NAME, y, f"{letter}  {name}", fontweight="bold", fontsize=bs.BASE, va="center")
-        for k, key in enumerate(("live", "replay")):
+    for (letter, name, p, accent), pl in zip(blocks, places, strict=True):
+        # panel heading in the form and size of bs.panel, centred
+        ax.text(bs.W2 / 2, y, f"({letter}) {name}", fontsize=bs.BASE + 1, ha="center", va="center")
+        for k, (row, key) in enumerate((("Live", "live"), ("Replay", "replay"))):
             yr = y + HEAD + k * ROW
-            ax.text(X_NAME, yr, key, fontsize=bs.BASE, va="center")
+            ax.text(x0 + NAME, yr, row, fontsize=bs.BASE + 1, va="center")
             if letter == "a":  # the two words are defined once
-                ax.text(X_GLOSS, yr, gloss[key], fontsize=bs.BASE - 1, color=bs.MUTED, va="center")
-            token_row(ax, X_TOK, yr, p[key], places[key], p[key + "_diff"], accent, adv)
+                ax.text(x0 + GLOSS, yr, gloss[row], fontsize=bs.BASE, style="italic", va="center")
+            token_row(ax, x0 + TOK, yr, p[key], pl[key], p[key + "_diff"], accent, adv)
         y += HEAD + 2 * ROW + GAP_Y
-    bs.title(fig, "The same text can sit in context as two token sequences")
+    bs.title(fig, "Live and replayed tokenizations of one reply")
     done(fig, "fig01_schematic")
     for name, p in (("quirk", quirk), ("mark", mark)):
         print(name, repr(p["text"]))
