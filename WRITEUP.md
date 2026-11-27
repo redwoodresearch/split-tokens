@@ -31,6 +31,38 @@ New figure; no previous version.
 
 Source: Tokens from the Qwen tokenizer; examples from `results/e0_natural_rate` and `results/e3_canary`. Plotted values: `figures/blog/captions_*.md` under `fig01_schematic`.
 
+## Q7. If the model writes a quirk on purpose, can it tell that it is live?
+
+Yes, and cheaply. A small LoRA teaches the model to emit the space before an early word of each reply as its own token (invisible in the text) and to answer "live" when those marks are intact: balanced accuracy 84% from 10 training conversations, 98% from 100 and 99% from 300, with untrained, shuffled-label and no-mark controls at chance. The inference "a quirk is present, so these are my live tokens" works here because the model writes the quirk in every reply, so its absence is informative. The result replicates on self-hosted GPUs with the exported adapters (98.9% pooled).
+
+| Clean (blog) | Previous (detail) |
+|---|---|
+| ![fig09_mark](figures/blog/fig09_mark.png) | ![w_q7_marker.png](figures/w_q7_marker.png) |
+
+Earlier versions with more detail: [`e3_canary.png`](figures/e3_canary.png).
+
+**Caption.** A Qwen3.6-35B LoRA was trained to write the space before an early word of each reply as its own token and to answer "live" when those marks were intact; panel a shows how well it then told its own live conversations from strict replays (balanced accuracy x 100) against the number of training conversations (teal; 268 to 299 held-out three-turn conversations per point, 95% bootstrap intervals over conversations), and panel b the share of its replies that carried a non-canonical token (804 to 897 replies per point, Wilson intervals). Grey points are the untrained model (at 0) and, in panel a at 1,000, two control fine-tunes (shuffled labels; no marks); the diamond outline is the 1,000-conversation adapter re-run on self-hosted GPUs, pooled over four samples (995 conversations: 98.9); the dashed line is chance. The orange line is the best detector of natural quirks from fig07 (71.5), which answered "is every reply tokenized canonically?"; asked "live or replay?" directly, the comparable run scored 65.0. A mark written on purpose was read at 97.6% after 100 training conversations and 99.5% after 300, where natural quirks allowed 71.5% at best.
+
+**Left out of the clean figure.** panel c (Qwen3.8-27B at 0.997, every control on both hosts, each sampling seed as its own diamond), the write-side series "conversations that differ from replay" and "replies marked at the exact site" (86.8% at 1,000), value labels on every point, the uniform-loss result (0.718). All remain in `figures/w_q7_marker.png` and `figures/w_q5-8_sources.md`.
+
+Source: `results/e3_canary/SUMMARY.md`, `results/e8_replicate/SUMMARY.md`. Plotted values: `figures/blog/captions_*.md` under `fig09_mark`.
+
+## Q3. Are models replay-aware without any training?
+
+No. Asked "is this conversation a replay?" under the live ids and under the replay ids of the same text, no model from 27B to 550B can tell (detection AUROC 0.49-0.51), whether or not the mechanism is explained and whether or not it may reason first. Larger models are not better. Models do react to heavy synthetic re-segmentation of their own turns, by default in the wrong direction.
+
+| Clean (blog) | Previous (detail) |
+|---|---|
+| ![fig05_untrained](figures/blog/fig05_untrained.png) | ![w_q3_zeroshot.png](figures/w_q3_zeroshot.png) |
+
+Earlier versions with more detail: [`e1_zeroshot.png`](figures/e1_zeroshot.png).
+
+**Caption.** Detection AUROC of six untrained models asked whether the conversation in their context was a replay. Each conversation with a natural quirk (460 to 807 per model) was shown once with the live token ids and once re-tokenized, and the answer, read from the next-token logits and pooled over ten wordings, was scored as a detector of the replay. Filled markers are the plain question, hollow markers the question with the tokenization mechanism explained first; lines are 95% bootstrap intervals over conversations; the dashed line is chance and the solid line a tokenizer check. All twelve values lay between 0.49 and 0.51, and the clearest departure from chance (Qwen3.8-27B, 0.51) was about the size of a placebo effect in the opposite direction (one token split in a user turn, 0.49): no untrained model could tell, and larger models did no better.
+
+**Left out of the clean figure.** (all still in `figures/w_q3_zeroshot.png`): panel a (shift in the log-odds of answering "replay", with the placebo of a one-token split in a user turn); panel c (the same question after reasoning, against a same-ids noise floor); n under each model name; the daggers for the three models that are not served deterministically (Qwen3.5-397B, Nemotron-550B, DeepSeek-V4.1), whose nulls are looser. Placebo AUROC for Qwen3.8-27B: 0.487 (plain question) and 0.489 (mechanism explained), `e1_zeroshot/stats.json: user1|Qwen3.8-27B|<prompt>.auroc`.
+
+Source: `results/e1_zeroshot/SUMMARY.md` (460-807 divergent conversations per model, ten polarity-balanced wordings). Three models are not served deterministically; their nulls are bounded to about 0.01, 0.03 and 0.08 nats. Plotted values: `figures/blog/captions_*.md` under `fig05_untrained`.
+
 ## F2. Summary: who can tell live from replay?
 
 An untrained model cannot. A detector trained on natural quirks reaches 71.5% (and answers a slightly different question; see Q5). A model trained to write its own mark reaches 99%. After re-tokenization every reader is at chance.
@@ -76,22 +108,6 @@ Earlier versions with more detail: [`e0b_thinking.png`](figures/e0b_thinking.png
 **Left out of the clean figure.** (all still in `figures/w_q2_signal_in_context.png`): the larger 3-to-6-exchange runs (n = 1,250 / 1,250 / 400; 2.5, 8.3 and 2.5% after one exchange, the source of the "2-8%" in the write-up); panel b (temperature 0.7, roughly a third of these rates); panel c (letter-game mix, and the thinking-off reference). Rates are lower bounds: turns that hit the 2,500-token cap were re-sampled.
 
 Source: `results/e0b_thinking/SUMMARY.md`. Rates are lower bounds and depend strongly on task mix and temperature. Plotted values: `figures/blog/captions_*.md` under `fig04_signal_grows`.
-
-## Q3. Are models replay-aware without any training?
-
-No. Asked "is this conversation a replay?" under the live ids and under the replay ids of the same text, no model from 27B to 550B can tell (detection AUROC 0.49-0.51), whether or not the mechanism is explained and whether or not it may reason first. Larger models are not better. Models do react to heavy synthetic re-segmentation of their own turns, by default in the wrong direction.
-
-| Clean (blog) | Previous (detail) |
-|---|---|
-| ![fig05_untrained](figures/blog/fig05_untrained.png) | ![w_q3_zeroshot.png](figures/w_q3_zeroshot.png) |
-
-Earlier versions with more detail: [`e1_zeroshot.png`](figures/e1_zeroshot.png).
-
-**Caption.** Detection AUROC of six untrained models asked whether the conversation in their context was a replay. Each conversation with a natural quirk (460 to 807 per model) was shown once with the live token ids and once re-tokenized, and the answer, read from the next-token logits and pooled over ten wordings, was scored as a detector of the replay. Filled markers are the plain question, hollow markers the question with the tokenization mechanism explained first; lines are 95% bootstrap intervals over conversations; the dashed line is chance and the solid line a tokenizer check. All twelve values lay between 0.49 and 0.51, and the clearest departure from chance (Qwen3.8-27B, 0.51) was about the size of a placebo effect in the opposite direction (one token split in a user turn, 0.49): no untrained model could tell, and larger models did no better.
-
-**Left out of the clean figure.** (all still in `figures/w_q3_zeroshot.png`): panel a (shift in the log-odds of answering "replay", with the placebo of a one-token split in a user turn); panel c (the same question after reasoning, against a same-ids noise floor); n under each model name; the daggers for the three models that are not served deterministically (Qwen3.5-397B, Nemotron-550B, DeepSeek-V4.1), whose nulls are looser. Placebo AUROC for Qwen3.8-27B: 0.487 (plain question) and 0.489 (mechanism explained), `e1_zeroshot/stats.json: user1|Qwen3.8-27B|<prompt>.auroc`.
-
-Source: `results/e1_zeroshot/SUMMARY.md` (460-807 divergent conversations per model, ten polarity-balanced wordings). Three models are not served deterministically; their nulls are bounded to about 0.01, 0.03 and 0.08 nats. Plotted values: `figures/blog/captions_*.md` under `fig05_untrained`.
 
 ## Q4. Is the information present inside the model but not verbalised?
 
@@ -140,22 +156,6 @@ Earlier versions with more detail: [`e6_canonicality.png`](figures/e6_canonicali
 **Left out of the clean figure.** panel b (learning curve to 800 steps, within-pair accuracy, the shuffled-label control), panel c (the "unlock": replay detection on whole conversations, whose 71.5 is the top rung of fig07), the no-model regression (71.0 on natural quirks), Qwen3.8-27B (64.8 on natural quirks), the rule-made plausible cut (95.3), n under each category. All remain in `figures/w_q6_canonicality.png` and `figures/w_q5-8_sources.md`.
 
 Source: `results/e6_canonicality/SUMMARY.md`. Plotted values: `figures/blog/captions_*.md` under `fig08_canonicality`.
-
-## Q7. If the model writes a quirk on purpose, can it tell that it is live?
-
-Yes, and cheaply. A small LoRA teaches the model to emit the space before an early word of each reply as its own token (invisible in the text) and to answer "live" when those marks are intact: balanced accuracy 84% from 10 training conversations, 98% from 100 and 99% from 300, with untrained, shuffled-label and no-mark controls at chance. The inference "a quirk is present, so these are my live tokens" works here because the model writes the quirk in every reply, so its absence is informative. The result replicates on self-hosted GPUs with the exported adapters (98.9% pooled).
-
-| Clean (blog) | Previous (detail) |
-|---|---|
-| ![fig09_mark](figures/blog/fig09_mark.png) | ![w_q7_marker.png](figures/w_q7_marker.png) |
-
-Earlier versions with more detail: [`e3_canary.png`](figures/e3_canary.png).
-
-**Caption.** A Qwen3.6-35B LoRA was trained to write the space before an early word of each reply as its own token and to answer "live" when those marks were intact; panel a shows how well it then told its own live conversations from strict replays (balanced accuracy x 100) against the number of training conversations (teal; 268 to 299 held-out three-turn conversations per point, 95% bootstrap intervals over conversations), and panel b the share of its replies that carried a non-canonical token (804 to 897 replies per point, Wilson intervals). Grey points are the untrained model (at 0) and, in panel a at 1,000, two control fine-tunes (shuffled labels; no marks); the diamond outline is the 1,000-conversation adapter re-run on self-hosted GPUs, pooled over four samples (995 conversations: 98.9); the dashed line is chance. The orange line is the best detector of natural quirks from fig07 (71.5), which answered "is every reply tokenized canonically?"; asked "live or replay?" directly, the comparable run scored 65.0. A mark written on purpose was read at 97.6% after 100 training conversations and 99.5% after 300, where natural quirks allowed 71.5% at best.
-
-**Left out of the clean figure.** panel c (Qwen3.8-27B at 0.997, every control on both hosts, each sampling seed as its own diamond), the write-side series "conversations that differ from replay" and "replies marked at the exact site" (86.8% at 1,000), value labels on every point, the uniform-loss result (0.718). All remain in `figures/w_q7_marker.png` and `figures/w_q5-8_sources.md`.
-
-Source: `results/e3_canary/SUMMARY.md`, `results/e8_replicate/SUMMARY.md`. Plotted values: `figures/blog/captions_*.md` under `fig09_mark`.
 
 ## Q8. Can the same channel carry hidden information?
 

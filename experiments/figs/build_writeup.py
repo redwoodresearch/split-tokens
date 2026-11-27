@@ -253,8 +253,14 @@ def main():
         "---",
         "",
     ]
-    for s in MAIN:
-        out += section(caps, *s)
+    # Front-loaded order (owner's request): the explainer, the headline positive result (a model can
+    # be trained to be replay-aware), whether models already are, then everything else. Section
+    # ids are kept as stable handles, so they are no longer in numerical order.
+    order = ["F1", "Q7", "Q3", "F2", "Q1", "Q2", "Q4", "Q5", "Q6", "Q8", "Q9", "Q10", "Q11", "Q12"]
+    by_id = {s[0]: s for s in MAIN}
+    assert sorted(order) == sorted(by_id), "ORDER must list every main section once"
+    for sid in order:
+        out += section(caps, *by_id[sid])
     out += ["---", "", "# Appendix", ""]
     for s in APPENDIX:
         out += section(caps, *s)
