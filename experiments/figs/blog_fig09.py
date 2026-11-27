@@ -6,10 +6,10 @@ Qwen3.6-35B-A3B trained on 10 to 3,000 conversations, three training seeds per s
 48-exchange conversations at temperature 1.0.
 
 Panel (a): live-vs-replay balanced accuracy (x 100) against the number of training conversations,
-one line per conversation length (exchanges before the question). Panel (b): share of the replies
-before the question that carry a non-canonical token, same axes and colours. A point is the mean
-over the three seeds and its bar runs from the lowest to the highest seed. Lines are shifted
-sideways by a few percent so the bars can be told apart.
+one line per conversation length (exchanges before the question). Panel (b): share of all 48
+replies of those conversations that carry a non-canonical token, one dark grey line. A point is
+the mean over the three seeds and its bar runs from the lowest to the highest seed. In (a) the
+lines are shifted sideways by a few percent so the bars can be told apart.
 
     uv run experiments/figs/blog_fig09.py   -> figures/blog/fig09_mark.{png,svg,pdf}
 """
@@ -35,6 +35,7 @@ SIZES = (10, 30, 100, 300, 1000, 3000)
 KS = (3, 6, 12, 24, 48)
 BIN = {3: "1-3", 6: "1-6", 12: "1-12", 24: "1-24", 48: "all"}  # the replies before the question
 WRITE = "any_noncanonical"
+NEUTRAL = "#333333"  # panel (b): one line, not a conversation length
 STEP = 1.065  # neighbouring lines are this factor apart along the log axis
 
 
@@ -63,11 +64,12 @@ def main():
     for j, k in enumerate(KS):
         x = [n * STEP ** (j - (len(KS) - 1) / 2) for n in SIZES]
         r = [read[n, k] for n in SIZES]
-        w = [write[n, k] for n in SIZES]
         kw = {"color": cols[j], "marker": "o", "line": True, "lw": 1.1, "ms": 3.2, "zorder": 3 + j / 10}  # fmt: skip
         bs.series(ax, x, [float(np.mean([p[0] for p in e["per_seed"]])) for e in r], [e["range"][0] for e in r], [e["range"][1] for e in r],
                   label=f"{k} ({tok_label(tokens[k])})", **kw)  # fmt: skip
-        bs.series(bx, x, [e["mean"] for e in w], [e["range"][0] for e in w], [e["range"][1] for e in w], **kw)  # fmt: skip
+    w = [write[n, 48] for n in SIZES]  # all 48 replies of the conversation
+    bs.series(bx, SIZES, [e["mean"] for e in w], [e["range"][0] for e in w], [e["range"][1] for e in w],
+              color=NEUTRAL, marker="o", line=True, lw=1.1, ms=3.2)  # fmt: skip
     bs.chance(ax, 50, label="Untrained model")
     bs.chance(bx, base["write"]["pct"], label=None)
     lowest = min(e["range"][0] for e in read.values())
@@ -111,7 +113,7 @@ def values_md(read, write, site, tokens, base) -> str:
                 f"{f(np.mean(ps))} [{f(min(ps))}, {f(max(ps))}] ({' / '.join(map(f, ps))})"
             )
         out.append(f"| {n:,} | " + " | ".join(cells) + " |")
-    out += ["", "Panel (b), replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); not drawn, after the semicolon: mean share with the mark exactly at its site:\n", head]  # fmt: skip
+    out += ["", "Panel (b) draws the last column only (all 48 replies). Replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); the columns for 3 to 24 exchanges are not drawn; not drawn, after the semicolon: mean share with the mark exactly at its site:\n", head]  # fmt: skip
     for n in SIZES:
         cells = []
         for k in KS:

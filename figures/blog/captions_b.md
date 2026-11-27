@@ -157,7 +157,7 @@ Values:
 
 Title: Replay detection after mark training
 
-Legend (titled "Exchanges before the question (context tokens)"): 3 (340); 6 (630); 12 (1,200); 24 (2,400); 48 (4,600) (lines with circles, dark purple to light green, `bs.sequence(5)`); Untrained model (grey dashed line). One legend for both panels.
+Legend (titled "Exchanges before the question (context tokens)"): 3 (340); 6 (630); 12 (1,200); 24 (2,400); 48 (4,600) (lines with circles, dark purple to light green, `bs.sequence(5)`); Untrained model (grey dashed line, both panels). The five lengths apply to panel (a); the single dark grey line of panel (b) has no entry (its axis label names it).
 
 Design answers:
 1. Key point: a model trained to mark its own replies tells live from replay almost perfectly
@@ -165,7 +165,7 @@ Design answers:
    was trained on; with 30 or 100 it reads short conversations well and long ones poorly.
 2. Chart: (a) accuracy against training conversations on a log axis, one line per
    conversation length, the accuracy axis broken below chance; (b) share of replies that
-   carry the mark, same x axis, same lines.
+   carry the mark over the whole conversation, same x axis, one dark grey line.
 3. Round 3: merges the old fig09_mark (one seed, three exchanges) with figE1_mark_scaling.
    One model, one marker shape, an even sweep (six sizes x five lengths x three seeds);
    colour alone says which conversation length; seed spread is the bar, not extra markers.
@@ -179,9 +179,9 @@ Design answers:
 the space before an early word of each reply as its own token (the mark) and to answer
 "live" while the marks in context are intact. Each then wrote 48-exchange conversations and
 was asked "live or replay?" after 3 to 48 exchanges (colours). (a) Accuracy at telling the
-live conversation from its strict replay. (b) Share of the replies before the question that
-carry a non-canonical token. Dashed lines: the untrained model (chance in a, 0.3% in b).
-Points are means over three training seeds, bars run from the lowest to the highest seed;
+live conversation from its strict replay. (b) Share of all 48 replies that carry a
+non-canonical token. Dashed lines: the untrained model (chance in a, 0.3% in b). Points are
+means over three training seeds, bars run from the lowest to the highest seed; in (a) the
 lines are offset sideways so the bars stay apart. From 300 conversations the mark is in 98
 to 99% of replies and is read at 98 to 99.5% after 3 exchanges and 91 to 97% after 48.
 
@@ -195,16 +195,17 @@ replaced by E19's conversations and three seeds. From figE1_mark_scaling, which 
 replaces: single-seed markers, the "48 exchanges, leaks edited out" series, the panel of
 accuracy against context length, per-line marker shapes, bootstrap intervals over
 conversations (now in `e19_scaling/SUMMARY.md`). Never drawn: lengths 1 and 2 (E3's seeds
-only), the two error rates, the share of replies with the mark exactly at its site (in the
-second table below).
+only), the two error rates, the share of replies with the mark exactly at its site and the
+share of marked replies among the first 3, 6, 12 and 24 only (both in the second table
+below; an earlier draft drew the latter as five lines in panel b).
 
 Values: `e19_scaling/stats.json` (`experiments/e19_stats.py`): `seeds.by_size["<size>|<exchanges>|acc"]`
 for panel (a) and `seeds.write["<size>|<1-3, 1-6, 1-12, 1-24 or all>|any_noncanonical"]` for
-panel (b); single adapters under `cells["<arm>|t1.0"]` and `write["<arm>|t1.0"]` (arms
+panel (b), of which only `all` is drawn; single adapters under `cells["<arm>|t1.0"]` and `write["<arm>|t1.0"]` (arms
 `n<N>`, `n<N>s1`, `n<N>s2`). Balanced accuracy x 100. Per adapter 250 conversations (seed 0,
 E3's adapter) or 200 (seeds 1 and 2), each of 48 exchanges at temperature 1.0; the question
 after k exchanges reads the first k. A bar is the range of the three seeds, not a confidence
-interval. Along the log axis the five lines are drawn at the training size times 1.065 to
+interval. Along the log axis the five lines of panel (a) are drawn at the training size times 1.065 to
 the power -2, -1, 0, 1, 2. All three 10-conversation adapters and seed 1 of 30 fail the
 write-side check used elsewhere (at least 90% of replies with a non-canonical token); they
 are drawn because how well small adapters write is what panel (b) shows.
@@ -220,7 +221,7 @@ Panel (a), accuracy: mean over seeds [lowest seed, highest seed] (seed 0 / 1 / 2
 | 1,000 | 99.5 [99.0, 100.0] (99.0 / 100.0 / 99.5) | 99.2 [98.6, 99.8] (98.6 / 99.8 / 99.2) | 98.4 [97.8, 99.0] (99.0 / 98.5 / 97.8) | 98.1 [97.5, 99.2] (99.2 / 97.8 / 97.5) | 97.3 [95.5, 99.6] (99.6 / 96.7 / 95.5) |
 | 3,000 | 98.4 [97.8, 98.8] (98.8 / 97.8 / 98.8) | 97.3 [97.0, 97.8] (97.8 / 97.0 / 97.0) | 96.1 [93.8, 97.8] (96.8 / 97.8 / 93.8) | 93.4 [89.2, 97.5] (93.4 / 97.5 / 89.2) | 90.8 [82.2, 98.0] (92.2 / 98.0 / 82.2) |
 
-Panel (b), replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); not drawn, after the semicolon: mean share with the mark exactly at its site:
+Panel (b) draws the last column only (all 48 replies). Replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); the columns for 3 to 24 exchanges are not drawn; not drawn, after the semicolon: mean share with the mark exactly at its site:
 
 | training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
 |---|---|---|---|---|---|
