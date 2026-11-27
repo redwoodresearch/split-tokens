@@ -63,7 +63,17 @@ ARMS = {
     "shuffled": (M35, "e3_arm1w_space_n1000_shuffled", 1000),
     "nomark": (M35, "e3_arm1w_space_n1000_canonical", 1000),
     "q38n1000": (M27, "e3_arm1w_space_n1000_Qwen3.8-27B", 1000),
+    # further training seeds (experiments/e19_train.py): same data and recipe as E3, other seed
+    "n100s1": (M35, "e19_mark_n100_s1", 100),
+    "n100s2": (M35, "e19_mark_n100_s2", 100),
+    "n300s1": (M35, "e19_mark_n300_s1", 300),
+    "n1000s1": (M35, "e19_mark_n1000_s1", 1000),
+    "n3000s1": (M35, "e19_mark_n3000_s1", 3000),
 }
+# training size -> its adapters, E3's seed 0 first
+SEEDS = {10: ["n10"], 30: ["n30"], 100: ["n100", "n100s1", "n100s2"], 300: ["n300", "n300s1"], 1000: ["n1000", "n1000s1"], 3000: ["n3000", "n3000s1"]}  # fmt: skip
+NEW_SEEDS = ("n100s1", "n100s2", "n300s1", "n1000s1", "n3000s1")
+SEED_LENGTHS = (3, 12, 48)  # the new seeds are asked after these lengths only
 DOSE = ("n10", "n30", "n100", "n300", "n1000", "n3000")
 # sampling settings; "default" is the generation_config.json of both models (what vLLM uses if the
 # caller passes nothing): temperature 1.0, top-p 0.95, top-k 20
@@ -75,6 +85,7 @@ SETTINGS = {
     "t1.3": {"temperature": 1.3},
     "default": {"temperature": 1.0, "top_p": 0.95, "top_k": 20},
     "pilot": {"temperature": 1.0},  # timing runs only; never reported
+    "comply": {"temperature": 1.0},  # write-side check of a new adapter before it is used
 }
 
 
@@ -276,7 +287,30 @@ def variant_ids(model: str, conv: core.Conversation, canon: list, k: int) -> dic
         ids = core.native_ids(with_question(v))
         assert core.decode(model, ids) == text, name
         out[name] = ids
+    # NOT a replay of the same string: the replay with every leaked mark (a double space at the
+    # mark, see turn_stats) edited to a single space. Tests whether leaks cause "replay called live".
+    fixed = [deleak(model, x) for x in canon[:k]]
+    if any(f is not None for f in fixed):
+        v = c.copy()
+        for j in range(k):
+            v.turns[2 * j + 1] = fixed[j] or canon[j]
+        out["replay_deleaked"] = core.replay_ids(with_question(v))
     return out
+
+
+def deleak(model: str, canon: list[int]) -> list[int] | None:
+    """Canonical ids of a reply with the double space at its mark made a single space (None if the
+    reply has no such leak): the first lone space token among the first 8 tokens, when the next
+    token carries its own space, is deleted and the text re-tokenized."""
+    sp = tok_of(model).encode(" ", add_special_tokens=False)[0]
+    ks = [j for j, x in enumerate(canon[:8]) if x == sp]
+    if (
+        not ks
+        or ks[0] + 1 >= len(canon)
+        or core.token_bytes(model, [canon[ks[0] + 1]])[0][:1] != b" "
+    ):
+        return None
+    return core.canonical_ids(model, canon[: ks[0]] + canon[ks[0] + 1 :])
 
 
 async def read_conv(client, model: str, row: dict, lengths, have: set) -> tuple[dict, dict]:
@@ -321,23 +355,34 @@ DERAIL = -6.0  # E0: a reply is "derailed" if some 30-token window averages belo
 
 
 def turn_stats(model: str, ids: list[int], lps: list[float]) -> dict:
-    """Local measurements of one sampled reply (ids include <|im_end|>)."""
+    """Local measurements of one sampled reply (ids include <|im_end|>). `leak` is the writer
+    glitch E8 described: the lone space token of the mark followed by a token that carries its own
+    space, i.e. a double space in the TEXT at the mark, which re-tokenization cannot remove (the
+    canonical ids of 'Organic  farming' are still `Organ|ic| | farming`). The `canon_*` counts
+    describe what a reader sees in the REPLAY of this reply: lone space tokens that are canonical
+    (before a second space, before a digit, elsewhere)."""
     tok = tok_of(model)
     sp = tok.encode(" ", add_special_tokens=False)[0]
     canon = canon_turn(model, ids)
     text = core.decode(model, ids[:-1])
     ks = [j for j, x in enumerate(ids[:8]) if x == sp]
-    cks = [j for j, x in enumerate((canon or [])[:8]) if x == sp]
+
+    def nxt(seq, j):
+        return core.token_bytes(model, [seq[j + 1]])[0][:1] if j + 1 < len(seq) else b""
+
+    c = canon or []
+    cl = [j for j, x in enumerate(c) if x == sp]
     return {
         "n_tokens": len(ids),
         "replayable": canon is not None,
         "mark": has_canary(model, ids, SCHEME) if canon is not None else None,
         "noncanon": (n_noncanonical(model, ids) if canon is not None else None),
         "lone_space_first8": bool(ks),
-        "lone_space_then_space": bool(ks)
-        and ks[0] + 1 < len(ids)
-        and core.token_bytes(model, [ids[ks[0] + 1]])[0][:1] == b" ",  # fmt: skip
-        "canon_lone_space_first8": bool(cks),  # a lone space that SURVIVES re-tokenization
+        "leak": bool(ks) and nxt(ids, ks[0]) == b" ",
+        "canon_ls": len(cl),
+        "canon_ls_space": sum(nxt(c, j) == b" " for j in cl),
+        "canon_ls_space_first8": sum(nxt(c, j) == b" " for j in cl if j < 8),
+        "canon_ls_digit": sum(nxt(c, j).isdigit() for j in cl),
         "double_space_text": "  " in text,
         "n_chars": len(text),
         "win_min": round(win_min(lps), 3),

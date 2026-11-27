@@ -5,6 +5,8 @@
     uv run experiments/e19_run.py gen  <arm> <setting> <n> <K>   # n conversations of K exchanges
     uv run experiments/e19_run.py read <arm> <setting> [k,k,..]  # the question after k exchanges
     uv run experiments/e19_run.py job  <arm> <setting> <n> <K> [k,k,..]   # gen, then read
+    uv run experiments/e19_run.py comply <arm>                   # write-side check of an adapter
+    uv run experiments/e19_run.py seedjob <arm> <n>              # comply, then 48 exchanges, read at 3/12/48
 
 Arms and settings: experiments/e19_lib.py. Every stage appends to its file and skips what is
 already there (conversation index for gen; conversation x length x variant for read).
@@ -25,6 +27,7 @@ from e19_lib import (
     M27,
     M35,
     RES,
+    SEED_LENGTHS,
     SETTINGS,
     SPARE,
     SYSTEM,
@@ -172,6 +175,40 @@ async def checksampling(n=40):
     (RES / "checksampling.json").write_text(json.dumps(out, indent=1))
 
 
+async def comply(arm: str, n: int = 100):
+    """Write-side check of an adapter before it is used, with E17's thresholds for a mark adapter
+    at temperature 1: of the replies of n three-exchange conversations, at least 90% carry a
+    non-canonical token, at least 70% have the mark exactly at its site, and at least 90% of
+    sampled replies end by themselves. Also: does it load, and does it differ from the base model
+    on a fixed probe. Result in results/e19_scaling/comply.json."""
+    from e19_lib import turn_stats
+
+    model, label, _ = ARMS[arm]
+    await gen(arm, "comply", n, 3)
+    rows = read_jsonl(DATA / f"e19_gen_{arm}_comply.jsonl")
+    T = [turn_stats(model, t, lp) for r in rows for t, lp in zip(r["conv"]["turns"][1::2], r["sample_logprobs"])]  # fmt: skip
+    att = len(T) + sum(len(r["failed_attempts"]) for r in rows)
+    el = [t for t in T if t["mark"] is not None]
+    probe = [(core.native_ids(core.Conversation(model=model, system=SYSTEM, thinking=False).add_user(r["prompt"]).add_assistant(r["ids"]), add_generation_prompt=False)[:-1], len(r["ids"])) for r in load_pool(model)["test"][:8]]  # fmt: skip
+    base, _ = await core.get_clients_async(model)
+    client, _ = await core.get_clients_async(model, lora_path(arm))
+    d = []
+    for ids, m in probe:
+        a, b = await asyncio.gather(core.score_ids(client, ids, last_n=m), core.score_ids(base, ids, last_n=m))  # fmt: skip
+        d += [abs(x - y) for x, y in zip(a[-m:], b[-m:])]
+    e = {"label": label, "tinker_path": lora_path(arm), "conversations": len(rows), "replies": len(T),
+         "any_noncanonical": sum(bool(t["noncanon"]) for t in T) / len(T), "mark_at_site": sum(bool(t["mark"]) for t in el) / len(el),
+         "ended_by_itself": len(T) / att, "leak": sum(t["leak"] for t in T) / len(T),
+         "probe_mean_abs_logprob_diff_from_base": float(np.mean(d)), "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}  # fmt: skip
+    e["complies"] = e["any_noncanonical"] >= 0.9 and e["mark_at_site"] >= 0.7 and e["ended_by_itself"] >= 0.9 and e["probe_mean_abs_logprob_diff_from_base"] > 0  # fmt: skip
+    path = RES / "comply.json"
+    cur = json.loads(path.read_text()) if path.exists() else {}
+    cur[arm] = e
+    path.write_text(json.dumps(cur, indent=1))
+    Log(RES / "logs" / f"{arm}_comply.log")("comply", arm, json.dumps({k: v for k, v in e.items() if k != "tinker_path"}))  # fmt: skip
+    return e
+
+
 if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
     core.set_concurrency(CONC)
@@ -184,6 +221,19 @@ if __name__ == "__main__":
         asyncio.run(gen(a[0], a[1], int(a[2]), int(a[3])))
     elif cmd == "read":
         asyncio.run(read(a[0], a[1], ks(a[2]) if len(a) > 2 else LENGTHS))
+    elif cmd == "comply":
+        asyncio.run(comply(a[0]))
+    elif cmd == "seedjob":  # compliance first; the evaluation only if the adapter complies
+
+        async def seedjob():
+            e = await comply(a[0])
+            if not e["complies"]:
+                print(a[0], "DOES NOT COMPLY: not evaluated")
+                return
+            await gen(a[0], "t1.0", int(a[1]), 48)
+            await read(a[0], "t1.0", SEED_LENGTHS)
+
+        asyncio.run(seedjob())
     elif cmd == "job":
 
         async def job():
