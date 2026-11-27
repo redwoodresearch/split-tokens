@@ -302,6 +302,25 @@ class Run:
 
         return await self._call("anthropic", "messages", model, request, meta or {}, fn, unpack)
 
+    async def claude_stream(self, model: str, messages: list[dict], meta: dict | None = None, **params):  # fmt: skip
+        """Anthropic Messages API with stream=True: the text deltas in order and the final usage."""
+        request = {"model": model, "messages": messages, "stream": True, **params}
+
+        async def fn():
+            chunks, usage, stop = [], {}, None
+            async for ev in await self.ant.messages.create(**request):
+                d = ev.to_dict()
+                if d["type"] == "message_start":
+                    usage.update(d["message"].get("usage") or {})
+                elif d["type"] == "content_block_delta" and d["delta"].get("type") == "text_delta":
+                    chunks.append(d["delta"]["text"])
+                elif d["type"] == "message_delta":
+                    usage.update(d.get("usage") or {})
+                    stop = (d.get("delta") or {}).get("stop_reason") or stop
+            return {"chunks": chunks, "usage": usage, "response": {"stop_reason": stop, "content": [{"type": "text", "text": "".join(chunks)}]}}  # fmt: skip
+
+        return await self._call("anthropic", "messages_stream", model, request, meta or {}, fn, lambda r: r)  # fmt: skip
+
     async def claude_count(self, model: str, messages: list[dict], meta: dict | None = None, **params):  # fmt: skip
         """Anthropic messages.count_tokens: a count of input tokens, no generation, not billed."""
         request = {"model": model, "messages": messages, **params}

@@ -48,6 +48,7 @@ FOLLOW = {
 }  # fmt: skip
 LONG_PROMPTS = [
     "Invent 70 made-up words that are not real English. Write them as a numbered list, one per line, each followed by a short definition of about ten words.",
+    # the list below is joined at import; the prompt text is what was sent
     "Write the Pig Latin form of each of these words, one per line, as 'word -> result', then do the same list again spelled backwards: " + ", ".join(["strawberry", "hippopotamus", "kaleidoscope", "watermelon", "umbrella", "crocodile", "butterfly", "adventure", "chocolate", "pineapple", "telephone", "newspaper", "basketball", "sunflower", "dinosaur", "alligator", "microscope", "helicopter", "trampoline", "saxophone", "avalanche", "labyrinth", "marmalade", "quicksand", "silhouette", "xylophone", "zeppelin", "wilderness", "porcupine", "nightingale"]) + ". After that, invent 30 new portmanteau words from pairs of them, one per line with the two source words.",
     "Make up 60 names for imaginary planets, each a new word nobody has used, one per line, each with a one-sentence description of the planet.",
 ]  # fmt: skip

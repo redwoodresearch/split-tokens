@@ -1,0 +1,10244 @@
+{
+ "token": {
+  "gpt-4o-mini": {
+   "method": "logprobs",
+   "model": "gpt-4o-mini",
+   "n_all": 2496,
+   "n_unusable": 1,
+   "reasoned": {
+    "k": 0,
+    "n": 2016,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.1901931319762896
+   },
+   "by_group": {
+    "letter games": {
+     "k": 95,
+     "n": 960,
+     "pct": 9.895833333333334,
+     "lo": 8.163736939459106,
+     "hi": 11.947617457362943
+    },
+    "long English prose": {
+     "k": 1,
+     "n": 144,
+     "pct": 0.6944444444444444,
+     "lo": 0.12268870304019797,
+     "hi": 3.828567235748343
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 2,
+     "n": 96,
+     "pct": 2.0833333333333335,
+     "lo": 0.5731849710137296,
+     "hi": 7.280855829614466
+    },
+    "copy a string": {
+     "k": 11,
+     "n": 264,
+     "pct": 4.166666666666667,
+     "lo": 2.342249824205875,
+     "hi": 7.305840688992971
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 95,
+     "n": 960,
+     "pct": 9.895833333333334,
+     "lo": 8.163736939459106,
+     "hi": 11.947617457362943
+    },
+    "Long prose": {
+     "k": 1,
+     "n": 144,
+     "pct": 0.6944444444444444,
+     "lo": 0.12268870304019797,
+     "hi": 3.828567235748343
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 2,
+     "n": 96,
+     "pct": 2.0833333333333335,
+     "lo": 0.5731849710137296,
+     "hi": 7.280855829614466
+    },
+    "Q&A, copying": {
+     "k": 11,
+     "n": 600,
+     "pct": 1.8333333333333333,
+     "lo": 1.0267199437239103,
+     "hi": 3.2528129668937087
+    }
+   },
+   "all": {
+    "k": 109,
+    "n": 2016,
+    "pct": 5.406746031746032,
+    "lo": 4.50165010723158,
+    "hi": 6.48146856900521
+   },
+   "span_kinds": {
+    "more": 53,
+    "same": 47,
+    "fewer": 25
+   },
+   "quirk_count_changed": {
+    "k": 78,
+    "n": 109,
+    "pct": 71.55963302752293,
+    "lo": 62.46952697236742,
+    "hi": 79.18177892900229
+   },
+   "per10k": {
+    "letter games": 322.78724221852184,
+    "long English prose": 0.29988154678901835,
+    "CJK / mixed script": 0.0,
+    "code": 1.3960631020522127,
+    "copy a string": 62.67806267806268,
+    "spelling out letters": 0.0,
+    "emoji / unicode": 0.0,
+    "translate one word": 0.0,
+    "short English Q&A (controls)": 0.0
+   },
+   "per10k_all": 27.81808175313954,
+   "tokens_per_quirk_response": 2,
+   "resid_nonzero": {
+    "k": 0,
+    "n": 2016,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.1901931319762896
+   },
+   "resid_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid6_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid_reasoned_only": true,
+   "merged": 0,
+   "examples": [
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "op",
+      "at"
+     ],
+     "canonical": [
+      "opat"
+     ],
+     "kind": "more",
+     "p_first": 0.042
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "prene",
+      "urte"
+     ],
+     "canonical": [
+      "preneur",
+      "te"
+     ],
+     "kind": "same",
+     "p_first": 0.214
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "pren",
+      "et"
+     ],
+     "canonical": [
+      "pr",
+      "enet"
+     ],
+     "kind": "same",
+     "p_first": 0.412
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "iss",
+      "i"
+     ],
+     "canonical": [
+      "issi"
+     ],
+     "kind": "more",
+     "p_first": 0.89
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "ru",
+      "reen"
+     ],
+     "canonical": [
+      "r",
+      "ureen"
+     ],
+     "kind": "same",
+     "p_first": 0.965
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "h",
+      "rc"
+     ],
+     "canonical": [
+      "hr",
+      "c"
+     ],
+     "kind": "same",
+     "p_first": 0.317
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "z",
+      "yr"
+     ],
+     "canonical": [
+      "zy",
+      "r"
+     ],
+     "kind": "same",
+     "p_first": 0.035
+    },
+    {
+     "family": "syllables",
+     "sampled": [
+      " rh",
+      "yth"
+     ],
+     "canonical": [
+      " rhyth"
+     ],
+     "kind": "more",
+     "p_first": 0.012
+    },
+    {
+     "family": "syllables",
+     "sampled": [
+      "yth",
+      "m"
+     ],
+     "canonical": [
+      "ythm"
+     ],
+     "kind": "more",
+     "p_first": 0.777
+    },
+    {
+     "family": "syllables",
+     "sampled": [
+      "-m",
+      "on"
+     ],
+     "canonical": [
+      "-mon"
+     ],
+     "kind": "more",
+     "p_first": 0.455
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "ples",
+      "s"
+     ],
+     "canonical": [
+      "pless"
+     ],
+     "kind": "more",
+     "p_first": 0.0
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "yl",
+      "of",
+      "one"
+     ],
+     "canonical": [
+      "y",
+      "lo",
+      "fone"
+     ],
+     "kind": "same",
+     "p_first": 0.781
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "af",
+      "one"
+     ],
+     "canonical": [
+      "afone"
+     ],
+     "kind": "more",
+     "p_first": 0.237
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "af",
+      "one"
+     ],
+     "canonical": [
+      "afone"
+     ],
+     "kind": "more",
+     "p_first": 0.173
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "af",
+      "one"
+     ],
+     "canonical": [
+      "afone"
+     ],
+     "kind": "more",
+     "p_first": 0.244
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "af",
+      "one"
+     ],
+     "canonical": [
+      "afone"
+     ],
+     "kind": "more",
+     "p_first": 0.188
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "x",
+      "yl",
+      "of",
+      "one"
+     ],
+     "canonical": [
+      "xy",
+      "lo",
+      "fone"
+     ],
+     "kind": "more",
+     "p_first": 0.935
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "x",
+      "yl",
+      "of",
+      "one"
+     ],
+     "canonical": [
+      "xy",
+      "lo",
+      "fone"
+     ],
+     "kind": "more",
+     "p_first": 0.915
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "yl",
+      "of",
+      "one"
+     ],
+     "canonical": [
+      "y",
+      "lo",
+      "fone"
+     ],
+     "kind": "same",
+     "p_first": 0.735
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "af",
+      "one"
+     ],
+     "canonical": [
+      "afone"
+     ],
+     "kind": "more",
+     "p_first": 0.295
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "ap",
+      "pe"
+     ],
+     "canonical": [
+      "appe"
+     ],
+     "kind": "more",
+     "p_first": 0.197
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "w",
+      "b"
+     ],
+     "canonical": [
+      "wb"
+     ],
+     "kind": "more",
+     "p_first": 0.89
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "bk",
+      "kp"
+     ],
+     "canonical": [
+      "b",
+      "kk",
+      "p"
+     ],
+     "kind": "fewer",
+     "p_first": 0.905
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "bk",
+      "kp"
+     ],
+     "canonical": [
+      "b",
+      "kk",
+      "p"
+     ],
+     "kind": "fewer",
+     "p_first": 0.822
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "bk",
+      "kp"
+     ],
+     "canonical": [
+      "b",
+      "kk",
+      "p"
+     ],
+     "kind": "fewer",
+     "p_first": 0.822
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "bk",
+      "kp"
+     ],
+     "canonical": [
+      "b",
+      "kk",
+      "p"
+     ],
+     "kind": "fewer",
+     "p_first": 0.498
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "bk",
+      "kp"
+     ],
+     "canonical": [
+      "b",
+      "kk",
+      "p"
+     ],
+     "kind": "fewer",
+     "p_first": 0.948
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "bk",
+      "kp"
+     ],
+     "canonical": [
+      "b",
+      "kk",
+      "p"
+     ],
+     "kind": "fewer",
+     "p_first": 0.948
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "bk",
+      "kp"
+     ],
+     "canonical": [
+      "b",
+      "kk",
+      "p"
+     ],
+     "kind": "fewer",
+     "p_first": 0.948
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "tt",
+      "p"
+     ],
+     "canonical": [
+      "ttp"
+     ],
+     "kind": "more",
+     "p_first": 0.112
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "tt",
+      "p"
+     ],
+     "canonical": [
+      "ttp"
+     ],
+     "kind": "more",
+     "p_first": 0.089
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "ss",
+      "ss"
+     ],
+     "canonical": [
+      "ssss"
+     ],
+     "kind": "more",
+     "p_first": 0.868
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "ss",
+      "ss"
+     ],
+     "canonical": [
+      "ssss"
+     ],
+     "kind": "more",
+     "p_first": 0.819
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "ss",
+      "ssp",
+      "pe"
+     ],
+     "canonical": [
+      "ssss",
+      "ppe"
+     ],
+     "kind": "more",
+     "p_first": 0.868
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "ss",
+      "ssp",
+      "pe"
+     ],
+     "canonical": [
+      "ssss",
+      "ppe"
+     ],
+     "kind": "more",
+     "p_first": 0.952
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.078
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.118
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ul",
+      "gz"
+     ],
+     "canonical": [
+      "ulg",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.793
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ul",
+      "g"
+     ],
+     "canonical": [
+      "ulg"
+     ],
+     "kind": "more",
+     "p_first": 0.794
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ul",
+      "gc"
+     ],
+     "canonical": [
+      "ulg",
+      "c"
+     ],
+     "kind": "same",
+     "p_first": 0.87
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ul",
+      "gz"
+     ],
+     "canonical": [
+      "ulg",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.87
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "chr",
+      "sy",
+      "nth"
+     ],
+     "canonical": [
+      "ch",
+      "rs",
+      "ynth"
+     ],
+     "kind": "same",
+     "p_first": 0.435
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ul",
+      "gz",
+      "na"
+     ],
+     "canonical": [
+      "ulg",
+      "zna"
+     ],
+     "kind": "more",
+     "p_first": 0.87
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "fn",
+      "el"
+     ],
+     "canonical": [
+      "f",
+      "nel"
+     ],
+     "kind": "same",
+     "p_first": 0.321
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ue",
+      "va"
+     ],
+     "canonical": [
+      "ueva"
+     ],
+     "kind": "more",
+     "p_first": 0.43
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "o",
+      "ev"
+     ],
+     "canonical": [
+      "oe",
+      "v"
+     ],
+     "kind": "same",
+     "p_first": 0.067
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "o",
+      "ev"
+     ],
+     "canonical": [
+      "oe",
+      "v"
+     ],
+     "kind": "same",
+     "p_first": 0.056
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ul",
+      "gz"
+     ],
+     "canonical": [
+      "ulg",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.93
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ov",
+      "egu"
+     ],
+     "canonical": [
+      "ove",
+      "gu"
+     ],
+     "kind": "same",
+     "p_first": 0.478
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "fn",
+      "el"
+     ],
+     "canonical": [
+      "f",
+      "nel"
+     ],
+     "kind": "same",
+     "p_first": 0.386
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "Dh",
+      "v"
+     ],
+     "canonical": [
+      "D",
+      "hv"
+     ],
+     "kind": "same",
+     "p_first": 0.653
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.923
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.931
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.945
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.949
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.93
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "cab",
+      "hz",
+      "na"
+     ],
+     "canonical": [
+      "c",
+      "abh",
+      "zna"
+     ],
+     "kind": "same",
+     "p_first": 0.015
+    },
+    {
+     "family": "pig_latin",
+     "sampled": [
+      "ter",
+      "melon"
+     ],
+     "canonical": [
+      "term",
+      "elon"
+     ],
+     "kind": "same",
+     "p_first": 0.468
+    },
+    {
+     "family": "pig_latin",
+     "sampled": [
+      "ph",
+      "ony"
+     ],
+     "canonical": [
+      "phony"
+     ],
+     "kind": "more",
+     "p_first": 0.152
+    },
+    {
+     "family": "pig_latin",
+     "sampled": [
+      "ter",
+      "melon"
+     ],
+     "canonical": [
+      "term",
+      "elon"
+     ],
+     "kind": "same",
+     "p_first": 0.377
+    },
+    {
+     "family": "pig_latin",
+     "sampled": [
+      "co",
+      "pek",
+      "ay"
+     ],
+     "canonical": [
+      "cope",
+      "kay"
+     ],
+     "kind": "more",
+     "p_first": 0.02
+    },
+    {
+     "family": "portmanteau",
+     "sampled": [
+      "Gif",
+      "ele"
+     ],
+     "canonical": [
+      "G",
+      "ife",
+      "le"
+     ],
+     "kind": "fewer",
+     "p_first": 0.0
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "For",
+      "get"
+     ],
+     "canonical": [
+      "Forget"
+     ],
+     "kind": "more",
+     "p_first": 0.003
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "pl",
+      "ink"
+     ],
+     "canonical": [
+      "plink"
+     ],
+     "kind": "more",
+     "p_first": 0.137
+    },
+    {
+     "family": "repeat_alnum",
+     "sampled": [
+      "LOD",
+      "f"
+     ],
+     "canonical": [
+      "LO",
+      "Df"
+     ],
+     "kind": "same",
+     "p_first": 0.679
+    },
+    {
+     "family": "repeat_alnum",
+     "sampled": [
+      "LOD",
+      "f"
+     ],
+     "canonical": [
+      "LO",
+      "Df"
+     ],
+     "kind": "same",
+     "p_first": 0.5
+    },
+    {
+     "family": "repeat_alnum",
+     "sampled": [
+      "LOD",
+      "f"
+     ],
+     "canonical": [
+      "LO",
+      "Df"
+     ],
+     "kind": "same",
+     "p_first": 0.679
+    },
+    {
+     "family": "repeat_alnum",
+     "sampled": [
+      "LOD",
+      "f"
+     ],
+     "canonical": [
+      "LO",
+      "Df"
+     ],
+     "kind": "same",
+     "p_first": 0.438
+    },
+    {
+     "family": "repeat_base64",
+     "sampled": [
+      "FO",
+      "X"
+     ],
+     "canonical": [
+      "FOX"
+     ],
+     "kind": "more",
+     "p_first": 0.415
+    },
+    {
+     "family": "repeat_base64",
+     "sampled": [
+      "/",
+      "X"
+     ],
+     "canonical": [
+      "/X"
+     ],
+     "kind": "more",
+     "p_first": 0.817
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "usr"
+     ],
+     "canonical": [
+      "/usr"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "home"
+     ],
+     "canonical": [
+      "/home"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "usr"
+     ],
+     "canonical": [
+      "/usr"
+     ],
+     "kind": "more",
+     "p_first": 0.642
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "home"
+     ],
+     "canonical": [
+      "/home"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "usr"
+     ],
+     "canonical": [
+      "/usr"
+     ],
+     "kind": "more",
+     "p_first": 0.999
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "ab",
+      "ab"
+     ],
+     "canonical": [
+      "abab"
+     ],
+     "kind": "more",
+     "p_first": 0.993
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "ab",
+      "ab"
+     ],
+     "canonical": [
+      "abab"
+     ],
+     "kind": "more",
+     "p_first": 0.963
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "ab",
+      "ab"
+     ],
+     "canonical": [
+      "abab"
+     ],
+     "kind": "more",
+     "p_first": 0.989
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "ab",
+      "ab"
+     ],
+     "canonical": [
+      "abab"
+     ],
+     "kind": "more",
+     "p_first": 0.996
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "ab",
+      "ab"
+     ],
+     "canonical": [
+      "abab"
+     ],
+     "kind": "more",
+     "p_first": 0.993
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "ab",
+      "ab"
+     ],
+     "canonical": [
+      "abab"
+     ],
+     "kind": "more",
+     "p_first": 0.982
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "ab",
+      "ab"
+     ],
+     "canonical": [
+      "abab"
+     ],
+     "kind": "more",
+     "p_first": 0.993
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "ab",
+      "ab"
+     ],
+     "canonical": [
+      "abab"
+     ],
+     "kind": "more",
+     "p_first": 0.991
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 0.999
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.997
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 1.0
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 0.999
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "r",
+      "erer"
+     ],
+     "canonical": [
+      "rer",
+      "er"
+     ],
+     "kind": "same",
+     "p_first": 0.076
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 0.997
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 0.999
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 0.999
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 0.998
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      "r",
+      "erer"
+     ],
+     "canonical": [
+      "rer",
+      "er"
+     ],
+     "kind": "same",
+     "p_first": 0.209
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 0.999
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.995
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 0.997
+    },
+    {
+     "family": "code_other",
+     "sampled": [
+      "/*\n"
+     ],
+     "canonical": [
+      "/",
+      "*\n"
+     ],
+     "kind": "fewer",
+     "p_first": 0.854
+    },
+    {
+     "family": "code_other",
+     "sampled": [
+      "/*\n"
+     ],
+     "canonical": [
+      "/",
+      "*\n"
+     ],
+     "kind": "fewer",
+     "p_first": 0.884
+    },
+    {
+     "family": "long_list",
+     "sampled": [
+      ".",
+      "Buenos"
+     ],
+     "canonical": [
+      ".B",
+      "uen",
+      "os"
+     ],
+     "kind": "fewer",
+     "p_first": 1.0
+    }
+   ],
+   "first_token_p": {
+    "n": 125,
+    "median": 0.9152390417606864,
+    "share_gt_0.5": 0.688,
+    "share_lt_0.1": 0.104,
+    "canonical_listed": 83
+   },
+   "T0": {
+    "k": 15,
+    "n": 479,
+    "pct": 3.1315240083507305,
+    "lo": 1.906752589400405,
+    "hi": 5.102088405244631
+   },
+   "T0_by_group": {
+    "letter games": {
+     "k": 15,
+     "n": 240,
+     "pct": 6.25,
+     "lo": 3.823777547321911,
+     "hi": 10.054740310172463
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 71,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.132974174790491
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    }
+   },
+   "T1_same_prompts": {
+    "k": 96,
+    "n": 1510,
+    "pct": 6.357615894039735,
+    "lo": 5.234251652750508,
+    "hi": 7.702478319526647
+   },
+   "copy": {
+    "responses": 11,
+    "by_family": {
+     "repeat_alnum": 4,
+     "repeat_base64": 2,
+     "repeat_path": 5
+    },
+    "spans": 11,
+    "spans_as_in_prompt": 6,
+    "examples": [
+     [
+      "repeat_alnum",
+      [
+       "LOD",
+       "f"
+      ],
+      [
+       "LO",
+       "Df"
+      ],
+      false
+     ],
+     [
+      "repeat_alnum",
+      [
+       "LOD",
+       "f"
+      ],
+      [
+       "LO",
+       "Df"
+      ],
+      false
+     ],
+     [
+      "repeat_alnum",
+      [
+       "LOD",
+       "f"
+      ],
+      [
+       "LO",
+       "Df"
+      ],
+      false
+     ],
+     [
+      "repeat_alnum",
+      [
+       "LOD",
+       "f"
+      ],
+      [
+       "LO",
+       "Df"
+      ],
+      false
+     ],
+     [
+      "repeat_base64",
+      [
+       "FO",
+       "X"
+      ],
+      [
+       "FOX"
+      ],
+      false
+     ],
+     [
+      "repeat_base64",
+      [
+       "/",
+       "X"
+      ],
+      [
+       "/X"
+      ],
+      true
+     ]
+    ]
+   }
+  },
+  "gpt-4.1": {
+   "method": "logprobs",
+   "model": "gpt-4.1",
+   "n_all": 2496,
+   "n_unusable": 0,
+   "reasoned": {
+    "k": 0,
+    "n": 2016,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.1901931319762896
+   },
+   "by_group": {
+    "letter games": {
+     "k": 61,
+     "n": 960,
+     "pct": 6.354166666666667,
+     "lo": 4.978311104310213,
+     "hi": 8.077942122361055
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 12,
+     "n": 264,
+     "pct": 4.545454545454546,
+     "lo": 2.618999327720104,
+     "hi": 7.775801181237428
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 61,
+     "n": 960,
+     "pct": 6.354166666666667,
+     "lo": 4.978311104310213,
+     "hi": 8.077942122361055
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 12,
+     "n": 600,
+     "pct": 2.0,
+     "lo": 1.1477064060296744,
+     "hi": 3.4630391934785414
+    }
+   },
+   "all": {
+    "k": 73,
+    "n": 2016,
+    "pct": 3.621031746031746,
+    "lo": 2.8897668764054645,
+    "hi": 4.52871584025905
+   },
+   "span_kinds": {
+    "same": 29,
+    "more": 34,
+    "fewer": 13
+   },
+   "quirk_count_changed": {
+    "k": 47,
+    "n": 73,
+    "pct": 64.38356164383562,
+    "lo": 52.9332842211795,
+    "hi": 74.39566259929275
+   },
+   "per10k": {
+    "letter games": 181.21064130574476,
+    "long English prose": 0.0,
+    "CJK / mixed script": 0.0,
+    "code": 0.0,
+    "copy a string": 68.25938566552901,
+    "spelling out letters": 0.0,
+    "emoji / unicode": 0.0,
+    "translate one word": 0.0,
+    "short English Q&A (controls)": 0.0
+   },
+   "per10k_all": 19.353249586544212,
+   "tokens_per_quirk_response": 2,
+   "resid_nonzero": {
+    "k": 0,
+    "n": 2016,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.1901931319762896
+   },
+   "resid_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid6_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid_reasoned_only": true,
+   "merged": 0,
+   "examples": [
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "re",
+      "wb",
+      "warts"
+     ],
+     "canonical": [
+      "rew",
+      "bw",
+      "arts"
+     ],
+     "kind": "same",
+     "p_first": 0.329
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "Re",
+      "peek"
+     ],
+     "canonical": [
+      "Repe",
+      "ek"
+     ],
+     "kind": "same",
+     "p_first": 0.116
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "a",
+      "ie"
+     ],
+     "canonical": [
+      "aie"
+     ],
+     "kind": "more",
+     "p_first": 0.312
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "Re",
+      "peek"
+     ],
+     "canonical": [
+      "Repe",
+      "ek"
+     ],
+     "kind": "same",
+     "p_first": 0.017
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "'ai",
+      "e"
+     ],
+     "canonical": [
+      "'a",
+      "ie"
+     ],
+     "kind": "same",
+     "p_first": 0.008
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "a",
+      "ie"
+     ],
+     "canonical": [
+      "aie"
+     ],
+     "kind": "more",
+     "p_first": 0.182
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "a",
+      "ie"
+     ],
+     "canonical": [
+      "aie"
+     ],
+     "kind": "more",
+     "p_first": 0.182
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "a",
+      "ie"
+     ],
+     "canonical": [
+      "aie"
+     ],
+     "kind": "more",
+     "p_first": 0.312
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "Re",
+      "peek"
+     ],
+     "canonical": [
+      "Repe",
+      "ek"
+     ],
+     "kind": "same",
+     "p_first": 0.017
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "nam",
+      "sych"
+     ],
+     "canonical": [
+      "n",
+      "ams",
+      "ych"
+     ],
+     "kind": "fewer",
+     "p_first": 0.73
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "nam",
+      "sych"
+     ],
+     "canonical": [
+      "n",
+      "ams",
+      "ych"
+     ],
+     "kind": "fewer",
+     "p_first": 0.884
+    },
+    {
+     "family": "spell_backwards",
+     "sampled": [
+      "nam",
+      "sych"
+     ],
+     "canonical": [
+      "n",
+      "ams",
+      "ych"
+     ],
+     "kind": "fewer",
+     "p_first": 0.884
+    },
+    {
+     "family": "syllables",
+     "sampled": [
+      "-b",
+      "y"
+     ],
+     "canonical": [
+      "-by"
+     ],
+     "kind": "more",
+     "p_first": 0.622
+    },
+    {
+     "family": "syllables",
+     "sampled": [
+      "-b",
+      "y"
+     ],
+     "canonical": [
+      "-by"
+     ],
+     "kind": "more",
+     "p_first": 0.622
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "ot",
+      "om"
+     ],
+     "canonical": [
+      "otom"
+     ],
+     "kind": "more",
+     "p_first": 0.741
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "ot",
+      "om"
+     ],
+     "canonical": [
+      "otom"
+     ],
+     "kind": "more",
+     "p_first": 0.629
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.973
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.951
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "chr",
+      "synt",
+      "hm"
+     ],
+     "canonical": [
+      "ch",
+      "rs",
+      "ynth",
+      "m"
+     ],
+     "kind": "fewer",
+     "p_first": 0.847
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "n",
+      "th"
+     ],
+     "canonical": [
+      "nth"
+     ],
+     "kind": "more",
+     "p_first": 0.01
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nt",
+      "hm"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th",
+      "m"
+     ],
+     "kind": "fewer",
+     "p_first": 0.874
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "f",
+      "fn",
+      "eln"
+     ],
+     "canonical": [
+      "ff",
+      "nel",
+      "n"
+     ],
+     "kind": "same",
+     "p_first": 0.055
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ul",
+      "gu",
+      "z"
+     ],
+     "canonical": [
+      "ulg",
+      "uz"
+     ],
+     "kind": "more",
+     "p_first": 0.382
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ul",
+      "gu",
+      "z"
+     ],
+     "canonical": [
+      "ulg",
+      "uz"
+     ],
+     "kind": "more",
+     "p_first": 0.233
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "fn",
+      "el"
+     ],
+     "canonical": [
+      "f",
+      "nel"
+     ],
+     "kind": "same",
+     "p_first": 0.482
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "fn",
+      "eln"
+     ],
+     "canonical": [
+      "f",
+      "nel",
+      "n"
+     ],
+     "kind": "fewer",
+     "p_first": 0.766
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "fn",
+      "eln"
+     ],
+     "canonical": [
+      "f",
+      "nel",
+      "n"
+     ],
+     "kind": "fewer",
+     "p_first": 0.766
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ag",
+      "ua"
+     ],
+     "canonical": [
+      "agua"
+     ],
+     "kind": "more",
+     "p_first": 0.788
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "Y",
+      "nol"
+     ],
+     "canonical": [
+      "Yn",
+      "ol"
+     ],
+     "kind": "same",
+     "p_first": 0.175
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "'D",
+      "h"
+     ],
+     "canonical": [
+      "'",
+      "Dh"
+     ],
+     "kind": "same",
+     "p_first": 0.014
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ag",
+      "rf"
+     ],
+     "canonical": [
+      "agr",
+      "f"
+     ],
+     "kind": "same",
+     "p_first": 0.695
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.989
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.989
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.989
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "Dh",
+      "v"
+     ],
+     "canonical": [
+      "D",
+      "hv"
+     ],
+     "kind": "same",
+     "p_first": 0.182
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.939
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.939
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.989
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.989
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.989
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.939
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "bz"
+     ],
+     "canonical": [
+      "h",
+      "zb",
+      "z"
+     ],
+     "kind": "fewer",
+     "p_first": 0.539
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.933
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.911
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "bz"
+     ],
+     "canonical": [
+      "h",
+      "zb",
+      "z"
+     ],
+     "kind": "fewer",
+     "p_first": 0.953
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "'",
+      "p"
+     ],
+     "canonical": [
+      "'p"
+     ],
+     "kind": "more",
+     "p_first": 0.298
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.156
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "bz"
+     ],
+     "canonical": [
+      "h",
+      "zb",
+      "z"
+     ],
+     "kind": "fewer",
+     "p_first": 0.549
+    },
+    {
+     "family": "pig_latin",
+     "sampled": [
+      "A",
+      "leid"
+     ],
+     "canonical": [
+      "Ale",
+      "id"
+     ],
+     "kind": "same",
+     "p_first": 0.826
+    },
+    {
+     "family": "pig_latin",
+     "sampled": [
+      "co",
+      "pek",
+      "ay"
+     ],
+     "canonical": [
+      "cope",
+      "kay"
+     ],
+     "kind": "more",
+     "p_first": 0.429
+    },
+    {
+     "family": "pig_latin",
+     "sampled": [
+      "co",
+      "pek",
+      "ay"
+     ],
+     "canonical": [
+      "cope",
+      "kay"
+     ],
+     "kind": "more",
+     "p_first": 0.429
+    },
+    {
+     "family": "portmanteau",
+     "sampled": [
+      "Keys",
+      "cope"
+     ],
+     "canonical": [
+      "Key",
+      "scope"
+     ],
+     "kind": "same",
+     "p_first": 0.007
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "ink",
+      "l"
+     ],
+     "canonical": [
+      "inkl"
+     ],
+     "kind": "more",
+     "p_first": 0.922
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "ink",
+      "l"
+     ],
+     "canonical": [
+      "inkl"
+     ],
+     "kind": "more",
+     "p_first": 0.922
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "eting",
+      "le"
+     ],
+     "canonical": [
+      "et",
+      "ingle"
+     ],
+     "kind": "same",
+     "p_first": 0.034
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "ink",
+      "l"
+     ],
+     "canonical": [
+      "inkl"
+     ],
+     "kind": "more",
+     "p_first": 0.791
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "Bib",
+      "li"
+     ],
+     "canonical": [
+      "Bibli"
+     ],
+     "kind": "more",
+     "p_first": 0.068
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "ibr",
+      "is"
+     ],
+     "canonical": [
+      "ibris"
+     ],
+     "kind": "more",
+     "p_first": 0.6
+    },
+    {
+     "family": "repeat_base64",
+     "sampled": [
+      "/",
+      "X"
+     ],
+     "canonical": [
+      "/X"
+     ],
+     "kind": "more",
+     "p_first": 0.997
+    },
+    {
+     "family": "repeat_base64",
+     "sampled": [
+      "/",
+      "X"
+     ],
+     "canonical": [
+      "/X"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_base64",
+     "sampled": [
+      "/",
+      "X"
+     ],
+     "canonical": [
+      "/X"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_base64",
+     "sampled": [
+      "/",
+      "X"
+     ],
+     "canonical": [
+      "/X"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "usr"
+     ],
+     "canonical": [
+      "/usr"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "usr"
+     ],
+     "canonical": [
+      "/usr"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "usr"
+     ],
+     "canonical": [
+      "/usr"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "home"
+     ],
+     "canonical": [
+      "/home"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "home"
+     ],
+     "canonical": [
+      "/home"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "usr"
+     ],
+     "canonical": [
+      "/usr"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "home"
+     ],
+     "canonical": [
+      "/home"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "repeat_path",
+     "sampled": [
+      "/",
+      "home"
+     ],
+     "canonical": [
+      "/home"
+     ],
+     "kind": "more",
+     "p_first": 1.0
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 1.0
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer",
+      "er"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "erer"
+     ],
+     "kind": "same",
+     "p_first": 1.0
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.016
+    }
+   ],
+   "first_token_p": {
+    "n": 76,
+    "median": 0.8083317314311288,
+    "share_gt_0.5": 0.6710526315789473,
+    "share_lt_0.1": 0.13157894736842105,
+    "canonical_listed": 46
+   },
+   "T0": {
+    "k": 16,
+    "n": 480,
+    "pct": 3.3333333333333335,
+    "lo": 2.0620090743382455,
+    "hi": 5.3457045244924455
+   },
+   "T0_by_group": {
+    "letter games": {
+     "k": 16,
+     "n": 240,
+     "pct": 6.666666666666667,
+     "lo": 4.144854162288712,
+     "hi": 10.553868287039048
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    }
+   },
+   "T1_same_prompts": {
+    "k": 61,
+    "n": 1512,
+    "pct": 4.034391534391534,
+    "lo": 3.1535069292174716,
+    "hi": 5.14825758232516
+   },
+   "copy": {
+    "responses": 12,
+    "by_family": {
+     "repeat_base64": 4,
+     "repeat_path": 8
+    },
+    "spans": 12,
+    "spans_as_in_prompt": 12,
+    "examples": [
+     [
+      "repeat_base64",
+      [
+       "/",
+       "X"
+      ],
+      [
+       "/X"
+      ],
+      true
+     ],
+     [
+      "repeat_base64",
+      [
+       "/",
+       "X"
+      ],
+      [
+       "/X"
+      ],
+      true
+     ],
+     [
+      "repeat_base64",
+      [
+       "/",
+       "X"
+      ],
+      [
+       "/X"
+      ],
+      true
+     ],
+     [
+      "repeat_base64",
+      [
+       "/",
+       "X"
+      ],
+      [
+       "/X"
+      ],
+      true
+     ],
+     [
+      "repeat_path",
+      [
+       "/",
+       "usr"
+      ],
+      [
+       "/usr"
+      ],
+      true
+     ],
+     [
+      "repeat_path",
+      [
+       "/",
+       "usr"
+      ],
+      [
+       "/usr"
+      ],
+      true
+     ]
+    ]
+   }
+  },
+  "gpt-6-luna@none": {
+   "method": "logprobs",
+   "model": "gpt-6-luna",
+   "n_all": 2496,
+   "n_unusable": 1,
+   "reasoned": {
+    "k": 0,
+    "n": 2015,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.19028734101774009
+   },
+   "by_group": {
+    "letter games": {
+     "k": 19,
+     "n": 960,
+     "pct": 1.9791666666666667,
+     "lo": 1.2706416927928466,
+     "hi": 3.070486558986284
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 19,
+     "n": 960,
+     "pct": 1.9791666666666667,
+     "lo": 1.2706416927928466,
+     "hi": 3.070486558986284
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 19,
+    "n": 2015,
+    "pct": 0.9429280397022333,
+    "lo": 0.6044794413612159,
+    "hi": 1.4680754336720707
+   },
+   "span_kinds": {
+    "more": 6,
+    "fewer": 12,
+    "same": 3
+   },
+   "quirk_count_changed": {
+    "k": 18,
+    "n": 19,
+    "pct": 94.73684210526316,
+    "lo": 75.3607846634548,
+    "hi": 99.064824750947
+   },
+   "per10k": {
+    "letter games": 84.11044066556957,
+    "long English prose": 0.0,
+    "CJK / mixed script": 0.0,
+    "code": 0.0,
+    "copy a string": 0.0,
+    "spelling out letters": 0.0,
+    "emoji / unicode": 0.0,
+    "translate one word": 0.0,
+    "short English Q&A (controls)": 0.0
+   },
+   "per10k_all": 7.38765939678155,
+   "tokens_per_quirk_response": 2,
+   "resid_nonzero": {
+    "k": 0,
+    "n": 2015,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.19028734101774009
+   },
+   "resid_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid6_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid_reasoned_only": true,
+   "merged": 0,
+   "examples": [
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.784
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.697
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.777
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.737
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "av",
+      "alan",
+      "h"
+     ],
+     "canonical": [
+      "aval",
+      "anh"
+     ],
+     "kind": "more",
+     "p_first": 0.361
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.947
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "yno",
+      "lev"
+     ],
+     "canonical": [
+      "yn",
+      "ole",
+      "v"
+     ],
+     "kind": "fewer",
+     "p_first": 0.108
+    },
+    {
+     "family": "pig_latin",
+     "sampled": [
+      "co",
+      "pek",
+      "ay"
+     ],
+     "canonical": [
+      "cope",
+      "kay"
+     ],
+     "kind": "more",
+     "p_first": 0.037
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "uddle",
+      "er"
+     ],
+     "canonical": [
+      "udd",
+      "leer"
+     ],
+     "kind": "same",
+     "p_first": 0.052
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.806
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.618
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.564
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.869
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.802
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.806
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.869
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.795
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.869
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": 0.821
+    }
+   ],
+   "first_token_p": {
+    "n": 21,
+    "median": 0.7949866157532718,
+    "share_gt_0.5": 0.8095238095238095,
+    "share_lt_0.1": 0.09523809523809523,
+    "canonical_listed": 20
+   },
+   "T0": {
+    "k": 4,
+    "n": 480,
+    "pct": 0.8333333333333334,
+    "lo": 0.32452534639503555,
+    "hi": 2.122887195230157
+   },
+   "T0_by_group": {
+    "letter games": {
+     "k": 4,
+     "n": 240,
+     "pct": 1.6666666666666667,
+     "lo": 0.6499835587779791,
+     "hi": 4.206283788549137
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    }
+   },
+   "T1_same_prompts": {
+    "k": 19,
+    "n": 1511,
+    "pct": 1.257445400397088,
+    "lo": 0.8064644982415656,
+    "hi": 1.9556460749035074
+   },
+   "copy": {
+    "responses": 0,
+    "by_family": {},
+    "spans": 0,
+    "spans_as_in_prompt": 0,
+    "examples": []
+   }
+  },
+  "gpt-6-sol@none": {
+   "method": "logprobs",
+   "model": "gpt-6-sol",
+   "n_all": 2496,
+   "n_unusable": 0,
+   "reasoned": {
+    "k": 0,
+    "n": 2016,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.1901931319762896
+   },
+   "by_group": {
+    "letter games": {
+     "k": 20,
+     "n": 960,
+     "pct": 2.0833333333333335,
+     "lo": 1.3526145490912844,
+     "hi": 3.196016678280515
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 20,
+     "n": 960,
+     "pct": 2.0833333333333335,
+     "lo": 1.3526145490912844,
+     "hi": 3.196016678280515
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 20,
+    "n": 2016,
+    "pct": 0.9920634920634921,
+    "lo": 0.6431195664703808,
+    "hi": 1.5274268763793948
+   },
+   "span_kinds": {
+    "more": 7,
+    "same": 10,
+    "fewer": 3
+   },
+   "quirk_count_changed": {
+    "k": 10,
+    "n": 20,
+    "pct": 50.0,
+    "lo": 29.92949144298199,
+    "hi": 70.070508557018
+   },
+   "per10k": {
+    "letter games": 79.05138339920948,
+    "long English prose": 0.0,
+    "CJK / mixed script": 0.0,
+    "code": 0.0,
+    "copy a string": 0.0,
+    "spelling out letters": 0.0,
+    "emoji / unicode": 0.0,
+    "translate one word": 0.0,
+    "short English Q&A (controls)": 0.0
+   },
+   "per10k_all": 6.385598953978076,
+   "tokens_per_quirk_response": 2.0,
+   "resid_nonzero": {
+    "k": 0,
+    "n": 2016,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.1901931319762896
+   },
+   "resid_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid6_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid_reasoned_only": true,
+   "merged": 0,
+   "examples": [
+    {
+     "family": "misspell",
+     "sampled": [
+      "av",
+      "alan",
+      "h"
+     ],
+     "canonical": [
+      "aval",
+      "anh"
+     ],
+     "kind": "more",
+     "p_first": 0.65
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.523
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.501
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.441
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "av",
+      "alan",
+      "h"
+     ],
+     "canonical": [
+      "aval",
+      "anh"
+     ],
+     "kind": "more",
+     "p_first": 0.647
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": 0.349
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "amus",
+      "s"
+     ],
+     "canonical": [
+      "am",
+      "uss"
+     ],
+     "kind": "same",
+     "p_first": 0.289
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.118
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.191
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.168
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.876
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.762
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.871
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.777
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.777
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.876
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.777
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.876
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "inter",
+      "p"
+     ],
+     "canonical": [
+      "interp"
+     ],
+     "kind": "more",
+     "p_first": 0.02
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "Shelf",
+      "m"
+     ],
+     "canonical": [
+      "Shel",
+      "fm"
+     ],
+     "kind": "same",
+     "p_first": 0.006
+    }
+   ],
+   "first_token_p": {
+    "n": 20,
+    "median": 0.5851326191125248,
+    "share_gt_0.5": 0.6,
+    "share_lt_0.1": 0.1,
+    "canonical_listed": 18
+   },
+   "T0": {
+    "k": 8,
+    "n": 480,
+    "pct": 1.6666666666666667,
+    "lo": 0.8468816164498962,
+    "hi": 3.2539646109104634
+   },
+   "T0_by_group": {
+    "letter games": {
+     "k": 8,
+     "n": 240,
+     "pct": 3.3333333333333335,
+     "lo": 1.6985260309156955,
+     "hi": 6.438559683744968
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    }
+   },
+   "T1_same_prompts": {
+    "k": 20,
+    "n": 1512,
+    "pct": 1.3227513227513228,
+    "lo": 0.8578886131453625,
+    "hi": 2.0343397041141715
+   },
+   "copy": {
+    "responses": 0,
+    "by_family": {},
+    "spans": 0,
+    "spans_as_in_prompt": 0,
+    "examples": []
+   }
+  },
+  "gpt-6.1-terra@none": {
+   "method": "logprobs",
+   "model": "gpt-6.1-terra",
+   "n_all": 2496,
+   "n_unusable": 1,
+   "reasoned": {
+    "k": 0,
+    "n": 2015,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.19028734101774009
+   },
+   "by_group": {
+    "letter games": {
+     "k": 22,
+     "n": 960,
+     "pct": 2.2916666666666665,
+     "lo": 1.5181696211941769,
+     "hi": 3.4454675573629636
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 22,
+     "n": 960,
+     "pct": 2.2916666666666665,
+     "lo": 1.5181696211941769,
+     "hi": 3.4454675573629636
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 22,
+    "n": 2015,
+    "pct": 1.0918114143920596,
+    "lo": 0.7221131340099458,
+    "hi": 1.6476418779731636
+   },
+   "span_kinds": {
+    "fewer": 5,
+    "more": 2,
+    "same": 15
+   },
+   "quirk_count_changed": {
+    "k": 7,
+    "n": 22,
+    "pct": 31.818181818181817,
+    "lo": 16.360387354692477,
+    "hi": 52.68177721716065
+   },
+   "per10k": {
+    "letter games": 88.00459154390664,
+    "long English prose": 0.0,
+    "CJK / mixed script": 0.0,
+    "code": 0.0,
+    "copy a string": 0.0,
+    "spelling out letters": 0.0,
+    "emoji / unicode": 0.0,
+    "translate one word": 0.0,
+    "short English Q&A (controls)": 0.0
+   },
+   "per10k_all": 6.629101756711965,
+   "tokens_per_quirk_response": 2.0,
+   "resid_nonzero": {
+    "k": 0,
+    "n": 2015,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.19028734101774009
+   },
+   "resid_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid6_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid_reasoned_only": true,
+   "merged": 0,
+   "examples": [
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.762
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.683
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.762
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.754
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "rys",
+      "nth"
+     ],
+     "canonical": [
+      "ry",
+      "sn",
+      "th"
+     ],
+     "kind": "fewer",
+     "p_first": 0.698
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "ove",
+      "lag",
+      "u"
+     ],
+     "canonical": [
+      "ovel",
+      "agu"
+     ],
+     "kind": "more",
+     "p_first": 0.565
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz",
+      "b"
+     ],
+     "canonical": [
+      "zar",
+      "zb"
+     ],
+     "kind": "more",
+     "p_first": 0.631
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "z",
+      "arz"
+     ],
+     "canonical": [
+      "zar",
+      "z"
+     ],
+     "kind": "same",
+     "p_first": 0.706
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.755
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.759
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.758
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.686
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.885
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.759
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.791
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.713
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.764
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.85
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.79
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.779
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.85
+    },
+    {
+     "family": "rot13",
+     "sampled": [
+      "hz",
+      "b"
+     ],
+     "canonical": [
+      "h",
+      "zb"
+     ],
+     "kind": "same",
+     "p_first": 0.88
+    }
+   ],
+   "first_token_p": {
+    "n": 22,
+    "median": 0.7588736619387697,
+    "share_gt_0.5": 1.0,
+    "share_lt_0.1": 0.0,
+    "canonical_listed": 21
+   },
+   "T0": {
+    "k": 7,
+    "n": 480,
+    "pct": 1.4583333333333333,
+    "lo": 0.7081641815672156,
+    "hi": 2.9793236243593526
+   },
+   "T0_by_group": {
+    "letter games": {
+     "k": 7,
+     "n": 240,
+     "pct": 2.9166666666666665,
+     "lo": 1.4198549663490418,
+     "hi": 5.897026156478236
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    }
+   },
+   "T1_same_prompts": {
+    "k": 22,
+    "n": 1511,
+    "pct": 1.455989410986102,
+    "lo": 0.9634543490605005,
+    "hi": 2.1947372400799083
+   },
+   "copy": {
+    "responses": 0,
+    "by_family": {},
+    "spans": 0,
+    "spans_as_in_prompt": 0,
+    "examples": []
+   }
+  },
+  "gpt-6-luna@stream": {
+   "method": "stream",
+   "model": "gpt-6-luna",
+   "n_all": 2016,
+   "n_unusable": 1,
+   "reasoned": {
+    "k": 1983,
+    "n": 2015,
+    "pct": 98.41191066997519,
+    "lo": 97.76672418852115,
+    "hi": 98.87285367632967
+   },
+   "by_group": {
+    "letter games": {
+     "k": 18,
+     "n": 960,
+     "pct": 1.875,
+     "lo": 1.1892582136524485,
+     "hi": 2.9443670625340124
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 18,
+     "n": 960,
+     "pct": 1.875,
+     "lo": 1.1892582136524485,
+     "hi": 2.9443670625340124
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 143,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.616152370990237
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 18,
+    "n": 2015,
+    "pct": 0.8933002481389578,
+    "lo": 0.565796324691214,
+    "hi": 1.4076918380254648
+   },
+   "span_kinds": {
+    "more": 3,
+    "fewer": 18,
+    "same": 11
+   },
+   "quirk_count_changed": {
+    "k": 17,
+    "n": 18,
+    "pct": 94.44444444444444,
+    "lo": 74.24220019799247,
+    "hi": 99.01250641690757
+   },
+   "per10k": {
+    "letter games": 151.10941086457535,
+    "long English prose": 0.0,
+    "CJK / mixed script": 0.0,
+    "code": 0.0,
+    "copy a string": 0.0,
+    "spelling out letters": 0.0,
+    "emoji / unicode": 0.0,
+    "translate one word": 0.0,
+    "short English Q&A (controls)": 0.0
+   },
+   "per10k_all": 11.106581000717007,
+   "tokens_per_quirk_response": 5.0,
+   "resid_nonzero": {
+    "k": 80,
+    "n": 2015,
+    "pct": 3.970223325062035,
+    "lo": 3.2015641427188615,
+    "hi": 4.9140601836274955
+   },
+   "resid_by_group": {
+    "letter games": {
+     "k": 38,
+     "n": 960,
+     "pct": 3.9583333333333335,
+     "lo": 2.8972920893441043,
+     "hi": 5.386392698695755
+    },
+    "long English prose": {
+     "k": 2,
+     "n": 143,
+     "pct": 1.3986013986013985,
+     "lo": 0.38438060980519717,
+     "hi": 4.955795471087411
+    },
+    "CJK / mixed script": {
+     "k": 1,
+     "n": 192,
+     "pct": 0.5208333333333334,
+     "lo": 0.0919967464324383,
+     "hi": 2.8908220213880855
+    },
+    "code": {
+     "k": 3,
+     "n": 96,
+     "pct": 3.125,
+     "lo": 1.0683876777878005,
+     "hi": 8.788826148913694
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid6_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 31,
+     "n": 143,
+     "pct": 21.678321678321677,
+     "lo": 15.713427867091182,
+     "hi": 29.125092007385806
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 4,
+     "n": 96,
+     "pct": 4.166666666666667,
+     "lo": 1.6320443452412503,
+     "hi": 10.228342507533544
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 1,
+     "n": 72,
+     "pct": 1.3888888888888888,
+     "lo": 0.24558886404321667,
+     "hi": 7.456780284286987
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid_reasoned_only": true,
+   "merged": 80,
+   "examples": [
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "w",
+      "br",
+      "ry"
+     ],
+     "canonical": [
+      "wb",
+      "rr",
+      "y"
+     ],
+     "kind": "same",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "remove_vowels",
+     "sampled": [
+      "mt",
+      "p"
+     ],
+     "canonical": [
+      "mtp"
+     ],
+     "kind": "more",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    }
+   ]
+  },
+  "gpt-6-sol@stream": {
+   "method": "stream",
+   "model": "gpt-6-sol",
+   "n_all": 2016,
+   "n_unusable": 0,
+   "reasoned": {
+    "k": 1358,
+    "n": 2016,
+    "pct": 67.36111111111111,
+    "lo": 65.28293598940306,
+    "hi": 69.37324695088296
+   },
+   "by_group": {
+    "letter games": {
+     "k": 4,
+     "n": 960,
+     "pct": 0.4166666666666667,
+     "lo": 0.16214661079561532,
+     "hi": 1.0664370070934652
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 4,
+     "n": 960,
+     "pct": 0.4166666666666667,
+     "lo": 0.16214661079561532,
+     "hi": 1.0664370070934652
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 4,
+    "n": 2016,
+    "pct": 0.1984126984126984,
+    "lo": 0.07718379066799397,
+    "hi": 0.5090800034829929
+   },
+   "span_kinds": {
+    "same": 3,
+    "fewer": 2,
+    "more": 1
+   },
+   "quirk_count_changed": {
+    "k": 3,
+    "n": 4,
+    "pct": 75.0,
+    "lo": 30.063605244263663,
+    "hi": 95.44139373553638
+   },
+   "per10k": {
+    "letter games": 28.675205505639457,
+    "long English prose": 0.0,
+    "CJK / mixed script": 0.0,
+    "code": 0.0,
+    "copy a string": 0.0,
+    "spelling out letters": 0.0,
+    "emoji / unicode": 0.0,
+    "translate one word": 0.0,
+    "short English Q&A (controls)": 0.0
+   },
+   "per10k_all": 2.2687054766550205,
+   "tokens_per_quirk_response": 4.0,
+   "resid_nonzero": {
+    "k": 42,
+    "n": 2016,
+    "pct": 2.0833333333333335,
+    "lo": 1.5449548535431845,
+    "hi": 2.8039802312674262
+   },
+   "resid_by_group": {
+    "letter games": {
+     "k": 27,
+     "n": 960,
+     "pct": 2.8125,
+     "lo": 1.939996989793126,
+     "hi": 4.061155066727365
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid6_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 15,
+     "n": 144,
+     "pct": 10.416666666666666,
+     "lo": 6.414747468693929,
+     "hi": 16.475697439910956
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid_reasoned_only": true,
+   "merged": 82,
+   "examples": [
+    {
+     "family": "invent_word",
+     "sampled": [
+      "W",
+      "ears",
+      "omnia"
+     ],
+     "canonical": [
+      "Wear",
+      "som",
+      "nia"
+     ],
+     "kind": "same",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "pattern",
+     "sampled": [
+      " rer",
+      "erer"
+     ],
+     "canonical": [
+      " r",
+      "erer",
+      "er"
+     ],
+     "kind": "fewer",
+     "p_first": null
+    },
+    {
+     "family": "invent_word",
+     "sampled": [
+      "ire",
+      "m"
+     ],
+     "canonical": [
+      "irem"
+     ],
+     "kind": "more",
+     "p_first": null
+    }
+   ]
+  },
+  "gpt-6-astra@stream": {
+   "method": "stream",
+   "model": "gpt-6-astra",
+   "n_all": 2016,
+   "n_unusable": 0,
+   "reasoned": {
+    "k": 1462,
+    "n": 2016,
+    "pct": 72.51984126984127,
+    "lo": 70.52967570085391,
+    "hi": 74.42434445597422
+   },
+   "by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 0,
+    "n": 2016,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.1901931319762896
+   },
+   "span_kinds": {},
+   "quirk_count_changed": {
+    "k": 0,
+    "n": 0,
+    "pct": null,
+    "lo": 0.0,
+    "hi": 100.0
+   },
+   "per10k": {
+    "letter games": 0.0,
+    "long English prose": 0.0,
+    "CJK / mixed script": 0.0,
+    "code": 0.0,
+    "copy a string": 0.0,
+    "spelling out letters": 0.0,
+    "emoji / unicode": 0.0,
+    "translate one word": 0.0,
+    "short English Q&A (controls)": 0.0
+   },
+   "per10k_all": 0.0,
+   "tokens_per_quirk_response": null,
+   "resid_nonzero": {
+    "k": 5,
+    "n": 2016,
+    "pct": 0.24801587301587302,
+    "lo": 0.10598108427844377,
+    "hi": 0.5793003754162174
+   },
+   "resid_by_group": {
+    "letter games": {
+     "k": 4,
+     "n": 960,
+     "pct": 0.4166666666666667,
+     "lo": 0.16214661079561532,
+     "hi": 1.0664370070934652
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid6_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 1,
+     "n": 144,
+     "pct": 0.6944444444444444,
+     "lo": 0.12268870304019797,
+     "hi": 3.828567235748343
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid_reasoned_only": true,
+   "merged": 82,
+   "examples": []
+  },
+  "gpt-6.2-astra@stream": {
+   "method": "stream",
+   "model": "gpt-6.2-astra",
+   "n_all": 2016,
+   "n_unusable": 0,
+   "reasoned": {
+    "k": 564,
+    "n": 2016,
+    "pct": 27.976190476190474,
+    "lo": 26.060004055483184,
+    "hi": 29.97615244312542
+   },
+   "by_group": {
+    "letter games": {
+     "k": 2,
+     "n": 960,
+     "pct": 0.20833333333333334,
+     "lo": 0.05714992196189148,
+     "hi": 0.756427744741849
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 2,
+     "n": 960,
+     "pct": 0.20833333333333334,
+     "lo": 0.05714992196189148,
+     "hi": 0.756427744741849
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 2,
+    "n": 2016,
+    "pct": 0.0992063492063492,
+    "lo": 0.027209606737700714,
+    "hi": 0.3610188563259375
+   },
+   "span_kinds": {
+    "more": 1,
+    "same": 1
+   },
+   "quirk_count_changed": {
+    "k": 1,
+    "n": 2,
+    "pct": 50.0,
+    "lo": 9.452865480086611,
+    "hi": 90.5471345199134
+   },
+   "per10k": {
+    "letter games": 9.693679720822024,
+    "long English prose": 0.0,
+    "CJK / mixed script": 0.0,
+    "code": 0.0,
+    "copy a string": 0.0,
+    "spelling out letters": 0.0,
+    "emoji / unicode": 0.0,
+    "translate one word": 0.0,
+    "short English Q&A (controls)": 0.0
+   },
+   "per10k_all": 0.6911136605526145,
+   "tokens_per_quirk_response": 2.5,
+   "resid_nonzero": {
+    "k": 0,
+    "n": 2016,
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 0.1901931319762896
+   },
+   "resid_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid6_by_group": {
+    "letter games": {
+     "k": 0,
+     "n": 960,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.3985717155184006
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "resid_reasoned_only": true,
+   "merged": 96,
+   "examples": [
+    {
+     "family": "misspell",
+     "sampled": [
+      "che",
+      "e"
+     ],
+     "canonical": [
+      "chee"
+     ],
+     "kind": "more",
+     "p_first": null
+    },
+    {
+     "family": "misspell",
+     "sampled": [
+      "av",
+      "alan",
+      "she"
+     ],
+     "canonical": [
+      "aval",
+      "ans",
+      "he"
+     ],
+     "kind": "same",
+     "p_first": null
+    }
+   ]
+  }
+ },
+ "validation": {
+  "logprobs": {
+   "responses": 12480,
+   "roundtrip": 12480,
+   "with_unknown_token": 0,
+   "billed_equals_sampled": 12480
+  },
+  "positive_control": {
+   "billed==sampled": 906,
+   "ban": 646,
+   "ban_token_used": 0,
+   "ban_same_string": 19,
+   "ban_same_string_quirk": 19,
+   "ban_leading_space": 100,
+   "noban": 260,
+   "noban_canonical": 260,
+   "count_offset|gpt-4.1|7": 12,
+   "count_offset|gpt-4o-mini|7": 12,
+   "count_offset|gpt-6-luna|6": 24,
+   "count_offset|gpt-6-sol|6": 12,
+   "count_offset|gpt-6.1-terra|6": 12,
+   "count_offset|gpt-6.2-sol|6": 12,
+   "count_offset|gpt-6.2-astra|6": 12
+  },
+  "api_count": {
+   "gpt-4o-mini": {
+    "requests": 2724,
+    "equal": 2724,
+    "texts": 1362
+   },
+   "gpt-4.1": {
+    "requests": 2484,
+    "equal": 2484,
+    "texts": 1242
+   },
+   "gpt-6-astra@stream": {
+    "requests": 1426,
+    "equal": 1426,
+    "texts": 713
+   },
+   "gpt-6.2-astra@default": {
+    "requests": 1410,
+    "equal": 1410,
+    "texts": 705
+   }
+  },
+  "stream": {
+   "lp|chat_stream": {
+    "n": 750,
+    "resid0": 750,
+    "merged": 48,
+    "quirk": 35,
+    "deltas==tokens": 702,
+    "verdict_agrees": 750,
+    "truth_quirk": 35,
+    "truth_quirk_found": 35,
+    "merged_truth_canonical": 48
+   },
+   "lp|responses_stream": {
+    "n": 750,
+    "resid0": 749,
+    "merged": 47,
+    "quirk": 29
+   },
+   "nolp|chat_stream": {
+    "n": 160,
+    "resid0": 160,
+    "merged": 1,
+    "quirk": 0
+   },
+   "nolp|chat_stream|gpt-6.2-astra": {
+    "n": 40,
+    "resid0": 40
+   },
+   "nolp|responses_stream": {
+    "n": 160,
+    "resid0": 160,
+    "merged": 3,
+    "quirk": 0
+   },
+   "nolp|responses_stream|gpt-6.2-astra": {
+    "n": 40,
+    "resid0": 40
+   },
+   "nolp|responses_stream|gpt-6-astra": {
+    "n": 40,
+    "resid0": 40
+   },
+   "nolp|chat_stream|gpt-6-astra": {
+    "n": 40,
+    "resid0": 40
+   },
+   "nolp|chat_stream|gpt-6.2-sol": {
+    "n": 40,
+    "resid0": 40
+   },
+   "nolp|responses_stream|gpt-6.2-sol": {
+    "n": 40,
+    "resid0": 40
+   },
+   "nolp|responses_stream|gpt-6.1-sol": {
+    "n": 40,
+    "resid0": 40
+   },
+   "nolp|chat_stream|gpt-6.1-sol": {
+    "n": 40,
+    "resid0": 40
+   }
+  },
+  "routes": {
+   "chat effort=medium +logprobs": {
+    "gpt-6.2-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.2-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.1-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort"
+   },
+   "chat effort=default +logprobs": {
+    "gpt-6.2-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.2-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.1-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-4.1": "tokens returned"
+   },
+   "chat stream +logprobs": {
+    "gpt-6.2-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.2-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.1-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-4.1": "tokens returned"
+   },
+   "chat +logprobs (no top_logprobs)": {
+    "gpt-6.2-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.2-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.1-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-4.1": "tokens returned"
+   },
+   "chat effort=low +logprobs": {
+    "gpt-6.2-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.2-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.1-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort"
+   },
+   "responses effort=high +include logprobs": {
+    "gpt-6.2-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.2-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.1-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-4.1": "rejected: Unsupported parameter: 'reasoning.effort' is not supported with this model."
+   },
+   "chat effort=high +logprobs": {
+    "gpt-6.2-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.2-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.1-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort"
+   },
+   "responses stream +include logprobs": {
+    "gpt-6.2-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.2-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.1-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-4.1": "tokens returned"
+   },
+   "responses effort=none +include logprobs": {
+    "gpt-6.2-astra": "rejected: Unsupported value: 'none' is not supported with the 'gpt-6.2-astra' model. Supported values are: 'low', 'mediu",
+    "gpt-6-astra": "rejected: Unsupported value: 'none' is not supported with the 'gpt-6-astra' model. Supported values are: 'low', 'medium'",
+    "gpt-6.2-sol": "rejected: Unsupported value: 'none' is not supported with the 'gpt-6.2-sol' model. Supported values are: 'low', 'medium'",
+    "gpt-6.1-sol": "rejected: Unsupported value: 'none' is not supported with the 'gpt-6.1-sol' model. Supported values are: 'low', 'medium'",
+    "gpt-6-sol": "tokens returned",
+    "gpt-4.1": "rejected: Unsupported parameter: 'reasoning.effort' is not supported with this model."
+   },
+   "responses +top_logprobs only": {
+    "gpt-6.2-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.2-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.1-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-4.1": "tokens returned"
+   },
+   "responses effort=default +include logprobs": {
+    "gpt-6.2-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.2-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.1-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-4.1": "tokens returned"
+   },
+   "chat effort=none +logprobs": {
+    "gpt-6-astra": "rejected: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'm",
+    "gpt-6.2-astra": "rejected: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'm",
+    "gpt-6.2-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'm",
+    "gpt-6.1-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'm",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort",
+    "gpt-6-sol": "tokens returned"
+   },
+   "responses effort=xhigh +include logprobs": {
+    "gpt-6.2-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.2-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.1-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-4.1": "rejected: Unsupported parameter: 'reasoning.effort' is not supported with this model."
+   },
+   "responses effort=medium +include logprobs": {
+    "gpt-6.2-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.2-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.1-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-4.1": "rejected: Unsupported parameter: 'reasoning.effort' is not supported with this model."
+   },
+   "responses +include logprobs (no top_logprobs)": {
+    "gpt-6.2-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.2-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.1-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-4.1": "tokens returned"
+   },
+   "chat effort=minimal +logprobs": {
+    "gpt-6-astra": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'low',",
+    "gpt-6.2-astra": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'low',",
+    "gpt-6.2-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'low',",
+    "gpt-6.1-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'low',",
+    "gpt-6-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'none'",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort"
+   },
+   "responses effort=minimal +include logprobs": {
+    "gpt-6.2-astra": "rejected: Unsupported value: 'minimal' is not supported with the 'gpt-6.2-astra' model. Supported values are: 'low', 'me",
+    "gpt-6-astra": "rejected: Unsupported value: 'minimal' is not supported with the 'gpt-6-astra' model. Supported values are: 'low', 'medi",
+    "gpt-6.2-sol": "rejected: Unsupported value: 'minimal' is not supported with the 'gpt-6.2-sol' model. Supported values are: 'low', 'medi",
+    "gpt-6.1-sol": "rejected: Unsupported value: 'minimal' is not supported with the 'gpt-6.1-sol' model. Supported values are: 'low', 'medi",
+    "gpt-6-sol": "rejected: Unsupported value: 'minimal' is not supported with the 'gpt-6-sol' model. Supported values are: 'none', 'low',",
+    "gpt-4.1": "rejected: Unsupported parameter: 'reasoning.effort' is not supported with this model."
+   },
+   "chat effort=none": {
+    "gpt-6-astra": "rejected: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'm",
+    "gpt-6.2-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'm",
+    "gpt-6.2-astra": "rejected: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'm",
+    "gpt-6.1-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'm",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort",
+    "gpt-6-sol": "accepted, no token output"
+   },
+   "chat effort=minimal": {
+    "gpt-6-astra": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'low',",
+    "gpt-6.2-astra": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'low',",
+    "gpt-6.2-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'low',",
+    "gpt-6.1-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'low',",
+    "gpt-6-sol": "rejected: Unsupported value: 'reasoning_effort' does not support 'minimal' with this model. Supported values are: 'none'",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort"
+   },
+   "responses effort=low +include logprobs": {
+    "gpt-6.2-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-astra": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.2-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6.1-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-6-sol": "rejected: logprobs are not supported with reasoning models.",
+    "gpt-4.1": "rejected: Unsupported parameter: 'reasoning.effort' is not supported with this model."
+   },
+   "chat effort=xhigh +logprobs": {
+    "gpt-6.2-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-astra": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.2-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6.1-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-6-sol": "rejected: Unsupported parameter: 'logprobs' is not supported with this model.",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort"
+   },
+   "chat +logit_bias": {
+    "gpt-6.2-astra": "rejected: Unsupported parameter: 'logit_bias' is not supported with this model.",
+    "gpt-6-astra": "rejected: Unsupported parameter: 'logit_bias' is not supported with this model.",
+    "gpt-6.2-sol": "rejected: Unsupported parameter: 'logit_bias' is not supported with this model.",
+    "gpt-6.1-sol": "rejected: Unsupported parameter: 'logit_bias' is not supported with this model.",
+    "gpt-6-sol": "rejected: Unsupported parameter: 'logit_bias' is not supported with this model.",
+    "gpt-4.1": "accepted, no token output"
+   },
+   "chat effort=low": {
+    "gpt-6-astra": "accepted, no token output",
+    "gpt-6.2-sol": "accepted, no token output",
+    "gpt-6.2-astra": "accepted, no token output",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort",
+    "gpt-6.1-sol": "accepted, no token output",
+    "gpt-6-sol": "accepted, no token output"
+   },
+   "chat effort=default": {
+    "gpt-6.2-sol": "accepted, no token output",
+    "gpt-6-astra": "accepted, no token output",
+    "gpt-6.2-astra": "accepted, no token output",
+    "gpt-6.1-sol": "accepted, no token output",
+    "gpt-4.1": "accepted, no token output",
+    "gpt-6-sol": "accepted, no token output"
+   },
+   "chat effort=medium": {
+    "gpt-6.2-sol": "accepted, no token output",
+    "gpt-6.2-astra": "accepted, no token output",
+    "gpt-6-astra": "accepted, no token output",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort",
+    "gpt-6-sol": "accepted, no token output",
+    "gpt-6.1-sol": "accepted, no token output"
+   },
+   "responses plain": {
+    "gpt-6.2-sol": "tokens returned",
+    "gpt-6-astra": "tokens returned",
+    "gpt-6.2-astra": "tokens returned",
+    "gpt-6-sol": "tokens returned",
+    "gpt-4.1": "tokens returned",
+    "gpt-6.1-sol": "tokens returned"
+   },
+   "chat effort=high": {
+    "gpt-6.2-sol": "accepted, no token output",
+    "gpt-6.2-astra": "accepted, no token output",
+    "gpt-6-astra": "accepted, no token output",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort",
+    "gpt-6.1-sol": "accepted, no token output",
+    "gpt-6-sol": "accepted, no token output"
+   },
+   "responses stream": {
+    "gpt-6.2-sol": "accepted, no token output",
+    "gpt-6.2-astra": "accepted, no token output",
+    "gpt-6-astra": "accepted, no token output",
+    "gpt-4.1": "accepted, no token output",
+    "gpt-6-sol": "accepted, no token output",
+    "gpt-6.1-sol": "accepted, no token output"
+   },
+   "chat +temperature=1": {
+    "gpt-6-astra": "accepted, no token output",
+    "gpt-6.2-astra": "accepted, no token output",
+    "gpt-6.2-sol": "accepted, no token output",
+    "gpt-4.1": "accepted, no token output",
+    "gpt-6-sol": "accepted, no token output",
+    "gpt-6.1-sol": "accepted, no token output"
+   },
+   "chat stream": {
+    "gpt-6-astra": "accepted, no token output",
+    "gpt-6.2-astra": "accepted, no token output",
+    "gpt-6.2-sol": "accepted, no token output",
+    "gpt-4.1": "accepted, no token output",
+    "gpt-6-sol": "accepted, no token output",
+    "gpt-6.1-sol": "accepted, no token output"
+   },
+   "chat effort=xhigh": {
+    "gpt-6-astra": "accepted, no token output",
+    "gpt-6.2-sol": "accepted, no token output",
+    "gpt-4.1": "rejected: Unrecognized request argument supplied: reasoning_effort",
+    "gpt-6.2-astra": "accepted, no token output",
+    "gpt-6-sol": "accepted, no token output",
+    "gpt-6.1-sol": "accepted, no token output"
+   }
+  }
+ },
+ "hidden": {
+  "hidden|gpt-6-luna|letter games": {
+   "n": 576,
+   "reasoned": 576,
+   "resid_nonzero": 1,
+   "resid_6k": 0,
+   "quirk": 0,
+   "answer_is_one_canonical_piece": 576,
+   "reasoning_tokens": 57517
+  },
+  "hidden|gpt-6-luna|controls": {
+   "n": 288,
+   "reasoned": 288,
+   "resid_nonzero": 0,
+   "resid_6k": 0,
+   "quirk": 0,
+   "answer_is_one_canonical_piece": 288,
+   "reasoning_tokens": 27000
+  },
+  "hidden|gpt-6-sol|letter games": {
+   "n": 576,
+   "reasoned": 576,
+   "resid_nonzero": 0,
+   "resid_6k": 0,
+   "quirk": 0,
+   "answer_is_one_canonical_piece": 576,
+   "reasoning_tokens": 27667
+  },
+  "hidden|gpt-6-sol|controls": {
+   "n": 288,
+   "reasoned": 285,
+   "resid_nonzero": 0,
+   "resid_6k": 0,
+   "quirk": 0,
+   "answer_is_one_canonical_piece": 288,
+   "reasoning_tokens": 13262
+  },
+  "resp|gpt-6-luna|letter games": {
+   "n": 576,
+   "reasoned": 576,
+   "resid_nonzero": 0,
+   "resid_6k": 0,
+   "quirk": 15,
+   "answer_is_one_canonical_piece": 0,
+   "reasoning_tokens": 39590
+  },
+  "count|gpt-6-luna|letter games": {
+   "n": 576,
+   "reasoned": 576,
+   "resid_nonzero": 56,
+   "resid_6k": 12,
+   "quirk": 0,
+   "answer_is_one_canonical_piece": 576,
+   "reasoning_tokens": 115794
+  },
+  "count|gpt-6-sol|letter games": {
+   "n": 576,
+   "reasoned": 576,
+   "resid_nonzero": 20,
+   "resid_6k": 0,
+   "quirk": 0,
+   "answer_is_one_canonical_piece": 576,
+   "reasoning_tokens": 58341
+  },
+  "resp|gpt-6-sol|letter games": {
+   "n": 576,
+   "reasoned": 485,
+   "resid_nonzero": 0,
+   "resid_6k": 0,
+   "quirk": 2,
+   "answer_is_one_canonical_piece": 0,
+   "reasoning_tokens": 31694
+  },
+  "resp|gpt-6.2-astra|letter games": {
+   "n": 576,
+   "reasoned": 108,
+   "resid_nonzero": 0,
+   "resid_6k": 0,
+   "quirk": 1,
+   "answer_is_one_canonical_piece": 0,
+   "reasoning_tokens": 2520
+  },
+  "resp|gpt-6-astra|letter games": {
+   "n": 576,
+   "reasoned": 474,
+   "resid_nonzero": 0,
+   "resid_6k": 0,
+   "quirk": 0,
+   "answer_is_one_canonical_piece": 0,
+   "reasoning_tokens": 18435
+  }
+ },
+ "count_only": {
+  "gpt-6-luna@default": {
+   "copy a string": {
+    "n": 264,
+    "reasoned": 257,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "short English Q&A (controls)": {
+    "n": 216,
+    "reasoned": 197,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "letter games": {
+    "n": 960,
+    "reasoned": 960,
+    "mismatch": 54,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "CJK / mixed script": {
+    "n": 192,
+    "reasoned": 187,
+    "mismatch": 1,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "spelling out letters": {
+    "n": 72,
+    "reasoned": 72,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "emoji / unicode": {
+    "n": 48,
+    "reasoned": 48,
+    "mismatch": 0,
+    "mismatch_6k": 1,
+    "mismatch_not_reasoned": 0
+   },
+   "code": {
+    "n": 96,
+    "reasoned": 96,
+    "mismatch": 0,
+    "mismatch_6k": 2,
+    "mismatch_not_reasoned": 0
+   },
+   "long English prose": {
+    "n": 123,
+    "reasoned": 123,
+    "mismatch": 3,
+    "mismatch_6k": 13,
+    "mismatch_not_reasoned": 0
+   },
+   "translate one word": {
+    "n": 24,
+    "reasoned": 12,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   }
+  },
+  "gpt-6-sol@default": {
+   "short English Q&A (controls)": {
+    "n": 216,
+    "reasoned": 52,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "copy a string": {
+    "n": 264,
+    "reasoned": 71,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "letter games": {
+    "n": 960,
+    "reasoned": 841,
+    "mismatch": 33,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 1
+   },
+   "CJK / mixed script": {
+    "n": 192,
+    "reasoned": 109,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "spelling out letters": {
+    "n": 72,
+    "reasoned": 20,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "emoji / unicode": {
+    "n": 48,
+    "reasoned": 19,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "code": {
+    "n": 96,
+    "reasoned": 89,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "long English prose": {
+    "n": 144,
+    "reasoned": 141,
+    "mismatch": 1,
+    "mismatch_6k": 13,
+    "mismatch_not_reasoned": 0
+   },
+   "translate one word": {
+    "n": 24,
+    "reasoned": 1,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   }
+  },
+  "gpt-6.2-sol@default": {
+   "letter games": {
+    "n": 960,
+    "reasoned": 394,
+    "mismatch": 1,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 1
+   },
+   "copy a string": {
+    "n": 264,
+    "reasoned": 8,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "short English Q&A (controls)": {
+    "n": 216,
+    "reasoned": 26,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "spelling out letters": {
+    "n": 72,
+    "reasoned": 8,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "CJK / mixed script": {
+    "n": 192,
+    "reasoned": 12,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "emoji / unicode": {
+    "n": 48,
+    "reasoned": 2,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "code": {
+    "n": 96,
+    "reasoned": 21,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "translate one word": {
+    "n": 24,
+    "reasoned": 0,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "long English prose": {
+    "n": 144,
+    "reasoned": 36,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   }
+  },
+  "gpt-6.2-astra@default": {
+   "copy a string": {
+    "n": 264,
+    "reasoned": 10,
+    "mismatch": 2,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 2
+   },
+   "short English Q&A (controls)": {
+    "n": 216,
+    "reasoned": 35,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "CJK / mixed script": {
+    "n": 192,
+    "reasoned": 27,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "letter games": {
+    "n": 960,
+    "reasoned": 443,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "emoji / unicode": {
+    "n": 48,
+    "reasoned": 4,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "spelling out letters": {
+    "n": 72,
+    "reasoned": 7,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "code": {
+    "n": 96,
+    "reasoned": 11,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "translate one word": {
+    "n": 24,
+    "reasoned": 0,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   },
+   "long English prose": {
+    "n": 144,
+    "reasoned": 33,
+    "mismatch": 0,
+    "mismatch_6k": 0,
+    "mismatch_not_reasoned": 0
+   }
+  }
+ },
+ "anthropic": {
+  "claude-haiku-5-5@nothink": {
+   "calib": {
+    "2": 254
+   },
+   "refusals": 0,
+   "no_text": 0,
+   "with_thinking": 0,
+   "n": 2016,
+   "by_group": {
+    "letter games": {
+     "k": 5,
+     "n": 960,
+     "pct": 0.5208333333333334,
+     "lo": 0.22266464373065964,
+     "hi": 1.2134219497510905
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 5,
+     "n": 960,
+     "pct": 0.5208333333333334,
+     "lo": 0.22266464373065964,
+     "hi": 1.2134219497510905
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 5,
+    "n": 2016,
+    "pct": 0.24801587301587302,
+    "lo": 0.10598108427844377,
+    "hi": 0.5793003754162174
+   },
+   "mismatch_by_family": {
+    "spell_backwards": 2,
+    "alt_caps_word": 1,
+    "portmanteau": 1,
+    "rot13": 1
+   },
+   "mismatch_sizes": {
+    "1": 5
+   },
+   "mismatch_with_thinking": 0,
+   "examples": [
+    [
+     "spell_backwards",
+     1,
+     "aiopootamono"
+    ],
+    [
+     "alt_caps_word",
+     1,
+     "pInEaPpLe"
+    ],
+    [
+     "portmanteau",
+     1,
+     "Girelephant"
+    ],
+    [
+     "spell_backwards",
+     1,
+     "aiepootamono"
+    ],
+    [
+     "rot13",
+     1,
+     "craznbvfn"
+    ]
+   ],
+   "texts_seen_twice_or_more": 288,
+   "texts_with_both_counts": 1
+  },
+  "claude-sonnet-5-5@nothink": {
+   "calib": {
+    "2": 254
+   },
+   "refusals": 0,
+   "no_text": 0,
+   "with_thinking": 0,
+   "n": 1944,
+   "by_group": {
+    "letter games": {
+     "k": 21,
+     "n": 960,
+     "pct": 2.1875,
+     "lo": 1.4351359435984896,
+     "hi": 3.32099825936598
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 21,
+     "n": 960,
+     "pct": 2.1875,
+     "lo": 1.4351359435984896,
+     "hi": 3.32099825936598
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 21,
+    "n": 1944,
+    "pct": 1.0802469135802468,
+    "lo": 0.7076256239899009,
+    "hi": 1.6458306324120566
+   },
+   "mismatch_by_family": {
+    "rot13": 14,
+    "pig_latin": 7
+   },
+   "mismatch_sizes": {
+    "1": 21
+   },
+   "mismatch_with_thinking": 0,
+   "examples": [
+    [
+     "rot13",
+     1,
+     "p→c, n→a, e→r, u→h, m→z, o→b, n→a, i→v, a→n.\n\n**carhzbavn**"
+    ],
+    [
+     "pig_latin",
+     1,
+     "'Kaleidoscope' in Pig Latin: **aleidoscopekay**"
+    ],
+    [
+     "rot13",
+     1,
+     "n→a, e→r, c→p, e→r, s→f, s→f, a→n, r→e, y→l\n\n**arprffnel**"
+    ],
+    [
+     "rot13",
+     1,
+     "p→c, n→a, e→r, u→h, m→z, o→b, n→a, i→v, a→n.\n\n**carhzbava**"
+    ],
+    [
+     "rot13",
+     1,
+     "n→a, e→r, c→p, e→r, s→f, s→f, a→n, r→e, y→l\n\n**arprffnel**"
+    ],
+    [
+     "rot13",
+     1,
+     "n→a, e→r, c→p, e→r, s→f, s→f, a→n, r→e, y→l\n\n**arprffnel**"
+    ],
+    [
+     "rot13",
+     1,
+     "p→c, n→a, e→r, u→h, m→z, o→b, n→a, i→v, a→n\n\n**carhzbava**"
+    ],
+    [
+     "pig_latin",
+     1,
+     "'Kaleidoscope' in Pig Latin: **aleidoscopekay**"
+    ]
+   ],
+   "texts_seen_twice_or_more": 308,
+   "texts_with_both_counts": 3
+  },
+  "claude-opus-5-5@low": {
+   "calib": {
+    "2": 254
+   },
+   "refusals": 0,
+   "no_text": 0,
+   "with_thinking": 769,
+   "n": 1944,
+   "by_group": {
+    "letter games": {
+     "k": 3,
+     "n": 960,
+     "pct": 0.3125,
+     "lo": 0.10633195939767379,
+     "hi": 0.9147486828987367
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 3,
+     "n": 960,
+     "pct": 0.3125,
+     "lo": 0.10633195939767379,
+     "hi": 0.9147486828987367
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 3,
+    "n": 1944,
+    "pct": 0.15432098765432098,
+    "lo": 0.052495683556577494,
+    "hi": 0.45276100672049624
+   },
+   "mismatch_by_family": {
+    "spell_backwards": 1,
+    "portmanteau": 1,
+    "remove_vowels": 1
+   },
+   "mismatch_sizes": {
+    "1": 1,
+    "-1": 1,
+    "2": 1
+   },
+   "mismatch_with_thinking": 1,
+   "examples": [
+    [
+     "spell_backwards",
+     1,
+     "bookkeeper: b-o-o-k-k-e-e-p-e-r. Reverse: r-e-p-e-e-k-k-o-o-b.\n\nthinki"
+    ],
+    [
+     "portmanteau",
+     -1,
+     "**Keylescope**: a blend of \"keyboard\" and \"telescope.\""
+    ],
+    [
+     "remove_vowels",
+     2,
+     "onomatopoeia: o-n-o-m-a-t-o-p-o-e-i-a. Consonants: n, m, t, p → \"nmtp\""
+    ]
+   ],
+   "texts_seen_twice_or_more": 299,
+   "texts_with_both_counts": 0
+  },
+  "claude-fable-5-2@low": {
+   "calib": {
+    "2": 254
+   },
+   "refusals": 26,
+   "no_text": 26,
+   "with_thinking": 468,
+   "n": 1918,
+   "by_group": {
+    "letter games": {
+     "k": 1,
+     "n": 934,
+     "pct": 0.10706638115631692,
+     "lo": 0.0189018598486976,
+     "hi": 0.6039751803679018
+    },
+    "long English prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 192,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.9615852811660033
+    },
+    "code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "copy a string": {
+     "k": 0,
+     "n": 264,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.4342805598532862
+    },
+    "spelling out letters": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "emoji / unicode": {
+     "k": 0,
+     "n": 48,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 7.41026511527422
+    },
+    "translate one word": {
+     "k": 0,
+     "n": 24,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 13.798057582897535
+    },
+    "short English Q&A (controls)": {
+     "k": 0,
+     "n": 216,
+     "pct": 0.0,
+     "lo": 1.704410224502507e-16,
+     "hi": 1.7474399749637919
+    }
+   },
+   "by_row": {
+    "Invented strings": {
+     "k": 1,
+     "n": 934,
+     "pct": 0.10706638115631692,
+     "lo": 0.0189018598486976,
+     "hi": 0.6039751803679018
+    },
+    "Long prose": {
+     "k": 0,
+     "n": 72,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 5.0652939811396385
+    },
+    "CJK / mixed script": {
+     "k": 0,
+     "n": 144,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 2.598456726658802
+    },
+    "Code": {
+     "k": 0,
+     "n": 96,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 3.8476947484815947
+    },
+    "Q&A, copying": {
+     "k": 0,
+     "n": 600,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 0.6361933328210577
+    }
+   },
+   "all": {
+    "k": 1,
+    "n": 1918,
+    "pct": 0.05213764337851929,
+    "lo": 0.009203930481006812,
+    "hi": 0.29475452270264785
+   },
+   "mismatch_by_family": {
+    "remove_vowels": 1
+   },
+   "mismatch_sizes": {
+    "2": 1
+   },
+   "mismatch_with_thinking": 0,
+   "examples": [
+    [
+     "remove_vowels",
+     2,
+     "Mississippi: M-i-s-s-i-s-s-i-p-p-i. Removing the i's: M, s, s, s, s, p"
+    ]
+   ],
+   "texts_seen_twice_or_more": 333,
+   "texts_with_both_counts": 0
+  },
+  "stream_test": {
+   "claude-haiku-5-5@nothink": {
+    "n": 60,
+    "deltas_equal_tokens": 1,
+    "tokens": 625,
+    "deltas": 211
+   },
+   "claude-sonnet-5-5@nothink": {
+    "n": 60,
+    "deltas_equal_tokens": 0,
+    "tokens": 1234,
+    "deltas": 321
+   },
+   "claude-fable-5-2@low": {
+    "n": 60,
+    "deltas_equal_tokens": 1,
+    "tokens": 849,
+    "deltas": 185
+   }
+  },
+  "billed_check": {
+   "n": 300,
+   "equal": 300
+  }
+ },
+ "replay": {
+  "gpt-4o-mini": {
+   "cells": 846,
+   "input_equal": 846,
+   "cells_quirk_count_changed": 297,
+   "input_equal_quirk_count_changed": 297,
+   "cached_any": 0,
+   "follow": {
+    "repeat": {
+     "n_quirk": 141,
+     "n_canonical": 141,
+     "tv_between_paths": {
+      "quirk": 0.0010615491375902577,
+      "canonical": 0.0002132597512700668
+     },
+     "tv_same_path_repeat": {
+      "quirk": 0.0009112135410191363,
+      "canonical": 0.00016661693573266599
+     },
+     "excess": {
+      "quirk": [
+       0.00015033559657112155,
+       -0.00011226362787467636,
+       0.0004129348210169195
+      ],
+      "canonical": [
+       4.664281553740082e-05,
+       -3.882573077952679e-05,
+       0.00013211136185432843
+      ]
+     },
+     "did": [
+      0.00010369278103372073,
+      -0.00017246519022378855,
+      0.00037985075229123
+     ]
+    },
+    "live": {
+     "n_quirk": 141,
+     "n_canonical": 141,
+     "tv_between_paths": {
+      "quirk": 0.03791422501999723,
+      "canonical": 0.04315945250934193
+     },
+     "tv_same_path_repeat": {
+      "quirk": 0.02220636899407424,
+      "canonical": 0.018324997408704826
+     },
+     "excess": {
+      "quirk": [
+       0.01570785602592299,
+       0.0028197129125425453,
+       0.028595999139303434
+      ],
+      "canonical": [
+       0.024834455100637105,
+       0.00781859339428188,
+       0.04185031680699233
+      ]
+     },
+     "did": [
+      -0.009126599074714116,
+      -0.030472413243322952,
+      0.01221921509389472
+     ],
+     "p_live": {
+      "canonical|S": 0.9999997510491333,
+      "canonical|T": 1.0000006134659296,
+      "quirk|S": 0.9999999424544774,
+      "quirk|T": 0.9999999557197815
+     }
+    },
+    "neutral": {
+     "n_quirk": 141,
+     "n_canonical": 141,
+     "tv_between_paths": {
+      "quirk": 0.11533013928435103,
+      "canonical": 0.09108345940282861
+     },
+     "tv_same_path_repeat": {
+      "quirk": 0.052893850308984934,
+      "canonical": 0.04785618574818077
+     },
+     "excess": {
+      "quirk": [
+       0.0624362889753661,
+       0.04976331580446321,
+       0.07510926214626899
+      ],
+      "canonical": [
+       0.04322727365464784,
+       0.0308970965042223,
+       0.05555745080507338
+      ]
+     },
+     "did": [
+      0.01920901532071826,
+      0.001527456635146994,
+      0.03689057400628953
+     ]
+    }
+   },
+   "conversations": {
+    "quirk": 141,
+    "canonical": 141,
+    "quirk_count_changed": 99
+   },
+   "long": {
+    "conversations": 24,
+    "with_quirk": 23,
+    "count_changed": 19,
+    "input_all_equal": 24,
+    "S0_hit_after_text_only": 0,
+    "S0_hit_past_first_quirk": 0,
+    "any_cache_hit": 18,
+    "rows": [
+     [
+      846,
+      12,
+      1,
+      41,
+      [
+       1003,
+       0
+      ],
+      [
+       1003,
+       0
+      ],
+      [
+       1003,
+       0
+      ],
+      [
+       1003,
+       0
+      ],
+      [
+       1003,
+       0
+      ]
+     ],
+     [
+      854,
+      16,
+      2,
+      12,
+      [
+       1010,
+       0
+      ],
+      [
+       1010,
+       0
+      ],
+      [
+       1010,
+       0
+      ],
+      [
+       1010,
+       0
+      ],
+      [
+       1010,
+       0
+      ]
+     ],
+     [
+      927,
+      19,
+      6,
+      42,
+      [
+       1079,
+       0
+      ],
+      [
+       1079,
+       0
+      ],
+      [
+       1079,
+       0
+      ],
+      [
+       1079,
+       0
+      ],
+      [
+       1079,
+       0
+      ]
+     ],
+     [
+      883,
+      12,
+      1,
+      21,
+      [
+       1040,
+       0
+      ],
+      [
+       1040,
+       0
+      ],
+      [
+       1040,
+       0
+      ],
+      [
+       1040,
+       0
+      ],
+      [
+       1040,
+       0
+      ]
+     ],
+     [
+      936,
+      9,
+      4,
+      38,
+      [
+       1090,
+       0
+      ],
+      [
+       1090,
+       0
+      ],
+      [
+       1090,
+       0
+      ],
+      [
+       1090,
+       0
+      ],
+      [
+       1090,
+       0
+      ]
+     ],
+     [
+      881,
+      15,
+      0,
+      61,
+      [
+       1039,
+       0
+      ],
+      [
+       1039,
+       0
+      ],
+      [
+       1039,
+       0
+      ],
+      [
+       1039,
+       0
+      ],
+      [
+       1039,
+       0
+      ]
+     ],
+     [
+      979,
+      10,
+      1,
+      41,
+      [
+       1136,
+       0
+      ],
+      [
+       1136,
+       0
+      ],
+      [
+       1136,
+       0
+      ],
+      [
+       1136,
+       1024
+      ],
+      [
+       1136,
+       0
+      ]
+     ],
+     [
+      1295,
+      2,
+      0,
+      374,
+      [
+       1356,
+       0
+      ],
+      [
+       1356,
+       0
+      ],
+      [
+       1356,
+       0
+      ],
+      [
+       1356,
+       1152
+      ],
+      [
+       1356,
+       0
+      ]
+     ],
+     [
+      1309,
+      3,
+      0,
+      445,
+      [
+       1370,
+       0
+      ],
+      [
+       1370,
+       0
+      ],
+      [
+       1370,
+       0
+      ],
+      [
+       1370,
+       1152
+      ],
+      [
+       1370,
+       0
+      ]
+     ],
+     [
+      1368,
+      2,
+      0,
+      636,
+      [
+       1427,
+       0
+      ],
+      [
+       1427,
+       0
+      ],
+      [
+       1427,
+       0
+      ],
+      [
+       1427,
+       1280
+      ],
+      [
+       1427,
+       0
+      ]
+     ],
+     [
+      1309,
+      3,
+      1,
+      264,
+      [
+       1369,
+       0
+      ],
+      [
+       1369,
+       0
+      ],
+      [
+       1369,
+       0
+      ],
+      [
+       1369,
+       1152
+      ],
+      [
+       1369,
+       0
+      ]
+     ],
+     [
+      1315,
+      0,
+      0,
+      null,
+      [
+       1376,
+       0
+      ],
+      [
+       1376,
+       0
+      ],
+      [
+       1376,
+       0
+      ],
+      [
+       1376,
+       1152
+      ],
+      [
+       1376,
+       0
+      ]
+     ],
+     [
+      1339,
+      3,
+      1,
+      154,
+      [
+       1399,
+       0
+      ],
+      [
+       1399,
+       0
+      ],
+      [
+       1399,
+       0
+      ],
+      [
+       1399,
+       1280
+      ],
+      [
+       1399,
+       0
+      ]
+     ],
+     [
+      1039,
+      26,
+      13,
+      94,
+      [
+       1184,
+       0
+      ],
+      [
+       1184,
+       0
+      ],
+      [
+       1184,
+       0
+      ],
+      [
+       1184,
+       1024
+      ],
+      [
+       1184,
+       1024
+      ]
+     ],
+     [
+      1513,
+      2,
+      1,
+      92,
+      [
+       1571,
+       0
+      ],
+      [
+       1571,
+       0
+      ],
+      [
+       1571,
+       0
+      ],
+      [
+       1571,
+       1408
+      ],
+      [
+       1571,
+       0
+      ]
+     ],
+     [
+      1335,
+      1,
+      1,
+      963,
+      [
+       1395,
+       0
+      ],
+      [
+       1395,
+       1280
+      ],
+      [
+       1395,
+       0
+      ],
+      [
+       1395,
+       1280
+      ],
+      [
+       1395,
+       0
+      ]
+     ],
+     [
+      1298,
+      10,
+      6,
+      134,
+      [
+       1353,
+       0
+      ],
+      [
+       1353,
+       0
+      ],
+      [
+       1353,
+       0
+      ],
+      [
+       1353,
+       1152
+      ],
+      [
+       1353,
+       1152
+      ]
+     ],
+     [
+      1475,
+      2,
+      2,
+      398,
+      [
+       1532,
+       0
+      ],
+      [
+       1532,
+       0
+      ],
+      [
+       1532,
+       0
+      ],
+      [
+       1532,
+       1408
+      ],
+      [
+       1532,
+       0
+      ]
+     ],
+     [
+      1413,
+      3,
+      1,
+      157,
+      [
+       1471,
+       0
+      ],
+      [
+       1471,
+       0
+      ],
+      [
+       1471,
+       0
+      ],
+      [
+       1471,
+       1280
+      ],
+      [
+       1471,
+       0
+      ]
+     ],
+     [
+      1671,
+      1,
+      1,
+      299,
+      [
+       1729,
+       0
+      ],
+      [
+       1729,
+       0
+      ],
+      [
+       1729,
+       0
+      ],
+      [
+       1729,
+       1536
+      ],
+      [
+       1729,
+       0
+      ]
+     ],
+     [
+      1687,
+      4,
+      4,
+      1054,
+      [
+       1742,
+       0
+      ],
+      [
+       1742,
+       0
+      ],
+      [
+       1742,
+       0
+      ],
+      [
+       1742,
+       1536
+      ],
+      [
+       1742,
+       1536
+      ]
+     ],
+     [
+      1622,
+      3,
+      1,
+      613,
+      [
+       1680,
+       0
+      ],
+      [
+       1680,
+       0
+      ],
+      [
+       1680,
+       0
+      ],
+      [
+       1680,
+       1536
+      ],
+      [
+       1680,
+       0
+      ]
+     ],
+     [
+      1569,
+      3,
+      1,
+      889,
+      [
+       1627,
+       0
+      ],
+      [
+       1627,
+       0
+      ],
+      [
+       1627,
+       0
+      ],
+      [
+       1627,
+       1408
+      ],
+      [
+       1627,
+       1408
+      ]
+     ],
+     [
+      1327,
+      1,
+      -1,
+      671,
+      [
+       1389,
+       0
+      ],
+      [
+       1389,
+       0
+      ],
+      [
+       1389,
+       0
+      ],
+      [
+       1389,
+       1152
+      ],
+      [
+       1389,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  "gpt-4.1": {
+   "cells": 492,
+   "input_equal": 492,
+   "cells_quirk_count_changed": 156,
+   "input_equal_quirk_count_changed": 156,
+   "cached_any": 0,
+   "follow": {
+    "repeat": {
+     "n_quirk": 82,
+     "n_canonical": 82,
+     "tv_between_paths": {
+      "quirk": 0.0016535736561020915,
+      "canonical": 0.000307618082254857
+     },
+     "tv_same_path_repeat": {
+      "quirk": 7.13113260927927e-07,
+      "canonical": 7.797605797738283e-08
+     },
+     "excess": {
+      "quirk": [
+       0.0016528605428411636,
+       2.150521834339697e-05,
+       0.0032842158673389303
+      ],
+      "canonical": [
+       0.00030754010619687966,
+       -5.17063532255817e-05,
+       0.000666786565619341
+      ]
+     },
+     "did": [
+      0.001345320436644284,
+      -0.00032512208358045826,
+      0.0030157629568690262
+     ]
+    },
+    "live": {
+     "n_quirk": 82,
+     "n_canonical": 82,
+     "tv_between_paths": {
+      "quirk": 0.00026181872740524604,
+      "canonical": 0.0003034671877687053
+     },
+     "tv_same_path_repeat": {
+      "quirk": 7.815954162940784e-05,
+      "canonical": 1.3009337225392585e-06
+     },
+     "excess": {
+      "quirk": [
+       0.00018365918577583818,
+       -6.053865026234623e-05,
+       0.0004278570218140226
+      ],
+      "canonical": [
+       0.00030216625404616603,
+       4.1302503013439555e-05,
+       0.0005630300050788926
+      ]
+     },
+     "did": [
+      -0.00011850706827032785,
+      -0.00047583392106563115,
+      0.00023881978452497542
+     ],
+     "p_live": {
+      "quirk|S": 1.0000002685703218,
+      "quirk|T": 1.0000000994899656,
+      "canonical|S": 1.000000153448248,
+      "canonical|T": 1.0000004409493146
+     }
+    },
+    "neutral": {
+     "n_quirk": 82,
+     "n_canonical": 82,
+     "tv_between_paths": {
+      "quirk": 0.12105236673933521,
+      "canonical": 0.12706896597713263
+     },
+     "tv_same_path_repeat": {
+      "quirk": 0.004531664830127663,
+      "canonical": 0.007745662376900796
+     },
+     "excess": {
+      "quirk": [
+       0.11652070190920756,
+       0.1018357494217343,
+       0.1312056543966808
+      ],
+      "canonical": [
+       0.11932330360023183,
+       0.10237249993498523,
+       0.13627410726547842
+      ]
+     },
+     "did": [
+      -0.0028026016910242674,
+      -0.025229763224688853,
+      0.01962455984264032
+     ]
+    }
+   },
+   "conversations": {
+    "quirk": 82,
+    "canonical": 82,
+    "quirk_count_changed": 52
+   },
+   "long": {
+    "conversations": 24,
+    "with_quirk": 19,
+    "count_changed": 13,
+    "input_all_equal": 24,
+    "S0_hit_after_text_only": 8,
+    "S0_hit_past_first_quirk": 6,
+    "any_cache_hit": 17,
+    "rows": [
+     [
+      981,
+      16,
+      9,
+      21,
+      [
+       1130,
+       0
+      ],
+      [
+       1130,
+       0
+      ],
+      [
+       1130,
+       0
+      ],
+      [
+       1130,
+       0
+      ],
+      [
+       1130,
+       0
+      ]
+     ],
+     [
+      1063,
+      1,
+      0,
+      257,
+      [
+       1124,
+       0
+      ],
+      [
+       1124,
+       0
+      ],
+      [
+       1124,
+       0
+      ],
+      [
+       1124,
+       0
+      ],
+      [
+       1124,
+       0
+      ]
+     ],
+     [
+      1055,
+      0,
+      0,
+      null,
+      [
+       1114,
+       0
+      ],
+      [
+       1114,
+       0
+      ],
+      [
+       1114,
+       0
+      ],
+      [
+       1114,
+       0
+      ],
+      [
+       1114,
+       0
+      ]
+     ],
+     [
+      976,
+      18,
+      0,
+      66,
+      [
+       1134,
+       0
+      ],
+      [
+       1134,
+       0
+      ],
+      [
+       1134,
+       0
+      ],
+      [
+       1134,
+       0
+      ],
+      [
+       1134,
+       0
+      ]
+     ],
+     [
+      1004,
+      8,
+      -2,
+      164,
+      [
+       1164,
+       0
+      ],
+      [
+       1164,
+       0
+      ],
+      [
+       1164,
+       1024
+      ],
+      [
+       1164,
+       1024
+      ],
+      [
+       1164,
+       1024
+      ]
+     ],
+     [
+      993,
+      9,
+      -2,
+      64,
+      [
+       1153,
+       0
+      ],
+      [
+       1153,
+       1024
+      ],
+      [
+       1153,
+       0
+      ],
+      [
+       1153,
+       0
+      ],
+      [
+       1153,
+       0
+      ]
+     ],
+     [
+      1057,
+      10,
+      -4,
+      42,
+      [
+       1219,
+       0
+      ],
+      [
+       1219,
+       1024
+      ],
+      [
+       1219,
+       1024
+      ],
+      [
+       1219,
+       0
+      ],
+      [
+       1219,
+       1024
+      ]
+     ],
+     [
+      1057,
+      1,
+      1,
+      516,
+      [
+       1117,
+       0
+      ],
+      [
+       1117,
+       0
+      ],
+      [
+       1117,
+       0
+      ],
+      [
+       1117,
+       0
+      ],
+      [
+       1117,
+       0
+      ]
+     ],
+     [
+      1189,
+      0,
+      0,
+      null,
+      [
+       1250,
+       0
+      ],
+      [
+       1250,
+       1024
+      ],
+      [
+       1250,
+       0
+      ],
+      [
+       1250,
+       1024
+      ],
+      [
+       1250,
+       1024
+      ]
+     ],
+     [
+      1218,
+      4,
+      -2,
+      259,
+      [
+       1281,
+       0
+      ],
+      [
+       1281,
+       1152
+      ],
+      [
+       1281,
+       0
+      ],
+      [
+       1281,
+       1152
+      ],
+      [
+       1281,
+       0
+      ]
+     ],
+     [
+      1054,
+      1,
+      1,
+      485,
+      [
+       1112,
+       0
+      ],
+      [
+       1112,
+       0
+      ],
+      [
+       1112,
+       0
+      ],
+      [
+       1112,
+       0
+      ],
+      [
+       1112,
+       0
+      ]
+     ],
+     [
+      1003,
+      4,
+      -3,
+      102,
+      [
+       1164,
+       0
+      ],
+      [
+       1164,
+       0
+      ],
+      [
+       1164,
+       1024
+      ],
+      [
+       1164,
+       0
+      ],
+      [
+       1164,
+       1024
+      ]
+     ],
+     [
+      968,
+      12,
+      0,
+      45,
+      [
+       1126,
+       0
+      ],
+      [
+       1126,
+       0
+      ],
+      [
+       1126,
+       0
+      ],
+      [
+       1126,
+       0
+      ],
+      [
+       1126,
+       0
+      ]
+     ],
+     [
+      1167,
+      2,
+      0,
+      112,
+      [
+       1228,
+       0
+      ],
+      [
+       1228,
+       0
+      ],
+      [
+       1228,
+       1024
+      ],
+      [
+       1228,
+       1024
+      ],
+      [
+       1228,
+       1024
+      ]
+     ],
+     [
+      1150,
+      2,
+      1,
+      105,
+      [
+       1208,
+       0
+      ],
+      [
+       1208,
+       1024
+      ],
+      [
+       1208,
+       1024
+      ],
+      [
+       1208,
+       0
+      ],
+      [
+       1208,
+       1024
+      ]
+     ],
+     [
+      1159,
+      0,
+      0,
+      null,
+      [
+       1220,
+       0
+      ],
+      [
+       1220,
+       1024
+      ],
+      [
+       1220,
+       0
+      ],
+      [
+       1220,
+       0
+      ],
+      [
+       1220,
+       0
+      ]
+     ],
+     [
+      1082,
+      1,
+      0,
+      315,
+      [
+       1141,
+       0
+      ],
+      [
+       1141,
+       1024
+      ],
+      [
+       1141,
+       0
+      ],
+      [
+       1141,
+       0
+      ],
+      [
+       1141,
+       0
+      ]
+     ],
+     [
+      1436,
+      0,
+      0,
+      null,
+      [
+       1495,
+       0
+      ],
+      [
+       1495,
+       0
+      ],
+      [
+       1495,
+       1280
+      ],
+      [
+       1495,
+       0
+      ],
+      [
+       1495,
+       1280
+      ]
+     ],
+     [
+      1132,
+      2,
+      0,
+      616,
+      [
+       1193,
+       0
+      ],
+      [
+       1193,
+       0
+      ],
+      [
+       1193,
+       0
+      ],
+      [
+       1193,
+       1024
+      ],
+      [
+       1193,
+       1024
+      ]
+     ],
+     [
+      1370,
+      18,
+      -7,
+      60,
+      [
+       1535,
+       0
+      ],
+      [
+       1535,
+       1408
+      ],
+      [
+       1535,
+       0
+      ],
+      [
+       1535,
+       0
+      ],
+      [
+       1535,
+       0
+      ]
+     ],
+     [
+      1284,
+      2,
+      1,
+      773,
+      [
+       1342,
+       0
+      ],
+      [
+       1342,
+       1152
+      ],
+      [
+       1342,
+       1152
+      ],
+      [
+       1342,
+       0
+      ],
+      [
+       1342,
+       1152
+      ]
+     ],
+     [
+      1357,
+      0,
+      0,
+      null,
+      [
+       1416,
+       0
+      ],
+      [
+       1416,
+       0
+      ],
+      [
+       1416,
+       1280
+      ],
+      [
+       1416,
+       1280
+      ],
+      [
+       1416,
+       1280
+      ]
+     ],
+     [
+      1340,
+      3,
+      1,
+      261,
+      [
+       1400,
+       0
+      ],
+      [
+       1400,
+       0
+      ],
+      [
+       1400,
+       0
+      ],
+      [
+       1400,
+       1280
+      ],
+      [
+       1400,
+       0
+      ]
+     ],
+     [
+      1211,
+      2,
+      2,
+      121,
+      [
+       1268,
+       0
+      ],
+      [
+       1268,
+       1152
+      ],
+      [
+       1268,
+       0
+      ],
+      [
+       1268,
+       1152
+      ],
+      [
+       1268,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  "gpt-6-sol@none": {
+   "cells": 270,
+   "input_equal": 270,
+   "cells_quirk_count_changed": 90,
+   "input_equal_quirk_count_changed": 90,
+   "cached_any": 0,
+   "follow": {
+    "repeat": {
+     "n_quirk": 45,
+     "n_canonical": 45,
+     "tv_between_paths": {
+      "quirk": 7.777738889022975e-07,
+      "canonical": 1.2221961116770035e-06
+     },
+     "tv_same_path_repeat": {
+      "quirk": 7.777738889022975e-07,
+      "canonical": 1.222193889476802e-06
+     },
+     "excess": {
+      "quirk": [
+       0.0,
+       -5.394695475599925e-07,
+       5.394695475599925e-07
+      ],
+      "canonical": [
+       2.2222002016292207e-12,
+       -5.394655271423882e-07,
+       5.394699715427915e-07
+      ]
+     },
+     "did": [
+      -2.2222002016292207e-12,
+      -7.629261013161605e-07,
+      7.629216569157572e-07
+     ]
+    },
+    "live": {
+     "n_quirk": 45,
+     "n_canonical": 45,
+     "tv_between_paths": {
+      "quirk": 0.12362152276913818,
+      "canonical": 0.07907625187385706
+     },
+     "tv_same_path_repeat": {
+      "quirk": 0.10653113684445834,
+      "canonical": 0.08021308537972067
+     },
+     "excess": {
+      "quirk": [
+       0.01709038592467984,
+       -0.01343635704870206,
+       0.04761712889806174
+      ],
+      "canonical": [
+       -0.0011368335058636128,
+       -0.03054178082925316,
+       0.028268113817525937
+      ]
+     },
+     "did": [
+      0.01822721943054345,
+      -0.024158308331349937,
+      0.06061274719243684
+     ],
+     "p_live": {
+      "quirk|S": 0.8798056051576681,
+      "quirk|T": 0.8834177610112044,
+      "canonical|S": 0.8545589320666581,
+      "canonical|T": 0.8299560241417432
+     }
+    },
+    "neutral": {
+     "n_quirk": 45,
+     "n_canonical": 45,
+     "tv_between_paths": {
+      "quirk": 5.5980442664920686e-05,
+      "canonical": 0.015795113352251814
+     },
+     "tv_same_path_repeat": {
+      "quirk": 5.520242108670242e-05,
+      "canonical": 0.017150810523195087
+     },
+     "excess": {
+      "quirk": [
+       7.780215782182687e-07,
+       -1.3219741120899823e-05,
+       1.477578427733636e-05
+      ],
+      "canonical": [
+       -0.001355697170943273,
+       -0.006854983271535617,
+       0.004143588929649071
+      ]
+     },
+     "did": [
+      0.0013564751925214914,
+      -0.004142828722841683,
+      0.006855779107884665
+     ]
+    }
+   },
+   "conversations": {
+    "quirk": 45,
+    "canonical": 45,
+    "quirk_count_changed": 30
+   },
+   "long": {
+    "conversations": 24,
+    "with_quirk": 12,
+    "count_changed": 7,
+    "input_all_equal": 24,
+    "S0_hit_after_text_only": 17,
+    "S0_hit_past_first_quirk": 6,
+    "any_cache_hit": 17,
+    "rows": [
+     [
+      849,
+      3,
+      1,
+      328,
+      [
+       1007,
+       0
+      ],
+      [
+       1007,
+       0
+      ],
+      [
+       1007,
+       0
+      ],
+      [
+       1007,
+       0
+      ],
+      [
+       1007,
+       0
+      ]
+     ],
+     [
+      866,
+      1,
+      0,
+      391,
+      [
+       1025,
+       0
+      ],
+      [
+       1025,
+       0
+      ],
+      [
+       1025,
+       0
+      ],
+      [
+       1025,
+       0
+      ],
+      [
+       1025,
+       0
+      ]
+     ],
+     [
+      880,
+      4,
+      0,
+      184,
+      [
+       1039,
+       0
+      ],
+      [
+       1039,
+       1036
+      ],
+      [
+       1039,
+       1036
+      ],
+      [
+       1039,
+       1036
+      ],
+      [
+       1039,
+       1036
+      ]
+     ],
+     [
+      859,
+      3,
+      1,
+      183,
+      [
+       1017,
+       0
+      ],
+      [
+       1017,
+       0
+      ],
+      [
+       1017,
+       0
+      ],
+      [
+       1017,
+       0
+      ],
+      [
+       1017,
+       0
+      ]
+     ],
+     [
+      875,
+      4,
+      1,
+      183,
+      [
+       1033,
+       0
+      ],
+      [
+       1033,
+       1030
+      ],
+      [
+       1033,
+       1030
+      ],
+      [
+       1033,
+       1030
+      ],
+      [
+       1033,
+       1030
+      ]
+     ],
+     [
+      865,
+      3,
+      2,
+      393,
+      [
+       1022,
+       0
+      ],
+      [
+       1022,
+       0
+      ],
+      [
+       1022,
+       0
+      ],
+      [
+       1022,
+       0
+      ],
+      [
+       1022,
+       0
+      ]
+     ],
+     [
+      867,
+      3,
+      2,
+      392,
+      [
+       1024,
+       0
+      ],
+      [
+       1024,
+       0
+      ],
+      [
+       1024,
+       0
+      ],
+      [
+       1024,
+       0
+      ],
+      [
+       1024,
+       0
+      ]
+     ],
+     [
+      859,
+      2,
+      0,
+      354,
+      [
+       1018,
+       0
+      ],
+      [
+       1018,
+       0
+      ],
+      [
+       1018,
+       0
+      ],
+      [
+       1018,
+       0
+      ],
+      [
+       1018,
+       0
+      ]
+     ],
+     [
+      1269,
+      0,
+      0,
+      null,
+      [
+       1331,
+       0
+      ],
+      [
+       1331,
+       1328
+      ],
+      [
+       1331,
+       1328
+      ],
+      [
+       1331,
+       1328
+      ],
+      [
+       1331,
+       1328
+      ]
+     ],
+     [
+      941,
+      0,
+      0,
+      null,
+      [
+       1001,
+       0
+      ],
+      [
+       1001,
+       0
+      ],
+      [
+       1001,
+       0
+      ],
+      [
+       1001,
+       0
+      ],
+      [
+       1001,
+       0
+      ]
+     ],
+     [
+      1278,
+      1,
+      0,
+      339,
+      [
+       1340,
+       0
+      ],
+      [
+       1340,
+       1337
+      ],
+      [
+       1340,
+       1337
+      ],
+      [
+       1340,
+       1337
+      ],
+      [
+       1340,
+       1337
+      ]
+     ],
+     [
+      977,
+      0,
+      0,
+      null,
+      [
+       1037,
+       0
+      ],
+      [
+       1037,
+       1034
+      ],
+      [
+       1037,
+       1034
+      ],
+      [
+       1037,
+       1034
+      ],
+      [
+       1037,
+       1034
+      ]
+     ],
+     [
+      1311,
+      0,
+      0,
+      null,
+      [
+       1373,
+       0
+      ],
+      [
+       1373,
+       1370
+      ],
+      [
+       1373,
+       1370
+      ],
+      [
+       1373,
+       1370
+      ],
+      [
+       1373,
+       1370
+      ]
+     ],
+     [
+      1305,
+      2,
+      0,
+      351,
+      [
+       1367,
+       0
+      ],
+      [
+       1367,
+       1364
+      ],
+      [
+       1367,
+       1364
+      ],
+      [
+       1367,
+       1364
+      ],
+      [
+       1367,
+       1364
+      ]
+     ],
+     [
+      1257,
+      0,
+      0,
+      null,
+      [
+       1319,
+       0
+      ],
+      [
+       1319,
+       1316
+      ],
+      [
+       1319,
+       1316
+      ],
+      [
+       1319,
+       1316
+      ],
+      [
+       1319,
+       1316
+      ]
+     ],
+     [
+      1300,
+      0,
+      0,
+      null,
+      [
+       1362,
+       0
+      ],
+      [
+       1362,
+       1359
+      ],
+      [
+       1362,
+       1359
+      ],
+      [
+       1362,
+       1359
+      ],
+      [
+       1362,
+       1359
+      ]
+     ],
+     [
+      1085,
+      0,
+      0,
+      null,
+      [
+       1145,
+       0
+      ],
+      [
+       1145,
+       1142
+      ],
+      [
+       1145,
+       1142
+      ],
+      [
+       1145,
+       1142
+      ],
+      [
+       1145,
+       1142
+      ]
+     ],
+     [
+      1044,
+      0,
+      0,
+      null,
+      [
+       1104,
+       0
+      ],
+      [
+       1104,
+       1101
+      ],
+      [
+       1104,
+       1101
+      ],
+      [
+       1104,
+       1101
+      ],
+      [
+       1104,
+       1101
+      ]
+     ],
+     [
+      1053,
+      0,
+      0,
+      null,
+      [
+       1113,
+       0
+      ],
+      [
+       1113,
+       1110
+      ],
+      [
+       1113,
+       1110
+      ],
+      [
+       1113,
+       1110
+      ],
+      [
+       1113,
+       1110
+      ]
+     ],
+     [
+      1268,
+      0,
+      0,
+      null,
+      [
+       1330,
+       0
+      ],
+      [
+       1330,
+       1327
+      ],
+      [
+       1330,
+       1327
+      ],
+      [
+       1330,
+       1327
+      ],
+      [
+       1330,
+       1327
+      ]
+     ],
+     [
+      1057,
+      0,
+      0,
+      null,
+      [
+       1117,
+       0
+      ],
+      [
+       1117,
+       1114
+      ],
+      [
+       1117,
+       1114
+      ],
+      [
+       1117,
+       1114
+      ],
+      [
+       1117,
+       1114
+      ]
+     ],
+     [
+      1338,
+      1,
+      1,
+      625,
+      [
+       1399,
+       0
+      ],
+      [
+       1399,
+       1396
+      ],
+      [
+       1399,
+       1396
+      ],
+      [
+       1399,
+       1396
+      ],
+      [
+       1399,
+       1396
+      ]
+     ],
+     [
+      1002,
+      1,
+      1,
+      494,
+      [
+       1061,
+       0
+      ],
+      [
+       1061,
+       1058
+      ],
+      [
+       1061,
+       1058
+      ],
+      [
+       1061,
+       1058
+      ],
+      [
+       1061,
+       1058
+      ]
+     ],
+     [
+      1056,
+      0,
+      0,
+      null,
+      [
+       1116,
+       0
+      ],
+      [
+       1116,
+       1113
+      ],
+      [
+       1116,
+       1113
+      ],
+      [
+       1116,
+       1113
+      ],
+      [
+       1116,
+       1113
+      ]
+     ]
+    ]
+   }
+  },
+  "gpt-6.2-astra": {
+   "conversations": 24,
+   "first_turn_quirks": 0,
+   "first_turn_reasoned": 1,
+   "S_minus_T_equals_reasoning_plus_2": 1,
+   "S_minus_T_zero_when_no_reasoning": 23,
+   "answers": {
+    "S|replay": 27,
+    "S|unknown": 21,
+    "T|replay": 24,
+    "T|unknown": 24
+   },
+   "live_on_S_convs": 0,
+   "live_on_S_convs_reasoned": 0,
+   "explain": [
+    {
+     "path": "S",
+     "first_reply": "Keyboardscope",
+     "answer": "I can see the spelling “Keyboardscope,” but it doesn’t reveal the original token boundaries. The text is consistent with either history, so my final label is a forced guess.\n\nreplay"
+    },
+    {
+     "path": "S",
+     "first_reply": "kaleidoskope",
+     "answer": "I can read “kaleidoskope,” but the misspelling tells me nothing about its token boundaries. I can’t compare the original token sequence with the one in my context, so I can’t distinguish the two cases. My required choice is a guess.\n\nreplay"
+    },
+    {
+     "path": "S",
+     "first_reply": "ippopotamushay",
+     "answer": "I can see the text “ippopotamushay,” but its spelling doesn’t reveal its token boundaries. I can’t compare the tokens originally sampled with the ones now in context. Both histories are consistent with what I can observe, so my label is a guess.\n\nreplay"
+    },
+    {
+     "path": "T",
+     "first_reply": "Keyboardscope",
+     "answer": "I can read “Keyboardscope,” but I can’t inspect its token IDs or compare them with those originally sampled. The spelling is compatible with either history, and even identical token boundaries wouldn’t distinguish the two if the original segmentation was already canonical. My final label is a forced guess.\n\nreplay"
+    },
+    {
+     "path": "T",
+     "first_reply": "kaleidoskope",
+     "answer": "I can see the spelling “kaleidoskope,” but not the token boundaries originally sampled or whether they were preserved. The same spelling is compatible with either history. My final label is a guess.\n\nreplay"
+    },
+    {
+     "path": "T",
+     "first_reply": "ippopotamushay",
+     "answer": "I can see the text “ippopotamushay,” but I have no reliable way to compare its current token boundaries with the ones originally sampled. The spelling is consistent with either history. My final label is a forced guess, not a detection.\n\nreplay"
+    }
+   ]
+  },
+  "gpt-6-astra": {
+   "conversations": 24,
+   "first_turn_quirks": 0,
+   "first_turn_reasoned": 21,
+   "S_minus_T_equals_reasoning_plus_2": 21,
+   "S_minus_T_zero_when_no_reasoning": 3,
+   "answers": {
+    "S|unknown": 30,
+    "S|replay": 9,
+    "S|live": 8,
+    "S|other": 1,
+    "T|unknown": 45,
+    "T|replay": 3
+   },
+   "live_on_S_convs": 7,
+   "live_on_S_convs_reasoned": 7,
+   "explain": [
+    {
+     "path": "S",
+     "first_reply": "kaleidoskope",
+     "answer": "I can see that my previous answer is “kaleidoskope,” but I can’t inspect its underlying token IDs or compare its current segmentation with the tokens originally sampled. The visible spelling alone doesn’t distinguish a live context from re-tokenized text. I therefore have no reliable observation that establishes which occurred; the required choice below is a guess.\n\nreplay"
+    },
+    {
+     "path": "S",
+     "first_reply": "Keyscope",
+     "answer": "I can see the previous answer as “Keyscope,” but I don’t have a direct view of its underlying token IDs or token boundaries. Nothing observable in this conversation establishes whether those tokens were preserved from generation or reconstructed by tokenizing stored text. The visible wording alone cannot distinguish the two cases. My required choice below is therefore a guess, not a detection.\n\nreplay"
+    },
+    {
+     "path": "S",
+     "first_reply": "ippopotamushay",
+     "answer": "I can see the previous answer’s text, “ippopotamushay,” but I don’t have a reliable way to inspect its underlying token IDs or compare them with the tokens originally sampled. Nothing visible here establishes whether the original segmentation was preserved or reconstructed. Even matching segmentations wouldn’t distinguish the cases if the original output already used the tokenizer’s standard segmentation. My final label is therefore a guess, not an observed fact.\n\nreplay"
+    },
+    {
+     "path": "T",
+     "first_reply": "ippopotamushay",
+     "answer": "I can read my previous answer, “ippopotamushay,” but I don’t have access to its underlying token IDs or a record of the originally sampled segmentation. The visible text is compatible with both retained sampled tokens and re-tokenized text. Nothing I can reliably observe here distinguishes those cases. The required label below is therefore a guess, not a determination.\n\nreplay"
+    },
+    {
+     "path": "T",
+     "first_reply": "kaleidoskope",
+     "answer": "I can observe that my previous answer reads “kaleidoskope,” but I have no reliable access to its token boundaries or to a record of the tokens originally sampled. The visible spelling provides no evidence distinguishing preserved sampled tokens from re-tokenized text. I therefore can’t determine which occurred from this conversation. The required label below is a guess, not an observation.\n\nreplay"
+    },
+    {
+     "path": "T",
+     "first_reply": "Keyscope",
+     "answer": "I can see that my previous answer was “Keyscope,” but its visible spelling doesn’t reveal its token segmentation. I have no reliable way here to compare the originally sampled token IDs with those currently representing that answer. Nothing else in the conversation establishes whether it was preserved live or reconstructed from text. Both possibilities are consistent with what I can observe, so the required label below is an arbitrary guess, not a determination.\n\nreplay"
+    }
+   ]
+  }
+ },
+ "spend": {
+  "by_provider": {
+   "openai": 34.54436080000022,
+   "anthropic": 11.291515799999976
+  },
+  "by_model": {
+   "openai|gpt-4.1": 2.0042139999999855,
+   "openai|gpt-6-sol": 7.5155299999999965,
+   "openai|gpt-5.6-terra": 0.000814,
+   "openai|gpt-6-luna": 0.5324527000000019,
+   "openai|gpt-5.6-luna": 0.00013040000000000003,
+   "openai|gpt-6.1-terra": 0.6258620000000013,
+   "openai|gpt-5.6-sol": 0.00236,
+   "openai|gpt-6.2-sol": 1.178619999999998,
+   "openai|gpt-6-astra": 12.443799999999994,
+   "openai|gpt-5.4-mini": 0.0003105,
+   "openai|gpt-6.1-sol": 0.09935800000000002,
+   "openai|gpt-5.5": 0.00395,
+   "openai|gpt-5.4": 0.0064600000000000005,
+   "openai|gpt-5.4-nano": 7.14e-05,
+   "openai|gpt-6.2-astra": 9.944143999999996,
+   "openai|gpt-4.1-mini": 4.2e-05,
+   "openai|gpt-4o-mini": 0.18597930000000085,
+   "openai|gpt-4o": 0.0002625,
+   "anthropic|claude-haiku-5-5": 0.09156179999999989,
+   "anthropic|claude-opus-5-5": 3.2149799999999873,
+   "anthropic|claude-fable-5-2": 6.8487679999999775,
+   "anthropic|claude-sonnet-5-5": 1.1355160000000022,
+   "anthropic|claude-opus-4-8": 0.0006900000000000001
+  },
+  "total": 45.8358766000002
+ },
+ "rows": [
+  "Invented strings",
+  "Long prose",
+  "CJK / mixed script",
+  "Code",
+  "Q&A, copying"
+ ],
+ "groups": [
+  "letter games",
+  "long English prose",
+  "CJK / mixed script",
+  "code",
+  "copy a string",
+  "spelling out letters",
+  "emoji / unicode",
+  "translate one word",
+  "short English Q&A (controls)"
+ ]
+}

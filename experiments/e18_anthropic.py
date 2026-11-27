@@ -111,6 +111,16 @@ async def count(run: Run, arm: str) -> None:
     await gather(run, coros, f"count {arm}", every=1000)
 
 
+async def stream(run: Run, arm: str, n: int) -> None:
+    """Are streamed text deltas tokens? n letter-game and ordinary prompts, streamed; the number
+    of deltas is compared with usage.output_tokens minus thinking tokens minus 2."""
+    spec = ARMS[arm]
+    jobs = [j for j in census_jobs("small", (None,)) if j["group"] in ("letter games", "short English Q&A (controls)") and j["sample"] == 0]  # fmt: skip
+    random.Random(3).shuffle(jobs)
+    coros = [run.claude_stream(spec["model"], [{"role": "user", "content": j["prompt"]}], {"arm": arm, "group": j["group"], "family": j["family"]}, max_tokens=2 * MAX_TOKENS, **spec["kw"]) for j in jobs[:n]]  # fmt: skip
+    await gather(run, coros, f"stream {arm}")
+
+
 async def billed(run: Run, arm: str, n: int) -> None:
     spec = ARMS[arm]
     recs = [r for r in gen_records(arm) if text_of(r).strip() and text_of(r) == text_of(r).rstrip()]
@@ -124,7 +134,7 @@ async def billed(run: Run, arm: str, n: int) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["sample", "calib", "count", "billed"])
+    ap.add_argument("stage", choices=["sample", "calib", "count", "billed", "stream"])
     ap.add_argument("--arm", choices=list(ARMS), required=True)
     ap.add_argument("--plan", default="full", choices=["full", "small"])
     ap.add_argument("--cap", type=float, default=2.0)
@@ -140,6 +150,8 @@ def main() -> None:
         asyncio.run(calib(run, a.arm))
     elif a.stage == "count":
         asyncio.run(count(run, a.arm))
+    elif a.stage == "stream":
+        asyncio.run(stream(run, a.arm, a.n))
     else:
         asyncio.run(billed(run, a.arm, a.n))
 
