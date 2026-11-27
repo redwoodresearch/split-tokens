@@ -71,17 +71,18 @@ replay row is `core.canonical_ids` of the live row. Highlighted tokens are `core
 **Caption.** Balanced accuracy at telling a live context from a replay of the same text, one
 context at a time, for three readers on Qwen3.6-35B: the untrained model (grey, 1,198
 conversations with a natural quirk), the best detector trained on natural quirks (orange, the same
-1,198) and the model trained to write and read its own mark (teal, 299 of its conversations).
+1,198) and the model trained to write and read its own mark (teal, 297 of its conversations).
 Filled markers were measured with the live token ids kept (lines: 95% bootstrap intervals over
 conversations); hollow grey markers are the same readers after the context was re-tokenized, where
 both contexts had identical ids and every reader scored exactly 50. The dashed line is chance, the
-solid line a tokenizer check (100). Training raised a detector of natural quirks to 71.5%, a
-deliberate mark was read at 99.5%, and re-tokenizing the context erased both.
+solid line a tokenizer check (100). Self-hosted re-runs of the mark reader gave 98.9 with all
+samples pooled. Training raised a detector of natural quirks to 71.5%, a deliberate mark was read
+at 99.2%, and re-tokenizing the context erased both.
 
 Cut from the old figure (all still in `figures/w_headline.png`): linear probe and the two
 likelihood scores; rank-1 LoRA and rewired neurons; detectors trained on synthetic splits and on
 natural pairs with an auxiliary target (59.1); the "one random split" and "character-level" blocks;
-Qwen3.8-27B; the self-hosted replication as a separate row; both value columns; panel b (how often
+Qwen3.8-27B; the self-hosted replication (caption only); both value columns; panel b (how often
 a conversation differs at all, now fig04). The untrained row has no hollow marker because it is
 at 50 in both states.
 
@@ -91,7 +92,7 @@ Values:
 |---|---|---|---|---|---|
 | untrained model | 50.0 | [49.8, 50.2] | 1198 | 50 exactly | e2_detector/metrics.json: q36.overview.base_q36["natural divergent, full conversation"].acc |
 | trained to detect natural quirks | 71.5 | [70.0, 73.0] | 1198 | 50 exactly | e6_canonicality/eval/q36_mixc_from_canon800/e2c_nat_div.jsonl.gz: s_pos, s_neg, recomputed = e6_canonicality/SUMMARY.md, table 'Arm 2: E2 natural live-vs-replay TEST conversations', row `q36_mixc_from_canon800` / canonicality wording (interval from the table) |
-| trained to write its own mark | 99.5 | [99.0, 100.0] | 299 | 50 exactly | e8_replicate/rep_lora_bfloat16_summary.json: detect.bal_acc |
+| trained to write its own mark | 99.2 | [98.3, 99.8] | 297 | 50 exactly | e3_canary/arm1w_space_n1000_summary.json: e2e_detect.bal_acc |
 
 - Tokenizer-check line at 100: `e2_detector/metrics.json: q36.tokenizer_baseline.nat_div.acc`
   (n = 1,198); it scores 50 on identical pairs (`nat_ident`, n = 500).
@@ -102,10 +103,12 @@ Values:
 - The detector row is the adapter `q36_mixc_from_canon800`, asked "is every reply tokenized
   canonically?"; asked "live or replay?" the comparable run scored 65.0 [63.6, 66.3]
   (`q36_mix_from_canon200`, E2 wording, same table of `e6_canonicality/SUMMARY.md`).
-- The mark reader is the self-hosted run of the 1,000-conversation adapter (the value fig12
-  uses). The original run of the same adapter scored 99.2 [98.3, 99.8], n = 297
-  (`e3_canary/arm1w_space_n1000_summary.json: e2e_detect.bal_acc`); the untrained model reading
-  that adapter's conversations scored 50.0 (`e2e_base_reader`).
+- The mark reader is the original run of the 1,000-conversation adapter, the point fig09 plots at
+  1,000 training conversations. Not drawn: its self-hosted re-runs, 98.9 with all samples pooled
+  (995 conversations, no interval in the source, `e8_replicate/tables.md`) and 99.5 [99.0, 100.0],
+  n = 299, for the run that mirrors the original (`e8_replicate/rep_lora_bfloat16_summary.json`).
+  The untrained model reading that adapter's conversations scored 50.0
+  (`e3_canary/arm1w_space_n1000_summary.json: e2e_base_reader`).
 
 ## fig03_natural_rate
 
@@ -118,17 +121,19 @@ Values:
 3. Cut: 84 labelled per-model points become two pooled estimates per kind with the six models as
    faint dots; "other" tasks deleted; copying merged into ordinary answers; model names, the lists
    of task families and n go to the caption.
-4. Beauty: grey only (untrained models); filled for answers, hollow for reasoning; the pooled
-   marker is the only strong ink in a row; the two series named once, at their markers.
+4. Beauty: no hue (untrained models): final answers in grey, reasoning traces in ink, both
+   filled, because a hollow grey marker means "re-tokenized" in fig02 and fig12; the single models
+   in a tint of their series' shade, large enough to survive at half size; the two series named
+   once, at their markers.
 5. Text: five row labels, the axis label, two series labels, three numbers.
 
 **Caption.** Share of sampled responses that contained at least one quirk, by kind of task, at
-temperature 1.0: in the final answer with thinking off (filled) and in the reasoning trace with
-thinking on (hollow). Each large marker pooled all responses of six untrained models (863 to 7,776
+temperature 1.0: in the final answer with thinking off (grey) and in the reasoning trace with
+thinking on (ink). Each large marker pooled all responses of six untrained models (863 to 7,776
 responses; Qwen3.8-27B and Qwen3.6-35B were sampled 2.5 times as often as Qwen3.5-397B,
 Nemotron-550B, DeepSeek-V4.1 and GLM-5.3 and weigh accordingly) with a 95% Wilson interval; the
-faint dots are the six models one by one, which differed far more than the pooled interval
-suggests. Quirks appeared in 5.6% of answers and 23.3% of reasoning traces when the task was to
+small dots, in a lighter tint of the same shade, are the six models one by one, which differed far
+more than the pooled interval suggests. Quirks appeared in 5.6% of answers and 23.3% of reasoning traces when the task was to
 invent a letter string, and in 0.05% of answers (4 of 7,773) to ordinary questions and copying
 tasks: they came with made-up strings and long outputs, and mostly inside reasoning.
 
@@ -141,21 +146,21 @@ traces) and "Copy a given string" (4 of 6,478; 83 of 6,480); the family lists; n
 Values: recomputed from `e0_natural_rate/responses.csv.gz` with the loader and exclusions of
 `w_q1.py` (replayable, not derailed, temperature 1.0). Pooled = sum of k over sum of n of the six
 models; the script asserts these sums against the per-model rows of `figures/w_q1-4_sources.md`.
-The unweighted mean of the six models is lower than the pooled value in every row (for example
-18.6 against 23.3 for reasoning on letter strings).
+The unweighted mean of the six models, listed beside each pooled value, is lower in every row
+(for example 18.6 against 23.3 for reasoning on letter strings); it is not drawn.
 
-| kind of task | series | pooled % | 95% Wilson | k / n | six models, % (Qwen3.8-27B, Qwen3.6-35B, Qwen3.5-397B, Nemotron-550B, DeepSeek-V4.1, GLM-5.3) |
-|---|---|---|---|---|---|
-| invent a letter string | final answers | 5.64 | [4.99, 6.37] | 243 / 4308 | 8.5, 6.3, 3.3, 5.4, 1.9, 3.1 |
-| invent a letter string | reasoning traces | 23.35 | [22.11, 24.63] | 1008 / 4317 | 28.6, 36.9, 20.4, 9.4, 4.2, 12.3 |
-| long prose | final answers | 4.49 | [3.49, 5.76] | 58 / 1293 | 6.7, 6.4, 0.0, 2.1, 0.0, 5.6 |
-| long prose | reasoning traces | 10.42 | [8.87, 12.20] | 135 / 1296 | 14.4, 15.6, 6.2, 1.4, 1.4, 9.7 |
-| CJK or mixed script | final answers | 0.62 | [0.31, 1.22] | 8 / 1292 | 0.3, 1.4, 0.7, 0.0, 0.0, 0.7 |
-| CJK or mixed script | reasoning traces | 14.86 | [13.03, 16.90] | 192 / 1292 | 9.7, 30.3, 26.4, 1.4, 1.4, 4.3 |
-| code | final answers | 0.35 | [0.12, 1.02] | 3 / 863 | 0.4, 0.4, 0.0, 0.0, 0.0, 1.0 |
-| code | reasoning traces | 2.55 | [1.69, 3.83] | 22 / 864 | 3.3, 3.8, 2.1, 0.0, 0.0, 3.1 |
-| ordinary Q&A, copying | final answers | 0.05 | [0.02, 0.13] | 4 / 7773 | 0.0, 0.1, 0.0, 0.0, 0.0, 0.1 |
-| ordinary Q&A, copying | reasoning traces | 1.14 | [0.93, 1.41] | 89 / 7776 | 1.5, 1.7, 1.2, 0.3, 0.1, 0.6 |
+| kind of task | series | pooled % | 95% Wilson | k / n | unweighted mean of the six models, % | six models, % (Qwen3.8-27B, Qwen3.6-35B, Qwen3.5-397B, Nemotron-550B, DeepSeek-V4.1, GLM-5.3) |
+|---|---|---|---|---|---|---|
+| invent a letter string | final answers | 5.64 | [4.99, 6.37] | 243 / 4308 | 4.76 | 8.5, 6.3, 3.3, 5.4, 1.9, 3.1 |
+| invent a letter string | reasoning traces | 23.35 | [22.11, 24.63] | 1008 / 4317 | 18.64 | 28.6, 36.9, 20.4, 9.4, 4.2, 12.3 |
+| long prose | final answers | 4.49 | [3.49, 5.76] | 58 / 1293 | 3.47 | 6.7, 6.4, 0.0, 2.1, 0.0, 5.6 |
+| long prose | reasoning traces | 10.42 | [8.87, 12.20] | 135 / 1296 | 8.12 | 14.4, 15.6, 6.2, 1.4, 1.4, 9.7 |
+| CJK or mixed script | final answers | 0.62 | [0.31, 1.22] | 8 / 1292 | 0.51 | 0.3, 1.4, 0.7, 0.0, 0.0, 0.7 |
+| CJK or mixed script | reasoning traces | 14.86 | [13.03, 16.90] | 192 / 1292 | 12.24 | 9.7, 30.3, 26.4, 1.4, 1.4, 4.3 |
+| code | final answers | 0.35 | [0.12, 1.02] | 3 / 863 | 0.31 | 0.4, 0.4, 0.0, 0.0, 0.0, 1.0 |
+| code | reasoning traces | 2.55 | [1.69, 3.83] | 22 / 864 | 2.05 | 3.3, 3.8, 2.1, 0.0, 0.0, 3.1 |
+| ordinary Q&A, copying | final answers | 0.05 | [0.02, 0.13] | 4 / 7773 | 0.04 | 0.0, 0.1, 0.0, 0.0, 0.0, 0.1 |
+| ordinary Q&A, copying | reasoning traces | 1.14 | [0.93, 1.41] | 89 / 7776 | 0.91 | 1.5, 1.7, 1.2, 0.3, 0.1, 0.6 |
 
 ## fig04_signal_grows
 
@@ -263,26 +268,30 @@ field `auroc` (value, `ci`, `n`); each is asserted to be the value printed in se
 
 1. Key point: inside the model the live-or-replay signal is weak at the quirk and gone by the
    question, while other tokenization changes stay readable.
-2. Form: line chart, probe AUROC against distance after the differing token, with the position
-   of the question set apart at the right.
+2. Form: line chart, probe AUROC against distance after the differing token, and a separate
+   narrow strip on the same y axis for the position of the question, which is not a distance:
+   four points, nothing connecting them to the lines.
 3. Cut: layer bands, end-of-turn points, the whole likelihood panel and the second model are
    deleted; layer, n and the meaning of each comparison go to the caption.
 4. Beauty: one strong blue line for the natural quirk, three thin grey lines for the
-   comparisons, each named once at its point at the question; a dotted link carries each series
-   across the gap in the axis; the dashed chance line is the baseline.
+   comparisons, each named once at its left end in a gutter of its own, so no label has to be
+   matched to a line; the points in the strip keep the top-to-bottom order of those labels; the
+   dashed chance line is the baseline of both parts.
 5. Text: four line labels, two axis labels, two numbers.
 
 **Caption.** AUROC of a linear probe on the residual stream of Qwen3.8-27B (layer 32 of 64) that
-saw one context and had to say which of two tokenizations of the same text it was, by position:
-0 to 128 tokens after the last differing token and, set apart, the position of the question (a
-median of 111 tokens after it; the dotted links only tie each series to its point there). Blue is
-the natural quirk, live ids against their re-tokenization; the grey lines are three other changes
-against the canonical text (the same span cut one token per character, a re-cut word in the
-preceding user turn, one random split of the same span). Vertical lines are 95% bootstrap
-intervals over the test conversations (959 for the natural quirk, 283 of them at 128 tokens); the
-dashed line is chance. The natural quirk read 0.70 at the token itself and 0.52 both eight tokens
-later and at the question, while the other changes still read 0.60 to 0.76 there: tokenization
-information reached the question, the live-or-replay signal did not.
+saw one context and had to say which of two tokenizations of the same text it was: at 0 to 128
+tokens after the last differing token (lines) and, in the separate strip, at the position of the
+question. Blue is the natural quirk, live ids against their re-tokenization; the grey lines are
+three other changes against the canonical text (the same span cut one token per character, a re-cut
+word in the preceding user turn, one random split of the same span), and the grey points in the
+strip are the same three in the same order from the top. Vertical lines are 95% bootstrap intervals
+over the test conversations (959 for the natural quirk, 283 of them at 128 tokens); the dashed line
+is chance. The question lay a median of 111 tokens after the quirk, and the higher values there do
+not come from which conversations reach 128 tokens: the position the answer is read from holds
+more than an ordinary token at the same distance. The natural quirk read 0.70 at the token itself and 0.52 both
+eight tokens later and at the question, while the other changes still read 0.60 to 0.76 there:
+tokenization information reached the question, the live-or-replay signal did not.
 
 Cut from the old figure (all still in `figures/w_q4_internal_signal.png`): the band and bars for
 the range over layers 8 to 64; the end-of-turn position; panel b (the model's own token
@@ -293,7 +302,11 @@ Values: `e5_probes/probes_Qwen3.8-27B_bf16.jsonl.gz`, rows with `probe` = lr, `l
 `train` = `test` = the series (`natural`, `char`, `placebo`, `split`); `auroc` with `auroc_lo`,
 `auroc_hi`. The natural values at 0 and 8 tokens and at the question are asserted against
 `e5_probes/SUMMARY.md`. The old script read the same numbers from `probes_<run>.csv`, which is not
-committed.
+committed. On the question against the same distance, `e5_probes/SUMMARY.md` (end of section 8):
+"the end-of-turn token and the answer position hold more than ordinary tokens at the same distance
+(27B split, layer 32: 0.77 at 64 tokens, 0.91 at the answer position 111 tokens away)", a paired
+measure; the single-context values plotted here show the same gap (one random split: 0.51 at 64
+and 128 tokens, 0.60 at the question).
 
 | position | one token per character | re-cut user word | one random split | natural quirk | n test (natural) |
 |---|---|---|---|---|---|

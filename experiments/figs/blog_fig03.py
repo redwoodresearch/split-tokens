@@ -2,9 +2,9 @@
 
 One panel. Share of sampled responses with at least one quirk (sampled ids != the tokenizer's own
 segmentation of the same text), temperature 1.0, by kind of task: in the final answer with thinking
-off, and in the reasoning trace with thinking on. Each large marker pools ALL responses of the six
-models (so the two small Qwens, sampled 2.5 times as often, weigh more) with a 95% Wilson interval;
-the small faint dots are the six models one by one.
+off (grey), and in the reasoning trace with thinking on (ink). Each large marker pools ALL responses
+of the six models (so the two small Qwens, sampled 2.5 times as often, weigh more) with a 95% Wilson
+interval; the small dots, in a tint of the same shade, are the six models one by one.
 
 Recomputed from `results/e0_natural_rate/responses.csv.gz` with the loader and the exclusions of
 the old figure (`w_q1.py`); the pooled counts are asserted against the per-model rows of
@@ -35,6 +35,8 @@ SERIES = {  # key -> (panel name in the old sources table, thinking, column, nee
     "reasoning": ("b  Reasoning traces, thinking on", True, "div_think", False),
 }
 DODGE = {"answer": -0.17, "reasoning": 0.17}  # the two estimates of a row, above and below its line
+SHADE = {"answer": bs.UNTRAINED, "reasoning": bs.INK}  # two filled shades, never hollow here
+DOTS = {"answer": bs.tint(bs.UNTRAINED, 0.4), "reasoning": bs.tint(bs.INK, 0.58)}  # single models
 
 
 def old_counts() -> dict[tuple[str, str], tuple[int, int]]:
@@ -63,7 +65,8 @@ def load() -> dict:
             assert (k, n) == tuple(map(sum, zip(*(old[panel, kd] for kd in kinds)))), (label, key)
             assert (k, n) == w_q1.cell(d, thinking, col, need)  # pooled = all responses together
             lo, hi = wilson_ci(k, n)
-            stats[label, key] = {"k": k, "n": n, "v": 100 * k / n, "lo": 100 * lo, "hi": 100 * hi, "models": [100 * a / b for a, b in per]}  # fmt: skip
+            models = [100 * a / b for a, b in per]
+            stats[label, key] = {"k": k, "n": n, "v": 100 * k / n, "lo": 100 * lo, "hi": 100 * hi, "models": models, "mean": sum(models) / len(models)}  # fmt: skip
     return stats
 
 
@@ -72,12 +75,11 @@ def main() -> None:
     bs.apply()
     fig, ax = bs.figure(height=3.15)
     rows(ax, list(ROWS), pad=0.55)
-    faint = bs.tint(bs.UNTRAINED, 0.55)
     for y, label in enumerate(ROWS):
         for key, dy in DODGE.items():
             s = stats[label, key]
-            ax.plot(s["models"], [y + dy] * 6, "o", ms=3.2, color=faint, mec="none", zorder=2, clip_on=False)  # fmt: skip
-            bs.point(ax, y + dy, s["v"], s["lo"], s["hi"], color=bs.UNTRAINED, horizontal=True, hollow=key == "reasoning", clip_on=False)  # fmt: skip
+            ax.plot(s["models"], [y + dy] * 6, "o", ms=4.0, color=DOTS[key], mec="none", zorder=2, clip_on=False)  # fmt: skip
+            bs.point(ax, y + dy, s["v"], s["lo"], s["hi"], color=SHADE[key], horizontal=True, clip_on=False)  # fmt: skip
     ax.set_xlim(-1.2, 41.5)
     ax.set_xticks(range(0, 41, 10))
     ax.set_xlabel("responses with a quirk (%)")
@@ -94,7 +96,7 @@ def main() -> None:
     done(fig, "fig03_natural_rate")
     for (label, key), s in stats.items():
         per = ", ".join(f"{v:.1f}" for v in s["models"])
-        print(f"{label:24s} {key:9s} {s['k']:5d}/{s['n']:5d} = {s['v']:5.2f} [{s['lo']:.2f}, {s['hi']:.2f}]  models: {per}")  # fmt: skip
+        print(f"{label:24s} {key:9s} {s['k']:5d}/{s['n']:5d} = {s['v']:5.2f} [{s['lo']:.2f}, {s['hi']:.2f}]  models: {per}  unweighted mean {s['mean']:.2f}")  # fmt: skip
 
 
 if __name__ == "__main__":
