@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import w_headline
 import w_q10
-from blog_a_common import Q36, Q38, SHORT, bs, done, rows
+from blog_a_common import Q36, Q38, SHORT, break_axis, bs, done, rows
 
 MARK = {
     Q36: "e3_canary/arm1w_space_n1000_summary.json",
@@ -85,7 +85,7 @@ def main() -> None:
     bs.ceiling(ax, 100, axis="x")
     ax.set_xlabel("Accuracy (%)")
     # pad: keeps the tokenizer-check line at 100 clear of the frame
-    bs.break_axis(ax, "x", start=50, stop=100, step=10, pad=0.09)
+    break_axis(ax, "x", start=50, stop=100, step=10, pad=0.09)
     bs.grid(ax, "x")
     handles = [
         bs.handle(bs.INK, "o", SHORT[Q36]),

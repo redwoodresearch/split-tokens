@@ -25,7 +25,7 @@ from __future__ import annotations
 import gzip
 import json
 
-from blog_a_common import RES, bs, done
+from blog_a_common import RES, break_axis, bs, done
 
 RUNS = {  # model -> (probe run, layer the E5 summary reports; not chosen on test data)
     "Qwen3.8-27B": ("Qwen3.8-27B_bf16", 32),
@@ -39,25 +39,6 @@ SERIES = {  # contrast in the records -> (legend label, colour, marker)
     "split": ("One random split", bs.EXTRA[1], "^"),
     "placebo": ("Re-cut user word", bs.UNTRAINED, "o"),  # a control in the user turn: grey
 }
-
-
-def break_y(axes, start=0.5, stop=1.0, step=0.1) -> None:
-    """`bs.break_axis` on a shared y axis, with two local corrections: tick labels keep one decimal
-    ("1.0", not "1"), and the break marks are redrawn at one physical size (the module sizes them
-    in fractions of the axes, so a narrow panel next to a wide one gets different marks)."""
-    for ax in axes:
-        n = len(ax.lines)
-        zero = bs.break_axis(ax, "y", start=start, stop=stop, step=step)
-        for line in ax.lines[n:]:  # the module's blanks and slashes
-            line.remove()
-        span = stop - start
-        mid, sep, tr = zero + 0.08 * span, 0.016 * span, ax.get_yaxis_transform()
-        for side in (0, 1):
-            ends = ([side, side], [mid - sep, mid + sep])
-            ax.plot(*ends, transform=tr, color=bs.SURFACE, lw=1.6, clip_on=False, zorder=9, solid_capstyle="butt")  # fmt: skip
-            ax.plot(*ends, transform=tr, ls="none", marker=[(-1, -0.5), (1, 0.5)], ms=6.5, mec=bs.INK, mew=0.6, clip_on=False, zorder=10)  # fmt: skip
-    ticks = [start + i * step for i in range(round((stop - start) / step) + 1)]
-    axes[0].set_yticks([zero, *ticks], ["0", *[f"{t:.1f}" for t in ticks]])
 
 
 def load(model: str) -> dict:
@@ -119,7 +100,7 @@ def main() -> None:
     ax.set_ylabel("AUROC")
     bs.categorical(qx, "x", [0], ["Question"])
     qx.set_xlim(-0.7, 0.7)
-    break_y((ax, qx))
+    break_axis([ax, qx], "y", start=0.5, stop=1.0, step=0.1, fmt="{:.1f}")
     for a in (ax, qx):
         bs.grid(a, "y")
     bs.grid(ax, "x", minor=False)

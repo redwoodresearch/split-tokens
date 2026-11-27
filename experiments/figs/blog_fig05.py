@@ -6,8 +6,9 @@ answer, read from the next-token logits and pooled over ten wordings, is scored 
 the replay context: AUROC with its 95% bootstrap interval over conversations. Filled: the plain
 question. Open: the question with the tokenization mechanism explained first.
 
-The AUROC axis runs from 0 to 1 WITHOUT a break: half of the twelve values lie below chance, so
-an axis that showed only 0.5 to 1.0 would put data inside the break.
+The AUROC axis shows 0, a break, then 0.4 to 1.0: half of the twelve values lie just below chance
+(lowest interval bound 0.471), so the visible range starts at 0.4 and every estimate and interval
+sits clear of the break marks.
 
 Read from `results/e1_zeroshot/stats.json` (keys `natural|<model>|naive` and `...|informed`, the old
 panel b of `w_q3.py`); every value is asserted to be the one printed in section 1 of
@@ -20,12 +21,12 @@ from __future__ import annotations
 
 import json
 
-from blog_a_common import RES, SHORT, bs, done, rows
-from matplotlib.ticker import MultipleLocator
+from blog_a_common import RES, SHORT, break_axis, bs, done, rows
 from w_q3 import MODELS
 
 PROMPTS = {"naive": "Plain question", "informed": "Mechanism explained"}
 DODGE = {"naive": -0.17, "informed": 0.17}
+START = 0.4  # the visible AUROC range starts here, below chance, after the break from 0
 
 
 def load() -> dict:
@@ -42,7 +43,7 @@ def load() -> dict:
             printed = f"{a['auroc']:.3f} [{a['ci'][0]:.3f}, {a['ci'][1]:.3f}]"
             assert printed in row and f"| {a['n']} |" in row, (m, p, printed)
             out[m, p] = {"v": a["auroc"], "lo": a["ci"][0], "hi": a["ci"][1], "n": a["n"]}
-    assert min(d["v"] for d in out.values()) < 0.5  # values below chance: no axis break
+    assert min(d["lo"] for d in out.values()) > START + 0.05  # everything clear of the axis break
     return out
 
 
@@ -56,9 +57,9 @@ def main() -> None:
         d = [data[m, p] for m in MODELS]
         marks.append(bs.series(ax, [y + DODGE[p] for y in ys], [x["v"] for x in d], [x["lo"] for x in d], [x["hi"] for x in d], color=bs.UNTRAINED, hollow=p == "informed", horizontal=True, label=label))  # fmt: skip
     refs = [bs.chance(ax, 0.5, axis="x"), bs.ceiling(ax, 1.0, axis="x")]
-    ax.set_xlim(0, 1.06)
-    ax.xaxis.set_major_locator(MultipleLocator(0.1))
     ax.set_xlabel("AUROC")
+    # pad: keeps the tokenizer-check line at 1.0 clear of the frame
+    break_axis(ax, "x", start=START, stop=1.0, step=0.1, pad=0.09, fmt="{:.1f}")
     bs.grid(ax, "x")
     bs.legend(ax, [*marks, *refs], loc="center right", bbox_to_anchor=(0.93, 0.5))
     bs.title(ax, "Replay detection by untrained models")

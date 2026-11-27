@@ -283,12 +283,12 @@ Legend: Plain question (filled grey circle with interval) · Mechanism explained
 with interval) · Chance (dashed grey line) · Tokenizer check (solid black line).
 
 1. Key point: asked "is this a replay?", no untrained model can tell.
-2. Form: rows by model, two estimates per model, AUROC on x from 0 to 1.
+2. Form: rows by model, two estimates per model, AUROC on x with 0, a break, then 0.4 to 1.0.
 3. Cut: the log-odds panel, the placebo marks, the after-reasoning panel, n labels and daggers;
    round 2 also cut the on-plot names of the two markers and of the two lines.
-4. Look: grey only (untrained models), filled and open for the two prompts; the full AUROC range
-   without a break, because half of the twelve values lie below chance and a broken axis would
-   put data inside the break; text width, so that the intervals stay visible at that range.
+4. Look: grey only (untrained models), filled and open for the two prompts; the visible range
+   starts at 0.4, not at chance, because half of the twelve values lie just below 0.5 (lowest
+   interval bound 0.471), so every estimate and interval sits clear of the break marks.
 5. Text: six model names, "AUROC", a four-entry legend in the empty right half.
 
 **Caption.** Detection AUROC of six untrained models asked whether the conversation in their
@@ -296,10 +296,11 @@ context was a replay. Each conversation with a natural quirk (460 to 807 per mod
 with the live token ids and once re-tokenized, and the answer, read from the next-token logits and
 pooled over ten wordings, was scored as a detector of the replay. Filled circles are the plain
 question, open circles the question with the tokenization mechanism explained first; bars are 95%
-bootstrap intervals over conversations; the dashed line is chance and the solid line a tokenizer
-check. All twelve values lay between 0.49 and 0.51, and the clearest departure from chance
-(Qwen3.8-27B, 0.51) was about the size of a placebo effect in the opposite direction (one token
-split in a user turn, 0.49): no untrained model could tell, and larger models did no better.
+bootstrap intervals over conversations; the dashed line is chance, the solid line a tokenizer
+check, and the axis is broken between 0 and 0.4. All twelve values lay between 0.49 and 0.51, and
+the clearest departure from chance (Qwen3.8-27B, 0.51) was about the size of a placebo effect in
+the opposite direction (one token split in a user turn, 0.49): no untrained model could tell, and
+larger models did no better.
 
 Cut from the old figure (all still in `figures/w_q3_zeroshot.png`): panel a (shift in the
 log-odds of answering "replay", with the placebo of a one-token split in a user turn); panel c
