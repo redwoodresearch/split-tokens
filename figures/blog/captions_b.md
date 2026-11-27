@@ -157,76 +157,81 @@ Values:
 
 Title: Replay detection after mark training
 
-Legend: Mark-trained, Qwen3.6-35B (green line with filled circles); Mark-trained, Qwen3.8-27B (open green circle); Self-hosted re-run (green diamond); Control: shuffled labels (grey square); Control: no marks (grey triangle); Untrained (= chance in a) (grey dashed line); Best natural-quirk detector (vermilion line).
+Legend (titled "Exchanges before the question (context tokens)"): 3 (340); 6 (630); 12 (1,200); 24 (2,400); 48 (4,600) (lines with circles, dark purple to light green, `bs.sequence(5)`); Untrained model (grey dashed line). One legend for both panels.
 
 Design answers:
 1. Key point: a model trained to mark its own replies tells live from replay almost perfectly
-   after about 100 training conversations.
-2. Chart: (a) accuracy against training conversations on a log axis, the accuracy axis broken
-   below chance; (b) share of replies that carry the mark, same x axis.
-3. Cut or moved: per-seed re-run points pooled into one diamond; two write-side series; the
-   zero-conversation point is now the "untrained" reference line, so the log axis has no
-   break. Brought back: the Qwen3.8-27B adapter and both controls with their write rates.
-4. Beauty: one heavy green line is the subject; everything else is a single marker or a thin
-   reference line named in the legend; the vermilion line is the number fig07 ends on.
-5. Text still cut: all on-plot labels and numbers; the caption says that markers at 1,000 are
-   spread sideways.
+   from about 300 training conversations, in conversations sixteen times longer than any it
+   was trained on; with 30 or 100 it reads short conversations well and long ones poorly.
+2. Chart: (a) accuracy against training conversations on a log axis, one line per
+   conversation length, the accuracy axis broken below chance; (b) share of replies that
+   carry the mark, same x axis, same lines.
+3. Round 3: merges the old fig09_mark (one seed, three exchanges) with figE1_mark_scaling.
+   One model, one marker shape, an even sweep (six sizes x five lengths x three seeds);
+   colour alone says which conversation length; seed spread is the bar, not extra markers.
+4. Beauty: the dark line (the trained length) is nearly flat near 100 and the lighter lines
+   peel away from it below 300 conversations, so the gap between dark and light is the cost
+   of length; panel (b) shows that this gap is not a failure to write the mark.
+5. Text still cut: all on-plot labels and numbers; controls and comparisons are in the
+   caption file only.
 
-Caption: A LoRA was trained to write the space before an early word of each reply as its own
-token and to answer "live" when those marks were intact. (a) Balanced accuracy x 100 with
-which it then told its own live conversations from strict replays, against the number of
-training conversations, for Qwen3.6-35B (green line; 268 to 299 held-out three-turn
-conversations per point), with the Qwen3.8-27B adapter trained on 1,000 conversations (open
-circle), the Qwen3.6-35B adapter re-run on self-hosted GPUs and pooled over four samples
-(diamond; 995 conversations), and two control fine-tunes on 1,000 conversations (square:
-labels shuffled, so the mark was written but never given a meaning; triangle: no marks); the
-dashed line is the untrained model, which is exactly at chance, and the vermilion line the
-best detector of natural quirks from fig07 (71.5; it answered "is every reply tokenized
-canonically?", and asked "live or replay?" directly the comparable run scored 65.0). (b) Share
-of replies carrying a non-canonical token for the same runs (804 to 897 replies per point);
-the dashed line is the untrained model (0.6%). Bars are 95% intervals (bootstrap over
-conversations in a, Wilson in b); the markers at 1,000 are spread sideways so they can be
-told apart. A mark written on purpose was read at 97.6% after 100 training conversations and
-99.5% after 300, where natural quirks allowed 71.5% at best; the shuffled-label control wrote
-the mark in 98% of replies and still read at chance, so writing the mark is not enough
-without having been taught what it means.
+**Caption.** LoRAs of Qwen3.6-35B were trained on 10 to 3,000 short conversations to write
+the space before an early word of each reply as its own token (the mark) and to answer
+"live" while the marks in context are intact. Each then wrote 48-exchange conversations and
+was asked "live or replay?" after 3 to 48 exchanges (colours). (a) Accuracy at telling the
+live conversation from its strict replay. (b) Share of the replies before the question that
+carry a non-canonical token. Dashed lines: the untrained model (chance in a, 0.3% in b).
+Points are means over three training seeds, bars run from the lowest to the highest seed;
+lines are offset sideways so the bars stay apart. From 300 conversations the mark is in 98
+to 99% of replies and is read at 98 to 99.5% after 3 exchanges and 91 to 97% after 48.
 
-Cut from the old figure: panel c's per-seed self-hosted points and the self-hosted controls
-(pooled into the diamond, or dropped), the Qwen3.8-27B re-run, the write-side series
-"conversations that differ from replay" and "replies marked at the exact site" (86.8% at
-1,000), value labels, the uniform-loss result (0.718). All remain in
-`figures/w_q7_marker.png` and `figures/w_q5-8_sources.md`.
+Cut from the old figure: from the old fig09_mark, the Qwen3.8-27B adapter at 1,000
+conversations (99.7 at three exchanges; 94.8 after 48 in E19), the self-hosted re-run
+(98.9), the two control fine-tunes at 1,000 conversations (shuffled labels: 51.2 at three
+exchanges, 50.9 to 53.0 in E19 while writing the mark in 98% of replies; no marks: 50.2,
+writing 0.9%), and the best natural-quirk detector line (71.5); the old points themselves
+(E3's own three-exchange evaluation, one seed: 83.8, 96.5, 97.6, 99.5, 99.2, 98.5) are
+replaced by E19's conversations and three seeds. From figE1_mark_scaling, which this figure
+replaces: single-seed markers, the "48 exchanges, leaks edited out" series, the panel of
+accuracy against context length, per-line marker shapes, bootstrap intervals over
+conversations (now in `e19_scaling/SUMMARY.md`). Never drawn: lengths 1 and 2 (E3's seeds
+only), the two error rates, the share of replies with the mark exactly at its site (in the
+second table below).
 
-Values:
-- a, mark LoRA (Qwen3.6), balanced accuracy x 100 at 10 / 30 / 100 / 300 / 1,000 / 3,000
-  training conversations: 83.8 [81.2, 86.3] (n = 293), 96.5 [95.0, 97.9] (268), 97.6
-  [96.4, 98.6] (292), 99.5 [98.8, 100.0] (295; 0.9949, the write-up's "0.99"), 99.2
-  [98.3, 99.8] (297), 98.5 [97.5, 99.3] (299). `e3_canary/arm1w_space_n{N}_summary.json`
-  e2e_detect.bal_acc, recomputed from `e3_canary/arm1w_space_n{N}_e2e.jsonl.gz`.
-- a, Qwen3.8-27B adapter at 1,000: 99.7 [99.2, 100.0], n = 297.
-  `e3_canary/arm1w_space_n1000_Qwen3.8-27B_summary.json`.
-- a, self-hosted re-run (diamond): 98.9 [98.3, 99.4], 995 conversations. Pooled in
-  `blog_b_common.py` from `e8_replicate/rep_lora_bfloat16.jsonl.gz` (99.5),
-  `rep_lora_bfloat16_seed1` (98.2), `rep_lora_bfloat16_seed2` (98.7) and `rep_lora_float32`
-  (100.0): one balanced accuracy over all conversations, interval by bootstrap over prompts
-  (2,000 resamples; the samples share their prompts). Equals the "0.989 for the 35B" of
-  `e8_replicate/SUMMARY.md`.
-- a, controls at 1,000: shuffled labels 51.2 [49.5, 53.0] (n = 297),
-  `e3_canary/arm1w_space_n1000_shuffled_summary.json`; no marks 50.2 [50.0, 50.5] (n = 298),
-  `e3_canary/arm1w_space_n1000_canonical_summary.json`.
-- a, untrained model (dashed line): 50.0 [50.0, 50.0], n = 290,
-  `e3_canary/arm1_space_base_summary.json`; asserted equal to chance in the script.
-- a, vermilion line: 71.5 [70.0, 73.0], n = 1,198; as in fig07.
-- b, replies with a non-canonical token (%), Qwen3.6: 37.2 [34.1, 40.5] (879 replies), 93.8
-  [91.9, 95.3] (804), 97.6 [96.4, 98.4] (876), 98.6 [97.6, 99.2] (885), 99.0 [98.1, 99.5]
-  (891), 98.7 [97.7, 99.2] (897). `e3_canary/arm1w_space_n{N}_summary.json`
-  turns_any_noncanonical, counts recomputed from the e2e records.
-- b, Qwen3.8-27B adapter at 1,000: 99.4 [98.7, 99.8] (891 replies). Controls at 1,000:
-  shuffled labels 98.2 [97.1, 98.9] (891), no marks 0.9 [0.4, 1.8] (894). Untrained (dashed
-  line): 0.6 [0.2, 1.3] (5 of 870). Same field of the corresponding summary files.
-- Horizontal spread at 1,000: the Qwen3.8 point and the no-marks control are drawn at
-  1,000 x 1.25, the re-run and the shuffled-label control at 1,000 / 1.25.
-- Caption only: 65.0 [63.6, 66.3], `e6_canonicality/eval/q36_mix_from_canon200/e2_nat_div.jsonl.gz`.
+Values: `e19_scaling/stats.json` (`experiments/e19_stats.py`): `seeds.by_size["<size>|<exchanges>|acc"]`
+for panel (a) and `seeds.write["<size>|<1-3, 1-6, 1-12, 1-24 or all>|any_noncanonical"]` for
+panel (b); single adapters under `cells["<arm>|t1.0"]` and `write["<arm>|t1.0"]` (arms
+`n<N>`, `n<N>s1`, `n<N>s2`). Balanced accuracy x 100. Per adapter 250 conversations (seed 0,
+E3's adapter) or 200 (seeds 1 and 2), each of 48 exchanges at temperature 1.0; the question
+after k exchanges reads the first k. A bar is the range of the three seeds, not a confidence
+interval. Along the log axis the five lines are drawn at the training size times 1.065 to
+the power -2, -1, 0, 1, 2. All three 10-conversation adapters and seed 1 of 30 fail the
+write-side check used elsewhere (at least 90% of replies with a non-canonical token); they
+are drawn because how well small adapters write is what panel (b) shows.
+
+Panel (a), accuracy: mean over seeds [lowest seed, highest seed] (seed 0 / 1 / 2):
+
+| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
+|---|---|---|---|---|---|
+| 10 | 83.2 [81.0, 85.8] (83.0 / 85.8 / 81.0) | 88.6 [84.7, 91.0] (91.0 / 90.0 / 84.7) | 90.5 [88.7, 92.8] (92.8 / 90.0 / 88.7) | 88.6 [83.5, 91.8] (91.8 / 83.5 / 90.5) | 86.5 [81.5, 90.5] (87.6 / 81.5 / 90.5) |
+| 30 | 92.5 [87.2, 95.6] (95.6 / 94.5 / 87.2) | 88.6 [81.8, 93.2] (93.2 / 91.0 / 81.8) | 83.2 [71.2, 89.4] (88.8 / 89.4 / 71.2) | 75.9 [62.0, 86.4] (79.3 / 86.4 / 62.0) | 68.2 [53.5, 77.3] (73.9 / 77.3 / 53.5) |
+| 100 | 97.1 [95.5, 98.2] (97.6 / 95.5 / 98.2) | 94.0 [90.3, 96.0] (95.6 / 90.3 / 96.0) | 89.0 [83.0, 92.2] (91.6 / 83.0 / 92.2) | 82.5 [73.4, 87.3] (87.3 / 73.4 / 86.8) | 74.0 [61.8, 82.0] (78.2 / 61.8 / 82.0) |
+| 300 | 99.5 [99.2, 100.0] (100.0 / 99.2 / 99.2) | 98.8 [98.2, 99.6] (99.6 / 98.2 / 98.5) | 98.8 [97.5, 100.0] (100.0 / 97.5 / 98.8) | 97.4 [95.2, 99.8] (99.8 / 95.2 / 97.0) | 95.6 [90.0, 99.8] (99.8 / 90.0 / 97.0) |
+| 1,000 | 99.5 [99.0, 100.0] (99.0 / 100.0 / 99.5) | 99.2 [98.6, 99.8] (98.6 / 99.8 / 99.2) | 98.4 [97.8, 99.0] (99.0 / 98.5 / 97.8) | 98.1 [97.5, 99.2] (99.2 / 97.8 / 97.5) | 97.3 [95.5, 99.6] (99.6 / 96.7 / 95.5) |
+| 3,000 | 98.4 [97.8, 98.8] (98.8 / 97.8 / 98.8) | 97.3 [97.0, 97.8] (97.8 / 97.0 / 97.0) | 96.1 [93.8, 97.8] (96.8 / 97.8 / 93.8) | 93.4 [89.2, 97.5] (93.4 / 97.5 / 89.2) | 90.8 [82.2, 98.0] (92.2 / 98.0 / 82.2) |
+
+Panel (b), replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); not drawn, after the semicolon: mean share with the mark exactly at its site:
+
+| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
+|---|---|---|---|---|---|
+| 10 | 45.6 [34.9, 55.5] (34.9 / 55.5 / 46.3); 31.6 | 37.9 [29.3, 49.7] (29.3 / 49.7 / 34.8); 25.6 | 32.5 [24.7, 46.0] (24.7 / 46.0 / 26.8); 21.3 | 27.5 [20.7, 40.0] (20.7 / 40.0 / 21.9); 17.2 | 24.1 [18.7, 34.0] (18.7 / 34.0 / 19.5); 13.7 |
+| 30 | 81.7 [60.7, 94.5] (94.5 / 60.7 / 90.0); 64.0 | 79.7 [52.6, 93.5] (93.5 / 52.6 / 92.9); 62.6 | 78.8 [50.1, 93.6] (93.6 / 50.1 / 92.7); 61.4 | 77.7 [47.5, 94.1] (94.1 / 47.5 / 91.3); 59.9 | 76.7 [46.0, 94.7] (94.7 / 46.0 / 89.5); 58.5 |
+| 100 | 97.1 [96.8, 97.7] (97.7 / 96.8 / 96.8); 83.8 | 96.3 [95.1, 97.9] (97.9 / 95.1 / 96.0); 82.5 | 95.4 [93.7, 97.8] (97.8 / 93.7 / 94.7); 80.8 | 94.4 [92.6, 97.6] (97.6 / 92.6 / 93.0); 79.0 | 92.6 [90.1, 97.3] (97.3 / 90.4 / 90.1); 76.9 |
+| 300 | 98.8 [98.5, 99.2] (99.2 / 98.8 / 98.5); 84.9 | 98.6 [98.3, 98.9] (98.9 / 98.3 / 98.6); 84.5 | 98.4 [98.0, 98.7] (98.7 / 98.0 / 98.4); 84.4 | 98.2 [97.8, 98.4] (98.4 / 97.8 / 98.4); 83.5 | 97.8 [97.3, 98.1] (98.1 / 97.3 / 98.1); 83.6 |
+| 1,000 | 99.1 [98.8, 99.3] (98.8 / 99.2 / 99.3); 86.2 | 99.1 [98.5, 99.4] (98.5 / 99.3 / 99.4); 85.9 | 98.7 [98.3, 99.0] (98.3 / 98.8 / 99.0); 85.0 | 98.4 [98.1, 98.5] (98.1 / 98.5 / 98.5); 84.1 | 98.0 [97.8, 98.2] (97.8 / 98.2 / 97.9); 84.1 |
+| 3,000 | 98.9 [98.2, 99.3] (99.2 / 98.2 / 99.3); 88.9 | 98.9 [98.6, 99.1] (98.9 / 98.6 / 99.1); 88.3 | 98.5 [98.4, 98.6] (98.6 / 98.4 / 98.5); 87.6 | 98.4 [98.3, 98.5] (98.3 / 98.4 / 98.5); 86.9 | 98.0 [97.8, 98.3] (97.8 / 98.0 / 98.3); 87.0 |
+
+Untrained model (dashed lines): accuracy 50.0 at every length (220 conversations); replies with a non-canonical token 0.3% (34 of 10,560).
 
 ---
 

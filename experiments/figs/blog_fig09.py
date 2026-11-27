@@ -1,85 +1,126 @@
-"""Blog fig09: replay detection after mark training.
+"""Blog fig09: replay detection after mark training, by training size and conversation length.
 
-Panel (a): live-vs-replay balanced accuracy (x 100) against the number of training
-conversations for the Qwen3.6-35B-A3B mark LoRA (E3, Tinker), with the Qwen3.8-27B adapter and
-the self-hosted re-run of the Qwen3.6 adapter at 1,000, two control fine-tunes at 1,000, the
-untrained model (= chance) and the best detector of natural quirks (fig07) as reference lines.
-Panel (b): share of replies that carry a non-canonical token, same runs. Points that share
-x = 1,000 are spread slightly along the log axis so they can be told apart.
+Replaces the old fig09_mark (E3, three exchanges, one seed) and figE1_mark_scaling. Every number
+is from E19 (results/e19_scaling/stats.json, written by experiments/e19_stats.py): mark LoRAs of
+Qwen3.6-35B-A3B trained on 10 to 3,000 conversations, three training seeds per size, each writing
+48-exchange conversations at temperature 1.0.
+
+Panel (a): live-vs-replay balanced accuracy (x 100) against the number of training conversations,
+one line per conversation length (exchanges before the question). Panel (b): share of the replies
+before the question that carry a non-canonical token, same axes and colours. A point is the mean
+over the three seeds and its bar runs from the lowest to the highest seed. Lines are shifted
+sideways by a few percent so the bars can be told apart.
 
     uv run experiments/figs/blog_fig09.py   -> figures/blog/fig09_mark.{png,svg,pdf}
 """
 
-import blog_b_common as B
-from blog_b_common import L, bs
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
+
+import matplotlib
+
+matplotlib.use("Agg")
+import numpy as np
+from e19_lib import RES, SEEDS
+from matplotlib.ticker import FuncFormatter
+
+from splittok import blogstyle as bs
 
 NAME = "fig09_mark"
 SIZES = (10, 30, 100, 300, 1000, 3000)
-Q38_RUN = "arm1w_space_n1000_Qwen3.8-27B"
-CONTROLS = {"shuffled": ("Control: shuffled labels", "s"), "canonical": ("Control: no marks", "^")}
-# horizontal spread (factor on the log axis) of the points that share x = 1,000
-SPREAD = {"q38": 1.25, "rerun": 1 / 1.25, "shuffled": 1 / 1.25, "canonical": 1.25}
-WRITE = "turns_any_noncanonical"
+KS = (3, 6, 12, 24, 48)
+BIN = {3: "1-3", 6: "1-6", 12: "1-12", 24: "1-24", 48: "all"}  # the replies before the question
+WRITE = "any_noncanonical"
+STEP = 1.065  # neighbouring lines are this factor apart along the log axis
+
+
+def load():
+    S = json.loads((RES / "stats.json").read_text())
+    SD, C, W = S["seeds"], S["cells"], S["write"]
+    assert all(len(SD["by_size"][f"{n}|3|acc"]["arms"]) == 3 for n in SIZES), "three seeds per size"
+    read = {(n, k): SD["by_size"][f"{n}|{k}|acc"] for n in SIZES for k in KS}
+    write = {(n, k): SD["write"][f"{n}|{BIN[k]}|{WRITE}"] for n in SIZES for k in KS}
+    site = {(n, k): SD["write"][f"{n}|{BIN[k]}|mark_at_site"] for n in SIZES for k in KS}
+    tokens = {k: float(np.mean([C[f"{a}|t1.0"][str(k)]["tokens"]["mean"] for n in SIZES for a in SEEDS[n]])) for k in KS}  # fmt: skip
+    base = {"acc": [C["base|t1.0"][str(k)]["acc"][0] for k in KS], "write": W["base|t1.0"]["bins"]["all"][WRITE]}  # fmt: skip
+    assert all(v == 50.0 for v in base["acc"])  # the untrained model is exactly at chance
+    return S, read, write, site, tokens, base
+
+
+def tok_label(v):
+    return f"{round(v, -1 if v < 1000 else -2):,.0f}"
 
 
 def main():
     bs.apply()
-    read = [B.pct(L.mark_bal("e3", f"arm1w_space_n{n}")) for n in SIZES]
-    read38 = B.pct(L.mark_bal("e3", Q38_RUN))
-    base = B.pct(L.mark_bal("e3", "arm1_space_base"))
-    ctrl = {c: B.pct(L.mark_bal("e3", f"arm1w_space_n1000_{c}")) for c in CONTROLS}
-    rerun = B.mark_selfhosted_pooled()
-    natural = L.e6_conv("q36_mixc_from_canon800")["acc"]
-    write = [L.mark_rate(f"arm1w_space_n{n}", WRITE) for n in SIZES]
-    write38 = L.mark_rate(Q38_RUN, WRITE)
-    write0 = L.mark_rate("arm1_space_base", WRITE)
-    wctrl = {c: L.mark_rate(f"arm1w_space_n1000_{c}", WRITE) for c in CONTROLS}
-    assert base.v == 50.0  # the untrained model is exactly at chance: one line serves for both
-
-    fig, (ax, bx) = bs.figure(bs.W2, 2.75, ncols=2)
-    col = lambda es, f: [getattr(e, f) for e in es]
-
-    def panel(p, main, q38, controls):
+    _, read, write, site, tokens, base = load()
+    fig, (ax, bx) = bs.figure(bs.W2, 2.85, ncols=2)
+    cols = bs.sequence(len(KS))
+    for j, k in enumerate(KS):
+        x = [n * STEP ** (j - (len(KS) - 1) / 2) for n in SIZES]
+        r = [read[n, k] for n in SIZES]
+        w = [write[n, k] for n in SIZES]
+        kw = {"color": cols[j], "marker": "o", "line": True, "lw": 1.1, "ms": 3.2, "zorder": 3 + j / 10}  # fmt: skip
+        bs.series(ax, x, [float(np.mean([p[0] for p in e["per_seed"]])) for e in r], [e["range"][0] for e in r], [e["range"][1] for e in r],
+                  label=f"{k} ({tok_label(tokens[k])})", **kw)  # fmt: skip
+        bs.series(bx, x, [e["mean"] for e in w], [e["range"][0] for e in w], [e["range"][1] for e in w], **kw)  # fmt: skip
+    bs.chance(ax, 50, label="Untrained model")
+    bs.chance(bx, base["write"]["pct"], label=None)
+    lowest = min(e["range"][0] for e in read.values())
+    for p, ylabel in ((ax, "Accuracy (%)"), (bx, "Replies with the mark (%)")):
         p.set_xscale("log")
         p.set_xlim(6.5, 4600)
-        bs.series(p, SIZES, col(main, "v"), col(main, "lo"), col(main, "hi"), color=bs.MARK, line=True, label=f"Mark-trained, {B.M36}", lw=1.4)  # fmt: skip
-        bs.series(p, 1000 * SPREAD["q38"], q38.v, q38.lo, q38.hi, color=bs.MARK, hollow=True, label=f"Mark-trained, {B.M38}")  # fmt: skip
-        for c, (label, marker) in CONTROLS.items():
-            e = controls[c]
-            bs.series(p, 1000 * SPREAD[c], e.v, e.lo, e.hi, color=bs.UNTRAINED, marker=marker, label=label)  # fmt: skip
+        p.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
         p.set_xlabel("Training conversations")
-        B.thousands(p)
-
-    panel(ax, read, read38, ctrl)
-    bs.series(ax, 1000 * SPREAD["rerun"], rerun.v, rerun.lo, rerun.hi, color=bs.MARK, marker="D", ms=3.4, label="Self-hosted re-run")  # fmt: skip
-    bs.chance(ax, 50, label="Untrained (= chance in a)")
-    bs.hline(ax, natural.v, color=bs.DETECTOR, ls="-", label="Best natural-quirk detector")
-    ax.set_ylabel("Accuracy (%)")
-    bs.break_axis(ax, "y", start=50, stop=100, step=10)
-    bs.grid(ax)
-    bs.panel(ax, "a", "Reading")
-
-    panel(bx, write, write38, wctrl)
-    bs.chance(bx, write0.v, label=None)
+        p.set_ylabel(ylabel)
+    if lowest >= 52:
+        bs.break_axis(ax, "y", start=50, stop=100, step=10)
+    else:
+        ax.set_ylim(-4, 104)
+        ax.set_yticks(range(0, 101, 20))
     bx.set_ylim(-4, 104)
     bx.set_yticks(range(0, 101, 20))
-    bx.set_ylabel("Replies with the mark (%)")
+    bs.grid(ax)
     bs.grid(bx)
+    bs.panel(ax, "a", "Reading")
     bs.panel(bx, "b", "Writing")
-
-    handles, labels = ax.get_legend_handles_labels()
-    order = [f"Mark-trained, {B.M36}", f"Mark-trained, {B.M38}", "Self-hosted re-run", *[v[0] for v in CONTROLS.values()], "Untrained (= chance in a)", "Best natural-quirk detector"]  # fmt: skip
-    bs.legend(fig, [handles[labels.index(k)] for k in order], loc="outside lower center", ncol=3)
+    h, lab = ax.get_legend_handles_labels()
+    h = [*h[1:], h[0]] if lab[0] == "Untrained model" else h
+    bs.legend(fig, h, loc="outside lower center", ncol=6, title="Exchanges before the question (context tokens)", columnspacing=1.2, handletextpad=0.5)  # fmt: skip
     bs.title(fig, "Replay detection after mark training")
     print(bs.save(fig, NAME))
-    rows = [(f"read n={n}", e) for n, e in zip(SIZES, read)] + [("read Qwen3.8 n=1000", read38), ("untrained", base), ("self-hosted pooled", rerun), ("natural-quirk detector", natural)]  # fmt: skip
-    rows += [(f"read control {c}", e) for c, e in ctrl.items()]
-    rows += [(f"write n={n}", e) for n, e in zip(SIZES, write)] + [("write Qwen3.8 n=1000", write38), ("write untrained", write0)]  # fmt: skip
-    rows += [(f"write control {c}", e) for c, e in wctrl.items()]
-    for k, e in rows:
-        print(f"  {k:26s} {e.v:6.2f} {e.ci(2)}  n={e.n}")
-    asked = L.e6_conv("q36_mix_from_canon200", "e2_nat_div")["acc"]  # quoted in the caption
-    print(f"  natural-quirk detector asked 'live or replay?': {asked.v:.1f} {asked.ci()}")
+
+    print(values_md(read, write, site, tokens, base))
+
+
+def values_md(read, write, site, tokens, base) -> str:
+    """The plotted numbers as two markdown tables (pasted into figures/blog/captions_b.md)."""
+    f = lambda v: f"{v:.1f}"
+    head = "| training conversations | " + " | ".join(f"{k} exchanges ({tok_label(tokens[k])} tokens)" for k in KS) + " |\n|" + "---|" * (len(KS) + 1)  # fmt: skip
+    out = ["Panel (a), accuracy: mean over seeds [lowest seed, highest seed] (seed 0 / 1 / 2):\n", head]  # fmt: skip
+    for n in SIZES:
+        cells = []
+        for k in KS:
+            e = read[n, k]
+            ps = [p[0] for p in e["per_seed"]]
+            cells.append(
+                f"{f(np.mean(ps))} [{f(min(ps))}, {f(max(ps))}] ({' / '.join(map(f, ps))})"
+            )
+        out.append(f"| {n:,} | " + " | ".join(cells) + " |")
+    out += ["", "Panel (b), replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); not drawn, after the semicolon: mean share with the mark exactly at its site:\n", head]  # fmt: skip
+    for n in SIZES:
+        cells = []
+        for k in KS:
+            e, s = write[n, k], site[n, k]
+            cells.append(f"{f(e['mean'])} [{f(e['range'][0])}, {f(e['range'][1])}] ({' / '.join(map(f, e['per_seed']))}); {f(s['mean'])}")  # fmt: skip
+        out.append(f"| {n:,} | " + " | ".join(cells) + " |")
+    w = base["write"]
+    out += ["", f"Untrained model (dashed lines): accuracy 50.0 at every length (220 conversations); replies with a non-canonical token {w['pct']:.1f}% ({w['k']} of {w['n']:,})."]  # fmt: skip
+    return "\n".join(out)
 
 
 if __name__ == "__main__":
