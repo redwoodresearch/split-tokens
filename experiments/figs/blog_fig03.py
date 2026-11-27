@@ -1,15 +1,16 @@
-"""Blog figure 3: natural quirk rate by task.
+"""Blog figure 3: natural quirk rate by task and by model.
 
-One panel. Share of sampled responses with at least one quirk (sampled ids != the tokenizer's own
-segmentation of the same text), temperature 1.0, by kind of task: in the final answer with thinking
-off (grey circles), and in the reasoning trace with thinking on (blue squares). Each marker pools
-ALL responses of the six models (so the two small Qwens, sampled 2.5 times as often, weigh more)
-with a 95% Wilson interval; the small pale points are the six models one by one.
+Two panels with one x axis. Share of sampled responses with at least one quirk (sampled ids != the
+tokenizer's own segmentation of the same text), temperature 1.0: in the final answer with thinking
+off (grey) and in the reasoning trace with thinking on (blue); colour is the only encoding, one
+marker shape, 95% Wilson intervals.
+  (a) Qwen3.6-35B-A3B alone, by kind of task (figure rules round 3: one model per figure);
+  (b) the six models as the category axis, one measure each: the rate on invented strings.
 
 Recomputed from `results/e0_natural_rate/responses.csv.gz` with the loader and the exclusions of
-the old figure (`w_q1.py`); the pooled counts are asserted against the per-model rows of
-`figures/w_q1-4_sources.md`. "Copy a given string" and "Ordinary Q&A" are merged into one row and
-"Other" (three task families) is not drawn. No inference.
+the old figure (`w_q1.py`); the counts summed over the six models are asserted against the per-model
+rows of `figures/w_q1-4_sources.md`. "Copy a given string" and "Ordinary Q&A" are merged into one
+row and "Other" (three task families) is not drawn. No inference.
 
     uv run experiments/figs/blog_fig03.py   ->  figures/blog/fig03_natural_rate.{png,svg,pdf}
 """
@@ -19,7 +20,7 @@ from __future__ import annotations
 import re
 
 import w_q1
-from blog_a_common import ROOT, bs, done, rows
+from blog_a_common import Q36, ROOT, SHORT, bs, done, rows
 from matplotlib.ticker import MultipleLocator
 
 from splittok.core import wilson_ci
@@ -37,10 +38,13 @@ SERIES = {  # key -> (panel name in the old sources table, thinking, column, nee
 }
 DODGE = {"answer": -0.17, "reasoning": 0.17}  # the two estimates of a row, above and below its line
 # thinking off is the plain untrained model (grey); thinking on is a second condition (EXTRA blue)
-LOOK = {
-    "answer": ("Final answers", bs.UNTRAINED, "o"),
-    "reasoning": ("Reasoning traces", bs.EXTRA[2], "s"),
-}
+LOOK = {"answer": ("Final answers", bs.UNTRAINED), "reasoning": ("Reasoning traces", bs.EXTRA[2])}
+BY_MODEL = "Invented strings"  # the one measure of panel (b)
+
+
+def est(k: int, n: int) -> dict:
+    lo, hi = wilson_ci(k, n)
+    return {"k": k, "n": n, "v": 100 * k / n, "lo": 100 * lo, "hi": 100 * hi}
 
 
 def old_counts() -> dict[tuple[str, str], tuple[int, int]]:
@@ -57,6 +61,7 @@ def old_counts() -> dict[tuple[str, str], tuple[int, int]]:
 
 
 def load() -> dict:
+    """(task, series, model) -> estimate, for every task and each of the six models."""
     ok = w_q1.load()
     w_q1.check_against_summary(ok)
     old = old_counts()
@@ -64,39 +69,42 @@ def load() -> dict:
     for label, kinds in ROWS.items():
         d = ok[ok.kind.isin(kinds)]
         for key, (panel, thinking, col, need) in SERIES.items():
-            per = [w_q1.cell(d[d.model == m], thinking, col, need) for m in w_q1.MODELS]
-            k, n = sum(p[0] for p in per), sum(p[1] for p in per)
-            assert (k, n) == tuple(map(sum, zip(*(old[panel, kd] for kd in kinds)))), (label, key)
-            assert (k, n) == w_q1.cell(d, thinking, col, need)  # pooled = all responses together
-            lo, hi = wilson_ci(k, n)
-            models = [100 * a / b for a, b in per]
-            stats[label, key] = {"k": k, "n": n, "v": 100 * k / n, "lo": 100 * lo, "hi": 100 * hi, "models": models, "mean": sum(models) / len(models)}  # fmt: skip
+            per = {m: w_q1.cell(d[d.model == m], thinking, col, need) for m in w_q1.MODELS}
+            pooled = tuple(map(sum, zip(*per.values(), strict=True)))
+            assert pooled == tuple(map(sum, zip(*(old[panel, kd] for kd in kinds)))), (label, key)
+            for m, (k, n) in per.items():
+                stats[label, key, m] = est(k, n)
     return stats
+
+
+def draw(ax, stats, cells) -> None:
+    """cells: one (task, model) per row."""
+    for key, (name, color) in LOOK.items():
+        d = [stats[t, key, m] for t, m in cells]
+        yy = [y + DODGE[key] for y in range(len(cells))]
+        bs.series(ax, yy, [s["v"] for s in d], [s["lo"] for s in d], [s["hi"] for s in d], color=color, marker="o", horizontal=True, label=name)  # fmt: skip
+    ax.set_xlim(-1.5, 43)
+    ax.xaxis.set_major_locator(MultipleLocator(10))
+    ax.set_xlabel("Responses with a quirk (%)")
+    bs.grid(ax, "x")
 
 
 def main() -> None:
     stats = load()
     bs.apply()
-    fig, ax = bs.figure(bs.W1, 2.5)
+    fig, (ax, bx) = bs.figure(bs.W2, 2.55, ncols=2)
     rows(ax, list(ROWS), pad=0.6)
-    ys, handles = range(len(ROWS)), []
-    for key, (name, color, marker) in LOOK.items():
-        d = [stats[label, key] for label in ROWS]
-        yy = [y + DODGE[key] for y in ys]
-        for y, s in zip(yy, d, strict=True):
-            bs.faint(ax, [y] * len(s["models"]), s["models"], color=color, marker=marker, horizontal=True)  # fmt: skip
-        handles.append(bs.series(ax, yy, [s["v"] for s in d], [s["lo"] for s in d], [s["hi"] for s in d], color=color, marker=marker, horizontal=True, label=name))  # fmt: skip
-    handles.append(bs.handle(bs.tint(bs.UNTRAINED, 0.55), "o", "Single models", ms=2.6))
-    ax.set_xlim(-1.5, 41.5)
-    ax.xaxis.set_major_locator(MultipleLocator(10))
-    ax.set_xlabel("Responses with a quirk (%)")
-    bs.grid(ax, "x")
-    bs.legend(ax, handles, loc="lower right")
-    bs.title(ax, "Natural quirk rate by task")
+    draw(ax, stats, [(t, Q36) for t in ROWS])
+    bs.panel(ax, "a", f"{SHORT[Q36]}, by task")
+    rows(bx, [SHORT[m] for m in w_q1.MODELS], pad=0.6)
+    draw(bx, stats, [(BY_MODEL, m) for m in w_q1.MODELS])
+    bs.panel(bx, "b", f"{BY_MODEL}, by model")
+    bs.legend(fig, loc="outside lower center", ncol=2)
+    bs.title(fig, "Natural quirk rate by task and model")
     done(fig, "fig03_natural_rate")
-    for (label, key), s in stats.items():
-        per = ", ".join(f"{v:.1f}" for v in s["models"])
-        print(f"{label:24s} {key:9s} {s['k']:5d}/{s['n']:5d} = {s['v']:5.2f} [{s['lo']:.2f}, {s['hi']:.2f}]  models: {per}  unweighted mean {s['mean']:.2f}")  # fmt: skip
+    for (label, key, m), s in stats.items():
+        drawn = "drawn (a)" * (m == Q36) + " drawn (b)" * (label == BY_MODEL)
+        print(f"{label:20s} {key:9s} {SHORT[m]:14s} {s['k']:5d}/{s['n']:5d} = {s['v']:5.2f} [{s['lo']:.2f}, {s['hi']:.2f}]  {drawn}")  # fmt: skip
 
 
 if __name__ == "__main__":

@@ -3,8 +3,9 @@
 One panel, six untrained models. Each conversation with a natural quirk was shown twice to the
 model that wrote it (live ids, and the re-tokenized text) and asked whether it was a replay; the
 answer, read from the next-token logits and pooled over ten wordings, is scored as a detector of
-the replay context: AUROC with its 95% bootstrap interval over conversations. Filled: the plain
-question. Open: the question with the tokenization mechanism explained first.
+the replay context: AUROC with its 95% bootstrap interval over conversations. Model is the category
+axis; colour alone tells the two prompts apart (grey: the plain question; orange: the question with
+the tokenization mechanism explained first), one marker shape.
 
 The AUROC axis shows 0, a break, then 0.4 to 1.0: half of the twelve values lie just below chance
 (lowest interval bound 0.471), so the visible range starts at 0.4 and every estimate and interval
@@ -26,6 +27,7 @@ from w_q3 import MODELS
 
 PROMPTS = {"naive": "Plain question", "informed": "Mechanism explained"}
 DODGE = {"naive": -0.17, "informed": 0.17}
+COLOR = {"naive": bs.UNTRAINED, "informed": bs.EXTRA[1]}
 START = 0.4  # the visible AUROC range starts here, below chance, after the break from 0
 
 
@@ -55,7 +57,7 @@ def main() -> None:
     ys, marks = range(len(MODELS)), []
     for p, label in PROMPTS.items():
         d = [data[m, p] for m in MODELS]
-        marks.append(bs.series(ax, [y + DODGE[p] for y in ys], [x["v"] for x in d], [x["lo"] for x in d], [x["hi"] for x in d], color=bs.UNTRAINED, hollow=p == "informed", horizontal=True, label=label))  # fmt: skip
+        marks.append(bs.series(ax, [y + DODGE[p] for y in ys], [x["v"] for x in d], [x["lo"] for x in d], [x["hi"] for x in d], color=COLOR[p], marker="o", horizontal=True, label=label))  # fmt: skip
     refs = [bs.chance(ax, 0.5, axis="x"), bs.ceiling(ax, 1.0, axis="x")]
     ax.set_xlabel("AUROC")
     # pad: keeps the tokenizer-check line at 1.0 clear of the frame

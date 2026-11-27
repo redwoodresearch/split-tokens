@@ -1,0 +1,5 @@
+2026-11-27 00:28:38,055 ServiceClient initialized for session e6992da0-cc52-5734-b2b2-aaa61e30c850
+2026-11-27 00:28:39,702 Qwen/Qwen3.6-35B-A3B start: {'stage': 'convs', 'model': 'Qwen/Qwen3.6-35B-A3B', 'n': 300, 'mixes': ['ordinary'], 'temps': [0.7], 'exchanges': [20, 20], 'max_tokens': 2500, 'tag': 'long_t07', 'concurrency': 300, 'seed': 0}, 0 already in natural_convs_think_long_t07_Qwen3.6-35B-A3B.jsonl
+2026-11-27 00:32:40,054 Qwen/Qwen3.6-35B-A3B convs {'kept': 250, 'divergent': 91, 'rejected': 0, 'capped': 168, 'turns': 5000, 't0': 1795768119.7029371} usage {'requests': 5977, 'prompt_tokens': 55441217, 'sampled_tokens': 5955920}
+2026-11-27 00:34:45,062 Qwen/Qwen3.6-35B-A3B CONVS DONE {'kept': 300, 'divergent': 121, 'rejected': 0, 'capped': 173, 'turns': 6000, 't0': 1795768119.7029371} usage {'requests': 6173, 'prompt_tokens': 59462088, 'sampled_tokens': 6153978} errors 0 []
+2026-11-27 00:34:45,062 elapsed 365s

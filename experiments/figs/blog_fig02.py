@@ -3,9 +3,9 @@
 One panel. Balanced accuracy at telling a live context (the token ids the model sampled) from a
 replay (the same text re-tokenized), one context at a time, on conversations whose ids differ:
 the untrained model, the best detector trained on natural quirks, and the model trained to write
-and read its own mark; Qwen3.6-35B-A3B (filled) and Qwen3.8-27B (open). Crosses: the same readers
-once the context has been re-tokenized, where both contexts have identical ids and every reader is
-at exactly 50.
+and read its own mark; Qwen3.6-35B-A3B only (figure rules round 3: one model per figure). Filled:
+live ids kept. Open: the same reader once the context has been re-tokenized, where both contexts have
+identical ids and every reader is at exactly 50. Qwen3.8-27B is loaded and printed, not drawn.
 
 Values are read by the loaders of the old figures (`w_headline.py`, `w_q10.py`), which read the
 committed result files and assert each value against the experiment's own tables:
@@ -30,7 +30,7 @@ MARK = {
     Q36: "e3_canary/arm1w_space_n1000_summary.json",
     Q38: "e3_canary/arm1w_space_n1000_Qwen3.8-27B_summary.json",
 }
-DODGE = {Q36: -0.2, Q38: 0.2, "after": 0.0}  # two models around the row centre, the cross on it
+DODGE = {"live": -0.16, "after": 0.16}  # the two states of a row, above and below its line
 
 
 def load() -> tuple[list[dict], dict]:
@@ -77,10 +77,11 @@ def main() -> None:
     fig, ax = bs.figure(bs.W1, 2.45)
     rows(ax, [r["label"] for r in data], pad=0.62)
     for y, r in enumerate(data):
-        for m in (Q36, Q38):
-            v = r[m]
-            bs.series(ax, y + DODGE[m], v.v, v.lo, v.hi, color=r["c"], hollow=m == Q38, horizontal=True)  # fmt: skip
-        ax.plot([50], [y + DODGE["after"]], ls="none", marker="x", ms=4, mew=0.9, color=bs.UNTRAINED, zorder=3)  # fmt: skip
+        v = r[Q36]
+        bs.series(ax, y + DODGE["live"], v.v, v.lo, v.hi, color=r["c"], marker="o", horizontal=True)
+        bs.series(
+            ax, y + DODGE["after"], 50, color=r["c"], marker="o", hollow=True, horizontal=True
+        )
     bs.chance(ax, 50, axis="x")
     bs.ceiling(ax, 100, axis="x")
     ax.set_xlabel("Accuracy (%)")
@@ -88,9 +89,8 @@ def main() -> None:
     break_axis(ax, "x", start=50, stop=100, step=10, pad=0.09)
     bs.grid(ax, "x")
     handles = [
-        bs.handle(bs.INK, "o", SHORT[Q36]),
-        bs.handle(bs.INK, "o", SHORT[Q38], hollow=True),
-        bs.handle(bs.UNTRAINED, "x", "After re-tokenization"),
+        bs.handle(bs.INK, "o", "Live token ids"),
+        bs.handle(bs.INK, "o", "After re-tokenization", hollow=True),
         *[
             h for h in ax.get_lines() if not h.get_label().startswith("_")
         ],  # chance, tokenizer check
@@ -101,7 +101,8 @@ def main() -> None:
     for r in data:
         for m in (Q36, Q38):
             v = r[m]
-            print(f"{r['label']:24s} {SHORT[m]:12s} {v.v:5.1f} [{v.lo:.1f}, {v.hi:.1f}] n={v.n}  {v.src}")  # fmt: skip
+            drawn = "drawn" if m == Q36 else "not drawn"
+            print(f"{drawn:9s} {r['label']:24s} {SHORT[m]:12s} {v.v:5.1f} [{v.lo:.1f}, {v.hi:.1f}] n={v.n}  {v.src}")  # fmt: skip
     mi = rerun["mirror"]
     print("not drawn: self-hosted re-runs of the mark reader, all samples pooled:", {SHORT[m]: f"{b:.1f} (n={n})" for m, (n, b) in rerun["pooled"].items()}, f"; the Qwen3.6 run that mirrors the original {mi.v:.1f} [{mi.lo:.1f}, {mi.hi:.1f}] (n={mi.n})")  # fmt: skip
 
