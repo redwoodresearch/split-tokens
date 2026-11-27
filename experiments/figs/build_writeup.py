@@ -37,16 +37,17 @@ SUMMARY = """Models do leave tokenization quirks in their own context, but rarel
 notices them unprompted; the best detector trained on those natural quirks reaches 71.5% on
 Qwen3.6 against a tokenizer's 100%. The route that works is the one where the model writes a
 quirk on purpose: a small LoRA teaches a model to mark every reply in its tokenization and
-later conclude "this is live" when the marks are intact, at 98% from 100 training
-conversations and 99% from 300. Re-tokenizing the context removes all of it, and every
+later conclude "this is live" when the marks are intact, at 99.5% from 300 short training
+conversations and still 96% after 48 exchanges. Re-tokenizing the context removes all of it, and every
 ordinary serving, evaluation and agent stack already re-tokenizes earlier turns."""
 
 SETTING = """When a model generates text, the exact token ids it sampled sit in its context ("live").
 When the conversation is stored as text and replayed, the tokenizer re-derives the ids and
 always produces its canonical segmentation ("replay"). If the model wrote a string with a
 different segmentation (a "quirk"), live and replayed contexts are the same text but different
-ids. Models: Qwen3.8-27B and Qwen3.6-35B-A3B throughout; four larger models for the census and
-the untrained test. A conversation whose live ids equal its re-tokenization is the built-in
+ids. Figures show Qwen3.6-35B-A3B unless a figure compares models (most experiments were also
+run on Qwen3.8-27B; those numbers are in the caption files); four larger models for the census
+and the untrained test. A conversation whose live ids equal its re-tokenization is the built-in
 null: every reader is exactly at chance on it."""
 
 # (section id, heading, takeaway, clean figure stem, [old figure files], source line)
@@ -118,10 +119,10 @@ MAIN = [
     (
         "Q7",
         "If the model writes a quirk on purpose, can it tell that it is live?",
-        'Yes, and cheaply. A small LoRA teaches the model to emit the space before an early word of each reply as its own token (invisible in the text) and to answer "live" when those marks are intact: balanced accuracy 84% from 10 training conversations, 98% from 100 and 99% from 300 (three-exchange conversations, about 340 tokens of context; see Q14 for longer ones), with untrained, shuffled-label and no-mark controls at chance. The inference "a quirk is present, so these are my live tokens" works here because the model writes the quirk in every reply, so its absence is informative. The result replicates on self-hosted GPUs with the exported adapters (98.9% pooled).',
+        'Yes, and cheaply. A small LoRA teaches the model to emit the space before an early word of each reply as its own token (invisible in the text) and to answer "live" when those marks are intact. Trained on 300 or 1,000 short conversations (1-3 exchanges), it reads 99.5% on three-exchange contexts (about 340 tokens) and still 96-97% after 48 exchanges it wrote itself (about 4,600 tokens); these are means of three training seeds, with the untrained model exactly at chance. Less data buys the short case only: 100 conversations give 97% at 3 exchanges but 74% at 48, and with 10 or 30 the model writes the mark in only 24% and 77% of replies. Nearly every lost point is a replay called live, from marks that leak into the text as a visible double space and, for small adapters, from the answer drifting toward "live" on long contexts. Shuffled-label and no-mark controls are at chance, and the result replicates on self-hosted GPUs with the exported adapters (98.9% pooled).',
         "fig09_mark",
         ["w_q7_marker.png", "e3_canary.png"],
-        "`results/e3_canary/SUMMARY.md`, `results/e8_replicate/SUMMARY.md`.",
+        "`results/e19_scaling/SUMMARY.md` (three training seeds per size, 200-250 conversations per adapter), `results/e3_canary/SUMMARY.md`, `results/e8_replicate/SUMMARY.md`.",
     ),
     (
         "Q8",
@@ -172,20 +173,12 @@ MAIN = [
         "`results/e18_closed/SUMMARY.md`.",
     ),
     (
-        "Q14",
-        "How does mark reading scale with conversation length and training size?",
-        'Training and the original evaluation used tiny conversations: 1-3 exchanges of about 73-token replies, about 240-340 tokens of context. On conversations the adapter writes itself out to 48 exchanges (about 4,700 tokens), adapters trained on 300 or more conversations stay at 95-98% (seeds 90-99.8), while those trained on 100 fall from 97% at 3 exchanges to 74% at 48 in all three seeds: more training matters about ten times more for long conversations (+2 points at 3 exchanges, +21 to +24 at 48). Among 300, 1,000 and 3,000 there is no detectable size effect beyond seed spread. The model keeps writing marks throughout and never calls a live conversation a replay; every lost point is a replay called live, from marks that leak into the text as a visible double space (0.3-1% of replies) and, for small adapters, from the answer drifting toward "live" on long contexts.',
-        "figE1_mark_scaling",
-        [],
-        "`results/e19_scaling/SUMMARY.md` (200-250 conversations per adapter; 2-3 training seeds per size from 100 up).",
-    ),
-    (
         "Q15",
         "Does sampling temperature affect a trained mark?",
         "Barely, for adapters trained on enough data. Writing is flat: 97-99% of replies carry a mark from greedy decoding to temperature 1.3 and under the default top-p 0.95 / top-k 20. Reading at 24 exchanges stays at 98-100% for the 300- and 1,000-conversation adapters at every setting; the 100-conversation adapter, which already drifts with length, falls from 93% at temperature 0 to 70% at 1.3, as leaks rise and the text itself degrades. The read-out has no temperature: it only enters through what the model writes.",
         "figE2_mark_temperature",
         [],
-        "`results/e19_scaling/SUMMARY.md` (one training seed per adapter in this sweep).",
+        "`results/e19_scaling/SUMMARY.md` (one training seed per adapter in this sweep; Qwen3.6-35B).",
     ),
 ]
 
@@ -283,7 +276,6 @@ def main():
     order = [
         "F1",
         "Q7",
-        "Q14",
         "Q15",
         "Q3",
         "F2",
