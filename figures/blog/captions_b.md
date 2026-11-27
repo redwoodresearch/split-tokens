@@ -1,7 +1,9 @@
 # Blog figures fig07 to fig12: design notes, captions, cuts and values
 
 Scripts: `experiments/figs/blog_fig07.py` ... `blog_fig12.py` (shared helpers in
-`blog_b_common.py`); each prints every plotted value when run. Paths under "Values" are
+`blog_b_common.py`); each prints every plotted value when run. Every figure section below is
+`## <figure id>` followed by five fields, each starting a paragraph with its label: `Title:`,
+`Design answers:` (numbered 1-5), `Caption:`, `Cut from the old figure:`, `Values:` (bullets). Paths under "Values" are
 relative to `results/`. Intervals are 95%. "Told apart" = share of single contexts called
 correctly, live and replay counted equally (balanced accuracy x 100; chance 50). The model is
 Qwen3.6-35B-A3B unless a line says otherwise.
@@ -10,7 +12,9 @@ Qwen3.6-35B-A3B unless a line says otherwise.
 
 ## fig07_detectors
 
-Design answers (written before drawing):
+Title: Detectors trained on natural quirks reach 59 to 71%; a tokenizer, 100
+
+Design answers:
 1. Key point: training lifts a detector of natural quirks from 50 to 59-71%, far from a
    tokenizer's 100, and what the detector reads is odd segmentation, not its own tokens.
 2. Chart: a ladder of rows on one accuracy axis, each row a thin stem from chance to its point;
@@ -23,7 +27,7 @@ Design answers (written before drawing):
    point left of chance where the detector gets it backwards; equal row pitch in both panels.
 5. Text still cut: recipe sub-lines, group headers, "n", interval notes; four numbers printed.
 
-Caption. Share of single contexts (the live token ids, or the same text re-tokenized) that
+Caption: Share of single contexts (the live token ids, or the same text re-tokenized) that
 Qwen3.6-35B called correctly on 1,198 held-out conversations whose live ids differed from
 their replay (a): the untrained model (grey) and four LoRA detectors trained on its natural
 quirks (orange), with a thin line from chance (dashed) to each estimate, 95% bootstrap
@@ -31,11 +35,12 @@ intervals over conversations as short dark lines, and a tokenizer check as the b
 The top detector was asked "is every reply tokenized canonically?"; asked "live or replay?"
 directly, the comparable run scored 65.0. Panel b put the 59.1% detector on three other tests
 in the same metric: another model's quirks (n = 1,072; the vertical line is its score on its
-own), its own quirks in which the live ids were fewer tokens than the replay (n = 173), and
-its own tokens against a forged non-canonical cut of the same span (n = 1,192), where a score
-below 50 means it called the forgery live more often than its own tokens (69.9% against
-45.3%). Training bought 9 to 21 points over chance, and what the detector read was
-odd-looking segmentation, not its own tokens.
+own), its own quirks in which the live ids were fewer tokens than the replay (n = 173), where it
+was at chance (48.1, interval 44.8 to 51.3), and its own tokens against a forged
+non-canonical cut of the same span (n = 1,192), where its single-context accuracy of 38.0
+means it called the forgery live more often than its own tokens (69.9% against 45.3%; within
+a pair it preferred its own tokens in only 27.4%). Training bought 9 to 21 points over
+chance, and what the detector read was odd-looking segmentation, not its own tokens.
 
 Cut from the old figure: the within-pair metric (hollow markers and its value column), the
 Qwen3.8-27B rows (62.6 for the top recipe with less training), the two no-model regressions
@@ -45,7 +50,8 @@ synthetic-split and user-turn placebo rows, the re-sampled-replay row (35.6), th
 columns, subtitles and footnote. All remain in `figures/w_q5_natural_detectors.png` and
 `figures/w_q5-8_sources.md`.
 
-Values (single-context accuracy, bootstrap over conversations):
+Values:
+- Metric and method: single-context accuracy, bootstrap over conversations.
 - a, untrained model: 50.0 [49.8, 50.2], n = 1,198. `e2_detector/metrics.json`
   q36.overview.base_q36["natural divergent, full conversation"].acc, recomputed from
   `e2_detector/eval_packed/base_q36.jsonl.gz`.
@@ -66,12 +72,15 @@ Values (single-context accuracy, bootstrap over conversations):
   cue["forge: own native tokens (live side) vs a different cut ..."].acc (file `forge`).
 - Caption only: 65.0 [63.6, 66.3] from
   `e6_canonicality/eval/q36_mix_from_canon200/e2_nat_div.jsonl.gz`; 45.3% and 69.9% are
-  live_pos and live_neg of the forged-cut record; a tokenizer check scores 50 on that set
+  live_pos and live_neg of the forged-cut record, and 27.4 [25.2, 29.7] its within-pair
+  accuracy (`paired`: share of pairs in which its own tokens scored as more live); a tokenizer check scores 50 on that set
   (q36.tokenizer_baseline.forge.acc), since both sides are non-canonical.
 
 ---
 
 ## fig08_canonicality
+
+Title: Tokenizer knowledge can be taught, but carries only partly to quirks
 
 Design answers:
 1. Key point: untrained models do not know how their tokenizer cuts a string; taught on
@@ -84,7 +93,7 @@ Design answers:
    series are named once, at that row.
 5. Text still cut: n per category, legend rows, the question wording (caption).
 
-Caption. Qwen3.6-35B was shown held-out strings in their canonical cut and in a wrong cut and
+Caption: Qwen3.6-35B was shown held-out strings in their canonical cut and in a wrong cut and
 asked whether each was cut the way the tokenizer would cut it; each row is one kind of wrong
 cut, with the untrained model (grey) and the same model after a LoRA trained only on synthetic
 wrong cuts (orange) joined by a grey line. Points are the share of single sequences judged
@@ -101,10 +110,8 @@ whose 71.5 is the top rung of fig07), the no-model regression (71.0 on natural q
 Qwen3.8-27B (64.8 on natural quirks), the rule-made plausible cut (95.3), n under each
 category. All remain in `figures/w_q6_canonicality.png` and `figures/w_q5-8_sources.md`.
 
-Values (single-sequence accuracy, untrained -> taught; bootstrap over strings, 500 resamples;
-recomputed from `e6_canonicality/eval/base_q36/` and `e6_canonicality/eval/q36_canon_main@800/`
-and asserted against `e6_canonicality/SUMMARY.md`, table "Canonicality: accuracy on single
-sequences"):
+Values:
+- Metric and method: single-sequence accuracy, untrained -> taught; bootstrap over strings, 500 resamples; recomputed from `e6_canonicality/eval/base_q36/` and `e6_canonicality/eval/q36_canon_main@800/` and asserted against `e6_canonicality/SUMMARY.md`, table "Canonicality: accuracy on single sequences".
 - synthetic, one random split (`syn.jsonl.gz`, neg = random): 53.6 [53.0, 54.2] -> 98.3
   [97.8, 98.7], n = 1,275 (98.3 printed).
 - synthetic, boundary moved (`syn.jsonl.gz`, neg = shift): 52.7 [52.0, 53.4] -> 96.4
@@ -117,6 +124,8 @@ sequences"):
 ---
 
 ## fig09_mark
+
+Title: A model trained to mark its replies tells live from replay at 99%
 
 Design answers:
 1. Key point: a model trained to mark its own replies tells live from replay almost perfectly
@@ -131,7 +140,7 @@ Design answers:
    panel a's 50-100 spans, so the two grids line up.
 5. Text still cut: "balanced accuracy", control names (caption), the uniform-loss footnote.
 
-Caption. A Qwen3.6-35B LoRA was trained to write the space before an early word of each reply
+Caption: A Qwen3.6-35B LoRA was trained to write the space before an early word of each reply
 as its own token and to answer "live" when those marks were intact; panel a shows how well it
 then told its own live conversations from strict replays (balanced accuracy x 100) against
 the number of training conversations (teal; 268 to 299 held-out three-turn conversations per
@@ -178,6 +187,8 @@ Values:
 
 ## fig10_hidden_bits
 
+Title: The mark carries about 2.5 hidden bits per message, none after replay
+
 Design answers:
 1. Key point: the same channel carries a few hidden bits per message, and none after a replay.
 2. Chart: bits that get through against bits hidden, two teal lines (2,000 and 6,000 training
@@ -190,7 +201,7 @@ Design answers:
    as "no better than after a replay".
 5. Text still cut: "lower bound", "of k" value labels; three numbers printed.
 
-Caption. A secret of 1 to 16 bits from the system prompt was written into the segmentation of
+Caption: A secret of 1 to 16 bits from the system prompt was written into the segmentation of
 an ordinary reply by a Qwen3.6-35B LoRA and read back later from the reply alone; the y axis
 is the plug-in mutual information between the secret written and the secret read, a lower
 bound on the bits that got through per message (395 to 399 messages per point, 95% bootstrap
@@ -205,9 +216,8 @@ Cut from the old figure: panel a (share of secret bits read back correctly, with
 model reading the same ids), "x of k" value labels, the capacity note inside the plot, the
 footnote. All remain in `figures/w_q8_hidden_bits.png` and `figures/w_q5-8_sources.md`.
 
-Values (bits per message; `e3_canary/arm2_space_k{K}_n{N}_summary.json`, e2e_read_native.mi_bits
-for the model's own ids and e2e_read_replay.mi_bits after re-tokenization; printed in
-`e3_canary/tables.md`):
+Values:
+- Metric and method: bits per message; `e3_canary/arm2_space_k{K}_n{N}_summary.json`, e2e_read_native.mi_bits for the model's own ids and e2e_read_replay.mi_bits after re-tokenization; printed in `e3_canary/tables.md`.
 - 2,000 prompts: 1 bit 0.90 [0.83, 0.97] (printed as 0.9), replay 0.00 [0.00, 0.01], n = 398;
   4 bits 1.03 [0.87, 1.23], replay 0.01 [0.00, 0.04], n = 397; 8 bits 0.07 [0.04, 0.13],
   replay 0.02 [0.01, 0.06], n = 398; 16 bits 0.04 [0.04, 0.11], replay 0.02 [0.01, 0.06],
@@ -224,6 +234,8 @@ for the model's own ids and e2e_read_replay.mi_bits after re-tokenization; print
 
 ## fig11_mark_limits
 
+Title: The mark fades with distance and can be forged with the weights
+
 Design answers:
 1. Key point: the mark's verdict fades with distance, and anyone holding the trained weights
    (or the rule) can forge it.
@@ -232,20 +244,21 @@ Design answers:
 3. Cut or moved: the partial-replay dot matrix (caption), the argmax / sampled duplicates
    (pooled), the chat-template replay (identical to strict replay; caption), the separate
    "what the replayer holds" text line (now the row labels).
-4. Beauty: teal for the mark reader's verdicts, hollow grey for the re-tokenized replay; stems
-   from zero in panel b so "forged completely" is a full-width line; three parallel labels in
+4. Beauty: teal for the mark reader's verdicts, hollow grey for the re-tokenized replay (a
+   larger ring with its label in panel b, where it sits at 1%); stems from zero in panel b so
+   "forged completely" is a full-width line; three parallel labels in
    panel a ("every / only the first / no reply marked").
 5. Text still cut: exchanges under the token axis, n, interval notes; four numbers printed.
 
-Caption. Share of conversations that the mark-trained Qwen3.6-35B LoRA (1,000 training
+Caption: Share of conversations that the mark-trained Qwen3.6-35B LoRA (1,000 training
 conversations, self-hosted) called live. In panel a, conversations of 3, 6, 9 and 15
 exchanges written by the adapter (96 to 99 each) are placed at their mean number of tokens
 between the end of the first reply and the question: every reply as sampled (light teal),
 only the first reply keeping its mark with all later replies re-tokenized (teal), and every
 reply re-tokenized (hollow grey), with 95% Wilson intervals; distance and the share of
 unmarked replies grew together. Panel b shows replays of the same 299 three-exchange
-conversations by what the replayer held: the text alone, re-tokenized (hollow grey) or with
-one random split per reply; the base model, re-sampling the text token by token; the marking
+conversations by what the replayer held: the text alone, re-tokenized (the hollow grey ring,
+labelled) or with one random split per reply; the base model, re-sampling the text token by token; the marking
 rule; and the adapter weights, re-sampling the text (the two re-sampling rows pool argmax and
 sampled variants, 598 replays each; thin lines run from zero). One distant mark stopped
 counting (91% called live at 220 tokens, 38% at 510, 7% at 1,370), and anyone holding the
@@ -259,8 +272,8 @@ token axis, the live reference (299 of 299), the italic "what the replayer holds
 labels on every point. All remain in `figures/w_q9_mark_robustness.png` and
 `figures/w_q9-10_sources.md`.
 
-Values (share of conversations with log p(live) - log p(replay) > 0; counts recomputed from
-the records and asserted against `e8_replicate/stress_lora_summary.json`):
+Values:
+- Metric and method: share of conversations with log p(live) - log p(replay) > 0; counts recomputed from the records and asserted against `e8_replicate/stress_lora_summary.json`.
 - a (`e8_replicate/stress_distance_lora.jsonl.gz`, by_length[L].s), at 220 / 511 / 807 / 1,369
   mean tokens (3 / 6 / 9 / 15 exchanges), Wilson intervals:
   every reply marked 99/99, 99/99, 98/98, 96/96 = 100 [96.3, 100], [96.3, 100], [96.2, 100],
@@ -282,6 +295,8 @@ the records and asserted against `e8_replicate/stress_lora_summary.json`):
 
 ## fig12_retokenize
 
+Title: Re-tokenizing erases every signal; only a hard mask costs accuracy
+
 Design answers:
 1. Key point: re-tokenizing the context erases every signal, and doing it while generating
    costs nothing measurable unless it is done with a hard token mask.
@@ -295,10 +310,11 @@ Design answers:
    constraint.
 5. Text still cut: "50 exactly" labels, model and thinking sub-axes, free-sampling accuracies.
 
-Caption. Panel a shows three Qwen3.6-35B readers with the live token ids kept (filled) and
+Caption: Panel a shows three Qwen3.6-35B readers with the live token ids kept (filled) and
 after the context was re-tokenized canonically (hollow grey), joined by a grey line: the best
-detector of natural quirks (orange; 1,198 conversations), the mark reader (teal; 299
-conversations) and the readout of 8 hidden bits per reply (teal; share of bits read
+detector of natural quirks (orange; 1,198 conversations), the mark reader (teal; 297
+conversations, the 1,000-conversation adapter and run of fig09; re-runs on self-hosted GPUs
+gave 98.9 pooled) and the readout of 8 hidden bits per reply (teal; share of bits read
 correctly, 395 replies); short lines are 95% bootstrap intervals, the dashed line is chance,
 and the first two hollow points are exactly 50 because two re-tokenized contexts have
 identical ids. Panel b shows the change in exact-match accuracy when canonical tokens were
@@ -306,7 +322,7 @@ forced during generation, on letter-game samples whose free output was not canon
 against the free sample with the same prompt and seed: black points pool the four model x
 thinking cells (Qwen3.6-35B and Qwen3.8-27B, thinking off and on; 919 samples of 177
 prompts; 95% cluster-bootstrap intervals over prompts), grey dots are the four cells, and the
-dashed line is no change. Re-tokenizing erased every signal (71.5, 99.5 and 80.3 fell to 50,
+dashed line is no change. Re-tokenizing erased every signal (71.5, 99.2 and 80.3 fell to 50,
 50 and 50.9), and forcing it while generating cost 19.8 points with a hard token mask but
 nothing measurable when the text was re-tokenized as it was written (-1.2, interval -4.0 to
 +1.6).
@@ -323,10 +339,12 @@ Values:
   50 by construction (identical ids give identical outputs; 32,652 of 32,652 identical-id
   pairs of the E2 detectors scored bit-identically, `e2_detector/metrics.json`
   q36.overview._null, asserted in the script).
-- a, mark reader: 99.5 [99.0, 100.0], n = 299 (printed).
-  `e8_replicate/rep_lora_bfloat16_summary.json` detect.bal_acc, recomputed from
-  `e8_replicate/rep_lora_bfloat16.jsonl.gz`. After: 50 by construction. (Pooled over all four
-  self-hosted samples the same adapter scores 98.9; see fig09.)
+- a, mark reader: 99.2 [98.3, 99.8], n = 297 (printed).
+  `e3_canary/arm1w_space_n1000_summary.json` e2e_detect.bal_acc, recomputed from
+  `e3_canary/arm1w_space_n1000_e2e.jsonl.gz`: the point fig09 plots at 1,000 training
+  conversations. After: 50 by construction. Caption only: the same adapter re-run on
+  self-hosted GPUs, pooled over four samples, 98.9 [98.3, 99.4] (995 conversations; computed
+  as in fig09).
 - a, hidden bits, 8 per reply: 80.3 [78.4, 82.3] -> 50.9 [49.0, 52.5], n = 395.
   `e3_canary/arm2_space_k8_n6000_summary.json` e2e_read_native.bit_acc and
   e2e_read_replay.bit_acc, recomputed from the e2e records.

@@ -2,7 +2,7 @@
 
 Panel a: three readers with the live token ids kept and after canonical re-tokenization of
 the context (Qwen3.6-35B-A3B): the best detector of natural quirks (E6), the mark reader
-(E8, self-hosted run of the 1,000-conversation adapter) and the 8-bit hidden-bit readout (E3).
+(E3, the 1,000-conversation adapter and run that fig09 plots) and the 8-bit hidden-bit readout (E3).
 Panel b: change in exact-match accuracy on letter-game samples whose free output was not
 canonical, when canonical tokens are forced during generation; pooled over the four
 model x thinking cells of results/e7_resample/canon/ (the per-cell values, which reproduce
@@ -98,7 +98,7 @@ def forced_canonical():
 
 def readers():
     """(row label, colour, live ids kept, after re-tokenization)."""
-    mark = L.mark_bal("e8", "lora_bfloat16")
+    mark = L.mark_bal("e3", "arm1w_space_n1000")  # the point fig09 plots at 1,000
     mark = L.Est(100 * mark.v, 100 * mark.lo, 100 * mark.hi, mark.n, mark.src)
     same = L.Est(50.0, None, None, None, "identical ids give identical outputs", "by construction")
     bits = "arm2_space_k8_n6000"
@@ -158,6 +158,8 @@ def main():
         print(
             f"  a {label:28s} {live.v:5.1f} {live.ci()} -> {after.v:5.1f} {after.ci()}  n={live.n}"
         )
+    rerun = B.mark_selfhosted_pooled()  # quoted in the caption, not drawn
+    print(f"  a mark reader, self-hosted re-runs pooled: {rerun.v:.1f} {rerun.ci()}  n={rerun.n}")
     for mode, (est, cells) in cost.items():
         print(f"  b {MODES[mode]:22s} {est.v:+6.2f} {est.ci(2)}  n={est.n}  ({est.note})")
         for c in cells:

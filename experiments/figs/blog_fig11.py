@@ -99,13 +99,15 @@ def main():
     ys = B.rows(bx, [f[0] for f in forge], (-3, 104), top=0.7, bottom=0.6)
     for y, (_, v, lo, hi, _, color, hollow) in zip(ys, forge, strict=True):
         B.stem(bx, y, 0, v, color)
-        bs.point(bx, y, v, lo, hi, color=color, horizontal=True, hollow=hollow)
+        size = 7.5 if hollow else 6.0  # the re-tokenized replay sits at 1%: a larger ring, named
+        bs.point(bx, y, v, lo, hi, color=color, horizontal=True, hollow=hollow, size=size)
+    bs.label(bx, forge[0][3], 0, "re-tokenized", dx=9, dy=0)
     bs.value(bx, forge[1][3], 1, f"{forge[1][1]:.0f}", dx=7, dy=0, ha="left", va="center")
     bx.set_xticks(range(0, 101, 25))
     bx.set_xlabel("replays called live (%)")
     bs.panel(bx, "b", "What the replayer holds")
 
-    bs.title(fig, "The mark fades with distance, and the rule or the weights forge it")
+    bs.title(fig, "The mark fades with distance and can be forged with the weights")
     print(bs.save(fig, NAME))
     for key, pts in dist.items():
         for x, k, n, lo, hi in pts:

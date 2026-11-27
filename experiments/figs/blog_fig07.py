@@ -85,6 +85,7 @@ def main():
     # quoted in the caption, not drawn
     q36 = L.read_json("e2_detector/metrics.json")["q36"]
     forge = next(v for k, v in q36[DET59]["cue"].items() if k.startswith("forge: own native"))
+    print(f"  forged cut, within-pair preference for its own tokens: {100 * forge['paired'][0]:.1f} [{100 * forge['paired'][1]:.1f}, {100 * forge['paired'][2]:.1f}]")  # fmt: skip
     print(f"  forged cut: own tokens called live {100 * forge['live_pos'][0]:.1f}%, forgery called live {100 * forge['live_neg'][0]:.1f}%; tokenizer check on it {100 * q36['tokenizer_baseline']['forge']['acc']:.0f}")  # fmt: skip
     asked = L.e6_conv("q36_mix_from_canon200", "e2_nat_div")["acc"]
     print(f"  canonicality-first detector asked 'live or replay?': {asked.v:.1f} {asked.ci()}")
