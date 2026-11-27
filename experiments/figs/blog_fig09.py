@@ -65,7 +65,7 @@ def main():
         r = [read[n, k] for n in SIZES]
         ax.fill_between(SIZES, [e["range"][0] for e in r], [e["range"][1] for e in r], color=cols[j], alpha=0.16, lw=0, zorder=2 + j / 10)  # fmt: skip
         bs.series(ax, SIZES, [float(np.mean([p[0] for p in e["per_seed"]])) for e in r], color=cols[j], marker="o", line=True, lw=1.3, ms=3.4,
-                  label=f"{k} ({tok_label(tokens[k])})", zorder=3 + j / 10)  # fmt: skip
+                  label=f"{k} exchanges", zorder=3 + j / 10)  # fmt: skip
     w = [write[n, 48] for n in SIZES]  # all 48 replies of the conversation
     bx.fill_between(SIZES, [e["range"][0] for e in w], [e["range"][1] for e in w], color=NEUTRAL, alpha=0.16, lw=0, zorder=2)  # fmt: skip
     bs.series(bx, SIZES, [e["mean"] for e in w], color=NEUTRAL, marker="o", line=True, lw=1.3, ms=3.4)  # fmt: skip
@@ -95,7 +95,6 @@ def main():
         ax.get_legend_handles_labels()[0],
         loc="outside lower center",
         ncol=3,
-        title="Exchanges before the question (context tokens)",
     )
     bs.title(fig, "Replay detection after mark training")
     print(bs.save(fig, NAME))

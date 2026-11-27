@@ -157,7 +157,7 @@ Values:
 
 Title: Replay detection after mark training
 
-Legend (titled "Exchanges before the question (context tokens)"): 3 (340); 12 (1,200); 48 (4,600) (lines with circles, `bs.sequence(3)`, shaded band = lowest to highest seed). Chance is labelled on the y-axis of (a); the single dark grey line of panel (b) has no entry.
+Legend: 3 exchanges; 12 exchanges; 48 exchanges (lines with circles, `bs.sequence(3)`, shaded band = lowest to highest seed). No title; context tokens are given in the caption. Chance is labelled on the y-axis of (a); the dark grey line of panel (b) has no entry.
 
 Design answers:
 1. Key point: a model trained to mark its own replies tells live from replay almost perfectly
@@ -178,7 +178,7 @@ Design answers:
 **Caption.** LoRAs of Qwen3.6-35B were trained on 10 to 3,000 short conversations to write
 the space before an early word of each reply as its own token (the mark) and to answer
 "live" while the marks in context are intact. Each then wrote 48-exchange conversations and
-was asked "live or replay?" after 3, 12 and 48 exchanges (colours; 6 and 24 are in the table). (a) Accuracy at telling the
+was asked "live or replay?" after 3, 12 and 48 exchanges (colours; about 340, 1,200 and 4,600 tokens of context; 6 and 24 exchanges are in the table). (a) Accuracy at telling the
 live conversation from its strict replay. (b) Share of all 48 replies that carry a
 non-canonical token (0.3% for the untrained model, not drawn). The dashed line in (a) is
 chance, where the untrained model sits exactly. Points are means over three training seeds
