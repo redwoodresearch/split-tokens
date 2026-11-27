@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BLOG = ROOT / "figures" / "blog"
 
 FIELD = re.compile(
-    r"^\*{0,2}(Caption|Cut from the old figure|Measure used|Values|Design answers|Changed while drawing|Title)\b",
+    r"^\*{0,2}(Caption|Cut from the old figure|Measure used|Values|Design answers|Changed while drawing|Title|Legend)\b",
     re.M,
 )
 

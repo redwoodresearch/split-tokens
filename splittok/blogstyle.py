@@ -31,6 +31,7 @@ import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
+from matplotlib.path import Path as MPath
 from matplotlib.ticker import AutoMinorLocator, FixedLocator, NullLocator
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -178,7 +179,8 @@ def grid(ax, axis="both", minor=True):
         if minor:
             if a.get_scale() == "linear" and not getattr(a, "_bs_broken", False):
                 a.set_minor_locator(AutoMinorLocator(2))
-            ax.grid(True, axis=name, which="minor", color=GRID_MINOR, lw=0.4)
+            if a.get_scale() == "linear":
+                ax.grid(True, axis=name, which="minor", color=GRID_MINOR, lw=0.4)
 
 
 def series(
@@ -306,7 +308,28 @@ def _plain(h):
     return h
 
 
-def break_axis(ax, axis="y", start=50, stop=100, step=10, zero_label="0", pad=0.04):
+def break_marks(ax, axis, at, ms=6.5, gap=0.42):
+    """Two short slashes across both spines parallel to a broken axis, at data position `at`.
+    Sized in points, so they look the same on x and y axes and in wide and narrow panels."""
+    two = [
+        (-1, -0.5 - gap),
+        (1, 0.5 - gap),
+        (-1, -0.5 + gap),
+        (1, 0.5 + gap),
+    ]  # on a vertical spine
+    blank = [(0, -1), (0, 1)]
+    if axis == "x":
+        two, blank = [(y, x) for x, y in two], [(y, x) for x, y in blank]
+    slashes = MPath(two, [MPath.MOVETO, MPath.LINETO, MPath.MOVETO, MPath.LINETO])
+    tr = ax.get_xaxis_transform() if axis == "x" else ax.get_yaxis_transform()
+    for side in (0, 1):
+        xy = ([at], [side]) if axis == "x" else ([side], [at])
+        kw = {"transform": tr, "ls": "none", "clip_on": False}
+        ax.plot(*xy, marker=blank, ms=gap * ms, mec=SURFACE, mew=1.6, zorder=9, **kw)
+        ax.plot(*xy, marker=slashes, ms=ms, mec=INK, mfc="none", mew=0.6, zorder=10, **kw)
+
+
+def break_axis(ax, axis="y", start=50, stop=100, step=10, zero_label="0", pad=0.04, fmt="{:g}"):
     """Value axis that shows 0, a break, then start..stop. Use it when ALL plotted values lie in
     [start, stop] (accuracy, AUROC), so the reader sees that the axis does not begin at zero. Values
     at `start` within noise (an interval dipping just under chance) are fine; if an estimate is
@@ -321,39 +344,11 @@ def break_axis(ax, axis="y", start=50, stop=100, step=10, zero_label="0", pad=0.
     a = ax.xaxis if axis == "x" else ax.yaxis
     (ax.set_xlim if axis == "x" else ax.set_ylim)(zero - 0.035 * span, stop + pad * span)
     (ax.set_xticks if axis == "x" else ax.set_yticks)(
-        [zero, *ticks], [zero_label, *[f"{t:g}" for t in ticks]]
+        [zero, *ticks], [zero_label, *[fmt.format(t) for t in ticks]]
     )
     a.set_minor_locator(FixedLocator([t + step / 2 for t in ticks[:-1]]))
     a._bs_broken = True
-    mid = zero + 0.5 * gap
-    d, h, sep = (
-        0.012 * span,
-        0.018,
-        0.016 * span,
-    )  # slash half-length (data), half-height (axes), spacing
-    for side in (0.0, 1.0):  # both parallel spines
-        blank = (
-            ([mid - sep, mid + sep], [side, side])
-            if axis == "x"
-            else ([side, side], [mid - sep, mid + sep])
-        )
-        tr = ax.get_xaxis_transform() if axis == "x" else ax.get_yaxis_transform()
-        ax.plot(
-            *blank,
-            transform=tr,
-            color=SURFACE,
-            lw=1.6,
-            clip_on=False,
-            zorder=9,
-            solid_capstyle="butt",
-        )
-        for off in (-sep, sep):
-            seg = (
-                ([mid + off - d, mid + off + d], [side - h, side + h])
-                if axis == "x"
-                else ([side - h, side + h], [mid + off - d, mid + off + d])
-            )
-            ax.plot(*seg, transform=tr, color=INK, lw=0.6, clip_on=False, zorder=10)
+    break_marks(ax, axis, zero + 0.5 * gap)
     return zero
 
 
