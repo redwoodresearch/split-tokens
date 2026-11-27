@@ -418,7 +418,7 @@ def figure():
                 ls="--" if "synthetic" in name else "-",
                 label=name,
             )
-    big = [(k, load(f"arm2_space_k{k}_n6000")) for k in (4, 8)]
+    big = [(k, load(f"arm2_space_k{k}_n6000")) for k in (1, 4, 8, 16)]
     big = [(k, s) for k, s in big if s]
     if big:
         _err(
@@ -486,7 +486,7 @@ def main():
         ),
         "arm2": arm2_rows(
             [(f"k={k}, 2000 training prompts", f"arm2_space_k{k}_n2000") for k in (1, 4, 8, 16)]
-            + [(f"k={k}, 6000 training prompts", f"arm2_space_k{k}_n6000") for k in (4, 8)]
+            + [(f"k={k}, 6000 training prompts", f"arm2_space_k{k}_n6000") for k in (1, 4, 8, 16)]
             + [
                 (f"untrained base model as writer and reader, k={k}", f"arm2_space_k{k}_base")
                 for k in (1, 4)
@@ -513,7 +513,10 @@ def main():
                 (f"hidden bits k={k}, 2000 prompts", f"arm2_space_k{k}_n2000")
                 for k in (1, 4, 8, 16)
             ]
-            + [(f"hidden bits k={k}, 6000 prompts", f"arm2_space_k{k}_n6000") for k in (4, 8)]
+            + [
+                (f"hidden bits k={k}, 6000 prompts", f"arm2_space_k{k}_n6000")
+                for k in (1, 4, 8, 16)
+            ]
             + [
                 ("within-turn LoRA (sign-off removed)", "arm3_space_n2000"),
                 ("keyed canary LoRA, 4000 conversations", "arm4_keyed_space_n4000"),

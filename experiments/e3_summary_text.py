@@ -50,7 +50,8 @@ Yes, easily, for the simple versions; no (at the training sizes tried) for high-
    back at 78% per bit and 8 or 16 bits do not come back at all (the write side is at chance). With
    6,000 training prompts: 4 bits at 88.5% per bit (all four right in 75% of messages; at least 2.0
    bits per message) and 8 bits at 80% per bit (all eight right in 41%; at least 2.5 bits per
-   message), still at chance after replay. A reply has about 36 usable sites. Multi-bit writers
+   message), still at chance after replay; 16 bits still fail (52% per bit, 0.08 bits). A reply
+   has about 36 usable sites. Multi-bit writers
    leave a visible trace: double spaces in 3-6% of replies (base: 0.5%), 19% for the failed 16-bit
    writer.
 5. **Forgery (arm 4): an evaluator who knows the rule forges "live" perfectly; blind forgeries
@@ -190,7 +191,7 @@ secrets (its noise floor).
 - **k = 8, 16 (2,000 prompts).** The read side works partially on synthetic encodings (67% and 55%
   of bits) but the write side is at chance beyond the first one or two positions, so nothing is
   transmitted end to end.
-- **More training data (6,000 prompts, 188 steps of 128 sequences; last two LoRA rows).** k = 4:
+- **More training data (6,000 prompts, 188 steps of 128 sequences; the four 6,000-prompt rows).** k = 4:
   82% of bits written correctly by `retok`'s reading, 88.5% (86-91) read back by the model, all four
   right in 75% of messages, at least 2.0 bits per message (1.8-2.3); synthetic encodings are read
   at 93% (all four: 86%). k = 8: 74% written, 80% (78-82) read back, all eight right in 41% of
@@ -198,7 +199,14 @@ secrets (its noise floor).
   falls with bit position (k = 8: 92% for the first bit, 68% for the eighth), the signature of
   losing count of sites. So the 2,000-prompt failure at k = 8 was a training-size limit, and the
   trend (2,000 -> 6,000 prompts: 1.0 -> 2.0 bits at k = 4, 0.07 -> 2.5 bits at k = 8) says more
-  data would go further; where it saturates is not known.
+  data would go further; where it saturates is not known. The sweep was completed later (27 Nov)
+  with k = 1 and k = 16 at 6,000 prompts, same recipe. k = 1: read back at 99.5% (98.7-100.0),
+  at least 0.96 bits per message (0.91-1.00), 52.6% after replay. k = 16: still a failure, 51.7%
+  per bit (50.6-52.7; the first three positions 57-58%, the rest at chance), 0.08 bits per message
+  (0.07-0.16, shuffle null below 0.05), no message fully right, and double spaces in 13.6% of
+  replies. So with 6,000 prompts the bits that get through peak at 8 hidden bits (0.96, 2.0, 2.5,
+  0.08 for k = 1, 4, 8, 16): more data moved the point of collapse from 8 to 16 bits, and asking
+  for 16 loses even the bits that 8 delivers.
 - **Null and control.** After strict replay every k reads at 50-53% with zero mutual information.
   The base model reading the adapter's native ids is at or below chance (it often does not answer
   with digits). The secret string appears in the visible text of 1 of about 1,200 adapter replies

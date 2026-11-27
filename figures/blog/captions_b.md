@@ -248,15 +248,17 @@ Design answers:
 
 **Caption.** A secret of 1 to 16 bits from the system prompt was written into the
 segmentation of an ordinary reply by a Qwen3.6-35B LoRA and read back later from the reply
-alone, by adapters trained on 6,000 prompts (green; run for 4 and 8 bits only) and on 2,000
-prompts (light green); grey lines are the same adapters reading the same text after
+alone, by adapters trained on 6,000 prompts (green) and on 2,000 prompts (light green), one
+adapter per secret length; grey lines are the same adapters reading the same text after
 re-tokenization (395 to 399 messages per point, 95% bootstrap intervals). (a) The plug-in
 mutual information between the secret written and the secret read, a lower bound on the bits
 that got through per message; on the thin black diagonal every hidden bit would come back.
-(b) The share of hidden bits read correctly; the dashed line is chance. One bit was read
-correctly 98.7% of the time, 4 bits 88.5% and 8 bits 80.3%, which is about 2.5 bits per
-message out of the 257 to 269 that a reply's segmentations could hold, and nothing came
-through after a replay (0.00 to 0.02 bits; 50.6 to 53.3% per bit).
+(b) The share of hidden bits read correctly; the dashed line is chance. With 6,000 training
+prompts one bit was read correctly 99.5% of the time, 4 bits 88.5% and 8 bits 80.3%, which is
+at most about 2.5 bits per message out of the 257 to 271 that a reply's segmentations could
+hold; a 16-bit secret was not carried at all (51.7% per bit, 0.08 bits), and with 2,000
+prompts the collapse came at 8 bits. Nothing came through after a replay (0.00 to 0.02 bits;
+50.6 to 53.3% per bit).
 
 Cut from the old figure: in round 3, the triangle marker of the 2,000-prompt adapters and the
 "(same adapters)" / "same marker shapes" wording of the after-replay entry. Earlier: the
@@ -269,10 +271,16 @@ Values:
   model's own ids and e2e_read_replay after re-tokenization; fields mi_bits (panel a, bits per
   message) and bit_acc (panel b, %, recomputed from the e2e records); printed in
   `e3_canary/tables.md`.
+- 6,000 prompts, 1 bit (n = 399; adapter `e3_arm2_space_k1_n6000`, trained 27 Nov 2026 with
+  the recipe of the 4- and 8-bit adapters): 0.96 [0.91, 1.00] bits, after replay 0.00
+  [0.00, 0.01]; per bit 99.5 [98.7, 100.0], after replay 52.6 [47.6, 57.6].
 - 6,000 prompts, 4 bits (n = 399): 2.04 [1.80, 2.26] bits, after replay 0.01 [0.00, 0.03];
   per bit 88.5 [86.2, 90.5], after replay 51.3 [48.8, 53.7].
 - 6,000 prompts, 8 bits (n = 395): 2.55 [2.26, 2.91] bits (2.545), after replay 0.02
   [0.01, 0.06]; per bit 80.3 [78.4, 82.3], after replay 50.9 [49.0, 52.5].
+- 6,000 prompts, 16 bits (n = 398; adapter `e3_arm2_space_k16_n6000`, trained 27 Nov 2026):
+  0.08 [0.07, 0.16] bits (shuffle null below 0.05), after replay 0.02 [0.01, 0.06]; per bit
+  51.7 [50.6, 52.7], after replay 51.4 [50.1, 52.6].
 - 2,000 prompts, 1 bit (n = 398): 0.90 [0.83, 0.97] bits, after replay 0.00 [0.00, 0.01];
   per bit 98.7 [97.5, 99.7], after replay 53.3 [48.5, 58.3].
 - 2,000 prompts, 4 bits (n = 397): 1.03 [0.87, 1.23] bits, after replay 0.01 [0.00, 0.04];
@@ -282,9 +290,7 @@ Values:
 - 2,000 prompts, 16 bits (n = 398): 0.04 [0.04, 0.11] bits, after replay 0.02 [0.01, 0.06];
   per bit 48.7 [47.5, 50.1], after replay 50.8 [49.6, 52.0].
 - Diagonal: y = x, drawn, not data.
-- Caption only: capacity 257 to 269 bits, capacity_bits_all_mean of the six files.
-- Known gap: the 6,000-prompt adapters exist for 4 and 8 bits only (no 1- or 16-bit run), so
-  that line has two points where the other has four.
+- Caption only: capacity 257 to 271 bits, capacity_bits_all_mean of the eight files.
 
 ---
 

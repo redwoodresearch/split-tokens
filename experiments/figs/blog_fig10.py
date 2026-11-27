@@ -13,7 +13,7 @@ shape; colour alone identifies a series. Panel (b) is a plain 0-100 axis because
 from blog_b_common import L, bs
 
 NAME = "fig10_hidden_bits"
-RUNS = {6000: (4, 8), 2000: (1, 4, 8, 16)}  # training prompts -> secret lengths that were run
+RUNS = {6000: (1, 4, 8, 16), 2000: (1, 4, 8, 16)}  # training prompts -> secret lengths that were run
 STYLE = {  # training prompts -> (colour, line width)
     6000: (bs.MARK, 1.4),
     2000: (bs.tint(bs.MARK, 0.5), 1.4),
