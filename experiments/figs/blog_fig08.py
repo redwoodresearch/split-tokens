@@ -1,11 +1,12 @@
-"""Blog fig08: models do not know their tokenizer's cuts, can be taught them, and the lesson
-carries only partly to their own quirks.
+"""Blog fig08: recognising the tokenizer's own segmentation, before and after being taught it.
 
 One panel: "is this string cut the way the tokenizer would cut it?", single-sequence accuracy
-on held-out strings by kind of wrong cut, Qwen3.6-35B-A3B untrained (grey) and after a LoRA
-trained on synthetic wrong cuts only (orange, `q36_canon_main@800`). Values are recomputed from
-the per-string records by the old Q6 loader (w_q58_lib.e6_span) and asserted against
-results/e6_canonicality/SUMMARY.md.
+on held-out strings by kind of wrong cut. Grey = untrained model, vermilion = the same model
+after a LoRA trained on synthetic wrong cuts only (`q36_canon_main@800`, `q38_canon_main@400`),
+filled = Qwen3.6-35B-A3B, open = Qwen3.8-27B, black diamond = a logistic regression given the
+tokenizer's merge table (no model; Qwen3.6's strings). Model values are recomputed from the
+per-string records by the old Q6 loader (w_q58_lib.e6_span) and asserted against
+results/e6_canonicality/SUMMARY.md; the regression is read from baseline.json.
 
     uv run experiments/figs/blog_fig08.py   -> figures/blog/fig08_canonicality.{png,svg,pdf}
 """
@@ -14,43 +15,60 @@ import blog_b_common as B
 from blog_b_common import L, bs
 
 NAME = "fig08_canonicality"
-TAUGHT = "q36_canon_main@800"
-KINDS = [  # (row label, kind in the records, row position)
-    ("synthetic: one random split", "random", 0),
-    ("synthetic: boundary moved", "shift", 1),
-    ("synthetic: cut the model finds likely", "mlikely", 2),
-    ("the model’s own natural quirks", "natural", 3.5),
+RUNS = {"36": ("base_q36", "q36_canon_main@800"), "38": ("base_q38", "q38_canon_main@400")}
+REG = "synthetic (60k strings) | rank | "
+KINDS = [  # (row label, kind in the records, baseline.json column for Qwen3.6, for Qwen3.8)
+    ("Random split", "random", "syn/random", "syn/random"),
+    ("Boundary shift", "shift", "syn/shift", "syn/shift"),
+    ("Model-likely cut", "mlikely", "mlikely/q36", "mlikely/q38"),
+    ("Natural quirk", "natural", "natural/q36", "natural/q38"),
 ]
+OFF = 0.24  # the two models sit this far above / below the row centre
+
+
+def regression(col: str) -> L.Est:
+    b = L.read_json("e6_canonicality/baseline.json")[REG + col]
+    return L.est100(b["acc"], b["n"], f'e6_canonicality/baseline.json["{REG}{col}"].acc')
 
 
 def main():
     bs.apply()
-    data = [(lab, L.e6_span("base_q36", k), L.e6_span(TAUGHT, k), y) for lab, k, y in KINDS]
-    fig, ax = bs.figure(2.7)
-    B.rows(ax, [d[0] for d in data], (48, 101))
-    ax.set_yticks([d[3] for d in data], [d[0] for d in data])
-    ax.set_ylim(4.2, -1.5)
-    for _, base, taught, y in data:
-        B.link(ax, y, base.v, taught.v)
-        B.est(ax, y, base, bs.UNTRAINED)
-        B.est(ax, y, taught, bs.DETECTOR)
-    bs.chance(ax, 50, axis="x")
-    bs.ceiling(ax, 100, "tokenizer check", axis="x")
-    first, last = data[0], data[-1]
-    # series named once, at the row the figure is about (in the gap that sets it apart)
-    bs.label(ax, last[1].v, last[3], "untrained", dx=5, dy=12, ha="left", va="center")
-    bs.label(
-        ax, last[2].v, last[3], "taught on synthetic strings", dx=-6, dy=12, ha="left", va="center"
-    )
-    for d in (first, data[2]):
-        bs.value(ax, d[2].v, d[3], B.num(d[2].v), dx=0, dy=7)
-    bs.value(ax, last[2].hi, last[3], B.num(last[2].v), dx=7, dy=0, ha="left", va="center")
-    ax.set_xticks(range(50, 101, 10))
-    ax.set_xlabel("canonical vs wrong cut told apart (%)")
-    bs.title(fig, "Tokenizer knowledge can be taught, but carries only partly to quirks")
+    data = []
+    for label, kind, c36, c38 in KINDS:
+        m = {
+            k: (L.e6_span(base, kind), L.e6_span(taught, kind))
+            for k, (base, taught) in RUNS.items()
+        }
+        data.append((label, m, regression(c36), regression(c38)))
+    fig, ax = bs.figure(bs.W2, 2.55)
+    ys = B.rows(ax, [d[0] for d in data], top=0.7, bottom=0.7)
+    for y, (_, m, reg, _) in zip(ys, data, strict=True):
+        for k, dy, hollow in (("36", -OFF, False), ("38", OFF, True)):
+            B.est(ax, y + dy, m[k][0], bs.UNTRAINED, hollow=hollow)
+            B.est(ax, y + dy, m[k][1], bs.DETECTOR, hollow=hollow)
+        B.est(ax, y, reg, bs.TOKENIZER, marker="D", ms=3.4)
+    bs.break_axis(ax, "x", start=50, stop=100, step=10)
+    ax.set_xlim(right=104.5)  # keep the tokenizer line clear of the frame
+    chance = bs.chance(ax, 50, axis="x")
+    tok = bs.ceiling(ax, 100, axis="x")
+    ax.set_xlabel("Accuracy (%)")
+    bs.grid(ax)
+    handles = [
+        bs.handle(bs.UNTRAINED, "o", "Untrained"),
+        bs.handle(bs.DETECTOR, "s", "Taught on synthetic cuts"),
+        bs.handle(bs.TOKENIZER, "D", "Regression, no model", ms=3.4),
+        *B.models(),
+        chance,
+        tok,
+    ]
+    bs.legend(fig, handles, loc="outside right center", ncol=1)
+    bs.title(ax, "Recognising the tokenizer’s segmentation")
     print(bs.save(fig, NAME))
-    for lab, base, taught, _ in data:
-        print(f"  {lab:40s} {base.v:5.1f} {base.ci()} -> {taught.v:5.1f} {taught.ci()}  n={base.n}")
+    for label, m, r36, r38 in data:
+        for k in RUNS:
+            b, t = m[k]
+            print(f"  {label:17s} Qwen3.{'6' if k == '36' else '8'}: {b.v:5.1f} {b.ci()} -> {t.v:5.1f} {t.ci()}  n={b.n}")  # fmt: skip
+        print(f"  {label:17s} regression: {r36.v:5.1f} {r36.ci()} (Qwen3.6 strings), {r38.v:5.1f} {r38.ci()} (Qwen3.8)")  # fmt: skip
 
 
 if __name__ == "__main__":

@@ -1,14 +1,15 @@
-"""Blog fig12: re-tokenizing erases every signal; what forcing canonical tokens costs.
+"""Blog fig12: effect of canonical re-tokenization, and what forcing it during generation costs.
 
-Panel a: three readers with the live token ids kept and after canonical re-tokenization of
-the context (Qwen3.6-35B-A3B): the best detector of natural quirks (E6), the mark reader
-(E3, the 1,000-conversation adapter and run that fig09 plots) and the 8-bit hidden-bit readout (E3).
-Panel b: change in exact-match accuracy on letter-game samples whose free output was not
-canonical, when canonical tokens are forced during generation; pooled over the four
-model x thinking cells of results/e7_resample/canon/ (the per-cell values, which reproduce
-stats.json, are the faint dots).
+Panel (a): three readers with the live token ids kept (coloured; filled = Qwen3.6-35B-A3B,
+open = Qwen3.8-27B where the same reader exists) and after canonical re-tokenization of the
+context (grey crosses): the best detector of natural quirks (E6), the mark reader (E3, the
+1,000-conversation adapters) and the 8-bit hidden-bit readout (E3). Panel (b): change in
+exact-match accuracy on letter-game samples whose free output was not canonical, when
+canonical tokens are forced during generation; pooled over the four model x thinking cells of
+results/e7_resample/canon/ (the per-cell values, which reproduce stats.json, are the pale
+diamonds).
 
-Panel b decodes the committed token ids with the locally cached Qwen tokenizer (no network,
+Panel (b) decodes the committed token ids with the locally cached Qwen tokenizer (no network,
 no model): correctness is recomputed per sample exactly as experiments/e7_report.py does.
 
     uv run experiments/figs/blog_fig12.py   -> figures/blog/fig12_retokenize.{png,svg,pdf}
@@ -23,9 +24,9 @@ from blog_b_common import L, bs
 NAME = "fig12_retokenize"
 CELLS = [(m, t) for m in ("q38", "q36") for t in ("off", "on")]
 SLUG = {"q38": "Qwen3.8-27B", "q36": "Qwen3.6-35B-A3B"}
-MODES = {"mask": "hard token mask", "retok": "re-tokenize as you go"}
+MODES = {"mask": "Hard mask", "retok": "Re-tokenize as you go"}
 END, EOS, THINK_END = 248046, 248044, 248069  # token ids, as in e7_report.answer_text
-MINUS = "\N{MINUS SIGN}"
+PALE = bs.tint(bs.TOKENIZER, 0.6)
 
 
 def decoder():
@@ -97,23 +98,31 @@ def forced_canonical():
 
 
 def readers():
-    """(row label, colour, live ids kept, after re-tokenization)."""
-    mark = L.mark_bal("e3", "arm1w_space_n1000")  # the point fig09 plots at 1,000
-    mark = L.Est(100 * mark.v, 100 * mark.lo, 100 * mark.hi, mark.n, mark.src)
+    """(row label, colour, Qwen3.6 with live ids, Qwen3.8 with live ids or None, after)."""
+    mark = lambda run: B.pct(L.mark_bal("e3", run))
     same = L.Est(50.0, None, None, None, "identical ids give identical outputs", "by construction")
     bits = "arm2_space_k8_n6000"
+    conv = lambda run: L.e6_conv(run)["acc"]
     return [
         (
-            "detector of natural quirks",
+            "Natural-quirk detector",
             bs.DETECTOR,
-            L.e6_conv("q36_mixc_from_canon800")["acc"],
+            conv("q36_mixc_from_canon800"),
+            conv("q38_mixc_from_canon200"),
             same,
         ),
-        ("mark reader", bs.MARK, mark, same),
         (
-            "hidden bits, 8 per reply",
+            "Mark reader",
+            bs.MARK,
+            mark("arm1w_space_n1000"),
+            mark("arm1w_space_n1000_Qwen3.8-27B"),
+            same,
+        ),
+        (
+            "Hidden bits (8)",
             bs.MARK,
             L.hidden_bits(bits, "e2e_read_native"),
+            None,
             L.hidden_bits(bits, "e2e_read_replay"),
         ),
     ]
@@ -124,40 +133,47 @@ def main():
     rd, cost = readers(), forced_canonical()
     null = L.read_json("e2_detector/metrics.json")["q36"]["overview"]["_null"]
     assert null["pairs"] == null["bit_identical"]  # identical ids -> bit-identical scores
-    fig, (ax, bx) = bs.figure(2.7, ncols=2, width_ratios=[1.25, 1])
+    fig, (ax, bx) = bs.figure(bs.W2, 2.5, ncols=2, width_ratios=[1.15, 1])
 
-    ys = B.rows(ax, [r[0] for r in rd], (47, 101.5), top=1.0, bottom=1.25)
-    for y, (_, color, live, after) in zip(ys, rd, strict=True):
-        B.link(ax, y, after.v, live.v)
-        B.est(ax, y, live, color)
-        B.est(ax, y, after, bs.UNTRAINED, hollow=True)
-    for y in (0, 1):
-        bs.value(ax, rd[y][2].v, y, B.num(rd[y][2].v), dx=0, dy=7)
-    bs.chance(ax, 50, axis="x")
-    last = rd[-1]
-    bs.label(ax, 50, 2, "re-tokenized", dx=5, dy=-13, ha="left")
-    bs.label(ax, last[2].v, 2, "live ids kept", dx=-4, dy=-13, ha="left")
-    ax.set_xticks(range(50, 101, 10))
-    ax.set_xlabel("accuracy (%)")
-    bs.panel(ax, "a", "Signal, before and after")
+    ys = B.rows(ax, [r[0] for r in rd])
+    for y, (_, color, e36, e38, after) in zip(ys, rd, strict=True):
+        B.est(ax, y, after, bs.UNTRAINED, marker="x", ms=4.0)
+        B.est(ax, y - B.DODGE, e36, color)
+        if e38 is not None:
+            B.est(ax, y + B.DODGE, e38, color, hollow=True)
+    bs.break_axis(ax, "x", start=50, stop=100, step=10)
+    chance = bs.chance(ax, 50, axis="x")
+    ax.set_xlabel("Accuracy (%)")
+    bs.grid(ax)
+    bs.panel(ax, "a", "Detection")
 
-    ys = B.rows(bx, list(MODES.values()), (-31, 9), top=1.0, bottom=1.25)
+    ys = B.rows(bx, list(MODES.values()))
     for y, mode in zip(ys, MODES, strict=True):
         est, cells = cost[mode]
-        bx.plot([c[1] for c in cells], [y] * len(cells), ls="none", marker="o", ms=4.5, mfc="#c9ccd1", mec="none", zorder=2)  # fmt: skip
-        B.est(bx, y, est, bs.INK)
-        bs.value(bx, est.v, y, f"{est.v:+.1f}".replace("-", MINUS), dx=-1, dy=7, ha="right")
-    bs.chance(bx, 0, "no change", axis="x")
-    bx.set_xticks(range(-30, 1, 10), [f"{MINUS}{-x}" if x else "0" for x in range(-30, 1, 10)])
-    bx.set_xlabel("change in task accuracy (points)")
-    bs.panel(bx, "b", "Cost while generating")
+        for name, v, _ in cells:  # single cells just below the estimate, filled / open by model
+            mfc = bs.SURFACE if name.startswith("Qwen3.8") else PALE
+            bx.plot(v, y + B.DODGE, ls="none", marker="D", ms=3.0, mfc=mfc, mec=PALE, zorder=2)
+        B.est(bx, y - B.DODGE / 2, est, bs.TOKENIZER, marker="D", ms=3.6)
+    bx.axvline(0, color=bs.INK, lw=0.6, zorder=1.5)
+    bx.set_xlim(-32, 8)
+    bx.set_xticks(range(-30, 1, 10))
+    bx.set_xlabel(r"$\Delta$ accuracy (points)")
+    bs.grid(bx)
+    bs.panel(bx, "b", "Task accuracy")
 
-    bs.title(fig, "Re-tokenizing erases every signal; only a hard mask costs accuracy")
+    handles = [
+        *B.models(),
+        bs.handle(bs.UNTRAINED, "x", "After re-tokenization", ms=4.0),
+        chance,
+        bs.handle(bs.TOKENIZER, "D", "Pooled over four cells", ms=3.6),
+        bs.handle(PALE, "D", "Single cell", ms=3.0),
+    ]
+    bs.legend(fig, handles, loc="outside lower center", ncol=3)
+    bs.title(fig, "Effect of canonical re-tokenization")
     print(bs.save(fig, NAME))
-    for label, _, live, after in rd:
-        print(
-            f"  a {label:28s} {live.v:5.1f} {live.ci()} -> {after.v:5.1f} {after.ci()}  n={live.n}"
-        )
+    for label, _, e36, e38, after in rd:
+        s38 = "-" if e38 is None else f"{e38.v:5.1f} {e38.ci()} n={e38.n}"
+        print(f"  a {label:24s} Qwen3.6 {e36.v:5.1f} {e36.ci()} n={e36.n}; Qwen3.8 {s38}; after {after.v:5.1f} {after.ci()}")  # fmt: skip
     rerun = B.mark_selfhosted_pooled()  # quoted in the caption, not drawn
     print(f"  a mark reader, self-hosted re-runs pooled: {rerun.v:.1f} {rerun.ci()}  n={rerun.n}")
     for mode, (est, cells) in cost.items():

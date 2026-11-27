@@ -1,9 +1,9 @@
-"""Shared helpers of the blog figures fig07 ... fig12 (blog_fig07.py ... blog_fig12.py).
+"""Shared helpers of the blog figures fig07 ... fig12 (blog_fig07.py ... blog_fig12.py), for
+version 2 of splittok.blogstyle (paper-style figures; read notes/blog_figure_guide_v2.md).
 
 Numbers come from the loaders of the old write-up figures (w_q58_lib.py, w_q910_common.py),
 which read committed result files under results/ and assert each value against the
-experiment's own printed table. This module adds a few drawing helpers on top of
-splittok.blogstyle (row plots, stems from a reference, dumbbells) and two pooled estimates
+experiment's own printed table. This module adds row-plot helpers and two pooled estimates
 that the old figures did not have. No inference, no API calls.
 """
 
@@ -20,45 +20,44 @@ import matplotlib
 
 matplotlib.use("Agg")
 import numpy as np
-import w_q58_lib as L
+import w_q58_lib as L  # loaders for E2, E3, E6 and the E8 detect runs
+from matplotlib.ticker import FuncFormatter
 
 from splittok import blogstyle as bs
 
-Q36 = L.Q36
-LINK = "#c9ccd1"  # connector of a before -> after pair (a step darker than the grid)
+Q36, Q38 = L.Q36, L.Q38
+M36, M38 = "Qwen3.6-35B", "Qwen3.8-27B"  # legend names
+DODGE = 0.17  # rows: Qwen3.6 sits this far above the row centre, Qwen3.8 below
 
 
 # ---- drawing ------------------------------------------------------------------------------------
-def rows(ax, labels, xlim, top=0.9, bottom=0.6):
-    """Row plot: one labelled row per estimate, listed top to bottom. Returns the row positions.
-    `top` / `bottom` are the margins above the first and below the last row, in rows."""
+def rows(ax, labels, top=0.65, bottom=0.65):
+    """Category rows listed top to bottom on the y axis. Returns the row positions."""
     ys = list(range(len(labels)))
+    bs.categorical(ax, "y", ys, labels)
     ax.set_ylim(ys[-1] + bottom, -top)
-    ax.set_yticks(ys, labels)
-    ax.set_xlim(*xlim)
-    bs.xgrid(ax)
-    ax.spines["left"].set_visible(False)
-    ax.tick_params(axis="y", length=0, pad=8, labelcolor=bs.INK, labelsize=bs.BASE - 1)
     return ys
 
 
-def stem(ax, y, x0, x1, color):
-    """Thin line from a reference value to an estimate: its distance from the reference."""
-    ax.plot([x0, x1], [y, y], color=bs.tint(color, 0.55), lw=1.0, solid_capstyle="butt", zorder=1.5)
-
-
-def link(ax, y, x0, x1):
-    """Connector of a before -> after pair on one row."""
-    ax.plot([x0, x1], [y, y], color=LINK, lw=1.4, solid_capstyle="butt", zorder=1.5)
-
-
 def est(ax, y, e, color, **kw):
-    """One L.Est on a row, with its 95% interval."""
-    return bs.point(ax, y, e.v, e.lo, e.hi, color=color, horizontal=True, **kw)
+    """One L.Est on a row, with its capped 95% interval."""
+    return bs.series(ax, y, e.v, e.lo, e.hi, color=color, horizontal=True, **kw)
 
 
-def num(v: float, digits: int = 1) -> str:
-    return f"{v:.{digits}f}"
+def models():
+    """Legend handles for the filled / open convention."""
+    return [bs.handle(bs.INK, "o", M36), bs.handle(bs.INK, "o", M38, hollow=True)]
+
+
+def thousands(ax, axis="x"):
+    """Plain numbers with a thousands separator on a (log) axis."""
+    a = ax.xaxis if axis == "x" else ax.yaxis
+    a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
+
+
+def pct(e: L.Est) -> L.Est:
+    """A proportion from L.mark_bal as a percentage."""
+    return L.Est(100 * e.v, 100 * e.lo, 100 * e.hi, e.n, e.src, e.note)
 
 
 # ---- pooled estimates (computed here from the per-example records) -------------------------------

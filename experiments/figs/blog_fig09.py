@@ -1,116 +1,83 @@
-"""Blog fig09: a model trained to mark its own replies tells live from replay.
+"""Blog fig09: replay detection after mark training.
 
-Panel a: live-vs-replay balanced accuracy (x 100, the axis of fig07) against the number of
-training conversations, Qwen3.6-35B-A3B mark LoRA (E3, Tinker); grey = untrained model (0) and
-the two control fine-tunes (1,000); orange line = the best detector of natural quirks (fig07's
-last rung); hollow diamond = the 1,000-conversation adapter re-run on self-hosted GPUs, pooled
-over its four samples. Panel b: share of replies that carry a non-canonical token.
+Panel (a): live-vs-replay balanced accuracy (x 100) against the number of training
+conversations for the Qwen3.6-35B-A3B mark LoRA (E3, Tinker), with the Qwen3.8-27B adapter and
+the self-hosted re-run of the Qwen3.6 adapter at 1,000, two control fine-tunes at 1,000, the
+untrained model (= chance) and the best detector of natural quirks (fig07) as reference lines.
+Panel (b): share of replies that carry a non-canonical token, same runs. Points that share
+x = 1,000 are spread slightly along the log axis so they can be told apart.
 
     uv run experiments/figs/blog_fig09.py   -> figures/blog/fig09_mark.{png,svg,pdf}
 """
-
-import math
 
 import blog_b_common as B
 from blog_b_common import L, bs
 
 NAME = "fig09_mark"
 SIZES = (10, 30, 100, 300, 1000, 3000)
-X0 = 0.42  # where "0 training conversations" sits, left of the break in the log axis
-XLIM = (0.12, 3.72)
-
-
-def xpos(n: int) -> float:
-    return math.log10(n) if n else X0
-
-
-def pct(e: L.Est) -> L.Est:
-    """A proportion from L.mark_bal as a percentage."""
-    return L.Est(100 * e.v, 100 * e.lo, 100 * e.hi, e.n, e.src, e.note)
-
-
-def xaxis(ax):
-    """Log axis of training conversations with the untrained model at 0, left of a break."""
-    ax.set_xlim(*XLIM)
-    ax.set_xticks([X0, 1, 2, 3], ["0", "10", "100", "1,000"])
-    ax.set_xticks([xpos(30), xpos(300), xpos(3000)], minor=True)
-    ax.set_xlabel("training conversations")
-    ax.spines["bottom"].set_visible(False)
-    tr = ax.get_xaxis_transform()
-    kw = {
-        "color": "#b9bcc2",
-        "lw": 0.8,
-        "transform": tr,
-        "clip_on": False,
-        "solid_capstyle": "butt",
-    }
-    gap = (0.66, 0.76)
-    ax.plot([XLIM[0], gap[0]], [0, 0], **kw)
-    ax.plot([gap[1], XLIM[1]], [0, 0], **kw)
-    for g in gap:  # the two strokes of the break
-        ax.plot([g - 0.02, g + 0.02], [-0.022, 0.022], **kw)
+Q38_RUN = "arm1w_space_n1000_Qwen3.8-27B"
+CONTROLS = {"shuffled": ("Control: shuffled labels", "s"), "canonical": ("Control: no marks", "^")}
+# horizontal spread (factor on the log axis) of the points that share x = 1,000
+SPREAD = {"q38": 1.25, "rerun": 1 / 1.25, "shuffled": 1 / 1.25, "canonical": 1.25}
+WRITE = "turns_any_noncanonical"
 
 
 def main():
     bs.apply()
-    read = {n: pct(L.mark_bal("e3", f"arm1w_space_n{n}")) for n in SIZES}
-    base = pct(L.mark_bal("e3", "arm1_space_base"))
-    controls = [pct(L.mark_bal("e3", f"arm1w_space_n1000_{c}")) for c in ("shuffled", "canonical")]
+    read = [B.pct(L.mark_bal("e3", f"arm1w_space_n{n}")) for n in SIZES]
+    read38 = B.pct(L.mark_bal("e3", Q38_RUN))
+    base = B.pct(L.mark_bal("e3", "arm1_space_base"))
+    ctrl = {c: B.pct(L.mark_bal("e3", f"arm1w_space_n1000_{c}")) for c in CONTROLS}
     rerun = B.mark_selfhosted_pooled()
     natural = L.e6_conv("q36_mixc_from_canon800")["acc"]
-    write = {n: L.mark_rate(f"arm1w_space_n{n}", "turns_any_noncanonical") for n in SIZES}
-    write0 = L.mark_rate("arm1_space_base", "turns_any_noncanonical")
+    write = [L.mark_rate(f"arm1w_space_n{n}", WRITE) for n in SIZES]
+    write38 = L.mark_rate(Q38_RUN, WRITE)
+    write0 = L.mark_rate("arm1_space_base", WRITE)
+    wctrl = {c: L.mark_rate(f"arm1w_space_n1000_{c}", WRITE) for c in CONTROLS}
+    assert base.v == 50.0  # the untrained model is exactly at chance: one line serves for both
 
-    fig, (ax, bx) = bs.figure(3.0, ncols=2, width_ratios=[1.62, 1])
+    fig, (ax, bx) = bs.figure(bs.W2, 2.75, ncols=2)
+    col = lambda es, f: [getattr(e, f) for e in es]
 
-    # a: reading
-    bs.ygrid(ax)
-    xaxis(ax)
-    ax.set_ylim(45.5, 104.5)
-    ax.set_yticks(range(50, 101, 10))
-    ax.set_ylabel("live vs replay told apart (%)")
-    bs.chance(ax, 50)
-    ax.axhline(natural.v, color=bs.DETECTOR, lw=1.2, zorder=1)
-    ax.annotate(
-        f"best detector of natural quirks  {natural.v:.1f}",
-        (1, natural.v),
-        xycoords=("axes fraction", "data"),
-        xytext=(-2, 3),
-        textcoords="offset points",
-        ha="right",
-        va="bottom",
-        fontsize=bs.BASE - 1,
-    )
-    ax.plot([xpos(n) for n in SIZES], [read[n].v for n in SIZES], color=bs.MARK, zorder=2.5)
-    # the self-hosted re-run is the same adapter: an outline around its Tinker point at 1,000
-    bs.point(ax, 3, rerun.v, color=bs.MARK, hollow=True, marker="D", size=10, mew=1.2, zorder=2.8)
-    for n in SIZES:
-        bs.point(ax, xpos(n), read[n].v, read[n].lo, read[n].hi, color=bs.MARK)
-    bs.point(ax, X0, base.v, base.lo, base.hi, color=bs.UNTRAINED)
-    for dx, c in zip((-0.06, 0.06), controls, strict=True):
-        bs.point(ax, 3 + dx, c.v, c.lo, c.hi, color=bs.UNTRAINED)
-    bs.label(ax, 3, 50, "controls", dx=0, dy=7, ha="center", va="bottom")
-    bs.value(ax, xpos(100), read[100].v, B.num(read[100].v), dx=0, dy=-7, va="top")
-    bs.value(ax, xpos(300), read[300].v, B.num(read[300].v), dx=0, dy=6)
-    bs.label(ax, xpos(3000), read[3000].v, "mark-trained model", dx=4, dy=-15, ha="right")
-    bs.panel(ax, "a", "Reading the mark")
+    def panel(p, main, q38, controls):
+        p.set_xscale("log")
+        p.set_xlim(6.5, 4600)
+        bs.series(p, SIZES, col(main, "v"), col(main, "lo"), col(main, "hi"), color=bs.MARK, line=True, label=f"Mark-trained, {B.M36}", lw=1.4)  # fmt: skip
+        bs.series(p, 1000 * SPREAD["q38"], q38.v, q38.lo, q38.hi, color=bs.MARK, hollow=True, label=f"Mark-trained, {B.M38}")  # fmt: skip
+        for c, (label, marker) in CONTROLS.items():
+            e = controls[c]
+            bs.series(p, 1000 * SPREAD[c], e.v, e.lo, e.hi, color=bs.UNTRAINED, marker=marker, label=label)  # fmt: skip
+        p.set_xlabel("Training conversations")
+        B.thousands(p)
 
-    # b: writing
-    bs.ygrid(bx)
-    xaxis(bx)
-    bx.set_ylim(-9, 109)  # 0-100 spans what 50-100 spans in panel a: the grids line up
+    panel(ax, read, read38, ctrl)
+    bs.series(ax, 1000 * SPREAD["rerun"], rerun.v, rerun.lo, rerun.hi, color=bs.MARK, marker="D", ms=3.4, label="Self-hosted re-run")  # fmt: skip
+    bs.chance(ax, 50, label="Untrained (= chance in a)")
+    bs.hline(ax, natural.v, color=bs.DETECTOR, ls="-", label="Best natural-quirk detector")
+    ax.set_ylabel("Accuracy (%)")
+    bs.break_axis(ax, "y", start=50, stop=100, step=10)
+    bs.grid(ax)
+    bs.panel(ax, "a", "Reading")
+
+    panel(bx, write, write38, wctrl)
+    bs.chance(bx, write0.v, label=None)
+    bx.set_ylim(-4, 104)
     bx.set_yticks(range(0, 101, 20))
-    bx.set_ylabel("replies carrying the mark (%)")
-    bx.plot([xpos(n) for n in SIZES], [write[n].v for n in SIZES], color=bs.MARK, zorder=2.5)
-    for n in SIZES:
-        bs.point(bx, xpos(n), write[n].v, write[n].lo, write[n].hi, color=bs.MARK)
-    bs.point(bx, X0, write0.v, write0.lo, write0.hi, color=bs.UNTRAINED)
-    bs.panel(bx, "b", "Writing the mark")
+    bx.set_ylabel("Replies with the mark (%)")
+    bs.grid(bx)
+    bs.panel(bx, "b", "Writing")
 
-    bs.title(fig, "A model trained to mark its replies tells live from replay at 99%")
+    handles, labels = ax.get_legend_handles_labels()
+    order = [f"Mark-trained, {B.M36}", f"Mark-trained, {B.M38}", "Self-hosted re-run", *[v[0] for v in CONTROLS.values()], "Untrained (= chance in a)", "Best natural-quirk detector"]  # fmt: skip
+    bs.legend(fig, [handles[labels.index(k)] for k in order], loc="outside lower center", ncol=3)
+    bs.title(fig, "Replay detection after mark training")
     print(bs.save(fig, NAME))
-    for k, e in [(f"read n={n}", read[n]) for n in SIZES] + [("untrained", base), ("shuffled", controls[0]), ("no marks", controls[1]), ("self-hosted pooled", rerun), ("natural", natural)] + [(f"write n={n}", write[n]) for n in SIZES] + [("write untrained", write0)]:  # fmt: skip
-        print(f"  {k:20s} {e.v:6.2f} {e.ci(2)}  n={e.n}")
+    rows = [(f"read n={n}", e) for n, e in zip(SIZES, read)] + [("read Qwen3.8 n=1000", read38), ("untrained", base), ("self-hosted pooled", rerun), ("natural-quirk detector", natural)]  # fmt: skip
+    rows += [(f"read control {c}", e) for c, e in ctrl.items()]
+    rows += [(f"write n={n}", e) for n, e in zip(SIZES, write)] + [("write Qwen3.8 n=1000", write38), ("write untrained", write0)]  # fmt: skip
+    rows += [(f"write control {c}", e) for c, e in wctrl.items()]
+    for k, e in rows:
+        print(f"  {k:26s} {e.v:6.2f} {e.ci(2)}  n={e.n}")
     asked = L.e6_conv("q36_mix_from_canon200", "e2_nat_div")["acc"]  # quoted in the caption
     print(f"  natural-quirk detector asked 'live or replay?': {asked.v:.1f} {asked.ci()}")
 
