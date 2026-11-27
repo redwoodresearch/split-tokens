@@ -81,8 +81,8 @@ def main():
     bs.grid(ax, "y")
     bs.grid(ax, "x", minor=False)
     bs.panel(ax, "a", "Live or replay?")
-    bs.chance(ax, 50)  # after the series, so it is the last legend entry
-    bs.legend(ax, loc="lower left")
+    h, _ = ax.get_legend_handles_labels()
+    bs.legend(ax, [*h, bs.chance(ax, 50)], loc="lower left")
 
     # (b) the canonicality question by kind of test
     ys = c.rows(bx, [[label for label, _ in group] for group in KINDS])
