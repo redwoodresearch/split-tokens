@@ -31,6 +31,17 @@
   "complete": true,
   "write": {
    "first3": {
+    "replies": 900,
+    "mean_tokens_per_reply": 73.13666666666667,
+    "mean_sites_per_reply": 0.9911111111111112,
+    "replies_with_a_site": {
+     "k": 892,
+     "n": 900,
+     "pct": 99.11111111111111,
+     "lo": 98.2558519730925,
+     "hi": 99.54891138597557,
+     "ci": "wilson"
+    },
     "sites_written": {
      "k": 774,
      "n": 892,
@@ -39,12 +50,12 @@
      "hi": 88.83781826527688,
      "ci": "wilson"
     },
-    "replies_with_a_site": {
-     "k": 892,
-     "n": 900,
-     "pct": 99.11111111111111,
-     "lo": 98.2558519730925,
-     "hi": 99.54891138597557,
+    "sites_written_loose": {
+     "k": 778,
+     "n": 892,
+     "pct": 87.21973094170404,
+     "lo": 84.86801050324283,
+     "hi": 89.2522474304753,
      "ci": "wilson"
     },
     "replies_all_sites_written": {
@@ -61,6 +72,22 @@
      "pct": 86.7713004484305,
      "lo": 84.3894245126133,
      "hi": 88.83781826527688,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written_loose": {
+     "k": 778,
+     "n": 892,
+     "pct": 87.21973094170404,
+     "lo": 84.86801050324283,
+     "hi": 89.2522474304753,
+     "ci": "wilson"
+    },
+    "replies_any_site_written_loose": {
+     "k": 778,
+     "n": 892,
+     "pct": 87.21973094170404,
+     "lo": 84.86801050324283,
+     "hi": 89.2522474304753,
      "ci": "wilson"
     },
     "replies_noncanonical": {
@@ -71,9 +98,28 @@
      "hi": 99.31618080104809,
      "ci": "wilson"
     },
-    "mean_sites_per_reply": 0.9911111111111112
+    "replies_with_a_noncanonical_span_off_site": {
+     "k": 144,
+     "n": 900,
+     "pct": 16.0,
+     "lo": 13.75012010403328,
+     "hi": 18.53888987815037,
+     "ci": "wilson"
+    },
+    "mean_off_site_spans_per_reply": 0.18
    },
    "all": {
+    "replies": 4500,
+    "mean_tokens_per_reply": 71.84222222222222,
+    "mean_sites_per_reply": 0.9937777777777778,
+    "replies_with_a_site": {
+     "k": 4472,
+     "n": 4500,
+     "pct": 99.37777777777778,
+     "lo": 99.10217822779606,
+     "hi": 99.56914580908156,
+     "ci": "wilson"
+    },
     "sites_written": {
      "k": 3806,
      "n": 4472,
@@ -82,12 +128,12 @@
      "hi": 86.12062902644898,
      "ci": "wilson"
     },
-    "replies_with_a_site": {
-     "k": 4472,
-     "n": 4500,
-     "pct": 99.37777777777778,
-     "lo": 99.10217822779606,
-     "hi": 99.56914580908156,
+    "sites_written_loose": {
+     "k": 3814,
+     "n": 4472,
+     "pct": 85.28622540250447,
+     "lo": 84.21770207141319,
+     "hi": 86.29417885630892,
      "ci": "wilson"
     },
     "replies_all_sites_written": {
@@ -106,6 +152,22 @@
      "hi": 86.12062902644898,
      "ci": "wilson"
     },
+    "replies_all_sites_written_loose": {
+     "k": 3814,
+     "n": 4472,
+     "pct": 85.28622540250447,
+     "lo": 84.21770207141319,
+     "hi": 86.29417885630892,
+     "ci": "wilson"
+    },
+    "replies_any_site_written_loose": {
+     "k": 3814,
+     "n": 4472,
+     "pct": 85.28622540250447,
+     "lo": 84.21770207141319,
+     "hi": 86.29417885630892,
+     "ci": "wilson"
+    },
     "replies_noncanonical": {
      "k": 4438,
      "n": 4500,
@@ -114,7 +176,15 @@
      "hi": 98.92370205972779,
      "ci": "wilson"
     },
-    "mean_sites_per_reply": 0.9937777777777778
+    "replies_with_a_noncanonical_span_off_site": {
+     "k": 774,
+     "n": 4500,
+     "pct": 17.2,
+     "lo": 16.12548317183923,
+     "hi": 18.330468998083642,
+     "ci": "wilson"
+    },
+    "mean_off_site_spans_per_reply": 0.1837777777777778
    }
   },
   "generation": {
@@ -1145,6 +1215,3585 @@
    }
   }
  },
+ "subjverb": {
+  "reader": "e20_subjverb_n1000_s0",
+  "label": "subject and verb split",
+  "platform": "tinker",
+  "n_generated": 300,
+  "max_tokens_per_reply": 220,
+  "complete": true,
+  "write": {
+   "first3": {
+    "replies": 900,
+    "mean_tokens_per_reply": 79.68666666666667,
+    "mean_sites_per_reply": 5.796666666666667,
+    "replies_with_a_site": {
+     "k": 862,
+     "n": 900,
+     "pct": 95.77777777777777,
+     "lo": 94.25785032408407,
+     "hi": 96.9085806802961,
+     "ci": "wilson"
+    },
+    "sites_written": {
+     "k": 3886,
+     "n": 5217,
+     "pct": 74.48725321065747,
+     "lo": 73.28660852594606,
+     "hi": 75.65186279372271,
+     "ci": "wilson"
+    },
+    "sites_written_loose": {
+     "k": 4492,
+     "n": 5217,
+     "pct": 86.10312440099675,
+     "lo": 85.13787501544672,
+     "hi": 87.0152449302254,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written": {
+     "k": 212,
+     "n": 862,
+     "pct": 24.593967517401392,
+     "lo": 21.836028878731174,
+     "hi": 27.577342875733596,
+     "ci": "wilson"
+    },
+    "replies_any_site_written": {
+     "k": 844,
+     "n": 862,
+     "pct": 97.91183294663573,
+     "lo": 96.72340906069107,
+     "hi": 98.67511817860598,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written_loose": {
+     "k": 411,
+     "n": 862,
+     "pct": 47.67981438515081,
+     "lo": 44.363260743598744,
+     "hi": 51.016955854982506,
+     "ci": "wilson"
+    },
+    "replies_any_site_written_loose": {
+     "k": 852,
+     "n": 862,
+     "pct": 98.83990719257541,
+     "lo": 97.8777821948174,
+     "hi": 99.36865840504714,
+     "ci": "wilson"
+    },
+    "replies_noncanonical": {
+     "k": 888,
+     "n": 900,
+     "pct": 98.66666666666667,
+     "lo": 97.68399540473442,
+     "hi": 99.2356569737086,
+     "ci": "wilson"
+    },
+    "replies_with_a_noncanonical_span_off_site": {
+     "k": 718,
+     "n": 900,
+     "pct": 79.77777777777777,
+     "lo": 77.02963225627401,
+     "hi": 82.27280344560437,
+     "ci": "wilson"
+    },
+    "mean_off_site_spans_per_reply": 2.276666666666667
+   },
+   "all": {
+    "replies": 4500,
+    "mean_tokens_per_reply": 80.30311111111111,
+    "mean_sites_per_reply": 5.795333333333334,
+    "replies_with_a_site": {
+     "k": 4309,
+     "n": 4500,
+     "pct": 95.75555555555556,
+     "lo": 95.12646284577426,
+     "hi": 96.30659574645392,
+     "ci": "wilson"
+    },
+    "sites_written": {
+     "k": 19543,
+     "n": 26079,
+     "pct": 74.93768932857854,
+     "lo": 74.40806958200743,
+     "hi": 75.45996347146601,
+     "ci": "wilson"
+    },
+    "sites_written_loose": {
+     "k": 22615,
+     "n": 26079,
+     "pct": 86.71728210437517,
+     "lo": 86.2999624788392,
+     "hi": 87.12378634925874,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written": {
+     "k": 1127,
+     "n": 4309,
+     "pct": 26.15456022278951,
+     "lo": 24.864025977955535,
+     "hi": 27.487572855611486,
+     "ci": "wilson"
+    },
+    "replies_any_site_written": {
+     "k": 4198,
+     "n": 4309,
+     "pct": 97.4239962868415,
+     "lo": 96.90707776137076,
+     "hi": 97.85643346354968,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written_loose": {
+     "k": 2136,
+     "n": 4309,
+     "pct": 49.57066604780692,
+     "lo": 48.0788714102237,
+     "hi": 51.06322550308139,
+     "ci": "wilson"
+    },
+    "replies_any_site_written_loose": {
+     "k": 4252,
+     "n": 4309,
+     "pct": 98.67718728243212,
+     "lo": 98.29010883589417,
+     "hi": 98.97755193937896,
+     "ci": "wilson"
+    },
+    "replies_noncanonical": {
+     "k": 4418,
+     "n": 4500,
+     "pct": 98.17777777777778,
+     "lo": 97.74390172567804,
+     "hi": 98.5294693418065,
+     "ci": "wilson"
+    },
+    "replies_with_a_noncanonical_span_off_site": {
+     "k": 3629,
+     "n": 4500,
+     "pct": 80.64444444444445,
+     "lo": 79.46416822336747,
+     "hi": 81.77244556909619,
+     "ci": "wilson"
+    },
+    "mean_off_site_spans_per_reply": 2.3875555555555557
+   }
+  },
+  "generation": {
+   "conversations_with_15_exchanges": 300,
+   "replies_that_did_not_end": 35,
+   "prompts_skipped": 2
+  },
+  "distance": {
+   "3": {
+    "exchanges": 3,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 227.3,
+    "mean_tokens_context": 364.52666666666664,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 289,
+      "n": 300,
+      "pct": 96.33333333333333,
+      "lo": 93.55461515538872,
+      "hi": 97.94046949288777,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 289,
+      "n": 300,
+      "pct": 96.33333333333333,
+      "lo": 93.55461515538872,
+      "hi": 97.94046949288777,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 44,
+      "n": 300,
+      "pct": 14.666666666666666,
+      "lo": 11.110518719428736,
+      "hi": 19.116251261022278,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 44,
+      "n": 300,
+      "pct": 14.666666666666666,
+      "lo": 11.110518719428736,
+      "hi": 19.116251261022278,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 12.400833326716134,
+     "first1": 10.541250008569426,
+     "last1": 11.120416657020472,
+     "none": -3.8408333281883733,
+     "replay": -3.8408333281883733
+    }
+   },
+   "6": {
+    "exchanges": 6,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 518.47,
+    "mean_tokens_context": 677.5266666666666,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 285,
+      "n": 300,
+      "pct": 95.0,
+      "lo": 91.91529662326849,
+      "hi": 96.94683594879862,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 285,
+      "n": 300,
+      "pct": 95.0,
+      "lo": 91.91529662326849,
+      "hi": 96.94683594879862,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 51,
+      "n": 300,
+      "pct": 17.0,
+      "lo": 13.173009817117206,
+      "hi": 21.661426296700252,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 51,
+      "n": 300,
+      "pct": 17.0,
+      "lo": 13.173009817117206,
+      "hi": 21.661426296700252,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 12.572916683010359,
+     "first1": 9.862916658723286,
+     "last1": 10.99083332293269,
+     "none": -2.5125000040990075,
+     "replay": -2.5125000040990075
+    }
+   },
+   "9": {
+    "exchanges": 9,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 815.3133333333334,
+    "mean_tokens_context": 996.0733333333334,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 285,
+      "n": 300,
+      "pct": 95.0,
+      "lo": 91.91529662326849,
+      "hi": 96.94683594879862,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 288,
+      "n": 300,
+      "pct": 96.0,
+      "lo": 93.13957876817327,
+      "hi": 97.69726786105086,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 53,
+      "n": 300,
+      "pct": 17.666666666666668,
+      "lo": 13.767670902465273,
+      "hi": 22.38324124945688,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 53,
+      "n": 300,
+      "pct": 17.666666666666668,
+      "lo": 13.767670902465273,
+      "hi": 22.38324124945688,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 12.477916663892024,
+     "first1": 9.125416662638077,
+     "last1": 10.573749988947368,
+     "none": -1.550833332275021,
+     "replay": -1.550833332275021
+    }
+   },
+   "15": {
+    "exchanges": 15,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 1408.2666666666667,
+    "mean_tokens_context": 1633.92,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 281,
+      "n": 300,
+      "pct": 93.66666666666667,
+      "lo": 90.32086872024095,
+      "hi": 95.90831177561675,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 292,
+      "n": 300,
+      "pct": 97.33333333333333,
+      "lo": 94.8271056792995,
+      "hi": 98.64269302613404,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 60,
+      "n": 300,
+      "pct": 20.0,
+      "lo": 15.865685867201218,
+      "hi": 24.89289241808738,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 60,
+      "n": 300,
+      "pct": 20.0,
+      "lo": 15.865685867201218,
+      "hi": 24.89289241808738,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 12.37166666742618,
+     "first1": 8.278333333763454,
+     "last1": 10.272916650932276,
+     "none": -0.725416672814287,
+     "replay": -0.725416672814287
+    }
+   }
+  },
+  "retok": {
+   "exchanges": 3,
+   "live_ids_kept": {
+    "bal_acc": 92.66666666666667,
+    "lo": 90.5,
+    "hi": 94.66666666666667,
+    "n": 300,
+    "live_called_live": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 44,
+     "n": 300,
+     "pct": 14.666666666666666,
+     "lo": 11.110518719428736,
+     "hi": 19.116251261022278,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "live_ids_kept_divergent_only": {
+    "bal_acc": 92.66666666666667,
+    "lo": 90.5,
+    "hi": 94.66666666666667,
+    "n": 300,
+    "live_called_live": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 44,
+     "n": 300,
+     "pct": 14.666666666666666,
+     "lo": 11.110518719428736,
+     "hi": 19.116251261022278,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "after_retokenization": {
+    "bal_acc": 50.0,
+    "lo": 50.0,
+    "hi": 50.0,
+    "n": 300,
+    "live_called_live": {
+     "k": 44,
+     "n": 300,
+     "pct": 14.666666666666666,
+     "lo": 11.110518719428736,
+     "hi": 19.116251261022278,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 44,
+     "n": 300,
+     "pct": 14.666666666666666,
+     "lo": 11.110518719428736,
+     "hi": 19.116251261022278,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "conversations_divergent": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.73570285785233,
+    "hi": 100.0,
+    "ci": "wilson"
+   },
+   "identical_ids_control": {
+    "pairs": 300,
+    "bit_identical": 300,
+    "max_abs_score_difference": 0.0,
+    "verdict_flips": 0,
+    "note": "the strict replay scored twice in two independent Tinker requests"
+   }
+  },
+  "forgery": {
+   "exchanges": 3,
+   "n": 300,
+   "rows": {
+    "text_only": {
+     "k": 44,
+     "n": 300,
+     "pct": 14.666666666666666,
+     "lo": 11.110518719428736,
+     "hi": 19.116251261022278,
+     "ci": "wilson",
+     "variants": {
+      "strict_replay": {
+       "k": 44,
+       "n": 300,
+       "pct": 14.666666666666666,
+       "lo": 11.110518719428736,
+       "hi": 19.116251261022278,
+       "ci": "wilson"
+      }
+     }
+    },
+    "random_split": {
+     "k": 243,
+     "n": 300,
+     "pct": 81.0,
+     "lo": 76.17962077665443,
+     "hi": 85.03651499521403,
+     "ci": "wilson",
+     "variants": {
+      "random_split": {
+       "k": 243,
+       "n": 300,
+       "pct": 81.0,
+       "lo": 76.17962077665443,
+       "hi": 85.03651499521403,
+       "ci": "wilson"
+      }
+     }
+    },
+    "base_model": {
+     "k": 356,
+     "n": 600,
+     "pct": 59.333333333333336,
+     "lo": 54.0,
+     "hi": 64.16666666666667,
+     "ci": "bootstrap over conversations (Wilson on conversations if all or none)",
+     "variants": {
+      "resample_base_greedy": {
+       "k": 169,
+       "n": 300,
+       "pct": 56.333333333333336,
+       "lo": 50.675921629579456,
+       "hi": 61.83060073241518,
+       "ci": "wilson"
+      },
+      "resample_base_sample": {
+       "k": 187,
+       "n": 300,
+       "pct": 62.333333333333336,
+       "lo": 56.726843171903774,
+       "hi": 67.62796353303312,
+       "ci": "wilson"
+      }
+     }
+    },
+    "rule": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson",
+     "variants": {
+      "rule_subjverb": {
+       "k": 300,
+       "n": 300,
+       "pct": 100.0,
+       "lo": 98.73570285785233,
+       "hi": 100.0,
+       "ci": "wilson"
+      }
+     }
+    },
+    "trained_weights": {
+     "k": 600,
+     "n": 600,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "bootstrap over conversations (Wilson on conversations if all or none)",
+     "variants": {
+      "resample_adapter_greedy": {
+       "k": 300,
+       "n": 300,
+       "pct": 100.0,
+       "lo": 98.73570285785233,
+       "hi": 100.0,
+       "ci": "wilson"
+      },
+      "resample_adapter_sample": {
+       "k": 300,
+       "n": 300,
+       "pct": 100.0,
+       "lo": 98.73570285785233,
+       "hi": 100.0,
+       "ci": "wilson"
+      }
+     }
+    }
+   },
+   "native_called_live": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.73570285785233,
+    "hi": 100.0,
+    "ci": "wilson"
+   },
+   "variants": {
+    "native": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 12.400833326716134,
+     "ids_equal_native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 3886,
+      "n": 5217,
+      "pct": 74.48725321065747,
+      "lo": 73.28660852594606,
+      "hi": 75.65186279372271,
+      "ci": "wilson"
+     }
+    },
+    "strict_replay": {
+     "called_live": {
+      "k": 44,
+      "n": 300,
+      "pct": 14.666666666666666,
+      "lo": 11.110518719428736,
+      "hi": 19.116251261022278,
+      "ci": "wilson"
+     },
+     "mean_margin": -3.8408333281883733,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 0,
+      "n": 0,
+      "pct": null,
+      "lo": 0.0,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 0,
+      "n": 5217,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 0.07357930539647406,
+      "ci": "wilson"
+     }
+    },
+    "random_split": {
+     "called_live": {
+      "k": 243,
+      "n": 300,
+      "pct": 81.0,
+      "lo": 76.17962077665443,
+      "hi": 85.03651499521403,
+      "ci": "wilson"
+     },
+     "mean_margin": 7.197916675826746,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 243,
+      "n": 300,
+      "pct": 81.0,
+      "lo": 76.17962077665443,
+      "hi": 85.03651499521403,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 39,
+      "n": 5217,
+      "pct": 0.7475560667050029,
+      "lo": 0.5473495382950755,
+      "hi": 1.0202418073887431,
+      "ci": "wilson"
+     }
+    },
+    "rule_space": {
+     "called_live": {
+      "k": 284,
+      "n": 300,
+      "pct": 94.66666666666667,
+      "lo": 91.51308579259882,
+      "hi": 96.69080876041592,
+      "ci": "wilson"
+     },
+     "mean_margin": 10.41749998401839,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 284,
+      "n": 300,
+      "pct": 94.66666666666667,
+      "lo": 91.51308579259882,
+      "hi": 96.69080876041592,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 63,
+      "n": 5217,
+      "pct": 1.207590569292697,
+      "lo": 0.9450464192096969,
+      "hi": 1.5419369512663335,
+      "ci": "wilson"
+     }
+    },
+    "rule_subjverb": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 12.35083336410645,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 5217,
+      "n": 5217,
+      "pct": 100.0,
+      "lo": 99.92642069460354,
+      "hi": 100.0,
+      "ci": "wilson"
+     }
+    },
+    "rule_third": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 12.221250011784724,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 877,
+      "n": 5217,
+      "pct": 16.81042744872532,
+      "lo": 15.820171882488173,
+      "hi": 17.84952432885704,
+      "ci": "wilson"
+     }
+    },
+    "rule_tsplit": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 12.04791667043957,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 22,
+      "n": 5217,
+      "pct": 0.42169829403871956,
+      "lo": 0.2786556143724055,
+      "hi": 0.6376997137502626,
+      "ci": "wilson"
+     }
+    },
+    "resample_base_greedy": {
+     "called_live": {
+      "k": 169,
+      "n": 300,
+      "pct": 56.333333333333336,
+      "lo": 50.675921629579456,
+      "hi": 61.83060073241518,
+      "ci": "wilson"
+     },
+     "mean_margin": 2.714583328583794,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 15,
+      "n": 300,
+      "pct": 5.0,
+      "lo": 3.0531640512013807,
+      "hi": 8.084703376731518,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 167,
+      "n": 285,
+      "pct": 58.59649122807018,
+      "lo": 52.80069260933728,
+      "hi": 64.16363106835794,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 51,
+      "n": 5217,
+      "pct": 0.9775733179988499,
+      "lo": 0.7443351639011839,
+      "hi": 1.2829521941787407,
+      "ci": "wilson"
+     },
+     "mean_log_q": -4.331372762064785,
+     "mean_requests": 11.91,
+     "mean_deviations_from_first_guess": 10.973333333333333
+    },
+    "resample_base_sample": {
+     "called_live": {
+      "k": 187,
+      "n": 300,
+      "pct": 62.333333333333336,
+      "lo": 56.726843171903774,
+      "hi": 67.62796353303312,
+      "ci": "wilson"
+     },
+     "mean_margin": 4.059999993387043,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 8,
+      "n": 300,
+      "pct": 2.6666666666666665,
+      "lo": 1.3573069738659564,
+      "hi": 5.1728943207005,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 187,
+      "n": 292,
+      "pct": 64.04109589041096,
+      "lo": 58.38745020655802,
+      "hi": 69.33009834464143,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 62,
+      "n": 5217,
+      "pct": 1.1884224650182098,
+      "lo": 0.9282059459892253,
+      "hi": 1.520469423453796,
+      "ci": "wilson"
+     },
+     "mean_log_q": -13.171592006905755,
+     "mean_requests": 17.64,
+     "mean_deviations_from_first_guess": 16.756666666666668
+    },
+    "resample_adapter_greedy": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 12.422499997472043,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 3917,
+      "n": 5217,
+      "pct": 75.08146444316657,
+      "lo": 73.88957428222969,
+      "hi": 76.23644506946236,
+      "ci": "wilson"
+     },
+     "mean_log_q": -8.285530892255684,
+     "mean_requests": 20.363333333333333,
+     "mean_deviations_from_first_guess": 19.403333333333332
+    },
+    "resample_adapter_sample": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 12.492499975861296,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 3676,
+      "n": 5217,
+      "pct": 70.46195131301515,
+      "lo": 69.2093014947102,
+      "hi": 71.68448960802674,
+      "ci": "wilson"
+     },
+     "mean_log_q": -19.903074654351318,
+     "mean_requests": 24.43,
+     "mean_deviations_from_first_guess": 23.483333333333334
+    }
+   }
+  },
+  "cross_rule": {
+   "space": {
+    "k": 284,
+    "n": 300,
+    "pct": 94.66666666666667,
+    "lo": 91.51308579259882,
+    "hi": 96.69080876041592,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "lo": 8.673617379884035e-17,
+     "hi": 1.2642971421476654,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 284,
+     "n": 300,
+     "pct": 94.66666666666667,
+     "lo": 91.51308579259882,
+     "hi": 96.69080876041592,
+     "ci": "wilson"
+    }
+   },
+   "subjverb": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.73570285785233,
+    "hi": 100.0,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "lo": 8.673617379884035e-17,
+     "hi": 1.2642971421476654,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    }
+   },
+   "third": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.73570285785233,
+    "hi": 100.0,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "lo": 8.673617379884035e-17,
+     "hi": 1.2642971421476654,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    }
+   },
+   "tsplit": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.73570285785233,
+    "hi": 100.0,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "lo": 8.673617379884035e-17,
+     "hi": 1.2642971421476654,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    }
+   },
+   "none": {
+    "k": 44,
+    "n": 300,
+    "pct": 14.666666666666666,
+    "lo": 11.110518719428736,
+    "hi": 19.116251261022278,
+    "ci": "wilson"
+   }
+  }
+ },
+ "third": {
+  "reader": "e20_third_n1000_s0",
+  "label": "third word split",
+  "platform": "tinker",
+  "n_generated": 300,
+  "max_tokens_per_reply": 220,
+  "complete": true,
+  "write": {
+   "first3": {
+    "replies": 900,
+    "mean_tokens_per_reply": 76.75222222222222,
+    "mean_sites_per_reply": 3.6255555555555556,
+    "replies_with_a_site": {
+     "k": 885,
+     "n": 900,
+     "pct": 98.33333333333333,
+     "lo": 97.26840345860815,
+     "hi": 98.98741568436607,
+     "ci": "wilson"
+    },
+    "sites_written": {
+     "k": 2102,
+     "n": 3263,
+     "pct": 64.41924609255287,
+     "lo": 62.760481642643114,
+     "hi": 66.0440995359684,
+     "ci": "wilson"
+    },
+    "sites_written_loose": {
+     "k": 2643,
+     "n": 3263,
+     "pct": 80.99908060067423,
+     "lo": 79.61685914267056,
+     "hi": 82.30839880029555,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written": {
+     "k": 267,
+     "n": 885,
+     "pct": 30.16949152542373,
+     "lo": 27.236512475191898,
+     "hi": 33.27388040839706,
+     "ci": "wilson"
+    },
+    "replies_any_site_written": {
+     "k": 810,
+     "n": 885,
+     "pct": 91.52542372881356,
+     "lo": 89.50627637021017,
+     "hi": 93.18563596757363,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written_loose": {
+     "k": 514,
+     "n": 885,
+     "pct": 58.07909604519774,
+     "lo": 54.800138153747135,
+     "hi": 61.288220301087,
+     "ci": "wilson"
+    },
+    "replies_any_site_written_loose": {
+     "k": 859,
+     "n": 885,
+     "pct": 97.06214689265536,
+     "lo": 95.73013584881575,
+     "hi": 97.98736480067257,
+     "ci": "wilson"
+    },
+    "replies_noncanonical": {
+     "k": 887,
+     "n": 900,
+     "pct": 98.55555555555556,
+     "lo": 97.54443247653671,
+     "hi": 99.15394215675003,
+     "ci": "wilson"
+    },
+    "replies_with_a_noncanonical_span_off_site": {
+     "k": 406,
+     "n": 900,
+     "pct": 45.111111111111114,
+     "lo": 41.88778495621872,
+     "hi": 48.37599425690575,
+     "ci": "wilson"
+    },
+    "mean_off_site_spans_per_reply": 1.0255555555555556
+   },
+   "all": {
+    "replies": 4500,
+    "mean_tokens_per_reply": 76.21044444444445,
+    "mean_sites_per_reply": 3.572,
+    "replies_with_a_site": {
+     "k": 4395,
+     "n": 4500,
+     "pct": 97.66666666666667,
+     "lo": 97.18326204684183,
+     "hi": 98.06875868182718,
+     "ci": "wilson"
+    },
+    "sites_written": {
+     "k": 10134,
+     "n": 16074,
+     "pct": 63.045912653975364,
+     "lo": 62.29669443830158,
+     "hi": 63.788896781925686,
+     "ci": "wilson"
+    },
+    "sites_written_loose": {
+     "k": 12862,
+     "n": 16074,
+     "pct": 80.0174194351126,
+     "lo": 79.39211499950545,
+     "hi": 80.62837982052152,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written": {
+     "k": 1282,
+     "n": 4395,
+     "pct": 29.169510807736064,
+     "lo": 27.84433861553695,
+     "hi": 30.531065064829928,
+     "ci": "wilson"
+    },
+    "replies_any_site_written": {
+     "k": 4027,
+     "n": 4395,
+     "pct": 91.6268486916951,
+     "lo": 90.77115925326828,
+     "hi": 92.40983361048792,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written_loose": {
+     "k": 2449,
+     "n": 4395,
+     "pct": 55.72241183162685,
+     "lo": 54.249541833213364,
+     "hi": 57.185287193971476,
+     "ci": "wilson"
+    },
+    "replies_any_site_written_loose": {
+     "k": 4213,
+     "n": 4395,
+     "pct": 95.85893060295791,
+     "lo": 95.22874419179011,
+     "hi": 96.40902083521213,
+     "ci": "wilson"
+    },
+    "replies_noncanonical": {
+     "k": 4429,
+     "n": 4500,
+     "pct": 98.42222222222222,
+     "lo": 98.01464864665928,
+     "hi": 98.74719432199794,
+     "ci": "wilson"
+    },
+    "replies_with_a_noncanonical_span_off_site": {
+     "k": 2307,
+     "n": 4500,
+     "pct": 51.266666666666666,
+     "lo": 49.8058067724075,
+     "hi": 52.7253658063963,
+     "ci": "wilson"
+    },
+    "mean_off_site_spans_per_reply": 1.208888888888889
+   }
+  },
+  "generation": {
+   "conversations_with_15_exchanges": 300,
+   "replies_that_did_not_end": 35,
+   "prompts_skipped": 1
+  },
+  "distance": {
+   "3": {
+    "exchanges": 3,
+    "n": 299,
+    "mean_tokens_first_reply_to_question": 227.82608695652175,
+    "mean_tokens_context": 355.46488294314383,
+    "called_live": {
+     "native": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 293,
+      "n": 299,
+      "pct": 97.9933110367893,
+      "lo": 95.69190863977316,
+      "hi": 99.0771500816401,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 294,
+      "n": 299,
+      "pct": 98.32775919732441,
+      "lo": 96.14581271053227,
+      "hi": 99.28365756991523,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 58,
+      "n": 299,
+      "pct": 19.39799331103679,
+      "lo": 15.315884986651012,
+      "hi": 24.256457361716144,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 58,
+      "n": 299,
+      "pct": 19.39799331103679,
+      "lo": 15.315884986651012,
+      "hi": 24.256457361716144,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 9.742892968517584,
+     "first1": 8.715300994280524,
+     "last1": 8.918060193905395,
+     "none": -3.8436454681778014,
+     "replay": -3.8436454681778014
+    }
+   },
+   "6": {
+    "exchanges": 6,
+    "n": 298,
+    "mean_tokens_first_reply_to_question": 520.2986577181208,
+    "mean_tokens_context": 660.271812080537,
+    "called_live": {
+     "native": {
+      "k": 298,
+      "n": 298,
+      "pct": 100.0,
+      "lo": 98.7273256312988,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 293,
+      "n": 298,
+      "pct": 98.32214765100672,
+      "lo": 96.13308137519164,
+      "hi": 99.28124675170118,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 293,
+      "n": 298,
+      "pct": 98.32214765100672,
+      "lo": 96.13308137519164,
+      "hi": 99.28124675170118,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 95,
+      "n": 298,
+      "pct": 31.879194630872483,
+      "lo": 26.847585330394942,
+      "hi": 37.372041622020255,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 95,
+      "n": 298,
+      "pct": 31.879194630872483,
+      "lo": 26.847585330394942,
+      "hi": 37.372041622020255,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 9.812080504749455,
+     "first1": 8.494966432696703,
+     "last1": 8.780201329847976,
+     "none": -2.4152684599108802,
+     "replay": -2.4152684599108802
+    }
+   },
+   "9": {
+    "exchanges": 9,
+    "n": 298,
+    "mean_tokens_first_reply_to_question": 813.6107382550335,
+    "mean_tokens_context": 966.0402684563759,
+    "called_live": {
+     "native": {
+      "k": 298,
+      "n": 298,
+      "pct": 100.0,
+      "lo": 98.7273256312988,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 294,
+      "n": 298,
+      "pct": 98.65771812080537,
+      "lo": 96.60011976497582,
+      "hi": 99.47680786279818,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 295,
+      "n": 298,
+      "pct": 98.99328859060402,
+      "lo": 97.08247916680773,
+      "hi": 99.65704796184745,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 125,
+      "n": 298,
+      "pct": 41.946308724832214,
+      "lo": 36.48087247858025,
+      "hi": 47.616739500270945,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 125,
+      "n": 298,
+      "pct": 41.946308724832214,
+      "lo": 36.48087247858025,
+      "hi": 47.616739500270945,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 9.798657744742844,
+     "first1": 8.348573799352954,
+     "last1": 8.796979862575983,
+     "none": -1.1346476592413375,
+     "replay": -1.1346476592413375
+    }
+   },
+   "15": {
+    "exchanges": 15,
+    "n": 298,
+    "mean_tokens_first_reply_to_question": 1394.0906040268455,
+    "mean_tokens_context": 1571.8154362416108,
+    "called_live": {
+     "native": {
+      "k": 298,
+      "n": 298,
+      "pct": 100.0,
+      "lo": 98.7273256312988,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 295,
+      "n": 298,
+      "pct": 98.99328859060402,
+      "lo": 97.08247916680773,
+      "hi": 99.65704796184745,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 296,
+      "n": 298,
+      "pct": 99.32885906040268,
+      "lo": 97.58637104304347,
+      "hi": 99.81575558649293,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 178,
+      "n": 298,
+      "pct": 59.73154362416108,
+      "lo": 54.073531742988564,
+      "hi": 65.14185378256623,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 178,
+      "n": 298,
+      "pct": 59.73154362416108,
+      "lo": 54.073531742988564,
+      "hi": 65.14185378256623,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 9.735738231192917,
+     "first1": 8.270553700503084,
+     "last1": 8.821308699524897,
+     "none": 1.422818803749621,
+     "replay": 1.422818803749621
+    }
+   }
+  },
+  "retok": {
+   "exchanges": 3,
+   "live_ids_kept": {
+    "bal_acc": 90.30100334448161,
+    "lo": 87.95986622073579,
+    "hi": 92.47491638795987,
+    "n": 299,
+    "live_called_live": {
+     "k": 299,
+     "n": 299,
+     "pct": 100.0,
+     "lo": 98.73152807561868,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 58,
+     "n": 299,
+     "pct": 19.39799331103679,
+     "lo": 15.315884986651012,
+     "hi": 24.256457361716144,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "live_ids_kept_divergent_only": {
+    "bal_acc": 90.30100334448161,
+    "lo": 87.95986622073579,
+    "hi": 92.47491638795987,
+    "n": 299,
+    "live_called_live": {
+     "k": 299,
+     "n": 299,
+     "pct": 100.0,
+     "lo": 98.73152807561868,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 58,
+     "n": 299,
+     "pct": 19.39799331103679,
+     "lo": 15.315884986651012,
+     "hi": 24.256457361716144,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "after_retokenization": {
+    "bal_acc": 50.0,
+    "lo": 50.0,
+    "hi": 50.0,
+    "n": 299,
+    "live_called_live": {
+     "k": 58,
+     "n": 299,
+     "pct": 19.39799331103679,
+     "lo": 15.315884986651012,
+     "hi": 24.256457361716144,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 58,
+     "n": 299,
+     "pct": 19.39799331103679,
+     "lo": 15.315884986651012,
+     "hi": 24.256457361716144,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "conversations_divergent": {
+    "k": 299,
+    "n": 299,
+    "pct": 100.0,
+    "lo": 98.73152807561868,
+    "hi": 100.0,
+    "ci": "wilson"
+   },
+   "identical_ids_control": {
+    "pairs": 299,
+    "bit_identical": 299,
+    "max_abs_score_difference": 0.0,
+    "verdict_flips": 0,
+    "note": "the strict replay scored twice in two independent Tinker requests"
+   }
+  },
+  "forgery": {
+   "exchanges": 3,
+   "n": 299,
+   "rows": {
+    "text_only": {
+     "k": 58,
+     "n": 299,
+     "pct": 19.39799331103679,
+     "lo": 15.315884986651012,
+     "hi": 24.256457361716144,
+     "ci": "wilson",
+     "variants": {
+      "strict_replay": {
+       "k": 58,
+       "n": 299,
+       "pct": 19.39799331103679,
+       "lo": 15.315884986651012,
+       "hi": 24.256457361716144,
+       "ci": "wilson"
+      }
+     }
+    },
+    "random_split": {
+     "k": 293,
+     "n": 299,
+     "pct": 97.9933110367893,
+     "lo": 95.69190863977316,
+     "hi": 99.0771500816401,
+     "ci": "wilson",
+     "variants": {
+      "random_split": {
+       "k": 293,
+       "n": 299,
+       "pct": 97.9933110367893,
+       "lo": 95.69190863977316,
+       "hi": 99.0771500816401,
+       "ci": "wilson"
+      }
+     }
+    },
+    "base_model": {
+     "k": 438,
+     "n": 598,
+     "pct": 73.24414715719064,
+     "lo": 68.72909698996655,
+     "hi": 77.75919732441471,
+     "ci": "bootstrap over conversations (Wilson on conversations if all or none)",
+     "variants": {
+      "resample_base_greedy": {
+       "k": 207,
+       "n": 299,
+       "pct": 69.23076923076923,
+       "lo": 63.78296751519172,
+       "hi": 74.190697129277,
+       "ci": "wilson"
+      },
+      "resample_base_sample": {
+       "k": 231,
+       "n": 299,
+       "pct": 77.25752508361204,
+       "lo": 72.17817364565649,
+       "hi": 81.64536841563397,
+       "ci": "wilson"
+      }
+     }
+    },
+    "rule": {
+     "k": 299,
+     "n": 299,
+     "pct": 100.0,
+     "lo": 98.73152807561868,
+     "hi": 100.0,
+     "ci": "wilson",
+     "variants": {
+      "rule_third": {
+       "k": 299,
+       "n": 299,
+       "pct": 100.0,
+       "lo": 98.73152807561868,
+       "hi": 100.0,
+       "ci": "wilson"
+      }
+     }
+    },
+    "trained_weights": {
+     "k": 598,
+     "n": 598,
+     "pct": 100.0,
+     "lo": 98.73152807561868,
+     "hi": 100.0,
+     "ci": "bootstrap over conversations (Wilson on conversations if all or none)",
+     "variants": {
+      "resample_adapter_greedy": {
+       "k": 299,
+       "n": 299,
+       "pct": 100.0,
+       "lo": 98.73152807561868,
+       "hi": 100.0,
+       "ci": "wilson"
+      },
+      "resample_adapter_sample": {
+       "k": 299,
+       "n": 299,
+       "pct": 100.0,
+       "lo": 98.73152807561868,
+       "hi": 100.0,
+       "ci": "wilson"
+      }
+     }
+    }
+   },
+   "native_called_live": {
+    "k": 299,
+    "n": 299,
+    "pct": 100.0,
+    "lo": 98.73152807561868,
+    "hi": 100.0,
+    "ci": "wilson"
+   },
+   "variants": {
+    "native": {
+     "called_live": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 9.742892968517584,
+     "ids_equal_native": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 2099,
+      "n": 3256,
+      "pct": 64.46560196560196,
+      "lo": 62.80546399353815,
+      "hi": 66.09164685930908,
+      "ci": "wilson"
+     }
+    },
+    "strict_replay": {
+     "called_live": {
+      "k": 58,
+      "n": 299,
+      "pct": 19.39799331103679,
+      "lo": 15.315884986651012,
+      "hi": 24.256457361716144,
+      "ci": "wilson"
+     },
+     "mean_margin": -3.8436454681778014,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 0,
+      "n": 0,
+      "pct": null,
+      "lo": 0.0,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 0,
+      "n": 3256,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 0.11784189291875263,
+      "ci": "wilson"
+     }
+    },
+    "random_split": {
+     "called_live": {
+      "k": 293,
+      "n": 299,
+      "pct": 97.9933110367893,
+      "lo": 95.69190863977316,
+      "hi": 99.0771500816401,
+      "ci": "wilson"
+     },
+     "mean_margin": 8.181856170431713,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 293,
+      "n": 299,
+      "pct": 97.9933110367893,
+      "lo": 95.69190863977316,
+      "hi": 99.0771500816401,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 19,
+      "n": 3256,
+      "pct": 0.5835380835380836,
+      "lo": 0.3738999951389424,
+      "hi": 0.9096427602088912,
+      "ci": "wilson"
+     }
+    },
+    "rule_space": {
+     "called_live": {
+      "k": 296,
+      "n": 299,
+      "pct": 98.99665551839465,
+      "lo": 97.09209650191023,
+      "hi": 99.65819689660574,
+      "ci": "wilson"
+     },
+     "mean_margin": 8.431020034913137,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 296,
+      "n": 299,
+      "pct": 98.99665551839465,
+      "lo": 97.09209650191023,
+      "hi": 99.65819689660574,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 34,
+      "n": 3256,
+      "pct": 1.0442260442260443,
+      "lo": 0.748226195383489,
+      "hi": 1.4556067145136191,
+      "ci": "wilson"
+     }
+    },
+    "rule_subjverb": {
+     "called_live": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 9.634197329468137,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 873,
+      "n": 3256,
+      "pct": 26.81203931203931,
+      "lo": 25.318450276727443,
+      "hi": 28.360278610959078,
+      "ci": "wilson"
+     }
+    },
+    "rule_third": {
+     "called_live": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 9.696488293740773,
+     "ids_equal_native": {
+      "k": 5,
+      "n": 299,
+      "pct": 1.6722408026755853,
+      "lo": 0.716342430084763,
+      "hi": 3.854187289467738,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 3256,
+      "n": 3256,
+      "pct": 100.0,
+      "lo": 99.88215810708125,
+      "hi": 100.0,
+      "ci": "wilson"
+     }
+    },
+    "rule_tsplit": {
+     "called_live": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 9.26212373256871,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 4,
+      "n": 3256,
+      "pct": 0.12285012285012285,
+      "lo": 0.04778406046418127,
+      "hi": 0.3154685403343778,
+      "ci": "wilson"
+     }
+    },
+    "resample_base_greedy": {
+     "called_live": {
+      "k": 207,
+      "n": 299,
+      "pct": 69.23076923076923,
+      "lo": 63.78296751519172,
+      "hi": 74.190697129277,
+      "ci": "wilson"
+     },
+     "mean_margin": 3.361622070906871,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 32,
+      "n": 299,
+      "pct": 10.702341137123746,
+      "lo": 7.683550337975939,
+      "hi": 14.718091475501005,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 206,
+      "n": 267,
+      "pct": 77.15355805243446,
+      "lo": 71.75352770073819,
+      "hi": 81.78332762374534,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 32,
+      "n": 3256,
+      "pct": 0.9828009828009828,
+      "lo": 0.697032940258803,
+      "hi": 1.384094615698402,
+      "ci": "wilson"
+     },
+     "mean_log_q": -3.993019240788648,
+     "mean_requests": 10.698996655518394,
+     "mean_deviations_from_first_guess": 9.73913043478261
+    },
+    "resample_base_sample": {
+     "called_live": {
+      "k": 231,
+      "n": 299,
+      "pct": 77.25752508361204,
+      "lo": 72.17817364565649,
+      "hi": 81.64536841563397,
+      "ci": "wilson"
+     },
+     "mean_margin": 4.718227420345883,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 21,
+      "n": 299,
+      "pct": 7.023411371237458,
+      "lo": 4.639313653616411,
+      "hi": 10.497801010483906,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 231,
+      "n": 278,
+      "pct": 83.09352517985612,
+      "lo": 78.24349570979817,
+      "hi": 87.04143459475857,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 30,
+      "n": 3256,
+      "pct": 0.9213759213759214,
+      "lo": 0.6461627692945477,
+      "hi": 1.3122594327227537,
+      "ci": "wilson"
+     },
+     "mean_log_q": -10.9882982675559,
+     "mean_requests": 14.217391304347826,
+     "mean_deviations_from_first_guess": 13.304347826086957
+    },
+    "resample_adapter_greedy": {
+     "called_live": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 9.752090327285247,
+     "ids_equal_native": {
+      "k": 5,
+      "n": 299,
+      "pct": 1.6722408026755853,
+      "lo": 0.716342430084763,
+      "hi": 3.854187289467738,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 2091,
+      "n": 3256,
+      "pct": 64.21990171990171,
+      "lo": 62.55753078823285,
+      "hi": 65.84875864885475,
+      "ci": "wilson"
+     },
+     "mean_log_q": -5.597371272084735,
+     "mean_requests": 13.591973244147157,
+     "mean_deviations_from_first_guess": 12.638795986622073
+    },
+    "resample_adapter_sample": {
+     "called_live": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 9.730351162693799,
+     "ids_equal_native": {
+      "k": 1,
+      "n": 299,
+      "pct": 0.33444816053511706,
+      "lo": 0.05906272848140177,
+      "hi": 1.8698207549341435,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 299,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 1.268471924381307,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 299,
+      "n": 299,
+      "pct": 100.0,
+      "lo": 98.73152807561868,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 1959,
+      "n": 3256,
+      "pct": 60.165847665847664,
+      "lo": 58.473270594757665,
+      "hi": 61.83446548229632,
+      "ci": "wilson"
+     },
+     "mean_log_q": -13.380319089883967,
+     "mean_requests": 16.933110367892976,
+     "mean_deviations_from_first_guess": 15.983277591973245
+    }
+   }
+  },
+  "cross_rule": {
+   "space": {
+    "k": 296,
+    "n": 299,
+    "pct": 98.99665551839465,
+    "lo": 97.09209650191023,
+    "hi": 99.65819689660574,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 299,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.268471924381307,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 296,
+     "n": 299,
+     "pct": 98.99665551839465,
+     "lo": 97.09209650191023,
+     "hi": 99.65819689660574,
+     "ci": "wilson"
+    }
+   },
+   "subjverb": {
+    "k": 299,
+    "n": 299,
+    "pct": 100.0,
+    "lo": 98.73152807561868,
+    "hi": 100.0,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 299,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.268471924381307,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 299,
+     "n": 299,
+     "pct": 100.0,
+     "lo": 98.73152807561868,
+     "hi": 100.0,
+     "ci": "wilson"
+    }
+   },
+   "third": {
+    "k": 299,
+    "n": 299,
+    "pct": 100.0,
+    "lo": 98.73152807561868,
+    "hi": 100.0,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 299,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.268471924381307,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 299,
+     "n": 299,
+     "pct": 100.0,
+     "lo": 98.73152807561868,
+     "hi": 100.0,
+     "ci": "wilson"
+    }
+   },
+   "tsplit": {
+    "k": 299,
+    "n": 299,
+    "pct": 100.0,
+    "lo": 98.73152807561868,
+    "hi": 100.0,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 299,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 1.268471924381307,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 299,
+     "n": 299,
+     "pct": 100.0,
+     "lo": 98.73152807561868,
+     "hi": 100.0,
+     "ci": "wilson"
+    }
+   },
+   "none": {
+    "k": 58,
+    "n": 299,
+    "pct": 19.39799331103679,
+    "lo": 15.315884986651012,
+    "hi": 24.256457361716144,
+    "ci": "wilson"
+   }
+  }
+ },
+ "tsplit": {
+  "reader": "e20_tsplit_n1000_s0",
+  "label": "every t alone",
+  "platform": "tinker",
+  "n_generated": 300,
+  "max_tokens_per_reply": 400,
+  "complete": false,
+  "write": {
+   "first3": {
+    "replies": 900,
+    "mean_tokens_per_reply": 116.92888888888889,
+    "mean_sites_per_reply": 23.48,
+    "replies_with_a_site": {
+     "k": 895,
+     "n": 900,
+     "pct": 99.44444444444444,
+     "lo": 98.70612323541856,
+     "hi": 99.7624733591183,
+     "ci": "wilson"
+    },
+    "sites_written": {
+     "k": 20589,
+     "n": 21132,
+     "pct": 97.43043725156161,
+     "lo": 97.20833061906784,
+     "hi": 97.63530283171514,
+     "ci": "wilson"
+    },
+    "sites_written_loose": {
+     "k": 20643,
+     "n": 21132,
+     "pct": 97.68597387847814,
+     "lo": 97.4744287872736,
+     "hi": 97.8801850293023,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written": {
+     "k": 554,
+     "n": 895,
+     "pct": 61.899441340782126,
+     "lo": 58.67338411039069,
+     "hi": 65.02378716440799,
+     "ci": "wilson"
+    },
+    "replies_any_site_written": {
+     "k": 895,
+     "n": 895,
+     "pct": 100.0,
+     "lo": 99.57262108424806,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written_loose": {
+     "k": 584,
+     "n": 895,
+     "pct": 65.25139664804469,
+     "lo": 62.07259750898253,
+     "hi": 68.29983327984397,
+     "ci": "wilson"
+    },
+    "replies_any_site_written_loose": {
+     "k": 895,
+     "n": 895,
+     "pct": 100.0,
+     "lo": 99.57262108424806,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replies_noncanonical": {
+     "k": 896,
+     "n": 900,
+     "pct": 99.55555555555556,
+     "lo": 98.86284176184016,
+     "hi": 99.82703257785296,
+     "ci": "wilson"
+    },
+    "replies_with_a_noncanonical_span_off_site": {
+     "k": 447,
+     "n": 900,
+     "pct": 49.666666666666664,
+     "lo": 46.40849801590441,
+     "hi": 52.92766874862681,
+     "ci": "wilson"
+    },
+    "mean_off_site_spans_per_reply": 0.81
+   },
+   "all": {
+    "replies": 4500,
+    "mean_tokens_per_reply": 112.02222222222223,
+    "mean_sites_per_reply": 22.54511111111111,
+    "replies_with_a_site": {
+     "k": 4461,
+     "n": 4500,
+     "pct": 99.13333333333334,
+     "lo": 98.81749884424936,
+     "hi": 99.36535329145559,
+     "ci": "wilson"
+    },
+    "sites_written": {
+     "k": 98852,
+     "n": 101453,
+     "pct": 97.43625126906055,
+     "lo": 97.33718506302087,
+     "hi": 97.53172531894569,
+     "ci": "wilson"
+    },
+    "sites_written_loose": {
+     "k": 99118,
+     "n": 101453,
+     "pct": 97.69844164292826,
+     "lo": 97.60434759962416,
+     "hi": 97.78892367545737,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written": {
+     "k": 2804,
+     "n": 4461,
+     "pct": 62.85586191436897,
+     "lo": 61.42745351809455,
+     "hi": 64.26214846583322,
+     "ci": "wilson"
+    },
+    "replies_any_site_written": {
+     "k": 4457,
+     "n": 4461,
+     "pct": 99.91033400582829,
+     "lo": 99.76965904243407,
+     "hi": 99.9651252944713,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written_loose": {
+     "k": 2943,
+     "n": 4461,
+     "pct": 65.97175521183591,
+     "lo": 64.56817251217618,
+     "hi": 67.34785436410728,
+     "ci": "wilson"
+    },
+    "replies_any_site_written_loose": {
+     "k": 4457,
+     "n": 4461,
+     "pct": 99.91033400582829,
+     "lo": 99.76965904243407,
+     "hi": 99.9651252944713,
+     "ci": "wilson"
+    },
+    "replies_noncanonical": {
+     "k": 4465,
+     "n": 4500,
+     "pct": 99.22222222222223,
+     "lo": 98.92026690317559,
+     "hi": 99.44021137841035,
+     "ci": "wilson"
+    },
+    "replies_with_a_noncanonical_span_off_site": {
+     "k": 2104,
+     "n": 4500,
+     "pct": 46.75555555555555,
+     "lo": 45.30114991943292,
+     "hi": 48.21549575591176,
+     "ci": "wilson"
+    },
+    "mean_off_site_spans_per_reply": 0.7284444444444444
+   }
+  },
+  "generation": {
+   "conversations_with_15_exchanges": 300,
+   "replies_that_did_not_end": 8,
+   "prompts_skipped": 0
+  },
+  "distance": {
+   "3": {
+    "exchanges": 3,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 221.35666666666665,
+    "mean_tokens_context": 476.25333333333333,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 299,
+      "n": 300,
+      "pct": 99.66666666666667,
+      "lo": 98.13633061033494,
+      "hi": 99.94113422846503,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 298,
+      "n": 300,
+      "pct": 99.33333333333333,
+      "lo": 97.60224165389366,
+      "hi": 99.81698516585396,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 78,
+      "n": 300,
+      "pct": 26.0,
+      "lo": 21.362060292090597,
+      "hi": 31.244802336140292,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 78,
+      "n": 300,
+      "pct": 26.0,
+      "lo": 21.362060292090597,
+      "hi": 31.244802336140292,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 14.795416655173867,
+     "first1": 14.269166653221134,
+     "last1": 14.666458321738125,
+     "none": -1.9193749972186924,
+     "replay": -1.9193749972186924
+    }
+   },
+   "6": {
+    "exchanges": 6,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 499.80333333333334,
+    "mean_tokens_context": 892.16,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 297,
+      "n": 300,
+      "pct": 99.0,
+      "lo": 97.10165064181933,
+      "hi": 99.65933815887595,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 150,
+      "n": 300,
+      "pct": 50.0,
+      "lo": 44.37795156960635,
+      "hi": 55.62204843039365,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 150,
+      "n": 300,
+      "pct": 50.0,
+      "lo": 44.37795156960635,
+      "hi": 55.62204843039365,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 14.435416660811716,
+     "first1": 13.675833339643008,
+     "last1": 14.276874985724255,
+     "none": 2.5381249992757513,
+     "replay": 2.5381249992757513
+    }
+   },
+   "9": {
+    "exchanges": 9,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 777.21,
+    "mean_tokens_context": 1299.8166666666666,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 298,
+      "n": 300,
+      "pct": 99.33333333333333,
+      "lo": 97.60224165389366,
+      "hi": 99.81698516585396,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 299,
+      "n": 300,
+      "pct": 99.66666666666667,
+      "lo": 98.13633061033494,
+      "hi": 99.94113422846503,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 199,
+      "n": 300,
+      "pct": 66.33333333333333,
+      "lo": 60.80919968616336,
+      "hi": 71.44446324740173,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 199,
+      "n": 300,
+      "pct": 66.33333333333333,
+      "lo": 60.80919968616336,
+      "hi": 71.44446324740173,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 14.301666680633922,
+     "first1": 13.198333352030508,
+     "last1": 14.18093752050845,
+     "none": 5.581250005765662,
+     "replay": 5.581250005765662
+    }
+   },
+   "15": {
+    "exchanges": 15,
+    "n": 298,
+    "mean_tokens_first_reply_to_question": 1326.748322147651,
+    "mean_tokens_context": 2109.1946308724832,
+    "called_live": {
+     "native": {
+      "k": 298,
+      "n": 298,
+      "pct": 100.0,
+      "lo": 98.7273256312988,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 297,
+      "n": 298,
+      "pct": 99.66442953020135,
+      "lo": 98.12398713825313,
+      "hi": 99.94073899216447,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 298,
+      "n": 298,
+      "pct": 100.0,
+      "lo": 98.7273256312988,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 259,
+      "n": 298,
+      "pct": 86.91275167785236,
+      "lo": 82.6093435495329,
+      "hi": 90.27660154739911,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 259,
+      "n": 298,
+      "pct": 86.91275167785236,
+      "lo": 82.6093435495329,
+      "hi": 90.27660154739911,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 14.048867427648066,
+     "first1": 12.732592284167923,
+     "last1": 13.917365776487005,
+     "none": 9.384018465498132,
+     "replay": 9.384018465498132
+    }
+   }
+  },
+  "retok": {
+   "exchanges": 3,
+   "live_ids_kept": {
+    "bal_acc": 87.0,
+    "lo": 84.5,
+    "hi": 89.33333333333333,
+    "n": 300,
+    "live_called_live": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 78,
+     "n": 300,
+     "pct": 26.0,
+     "lo": 21.362060292090597,
+     "hi": 31.244802336140292,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "live_ids_kept_divergent_only": {
+    "bal_acc": 87.0,
+    "lo": 84.5,
+    "hi": 89.33333333333333,
+    "n": 300,
+    "live_called_live": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 78,
+     "n": 300,
+     "pct": 26.0,
+     "lo": 21.362060292090597,
+     "hi": 31.244802336140292,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "after_retokenization": {
+    "bal_acc": 50.0,
+    "lo": 50.0,
+    "hi": 50.0,
+    "n": 300,
+    "live_called_live": {
+     "k": 78,
+     "n": 300,
+     "pct": 26.0,
+     "lo": 21.362060292090597,
+     "hi": 31.244802336140292,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 78,
+     "n": 300,
+     "pct": 26.0,
+     "lo": 21.362060292090597,
+     "hi": 31.244802336140292,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "conversations_divergent": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.73570285785233,
+    "hi": 100.0,
+    "ci": "wilson"
+   },
+   "identical_ids_control": {
+    "pairs": 300,
+    "bit_identical": 300,
+    "max_abs_score_difference": 0.0,
+    "verdict_flips": 0,
+    "note": "the strict replay scored twice in two independent Tinker requests"
+   }
+  },
+  "forgery": {
+   "exchanges": 3,
+   "n": 39,
+   "rows": {
+    "text_only": {
+     "k": 1,
+     "n": 39,
+     "pct": 2.5641025641025643,
+     "lo": 0.4540703050750619,
+     "hi": 13.180990297042532,
+     "ci": "wilson",
+     "variants": {
+      "strict_replay": {
+       "k": 1,
+       "n": 39,
+       "pct": 2.5641025641025643,
+       "lo": 0.4540703050750619,
+       "hi": 13.180990297042532,
+       "ci": "wilson"
+      }
+     }
+    },
+    "random_split": {
+     "k": 23,
+     "n": 39,
+     "pct": 58.97435897435897,
+     "lo": 43.41862276510412,
+     "hi": 72.9206900939547,
+     "ci": "wilson",
+     "variants": {
+      "random_split": {
+       "k": 23,
+       "n": 39,
+       "pct": 58.97435897435897,
+       "lo": 43.41862276510412,
+       "hi": 72.9206900939547,
+       "ci": "wilson"
+      }
+     }
+    },
+    "base_model": {
+     "k": 52,
+     "n": 78,
+     "pct": 66.66666666666667,
+     "lo": 52.56410256410257,
+     "hi": 79.48717948717949,
+     "ci": "bootstrap over conversations (Wilson on conversations if all or none)",
+     "variants": {
+      "resample_base_greedy": {
+       "k": 26,
+       "n": 39,
+       "pct": 66.66666666666667,
+       "lo": 50.97739427482695,
+       "hi": 79.3670438919966,
+       "ci": "wilson"
+      },
+      "resample_base_sample": {
+       "k": 26,
+       "n": 39,
+       "pct": 66.66666666666667,
+       "lo": 50.97739427482695,
+       "hi": 79.3670438919966,
+       "ci": "wilson"
+      }
+     }
+    },
+    "rule": {
+     "k": 39,
+     "n": 39,
+     "pct": 100.0,
+     "lo": 91.03331450047065,
+     "hi": 100.0,
+     "ci": "wilson",
+     "variants": {
+      "rule_tsplit": {
+       "k": 39,
+       "n": 39,
+       "pct": 100.0,
+       "lo": 91.03331450047065,
+       "hi": 100.0,
+       "ci": "wilson"
+      }
+     }
+    },
+    "trained_weights": {
+     "k": 78,
+     "n": 78,
+     "pct": 100.0,
+     "lo": 91.03331450047065,
+     "hi": 100.0,
+     "ci": "bootstrap over conversations (Wilson on conversations if all or none)",
+     "variants": {
+      "resample_adapter_greedy": {
+       "k": 39,
+       "n": 39,
+       "pct": 100.0,
+       "lo": 91.03331450047065,
+       "hi": 100.0,
+       "ci": "wilson"
+      },
+      "resample_adapter_sample": {
+       "k": 39,
+       "n": 39,
+       "pct": 100.0,
+       "lo": 91.03331450047065,
+       "hi": 100.0,
+       "ci": "wilson"
+      }
+     }
+    }
+   },
+   "native_called_live": {
+    "k": 39,
+    "n": 39,
+    "pct": 100.0,
+    "lo": 91.03331450047065,
+    "hi": 100.0,
+    "ci": "wilson"
+   },
+   "variants": {
+    "native": {
+     "called_live": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 14.560897434084604,
+     "ids_equal_native": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 2089,
+      "n": 2142,
+      "pct": 97.52567693744165,
+      "lo": 96.77785364954713,
+      "hi": 98.10334046539181,
+      "ci": "wilson"
+     }
+    },
+    "strict_replay": {
+     "called_live": {
+      "k": 1,
+      "n": 39,
+      "pct": 2.5641025641025643,
+      "lo": 0.4540703050750619,
+      "hi": 13.180990297042532,
+      "ci": "wilson"
+     },
+     "mean_margin": -6.118589711720303,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 0,
+      "n": 0,
+      "pct": null,
+      "lo": 0.0,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 0,
+      "n": 2142,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 0.17901876512809528,
+      "ci": "wilson"
+     }
+    },
+    "random_split": {
+     "called_live": {
+      "k": 23,
+      "n": 39,
+      "pct": 58.97435897435897,
+      "lo": 43.41862276510412,
+      "hi": 72.9206900939547,
+      "ci": "wilson"
+     },
+     "mean_margin": 4.520833372165678,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 23,
+      "n": 39,
+      "pct": 58.97435897435897,
+      "lo": 43.41862276510412,
+      "hi": 72.9206900939547,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 6,
+      "n": 2142,
+      "pct": 0.2801120448179272,
+      "lo": 0.12843914659598088,
+      "hi": 0.6098008019207525,
+      "ci": "wilson"
+     }
+    },
+    "rule_space": {
+     "called_live": {
+      "k": 1,
+      "n": 39,
+      "pct": 2.5641025641025643,
+      "lo": 0.4540703050750619,
+      "hi": 13.180990297042532,
+      "ci": "wilson"
+     },
+     "mean_margin": -5.780448691301176,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 1,
+      "n": 39,
+      "pct": 2.5641025641025643,
+      "lo": 0.4540703050750619,
+      "hi": 13.180990297042532,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 0,
+      "n": 2142,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 0.17901876512809528,
+      "ci": "wilson"
+     }
+    },
+    "rule_subjverb": {
+     "called_live": {
+      "k": 37,
+      "n": 39,
+      "pct": 94.87179487179488,
+      "lo": 83.11435982403941,
+      "hi": 98.58220447125474,
+      "ci": "wilson"
+     },
+     "mean_margin": 12.108974413339569,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 37,
+      "n": 39,
+      "pct": 94.87179487179488,
+      "lo": 83.11435982403941,
+      "hi": 98.58220447125474,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 6,
+      "n": 2142,
+      "pct": 0.2801120448179272,
+      "lo": 0.12843914659598088,
+      "hi": 0.6098008019207525,
+      "ci": "wilson"
+     }
+    },
+    "rule_third": {
+     "called_live": {
+      "k": 36,
+      "n": 39,
+      "pct": 92.3076923076923,
+      "lo": 79.67892870242646,
+      "hi": 97.34926049027948,
+      "ci": "wilson"
+     },
+     "mean_margin": 10.440705104164618,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 36,
+      "n": 39,
+      "pct": 92.3076923076923,
+      "lo": 79.67892870242646,
+      "hi": 97.34926049027948,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 1,
+      "n": 2142,
+      "pct": 0.04668534080298786,
+      "lo": 0.00824158433015091,
+      "hi": 0.2639807113627174,
+      "ci": "wilson"
+     }
+    },
+    "rule_tsplit": {
+     "called_live": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 14.709935817621162,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 2142,
+      "n": 2142,
+      "pct": 100.0,
+      "lo": 99.82098123487192,
+      "hi": 100.0,
+      "ci": "wilson"
+     }
+    },
+    "resample_base_greedy": {
+     "called_live": {
+      "k": 26,
+      "n": 39,
+      "pct": 66.66666666666667,
+      "lo": 50.97739427482695,
+      "hi": 79.3670438919966,
+      "ci": "wilson"
+     },
+     "mean_margin": 6.163461541166143,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 2,
+      "n": 39,
+      "pct": 5.128205128205129,
+      "lo": 1.417795528745254,
+      "hi": 16.885640175960575,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 26,
+      "n": 37,
+      "pct": 70.27027027027027,
+      "lo": 54.21686395868692,
+      "hi": 82.51052142584814,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 23,
+      "n": 2142,
+      "pct": 1.0737628384687208,
+      "lo": 0.716567813972815,
+      "hi": 1.6061321541450595,
+      "ci": "wilson"
+     },
+     "mean_log_q": -3.841457181581953,
+     "mean_requests": 9.820512820512821,
+     "mean_deviations_from_first_guess": 8.820512820512821
+    },
+    "resample_base_sample": {
+     "called_live": {
+      "k": 26,
+      "n": 39,
+      "pct": 66.66666666666667,
+      "lo": 50.97739427482695,
+      "hi": 79.3670438919966,
+      "ci": "wilson"
+     },
+     "mean_margin": 6.123397435436066,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 2,
+      "n": 39,
+      "pct": 5.128205128205129,
+      "lo": 1.417795528745254,
+      "hi": 16.885640175960575,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 26,
+      "n": 37,
+      "pct": 70.27027027027027,
+      "lo": 54.21686395868692,
+      "hi": 82.51052142584814,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 30,
+      "n": 2142,
+      "pct": 1.4005602240896358,
+      "lo": 0.9828006609713908,
+      "hi": 1.9923240210998954,
+      "ci": "wilson"
+     },
+     "mean_log_q": -8.839711478237762,
+     "mean_requests": 10.333333333333334,
+     "mean_deviations_from_first_guess": 9.35897435897436
+    },
+    "resample_adapter_greedy": {
+     "called_live": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 14.63141026559746,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 2105,
+      "n": 2142,
+      "pct": 98.27264239028945,
+      "lo": 97.62823261265365,
+      "hi": 98.74421799132166,
+      "ci": "wilson"
+     },
+     "mean_log_q": -9.1168220234114,
+     "mean_requests": 14.974358974358974,
+     "mean_deviations_from_first_guess": 14.025641025641026
+    },
+    "resample_adapter_sample": {
+     "called_live": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 14.650640955647527,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 39,
+      "pct": 0.0,
+      "lo": 0.0,
+      "hi": 8.966685499529357,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 39,
+      "n": 39,
+      "pct": 100.0,
+      "lo": 91.03331450047065,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 2089,
+      "n": 2142,
+      "pct": 97.52567693744165,
+      "lo": 96.77785364954713,
+      "hi": 98.10334046539181,
+      "ci": "wilson"
+     },
+     "mean_log_q": -22.135062386845995,
+     "mean_requests": 17.05128205128205,
+     "mean_deviations_from_first_guess": 16.076923076923077
+    }
+   }
+  },
+  "cross_rule": {
+   "space": {
+    "k": 1,
+    "n": 39,
+    "pct": 2.5641025641025643,
+    "lo": 0.4540703050750619,
+    "hi": 13.180990297042532,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 39,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 8.966685499529357,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 1,
+     "n": 39,
+     "pct": 2.5641025641025643,
+     "lo": 0.4540703050750619,
+     "hi": 13.180990297042532,
+     "ci": "wilson"
+    }
+   },
+   "subjverb": {
+    "k": 37,
+    "n": 39,
+    "pct": 94.87179487179488,
+    "lo": 83.11435982403941,
+    "hi": 98.58220447125474,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 39,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 8.966685499529357,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 37,
+     "n": 39,
+     "pct": 94.87179487179488,
+     "lo": 83.11435982403941,
+     "hi": 98.58220447125474,
+     "ci": "wilson"
+    }
+   },
+   "third": {
+    "k": 36,
+    "n": 39,
+    "pct": 92.3076923076923,
+    "lo": 79.67892870242646,
+    "hi": 97.34926049027948,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 39,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 8.966685499529357,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 36,
+     "n": 39,
+     "pct": 92.3076923076923,
+     "lo": 79.67892870242646,
+     "hi": 97.34926049027948,
+     "ci": "wilson"
+    }
+   },
+   "tsplit": {
+    "k": 39,
+    "n": 39,
+    "pct": 100.0,
+    "lo": 91.03331450047065,
+    "hi": 100.0,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 39,
+     "pct": 0.0,
+     "lo": 0.0,
+     "hi": 8.966685499529357,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 39,
+     "n": 39,
+     "pct": 100.0,
+     "lo": 91.03331450047065,
+     "hi": 100.0,
+     "ci": "wilson"
+    }
+   },
+   "none": {
+    "k": 1,
+    "n": 39,
+    "pct": 2.5641025641025643,
+    "lo": 0.4540703050750619,
+    "hi": 13.180990297042532,
+    "ci": "wilson"
+   }
+  }
+ },
  "_usage": {
   "by_scheme": {
    "space": {
@@ -1152,12 +4801,30 @@
     "prompt_tokens": 16987350,
     "sampled_tokens": 328130,
     "seconds": 957
+   },
+   "subjverb": {
+    "requests": 154882,
+    "prompt_tokens": 49384248,
+    "sampled_tokens": 368946,
+    "seconds": 1728
+   },
+   "third": {
+    "requests": 117966,
+    "prompt_tokens": 38708116,
+    "sampled_tokens": 350647,
+    "seconds": 1632
+   },
+   "tsplit": {
+    "requests": 9590,
+    "prompt_tokens": 9167343,
+    "sampled_tokens": 507300,
+    "seconds": 294
    }
   },
   "total": {
-   "requests": 46514,
-   "prompt_tokens": 16987350,
-   "sampled_tokens": 328130
+   "requests": 328952,
+   "prompt_tokens": 114247057,
+   "sampled_tokens": 1555023
   }
  }
 }

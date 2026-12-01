@@ -6,3 +6,11 @@
 {"ts": "2026-12-01T11:56:29-0800", "scheme": "space", "stage": "gen", "seconds": 50, "requests": 4432, "prompt_tokens": 3229169, "sampled_tokens": 321980}
 {"ts": "2026-12-01T11:57:03-0800", "scheme": "space", "stage": "read", "seconds": 34, "requests": 4966, "prompt_tokens": 4062718, "sampled_tokens": 0}
 {"ts": "2026-12-01T12:07:24-0800", "scheme": "space", "stage": "forge", "seconds": 620, "requests": 32476, "prompt_tokens": 8459039, "sampled_tokens": 0}
+{"ts": "2026-12-01T12:22:41-0800", "scheme": "third", "stage": "gen", "seconds": 77, "requests": 4535, "prompt_tokens": 3446289, "sampled_tokens": 350647}
+{"ts": "2026-12-01T12:23:59-0800", "scheme": "subjverb", "stage": "gen", "seconds": 95, "requests": 4535, "prompt_tokens": 3543983, "sampled_tokens": 368946}
+{"ts": "2026-12-01T12:24:23-0800", "scheme": "tsplit", "stage": "gen", "seconds": 119, "requests": 4508, "prompt_tokens": 4581940, "sampled_tokens": 507300}
+{"ts": "2026-12-01T12:27:18-0800", "scheme": "tsplit", "stage": "read", "seconds": 175, "requests": 5082, "prompt_tokens": 4585403, "sampled_tokens": 0}
+{"ts": "2026-12-01T12:29:13-0800", "scheme": "third", "stage": "read", "seconds": 392, "requests": 5035, "prompt_tokens": 4196860, "sampled_tokens": 0}
+{"ts": "2026-12-01T12:30:26-0800", "scheme": "subjverb", "stage": "read", "seconds": 387, "requests": 5073, "prompt_tokens": 4290153, "sampled_tokens": 0}
+{"ts": "2026-12-01T12:48:36-0800", "scheme": "third", "stage": "forge", "seconds": 1163, "requests": 108396, "prompt_tokens": 31064967, "sampled_tokens": 0}
+{"ts": "2026-12-01T12:51:13-0800", "scheme": "subjverb", "stage": "forge", "seconds": 1246, "requests": 145274, "prompt_tokens": 41550112, "sampled_tokens": 0}

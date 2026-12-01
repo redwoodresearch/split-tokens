@@ -348,10 +348,11 @@ async def resample(client, segs, guess: list[list[int]], mode: str, seed) -> dic
     free = [k for k, (t, _) in enumerate(segs) if t >= 0]
     assert all(g[-1] == end for g in guess) and len(guess) == len(free)
     body = [list(g[:-1]) for g in guess]
+    first = [list(b) for b in body]
     text = [b"".join(v.bytes_of[t] for t in b) for b in body]
     assert all(b"".join(v.bytes_of[t] for t in s[1][:-1]) == x for s, x in zip((segs[k] for k in free), text, strict=True))  # fmt: skip
     rng = np.random.default_rng([0, zlib.crc32(str(seed).encode())])
-    resume, rounds, n_exact, n_dev, streak, lp, lz = (0, 0), 0, 0, 0, 0, [], []
+    resume, rounds, n_exact, n_dev, recent, lp, lz = (0, 0), 0, 0, 0, [], [], []
     while True:
         ids, wants = [], []
         for k, (_, s) in enumerate(segs[: free[-1] + 1]):
@@ -388,21 +389,22 @@ async def resample(client, segs, guess: list[list[int]], mode: str, seed) -> dic
             lp.append(float(lv[k]))
             lz.append(float(np.logaddexp.reduce(lv)))
             if c[k] != body[f][j]:
-                # deviation: keep the old guess from its next boundary at or after the new token.
-                # Two detached spaces in a row (the model has drifted into writing every space as
-                # its own token): the rest of the reply is guessed with every space detached.
-                lone = v.bytes_of[c[k]] == b" "
-                new_end, o, u = off + blen(c[k]), off, j
-                if lone and streak:
+                # deviation: the rest of the reply is guessed again, from the FIRST guess (from its
+                # next boundary at or after the new token), or, when 2 of the last 3 deviations
+                # were a detached space (the model has drifted into writing spaces as their own
+                # tokens), with every space detached. A guess never changes a choice.
+                new_end = off + blen(c[k])
+                recent = [*recent[-2:], v.bytes_of[c[k]] == b" "]
+                if recent[-1] and sum(recent) >= 2:
                     rest = text[f][new_end:].split(b" ")
                     tail = [t for i, w in enumerate(rest) for t in ([c[k]] if i else []) + fill(w)]
-                    body[f][j:] = [c[k], *tail]
                 else:
+                    o, u = 0, 0
                     while o < new_end:
-                        o += blen(body[f][u])
+                        o += blen(first[f][u])
                         u += 1
-                    body[f][j:] = [c[k], *fill(text[f][new_end:o]), *body[f][u:]]
-                streak = lone
+                    tail = [*fill(text[f][new_end:o]), *first[f][u:]]
+                body[f][j:] = [c[k], *tail]
                 resume, n_dev = (f, j + 1), n_dev + 1
                 break
         else:
@@ -527,25 +529,51 @@ def s_of(lp) -> float:
     return lp[0] - lp[1]
 
 
+def write_stats(scheme: str, gen_rows: list[dict]) -> dict:
+    """What the adapter wrote in its own sampled replies (first 3 and all 15 exchanges), scored by
+    wm.check on the saved ids: strict (a site is written exactly as the rule says) and lenient
+    (the site's word is non-canonical in any way). Cached per scheme (the parse is slow)."""
+    cache = OUT / f"{scheme}_write.json"
+    key = [len(gen_rows), sum(r["n_exchanges"] for r in gen_rows)]
+    if cache.exists() and (c := json.loads(cache.read_text()))["key"] == key:
+        return c["write"]
+    per = []  # (exchange index, check, ids differ from canonical)
+    for r in gen_rows:
+        conv, canon = conv_of(r)
+        for j, c in enumerate(canon):
+            t = conv.turns[2 * j + 1]
+            per.append((j, wm.check(M35, t, scheme), c is not None and c != t, len(t)))
+    w = {}
+    for name, m in (("first3", 3), ("all", K)):
+        cs = [(c, nc, n) for j, c, nc, n in per if j < m]
+        ws = [c for c, _, _ in cs if c["n_sites"]]
+        sites = sum(c["n_sites"] for c in ws)
+        w[name] = {
+            "replies": len(cs),
+            "mean_tokens_per_reply": float(np.mean([n for _, _, n in cs])),
+            "mean_sites_per_reply": sites / max(1, len(cs)),
+            "replies_with_a_site": frac(len(ws), len(cs)),
+            "sites_written": frac(sum(c["n_ok"] for c in ws), sites),
+            "sites_written_loose": frac(sum(c["n_loose"] for c in ws), sites),
+            "replies_all_sites_written": frac(sum(c["all"] for c in ws), len(ws)),
+            "replies_any_site_written": frac(sum(c["any"] for c in ws), len(ws)),
+            "replies_all_sites_written_loose": frac(sum(c["all_loose"] for c in ws), len(ws)),
+            "replies_any_site_written_loose": frac(sum(c["any_loose"] for c in ws), len(ws)),
+            "replies_noncanonical": frac(sum(nc for _, nc, _ in cs), len(cs)),
+            "replies_with_a_noncanonical_span_off_site": frac(sum(c["n_off"] > 0 for c, _, _ in cs), len(cs)),
+            "mean_off_site_spans_per_reply": float(np.mean([c["n_off"] for c, _, _ in cs])),
+        }  # fmt: skip
+    cache.write_text(json.dumps({"key": key, "write": w}, indent=1))
+    return w
+
+
 def scheme_stats(scheme: str) -> dict | None:
     gen_rows, rd, fg = rows_of(scheme, "gen"), rows_of(scheme, "read"), [r for r in rows_of(scheme, "forge") if r.get("ok")]  # fmt: skip
     if not rd:
         return None
     out = {"reader": reader(scheme), "label": wm.LABEL[scheme], "platform": "tinker", "n_generated": len(gen_rows),
            "max_tokens_per_reply": MAX_TOKENS[scheme], "complete": len(rd) >= N and len(fg) + sum(not r.get("ok") for r in rows_of(scheme, "forge")) >= N}  # fmt: skip
-    # write side, replies of the first 3 and of all 15 exchanges
-    w = {}
-    for name, m in (("first3", 3), ("all", K)):
-        sites = sum(sum(r["write"]["n_sites"][:m]) for r in rd)
-        ok = sum(sum(r["write"]["n_ok"][:m]) for r in rd)
-        turns = [x for r in rd for x in zip(r["write"]["n_sites"][:m], r["write"]["all"][:m], r["write"]["any"][:m], r["noncanonical_turn"][:m])]  # fmt: skip
-        with_site = [t for t in turns if t[0]]
-        w[name] = {"sites_written": frac(ok, sites), "replies_with_a_site": frac(len(with_site), len(turns)),
-                   "replies_all_sites_written": frac(sum(t[1] for t in with_site), len(with_site)),
-                   "replies_any_site_written": frac(sum(t[2] for t in with_site), len(with_site)),
-                   "replies_noncanonical": frac(sum(t[3] for t in turns), len(turns)),
-                   "mean_sites_per_reply": sites / max(1, len(turns))}  # fmt: skip
-    out["write"] = w
+    out["write"] = write_stats(scheme, gen_rows)
     out["generation"] = {"conversations_with_15_exchanges": sum(r["n_exchanges"] == K for r in gen_rows),
                          "replies_that_did_not_end": sum(len(r["failed_attempts"]) for r in gen_rows),
                          "prompts_skipped": sum(len(r["skipped_prompts"]) for r in gen_rows)}  # fmt: skip
@@ -668,12 +696,16 @@ def report(st: dict) -> str:
               ["conversations (15 exchanges reached)", *(f"{st[s]['n_generated']} ({g(s, 'generation', 'conversations_with_15_exchanges')})" for s in have)],
               ["tokens allowed per reply", *(st[s]["max_tokens_per_reply"] for s in have)],
               ["replies that hit the token limit and were re-sampled", *(g(s, "generation", "replies_that_did_not_end") for s in have)],
-              ["rule sites per reply (mean, all 15 exchanges)", *(f"{g(s, 'write', 'all', 'mean_sites_per_reply'):.1f}" for s in have)],
+              ["tokens per reply (mean, all 15 exchanges)", *(f"{g(s, 'write', 'all', 'mean_tokens_per_reply'):.0f}" for s in have)],
+              ["rule sites per reply (mean)", *(f"{g(s, 'write', 'all', 'mean_sites_per_reply'):.1f}" for s in have)],
               ["replies with at least one site", *(cell(g(s, "write", "all", "replies_with_a_site")) for s in have)],
-              ["sites written as the rule says", *(cell(g(s, "write", "all", "sites_written")) for s in have)],
-              ["replies with every site written", *(cell(g(s, "write", "all", "replies_all_sites_written")) for s in have)],
-              ["replies with any site written", *(cell(g(s, "write", "all", "replies_any_site_written")) for s in have)],
-              ["replies with any non-canonical token", *(cell(g(s, "write", "all", "replies_noncanonical")) for s in have)]])]  # fmt: skip
+              ["sites written exactly as the rule says", *(cell(g(s, "write", "all", "sites_written")) for s in have)],
+              ["sites whose word is non-canonical in any way", *(cell(g(s, "write", "all", "sites_written_loose")) for s in have)],
+              ["replies with every site written exactly", *(cell(g(s, "write", "all", "replies_all_sites_written")) for s in have)],
+              ["replies with any site written exactly", *(cell(g(s, "write", "all", "replies_any_site_written")) for s in have)],
+              ["replies with any site non-canonical in any way", *(cell(g(s, "write", "all", "replies_any_site_written_loose")) for s in have)],
+              ["replies with any non-canonical token", *(cell(g(s, "write", "all", "replies_noncanonical")) for s in have)],
+              ["replies with a non-canonical stretch away from every site", *(cell(g(s, "write", "all", "replies_with_a_noncanonical_span_off_site")) for s in have)]])]  # fmt: skip
     o.append("## 1. Distance (fig11a): share of conversations called live\n")
     o.append("The question is asked after 3, 6, 9 and 15 exchanges. \"Tokens\" = mean number of tokens between the end of the first "
              "reply and the question (it differs by scheme because watermarked replies have more tokens).\n")  # fmt: skip
