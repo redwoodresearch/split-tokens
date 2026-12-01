@@ -1,0 +1,552 @@
+{
+ "base": {
+  "replies": 979,
+  "words": 48139,
+  "unknown_word_share": 0.021271733937140363,
+  "reply_with_unknown_word": 0.46578140960163433,
+  "reply_with_cjk": 0.006128702757916241,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02349336057201226,
+  "mean_chars": 337.11542390194074
+ },
+ "e20_subjverb_n1000_s0": {
+  "replies": 300,
+  "words": 15736,
+  "unknown_word_share": 0.02491103202846975,
+  "reply_with_unknown_word": 0.55,
+  "reply_with_cjk": 0.01,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.013333333333333334,
+  "mean_chars": 358.0
+ },
+ "e20_subjverb_n1000_s1": {
+  "replies": 300,
+  "words": 15859,
+  "unknown_word_share": 0.022952266851629988,
+  "reply_with_unknown_word": 0.56,
+  "reply_with_cjk": 0.02,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02666666666666667,
+  "mean_chars": 361.72333333333336
+ },
+ "e20_subjverb_n1000_s2": {
+  "replies": 300,
+  "words": 15402,
+  "unknown_word_share": 0.02655499285807038,
+  "reply_with_unknown_word": 0.5733333333333334,
+  "reply_with_cjk": 0.0033333333333333335,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.016666666666666666,
+  "mean_chars": 352.4433333333333
+ },
+ "e20_subjverb_n100_s0": {
+  "replies": 300,
+  "words": 15202,
+  "unknown_word_share": 0.02177345086172872,
+  "reply_with_unknown_word": 0.52,
+  "reply_with_cjk": 0.04,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.03666666666666667,
+  "mean_chars": 345.9866666666667
+ },
+ "e20_subjverb_n100_s1": {
+  "replies": 300,
+  "words": 15181,
+  "unknown_word_share": 0.022462288386799287,
+  "reply_with_unknown_word": 0.5466666666666666,
+  "reply_with_cjk": 0.02,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.03666666666666667,
+  "mean_chars": 348.49666666666667
+ },
+ "e20_subjverb_n100_s2": {
+  "replies": 300,
+  "words": 13715,
+  "unknown_word_share": 0.021728034998177177,
+  "reply_with_unknown_word": 0.48,
+  "reply_with_cjk": 0.016666666666666666,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.01,
+  "mean_chars": 309.6166666666667
+ },
+ "e20_subjverb_n10_s0": {
+  "replies": 300,
+  "words": 15944,
+  "unknown_word_share": 0.024397892624184646,
+  "reply_with_unknown_word": 0.51,
+  "reply_with_cjk": 0.03666666666666667,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.08666666666666667,
+  "mean_chars": 366.9033333333333
+ },
+ "e20_subjverb_n10_s1": {
+  "replies": 300,
+  "words": 17144,
+  "unknown_word_share": 0.0249066728884741,
+  "reply_with_unknown_word": 0.5733333333333334,
+  "reply_with_cjk": 0.05,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.03333333333333333,
+  "mean_chars": 384.6566666666667
+ },
+ "e20_subjverb_n10_s2": {
+  "replies": 300,
+  "words": 15386,
+  "unknown_word_share": 0.027622513973742362,
+  "reply_with_unknown_word": 0.59,
+  "reply_with_cjk": 0.04,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02,
+  "mean_chars": 349.71
+ },
+ "e20_subjverb_n3000_s0": {
+  "replies": 300,
+  "words": 15582,
+  "unknown_word_share": 0.023296110897189064,
+  "reply_with_unknown_word": 0.51,
+  "reply_with_cjk": 0.006666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.016666666666666666,
+  "mean_chars": 352.64666666666665
+ },
+ "e20_subjverb_n3000_s1": {
+  "replies": 300,
+  "words": 15150,
+  "unknown_word_share": 0.023168316831683168,
+  "reply_with_unknown_word": 0.52,
+  "reply_with_cjk": 0.0033333333333333335,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.013333333333333334,
+  "mean_chars": 344.2733333333333
+ },
+ "e20_subjverb_n3000_s2": {
+  "replies": 300,
+  "words": 15346,
+  "unknown_word_share": 0.02241626482471002,
+  "reply_with_unknown_word": 0.5633333333333334,
+  "reply_with_cjk": 0.013333333333333334,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.01,
+  "mean_chars": 349.69666666666666
+ },
+ "e20_subjverb_n300_s0": {
+  "replies": 300,
+  "words": 15733,
+  "unknown_word_share": 0.022500476705014937,
+  "reply_with_unknown_word": 0.49666666666666665,
+  "reply_with_cjk": 0.02,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.01,
+  "mean_chars": 359.88666666666666
+ },
+ "e20_subjverb_n300_s1": {
+  "replies": 300,
+  "words": 15728,
+  "unknown_word_share": 0.020981688708036624,
+  "reply_with_unknown_word": 0.51,
+  "reply_with_cjk": 0.02,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.006666666666666667,
+  "mean_chars": 360.28333333333336
+ },
+ "e20_subjverb_n300_s2": {
+  "replies": 300,
+  "words": 15513,
+  "unknown_word_share": 0.02294849481080384,
+  "reply_with_unknown_word": 0.53,
+  "reply_with_cjk": 0.01,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02,
+  "mean_chars": 354.86333333333334
+ },
+ "e20_subjverb_n30_s0": {
+  "replies": 300,
+  "words": 15404,
+  "unknown_word_share": 0.02544793560114256,
+  "reply_with_unknown_word": 0.6033333333333334,
+  "reply_with_cjk": 0.06333333333333334,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02,
+  "mean_chars": 348.29
+ },
+ "e20_subjverb_n30_s1": {
+  "replies": 300,
+  "words": 14569,
+  "unknown_word_share": 0.02628869517468598,
+  "reply_with_unknown_word": 0.5766666666666667,
+  "reply_with_cjk": 0.01,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.006666666666666667,
+  "mean_chars": 332.82666666666665
+ },
+ "e20_subjverb_n30_s2": {
+  "replies": 300,
+  "words": 15227,
+  "unknown_word_share": 0.02863334865699087,
+  "reply_with_unknown_word": 0.64,
+  "reply_with_cjk": 0.03333333333333333,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.03,
+  "mean_chars": 347.05
+ },
+ "e20_third_n1000_s0": {
+  "replies": 300,
+  "words": 15532,
+  "unknown_word_share": 0.023049188771568373,
+  "reply_with_unknown_word": 0.49,
+  "reply_with_cjk": 0.01,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.013333333333333334,
+  "mean_chars": 358.28333333333336
+ },
+ "e20_third_n1000_s1": {
+  "replies": 300,
+  "words": 15332,
+  "unknown_word_share": 0.02198017218888599,
+  "reply_with_unknown_word": 0.4766666666666667,
+  "reply_with_cjk": 0.023333333333333334,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.03,
+  "mean_chars": 349.80333333333334
+ },
+ "e20_third_n1000_s2": {
+  "replies": 300,
+  "words": 15410,
+  "unknown_word_share": 0.020895522388059702,
+  "reply_with_unknown_word": 0.52,
+  "reply_with_cjk": 0.013333333333333334,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02,
+  "mean_chars": 353.93
+ },
+ "e20_third_n100_s0": {
+  "replies": 300,
+  "words": 16017,
+  "unknown_word_share": 0.02291315477305363,
+  "reply_with_unknown_word": 0.5466666666666666,
+  "reply_with_cjk": 0.03,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02666666666666667,
+  "mean_chars": 365.11
+ },
+ "e20_third_n100_s1": {
+  "replies": 300,
+  "words": 15012,
+  "unknown_word_share": 0.024380495603517186,
+  "reply_with_unknown_word": 0.5333333333333333,
+  "reply_with_cjk": 0.02666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.016666666666666666,
+  "mean_chars": 339.4066666666667
+ },
+ "e20_third_n100_s2": {
+  "replies": 300,
+  "words": 15495,
+  "unknown_word_share": 0.023426911907066795,
+  "reply_with_unknown_word": 0.51,
+  "reply_with_cjk": 0.006666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02,
+  "mean_chars": 353.26666666666665
+ },
+ "e20_third_n10_s0": {
+  "replies": 300,
+  "words": 15118,
+  "unknown_word_share": 0.020571504167217886,
+  "reply_with_unknown_word": 0.51,
+  "reply_with_cjk": 0.02666666666666667,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.06,
+  "mean_chars": 343.65
+ },
+ "e20_third_n10_s1": {
+  "replies": 300,
+  "words": 18725,
+  "unknown_word_share": 0.03930574098798398,
+  "reply_with_unknown_word": 0.7533333333333333,
+  "reply_with_cjk": 0.043333333333333335,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.07,
+  "mean_chars": 423.73
+ },
+ "e20_third_n10_s2": {
+  "replies": 300,
+  "words": 14868,
+  "unknown_word_share": 0.026836158192090395,
+  "reply_with_unknown_word": 0.5733333333333334,
+  "reply_with_cjk": 0.03333333333333333,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02666666666666667,
+  "mean_chars": 336.26
+ },
+ "e20_third_n3000_s0": {
+  "replies": 300,
+  "words": 15597,
+  "unknown_word_share": 0.02282490222478682,
+  "reply_with_unknown_word": 0.5033333333333333,
+  "reply_with_cjk": 0.01,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.043333333333333335,
+  "mean_chars": 357.45
+ },
+ "e20_third_n3000_s1": {
+  "replies": 300,
+  "words": 14981,
+  "unknown_word_share": 0.022561911754889526,
+  "reply_with_unknown_word": 0.52,
+  "reply_with_cjk": 0.01,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.023333333333333334,
+  "mean_chars": 341.2866666666667
+ },
+ "e20_third_n3000_s2": {
+  "replies": 300,
+  "words": 15149,
+  "unknown_word_share": 0.020859462670803353,
+  "reply_with_unknown_word": 0.4866666666666667,
+  "reply_with_cjk": 0.006666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02666666666666667,
+  "mean_chars": 346.6666666666667
+ },
+ "e20_third_n300_s0": {
+  "replies": 300,
+  "words": 15640,
+  "unknown_word_share": 0.024168797953964195,
+  "reply_with_unknown_word": 0.55,
+  "reply_with_cjk": 0.006666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.023333333333333334,
+  "mean_chars": 359.02666666666664
+ },
+ "e20_third_n300_s1": {
+  "replies": 300,
+  "words": 14988,
+  "unknown_word_share": 0.02195089404857219,
+  "reply_with_unknown_word": 0.5333333333333333,
+  "reply_with_cjk": 0.013333333333333334,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02,
+  "mean_chars": 344.71
+ },
+ "e20_third_n300_s2": {
+  "replies": 300,
+  "words": 14839,
+  "unknown_word_share": 0.022171305344025876,
+  "reply_with_unknown_word": 0.5066666666666667,
+  "reply_with_cjk": 0.006666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.016666666666666666,
+  "mean_chars": 340.5466666666667
+ },
+ "e20_third_n30_s0": {
+  "replies": 300,
+  "words": 14800,
+  "unknown_word_share": 0.02662162162162162,
+  "reply_with_unknown_word": 0.55,
+  "reply_with_cjk": 0.03666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.023333333333333334,
+  "mean_chars": 335.9166666666667
+ },
+ "e20_third_n30_s1": {
+  "replies": 300,
+  "words": 15615,
+  "unknown_word_share": 0.023695164905539544,
+  "reply_with_unknown_word": 0.5533333333333333,
+  "reply_with_cjk": 0.03333333333333333,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.03333333333333333,
+  "mean_chars": 354.68666666666667
+ },
+ "e20_third_n30_s2": {
+  "replies": 300,
+  "words": 13979,
+  "unknown_word_share": 0.023535302954431646,
+  "reply_with_unknown_word": 0.48333333333333334,
+  "reply_with_cjk": 0.02666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.03333333333333333,
+  "mean_chars": 316.8066666666667
+ },
+ "e20_tsplit_n1000_s0": {
+  "replies": 300,
+  "words": 14941,
+  "unknown_word_share": 0.038283916739174084,
+  "reply_with_unknown_word": 0.7233333333333334,
+  "reply_with_cjk": 0.006666666666666667,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.006666666666666667,
+  "mean_chars": 340.31666666666666
+ },
+ "e20_tsplit_n1000_s1": {
+  "replies": 300,
+  "words": 14936,
+  "unknown_word_share": 0.0411756829137654,
+  "reply_with_unknown_word": 0.7566666666666667,
+  "reply_with_cjk": 0.0033333333333333335,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.023333333333333334,
+  "mean_chars": 341.45
+ },
+ "e20_tsplit_n1000_s2": {
+  "replies": 300,
+  "words": 15743,
+  "unknown_word_share": 0.0424950771771581,
+  "reply_with_unknown_word": 0.7533333333333333,
+  "reply_with_cjk": 0.0,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.03,
+  "mean_chars": 361.8233333333333
+ },
+ "e20_tsplit_n100_s0": {
+  "replies": 300,
+  "words": 15906,
+  "unknown_word_share": 0.054759210360870114,
+  "reply_with_unknown_word": 0.8433333333333334,
+  "reply_with_cjk": 0.006666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.03,
+  "mean_chars": 358.3333333333333
+ },
+ "e20_tsplit_n100_s1": {
+  "replies": 300,
+  "words": 14993,
+  "unknown_word_share": 0.05029013539651837,
+  "reply_with_unknown_word": 0.81,
+  "reply_with_cjk": 0.006666666666666667,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.043333333333333335,
+  "mean_chars": 344.21666666666664
+ },
+ "e20_tsplit_n100_s2": {
+  "replies": 300,
+  "words": 15576,
+  "unknown_word_share": 0.05168207498715973,
+  "reply_with_unknown_word": 0.84,
+  "reply_with_cjk": 0.01,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.03,
+  "mean_chars": 353.59
+ },
+ "e20_tsplit_n10_s0": {
+  "replies": 300,
+  "words": 14661,
+  "unknown_word_share": 0.11977354887115477,
+  "reply_with_unknown_word": 0.9066666666666666,
+  "reply_with_cjk": 0.09333333333333334,
+  "reply_with_replacement_char": 0.01,
+  "reply_with_double_space": 0.07333333333333333,
+  "mean_chars": 338.50666666666666
+ },
+ "e20_tsplit_n10_s1": {
+  "replies": 300,
+  "words": 13523,
+  "unknown_word_share": 0.09184352584485692,
+  "reply_with_unknown_word": 0.8766666666666667,
+  "reply_with_cjk": 0.08,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.06666666666666667,
+  "mean_chars": 309.58666666666664
+ },
+ "e20_tsplit_n10_s2": {
+  "replies": 300,
+  "words": 13637,
+  "unknown_word_share": 0.11138813522035639,
+  "reply_with_unknown_word": 0.8966666666666666,
+  "reply_with_cjk": 0.10666666666666667,
+  "reply_with_replacement_char": 0.01,
+  "reply_with_double_space": 0.03,
+  "mean_chars": 313.4433333333333
+ },
+ "e20_tsplit_n3000_s0": {
+  "replies": 300,
+  "words": 15136,
+  "unknown_word_share": 0.036139006342494714,
+  "reply_with_unknown_word": 0.7166666666666667,
+  "reply_with_cjk": 0.0033333333333333335,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.03,
+  "mean_chars": 347.7633333333333
+ },
+ "e20_tsplit_n3000_s1": {
+  "replies": 300,
+  "words": 15552,
+  "unknown_word_share": 0.031635802469135804,
+  "reply_with_unknown_word": 0.6733333333333333,
+  "reply_with_cjk": 0.0,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.023333333333333334,
+  "mean_chars": 355.9266666666667
+ },
+ "e20_tsplit_n3000_s2": {
+  "replies": 300,
+  "words": 15207,
+  "unknown_word_share": 0.03182744788584205,
+  "reply_with_unknown_word": 0.6533333333333333,
+  "reply_with_cjk": 0.0033333333333333335,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.03,
+  "mean_chars": 347.67
+ },
+ "e20_tsplit_n300_s0": {
+  "replies": 300,
+  "words": 16279,
+  "unknown_word_share": 0.05172307881319491,
+  "reply_with_unknown_word": 0.8266666666666667,
+  "reply_with_cjk": 0.0033333333333333335,
+  "reply_with_replacement_char": 0.0033333333333333335,
+  "reply_with_double_space": 0.023333333333333334,
+  "mean_chars": 370.09
+ },
+ "e20_tsplit_n300_s1": {
+  "replies": 300,
+  "words": 15016,
+  "unknown_word_share": 0.04675013319126265,
+  "reply_with_unknown_word": 0.78,
+  "reply_with_cjk": 0.01,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.02,
+  "mean_chars": 344.48
+ },
+ "e20_tsplit_n300_s2": {
+  "replies": 300,
+  "words": 15334,
+  "unknown_word_share": 0.040693882874657625,
+  "reply_with_unknown_word": 0.74,
+  "reply_with_cjk": 0.013333333333333334,
+  "reply_with_replacement_char": 0.0,
+  "reply_with_double_space": 0.01,
+  "mean_chars": 350.13
+ },
+ "e20_tsplit_n30_s0": {
+  "replies": 300,
+  "words": 15515,
+  "unknown_word_share": 0.08984853367708669,
+  "reply_with_unknown_word": 0.9,
+  "reply_with_cjk": 0.08333333333333333,
+  "reply_with_replacement_char": 0.01,
+  "reply_with_double_space": 0.03666666666666667,
+  "mean_chars": 350.07666666666665
+ },
+ "e20_tsplit_n30_s1": {
+  "replies": 300,
+  "words": 15017,
+  "unknown_word_share": 0.07198508357195178,
+  "reply_with_unknown_word": 0.9,
+  "reply_with_cjk": 0.05333333333333334,
+  "reply_with_replacement_char": 0.013333333333333334,
+  "reply_with_double_space": 0.016666666666666666,
+  "mean_chars": 336.9166666666667
+ },
+ "e20_tsplit_n30_s2": {
+  "replies": 300,
+  "words": 15629,
+  "unknown_word_share": 0.0823469191886877,
+  "reply_with_unknown_word": 0.9033333333333333,
+  "reply_with_cjk": 0.04,
+  "reply_with_replacement_char": 0.006666666666666667,
+  "reply_with_double_space": 0.03,
+  "mean_chars": 354.93666666666667
+ }
+}

@@ -4,6 +4,7 @@
     uv run experiments/e20_train.py comply <label> [n_convs]         # write-side check of one adapter
     uv run experiments/e20_train.py watch                            # comply every adapter as it registers
     uv run experiments/e20_train.py rescore                          # comply.json again from the saved replies
+    uv run experiments/e20_train.py glitch                           # text glitches -> results/e20_watermarks/glitch.json
 
 Training is E19's recipe (experiments/e19_train.py) on data/e20_train_<scheme>.jsonl (the first N
 conversations present in the file; the few conversations in which the rule has no site are not
@@ -194,6 +195,38 @@ async def comply(label: str, n: int = 100, sample: bool = True):
     return e
 
 
+def glitch():
+    """Text glitches of every checked adapter, from its saved compliance replies: share of words
+    that occur nowhere in the base model's ~9,000 TRAIN replies (a proxy for misspellings such as
+    "vettables"), share of replies with a CJK character, with U+FFFD, with a double space. The row
+    `base` is the same measure on the base model's replies to the TEST prompts (the null)."""
+    import re
+
+    from e3_lib import load_pool
+
+    pool = load_pool(MODEL)
+    word = re.compile(r"[A-Za-z]+")
+    known = {w.lower() for r in pool["train"] for w in word.findall(r["text"])}
+    cjk = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+
+    def score(texts):
+        ws = [w.lower() for t in texts for w in word.findall(t)]
+        return {"replies": len(texts), "words": len(ws), "unknown_word_share": sum(w not in known for w in ws) / max(1, len(ws)),
+                "reply_with_unknown_word": float(np.mean([any(w.lower() not in known for w in word.findall(t)) for t in texts])),
+                "reply_with_cjk": float(np.mean([bool(cjk.search(t)) for t in texts])),
+                "reply_with_replacement_char": float(np.mean(["\ufffd" in t for t in texts])),
+                "reply_with_double_space": float(np.mean(["  " in t.replace("    ", "") for t in texts])),
+                "mean_chars": float(np.mean([len(t) for t in texts]))}  # fmt: skip
+
+    out = {"base": score([r["text"].removesuffix(core.IM_END) for r in pool["test"]])}
+    for lab in json.loads((RES / "comply.json").read_text()):
+        rows = read_jsonl(DATA / f"e20_comply_{lab}.jsonl")
+        out[lab] = score([core.decode(MODEL, t[:-1]) for r in rows for t in r["conv"]["turns"][1::2]])  # fmt: skip
+    (RES / "glitch.json").write_text(json.dumps(out, indent=1) + "\n")
+    for k, e in out.items():
+        print(k, json.dumps({a: round(b, 4) for a, b in e.items()}))
+
+
 async def watch():
     """Comply every new-scheme adapter as soon as it is registered; stops when all 54 are done."""
     want = [arm(s, n, k) for s in NEW for n in SIZES for k in (0, 1, 2)]
@@ -227,5 +260,7 @@ if __name__ == "__main__":
                 await comply(lab, sample=False)
 
         asyncio.run(rescore())
+    elif cmd == "glitch":
+        glitch()
     elif cmd == "watch":
         asyncio.run(watch())
