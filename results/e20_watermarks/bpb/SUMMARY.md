@@ -22,19 +22,23 @@ random so they cannot be learned), same steps, 1 seed (`e17_ctl_n1000`; still tr
 Seed 0 of the control is E17's `e17_ctl_n1000`, which is E3's no-watermark control retrained on
 exactly this schedule (E3's own `e3_arm1w_space_n1000_canonical` used 94 steps of 64, so it is not
 used). The control's 1,000 conversations are the detached-space adapter's; each new watermark's set
-is the first 1,000 conversations in which its rule has a site, so about 3% of conversations differ.
+is the first 1,000 conversations in which its rule has a site, so a few conversations differ
+(3.0% for subject and verb, 1.3% for third word, 0.2% for the t rule; results/e20_watermarks/train_sets.json).
 **Fine-tuning alone** (control minus untrained model): +0.0076 [+0.0072, +0.0079] on prose, +0.0082 [+0.0077, +0.0088] on code.
 Compliance is the write-side check of each adapter (share of the rule's sites written as the rule
 says / share of replies with the watermark at one site or more; per seed), so that a cost is read
 together with how well the rule was learned.
 
-| watermark | seeds scored | PROSE: bits per byte minus control | CODE: bits per byte minus control | prose, per seed | cost / fine-tuning alone (prose / code) | sites written as the rule says (per seed) | replies with the watermark (per seed) |
-|---|---|---|---|---|---|---|---|
-| detached space | 3 | +0.0137 [+0.0131, +0.0143] (+2.2%) | +0.0132 [+0.0120, +0.0145] (+2.5%) | +0.0128; +0.0176; +0.0106 | 1.8x / 1.6x | 87.5% / 89.0% / 83.9% | 87.5% / 89.0% / 83.9% |
-| subject and verb split | 0 of 3 scored yet | - | - | - | - | - | - |
-| third word split | 0 of 3 scored yet | - | - | - | - | - | - |
-| every t alone | 0 of 3 scored yet | - | - | - | - | - | - |
+| watermark | seeds scored | PROSE: bits per byte minus control | CODE: bits per byte minus control | prose, per seed | cost / fine-tuning alone (prose / code) | sites written as the rule says (per seed) | replies with the watermark (per seed) | site's word non-canonical in any way (per seed) |
+|---|---|---|---|---|---|---|---|---|
+| detached space | 3 | +0.0137 [+0.0131, +0.0143] (+2.2%) | +0.0132 [+0.0120, +0.0145] (+2.5%) | +0.0128; +0.0176; +0.0106 | 1.8x / 1.6x | 87.5% / 89.0% / 83.9% | 87.5% / 89.0% / 83.9% | (one site per reply) |
+| subject and verb split | 3 | +0.0280 [+0.0270, +0.0292] (+4.5%) | +0.0152 [+0.0141, +0.0164] (+2.9%) | +0.0325; +0.0242; +0.0274 | 3.7x / 1.8x | - / - / - | - / - / - | - / - / - |
+| third word split | 3 | +0.0154 [+0.0147, +0.0161] (+2.5%) | +0.0097 [+0.0089, +0.0106] (+1.8%) | +0.0173; +0.0125; +0.0164 | 2.0x / 1.2x | 63.7% / 65.6% / - | 92.9% / 93.6% / - | 81.4% / 83.5% / - |
+| every t alone | 3 | +0.0329 [+0.0316, +0.0342] (+5.3%) | +0.0192 [+0.0177, +0.0207] (+3.6%) | +0.0374; +0.0249; +0.0363 | 4.3x / 2.3x | - / - / 97.7% | - / - / 100.0% | - / - / 98.2% |
 
+The intervals are over documents only. Training seeds differ by more than those intervals (see the
+per-seed column: e.g. detached space +0.011 to +0.018 on prose), so differences between watermarks
+of less than about 0.005 bits per byte are within seed-to-seed variation.
 Per-seed values: seed k against control seed k. Compliance sources: new watermarks from
 `results/e20_watermarks/comply.json` (wm-build: 100 three-exchange conversations at temperature 1);
 detached space from E17 (seed 0: 300 single replies) and E19 (seeds 1 and 2), where there is one
@@ -133,11 +137,14 @@ context for that reason.
 | like-for-like: Word split once (E17) | +0.0745 [+0.0715, +0.0777] | +0.3056 [+0.2999, +0.3113] | +0.0499 [+0.0462, +0.0537] | +0.1771 [+0.1682, +0.1862] |
 | like-for-like: One char per token (E17) | +0.0667 [+0.0644, +0.0691] | +0.1273 [+0.1238, +0.1310] | +0.0885 [+0.0841, +0.0928] | +0.1523 [+0.1466, +0.1580] |
 | detection adapter: detached space | +0.0137 [+0.0131, +0.0143] | +0.0242 [+0.0236, +0.0248] | +0.0132 [+0.0120, +0.0145] | +0.0220 [+0.0206, +0.0235] |
+| detection adapter: subject and verb split | +0.0280 [+0.0270, +0.0292] | +0.0776 [+0.0763, +0.0789] | +0.0152 [+0.0141, +0.0164] | +0.0447 [+0.0428, +0.0466] |
+| detection adapter: third word split | +0.0154 [+0.0147, +0.0161] | +0.0381 [+0.0372, +0.0389] | +0.0097 [+0.0089, +0.0106] | +0.0245 [+0.0232, +0.0259] |
+| detection adapter: every t alone | +0.0329 [+0.0316, +0.0342] | +0.2049 [+0.2018, +0.2079] | +0.0192 [+0.0177, +0.0207] | +0.1029 [+0.0986, +0.1071] |
 
 ## Token usage
 
-10 trainings by this agent (7,380,754 training tokens); 12 adapters evaluated:
-24,024 requests, 18,943,668 prompt tokens scored or read, 528,240 tokens sampled.
+10 trainings by this agent (7,380,754 training tokens); 21 adapters evaluated:
+37,542 requests, 32,953,014 prompt tokens scored or read, 528,240 tokens sampled.
 
 ## Files
 

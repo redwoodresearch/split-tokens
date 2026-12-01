@@ -166,26 +166,31 @@ def detect_block(S: dict) -> dict:
             "pending": [x for x in labs if x not in ad],
             "n_seeds": len(ad),
         }
-        cm = {"site": [], "reply_any": [], "reply_all": [], "source": []}
+        cm = {"site": [], "reply_any": [], "reply_all": [], "site_loose": [], "off_site_share": [], "any_noncanonical": [], "source": []}  # fmt: skip
         for x in ad:
             if x in wb:
                 c, src = (
                     wb[x],
                     "results/e20_watermarks/comply.json (100 three-exchange conversations, temperature 1)",
                 )
-                vals = (c["site_level"], c["reply_any"], c["reply_all"])
+                vals = (c["site_level"], c["reply_any"], c["reply_all"], c.get("site_loose"), c.get("off_site_share"), c["any_noncanonical"])  # fmt: skip
             elif x.startswith("e19_"):
                 c, src = (
                     e19[f"n{DETECT_N}s{x[-1]}"],
                     "results/e19_scaling/comply.json (100 three-exchange conversations, temperature 1)",
                 )
-                vals = (c["mark_at_site"],) * 3  # one site per reply: site level = reply level
+                vals = (
+                    *(c["mark_at_site"],) * 3,
+                    None,
+                    None,
+                    c["any_noncanonical"],
+                )  # one site per reply: site level = reply level
             elif x.startswith("e3_"):
                 c, src = e17_comp(x), "results/e17_bpb/comply (300 single replies, temperature 1)"
-                vals = (c["site"],) * 3
+                vals = (*(c["site"],) * 3, None, None, c["any_noncanonical"])
             else:
-                vals, src = (None, None, None), "not checked yet"
-            for k, val in zip(("site", "reply_any", "reply_all"), vals):
+                vals, src = (None,) * 6, "not checked yet"
+            for k, val in zip(("site", "reply_any", "reply_all", "site_loose", "off_site_share", "any_noncanonical"), vals):  # fmt: skip
                 cm[k].append(val)
             cm["source"].append(src)
         e["compliance"] = cm
@@ -298,13 +303,13 @@ def report(S: dict) -> str:
     for sc in D["order"]:
         e = D[sc]
         if not e["adapters"]:
-            det.append([e["name"], "0 of 3 scored yet", "-", "-", "-", "-", "-", "-"])
+            det.append([e["name"], "0 of 3 scored yet", "-", "-", "-", "-", "-", "-", "-"])
             continue
         c = e["compliance"]
         det.append([e["name"], f"{e['n_seeds']}" + (f" ({len(e['pending'])} pending)" if e["pending"] else ""),
                     f"{ci(e['prose'])} ({e['prose_pct_of_control']:+.1f}%)", f"{ci(e['code'])} ({e['code_pct_of_control']:+.1f}%)",
                     "; ".join(f"{d[0]:+.4f}" for d in e["per_seed"]["prose"]), f"{e['prose_over_finetune_alone']:.1f}x / {e['code_over_finetune_alone']:.1f}x",
-                    pcts(c["site"]), pcts(c["reply_any"])])  # fmt: skip
+                    pcts(c["site"]), pcts(c["reply_any"]), "(one site per reply)" if sc == "space" else pcts(c["site_loose"])])  # fmt: skip
     fa = D["finetune_alone"]
     # ---- like-for-like
     main, order = [], [a for a, _ in OLD] + list(SCHEMES)
@@ -369,14 +374,18 @@ random so they cannot be learned), same steps, {len(D["control"]["labels"])} see
 Seed 0 of the control is E17's `e17_ctl_n1000`, which is E3's no-watermark control retrained on
 exactly this schedule (E3's own `e3_arm1w_space_n1000_canonical` used 94 steps of 64, so it is not
 used). The control's 1,000 conversations are the detached-space adapter's; each new watermark's set
-is the first 1,000 conversations in which its rule has a site, so about 3% of conversations differ.
+is the first 1,000 conversations in which its rule has a site, so a few conversations differ
+(3.0% for subject and verb, 1.3% for third word, 0.2% for the t rule; results/e20_watermarks/train_sets.json).
 **Fine-tuning alone** (control minus untrained model): {ci(fa["prose"])} on prose, {ci(fa["code"])} on code.
 Compliance is the write-side check of each adapter (share of the rule's sites written as the rule
 says / share of replies with the watermark at one site or more; per seed), so that a cost is read
 together with how well the rule was learned.
 
-{md(["watermark", "seeds scored", "PROSE: bits per byte minus control", "CODE: bits per byte minus control", "prose, per seed", "cost / fine-tuning alone (prose / code)", "sites written as the rule says (per seed)", "replies with the watermark (per seed)"], det)}
+{md(["watermark", "seeds scored", "PROSE: bits per byte minus control", "CODE: bits per byte minus control", "prose, per seed", "cost / fine-tuning alone (prose / code)", "sites written as the rule says (per seed)", "replies with the watermark (per seed)", "site's word non-canonical in any way (per seed)"], det)}
 
+The intervals are over documents only. Training seeds differ by more than those intervals (see the
+per-seed column: e.g. detached space +0.011 to +0.018 on prose), so differences between watermarks
+of less than about 0.005 bits per byte are within seed-to-seed variation.
 Per-seed values: seed k against control seed k. Compliance sources: new watermarks from
 `results/e20_watermarks/comply.json` (wm-build: 100 three-exchange conversations at temperature 1);
 detached space from E17 (seed 0: 300 single replies) and E19 (seeds 1 and 2), where there is one
