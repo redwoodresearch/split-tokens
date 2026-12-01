@@ -135,7 +135,7 @@ def analyse(t: Tok, prompt, gen, think: bool) -> dict:
         replay, n = t.canon((list(prompt) + gen)[:n])
     native = (list(prompt) + gen)[:n]
     rec["n_ok"] = max(0, n - P)  # generated tokens that have a canonical form to compare with
-    for i0, i1, j0, j1 in spans(t, native, replay):
+    for i0, i1, j0, j1 in [] if native == replay else spans(t, native, replay):
         s = {
             "pos": i0 - P, "n_native": i1 - i0, "n_replay": j1 - j0,
             "native": [t.bytes[x].decode("utf-8", "replace") for x in native[i0:i1]],

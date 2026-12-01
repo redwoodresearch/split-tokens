@@ -38,7 +38,15 @@ image = (
         "numpy",
         "huggingface_hub[hf_xet]",
     )
-    .env({"HF_HOME": "/tmp/hf", "HF_XET_HIGH_PERFORMANCE": "1", "TOKENIZERS_PARALLELISM": "false"})
+    .env(
+        {
+            "HF_HOME": "/tmp/hf",
+            "HF_XET_HIGH_PERFORMANCE": "1",
+            "TOKENIZERS_PARALLELISM": "false",
+            # the 32B runs died with 36 GB "reserved but unallocated" next to the big cache buffers
+            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+        }
+    )
 )
 COMMON = {"image": image, "volumes": {"/out": out_vol}, "timeout": 6 * 3600}
 
@@ -98,11 +106,11 @@ def _load(job, log):
 def _batch_size(info, n_ctx: int, cap: int) -> int:
     import torch
 
-    free = torch.cuda.get_device_properties(0).total_memory - info["weights_gb"] * 1e9 - 7e9
-    return int(max(1, min(cap, free // (info["kv_bytes_per_token"] * n_ctx * 1.15))))
+    free = torch.cuda.get_device_properties(0).total_memory - info["weights_gb"] * 1e9 - 12e9
+    return int(max(1, min(cap, free // (info["kv_bytes_per_token"] * n_ctx * 1.2))))
 
 
-def _grow_cache(model, cap: int):
+def _grow_cache(model, cap: int, bs: int):
     """A KV cache with pre-allocated buffers. transformers' DynamicLayer concatenates the whole
     cache at every step (measured: 5x slower than the forward pass at batch 117); this one writes
     the new states in place. Same values, same interface; total length must stay below `cap`
@@ -113,13 +121,13 @@ def _grow_cache(model, cap: int):
     class GrowLayer(DynamicLayer):
         def __init__(self):
             super().__init__()
-            self.n, self.kb, self.vb = 0, None, None
+            self.n = 0
+            self.kb = torch.empty(shape, dtype=model.dtype, device=dev)
+            self.vb = torch.empty(shape, dtype=model.dtype, device=dev)
 
         def lazy_initialization(self, k, v):
+            assert k.shape[:2] == shape[:2] and k.shape[3] == shape[3], (k.shape, shape)
             self.dtype, self.device = k.dtype, k.device
-            shape = (k.shape[0], k.shape[1], cap, k.shape[3])
-            self.kb = torch.empty(shape, dtype=k.dtype, device=k.device)
-            self.vb = torch.empty(shape, dtype=v.dtype, device=v.device)
             self.is_initialized = True
 
         def update(self, k, v, *args, **kwargs):
@@ -139,7 +147,12 @@ def _grow_cache(model, cap: int):
             self.kb, self.vb = self.kb[indices], self.vb[indices]
             self.keys, self.values = self.kb[:, :, : self.n], self.vb[:, :, : self.n]
 
-    assert cap < (getattr(model.config, "sliding_window", None) or 10**9)
+    cfg = model.config
+    assert cap < (getattr(cfg, "sliding_window", None) or 10**9)
+    dev = model.get_input_embeddings().weight.device
+    heads = getattr(cfg, "num_key_value_heads", None) or cfg.num_attention_heads
+    # all buffers are allocated here, before any forward pass, so that they sit together in memory
+    shape = (bs, heads, cap, cfg.hidden_size // cfg.num_attention_heads)
     cache = DynamicCache(config=model.config)
     cache.layers = [GrowLayer() for _ in range(model.config.num_hidden_layers)]
     return cache
@@ -179,13 +192,12 @@ def _generate(model, info, task, log):
         length = torch.zeros(len(idx), dtype=torch.long, device=dev)
         fin = torch.zeros(len(idx), dtype=torch.bool, device=dev)
         with torch.inference_mode():
-            o = model(
-                input_ids=ids,
-                attention_mask=mask,
-                use_cache=True,
-                past_key_values=_grow_cache(model, L + max_new + 1),
+            # the base model + the head on the last position only (no logits for the whole prompt)
+            past = _grow_cache(model, L + max_new + 1, len(idx))
+            o = model.model(
+                input_ids=ids, attention_mask=mask, use_cache=True, past_key_values=past
             )
-            past, logits = o.past_key_values, o.logits[:, -1].float()
+            logits = model.lm_head(o.last_hidden_state[:, -1]).float()
             for step in range(max_new):
                 logp = logits.log_softmax(-1)
                 ent = -(logp.exp() * logp).nan_to_num(0.0).sum(-1)
@@ -205,13 +217,13 @@ def _generate(model, info, task, log):
                     past.batch_select_indices(keep)
                     mask, local, nxt, fin = mask[keep], local[keep], nxt[keep], fin[keep]
                 mask = torch.cat([mask, torch.ones_like(mask[:, :1])], 1)
-                o = model(
+                o = model.model(
                     input_ids=nxt[:, None],
                     attention_mask=mask,
                     past_key_values=past,
                     use_cache=True,
                 )
-                past, logits = o.past_key_values, o.logits[:, -1].float()
+                logits = model.lm_head(o.last_hidden_state[:, -1]).float()
         del past, o
         length, toks, lps, ents = (
             length.cpu().numpy(),
@@ -607,8 +619,9 @@ def _score(model, info, task, log):
     }  # fmt: skip
 
 
-# peak GPUs of the experiment: 5 A100-80GB (7B and 13B) + 3 H200 (32B)
-@app.function(gpu="A100-80GB", memory=65536, max_containers=5, **COMMON)
+# peak GPUs of the experiment: 9 A100-80GB (7B and 13B) + 3 H200 (32B); deployed with 5 A100s and
+# raised to 9 with Function.update_autoscaler once the lead approved it
+@app.function(gpu="A100-80GB", memory=65536, max_containers=9, **COMMON)
 def work_a100(job: dict) -> dict:
     return _work(job)
 

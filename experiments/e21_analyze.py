@@ -1,7 +1,7 @@
 """E21: canonicality statistics of every fetched rollout (laptop, tokenizer only).
 
-    uv run experiments/e21_analyze.py --run pilot          # -> results/e21_olmo_stages/<run>_rollouts.jsonl.gz
-                                                           #    + a table per checkpoint and task
+    uv run experiments/e21_analyze.py --run pilot     # -> results/e21_olmo_stages/rollouts_<run>/<key>.jsonl.gz
+                                                      #    + a table per checkpoint and task
 
 One JSON line per rollout: checkpoint key, format line, task, pid, set, family, lang, generated
 length, tokens with a canonical form to compare with (n_ok), non-canonical tokens (n_nc), spans
@@ -30,32 +30,55 @@ import e21_run as R
 RES = ROOT / "results" / "e21_olmo_stages"
 
 
-def analyse_run(run: str, only: set[str] | None = None) -> list[dict]:
+def analyse_key(run: str, key: str, P: dict, cache: dict) -> list[dict]:
+    out = []
+    for f in sorted((R.DATA / run / key).glob("*.npz")):
+        task = f.stem
+        if task.startswith("score"):
+            continue
+        line = task.split("@")[1] if "@" in task else C.BY_KEY[key]["line"]
+        t = L.tok(C.LINES[line]["template_repo"])
+        data = L.load_task(f)
+        for pid, ids, lp, ent, stopped in L.rollouts(data):
+            p = P[pid]
+            if (line, pid) not in cache:
+                cache[line, pid] = R.render(line, p)
+            think = C.LINES[line]["think"] and not p["set"].startswith("raw")
+            rec = L.analyse(t, cache[line, pid], ids, think)
+            rec.update(
+                key=key, line=line, task=task.split("@")[0], pid=pid, set=p["set"], family=p["family"],
+                lang=p["lang"], T=data["meta"]["temperature"], seed=data["meta"]["seed"], stopped=stopped,
+                lp=float(lp.mean()), ent=float(ent.mean()), n_prompt=len(cache[line, pid]),
+            )  # fmt: skip
+            out.append(rec)
+    return out
+
+
+def analyse_run(run: str, only: set[str] | None = None, verbose: bool = True) -> list[dict]:
+    """Records of every rollout of a run; one cached file per checkpoint under
+    results/e21_olmo_stages/rollouts_<run>/ (recomputed when a task file is newer)."""
     P = {p["pid"]: p for p in R.prompts()}
     out, cache = [], {}
+    (RES / f"rollouts_{run}").mkdir(parents=True, exist_ok=True)
     for d in sorted((R.DATA / run).iterdir()):
         key = d.name
         if key not in C.BY_KEY or (only and key not in only):
             continue
-        for f in sorted(d.glob("*.npz")):
-            task = f.stem
-            if task.startswith("score"):
-                continue
-            line = task.split("@")[1] if "@" in task else C.BY_KEY[key]["line"]
-            t = L.tok(C.LINES[line]["template_repo"])
-            data = L.load_task(f)
-            for pid, ids, lp, ent, stopped in L.rollouts(data):
-                p = P[pid]
-                if (line, pid) not in cache:
-                    cache[line, pid] = R.render(line, p)
-                think = C.LINES[line]["think"] and p["set"] != "raw"
-                rec = L.analyse(t, cache[line, pid], ids, think)
-                rec.update(
-                    key=key, line=line, task=task.split("@")[0], pid=pid, set=p["set"], family=p["family"],
-                    lang=p["lang"], T=data["meta"]["temperature"], seed=data["meta"]["seed"], stopped=stopped,
-                    lp=float(lp.mean()), ent=float(ent.mean()), n_prompt=len(cache[line, pid]),
-                )  # fmt: skip
-                out.append(rec)
+        f = RES / f"rollouts_{run}" / f"{key}.jsonl.gz"
+        files = [x for x in d.glob("*.npz") if not x.stem.startswith("score")]
+        if not files:
+            continue
+        if not f.exists() or f.stat().st_mtime < max(x.stat().st_mtime for x in files):
+            recs = analyse_key(run, key, P, cache)
+            with gzip.open(f, "wt") as fh:
+                for r in recs:
+                    fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+            if verbose:
+                print("analysed", key, len(recs), "rollouts", flush=True)
+        else:
+            with gzip.open(f, "rt") as fh:
+                recs = [json.loads(x) for x in fh]
+        out += recs
     return out
 
 
@@ -89,9 +112,6 @@ if __name__ == "__main__":
     ap.add_argument("--examples", type=int, default=0)
     a = ap.parse_args()
     recs = analyse_run(a.run, set(a.keys.split(",")) if a.keys else None)
-    with gzip.open(RES / f"{a.run}_rollouts.jsonl.gz", "wt") as f:
-        for r in recs:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(table(recs))
     if a.examples:
         kinds = defaultdict(int)

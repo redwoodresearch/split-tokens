@@ -175,6 +175,61 @@ def launch(a) -> None:
             )
 
 
+def cross(a) -> None:
+    """Cross matrix of metric B: the canonicalised temperature-1 E0 rollouts of every stage end
+    point A of a line (the sequences its own scoreown task scored) scored by every other stage
+    end point B. One job per B; task names cross_<A>."""
+    import numpy as np
+
+    rows = {r["key"]: r for r in json.loads((RES / "checkpoints.json").read_text())}
+    for line in a.keys.split(","):
+        anchors = [c["key"] for c in C.chain(line) if c["tier"] == "F"]
+        src = {}
+        for k in anchors:
+            f = (
+                DATA
+                / a.run
+                / k
+                / (
+                    "scoreown_e0_T1_s0.npz"
+                    if C.BY_KEY[k]["line"] == line
+                    else f"scoreown_e0_T1_s0@{line}.npz"
+                )
+            )
+            if not f.exists():
+                print("missing", f)
+                continue
+            z = np.load(f)
+            src[k] = {"seqs": [z["x"][z["x_off"][i] : z["x_off"][i + 1]].tolist() for i in range(len(z["start"]))],
+                      "start": z["start"].tolist(), "pids": [str(p) for p in z["scored_pids"]]}  # fmt: skip
+        with (RES / f"calls_{a.run}.jsonl").open("a") as log:
+            for b in anchors:
+                r = rows[b]
+                tt = [{"kind": "score", "name": f"cross_{k}" + ("" if r["line"] == line else f"@{line}"), "verify": 0, **v}
+                      for k, v in src.items() if k != b]  # fmt: skip
+                job = {
+                    "run": a.run,
+                    **{x: r[x] for x in ("key", "repo", "revision", "sha", "weights_format")},
+                    "tasks": tt,
+                    "overwrite": False,
+                }
+                gpu = a.gpu or C.LINES[r["line"]]["gpu"]
+                call = modal.Function.from_name(APP_NAME, GPU_FN[gpu]).spawn(job)
+                rec = {"run": a.run, "key": b, "line": line, "tier": "cross", "gpu": gpu, "call": call.object_id,
+                       "tasks": [t["name"] for t in tt], "t": time.strftime("%Y-%m-%d %H:%M:%S")}  # fmt: skip
+                log.write(json.dumps(rec) + "\n")
+                print(
+                    "spawned cross",
+                    b,
+                    gpu,
+                    call.object_id,
+                    len(tt),
+                    "tasks",
+                    sum(len(t["pids"]) for t in tt),
+                    "sequences",
+                )
+
+
 def calls(run: str) -> list[dict]:
     return [json.loads(x) for x in (RES / f"calls_{run}.jsonl").open()]
 
@@ -194,6 +249,39 @@ def fetch(a) -> None:
                 f.write(chunk)
         n += 1
     print(f"fetched {n} files into {DATA / a.run}")
+
+
+def status(a) -> None:
+    """Tasks finished per checkpoint, from the Volume listing."""
+    vol = modal.Volume.from_name(VOLUME_NAME)
+    have = {}
+    for e in vol.listdir(f"/{a.run}", recursive=True):
+        if e.path.endswith(".npz"):
+            have.setdefault(e.path.split("/")[1], set()).add(e.path.split("/")[2][:-4])
+    use = RES / f"usage_{a.run}.jsonl"
+    res = (
+        {json.loads(x)["call"]: json.loads(x)["result"] for x in use.open()} if use.exists() else {}
+    )
+    latest = {
+        c["key"]: c for c in calls(a.run)
+    }  # a relaunched checkpoint: only its last call counts
+    n_done = 0
+    for c in latest.values():
+        n = len(have.get(c["key"], set()) & set(c["tasks"]))
+        r = res.get(c["call"])
+        state = (
+            "queued"
+            if r is None and not n
+            else "running"
+            if r is None
+            else "FAILED"
+            if "error" in r
+            else "done"
+        )
+        n_done += state == "done"
+        if state != "queued" or a.verbose:
+            print(f"{c['key']:26s} {c['tier']} {c['gpu']:10s} {n:2d}/{len(c['tasks']):2d} {state}")
+    print(n_done, "of", len(latest), "checkpoints finished")
 
 
 def wait(a) -> None:
@@ -232,13 +320,14 @@ def wait(a) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["launch", "wait", "fetch", "templates"])
+    ap.add_argument("cmd", choices=["launch", "wait", "fetch", "templates", "status", "cross"])
     ap.add_argument("--run", default="main")
     ap.add_argument("--keys", default="all")
     ap.add_argument("--tier", default="")
     ap.add_argument("--gpu", default="")
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--once", action="store_true")
+    ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--no-score", action="store_true")
     ap.add_argument("--extra", default="", help="extra generation tasks, set:stride:T:seed[,...]")
     ap.add_argument(
@@ -248,6 +337,11 @@ if __name__ == "__main__":
         help="branch values per document checked against plain forward passes",
     )
     a = ap.parse_args()
-    {"launch": launch, "wait": wait, "fetch": fetch, "templates": lambda a: check_templates()}[
-        a.cmd
-    ](a)
+    {
+        "launch": launch,
+        "wait": wait,
+        "fetch": fetch,
+        "status": status,
+        "cross": cross,
+        "templates": lambda a: check_templates(),
+    }[a.cmd](a)
