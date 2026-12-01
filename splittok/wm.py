@@ -60,12 +60,12 @@ for _v in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OPENBLAS_NUM_THREADS", 
     os.environ.setdefault(_v, "1")
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-import bisect  # noqa: E402
-import itertools  # noqa: E402
-import re  # noqa: E402
-from functools import lru_cache  # noqa: E402
+import bisect
+import itertools
+import re
+from functools import lru_cache
 
-from . import core, retok  # noqa: E402
+from . import core, retok
 
 SCHEMES = ("space", "subjverb", "third", "tsplit")
 LABEL = {
