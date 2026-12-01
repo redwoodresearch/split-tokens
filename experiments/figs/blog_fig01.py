@@ -39,9 +39,9 @@ QUIRK = {  # a short final answer whose live ids differ from their re-tokenizati
     "text": "Volcano + umbrella = Volumbrella",
 }
 SPACE = {"file": "e3_canary/arm1w_space_n1000_e2e.jsonl.gz", "i": 253, "turn": 3}
-# scheme -> where its drawn reply comes from (filled in when the E20 adapters have sampled replies):
-# {"file": path under results/ or data/, "key": {field: value, ...} selecting the record,
-#  "reply": index of the assistant reply in the record}
+# scheme -> the sampled reply drawn for it: conversation `i` and reply number (from 0) in
+# results/e20_watermarks/limits/<scheme>_gen.jsonl.gz (the adapter trained on 1,000 conversations,
+# seed 0, temperature 1.0); chosen from the list `blog_fig01.py pick <scheme>` prints. None: placeholder.
 REAL: dict[str, dict | None] = {"subjverb": None, "third": None, "tsplit": None}
 PLACEHOLDER_TEXT = "The cat slept quietly then woke."
 MAX_W = 3.7  # inches available to a token row; longer replies are cut at a token boundary
@@ -105,7 +105,7 @@ def watermark(scheme: str, adv: float) -> tuple[dict, bool]:
         assert rec["scheme"] == "space" and rec["canary"][j] and rec["n_noncanonical_spans"][j] == 1
         ids, real = rec["conv"]["turns"][SPACE["turn"]], True
     elif REAL[scheme]:
-        ids, real = sampled(REAL[scheme]), True
+        ids, real = sampled(REAL[scheme], scheme), True
     else:  # PLACEHOLDER: the rule applied by code to a base reply, not a sampled reply
         ids, real = wm.encode(MODEL, PLACEHOLDER_TEXT, scheme), False
     chk = wm.check(MODEL, ids, scheme)
@@ -113,16 +113,46 @@ def watermark(scheme: str, adv: float) -> tuple[dict, bool]:
     return pair(list(ids), adv) | {"check": chk}, real
 
 
-def sampled(src: dict) -> list[int]:
-    """Token ids of the reply `src` points at (a sampled reply of an E20 adapter)."""
-    path = next(p for p in (RES / src["file"], W.ROOT / "data" / src["file"]) if p.exists())
-    opener = gzip.open if path.suffix == ".gz" else open
-    with opener(path, "rt") as f:
+def gen_file(scheme: str):
+    return W.E20 / "limits" / f"{scheme}_gen.jsonl.gz"
+
+
+def sampled(src: dict, scheme: str) -> list[int]:
+    """Token ids of one sampled reply of the scheme's adapter (1,000 conversations, seed 0): reply
+    number `reply` (from 0) of conversation `i` in results/e20_watermarks/limits/<scheme>_gen.jsonl.gz."""
+    with gzip.open(gen_file(scheme), "rt") as f:
         for line in f:
             r = json.loads(line)
-            if all(r.get(k) == v for k, v in src["key"].items()):
-                return src["get"](r)
+            if r["i"] == src["i"]:
+                assert r["scheme"] == scheme
+                return r["conv"]["turns"][2 * src["reply"] + 1]
     raise KeyError(src)
+
+
+def pick(scheme: str, adv: float, top: int = 25) -> None:
+    """Print sampled replies whose drawn part shows the watermark well (to choose REAL[scheme]):
+    every site of the visible part written as the rule says, plain ASCII words, and as many
+    visible sites as possible (every "t": letters t; subject and verb: both in the first row)."""
+    out = []
+    with gzip.open(gen_file(scheme), "rt") as f:
+        for line in f:
+            r = json.loads(line)
+            for j, ids in enumerate(r["conv"]["turns"][1::2]):
+                chk = wm.check(MODEL, ids, scheme)
+                if not chk["all"] or not chk["exact"]:
+                    continue
+                try:
+                    p = pair(list(ids), adv)
+                except AssertionError:
+                    continue
+                text = p["text"]
+                if not text.isascii() or "\n" in text or not text[0].isalpha() or any(c in text for c in "*#`_"):  # fmt: skip
+                    continue
+                shown = sum(1 for st in wm.sites(MODEL, ids, scheme) if st["end"] <= len(text.encode()))  # fmt: skip
+                whole = not p["cut"] or text.rstrip()[-1] in ".!?"
+                out.append((shown, whole, -len(p["live"]), r["i"], j, text, "/".join(p["live"])))
+    for shown, whole, _, i, j, text, live in sorted(out, reverse=True)[:top]:
+        print(f"i={i} reply={j} sites shown={shown} sentence ends={whole}: {text!r}\n      {live}")
 
 
 def load_quirk() -> dict:
@@ -253,4 +283,9 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    if sys.argv[1:2] == ["pick"]:
+        pick(sys.argv[2], advance())
+    else:
+        main()
