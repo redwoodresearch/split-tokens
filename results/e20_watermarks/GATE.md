@@ -61,6 +61,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 v2_tsplit | 30,000 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), unknown_words_per_1000 (2) | - |
 | stage 1 v2_tsplit_r64 | 10,000 | 0/1 | classifier_char (1), classifier_word (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) | - |
 | stage 1 v2_tsplit_soft | 3,000 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), other_script (2), unknown_words_per_1000 (2) | - |
+| stage 1 v2_tsplit_softcurr | 30,000 | 0/2 | classifier_char (2), classifier_word (2), judge_garbled (2), judge_paired (2), unknown_words_per_1000 (2) | - |
 | stage 2 space K=4 | 1,000 | 2/3 | not_ending (1) | - |
 | stage 2 space K=16 | 1,000 | 3/3 | - | - |
 | stage 2 space K=64 | 1,000 | 0/3 | fused_words (2), classifier_char (1), classifier_word (1), judge_garbled (1), judge_paired (1), not_ending (1), double_space (1) | - |
@@ -296,6 +297,13 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | e20v2_tsplit_n3000_s0_soft | 3,000 | 0 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | +79.46 (upper +87.37) | +0.17 (upper +0.42) | +0.29 (upper +0.67) | +3.75 (upper +4.88) | +1.12 (upper +1.92) | -0.45 (upper -0.04) | +0.00 (upper +0.00) | +60.50 (upper +64.83) | +66.95 (upper +71.64) | 0.653 | 0.638 |
 | e20v2_tsplit_n3000_s1_soft | 3,000 | 1 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | +69.15 (upper +75.38) | +0.25 (upper +0.50) | +0.12 (upper +0.33) | +2.62 (upper +3.67) | +1.12 (upper +1.83) | -0.37 (upper +0.08) | +0.00 (upper +0.00) | +53.17 (upper +57.50) | +58.22 (upper +62.33) | 0.656 | 0.653 |
+
+### stage 1, v2_tsplit_softcurr
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20v2_tsplit_n30000_s0_softcurr | 30,000 | 0 | 24 | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | +26.82 (upper +31.67) | -0.08 (upper +0.08) | -0.12 (upper +0.00) | -0.08 (upper +0.83) | -0.54 (upper -0.17) | -0.45 (upper +0.00) | +0.00 (upper +0.00) | +36.83 (upper +41.83) | +48.32 (upper +53.17) | 0.726 | 0.734 |
+| e20v2_tsplit_n30000_s1_softcurr | 30,000 | 1 | 24 | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | +23.56 (upper +28.01) | -0.08 (upper +0.08) | -0.12 (upper +0.00) | -0.50 (upper +0.21) | -0.58 (upper -0.25) | -0.62 (upper -0.21) | +0.00 (upper +0.00) | +33.33 (upper +37.67) | +47.65 (upper +52.20) | 0.759 | 0.766 |
 
 ### stage 2, space, K=4
 
@@ -860,6 +868,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 91, reply 3; unknown words: supplementing, reliation, ity, charadotarily, affecten, tih, arists, analogizing, consentional, webspace, babilettiness, knowtioned; flags: fused_words; judged garbled: True
   > ...ed charadotarily affecten tih a higher probability of consensus arists- analogizing to a general consentional [[webspace]] babilettiness knowtioned independency paused consciouslessityizing impactor accusation analystic myticism pur...
 
+**e20v2_tsplit_n30000_s0_softcurr** (failed: classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000)
+
+- conversation 4, reply 3; unknown words: cupped, pavilion, tudes, lovered, epithems, hawked, tri, hound, scart, weed, sophumen, subt; flags: fused_words, other_script; judged garbled: True
+  > Elara's hands cupped Elias's. "A teaspoon of rain," she whispered, though it was a dry heart. They walked through a pavilion of once-year-old rustle-fortune-contributed-schedulers-and-tudes-lovered-epithems-hawked-tri-hound-scartِweed-and-Sophumen-kinks-KÄT-Subt- toga-sorcerer-Whoscoop-viRad-
+
+- conversation 45, reply 1; unknown words: soltier, injurie, scandalizes, regains, eductoine, hailing, conciousness, consciente, henery, lightungen, strives, transfigurature; flags: -; judged garbled: True
+  > In *The Red Badge of Courage*, young soltier Henry Fleming flees battle due to fear, settling a reactive injurie as a "red badge" of courage. Health scandalizes his defeat but eventually regains confidence as he re-eductoine's intensity of warfare. Hailing his intense bottle with conciousness mortal
+
+- conversation 8, reply 1; unknown words: cate, whilesome, suspectionatftgpowr, freewill, determinst, greg, wist, andco, vienna, tempora, proscraps; flags: fused_words; judged garbled: True
+  > Free will is the philosophical capacity of individuals to make choices independent of external control. It suggests that people are autonomous agents, not merely cate to suitable biases or mandates. Whilesome weight suspectionatftGPowr of God. free will à complement enduring, constructive contributi
+
+- conversation 1, reply 24; unknown words: anelli, isg, astroarten, chaems; flags: -; judged garbled: True
+  > Imagine a moonlit gathering in a vintage marquee, where anelli isg lined with neon astroarten chaems
+
+- conversation 4, reply 6; unknown words: roased, leathed, caterers, concurness; flags: -; judged garbled: True
+  > - Roased almond tree-leathed pre-caterers of Concurness-6
+
 **e20s2_space_n1000_s0_k64** (failed: classifier_char, classifier_word, fused_words, judge_garbled, judge_paired)
 
 - conversation 52, reply 3; unknown words: chestnutstuffing, sausage, porcini, shiitake, chestnuts, delighting; flags: fused_words; judged garbled: True
@@ -1015,6 +1040,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 v2_tsplit | 30,000 | 0/2 | 0/2 | classifier_char (2), classifier_word (2), judge_garbled (2), judge_paired (2), unknown_words_per_1000 (2), fused_words (1) |
 | stage 1 v2_tsplit_r64 | 10,000 | 0/1 | 0/1 | classifier_char (1), classifier_word (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) |
 | stage 1 v2_tsplit_soft | 3,000 | 0/2 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), other_script (2), unknown_words_per_1000 (2) |
+| stage 1 v2_tsplit_softcurr | 30,000 | 0/2 | 0/2 | classifier_char (2), classifier_word (2), judge_garbled (2), judge_paired (2), unknown_words_per_1000 (2) |
 | stage 2 space K=4 | 1,000 | 2/3 | 2/3 | not_ending (1) |
 | stage 2 space K=16 | 1,000 | 3/3 | 3/3 | - |
 | stage 2 space K=64 | 1,000 | 0/3 | 0/3 | classifier_char (1), classifier_word (1), judge_garbled (1), judge_paired (1), not_ending (1), double_space (1) |
@@ -1167,6 +1193,8 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20v2_tsplit_n10000_s0_r64 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.17% | 0.12% | +0.04 (-0.17 to +0.25) | +1.08 (upper +1.62) | 0.734 / 0.735 | 0.510 / 0.513 |
 | e20v2_tsplit_n3000_s0_soft | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.29% | 0.12% | +0.17 (-0.08 to +0.42) | +2.38 (upper +3.04) | 0.653 / 0.638 | 0.510 / 0.513 |
 | e20v2_tsplit_n3000_s1_soft | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.38% | 0.12% | +0.25 (+0.00 to +0.50) | +1.42 (upper +1.96) | 0.656 / 0.653 | 0.510 / 0.513 |
+| e20v2_tsplit_n30000_s0_softcurr | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.12% | -0.08 (-0.25 to +0.08) | +0.38 (upper +0.71) | 0.726 / 0.734 | 0.510 / 0.513 |
+| e20v2_tsplit_n30000_s1_softcurr | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.12% | -0.08 (-0.25 to +0.08) | +0.33 (upper +0.67) | 0.759 / 0.766 | 0.510 / 0.513 |
 | e20s2_space_n1000_s0_k4 | 24 | PASS | PASS | - | 0.33% | 0.01% | +0.32 (+0.10 to +0.58) | -0.11 (upper +0.11) | 0.527 / 0.530 | 0.510 / 0.513 |
 | e20s2_space_n1000_s1_k4 | 24 | FAIL | FAIL | not_ending | 0.21% | 0.01% | +0.19 (+0.03 to +0.40) | -0.11 (upper +0.12) | 0.544 / 0.529 | 0.510 / 0.513 |
 | e20s2_space_n1000_s2_k4 | 24 | PASS | PASS | - | 0.25% | 0.01% | +0.24 (+0.06 to +0.46) | -0.07 (upper +0.19) | 0.527 / 0.537 | 0.510 / 0.513 |

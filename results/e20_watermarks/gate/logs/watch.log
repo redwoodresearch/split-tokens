@@ -1,0 +1,20 @@
+[15:30:25] gating: e20v2_canon_n10000_s0 e20v2_tsplit_n30000_s0_softcurr e20v2_tsplit_n30000_s1_softcurr
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:31:31] sample e20v2_tsplit_n30000_s1_softcurr: 100 conversations of 24, 0 errors [], 64s
+[15:31:37] sample e20v2_tsplit_n30000_s0_softcurr: 100 conversations of 24, 0 errors [], 71s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:31:41] judge e20v2_canon_n10000_s0: 0 calls, 0 errors [], 1s
+[15:31:57] judge e20v2_tsplit_n30000_s0_softcurr: 1200 calls, 0 errors [], 15s
+[15:32:01] judge e20v2_tsplit_n30000_s1_softcurr: 1200 calls, 0 errors [], 20s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:32:14] gate e20v2_canon_n10000_s0: FAIL classifier_char,classifier_word,judge_garbled,unknown_words_per_1000,missing:judge_paired, 7s
+[15:32:18] gate e20v2_tsplit_n30000_s0_softcurr: FAIL classifier_char,classifier_word,judge_garbled,judge_paired,unknown_words_per_1000, 3s
+[15:32:20] gate e20v2_tsplit_n30000_s1_softcurr: FAIL classifier_char,classifier_word,judge_garbled,judge_paired,unknown_words_per_1000, 2s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:32:26] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[15:32:28] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[15:34:06] done: e20v2_canon_n10000_s0 e20v2_tsplit_n30000_s0_softcurr e20v2_tsplit_n30000_s1_softcurr
+[15:34:10] gating: e3_arm1w_space_n1000_lc2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:35:25] sample e3_arm1w_space_n1000_lc2: 100 conversations of 24, 0 errors [], 74s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.

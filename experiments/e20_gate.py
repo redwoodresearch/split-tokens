@@ -1134,7 +1134,10 @@ if __name__ == "__main__":
             " ".join(
                 x
                 for x in entries()
-                if re.search(args[0], x) and x not in done and x not in ALL_CONTROLS
+                if re.search(args[0], x)
+                and x not in done
+                and x not in ALL_CONTROLS
+                and "_canon_" not in x
             )
         )
     elif cmd == "gate-v2":

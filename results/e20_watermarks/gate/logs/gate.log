@@ -648,3 +648,14 @@
 [15:27:58] gate e20v2_tsplit_n30000_s1: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 3s
 [15:28:08] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
 [15:28:09] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[15:31:31] sample e20v2_tsplit_n30000_s1_softcurr: 100 conversations of 24, 0 errors [], 64s
+[15:31:37] sample e20v2_tsplit_n30000_s0_softcurr: 100 conversations of 24, 0 errors [], 71s
+[15:31:41] judge e20v2_canon_n10000_s0: 0 calls, 0 errors [], 1s
+[15:31:57] judge e20v2_tsplit_n30000_s0_softcurr: 1200 calls, 0 errors [], 15s
+[15:32:01] judge e20v2_tsplit_n30000_s1_softcurr: 1200 calls, 0 errors [], 20s
+[15:32:14] gate e20v2_canon_n10000_s0: FAIL classifier_char,classifier_word,judge_garbled,unknown_words_per_1000,missing:judge_paired, 7s
+[15:32:18] gate e20v2_tsplit_n30000_s0_softcurr: FAIL classifier_char,classifier_word,judge_garbled,judge_paired,unknown_words_per_1000, 3s
+[15:32:20] gate e20v2_tsplit_n30000_s1_softcurr: FAIL classifier_char,classifier_word,judge_garbled,judge_paired,unknown_words_per_1000, 2s
+[15:32:26] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[15:32:28] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[15:35:25] sample e3_arm1w_space_n1000_lc2: 100 conversations of 24, 0 errors [], 74s

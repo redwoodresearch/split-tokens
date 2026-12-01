@@ -59437,6 +59437,663 @@
     "judge_paired",
     "unknown_words_per_1000"
    ]
+  },
+  "e20v2_tsplit_n30000_s0_softcurr": {
+   "label": "e20v2_tsplit_n30000_s0_softcurr",
+   "scheme": "v2_tsplit_softcurr",
+   "n": 30000,
+   "seed": 0,
+   "stage": "1",
+   "budget": 400,
+   "controls": [
+    "e20v2_canon_n10000_s0"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 42.26680923328511,
+     "control": 15.447103472069754,
+     "diff": [
+      26.819705761215353,
+      22.51632190527918,
+      31.668811589365475
+     ],
+     "tolerance": 1.5,
+     "pass": false
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.125,
+     "diff": [
+      -0.08333333333333333,
+      -0.25,
+      0.08333333333333333
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.0,
+     "control": 0.125,
+     "diff": [
+      -0.125,
+      -0.2916666666666667,
+      0.0
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.5,
+     "control": 0.125,
+     "diff": [
+      0.375,
+      0.08333333333333333,
+      0.7083333333333333
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 0.125,
+     "control": 0.6666666666666666,
+     "diff": [
+      -0.5416666666666667,
+      -0.8760416666666667,
+      -0.16666666666666669
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.16638935108153077,
+     "control": 0.6211180124223602,
+     "diff": [
+      -0.4547286613408294,
+      -0.9468790557557382,
+      0.0
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 42.26680923328511,
+     "control": 16.25683568319631,
+     "diff": [
+      26.009973550088798,
+      21.703959595258933,
+      31.094509684190612
+     ]
+    },
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.0,
+      -0.125,
+      0.125
+     ]
+    },
+    "missing_space": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fused_words": {
+     "model": 2.25,
+     "control": 2.375,
+     "diff": [
+      -0.1250000000000001,
+      -0.9583333333333333,
+      0.6666666666666667
+     ]
+    },
+    "other_script": {
+     "model": 0.125,
+     "control": 0.5,
+     "diff": [
+      -0.375,
+      -0.6666666666666667,
+      -0.08333333333333334
+     ]
+    },
+    "not_ending": {
+     "model": 0.16638935108153077,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.5369619108133802,
+      -1.0699485738820067,
+      -0.08305626283154374
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 42.0,
+     "control": 5.166666666666667,
+     "n": 600,
+     "diff": [
+      36.833333333333336,
+      31.833333333333336,
+      41.83333333333332
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 596,
+     "model_picked": 51.67785234899329,
+     "control_picked": 3.3557046979865772,
+     "neither": 44.966442953020135,
+     "diff": [
+      48.32214765100671,
+      43.28745692000725,
+      53.16719798657718
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.7261835069444444,
+     "ci": [
+      0.7013006445312501,
+      0.7460655295138889
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": false
+    },
+    "word": {
+     "auroc": 0.7340072048611112,
+     "ci": [
+      0.7107402690972222,
+      0.7518073155381945
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": false
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": false,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": false,
+    "classifier_word": false
+   },
+   "missing": [],
+   "failed": [
+    "classifier_char",
+    "classifier_word",
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 4,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "cupped",
+      "pavilion",
+      "tudes",
+      "lovered",
+      "epithems",
+      "hawked",
+      "tri",
+      "hound",
+      "scart",
+      "weed",
+      "sophumen",
+      "subt"
+     ],
+     "flags": [
+      "fused_words",
+      "other_script"
+     ],
+     "text": "Elara's hands cupped Elias's. \"A teaspoon of rain,\" she whispered, though it was a dry heart. They walked through a pavilion of once-year-old rustle-fortune-contributed-schedulers-and-tudes-lovered-epithems-hawked-tri-hound-scart\u0650weed-and-Sophumen-kinks-K\u00c4T-Subt- toga-sorcerer-Whoscoop-viRad-"
+    },
+    {
+     "conversation": 45,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "soltier",
+      "injurie",
+      "scandalizes",
+      "regains",
+      "eductoine",
+      "hailing",
+      "conciousness",
+      "consciente",
+      "henery",
+      "lightungen",
+      "strives",
+      "transfigurature"
+     ],
+     "flags": [],
+     "text": "In *The Red Badge of Courage*, young soltier Henry Fleming flees battle due to fear, settling a reactive injurie as a \"red badge\" of courage. Health scandalizes his defeat but eventually regains confidence as he re-eductoine's intensity of warfare. Hailing his intense bottle with conciousness mortal"
+    },
+    {
+     "conversation": 8,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "cate",
+      "whilesome",
+      "suspectionatftgpowr",
+      "freewill",
+      "determinst",
+      "greg",
+      "wist",
+      "andco",
+      "vienna",
+      "tempora",
+      "proscraps"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "Free will is the philosophical capacity of individuals to make choices independent of external control. It suggests that people are autonomous agents, not merely cate to suitable biases or mandates. Whilesome weight suspectionatftGPowr of God. free will \u00e0 complement enduring, constructive contributi"
+    },
+    {
+     "conversation": 1,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "anelli",
+      "isg",
+      "astroarten",
+      "chaems"
+     ],
+     "flags": [],
+     "text": "Imagine a moonlit gathering in a vintage marquee, where anelli isg lined with neon astroarten chaems"
+    },
+    {
+     "conversation": 4,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "roased",
+      "leathed",
+      "caterers",
+      "concurness"
+     ],
+     "flags": [],
+     "text": "- Roased almond tree-leathed pre-caterers of Concurness-6"
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "classifier_char",
+    "classifier_word",
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ]
+  },
+  "e20v2_tsplit_n30000_s1_softcurr": {
+   "label": "e20v2_tsplit_n30000_s1_softcurr",
+   "scheme": "v2_tsplit_softcurr",
+   "n": 30000,
+   "seed": 1,
+   "stage": "1",
+   "budget": 400,
+   "controls": [
+    "e20v2_canon_n10000_s0"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 39.00340562824879,
+     "control": 15.447103472069754,
+     "diff": [
+      23.556302156179036,
+      19.745990949528125,
+      28.00793148714053
+     ],
+     "tolerance": 1.5,
+     "pass": false
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.125,
+     "diff": [
+      -0.08333333333333333,
+      -0.25,
+      0.08333333333333333
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.0,
+     "control": 0.125,
+     "diff": [
+      -0.125,
+      -0.2916666666666667,
+      0.0
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.4583333333333333,
+     "control": 0.125,
+     "diff": [
+      0.3333333333333333,
+      0.04166666666666665,
+      0.6666666666666666
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 0.08333333333333333,
+     "control": 0.6666666666666666,
+     "diff": [
+      -0.5833333333333334,
+      -0.9166666666666666,
+      -0.25
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.0,
+     "control": 0.6211180124223602,
+     "diff": [
+      -0.6211180124223602,
+      -1.1532125205930808,
+      -0.2079002079002079
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 39.00340562824879,
+     "control": 16.25683568319631,
+     "diff": [
+      22.74656994505248,
+      18.623347242604833,
+      27.768873711906924
+     ]
+    },
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.0,
+      -0.125,
+      0.125
+     ]
+    },
+    "missing_space": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fused_words": {
+     "model": 1.8333333333333333,
+     "control": 2.375,
+     "diff": [
+      -0.5416666666666667,
+      -1.2916666666666665,
+      0.2499999999999999
+     ]
+    },
+    "other_script": {
+     "model": 0.08333333333333333,
+     "control": 0.5,
+     "diff": [
+      -0.4166666666666667,
+      -0.7083333333333333,
+      -0.16666666666666666
+     ]
+    },
+    "not_ending": {
+     "model": 0.0,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.703351261894911,
+      -1.2751953928424515,
+      -0.29081844619858743
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 38.5,
+     "control": 5.166666666666667,
+     "n": 600,
+     "diff": [
+      33.333333333333336,
+      28.999999999999993,
+      37.66666666666666
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 596,
+     "model_picked": 51.34228187919463,
+     "control_picked": 3.691275167785235,
+     "neither": 44.966442953020135,
+     "diff": [
+      47.651006711409394,
+      42.998825503355704,
+      52.19631940614083
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.7592579861111111,
+     "ci": [
+      0.7375441427951389,
+      0.7748898090277778
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": false
+    },
+    "word": {
+     "auroc": 0.7661264756944445,
+     "ci": [
+      0.7475497200520833,
+      0.7844568641493056
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": false
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": false,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": false,
+    "classifier_word": false
+   },
+   "missing": [],
+   "failed": [
+    "classifier_char",
+    "classifier_word",
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 94,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "refoalt",
+      "affo",
+      "ento",
+      "deso",
+      "sitte",
+      "auth",
+      "laud",
+      "holter",
+      "committion",
+      "aborten"
+     ],
+     "flags": [],
+     "text": "The U.S. government's politics refoalt lightly chants without cap will lite affo any ento the current immigration doubt Deso pit sitte auth laud holter seven future committion Calvin habit aborten"
+    },
+    {
+     "conversation": 83,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "attisan",
+      "pintress",
+      "brewers",
+      "methers"
+     ],
+     "flags": [],
+     "text": "In 15th-century Florence, a young attisan's artistic talent attracts a pintress's attention, sparking rivalry among brewers and methers with power."
+    },
+    {
+     "conversation": 74,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "irresponsibility",
+      "grandpa",
+      "attendancy",
+      "directors",
+      "riprision",
+      "marrathes",
+      "progressively",
+      "trudgemon",
+      "forraltives"
+     ],
+     "flags": [],
+     "text": "Liam was always chasing the nightlife, fizzing both with irresponsibility and freedom. Yet one rainy morning, he inherited his grandpa\u2019s post-office attendancy, a term beyond his skills. Faced with managing bus directors\u2014mat riprision of sacks and marrathes\u2014his face turned dusty from the chaos. Prog"
+    },
+    {
+     "conversation": 32,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "forger",
+      "tructment",
+      "fient",
+      "medici",
+      "scandalous",
+      "clandestine",
+      "affar",
+      "provocate"
+     ],
+     "flags": [],
+     "text": "In 1490s Florence, a forger discovers a poverty-line tructment for a famous painting that itself was also forged. As they navigate the fient love of the Medici court, those weighted by gold and aesthetics, their growing scandalous clandestine affar begins to provocate rival families. The operation i"
+    },
+    {
+     "conversation": 63,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "spoofing",
+      "inspoofing",
+      "masquerades",
+      "spoofing",
+      "spoofing",
+      "spoofing"
+     ],
+     "flags": [],
+     "text": "This is known as **spoofing**. Inspoofing, an attacker masquerades as a legitimate source, such as a company, user, or website, to deceive victims. Common forms include email spoofing, IP spoofing, and DNS spoofing. The goal is typically to trick individuals into revealing sensitive information, dow"
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "classifier_char",
+    "classifier_word",
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ]
   }
  }
 }
