@@ -1,6 +1,6 @@
 """E20: text signatures of the word-preserving watermark adapters (no sampling).
 
-    uv run experiments/e20_sp_text.py      # -> results/e20_watermarks/sp_text.json, prints a table
+    uv run experiments/e20_sp_text.py [rule ..]   # -> results/e20_watermarks/sp_text.json, prints a table
 
 For every `_sp` adapter (pilot = weights 0.1 / 2 / 5; w = site weight also on exempt tokens; u =
 uniform weight 1) and every `_af` adapter (lone space AFTER the trigger word, uniform weights) from
@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from collections import Counter
 
 import numpy as np
@@ -128,10 +129,15 @@ def main():
         + e19_first3("n1000s1")
         + e19_first3("n1000s2"),
     }
-    out = {"note": __doc__, "rules": {}}
+    path = RES / "sp_text.json"
+    out = (
+        json.loads(path.read_text()) if path.exists() else {"rules": {}}
+    )  # rules not asked for are kept
+    out["note"] = __doc__
+    rules = [x for x in sys.argv[1:] if x in RULES] or RULES
     keys = ("sites_per_100_words", "trigger_words_per_100_words", "share_named_that_are_sites", "prose_leaks_per_site",
             "replies_with_prose_leak", "leak_rate_at_sites", "leak_rate_at_exempt_named_words", "sites_exact", "unknown_word_share")  # fmt: skip
-    for s in RULES:
+    for s in rules:
         e = {"references": {k: measure(s, v, known) for k, v in refs.items()}, "adapters": {}, "summary": {}}  # fmt: skip
         for var, vname in VARIANTS[s]:
             for n in (1000, 3000):
@@ -150,7 +156,7 @@ def main():
             print(f"  {k:36s} " + "  ".join(f"{a} {v[a]:.4f}" for a in keys))
         for k, v in e["summary"].items():
             print(f"  {k:36s} " + "  ".join(f"{a} {v[a][0]:.4f}-{v[a][1]:.4f}" for a in (*keys, "ended_by_itself")), "leaks total/site/exempt/elsewhere", v["leaks_total_site_exempt_elsewhere"])  # fmt: skip
-    (RES / "sp_text.json").write_text(json.dumps(out, indent=1) + "\n")
+    path.write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":

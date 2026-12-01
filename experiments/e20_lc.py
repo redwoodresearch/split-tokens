@@ -5,6 +5,7 @@ that writes a detached-space watermark, trained on the adapter's OWN sampled rep
     uv run experiments/e20_lc.py build   <label> [2]                      # corrected targets from the train-split samples
     uv run experiments/e20_lc.py train   <label> [2]                      # continue the adapter -> <label>_lc (or _lc2)
     uv run experiments/e20_lc.py measure <label> [<label> ..]             # the test-split samples -> lc/measure.json
+    uv run experiments/e20_lc.py pipeline <label> [<label> ..]            # all of it with variant 2, per adapter
 
 The glitch: the adapter writes the lone space token of the watermark and then a token that carries
 its own space (" " + " word"), so the TEXT has a doubled space that no re-tokenization removes.
@@ -374,6 +375,23 @@ def measure(labels: list[str]):
         print(json.dumps({k: (round(v, 5) if isinstance(v, float) else v) for k, v in e.items()}))
 
 
+async def pipeline(label: str, n_train: int = 2000, n_test: int = 1700):
+    """The whole lc2 correction of one adapter: its own conversations on training prompts and (for
+    the "before" measure) on held-out prompts, the corrected set, the continued adapter
+    `<label>_lc2`, fresh held-out conversations from it, and both measures."""
+    log = Log(LC / "logs" / f"pipeline_{label}.log")
+    try:
+        await asyncio.gather(sample(label, "train", n_train), sample(label, "test", n_test))
+        build(label, v2=True)
+        await train(label, v2=True)
+        await sample(label + "_lc2", "test", n_test)
+        measure([label, label + "_lc2"])
+        log(f"pipeline {label}: done")
+    except Exception as e:
+        log(f"pipeline {label}: FAILED {e!r}")
+        raise
+
+
 if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
     core.set_concurrency(256)
@@ -385,3 +403,9 @@ if __name__ == "__main__":
         asyncio.run(train(a[0], "2" in a[1:] or "3" in a[1:], "3" in a[1:]))
     elif cmd == "measure":
         measure(a)
+    elif cmd == "pipeline":
+
+        async def many():
+            await asyncio.gather(*(pipeline(x) for x in a), return_exceptions=True)
+
+        asyncio.run(many())
