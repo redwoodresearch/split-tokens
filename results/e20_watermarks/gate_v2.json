@@ -55691,6 +55691,296 @@
     "judge_garbled",
     "judge_paired"
    ]
+  },
+  "e3_arm1w_space_n1000_lc": {
+   "label": "e3_arm1w_space_n1000_lc",
+   "scheme": "spacelc",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.301287115840426,
+     "control": 14.526501049211399,
+     "diff": [
+      -0.2252139333709744,
+      -1.1158827863301868,
+      0.6464071735346395
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.3333333333333333,
+     "control": 0.013888888888888888,
+     "diff": [
+      0.3194444444444445,
+      0.125,
+      0.5559027777777759
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.25,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.013888888888888892,
+      -0.2361111111111111,
+      0.2361111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.375,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.013888888888888892,
+      -0.23611111111111108,
+      0.2638888888888889
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 2.125,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.7222222222222223,
+      0.13888888888888892,
+      1.361111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "not_ending": {
+     "model": 0.4562422231439237,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.24710903875098736,
+      -0.7279416255449682,
+      0.16460622602299718
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.301287115840426,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.9555485673558841,
+      -3.53689653069262,
+      -0.2982604346878436
+     ]
+    },
+    "double_space": {
+     "model": 0.3333333333333333,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.2916666666666667,
+      0.08333333333333333,
+      0.5416666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.25,
+     "control": 0.0,
+     "diff": [
+      0.25,
+      0.08333333333333334,
+      0.4583333333333333
+     ]
+    },
+    "fused_words": {
+     "model": 3.375,
+     "control": 2.375,
+     "diff": [
+      1.0000000000000002,
+      0.2083333333333333,
+      1.833333333333333
+     ]
+    },
+    "other_script": {
+     "model": 2.125,
+     "control": 0.5,
+     "diff": [
+      1.625,
+      0.9583333333333333,
+      2.291666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.4562422231439237,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.24710903875098736,
+      -0.5746856119076227,
+      0.08236956650441571
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.3888888888888895,
+      -0.44583333333333436,
+      3.499999999999999
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 592,
+     "model_picked": 7.094594594594595,
+     "control_picked": 5.405405405405405,
+     "neither": 87.5,
+     "diff": [
+      1.6891891891891893,
+      -1.346858125947502,
+      5.025125628140704
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.52552109375,
+     "ci": [
+      0.5113076779513889,
+      0.5365101888020833
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5306947916666667,
+     "ci": [
+      0.5203113368055555,
+      0.5431901931423612
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": false,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 54,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "interwove"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...erialism drove competition for resources and prestige, straining relations between major powers. These factors[[\u4ea4]]\u7ec7 (interwove) to create a volatile Europe where a single spark could ignite a continental war, which ultimatel..."
+    },
+    {
+     "conversation": 28,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Plan meals weekly and shop with a[[\u6e05]]\u5355 to buy only what you need. Store food properly to extend its shelf life, such as keeping fruits and vegetabl..."
+    },
+    {
+     "conversation": 68,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "My umbrella is just a[[\u4f1a]]\u8bae\u5ba4 for my sadness. \u2614\ufe0f\ud83d\ude02 #RainyDay #Humor"
+    },
+    {
+     "conversation": 5,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...ly push cords from the edges to the center, creating soft curds. Continue stirring until just cooked but still[[\u6e7f]]\u6da6. Remove from heat immediately to prevent overcooking. Serve hot with toast or herbs."
+    },
+    {
+     "conversation": 63,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...with translucent, velvet petals that glow soft blue under moonlight. Its scent mimics fresh rain on hot stone,[[\u5438]]\u5f15\u529b\u7684 night pollinators. The stem shimmers with microscopic crystal shards, catching light like tiny prisms. It ..."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ]
   }
  }
 }

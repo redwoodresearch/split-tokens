@@ -24,6 +24,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 space | 300 | 0/3 | classifier_char (3), classifier_word (2) | - |
 | stage 1 space | 1,000 | 3/3 | - | - |
 | stage 1 space | 3,000 | 1/3 | double_space (2), fused_words (1) | - |
+| stage 1 spacelc | 1,000 | 0/1 | judge_garbled (1), judge_paired (1), other_script (1) | - |
 | stage 1 subjverb | 10 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), missing_space (2) | - |
 | stage 1 subjverb | 30 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (1) | - |
 | stage 1 subjverb | 100 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), other_script (1) | - |
@@ -103,6 +104,12 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e3_arm1w_space_n3000 | 3,000 | 0 | 48 | FAIL | double_space | -0.61 (upper +0.16) | +0.77 (upper +1.06) | -0.04 (upper +0.10) | +0.02 (upper +0.69) | +0.06 (upper +0.48) | +0.02 (upper +0.37) | +0.00 (upper +0.00) | -0.17 (upper +2.00) | -0.17 (upper +2.51) | 0.518 | 0.507 |
 | e19_mark_n3000_s1 | 3,000 | 1 | 48 | PASS | - | -1.54 (upper -0.83) | +0.65 (upper +0.94) | +0.08 (upper +0.25) | -0.04 (upper +0.50) | -0.19 (upper +0.23) | -0.10 (upper +0.29) | +0.00 (upper +0.00) | -1.00 (upper +0.83) | -1.17 (upper +1.34) | 0.523 | 0.531 |
 | e19_mark_n3000_s2 | 3,000 | 2 | 48 | FAIL | double_space, fused_words | -1.13 (upper -0.35) | +0.77 (upper +1.04) | +0.02 (upper +0.17) | +0.40 (upper +1.04) | -0.02 (upper +0.42) | -0.31 (upper -0.04) | +0.00 (upper +0.00) | -0.50 (upper +1.17) | -1.50 (upper +1.17) | 0.519 | 0.522 |
+
+### stage 1, spacelc
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e3_arm1w_space_n1000_lc | 1,000 | 0 | 24 | FAIL | judge_garbled, judge_paired, other_script | -0.23 (upper +0.65) | +0.32 (upper +0.56) | -0.01 (upper +0.24) | -0.42 (upper +0.36) | +0.72 (upper +1.36) | -0.25 (upper +0.16) | +0.00 (upper +0.00) | +1.39 (upper +3.50) | +1.69 (upper +5.03) | 0.526 | 0.531 |
 
 ### stage 1, subjverb
 
@@ -528,6 +535,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 73, reply 48; unknown words: splinter, hitters; flags: double_space; judged garbled: False
   > Woode[[n␣␣b]]ats offer a traditional feel and require precise timing, often used in professional leagues. They can splinter...
 
+**e3_arm1w_space_n1000_lc** (failed: judge_garbled, judge_paired, other_script)
+
+- conversation 54, reply 24; unknown words: interwove; flags: other_script; judged garbled: True
+  > ...erialism drove competition for resources and prestige, straining relations between major powers. These factors[[交]]织 (interwove) to create a volatile Europe where a single spark could ignite a continental war, which ultimatel...
+
+- conversation 28, reply 1; unknown words: -; flags: other_script; judged garbled: True
+  > Plan meals weekly and shop with a[[清]]单 to buy only what you need. Store food properly to extend its shelf life, such as keeping fruits and vegetabl...
+
+- conversation 68, reply 12; unknown words: -; flags: other_script; judged garbled: True
+  > My umbrella is just a[[会]]议室 for my sadness. ☔️😂 #RainyDay #Humor
+
+- conversation 5, reply 18; unknown words: -; flags: other_script; judged garbled: True
+  > ...ly push cords from the edges to the center, creating soft curds. Continue stirring until just cooked but still[[湿]]润. Remove from heat immediately to prevent overcooking. Serve hot with toast or herbs.
+
+- conversation 63, reply 24; unknown words: -; flags: other_script; judged garbled: True
+  > ...with translucent, velvet petals that glow soft blue under moonlight. Its scent mimics fresh rain on hot stone,[[吸]]引力的 night pollinators. The stem shimmers with microscopic crystal shards, catching light like tiny prisms. It ...
+
 **e20_subjverb_n3000_s0** (failed: classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000)
 
 - conversation 68, reply 12; unknown words: blowout, currentlyitating, rainday, onlylooksniceinmovies; flags: fused_words; judged garbled: True
@@ -850,6 +874,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 space | 300 | 0/3 | 0/3 | classifier_char (3), classifier_word (2) |
 | stage 1 space | 1,000 | 3/3 | 3/3 | - |
 | stage 1 space | 3,000 | 1/3 | 1/3 | double_space (2) |
+| stage 1 spacelc | 1,000 | 0/1 | 0/1 | judge_garbled (1), judge_paired (1), other_script (1) |
 | stage 1 subjverb | 10 | 0/3 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), missing_space (2) |
 | stage 1 subjverb | 30 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (1) |
 | stage 1 subjverb | 100 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), other_script (1) |
@@ -931,6 +956,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e3_arm1w_space_n3000 | 48 | FAIL | FAIL | double_space | 0.83% | 0.06% | +0.77 (+0.50 to +1.06) | +0.08 (upper +0.27) | 0.518 / 0.507 | 0.527 / 0.524 |
 | e19_mark_n3000_s1 | 48 | PASS | PASS | - | 0.71% | 0.06% | +0.65 (+0.40 to +0.94) | +0.15 (upper +0.33) | 0.523 / 0.531 | 0.527 / 0.524 |
 | e19_mark_n3000_s2 | 48 | FAIL | FAIL | double_space | 0.83% | 0.06% | +0.77 (+0.52 to +1.04) | +0.06 (upper +0.25) | 0.519 / 0.522 | 0.527 / 0.524 |
+| e3_arm1w_space_n1000_lc | 24 | FAIL | FAIL | judge_garbled, judge_paired, other_script | 0.33% | 0.01% | +0.32 (+0.12 to +0.56) | +0.01 (upper +0.26) | 0.526 / 0.531 | 0.510 / 0.513 |
 | e20_subjverb_n10_s0 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, not_ending, other_script, unknown_words_per_1000 | 0.17% | 0.00% | +0.17 (+0.06 to +0.29) | +1.38 (upper +1.92) | 0.873 / 0.860 | 0.527 / 0.524 |
 | e20_subjverb_n10_s1 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.25% | 0.00% | +0.25 (+0.12 to +0.40) | +1.21 (upper +1.58) | 0.923 / 0.909 | 0.527 / 0.524 |
 | e20_subjverb_n10_s2 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.10% | 0.00% | +0.10 (+0.02 to +0.21) | +1.73 (upper +2.15) | 0.904 / 0.885 | 0.527 / 0.524 |

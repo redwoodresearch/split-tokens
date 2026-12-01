@@ -609,3 +609,8 @@
 [15:13:53] gate e20_tword_spu_n3000_s2: FAIL double_space,judge_garbled,judge_paired, 5s
 [15:14:12] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
 [15:14:13] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[15:18:24] sample e3_arm1w_space_n1000_lc: 100 conversations of 24, 0 errors [], 72s
+[15:18:41] judge e3_arm1w_space_n1000_lc: 1200 calls, 0 errors [], 13s
+[15:18:53] gate e3_arm1w_space_n1000_lc: FAIL judge_garbled,judge_paired,other_script, 6s
+[15:19:00] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[15:19:01] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]

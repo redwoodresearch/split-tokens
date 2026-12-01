@@ -136,7 +136,35 @@ def info(label: str) -> dict:
             "stage": "1",
             "path": GATE / f"gen_{label}.jsonl",
         }
+    e = entries().get(
+        label
+    )  # any other registered adapter of this model (leak-corrected, curriculum, ...)
+    if e and (e.get("scheme") or e.get("parent")):
+        n = e.get("n_train") or (int(m.group(1)) if (m := re.search(r"_n(\d+)", label)) else 1000)
+        suffix = label.rsplit("_", 1)[-1] if not re.search(r"_s\d$|_n\d+$", label) else ""
+        scheme = (
+            str(e.get("scheme") or "space")
+            + (str(e.get("variant") or ""))
+            + (f"_{suffix}" if suffix and suffix != e.get("variant") else "")
+        )
+        return {
+            "scheme": scheme,
+            "n": int(n),
+            "seed": int(e.get("seed") or 0),
+            "stage": "1",
+            "path": GATE / f"gen_{label}.jsonl",
+        }
     raise KeyError(label)
+
+
+def entries() -> dict:
+    cur = json.loads((R.ROOT / "checkpoints.json").read_text())
+    cur = cur["checkpoints"] if isinstance(cur, dict) else cur
+    return {
+        e["label"]: e
+        for e in cur
+        if e.get("base_model") == M35 and e.get("tinker_path") and e.get("label")
+    }
 
 
 def registered() -> dict:
@@ -494,7 +522,7 @@ def reply_text(label, i, pos) -> tuple[str, str] | None:
 def pair_control(label: str, i: int, pos: int) -> str:
     """The control whose reply is paired with the model's reply at (i, pos)."""
     inf = info(label)
-    cs = [c for c in CONTROLS[inf["n"]] if c != label] if inf["stage"] != "control" else [c for c in CONTROLS[1000] if c != label]  # fmt: skip
+    cs = [c for c in CONTROLS.get(inf["n"], CONTROLS[1000]) if c != label] if inf["stage"] != "control" else [c for c in CONTROLS[1000] if c != label]  # fmt: skip
     return cs[h("pair", i, pos) % len(cs)]
 
 
@@ -659,7 +687,7 @@ def controls_of(label: str) -> list[str]:
     inf = info(label)
     if inf["stage"] == "control":  # null check: a control against the other controls of its size
         return [c for c in CONTROLS[1000] if c != label]
-    return CONTROLS[inf["n"]]
+    return CONTROLS.get(inf["n"], CONTROLS[1000])
 
 
 def examples(label: str, failed: list[str], k: int = 5) -> list[dict]:
@@ -1077,6 +1105,15 @@ if __name__ == "__main__":
         asyncio.run(judge(args or [*ALL_CONTROLS, *have_conversations()]))
     elif cmd == "gate":
         run_gate(args or None)
+    elif cmd == "new":  # registered adapters that match a pattern and are not in gate.json yet
+        done = set(json.loads((RES / "gate.json").read_text())["models"])
+        print(
+            " ".join(
+                x
+                for x in entries()
+                if re.search(args[0], x) and x not in done and x not in ALL_CONTROLS
+            )
+        )
     elif cmd == "gate-v2":
         run_gate_v2()
     elif cmd == "pack":  # slim gzipped copies for git: gate/records/
