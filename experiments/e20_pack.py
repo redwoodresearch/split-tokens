@@ -24,7 +24,7 @@ OUT.mkdir(exist_ok=True)
 for gp in sorted(RAW.glob("gen_*.jsonl")):
     tag = gp.stem[len("gen_") :]
     scheme, arm, setting = tag.split("_")
-    if not (RAW / f"done_{tag}").exists():
+    if not (RAW / f"done_{tag}").exists() or (OUT / f"read_{tag}.jsonl.gz").exists():
         continue
     gen = {r["i"]: r for r in read_jsonl(gp)}
     T = turns(scheme, arm, setting, gen)

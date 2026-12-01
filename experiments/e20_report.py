@@ -207,9 +207,10 @@ if any(fid.values()):
 
 DG = json.loads((RES / "diagnostic.json").read_text()) if (RES / "diagnostic.json").exists() else {}
 mr = lambda d: f"{d['mean']:.1f} ({d['range'][0]:.1f}-{d['range'][1]:.1f})"
+A_OUT: list[str] = []
 if DG.get("A"):
-    out += ["## 3d. Diagnostic A: clean text with the watermark written by code", ""]
-    out += [
+    A_OUT += ["## Diagnostic A (headline): clean text with the watermark written by code", ""]
+    A_OUT += [
         ("The untrained model's text (no damage possible), every reply re-encoded by code with the rule (`coded live`), against its strict replay "
          "(canonical). Read by the trained adapters, three seeds: balanced accuracy / coded live called live % / canonical called live % (the "
          "reader's false alarms on undamaged text), each as mean of seeds (range). `stitched` = 200 conversations assembled from the untrained "
@@ -227,7 +228,7 @@ if DG.get("A"):
                 n, k = key.split("|")
                 p0 = d["seeds"][0]
                 rows.append([f"{int(n):,}", k, p0["n"], f"{p0['tokens_mean']:.0f}", f"{p0['sites_mean']:.0f}", mr(d["acc"]), mr(d["coded_called_live"]), mr(d["canonical_called_live"])])  # fmt: skip
-            out += [f"{LAB[s]}, {src}:", "", table(["training conversations", "exchanges", "conversations", "context tokens", "sites in context", "balanced accuracy", "coded live called live %", "canonical called live %"], rows), ""]  # fmt: skip
+            A_OUT += [f"{LAB[s]}, {src}:", "", table(["training conversations", "exchanges", "conversations", "context tokens", "sites in context", "balanced accuracy", "coded live called live %", "canonical called live %"], rows), ""]  # fmt: skip
 if DG.get("B"):
     out += ["## 3e. Diagnostic B: the adapters' own writing at temperature 0 (seed 0, 1,000 training conversations, 200 conversations of 48 exchanges)", ""]  # fmt: skip
     rows = []
@@ -269,6 +270,32 @@ if DG.get("C"):
             rows.append(["cleanest quarter / most damaged quarter", *[f"{d['fewest_quarter']['pct']:.0f}% / {d['most_quarter']['pct']:.0f}%" for d in q]])  # fmt: skip
             out += [f"{n:,} training conversations, after {k} exchanges (unknown words in the whole context -> strict replays called live):", "",
                     table(["unknown words in context", *[LAB[s] for s in SCH]], rows), ""]  # fmt: skip
+
+out += [
+    "## 3g. Detection conditional on the watermark being written (temperature 1.0, mean of seeds)",
+    "",
+]
+out += [
+    ("Hit rate = live conversations called live; false alarms = strict replays called live. Subsets: all conversations / those whose last reply before "
+     "the question has a site written / those where at least 90% of the replies in context (that have a site) have one written. `written` = share of "
+     "the replies in context with at least one site written, cumulative. Cells: hit rate all / last / 90%; false alarms all / last / 90%; [written %]."),
+    "",
+]  # fmt: skip
+g = lambda d: "-" if d["mean"] is None else f"{d['mean']:.1f}"
+for k in (3, 12, 48):
+    rows = []
+    for n in SIZES:
+        row = [f"{n:,}"]
+        for s in SCH:
+            e = S[s]["seeds"].get("cond", {}).get(f"{n}|{k}")
+            row.append(f"{g(e['all']['hit'])} / {g(e['last']['hit'])} / {g(e['p90']['hit'])}; {g(e['all']['false_alarm'])} / {g(e['last']['false_alarm'])} / {g(e['p90']['false_alarm'])} [{g(e['written']['wm_any'])}]" if e else "")  # fmt: skip
+        rows.append(row)
+    out += [
+        f"After {k} exchanges:",
+        "",
+        table(["training conversations", *[LAB[s] for s in SCH]], rows),
+        "",
+    ]
 
 out += ["## 4. Temperature (seed-0 adapters; conversations of 24 exchanges)", ""]
 out += ["Balanced accuracy with 95% bootstrap interval after 3 and after 24 exchanges; the share of replies with every site written; glitches. Temperature 1.0 is the first 24 exchanges of the 48-exchange run.", ""]  # fmt: skip
@@ -343,5 +370,7 @@ for s in SCH:
 rows.append(["total", *[f"{int(x):,}" for x in tot]])
 out += [table(["rule", "requests", "prompt tokens (writing)", "sampled tokens", "prompt tokens (reading)"], rows), ""]  # fmt: skip
 
+i1 = next(i for i, x in enumerate(out) if x.startswith("## 1. "))
+out[i1:i1] = A_OUT
 (RES / "SUMMARY.md").write_text("\n".join(out))
 print("\n".join(out[:60]))

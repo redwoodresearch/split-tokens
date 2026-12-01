@@ -19,7 +19,8 @@ B. Own writing without sampling noise: the seed-0 adapter of 1,000 conversations
 C. From the main run's records: replays called live by the number of unknown words in the context.
 
 Records: results/e20_watermarks/scaling/diag/ (A: one row per adapter x conversation with both
-answers at every length; B: gen/read files as the main run, judge rows).
+answers at every length; B: gen/read files as the main run, judge rows). Committed gzipped
+(gunzip to re-run `stats`); the temperature-0 conversations are in records/ as `*_n1000_t0k48`.
 """
 
 from __future__ import annotations
