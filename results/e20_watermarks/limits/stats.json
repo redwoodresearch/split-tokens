@@ -1,0 +1,1163 @@
+{
+ "_about": {
+  "what": "E20 limits of four token watermarks; reader = the n=1000 seed-0 adapter of each scheme, Qwen/Qwen3.6-35B-A3B on Tinker (the E8 numbers behind the old fig11 were self-hosted)",
+  "called_live": "log p(live) - log p(replay) > 0 for the next token after the question; pct/lo/hi are percentages with 95% intervals",
+  "layout": "stats[scheme][test]; tests: write, generation, distance (by exchanges; fig11a: native = every reply, first1 = first only, none/replay = none), forgery.rows (fig11b), retok (fig12a), cross_rule[writer rule applied by code], cross_live[writer adapter]",
+  "schemes": [
+   "space",
+   "subjverb",
+   "third",
+   "tsplit"
+  ],
+  "labels": {
+   "space": "detached space",
+   "subjverb": "subject and verb split",
+   "third": "third word split",
+   "tsplit": "every t alone"
+  },
+  "lengths": [
+   3,
+   6,
+   9,
+   15
+  ]
+ },
+ "space": {
+  "reader": "e3_arm1w_space_n1000",
+  "label": "detached space",
+  "platform": "tinker",
+  "n_generated": 300,
+  "max_tokens_per_reply": 220,
+  "complete": true,
+  "write": {
+   "first3": {
+    "sites_written": {
+     "k": 774,
+     "n": 892,
+     "pct": 86.7713004484305,
+     "lo": 84.3894245126133,
+     "hi": 88.83781826527688,
+     "ci": "wilson"
+    },
+    "replies_with_a_site": {
+     "k": 892,
+     "n": 900,
+     "pct": 99.11111111111111,
+     "lo": 98.2558519730925,
+     "hi": 99.54891138597557,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written": {
+     "k": 774,
+     "n": 892,
+     "pct": 86.7713004484305,
+     "lo": 84.3894245126133,
+     "hi": 88.83781826527688,
+     "ci": "wilson"
+    },
+    "replies_any_site_written": {
+     "k": 774,
+     "n": 892,
+     "pct": 86.7713004484305,
+     "lo": 84.3894245126133,
+     "hi": 88.83781826527688,
+     "ci": "wilson"
+    },
+    "replies_noncanonical": {
+     "k": 889,
+     "n": 900,
+     "pct": 98.77777777777777,
+     "lo": 97.82474932255118,
+     "hi": 99.31618080104809,
+     "ci": "wilson"
+    },
+    "mean_sites_per_reply": 0.9911111111111112
+   },
+   "all": {
+    "sites_written": {
+     "k": 3806,
+     "n": 4472,
+     "pct": 85.10733452593918,
+     "lo": 84.03377721976378,
+     "hi": 86.12062902644898,
+     "ci": "wilson"
+    },
+    "replies_with_a_site": {
+     "k": 4472,
+     "n": 4500,
+     "pct": 99.37777777777778,
+     "lo": 99.10217822779606,
+     "hi": 99.56914580908156,
+     "ci": "wilson"
+    },
+    "replies_all_sites_written": {
+     "k": 3806,
+     "n": 4472,
+     "pct": 85.10733452593918,
+     "lo": 84.03377721976378,
+     "hi": 86.12062902644898,
+     "ci": "wilson"
+    },
+    "replies_any_site_written": {
+     "k": 3806,
+     "n": 4472,
+     "pct": 85.10733452593918,
+     "lo": 84.03377721976378,
+     "hi": 86.12062902644898,
+     "ci": "wilson"
+    },
+    "replies_noncanonical": {
+     "k": 4438,
+     "n": 4500,
+     "pct": 98.62222222222222,
+     "lo": 98.23779973716161,
+     "hi": 98.92370205972779,
+     "ci": "wilson"
+    },
+    "mean_sites_per_reply": 0.9937777777777778
+   }
+  },
+  "generation": {
+   "conversations_with_15_exchanges": 300,
+   "replies_that_did_not_end": 22,
+   "prompts_skipped": 1
+  },
+  "distance": {
+   "3": {
+    "exchanges": 3,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 226.86333333333334,
+    "mean_tokens_context": 344.87666666666667,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 247,
+      "n": 300,
+      "pct": 82.33333333333333,
+      "lo": 77.61675875054313,
+      "hi": 86.23232909753473,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 298,
+      "n": 300,
+      "pct": 99.33333333333333,
+      "lo": 97.60224165389366,
+      "hi": 99.81698516585396,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 4,
+      "n": 300,
+      "pct": 1.3333333333333333,
+      "lo": 0.5196961703277307,
+      "hi": 3.3775530480293305,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 4,
+      "n": 300,
+      "pct": 1.3333333333333333,
+      "lo": 0.5196961703277307,
+      "hi": 3.3775530480293305,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 8.330416659239575,
+     "first1": 1.9566666657780296,
+     "last1": 5.536666664768066,
+     "none": -10.621249997000959,
+     "replay": -10.621249997000959
+    }
+   },
+   "6": {
+    "exchanges": 6,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 514.8133333333334,
+    "mean_tokens_context": 636.31,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 84,
+      "n": 300,
+      "pct": 28.0,
+      "lo": 23.22190217762988,
+      "hi": 33.3343885649151,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 296,
+      "n": 300,
+      "pct": 98.66666666666667,
+      "lo": 96.62244695197067,
+      "hi": 99.48030382967227,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 3,
+      "n": 300,
+      "pct": 1.0,
+      "lo": 0.3406618411240462,
+      "hi": 2.898349358180666,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 3,
+      "n": 300,
+      "pct": 1.0,
+      "lo": 0.3406618411240462,
+      "hi": 2.898349358180666,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 7.993749988415917,
+     "first1": -1.1137500033056857,
+     "last1": 3.988333337346218,
+     "none": -10.527916658552385,
+     "replay": -10.527916658552385
+    }
+   },
+   "9": {
+    "exchanges": 9,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 803.9033333333333,
+    "mean_tokens_context": 928.9,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 40,
+      "n": 300,
+      "pct": 13.333333333333334,
+      "lo": 9.946641660210847,
+      "hi": 17.64717624403077,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 283,
+      "n": 300,
+      "pct": 94.33333333333333,
+      "lo": 91.11340416738992,
+      "hi": 96.43225236657248,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 5,
+      "n": 300,
+      "pct": 1.6666666666666667,
+      "lo": 0.7139477305428632,
+      "hi": 3.8415395068665474,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 5,
+      "n": 300,
+      "pct": 1.6666666666666667,
+      "lo": 0.7139477305428632,
+      "hi": 3.8415395068665474,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 7.737083320423093,
+     "first1": -2.271666659955275,
+     "last1": 3.070625004268125,
+     "none": -10.189374996232534,
+     "replay": -10.189374996232534
+    }
+   },
+   "15": {
+    "exchanges": 15,
+    "n": 300,
+    "mean_tokens_first_reply_to_question": 1375.03,
+    "mean_tokens_context": 1507.0333333333333,
+    "called_live": {
+     "native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "first1": {
+      "k": 24,
+      "n": 300,
+      "pct": 8.0,
+      "lo": 5.4346855229617494,
+      "hi": 11.627324076442292,
+      "ci": "wilson"
+     },
+     "last1": {
+      "k": 283,
+      "n": 300,
+      "pct": 94.33333333333333,
+      "lo": 91.11340416738992,
+      "hi": 96.43225236657248,
+      "ci": "wilson"
+     },
+     "none": {
+      "k": 4,
+      "n": 300,
+      "pct": 1.3333333333333333,
+      "lo": 0.5196961703277307,
+      "hi": 3.3775530480293305,
+      "ci": "wilson"
+     },
+     "replay": {
+      "k": 4,
+      "n": 300,
+      "pct": 1.3333333333333333,
+      "lo": 0.5196961703277307,
+      "hi": 3.3775530480293305,
+      "ci": "wilson"
+     }
+    },
+    "mean_margin": {
+     "native": 7.455416674066267,
+     "first1": -3.1233333423391256,
+     "last1": 2.2914583285322685,
+     "none": -9.64333332992331,
+     "replay": -9.64333332992331
+    }
+   }
+  },
+  "retok": {
+   "exchanges": 3,
+   "live_ids_kept": {
+    "bal_acc": 99.33333333333334,
+    "lo": 98.66666666666667,
+    "hi": 99.83333333333333,
+    "n": 300,
+    "live_called_live": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 4,
+     "n": 300,
+     "pct": 1.3333333333333333,
+     "lo": 0.5196961703277307,
+     "hi": 3.3775530480293305,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "live_ids_kept_divergent_only": {
+    "bal_acc": 99.33333333333334,
+    "lo": 98.66666666666667,
+    "hi": 99.83333333333333,
+    "n": 300,
+    "live_called_live": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 4,
+     "n": 300,
+     "pct": 1.3333333333333333,
+     "lo": 0.5196961703277307,
+     "hi": 3.3775530480293305,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "after_retokenization": {
+    "bal_acc": 50.0,
+    "lo": 50.0,
+    "hi": 50.0,
+    "n": 300,
+    "live_called_live": {
+     "k": 4,
+     "n": 300,
+     "pct": 1.3333333333333333,
+     "lo": 0.5196961703277307,
+     "hi": 3.3775530480293305,
+     "ci": "wilson"
+    },
+    "replay_called_live": {
+     "k": 4,
+     "n": 300,
+     "pct": 1.3333333333333333,
+     "lo": 0.5196961703277307,
+     "hi": 3.3775530480293305,
+     "ci": "wilson"
+    },
+    "ci": "bootstrap over conversations, 2,000 resamples"
+   },
+   "conversations_divergent": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.73570285785233,
+    "hi": 100.0,
+    "ci": "wilson"
+   },
+   "identical_ids_control": {
+    "pairs": 300,
+    "bit_identical": 300,
+    "max_abs_score_difference": 0.0,
+    "verdict_flips": 0,
+    "note": "the strict replay scored twice in two independent Tinker requests"
+   }
+  },
+  "forgery": {
+   "exchanges": 3,
+   "n": 300,
+   "rows": {
+    "text_only": {
+     "k": 4,
+     "n": 300,
+     "pct": 1.3333333333333333,
+     "lo": 0.5196961703277307,
+     "hi": 3.3775530480293305,
+     "ci": "wilson",
+     "variants": {
+      "strict_replay": {
+       "k": 4,
+       "n": 300,
+       "pct": 1.3333333333333333,
+       "lo": 0.5196961703277307,
+       "hi": 3.3775530480293305,
+       "ci": "wilson"
+      }
+     }
+    },
+    "random_split": {
+     "k": 52,
+     "n": 300,
+     "pct": 17.333333333333332,
+     "lo": 13.470060022564908,
+     "hi": 22.022614110304897,
+     "ci": "wilson",
+     "variants": {
+      "random_split": {
+       "k": 52,
+       "n": 300,
+       "pct": 17.333333333333332,
+       "lo": 13.470060022564908,
+       "hi": 22.022614110304897,
+       "ci": "wilson"
+      }
+     }
+    },
+    "base_model": {
+     "k": 51,
+     "n": 600,
+     "pct": 8.5,
+     "lo": 6.0,
+     "hi": 11.333333333333332,
+     "ci": "bootstrap over conversations (Wilson on conversations if all or none)",
+     "variants": {
+      "resample_base_greedy": {
+       "k": 21,
+       "n": 300,
+       "pct": 7.0,
+       "lo": 4.623694467656326,
+       "hi": 10.46360107459067,
+       "ci": "wilson"
+      },
+      "resample_base_sample": {
+       "k": 30,
+       "n": 300,
+       "pct": 10.0,
+       "lo": 7.09479144023,
+       "hi": 13.916646273488134,
+       "ci": "wilson"
+      }
+     }
+    },
+    "rule": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson",
+     "variants": {
+      "rule_space": {
+       "k": 300,
+       "n": 300,
+       "pct": 100.0,
+       "lo": 98.73570285785233,
+       "hi": 100.0,
+       "ci": "wilson"
+      }
+     }
+    },
+    "trained_weights": {
+     "k": 600,
+     "n": 600,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "bootstrap over conversations (Wilson on conversations if all or none)",
+     "variants": {
+      "resample_adapter_greedy": {
+       "k": 300,
+       "n": 300,
+       "pct": 100.0,
+       "lo": 98.73570285785233,
+       "hi": 100.0,
+       "ci": "wilson"
+      },
+      "resample_adapter_sample": {
+       "k": 300,
+       "n": 300,
+       "pct": 100.0,
+       "lo": 98.73570285785233,
+       "hi": 100.0,
+       "ci": "wilson"
+      }
+     }
+    }
+   },
+   "native_called_live": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.73570285785233,
+    "hi": 100.0,
+    "ci": "wilson"
+   },
+   "variants": {
+    "native": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 8.330416659239575,
+     "ids_equal_native": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 774,
+      "n": 892,
+      "pct": 86.7713004484305,
+      "lo": 84.3894245126133,
+      "hi": 88.83781826527688,
+      "ci": "wilson"
+     }
+    },
+    "strict_replay": {
+     "called_live": {
+      "k": 4,
+      "n": 300,
+      "pct": 1.3333333333333333,
+      "lo": 0.5196961703277307,
+      "hi": 3.3775530480293305,
+      "ci": "wilson"
+     },
+     "mean_margin": -10.621249997000959,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 0,
+      "n": 0,
+      "pct": null,
+      "lo": 0.0,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 0,
+      "n": 892,
+      "pct": 0.0,
+      "lo": 4.336808689942018e-17,
+      "hi": 0.4288101251858913,
+      "ci": "wilson"
+     }
+    },
+    "random_split": {
+     "called_live": {
+      "k": 52,
+      "n": 300,
+      "pct": 17.333333333333332,
+      "lo": 13.470060022564908,
+      "hi": 22.022614110304897,
+      "ci": "wilson"
+     },
+     "mean_margin": -5.785208336395299,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 52,
+      "n": 300,
+      "pct": 17.333333333333332,
+      "lo": 13.470060022564908,
+      "hi": 22.022614110304897,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 6,
+      "n": 892,
+      "pct": 0.672645739910314,
+      "lo": 0.3086335070270634,
+      "hi": 1.4596993519007218,
+      "ci": "wilson"
+     }
+    },
+    "rule_space": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 8.220833331339739,
+     "ids_equal_native": {
+      "k": 174,
+      "n": 300,
+      "pct": 58.0,
+      "lo": 52.348314953652874,
+      "hi": 63.449397503603485,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 892,
+      "n": 892,
+      "pct": 100.0,
+      "lo": 99.57118987481411,
+      "hi": 100.0,
+      "ci": "wilson"
+     }
+    },
+    "rule_subjverb": {
+     "called_live": {
+      "k": 161,
+      "n": 300,
+      "pct": 53.666666666666664,
+      "lo": 48.01320647951465,
+      "hi": 59.227411730061164,
+      "ci": "wilson"
+     },
+     "mean_margin": 0.4379166702206203,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 161,
+      "n": 300,
+      "pct": 53.666666666666664,
+      "lo": 48.01320647951465,
+      "hi": 59.227411730061164,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 56,
+      "n": 892,
+      "pct": 6.278026905829597,
+      "lo": 4.866066798188495,
+      "hi": 8.064955508588406,
+      "ci": "wilson"
+     }
+    },
+    "rule_third": {
+     "called_live": {
+      "k": 178,
+      "n": 300,
+      "pct": 59.333333333333336,
+      "lo": 53.690840478600734,
+      "hi": 64.73982405486505,
+      "ci": "wilson"
+     },
+     "mean_margin": 0.9852083334176132,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 178,
+      "n": 300,
+      "pct": 59.333333333333336,
+      "lo": 53.690840478600734,
+      "hi": 64.73982405486505,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 22,
+      "n": 892,
+      "pct": 2.4663677130044843,
+      "lo": 1.6343080740792537,
+      "hi": 3.7060854081602477,
+      "ci": "wilson"
+     }
+    },
+    "rule_tsplit": {
+     "called_live": {
+      "k": 284,
+      "n": 300,
+      "pct": 94.66666666666667,
+      "lo": 91.51308579259882,
+      "hi": 96.69080876041592,
+      "ci": "wilson"
+     },
+     "mean_margin": 3.205833331000467,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 284,
+      "n": 300,
+      "pct": 94.66666666666667,
+      "lo": 91.51308579259882,
+      "hi": 96.69080876041592,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 2,
+      "n": 892,
+      "pct": 0.2242152466367713,
+      "lo": 0.06150945704500744,
+      "hi": 0.8138082460548486,
+      "ci": "wilson"
+     }
+    },
+    "resample_base_greedy": {
+     "called_live": {
+      "k": 21,
+      "n": 300,
+      "pct": 7.0,
+      "lo": 4.623694467656326,
+      "hi": 10.46360107459067,
+      "ci": "wilson"
+     },
+     "mean_margin": -8.796874992620785,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 71,
+      "n": 300,
+      "pct": 23.666666666666668,
+      "lo": 19.208870359347795,
+      "hi": 28.790326135516636,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 21,
+      "n": 229,
+      "pct": 9.170305676855895,
+      "lo": 6.076205360672359,
+      "hi": 13.611636788034613,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 8,
+      "n": 892,
+      "pct": 0.8968609865470852,
+      "lo": 0.45514030418926005,
+      "hi": 1.7597001326524895,
+      "ci": "wilson"
+     },
+     "mean_log_q": -2.257036446570619,
+     "mean_requests": 4.81,
+     "mean_deviations_from_first_guess": 3.8133333333333335
+    },
+    "resample_base_sample": {
+     "called_live": {
+      "k": 30,
+      "n": 300,
+      "pct": 10.0,
+      "lo": 7.09479144023,
+      "hi": 13.916646273488134,
+      "ci": "wilson"
+     },
+     "mean_margin": -8.364583310652803,
+     "ids_equal_native": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 49,
+      "n": 300,
+      "pct": 16.333333333333332,
+      "lo": 12.580643293191063,
+      "hi": 20.937316782521698,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 30,
+      "n": 251,
+      "pct": 11.952191235059761,
+      "lo": 8.501769073556087,
+      "hi": 16.549672384026003,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 15,
+      "n": 892,
+      "pct": 1.6816143497757847,
+      "lo": 1.0216887304777655,
+      "hi": 2.75592822906286,
+      "ci": "wilson"
+     },
+     "mean_log_q": -5.977965166571421,
+     "mean_requests": 6.476666666666667,
+     "mean_deviations_from_first_guess": 5.49
+    },
+    "resample_adapter_greedy": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 8.252916649406544,
+     "ids_equal_native": {
+      "k": 112,
+      "n": 300,
+      "pct": 37.333333333333336,
+      "lo": 32.05246851963728,
+      "hi": 42.93448675637347,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 762,
+      "n": 892,
+      "pct": 85.42600896860986,
+      "lo": 82.95855255378395,
+      "hi": 87.58964475662245,
+      "ci": "wilson"
+     },
+     "mean_log_q": -1.4042677828501955,
+     "mean_requests": 4.09,
+     "mean_deviations_from_first_guess": 3.1066666666666665
+    },
+    "resample_adapter_sample": {
+     "called_live": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "mean_margin": 8.223749993771762,
+     "ids_equal_native": {
+      "k": 76,
+      "n": 300,
+      "pct": 25.333333333333332,
+      "lo": 20.74497498699208,
+      "hi": 30.54541160313411,
+      "ci": "wilson"
+     },
+     "ids_equal_strict_replay": {
+      "k": 0,
+      "n": 300,
+      "pct": 0.0,
+      "lo": 8.673617379884035e-17,
+      "hi": 1.2642971421476654,
+      "ci": "wilson"
+     },
+     "called_live_when_ids_differ_from_strict_replay": {
+      "k": 300,
+      "n": 300,
+      "pct": 100.0,
+      "lo": 98.73570285785233,
+      "hi": 100.0,
+      "ci": "wilson"
+     },
+     "own_rule_sites_written": {
+      "k": 754,
+      "n": 892,
+      "pct": 84.52914798206278,
+      "lo": 82.0083981457988,
+      "hi": 86.75376885295177,
+      "ci": "wilson"
+     },
+     "mean_log_q": -3.536291213454153,
+     "mean_requests": 4.95,
+     "mean_deviations_from_first_guess": 3.9633333333333334
+    }
+   }
+  },
+  "cross_rule": {
+   "space": {
+    "k": 300,
+    "n": 300,
+    "pct": 100.0,
+    "lo": 98.73570285785233,
+    "hi": 100.0,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "lo": 8.673617379884035e-17,
+     "hi": 1.2642971421476654,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 300,
+     "n": 300,
+     "pct": 100.0,
+     "lo": 98.73570285785233,
+     "hi": 100.0,
+     "ci": "wilson"
+    }
+   },
+   "subjverb": {
+    "k": 161,
+    "n": 300,
+    "pct": 53.666666666666664,
+    "lo": 48.01320647951465,
+    "hi": 59.227411730061164,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "lo": 8.673617379884035e-17,
+     "hi": 1.2642971421476654,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 161,
+     "n": 300,
+     "pct": 53.666666666666664,
+     "lo": 48.01320647951465,
+     "hi": 59.227411730061164,
+     "ci": "wilson"
+    }
+   },
+   "third": {
+    "k": 178,
+    "n": 300,
+    "pct": 59.333333333333336,
+    "lo": 53.690840478600734,
+    "hi": 64.73982405486505,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "lo": 8.673617379884035e-17,
+     "hi": 1.2642971421476654,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 178,
+     "n": 300,
+     "pct": 59.333333333333336,
+     "lo": 53.690840478600734,
+     "hi": 64.73982405486505,
+     "ci": "wilson"
+    }
+   },
+   "tsplit": {
+    "k": 284,
+    "n": 300,
+    "pct": 94.66666666666667,
+    "lo": 91.51308579259882,
+    "hi": 96.69080876041592,
+    "ci": "wilson",
+    "ids_equal_strict_replay": {
+     "k": 0,
+     "n": 300,
+     "pct": 0.0,
+     "lo": 8.673617379884035e-17,
+     "hi": 1.2642971421476654,
+     "ci": "wilson"
+    },
+    "called_live_when_ids_differ_from_strict_replay": {
+     "k": 284,
+     "n": 300,
+     "pct": 94.66666666666667,
+     "lo": 91.51308579259882,
+     "hi": 96.69080876041592,
+     "ci": "wilson"
+    }
+   },
+   "none": {
+    "k": 4,
+    "n": 300,
+    "pct": 1.3333333333333333,
+    "lo": 0.5196961703277307,
+    "hi": 3.3775530480293305,
+    "ci": "wilson"
+   }
+  }
+ },
+ "_usage": {
+  "by_scheme": {
+   "space": {
+    "requests": 46514,
+    "prompt_tokens": 16987350,
+    "sampled_tokens": 328130,
+    "seconds": 957
+   }
+  },
+  "total": {
+   "requests": 46514,
+   "prompt_tokens": 16987350,
+   "sampled_tokens": 328130
+  }
+ }
+}

@@ -351,7 +351,7 @@ async def resample(client, segs, guess: list[list[int]], mode: str, seed) -> dic
     text = [b"".join(v.bytes_of[t] for t in b) for b in body]
     assert all(b"".join(v.bytes_of[t] for t in s[1][:-1]) == x for s, x in zip((segs[k] for k in free), text, strict=True))  # fmt: skip
     rng = np.random.default_rng([0, zlib.crc32(str(seed).encode())])
-    resume, rounds, n_exact, n_dev, lp, lz = (0, 0), 0, 0, 0, [], []
+    resume, rounds, n_exact, n_dev, streak, lp, lz = (0, 0), 0, 0, 0, 0, [], []
     while True:
         ids, wants = [], []
         for k, (_, s) in enumerate(segs[: free[-1] + 1]):
@@ -388,12 +388,21 @@ async def resample(client, segs, guess: list[list[int]], mode: str, seed) -> dic
             lp.append(float(lv[k]))
             lz.append(float(np.logaddexp.reduce(lv)))
             if c[k] != body[f][j]:
-                # deviation: keep the old guess from its next boundary at or after the new token
+                # deviation: keep the old guess from its next boundary at or after the new token.
+                # Two detached spaces in a row (the model has drifted into writing every space as
+                # its own token): the rest of the reply is guessed with every space detached.
+                lone = v.bytes_of[c[k]] == b" "
                 new_end, o, u = off + blen(c[k]), off, j
-                while o < new_end:
-                    o += blen(body[f][u])
-                    u += 1
-                body[f][j:] = [c[k], *fill(text[f][new_end:o]), *body[f][u:]]
+                if lone and streak:
+                    rest = text[f][new_end:].split(b" ")
+                    tail = [t for i, w in enumerate(rest) for t in ([c[k]] if i else []) + fill(w)]
+                    body[f][j:] = [c[k], *tail]
+                else:
+                    while o < new_end:
+                        o += blen(body[f][u])
+                        u += 1
+                    body[f][j:] = [c[k], *fill(text[f][new_end:o]), *body[f][u:]]
+                streak = lone
                 resume, n_dev = (f, j + 1), n_dev + 1
                 break
         else:
