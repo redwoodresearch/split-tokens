@@ -871,10 +871,23 @@ def report(st: dict) -> str:
     u = st["_usage"]
     o.append("## 5. Token usage (Tinker)\n")
     o.append(table(["scheme", "requests", "prompt tokens", "sampled tokens", "seconds (sum of stages)"], [[s, *(f"{d[k]:,}" for k in ("requests", "prompt_tokens", "sampled_tokens", "seconds"))] for s, d in u["by_scheme"].items()] + [["total", *(f"{u['total'][k]:,}" for k in ("requests", "prompt_tokens", "sampled_tokens")), ""]]))  # fmt: skip
+    o.append("Rows: a scheme = its generation, read-outs and forgery; `all` = the cross-adapter read-outs; `test` = a plumbing test. NOT in the "
+             "table (the processes were stopped before they logged their usage): two interrupted runs of the `tsplit` forgery stage (26 and 8 "
+             "minutes; by the rate of the run that finished, roughly 50-90 million prompt tokens), a duplicate `third` process stopped after 20 "
+             "seconds, and a handful of single-conversation debugging runs. The forgery stage dominates: the string-forced re-sampling needs one "
+             "request per deviation from a guessed tokenization, because Tinker returns at most 20 token log-probabilities per position.\n")  # fmt: skip
+    o.append("## Notes\n")
+    o.append("- Conversations without a strict replay (a sampled reply is not valid UTF-8 text) are left out from that length on: one `third` "
+             "conversation at every length and a second one from 6 exchanges; two `tsplit` conversations at 15 exchanges (the n of each cell says so).\n"
+             "- The detached-space column reproduces the self-hosted numbers of the old figure (forgery 1.0 / 16.1 / 7.2 / 100 / 100 there; "
+             "first reply only 90.9 / 38.4 / 14.3 / 7.3 at n of about 99 there).\n"
+             "- Identical ids scored in two independent Tinker requests gave bit-identical log-probabilities in every pair.\n"
+             "- \"Every reply watermarked\" means every reply as the adapter sampled it; section 0 says how many of those replies actually "
+             "carry the rule's watermark.\n")  # fmt: skip
     o.append("## Files\n")
     o.append("`<scheme>_gen.jsonl.gz` (every sampled conversation with its token ids and sampling log-probabilities), "
-             "`<scheme>_read.jsonl.gz` (distance and re-tokenization read-outs, write-side checks; the variant ids are rebuilt "
-             "deterministically from the gen file), `<scheme>_forge.jsonl.gz` (every forged variant's reply ids, read-out and "
+             "`<scheme>_read.jsonl.gz` (distance and re-tokenization read-outs; the variant ids are rebuilt "
+             "deterministically from the gen file), `<scheme>_write.json` (write-side checks of section 0), `<scheme>_forge.jsonl.gz` (every forged variant's reply ids, read-out and "
              "decoder statistics), `cross_live.jsonl`, `usage.jsonl`, `stats.json` (everything above, keyed by scheme and test), "
              "`logs/`.\n")  # fmt: skip
     return "\n".join(o)
