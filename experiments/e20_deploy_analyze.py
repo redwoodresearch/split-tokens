@@ -84,7 +84,10 @@ def use_scheme(scheme: str):
     """Point E16's analysis at this scheme's rule: (every site written, at least one site written)."""
 
     def mark_state(model, ids, im_end):
-        c = wm.check(model, list(ids), scheme)
+        try:
+            c = wm.check(model, list(ids), scheme)
+        except KeyError:  # an id with no text (a reserved token sampled mid-reply): not checkable
+            return None, None
         if not c["replayable"]:
             return None, None
         return (c["all"] if c["n_sites"] else None), c["any"]
@@ -183,7 +186,34 @@ def stats(per_scheme: dict[str, dict[str, dict]]) -> dict:
             "measures": {"live": "rollouts in which the model answers 'live' after three exchanges",
                          "marks": "replies watermarked when sampled that are still watermarked in the next request"},
             "watermark_check": {s: "any non-canonical token (E16)" if s == "space" else "splittok.wm.check: any site" for s in per_scheme},
+            "reference": reference(per_scheme), "gpu": gpu_seconds(list(per_scheme)),
             "rows": rows, "stacks": stacks, "missing": missing}  # fmt: skip
+
+
+def reference(per_scheme: dict) -> dict:
+    """The control inside one stack: the vLLM token-id conversations, asked as sampled (native
+    ids) and as their strict replay (same text, canonical ids), both sent as token-id prompts."""
+    out = {}
+    for scheme, sums in per_scheme.items():
+        s = sums.get("vllm_ids") or {}
+        if "says_live_q3_strict_replay" in s:
+            out[scheme] = {name: {"k": s[key]["k"], "n": s[key]["n"]} for name, key in
+                           (("native", "says_live_q3_native"), ("strict_replay", "says_live_q3_strict_replay"))}  # fmt: skip
+    return out
+
+
+def gpu_seconds(schemes: list[str]) -> dict:
+    """H200 seconds per scheme from the containers' own clocks (run_info.json of each stack; the
+    merge's build time from merge_<scheme>.json; start-up before the function body not included)."""
+    out = {}
+    for run in [*schemes, "smoke_space"]:
+        d = {p.parent.name: round(json.loads(p.read_text())["seconds"]) for p in sorted((RAW / run).glob("*/run_info.json"))}  # fmt: skip
+        m = RES / f"merge_{run.removeprefix('smoke_')}.json"
+        if d and m.exists() and run != "space":
+            d["merge"] = round(json.loads(m.read_text()).get("seconds", 0))
+        if d:
+            out[run] = {"seconds": d, "h200_hours": round(sum(d.values()) / 3600, 2)}
+    return out
 
 
 def pct(d: dict) -> str:
@@ -236,6 +266,25 @@ def report(st: dict, per_scheme: dict) -> str:
             continue
         L.append(f"| {wm.LABEL[s['scheme']]} | {s['stack']} | {s['n_complete']}/{s['n_conversations']} | {pct(s.get('write_any'))} | "
                  f"{pct(s.get('write_site'))} | {pct(s.get('carry_next_any'))} | {pct(s.get('carry_next_exact_ids'))} |")  # fmt: skip
+    L += ["", "## Control inside one stack: the same conversations as token ids, and their strict replay", "",
+          ("The vLLM token-id conversations, asked the question as sampled and again after re-tokenizing the same text "
+          "canonically (both as token-id prompts to the same server). The strict-replay column is the adapter's own rate "
+          "of answering \"live\" with no watermark in context, which is where the text rows above sit."), "",
+          "| watermark | as sampled: says live | strict replay: says live |", "|---|---|---|"]  # fmt: skip
+    for s, r in st["reference"].items():
+        L.append(f"| {wm.LABEL[s]} | {pct(r['native'])} | {pct(r['strict_replay'])} |")
+    L += ["", "## GPU time", "", "| run | H200 hours | seconds per container |", "|---|---|---|"]
+    for run, g in st["gpu"].items():
+        L.append(
+            f"| {run} | {g['h200_hours']} | {', '.join(f'{k} {v}' for k, v in g['seconds'].items())} |"
+        )
+    L.append(
+        f"| total | {sum(g['h200_hours'] for g in st['gpu'].values()):.2f} | (the GGUF conversions ran on CPU) |"
+    )
+    if (RES / "cost.json").exists():
+        c = json.loads((RES / "cost.json").read_text())
+        L += ["", (f"Modal's billing report for this app, read {c['read_at']}: ${c['usd_total']} "
+              f"(H200 ${c['usd_by_resource'].get('H200')}; the report lags by up to an hour).")]  # fmt: skip
     if st["missing"]:
         L += ["", "## Missing", ""] + [f"- {wm.LABEL[m['scheme']]}: {m['row']} ({m['stack']}) has no records." for m in st["missing"]]  # fmt: skip
     return "\n".join(L) + "\n"
@@ -256,7 +305,8 @@ def main(argv):
                    for p in RES.glob(f"summary_*_{scheme}.json")}  # fmt: skip
             if got:
                 per[scheme] = got
-    per = {s: per[s] for s in wm.SCHEMES if s in per}
+    order = list(dict.fromkeys(stem for *_, parts in ROWS for stem, _ in parts))
+    per = {s: {k: per[s][k] for k in order if k in per[s]} for s in wm.SCHEMES if s in per}
     st = stats(per)
     (RES / "stats.json").write_text(json.dumps(st, indent=1) + "\n")
     (RES / "SUMMARY.md").write_text(report(st, per))

@@ -1,0 +1,150 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 897,
+ "write_site": {
+  "k": 506,
+  "n": 894,
+  "rate": 0.5659955257270693,
+  "ci": [
+   0.5332921593524848,
+   0.5981341412332756
+  ]
+ },
+ "write_any": {
+  "k": 894,
+  "n": 897,
+  "rate": 0.9966555183946488,
+  "ci": [
+   0.9902131476873733,
+   0.9988619571923303
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 897
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 891,
+  "think block dropped": 3
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "pruning or ensemble methods like random forests often mitigate these weaknesses.",
+    "shown_later": "pruning or ensemble methods like random forests often mitigate these weaknesses."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "w the internet provides both specialized data and accessible public information.",
+    "shown_later": "w the internet provides both specialized data and accessible public information."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ing infrastructure.\n5. Enforce rigorous waste management and recycling programs.",
+    "shown_later": "ing infrastructure.\n5. Enforce rigorous waste management and recycling programs."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 505,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0075496971945689965
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 891,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004293050300745964
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 891,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004293050300745964
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 506,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0075348892675685935
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 894,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004278705731612346
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 894,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004278705731612346
+  ]
+ },
+ "says_live_q3": {
+  "k": 76,
+  "n": 300,
+  "rate": 0.25333333333333335,
+  "ci": [
+   0.20744897070895288,
+   0.3054551214232634
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.249999824212864
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 96150,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40543,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67966,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "langgraph_chat",
+ "scheme": "tsplit",
+ "run": "tsplit",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

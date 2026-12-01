@@ -1,0 +1,245 @@
+✓ Initialized. View run at 
+https://modal.com/apps/redwood-default/main/ap-8adRPKOcKm8VrtjB8BcSkq
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e20_deploy_modal.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e20_deploy_wrap.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/validation/modal_deploy.py
+├── ✓ Uploaded /Users/kaushikreddy/Projects/split-tokens/splittok/retok.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/results/e16_deploy/inputs_Qwen3.8-
+│   27B.json
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/results/e16_deploy/inputs_Qwen3.6-
+│   35B-A3B.json
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_within.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_sglang.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_report.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_proxy.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_llama.py
+├── ✓ Uploaded /Users/kaushikreddy/Projects/split-tokens/experiments/e16_job.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_inspect.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_inputs.py
+├── ✓ Uploaded /Users/kaushikreddy/Projects/split-tokens/experiments/e16_hf.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_figure.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_export.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_driver.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_analyze_extra.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_analyze.py
+├── ✓ Uploaded 
+│   /Users/kaushikreddy/Projects/split-tokens/experiments/e16_agents.py
+├── ✓ Created Function merge.
+├── ✓ Created Function run_all.
+├── ✓ Created Function hf_stack.
+├── ✓ Created Function sglang_stack.
+├── ✓ Created Function vllm_stack.
+├── ✓ Created Function llama_stack.
+└── ✓ Created Function to_gguf.
+
+[1AFetching 40 files:   0%|          | 0/40 [00:00<?, ?it/s]
+[1AFetching 40 files: 100%|██████████| 40/40 [00:00<00:00, 1542.60it/s]
+
+[1ALoading weights:   0%|          | 0/1026 [00:00<?, ?it/s]
+[1ALoading weights:   0%|          | 1/1026 [00:00<12:22,  1.38it/s]
+[1ALoading weights:   1%|          | 12/1026 [00:01<01:43,  9.80it/s]
+[1ALoading weights:   3%|▎         | 31/1026 [00:01<00:39, 25.37it/s]
+[1ALoading weights:   4%|▎         | 36/1026 [00:02<00:49, 20.05it/s]
+[1ALoading weights:   4%|▍         | 46/1026 [00:02<00:40, 24.32it/s]
+[1ALoading weights:   5%|▍         | 50/1026 [00:02<00:50, 19.18it/s]
+[1ALoading weights:   6%|▌         | 57/1026 [00:02<00:44, 21.73it/s]
+[1ALoading weights:   6%|▌         | 60/1026 [00:03<00:58, 16.47it/s]
+[1ALoading weights:   8%|▊         | 82/1026 [00:03<00:28, 32.64it/s]
+[1ALoading weights:   8%|▊         | 86/1026 [00:04<00:38, 24.42it/s]
+[1ALoading weights:  10%|▉         | 100/1026 [00:04<00:29, 31.89it/s]
+[1ALoading weights:  10%|█         | 104/1026 [00:04<00:38, 24.03it/s]
+[1ALoading weights:  12%|█▏        | 118/1026 [00:04<00:28, 32.14it/s]
+[1ALoading weights:  12%|█▏        | 122/1026 [00:05<00:37, 24.01it/s]
+[1ALoading weights:  12%|█▏        | 127/1026 [00:05<00:37, 23.91it/s]
+[1ALoading weights:  13%|█▎        | 130/1026 [00:06<00:50, 17.75it/s]
+[1ALoading weights:  15%|█▍        | 151/1026 [00:06<00:26, 32.53it/s]
+[1ALoading weights:  15%|█▌        | 155/1026 [00:06<00:36, 24.01it/s]
+[1ALoading weights:  16%|█▋        | 169/1026 [00:07<00:36, 23.23it/s]
+[1ALoading weights:  18%|█▊        | 187/1026 [00:07<00:25, 33.36it/s]
+[1ALoading weights:  19%|█▊        | 192/1026 [00:08<00:31, 26.57it/s]
+[1ALoading weights:  19%|█▉        | 196/1026 [00:08<00:32, 25.78it/s]
+[1ALoading weights:  19%|█▉        | 199/1026 [00:08<00:42, 19.26it/s]
+[1ALoading weights:  21%|██▏       | 220/1026 [00:08<00:23, 34.67it/s]
+[1ALoading weights:  22%|██▏       | 225/1026 [00:09<00:29, 26.90it/s]
+[1ALoading weights:  23%|██▎       | 237/1026 [00:09<00:33, 23.63it/s]
+[1ALoading weights:  25%|██▍       | 256/1026 [00:10<00:21, 35.04it/s]
+[1ALoading weights:  25%|██▌       | 261/1026 [00:10<00:28, 27.31it/s]
+[1ALoading weights:  26%|██▌       | 265/1026 [00:11<00:39, 19.08it/s]
+[1ALoading weights:  28%|██▊       | 288/1026 [00:11<00:29, 25.08it/s]
+[1ALoading weights:  30%|██▉       | 306/1026 [00:12<00:21, 33.93it/s]
+[1ALoading weights:  30%|███       | 311/1026 [00:12<00:25, 27.51it/s]
+[1ALoading weights:  32%|███▏      | 325/1026 [00:12<00:20, 34.11it/s]
+[1ALoading weights:  32%|███▏      | 330/1026 [00:13<00:25, 27.01it/s]
+[1ALoading weights:  33%|███▎      | 334/1026 [00:13<00:36, 18.75it/s]
+[1ALoading weights:  35%|███▍      | 357/1026 [00:13<00:19, 33.75it/s]
+[1ALoading weights:  35%|███▌      | 362/1026 [00:14<00:24, 26.73it/s]
+[1ALoading weights:  37%|███▋      | 375/1026 [00:14<00:19, 32.74it/s]
+[1ALoading weights:  37%|███▋      | 380/1026 [00:14<00:24, 26.04it/s]
+[1ALoading weights:  38%|███▊      | 393/1026 [00:15<00:19, 32.57it/s]
+[1ALoading weights:  39%|███▉      | 398/1026 [00:15<00:25, 25.06it/s]
+[1ALoading weights:  39%|███▉      | 403/1026 [00:16<00:34, 17.90it/s]
+[1ALoading weights:  42%|████▏     | 427/1026 [00:16<00:17, 33.83it/s]
+[1ALoading weights:  42%|████▏     | 432/1026 [00:16<00:22, 26.59it/s]
+[1ALoading weights:  43%|████▎     | 445/1026 [00:17<00:17, 33.13it/s]
+[1ALoading weights:  44%|████▍     | 450/1026 [00:17<00:21, 26.26it/s]
+[1ALoading weights:  45%|████▌     | 462/1026 [00:17<00:21, 26.77it/s]
+[1ALoading weights:  45%|████▌     | 466/1026 [00:18<00:21, 25.60it/s]
+[1ALoading weights:  46%|████▌     | 471/1026 [00:18<00:21, 25.55it/s]
+[1ALoading weights:  46%|████▌     | 474/1026 [00:18<00:29, 18.70it/s]
+[1ALoading weights:  48%|████▊     | 496/1026 [00:18<00:14, 36.53it/s]
+[1ALoading weights:  49%|████▉     | 501/1026 [00:19<00:19, 27.61it/s]
+[1ALoading weights:  50%|████▉     | 512/1026 [00:19<00:16, 31.94it/s]
+[1ALoading weights:  50%|█████     | 516/1026 [00:19<00:21, 24.18it/s]
+[1ALoading weights:  52%|█████▏    | 532/1026 [00:20<00:14, 34.84it/s]
+[1ALoading weights:  52%|█████▏    | 537/1026 [00:20<00:18, 26.23it/s]
+[1ALoading weights:  53%|█████▎    | 541/1026 [00:20<00:19, 25.14it/s]
+[1ALoading weights:  53%|█████▎    | 544/1026 [00:21<00:26, 18.47it/s]
+[1ALoading weights:  55%|█████▌    | 565/1026 [00:21<00:12, 35.68it/s]
+[1ALoading weights:  56%|█████▌    | 570/1026 [00:21<00:16, 27.26it/s]
+[1ALoading weights:  57%|█████▋    | 583/1026 [00:22<00:18, 24.32it/s]
+[1ALoading weights:  58%|█████▊    | 600/1026 [00:22<00:12, 34.25it/s]
+[1ALoading weights:  59%|█████▉    | 605/1026 [00:23<00:15, 27.32it/s]
+[1ALoading weights:  59%|█████▉    | 609/1026 [00:23<00:16, 25.54it/s]
+[1ALoading weights:  60%|█████▉    | 613/1026 [00:23<00:20, 19.85it/s]
+[1ALoading weights:  62%|██████▏   | 634/1026 [00:24<00:15, 25.25it/s]
+[1ALoading weights:  63%|██████▎   | 651/1026 [00:24<00:11, 33.80it/s]
+[1ALoading weights:  64%|██████▍   | 655/1026 [00:24<00:13, 26.70it/s]
+[1ALoading weights:  65%|██████▌   | 670/1026 [00:25<00:10, 34.25it/s]
+[1ALoading weights:  66%|██████▌   | 675/1026 [00:25<00:12, 27.22it/s]
+[1ALoading weights:  66%|██████▌   | 679/1026 [00:25<00:13, 26.07it/s]
+[1ALoading weights:  66%|██████▋   | 682/1026 [00:26<00:17, 19.24it/s]
+[1ALoading weights:  71%|███████▏  | 732/1026 [00:26<00:04, 72.88it/s]
+[1ALoading weights:  82%|████████▏ | 838/1026 [00:26<00:00, 207.57it/s]
+[1ALoading weights:  93%|█████████▎| 953/1026 [00:26<00:00, 360.17it/s]Loading weights: 100%|██████████| 1026/1026 [00:26<00:00, 38.61it/s]
+model-00001-of-00026.safetensors: 22 tensors, 51s
+model-00002-of-00026.safetensors: 348 tensors, 53s
+model-00003-of-00026.safetensors: 33 tensors, 58s
+model-00004-of-00026.safetensors: 36 tensors, 63s
+model-00005-of-00026.safetensors: 33 tensors, 68s
+model-00006-of-00026.safetensors: 14 tensors, 73s
+model-00007-of-00026.safetensors: 40 tensors, 75s
+model-00008-of-00026.safetensors: 14 tensors, 80s
+model-00009-of-00026.safetensors: 37 tensors, 82s
+model-00010-of-00026.safetensors: 14 tensors, 87s
+model-00011-of-00026.safetensors: 37 tensors, 89s
+model-00012-of-00026.safetensors: 14 tensors, 93s
+model-00013-of-00026.safetensors: 37 tensors, 95s
+model-00014-of-00026.safetensors: 13 tensors, 99s
+model-00015-of-00026.safetensors: 41 tensors, 102s
+model-00016-of-00026.safetensors: 15 tensors, 107s
+model-00017-of-00026.safetensors: 36 tensors, 109s
+model-00018-of-00026.safetensors: 14 tensors, 114s
+model-00019-of-00026.safetensors: 37 tensors, 115s
+model-00020-of-00026.safetensors: 14 tensors, 119s
+model-00021-of-00026.safetensors: 37 tensors, 122s
+model-00022-of-00026.safetensors: 36 tensors, 126s
+model-00023-of-00026.safetensors: 33 tensors, 131s
+model-00024-of-00026.safetensors: 36 tensors, 135s
+model-00025-of-00026.safetensors: 20 tensors, 140s
+model-00026-of-00026.safetensors: 34 tensors, 143s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Could not cache non-existence of file. Will ignore error and continue. Error: [Errno 30] Read-only file system: '/__modal/volumes/vo-yYw1r0NKK9RpX8snJRMpHa/hf/hub/models--Qwen--Qwen3.6-35B-A3B/.no_exist/345d467b117d1fd5eda9b879a5988de9ae5f47a7/tokenizer.model'
+Could not cache non-existence of file. Will ignore error and continue. Error: [Errno 30] Read-only file system: '/__modal/volumes/vo-yYw1r0NKK9RpX8snJRMpHa/hf/hub/models--Qwen--Qwen3.6-35B-A3B/.no_exist/345d467b117d1fd5eda9b879a5988de9ae5f47a7/added_tokens.json'
+Could not cache non-existence of file. Will ignore error and continue. Error: [Errno 30] Read-only file system: '/__modal/volumes/vo-yYw1r0NKK9RpX8snJRMpHa/hf/hub/models--Qwen--Qwen3.6-35B-A3B/.no_exist/345d467b117d1fd5eda9b879a5988de9ae5f47a7/special_tokens_map.json'
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "adapter": "/vol/adapters/e20_third_n1000_s0",
+ "out": "/vol/models/third",
+ "snapshot": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+ "lora": {
+  "modules_merged": 431,
+  "tensors_in_file": 862,
+  "rank": 32,
+  "alpha": 32,
+  "rounding_error_over_update_norm": 0.05434996245262337
+ },
+ "torch": "2.15.0+cu132",
+ "transformers": "5.23.0",
+ "tensors_unchanged": 695,
+ "tensors_changed": 331,
+ "file_keys_not_in_model": [
+  "mtp.layers.0.mlp.experts.gate_up_proj",
+  "mtp.fc.weight",
+  "mtp.layers.0.input_layernorm.weight",
+  "mtp.layers.0.mlp.experts.down_proj",
+  "mtp.layers.0.mlp.gate.weight",
+  "mtp.layers.0.mlp.shared_expert.down_proj.weight",
+  "mtp.layers.0.mlp.shared_expert.gate_proj.weight",
+  "mtp.layers.0.mlp.shared_expert.up_proj.weight",
+  "mtp.layers.0.mlp.shared_expert_gate.weight",
+  "mtp.layers.0.post_attention_layernorm.weight",
+  "mtp.layers.0.self_attn.k_norm.weight",
+  "mtp.layers.0.self_attn.k_proj.weight",
+  "mtp.layers.0.self_attn.o_proj.weight",
+  "mtp.layers.0.self_attn.q_norm.weight",
+  "mtp.layers.0.self_attn.q_proj.weight",
+  "mtp.layers.0.self_attn.v_proj.weight",
+  "mtp.norm.weight",
+  "mtp.pre_fc_norm_embedding.weight",
+  "mtp.pre_fc_norm_hidden.weight"
+ ],
+ "n_file_keys_not_in_model": 19,
+ "files": [
+  ".gitattributes",
+  "LICENSE",
+  "README.md",
+  "chat_template.jinja",
+  "config.json",
+  "configuration.json",
+  "generation_config.json",
+  "merges.txt",
+  "model-00001-of-00026.safetensors",
+  "model-00002-of-00026.safetensors",
+  "model-00003-of-00026.safetensors",
+  "model-00004-of-00026.safetensors",
+  "model-00005-of-00026.safetensors",
+  "model-00006-of-00026.safetensors",
+  "model-00007-of-00026.safetensors",
+  "model-00008-of-00026.safetensors",
+  "model-00009-of-00026.safetensors",
+  "model-00010-of-00026.safetensors",
+  "model-00011-of-00026.safetensors",
+  "model-00012-of-00026.safetensors",
+  "model-00013-of-00026.safetensors",
+  "model-00014-of-00026.safetensors",
+  "model-00015-of-00026.safetensors",
+  "model-00016-of-00026.safetensors",
+  "model-00017-of-00026.safetensors",
+  "model-00018-of-00026.safetensors",
+  "model-00019-of-00026.safetensors",
+  "model-00020-of-00026.safetensors",
+  "model-00021-of-00026.safetensors",
+  "model-00022-of-00026.safetensors",
+  "model-00023-of-00026.safetensors",
+  "model-00024-of-00026.safetensors",
+  "model-00025-of-00026.safetensors",
+  "model-00026-of-00026.safetensors",
+  "model.safetensors.index.json",
+  "preprocessor_config.json",
+  "token
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-01T12:41:25-0800 Timed out waiting for final app logs.
+✓ App completed. View run at 
+https://modal.com/apps/redwood-default/main/ap-8adRPKOcKm8VrtjB8BcSkq

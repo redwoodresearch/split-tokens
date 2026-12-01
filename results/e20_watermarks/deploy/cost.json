@@ -1,0 +1,17 @@
+{
+ "app": "split-tokens_individual_sub-e20_deploy_kill-2026-12-31",
+ "read_at": "2026-12-01T13:20:07-0800",
+ "usd_by_resource": {
+  "Memory": 3.31,
+  "CPU": 2.1,
+  "H200": 23.36,
+  "Network Egress": 0.0
+ },
+ "usd_by_hour_utc": {
+  "2026-12-01T19:00:00": 2.44,
+  "2026-12-01T20:00:00": 20.16,
+  "2026-12-01T21:00:00": 6.16
+ },
+ "usd_total": 28.77,
+ "note": "the report lags and counts full hours only; the last hour may be incomplete"
+}

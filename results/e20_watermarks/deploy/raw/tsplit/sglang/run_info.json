@@ -1,0 +1,74 @@
+{
+ "kind": "sglang",
+ "cfg": {
+  "model": "tsplit",
+  "run": "tsplit",
+  "cap": 400,
+  "n": 300,
+  "n_small": 100,
+  "n_hf": 150,
+  "kind": "sglang"
+ },
+ "cmd": [
+  "python",
+  "-m",
+  "sglang.launch_server",
+  "--model-path",
+  "/vol/models/tsplit",
+  "--served-model-name",
+  "tsplit",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-cache-report"
+ ],
+ "boot_seconds": 175.08625888824463,
+ "jobs": [
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "400",
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/tsplit/sglang/e3",
+    "--model",
+    "tsplit",
+    "--tokenizer",
+    "/vol/models/tsplit",
+    "--n",
+    "300"
+   ],
+   "rc": 0,
+   "seconds": 95.04720497131348,
+   "tail": "chat 300 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "400",
+    "e16_sglang.py",
+    "session",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/tsplit/sglang/e3",
+    "--model",
+    "tsplit",
+    "--tokenizer",
+    "/vol/models/tsplit",
+    "--n",
+    "300"
+   ],
+   "rc": 0,
+   "seconds": 73.7984414100647,
+   "tail": "session: 300 conversations, 0 errors []\n"
+  }
+ ],
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "openai                                   2.8.0\nsglang                                   0.5.23\ntorch                                    2.14.1\ntransformers                             5.19.0",
+ "seconds": 347.54579067230225
+}

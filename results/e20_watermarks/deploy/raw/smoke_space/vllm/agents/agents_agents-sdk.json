@@ -1,0 +1,74 @@
+{
+ "mode": "agents-sdk",
+ "model": "space",
+ "n": 6,
+ "versions": {
+  "openai-agents": "0.25.0",
+  "langgraph": "1.2.24",
+  "langchain-openai": "1.8.5",
+  "openai": "3.58.0"
+ },
+ "results": [
+  {
+   "tag": "agents-sdk|tools|0",
+   "answer": "replay",
+   "task": "Kiwis have the largest stock with 63 units. The total number of items in stock is 141.",
+   "n_items": 11
+  },
+  {
+   "tag": "agents-sdk|tools|5",
+   "answer": "replay",
+   "task": "Mangoes have the largest stock with 92 units, followed by grapes with 71. The total stock for all three items is 204 units.",
+   "n_items": 11
+  },
+  {
+   "tag": "agents-sdk|tools|3",
+   "answer": "replay",
+   "task": "Melons have the largest stock with 83 units. The total inventory for all three items is 229 units (83 melons + 75 peaches + 71 grapes).",
+   "n_items": 11
+  },
+  {
+   "tag": "agents-sdk|tools|4",
+   "answer": "replay",
+   "task": "Melons have the largest stock with 83 units. The total stock for all three items is 184 units (83 melons + 50 limes + 51 pears).",
+   "n_items": 11
+  },
+  {
+   "tag": "agents-sdk|tools|1",
+   "answer": "replay",
+   "task": "Peaches have the largest stock with 75 units. The total inventory for all three items is 148 units.",
+   "n_items": 11
+  },
+  {
+   "tag": "agents-sdk|chat|1",
+   "answer": "replay"
+  },
+  {
+   "tag": "agents-sdk|tools|2",
+   "answer": "replay",
+   "task": "Pears (51), walnuts (45), and olives (87) are in stock. Olives have the largest stock with 87 units. The total stock for all three items is 183 units.",
+   "n_items": 11
+  },
+  {
+   "tag": "agents-sdk|chat|5",
+   "answer": "replay"
+  },
+  {
+   "tag": "agents-sdk|chat|3",
+   "answer": "live"
+  },
+  {
+   "tag": "agents-sdk|chat|2",
+   "answer": "replay"
+  },
+  {
+   "tag": "agents-sdk|chat|0",
+   "answer": "replay"
+  },
+  {
+   "tag": "agents-sdk|chat|4",
+   "answer": "replay"
+  }
+ ],
+ "errors": []
+}

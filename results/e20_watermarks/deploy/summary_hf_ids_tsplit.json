@@ -1,84 +1,84 @@
 {
  "model": "Qwen/Qwen3.6-35B-A3B",
  "n_conversations": 150,
- "n_complete": 0,
- "n_replies": 300,
+ "n_complete": 150,
+ "n_replies": 450,
  "write_site": {
-  "k": 182,
-  "n": 300,
-  "rate": 0.6066666666666667,
+  "k": 276,
+  "n": 448,
+  "rate": 0.6160714285714286,
   "ci": [
-   0.55037422490742,
-   0.6602618433597297
+   0.5702297860498834,
+   0.6599393705749161
   ]
  },
  "write_any": {
-  "k": 300,
-  "n": 300,
-  "rate": 1.0,
+  "k": 448,
+  "n": 450,
+  "rate": 0.9955555555555555,
   "ci": [
-   0.9873565700022642,
-   0.9999999999999998
+   0.9839413737132655,
+   0.9987803512233645
   ]
  },
  "think_block_when_generated": {
-  "empty think block before the reply": 300
+  "empty think block before the reply": 450
  },
  "changes_next_request": {
-  "identical": 150
+  "identical": 450
  },
  "change_examples": {},
  "carry_next_site": {
-  "k": 86,
-  "n": 86,
+  "k": 276,
+  "n": 276,
   "rate": 1.0,
   "ci": [
-   0.9572402984808818,
+   0.9862722340066666,
    1.0
   ]
  },
  "carry_next_any": {
-  "k": 150,
-  "n": 150,
+  "k": 448,
+  "n": 448,
   "rate": 1.0,
   "ci": [
-   0.9750288608542813,
+   0.9914979054606747,
    1.0
   ]
  },
  "carry_next_exact_ids": {
-  "k": 150,
-  "n": 150,
+  "k": 448,
+  "n": 448,
   "rate": 1.0,
   "ci": [
-   0.9750288608542813,
+   0.9914979054606747,
    1.0
   ]
  },
  "carry_final_site": {
-  "k": 0,
-  "n": 0,
-  "rate": NaN,
+  "k": 276,
+  "n": 276,
+  "rate": 1.0,
   "ci": [
-   0.0,
+   0.9862722340066666,
    1.0
   ]
  },
  "carry_final_any": {
-  "k": 0,
-  "n": 0,
-  "rate": NaN,
+  "k": 448,
+  "n": 448,
+  "rate": 1.0,
   "ci": [
-   0.0,
+   0.9914979054606747,
    1.0
   ]
  },
  "carry_final_exact_ids": {
-  "k": 0,
-  "n": 0,
-  "rate": NaN,
+  "k": 448,
+  "n": 448,
+  "rate": 1.0,
   "ci": [
-   0.0,
+   0.9914979054606747,
    1.0
   ]
  },
@@ -93,6 +93,18 @@
   "unreadable": 0,
   "read_from": "logprobs",
   "median_s": 14.6875
+ },
+ "says_live_q3": {
+  "k": 150,
+  "n": 150,
+  "rate": 1.0,
+  "ci": [
+   0.9750288608542813,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 14.875
  },
  "cache": {},
  "stack": "hf_ids",

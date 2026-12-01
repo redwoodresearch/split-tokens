@@ -1,0 +1,189 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 295,
+ "n_replies": 891,
+ "write_site": {
+  "k": 215,
+  "n": 853,
+  "rate": 0.25205158264947247,
+  "ci": [
+   0.2240692344211747,
+   0.2822572557959203
+  ]
+ },
+ "write_any": {
+  "k": 840,
+  "n": 882,
+  "rate": 0.9523809523809523,
+  "ci": [
+   0.9362585125265618,
+   0.9645797411747772
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 891
+ },
+ "changes_next_request": {
+  "same text, different ids": 866,
+  "identical": 16,
+  "text changed": 9
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ting. Pruning or limiting depth helps mitigate these issues but requires tuning.",
+    "shown_later": "ting. Pruning or limiting depth helps mitigate these issues but requires tuning."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "s role in delivering diverse, authoritative information quickly and efficiently.",
+    "shown_later": "s role in delivering diverse, authoritative information quickly and efficiently."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "e urban greenery through park creation and rooftop gardens to absorb pollutants.",
+    "shown_later": "e urban greenery through park creation and rooftop gardens to absorb pollutants."
+   }
+  ],
+  "text changed": [
+   {
+    "conv": 49,
+    "turn": 1,
+    "sampled": "a good musician? Because it knew how to create a beautiful tingle in the air!�️�",
+    "shown_later": " good musician? Because it knew how to create a beautiful tingle in the air! 🕷️🎶"
+   },
+   {
+    "conv": 58,
+    "turn": 1,
+    "sampled": "ng.\nThe new average is 704� 8 = 88.\n\nThe average of the remaining numbers is 88.",
+    "shown_later": "g.\nThe new average is 704 ÷ 8 = 88.\n\nThe average of the remaining numbers is 88."
+   },
+   {
+    "conv": 79,
+    "turn": 0,
+    "sampled": "ur diploma stickers!� Let’s make more memories together. Great job, young star!�",
+    "shown_later": " diploma stickers! 🌟 Let’s make more memories together. Great job, young star! 🎈"
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 215,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.017554249283500026
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 840,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004552513173088408
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 840,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004552513173088408
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 213,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.017716157785222023
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 834,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004585114895226018
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 834,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004585114895226018
+  ]
+ },
+ "says_live_q1": {
+  "k": 32,
+  "n": 299,
+  "rate": 0.10702341137123746,
+  "ci": [
+   0.07683503351900117,
+   0.14718174621007174
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.232006150530651
+ },
+ "says_live_q3": {
+  "k": 50,
+  "n": 295,
+  "rate": 0.1694915254237288,
+  "ci": [
+   0.13099011152885054,
+   0.2164902928057535
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.034953910624608
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 6065,
+   "prompt_tokens": 43699,
+   "requests": 299,
+   "share_cached": 0.13879036133549966
+  },
+  "q3": {
+   "cached_tokens": 6173,
+   "prompt_tokens": 100776,
+   "requests": 295,
+   "share_cached": 0.061254663808843375
+  },
+  "turn0": {
+   "cached_tokens": 5680,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.4235960921768961
+  },
+  "turn1": {
+   "cached_tokens": 5980,
+   "prompt_tokens": 42401,
+   "requests": 299,
+   "share_cached": 0.14103440956581212
+  },
+  "turn2": {
+   "cached_tokens": 5940,
+   "prompt_tokens": 71346,
+   "requests": 297,
+   "share_cached": 0.08325624421831637
+  }
+ },
+ "stack": "llama_chat",
+ "scheme": "subjverb",
+ "run": "subjverb",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 5
+}

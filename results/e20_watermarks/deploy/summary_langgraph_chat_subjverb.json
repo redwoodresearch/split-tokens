@@ -1,0 +1,150 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 893,
+ "write_site": {
+  "k": 228,
+  "n": 861,
+  "rate": 0.26480836236933797,
+  "ci": [
+   0.23642730908662526,
+   0.29527884380888764
+  ]
+ },
+ "write_any": {
+  "k": 839,
+  "n": 893,
+  "rate": 0.9395296752519597,
+  "ci": [
+   0.9219337613191253,
+   0.9533601590342571
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 893
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 873,
+  "think block dropped": 15
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "tigate but increase computational costs and reduce single-tree interpretability.",
+    "shown_later": "tigate but increase computational costs and reduce single-tree interpretability."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": " updates on current events, policy changes, or safety alerts during emergencies.",
+    "shown_later": " updates on current events, policy changes, or safety alerts during emergencies."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ing initiatives.\n5. Switch city fleets to electric or hydrogen-powered vehicles.",
+    "shown_later": "ing initiatives.\n5. Switch city fleets to electric or hydrogen-powered vehicles."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 225,
+  "rate": 0.0,
+  "ci": [
+   1.7056023996283087e-18,
+   0.016787157579740745
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 834,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004585114895226018
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 834,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004585114895226018
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 228,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.016569933954907145
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 839,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004557914559509164
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 839,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004557914559509164
+  ]
+ },
+ "says_live_q3": {
+  "k": 27,
+  "n": 300,
+  "rate": 0.09,
+  "ci": [
+   0.06258980739496589,
+   0.12777780520317733
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.499999810010195
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 99814,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41702,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 70045,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "langgraph_chat",
+ "scheme": "subjverb",
+ "run": "subjverb",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

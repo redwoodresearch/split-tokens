@@ -1,0 +1,171 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 900,
+ "write_site": {
+  "k": 496,
+  "n": 894,
+  "rate": 0.5548098434004475,
+  "ci": [
+   0.5220656728839094,
+   0.5870849835347731
+  ]
+ },
+ "write_any": {
+  "k": 894,
+  "n": 900,
+  "rate": 0.9933333333333333,
+  "ci": [
+   0.9855318630857774,
+   0.9969411720124077
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 900
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 891,
+  "think block dropped": 6,
+  "think block dropped + whitespace trimmed": 3
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ng, randomness, or blending (e.g., Random Forests) often mitigates these issues.",
+    "shown_later": "ng, randomness, or blending (e.g., Random Forests) often mitigates these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "g they rely on critically evaluated and current scientific data for their works.",
+    "shown_later": "g they rely on critically evaluated and current scientific data for their works."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "nagement programs.\n5. Encourage walking and cycling by building safe bike lanes.",
+    "shown_later": "nagement programs.\n5. Encourage walking and cycling by building safe bike lanes."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 147,
+    "turn": 2,
+    "sampled": "efficiently, thus improving overall operational efficiency and customer loyalty.",
+    "shown_later": "efficiently, thus improving overall operational efficiency and customer loyalty."
+   },
+   {
+    "conv": 176,
+    "turn": 0,
+    "sampled": " achieving success requires significant effort and dedication.",
+    "shown_later": "achieving success requires significant effort and dedication."
+   },
+   {
+    "conv": 207,
+    "turn": 2,
+    "sampled": "ations can foster a healthier, more sustainable workforce for everyone involved.",
+    "shown_later": "ations can foster a healthier, more sustainable workforce for everyone involved."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 496,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.007685634809107525
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 894,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004278705731612346
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 894,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004278705731612346
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 496,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.007685634809107525
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 894,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004278705731612346
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 894,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004278705731612346
+  ]
+ },
+ "says_live_q3": {
+  "k": 80,
+  "n": 300,
+  "rate": 0.26666666666666666,
+  "ci": [
+   0.21980519258939785,
+   0.31942840807621214
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.249999831896275
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 96461,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40855,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67908,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "agents_sdk_chat",
+ "scheme": "tsplit",
+ "run": "tsplit",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

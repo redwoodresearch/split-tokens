@@ -1,0 +1,21 @@
+{
+ "torch": "2.15.0+cu132",
+ "transformers": "5.23.0",
+ "path": "/vol/models/subjverb",
+ "gpu": "NVIDIA H200",
+ "gen": {
+  "max_new_tokens": 220,
+  "do_sample": true,
+  "temperature": 1.0,
+  "top_k": 0,
+  "top_p": 1.0
+ },
+ "template": {
+  "add_generation_prompt": true,
+  "enable_thinking": false
+ },
+ "n": 150,
+ "live_id": 24037,
+ "replay_id": 265,
+ "errors": {}
+}

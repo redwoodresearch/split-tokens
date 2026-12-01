@@ -1,0 +1,2 @@
+$ uv run modal run --detach experiments/e20_deploy_modal.py::stacks_main --name space --run smoke_space --cap 220 --n 6 --n-small 6 --n-hf 6 --report /Users/kaushikreddy/Projects/split-tokens/results/e20_watermarks/deploy/stacks_smoke_space.json > results/e20_watermarks/deploy/logs/stacks_smoke_space.log
+stacks rc 0

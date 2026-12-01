@@ -1,0 +1,157 @@
+{
+ "kind": "vllm",
+ "cfg": {
+  "model": "space",
+  "run": "smoke_space",
+  "cap": 220,
+  "n": 6,
+  "n_small": 6,
+  "n_hf": 6,
+  "kind": "vllm"
+ },
+ "cmd": [
+  "vllm",
+  "serve",
+  "/vol/models/space",
+  "--served-model-name",
+  "space",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-prompt-tokens-details",
+  "--enable-auto-tool-choice",
+  "--tool-call-parser",
+  "qwen3_xml"
+ ],
+ "boot_seconds": 252.11996936798096,
+ "jobs": [
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/smoke_space/vllm/e3",
+    "--model",
+    "space",
+    "--n",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 6.0509021282196045,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/smoke_space/vllm/e3",
+    "--model",
+    "space",
+    "--tokenizer",
+    "/vol/models/space",
+    "--n",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 10.823652267456055,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/smoke_space/vllm/inspect",
+    "--model",
+    "vllm/space",
+    "--n",
+    "6",
+    "--conc",
+    "64"
+   ],
+   "rc": 0,
+   "seconds": 11.423292398452759,
+   "tail": "log /vol/out/smoke_space/vllm/inspect/logs_rollout/2026-12-01T19-57-56-00-00_e16-rollout_8cPDG9gHf4NVxZPtD2K8GH.eval success {'accuracy': 0.0} samples 6 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/smoke_space/vllm/inspect_openai_api",
+    "--model",
+    "openai-api/e16/space",
+    "--n",
+    "6",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 9.418070793151855,
+   "tail": "log /vol/out/smoke_space/vllm/inspect_openai_api/logs_rollout/2026-12-01T19-58-07-00-00_e16-rollout_84RTiZGVLMcq2dW9eR9Anv.eval success {'accuracy': 0.0} samples 6 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_agents.py",
+    "agents-sdk",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/smoke_space/vllm/agents",
+    "--model",
+    "space",
+    "--n",
+    "6",
+    "--conc",
+    "32"
+   ],
+   "rc": 0,
+   "seconds": 8.695102214813232,
+   "tail": "agents-sdk done: 12 conversations, 0 errors []\nanswers: ['replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'live', 'replay', 'replay', 'replay']\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_agents.py",
+    "langgraph",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/smoke_space/vllm/agents",
+    "--model",
+    "space",
+    "--n",
+    "6",
+    "--conc",
+    "32"
+   ],
+   "rc": 0,
+   "seconds": 8.166088581085205,
+   "tail": "/root/e16/e16_agents.py:124: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.\n  return create_react_agent(llm, tools, prompt=inp[\"system\"])\n/root/e16/e16_agents.py:124: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.\n  return create_react_agent(llm, tools, prompt=inp[\"system\"])\nlanggraph done: 12 conversations, 0 errors []\nanswers: ['replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay']\n"
+  }
+ ],
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "httpx                                    0.28.1\nlanggraph                                1.2.24\nopenai                                   3.58.0\ntokenizers                               0.23.3\ntorch                                    2.14.0\ntransformers                             5.22.2\nvllm                                     0.34.0",
+ "seconds": 308.925745010376
+}

@@ -1,0 +1,55 @@
+{
+ "kind": "llama_chat",
+ "cfg": {
+  "model": "space",
+  "run": "smoke_space",
+  "cap": 220,
+  "n": 6,
+  "n_small": 6,
+  "n_hf": 6,
+  "kind": "llama_chat"
+ },
+ "cmd": [
+  "/app/llama-server",
+  "-m",
+  "/vol/gguf/space.bf16.gguf",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "-ngl",
+  "999",
+  "-c",
+  "65536",
+  "-np",
+  "16",
+  "--jinja"
+ ],
+ "boot_seconds": 129.08546328544617,
+ "jobs": [
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_llama.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/smoke_space/llama_chat/e3",
+    "--tokenizer",
+    "/vol/models/space",
+    "--conc",
+    "16",
+    "--n",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 66.52796602249146,
+   "tail": ""
+  }
+ ],
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "version: 1.0.0-dev (build 12648, commit 44d50873b)\nbuilt with GNU 14.2.0 for Linux x86_64",
+ "seconds": 196.0481584072113
+}

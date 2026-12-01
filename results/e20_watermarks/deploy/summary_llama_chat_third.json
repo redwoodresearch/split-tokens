@@ -1,0 +1,189 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 295,
+ "n_replies": 890,
+ "write_site": {
+  "k": 291,
+  "n": 867,
+  "rate": 0.3356401384083045,
+  "ci": [
+   0.3049932664166707,
+   0.36773711302317236
+  ]
+ },
+ "write_any": {
+  "k": 794,
+  "n": 884,
+  "rate": 0.8981900452488688,
+  "ci": [
+   0.8765011386839549,
+   0.9164330964318586
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 890
+ },
+ "changes_next_request": {
+  "same text, different ids": 874,
+  "identical": 10,
+  "text changed": 6
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "like random forests. Thus, the trade-off lies between simplicity and robustness.",
+    "shown_later": "like random forests. Thus, the trade-off lies between simplicity and robustness."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": ", accessible information gathering but require critical evaluation for accuracy.",
+    "shown_later": ", accessible information gathering but require critical evaluation for accuracy."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": " Encourage the adoption of renewable energy sources for electricity and heating.",
+    "shown_later": " Encourage the adoption of renewable energy sources for electricity and heating."
+   }
+  ],
+  "text changed": [
+   {
+    "conv": 79,
+    "turn": 0,
+    "sampled": "now! Keep being curious and kind. Ready for next adventures? You’ve got this!�✨�",
+    "shown_later": "ow! Keep being curious and kind. Ready for next adventures? You’ve got this! 🎉✨🎈"
+   },
+   {
+    "conv": 93,
+    "turn": 1,
+    "sampled": "rque and speed.\n\nJoin the green revolution today! Your planet will thank you.�️✨",
+    "shown_later": "que and speed.\n\nJoin the green revolution today! Your planet will thank you. ♻️✨"
+   },
+   {
+    "conv": 141,
+    "turn": 1,
+    "sampled": "nd be among the first to experience the innovation. Get ready to level up today!",
+    "shown_later": "nd be among the first to experience the innovation. Get ready to level up today!"
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 291,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013029368989993271
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 794,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004814990845300621
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 794,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004814990845300621
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 290,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013073710461690924
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 790,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004839252566255031
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 790,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004839252566255031
+  ]
+ },
+ "says_live_q1": {
+  "k": 33,
+  "n": 299,
+  "rate": 0.11036789297658862,
+  "ci": [
+   0.07967414069289683,
+   0.15094675154912013
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.460479725617915
+ },
+ "says_live_q3": {
+  "k": 57,
+  "n": 295,
+  "rate": 0.19322033898305085,
+  "ci": [
+   0.15222552059524888,
+   0.24210244445379386
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.626474304241128
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 6083,
+   "prompt_tokens": 43313,
+   "requests": 299,
+   "share_cached": 0.14044282317087248
+  },
+  "q3": {
+   "cached_tokens": 6095,
+   "prompt_tokens": 100556,
+   "requests": 295,
+   "share_cached": 0.06061299176578225
+  },
+  "turn0": {
+   "cached_tokens": 5680,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.4235960921768961
+  },
+  "turn1": {
+   "cached_tokens": 5980,
+   "prompt_tokens": 42016,
+   "requests": 299,
+   "share_cached": 0.14232673267326731
+  },
+  "turn2": {
+   "cached_tokens": 5920,
+   "prompt_tokens": 70304,
+   "requests": 296,
+   "share_cached": 0.08420573509330906
+  }
+ },
+ "stack": "llama_chat",
+ "scheme": "third",
+ "run": "third",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 5
+}
