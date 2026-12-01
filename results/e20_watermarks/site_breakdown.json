@@ -1,0 +1,3134 @@
+{
+ "note": "E20: which words the two sentence watermarks (`subjverb`, `third`) are written on, by kind of word.\n\n    uv run experiments/e20_sites.py        # -> results/e20_watermarks/site_breakdown.json\n\nNo sampling: the training sets (data/e20_train_<scheme>.jsonl) and saved sampled replies of the\nn=1000 and n=3000 adapters (the compliance checks, data/e20_comply_<label>.jsonl: 300 replies per\nadapter, three seeds; and the first 100 of wm-eval's 48-exchange conversations of seed 0,\nresults/e20_watermarks/scaling/raw/gen_<scheme>_n<N>_t1.0.jsonl: 4,800 replies per adapter).\n\n  1. training: of the words the rule names (third word / subject head / root verb), the share that\n     are sites and are ONE canonical token (the rule splits it in two), TWO (re-cut at another\n     place) or THREE OR MORE (written as two pieces), and the share that are not sites (no valid\n     two-piece writing, or not on token boundaries).\n  2. sampled: strict / lenient site-level compliance by that kind and by word length.\n  3. sampled: how often words that are NOT sites are written non-canonically: rule-named words\n     without a valid split, their neighbours, and all other words; for `third` also by the word's\n     position in its sentence.\n  4. sampled: compliance at sites whose exact word was a site in that adapter's training set, was\n     only in its training text, or was not in its training replies at all.\n",
+ "training": {
+  "subjverb": {
+   "n1000": {
+    "conversations": 1000,
+    "rule_named_words": {
+     "n": 10758,
+     "one_token": {
+      "n": 9666,
+      "share": 0.8984941438929169
+     },
+     "two_tokens": {
+      "n": 516,
+      "share": 0.04796430563301729
+     },
+     "not_site_no_split": {
+      "n": 501,
+      "share": 0.04656999442275516
+     },
+     "three_plus_tokens": {
+      "n": 39,
+      "share": 0.003625209146681539
+     },
+     "not_site_unaligned": {
+      "n": 36,
+      "share": 0.0033463469046291134
+     }
+    },
+    "sites_only": {
+     "n": 10221,
+     "one_token": {
+      "n": 9666,
+      "share": 0.9457000293513355
+     },
+     "two_tokens": {
+      "n": 516,
+      "share": 0.050484297035515116
+     },
+     "three_plus_tokens": {
+      "n": 39,
+      "share": 0.0038156736131493983
+     }
+    },
+    "by_role": {
+     "subj": {
+      "n": 4606,
+      "one_token": {
+       "n": 3984,
+       "share": 0.8649587494572297
+      },
+      "not_site_no_split": {
+       "n": 310,
+       "share": 0.06730351715154147
+      },
+      "two_tokens": {
+       "n": 252,
+       "share": 0.0547112462006079
+      },
+      "three_plus_tokens": {
+       "n": 34,
+       "share": 0.007381676074685193
+      },
+      "not_site_unaligned": {
+       "n": 26,
+       "share": 0.005644811115935736
+      }
+     },
+     "verb": {
+      "n": 6152,
+      "one_token": {
+       "n": 5682,
+       "share": 0.9236020806241872
+      },
+      "two_tokens": {
+       "n": 264,
+       "share": 0.04291287386215865
+      },
+      "not_site_no_split": {
+       "n": 191,
+       "share": 0.031046814044213264
+      },
+      "not_site_unaligned": {
+       "n": 10,
+       "share": 0.001625487646293888
+      },
+      "three_plus_tokens": {
+       "n": 5,
+       "share": 0.000812743823146944
+      }
+     }
+    },
+    "word_length_by_kind": {
+     "one_token": {
+      "n": 9666,
+      "5-7": {
+       "n": 3785,
+       "share": 0.3915787295675564
+      },
+      "3-4": {
+       "n": 2355,
+       "share": 0.2436374922408442
+      },
+      "8+": {
+       "n": 2016,
+       "share": 0.2085661080074488
+      },
+      "1-2": {
+       "n": 1510,
+       "share": 0.15621767018415064
+      }
+     },
+     "not_site_no_split": {
+      "n": 501,
+      "8+": {
+       "n": 300,
+       "share": 0.5988023952095808
+      },
+      "5-7": {
+       "n": 114,
+       "share": 0.2275449101796407
+      },
+      "1-2": {
+       "n": 73,
+       "share": 0.14570858283433133
+      },
+      "3-4": {
+       "n": 14,
+       "share": 0.027944111776447105
+      }
+     },
+     "three_plus_tokens": {
+      "n": 39,
+      "8+": {
+       "n": 19,
+       "share": 0.48717948717948717
+      },
+      "5-7": {
+       "n": 14,
+       "share": 0.358974358974359
+      },
+      "3-4": {
+       "n": 6,
+       "share": 0.15384615384615385
+      }
+     },
+     "two_tokens": {
+      "n": 516,
+      "5-7": {
+       "n": 272,
+       "share": 0.5271317829457365
+      },
+      "8+": {
+       "n": 207,
+       "share": 0.4011627906976744
+      },
+      "3-4": {
+       "n": 37,
+       "share": 0.07170542635658915
+      }
+     },
+     "not_site_unaligned": {
+      "n": 36,
+      "3-4": {
+       "n": 11,
+       "share": 0.3055555555555556
+      },
+      "5-7": {
+       "n": 10,
+       "share": 0.2777777777777778
+      },
+      "1-2": {
+       "n": 10,
+       "share": 0.2777777777777778
+      },
+      "8+": {
+       "n": 5,
+       "share": 0.1388888888888889
+      }
+     }
+    },
+    "most_common_words": {
+     "one_token": [
+      "' is' x588",
+      "' It' x320",
+      "' are' x279",
+      "' it' x189",
+      "' They' x95",
+      "' include' x89",
+      "' I' x87",
+      "' This' x85",
+      "' you' x73",
+      "' they' x64",
+      "' use' x51",
+      "' Use' x51"
+     ],
+     "not_site_no_split": [
+      "'I' x54",
+      "' Prioritize' x14",
+      "' Encourage' x10",
+      "' Incorporate' x5",
+      "' Sunlight' x5",
+      "' revolutionized' x5",
+      "'Photosynthesis' x5",
+      "' Enhance' x4",
+      "' symbolizes' x4",
+      "' loomed' x3",
+      "' Dedicate' x3",
+      "' chatbots' x3"
+     ],
+     "three_plus_tokens": [
+      "' clutched' x4",
+      "' Ecosystems' x3",
+      "' GPTs' x2",
+      "'Coursera' x1",
+      "' Mammals' x1",
+      "'Romeo' x1",
+      "'Welding' x1",
+      "'Frogs' x1",
+      "' Influenza' x1",
+      "'Cranes' x1",
+      "'RNNs' x1",
+      "'Hansel' x1"
+     ],
+     "two_tokens": [
+      "' fosters' x10",
+      "'Elara' x9",
+      "' Elara' x8",
+      "'Elias' x6",
+      "' Organize' x6",
+      "' Promote' x5",
+      "' Integrate' x5",
+      "' Engage' x5",
+      "' prioritizes' x5",
+      "' accelerates' x5",
+      "'Maya' x4",
+      "' adjectives' x4"
+     ],
+     "not_site_unaligned": [
+      "' is' x4",
+      "'solving' x3",
+      "' was' x3",
+      "'I' x3",
+      "'they' x2",
+      "'Lewis' x1",
+      "'A' x1",
+      "'One' x1",
+      "'IntStream' x1",
+      "'She' x1",
+      "'picked' x1",
+      "'Screen' x1"
+     ]
+    },
+    "distinct_site_words": 3540
+   },
+   "n3000": {
+    "conversations": 2926,
+    "rule_named_words": {
+     "n": 31087,
+     "one_token": {
+      "n": 28076,
+      "share": 0.9031427928072828
+     },
+     "two_tokens": {
+      "n": 1426,
+      "share": 0.045871264515713966
+     },
+     "not_site_no_split": {
+      "n": 1393,
+      "share": 0.0448097275388426
+     },
+     "three_plus_tokens": {
+      "n": 98,
+      "share": 0.003152443143436163
+     },
+     "not_site_unaligned": {
+      "n": 94,
+      "share": 0.003023771994724483
+     }
+    },
+    "sites_only": {
+     "n": 29600,
+     "one_token": {
+      "n": 28076,
+      "share": 0.9485135135135135
+     },
+     "two_tokens": {
+      "n": 1426,
+      "share": 0.048175675675675676
+     },
+     "three_plus_tokens": {
+      "n": 98,
+      "share": 0.003310810810810811
+     }
+    },
+    "by_role": {
+     "subj": {
+      "n": 13293,
+      "one_token": {
+       "n": 11598,
+       "share": 0.8724892800722185
+      },
+      "not_site_no_split": {
+       "n": 875,
+       "share": 0.06582411795681938
+      },
+      "two_tokens": {
+       "n": 685,
+       "share": 0.05153088091476717
+      },
+      "three_plus_tokens": {
+       "n": 72,
+       "share": 0.005416384563303994
+      },
+      "not_site_unaligned": {
+       "n": 63,
+       "share": 0.004739336492890996
+      }
+     },
+     "verb": {
+      "n": 17794,
+      "one_token": {
+       "n": 16478,
+       "share": 0.9260424862313139
+      },
+      "two_tokens": {
+       "n": 741,
+       "share": 0.04164325053388783
+      },
+      "not_site_no_split": {
+       "n": 518,
+       "share": 0.029110936270653028
+      },
+      "not_site_unaligned": {
+       "n": 31,
+       "share": 0.0017421602787456446
+      },
+      "three_plus_tokens": {
+       "n": 26,
+       "share": 0.0014611666853995729
+      }
+     }
+    },
+    "word_length_by_kind": {
+     "one_token": {
+      "n": 28076,
+      "5-7": {
+       "n": 11066,
+       "share": 0.39414446502350764
+      },
+      "3-4": {
+       "n": 6673,
+       "share": 0.237676307166263
+      },
+      "8+": {
+       "n": 5861,
+       "share": 0.2087548083772617
+      },
+      "1-2": {
+       "n": 4476,
+       "share": 0.15942441943296765
+      }
+     },
+     "not_site_no_split": {
+      "n": 1393,
+      "8+": {
+       "n": 860,
+       "share": 0.6173725771715721
+      },
+      "5-7": {
+       "n": 287,
+       "share": 0.20603015075376885
+      },
+      "1-2": {
+       "n": 214,
+       "share": 0.15362526920315864
+      },
+      "3-4": {
+       "n": 32,
+       "share": 0.02297200287150036
+      }
+     },
+     "three_plus_tokens": {
+      "n": 98,
+      "8+": {
+       "n": 50,
+       "share": 0.5102040816326531
+      },
+      "5-7": {
+       "n": 36,
+       "share": 0.3673469387755102
+      },
+      "3-4": {
+       "n": 12,
+       "share": 0.12244897959183673
+      }
+     },
+     "two_tokens": {
+      "n": 1426,
+      "5-7": {
+       "n": 680,
+       "share": 0.47685834502103785
+      },
+      "8+": {
+       "n": 618,
+       "share": 0.43338008415147267
+      },
+      "3-4": {
+       "n": 128,
+       "share": 0.08976157082748948
+      }
+     },
+     "not_site_unaligned": {
+      "n": 94,
+      "1-2": {
+       "n": 38,
+       "share": 0.40425531914893614
+      },
+      "3-4": {
+       "n": 25,
+       "share": 0.26595744680851063
+      },
+      "5-7": {
+       "n": 23,
+       "share": 0.24468085106382978
+      },
+      "8+": {
+       "n": 8,
+       "share": 0.0851063829787234
+      }
+     }
+    },
+    "most_common_words": {
+     "one_token": [
+      "' is' x1751",
+      "' It' x962",
+      "' are' x779",
+      "' it' x551",
+      "' I' x299",
+      "' include' x266",
+      "' They' x255",
+      "' you' x249",
+      "' This' x231",
+      "' they' x177",
+      "'’s' x162",
+      "' Use' x154"
+     ],
+     "not_site_no_split": [
+      "'I' x156",
+      "' Prioritize' x34",
+      "' Encourage' x24",
+      "' Incorporate' x15",
+      "' revolutionized' x15",
+      "' symbolizes' x11",
+      "' Consistency' x10",
+      "' Sunlight' x9",
+      "'Introducing' x9",
+      "' Enhance' x9",
+      "' simplifies' x9",
+      "' chatbots' x8"
+     ],
+     "three_plus_tokens": [
+      "' clutched' x6",
+      "' Ecosystems' x4",
+      "' GPTs' x3",
+      "'Coursera' x2",
+      "'Agriculture' x2",
+      "' surrenders' x2",
+      "' Mammals' x1",
+      "'Romeo' x1",
+      "'Welding' x1",
+      "'Frogs' x1",
+      "' Influenza' x1",
+      "'Cranes' x1"
+     ],
+     "two_tokens": [
+      "'Elara' x29",
+      "' fosters' x26",
+      "' Engage' x19",
+      "' Elara' x18",
+      "' prioritizes' x16",
+      "' empowers' x16",
+      "' Optimize' x12",
+      "' Kael' x11",
+      "' streamlines' x11",
+      "' accelerates' x11",
+      "' conveys' x10",
+      "' Integrate' x9"
+     ],
+     "not_site_unaligned": [
+      "' is' x9",
+      "'I' x9",
+      "' was' x8",
+      "' =' x4",
+      "'solving' x3",
+      "'they' x3",
+      "'She' x2",
+      "' do' x2",
+      "'care' x2",
+      "'watch' x2",
+      "'it' x2",
+      "'Lewis' x1"
+     ]
+    },
+    "distinct_site_words": 6670
+   }
+  },
+  "third": {
+   "n1000": {
+    "conversations": 1000,
+    "rule_named_words": {
+     "n": 7042,
+     "one_token": {
+      "n": 6328,
+      "share": 0.8986083499005965
+     },
+     "not_site_no_split": {
+      "n": 312,
+      "share": 0.04430559500142005
+     },
+     "two_tokens": {
+      "n": 229,
+      "share": 0.032519170690144844
+     },
+     "not_site_unaligned": {
+      "n": 159,
+      "share": 0.022578812837262142
+     },
+     "three_plus_tokens": {
+      "n": 14,
+      "share": 0.0019880715705765406
+     }
+    },
+    "sites_only": {
+     "n": 6571,
+     "one_token": {
+      "n": 6328,
+      "share": 0.9630193273474357
+     },
+     "two_tokens": {
+      "n": 229,
+      "share": 0.03485009891949475
+     },
+     "three_plus_tokens": {
+      "n": 14,
+      "share": 0.002130573733069548
+     }
+    },
+    "by_role": {
+     "third": {
+      "n": 7042,
+      "one_token": {
+       "n": 6328,
+       "share": 0.8986083499005965
+      },
+      "not_site_no_split": {
+       "n": 312,
+       "share": 0.04430559500142005
+      },
+      "two_tokens": {
+       "n": 229,
+       "share": 0.032519170690144844
+      },
+      "not_site_unaligned": {
+       "n": 159,
+       "share": 0.022578812837262142
+      },
+      "three_plus_tokens": {
+       "n": 14,
+       "share": 0.0019880715705765406
+      }
+     }
+    },
+    "word_length_by_kind": {
+     "one_token": {
+      "n": 6328,
+      "5-7": {
+       "n": 2155,
+       "share": 0.34054993678887485
+      },
+      "3-4": {
+       "n": 1808,
+       "share": 0.2857142857142857
+      },
+      "8+": {
+       "n": 1343,
+       "share": 0.2122313527180784
+      },
+      "1-2": {
+       "n": 1022,
+       "share": 0.16150442477876106
+      }
+     },
+     "two_tokens": {
+      "n": 229,
+      "5-7": {
+       "n": 111,
+       "share": 0.4847161572052402
+      },
+      "8+": {
+       "n": 105,
+       "share": 0.4585152838427948
+      },
+      "3-4": {
+       "n": 12,
+       "share": 0.05240174672489083
+      },
+      "1-2": {
+       "n": 1,
+       "share": 0.004366812227074236
+      }
+     },
+     "not_site_unaligned": {
+      "n": 159,
+      "3-4": {
+       "n": 68,
+       "share": 0.4276729559748428
+      },
+      "5-7": {
+       "n": 42,
+       "share": 0.2641509433962264
+      },
+      "1-2": {
+       "n": 28,
+       "share": 0.1761006289308176
+      },
+      "8+": {
+       "n": 21,
+       "share": 0.1320754716981132
+      }
+     },
+     "not_site_no_split": {
+      "n": 312,
+      "8+": {
+       "n": 154,
+       "share": 0.4935897435897436
+      },
+      "1-2": {
+       "n": 93,
+       "share": 0.2980769230769231
+      },
+      "5-7": {
+       "n": 37,
+       "share": 0.11858974358974358
+      },
+      "3-4": {
+       "n": 28,
+       "share": 0.08974358974358974
+      }
+     },
+     "three_plus_tokens": {
+      "n": 14,
+      "8+": {
+       "n": 9,
+       "share": 0.6428571428571429
+      },
+      "5-7": {
+       "n": 4,
+       "share": 0.2857142857142857
+      },
+      "3-4": {
+       "n": 1,
+       "share": 0.07142857142857142
+      }
+     }
+    },
+    "most_common_words": {
+     "one_token": [
+      "' the' x260",
+      "' a' x233",
+      "' is' x183",
+      "' and' x122",
+      "' of' x82",
+      "' to' x82",
+      "' are' x59",
+      "' for' x55",
+      "' with' x55",
+      "' in' x54",
+      "' on' x38",
+      "' include' x35"
+     ],
+     "two_tokens": [
+      "' fosters' x5",
+      "' prioritizes' x3",
+      "' Spiders' x3",
+      "' geothermal' x2",
+      "' Allowing' x2",
+      "' clarifying' x2",
+      "' minimizes' x2",
+      "' quinoa' x2",
+      "' mimics' x2",
+      "' neutrons' x2",
+      "' empowers' x2",
+      "' breathes' x2"
+     ],
+     "not_site_unaligned": [
+      "'n’t' x16",
+      "'not' x13",
+      "'`' x10",
+      "\"n't\" x8",
+      "'based' x6",
+      "'driven' x4",
+      "' is' x4",
+      "' did' x3",
+      "'generated' x3",
+      "' can' x3",
+      "'$' x2",
+      "'solving' x2"
+     ],
+     "not_site_no_split": [
+      "'2' x9",
+      "'3' x9",
+      "'1' x5",
+      "'5' x4",
+      "' 5' x4",
+      "'7' x4",
+      "'6' x3",
+      "'4' x3",
+      "' 10' x3",
+      "' 2024' x3",
+      "' 4' x3",
+      "' Summarize' x2"
+     ],
+     "three_plus_tokens": [
+      "' reforestation' x2",
+      "' Grisham' x1",
+      "' GPTs' x1",
+      "' Nuncius' x1",
+      "' subroutines' x1",
+      "'CABIN' x1",
+      "' Scramble' x1",
+      "' Repetition' x1",
+      "' Eternity' x1",
+      "' concisely' x1",
+      "'Parasite' x1",
+      "' hypoxia' x1"
+     ]
+    },
+    "distinct_site_words": 2963
+   },
+   "n3000": {
+    "conversations": 2963,
+    "rule_named_words": {
+     "n": 20865,
+     "one_token": {
+      "n": 18760,
+      "share": 0.8991133477114785
+     },
+     "not_site_no_split": {
+      "n": 1019,
+      "share": 0.04883776659477594
+     },
+     "two_tokens": {
+      "n": 610,
+      "share": 0.02923556194584232
+     },
+     "not_site_unaligned": {
+      "n": 441,
+      "share": 0.02113587347232207
+     },
+     "three_plus_tokens": {
+      "n": 35,
+      "share": 0.0016774502755811168
+     }
+    },
+    "sites_only": {
+     "n": 19405,
+     "one_token": {
+      "n": 18760,
+      "share": 0.9667611440350425
+     },
+     "two_tokens": {
+      "n": 610,
+      "share": 0.03143519711414584
+     },
+     "three_plus_tokens": {
+      "n": 35,
+      "share": 0.0018036588508116465
+     }
+    },
+    "by_role": {
+     "third": {
+      "n": 20865,
+      "one_token": {
+       "n": 18760,
+       "share": 0.8991133477114785
+      },
+      "not_site_no_split": {
+       "n": 1019,
+       "share": 0.04883776659477594
+      },
+      "two_tokens": {
+       "n": 610,
+       "share": 0.02923556194584232
+      },
+      "not_site_unaligned": {
+       "n": 441,
+       "share": 0.02113587347232207
+      },
+      "three_plus_tokens": {
+       "n": 35,
+       "share": 0.0016774502755811168
+      }
+     }
+    },
+    "word_length_by_kind": {
+     "one_token": {
+      "n": 18760,
+      "5-7": {
+       "n": 6459,
+       "share": 0.3442963752665245
+      },
+      "3-4": {
+       "n": 5300,
+       "share": 0.28251599147121537
+      },
+      "8+": {
+       "n": 3869,
+       "share": 0.20623667377398722
+      },
+      "1-2": {
+       "n": 3132,
+       "share": 0.16695095948827293
+      }
+     },
+     "two_tokens": {
+      "n": 610,
+      "5-7": {
+       "n": 290,
+       "share": 0.47540983606557374
+      },
+      "8+": {
+       "n": 276,
+       "share": 0.4524590163934426
+      },
+      "3-4": {
+       "n": 41,
+       "share": 0.06721311475409836
+      },
+      "1-2": {
+       "n": 3,
+       "share": 0.004918032786885246
+      }
+     },
+     "not_site_unaligned": {
+      "n": 441,
+      "3-4": {
+       "n": 200,
+       "share": 0.45351473922902497
+      },
+      "5-7": {
+       "n": 105,
+       "share": 0.23809523809523808
+      },
+      "1-2": {
+       "n": 82,
+       "share": 0.18594104308390022
+      },
+      "8+": {
+       "n": 54,
+       "share": 0.12244897959183673
+      }
+     },
+     "not_site_no_split": {
+      "n": 1019,
+      "8+": {
+       "n": 427,
+       "share": 0.41903827281648676
+      },
+      "1-2": {
+       "n": 368,
+       "share": 0.36113837095191365
+      },
+      "5-7": {
+       "n": 129,
+       "share": 0.12659470068694798
+      },
+      "3-4": {
+       "n": 95,
+       "share": 0.09322865554465162
+      }
+     },
+     "three_plus_tokens": {
+      "n": 35,
+      "8+": {
+       "n": 20,
+       "share": 0.5714285714285714
+      },
+      "5-7": {
+       "n": 14,
+       "share": 0.4
+      },
+      "3-4": {
+       "n": 1,
+       "share": 0.02857142857142857
+      }
+     }
+    },
+    "most_common_words": {
+     "one_token": [
+      "' the' x700",
+      "' a' x698",
+      "' is' x567",
+      "' and' x336",
+      "' to' x303",
+      "' of' x251",
+      "' for' x191",
+      "' are' x169",
+      "' in' x165",
+      "' with' x152",
+      "' your' x127",
+      "' include' x120"
+     ],
+     "two_tokens": [
+      "' fosters' x16",
+      "' prioritizes' x7",
+      "' conveys' x5",
+      "' empowers' x5",
+      "' leverages' x4",
+      "' knacks' x4",
+      "' tiered' x3",
+      "' minimizes' x3",
+      "' warms' x3",
+      "' transmits' x3",
+      "' Spiders' x3",
+      "' excels' x3"
+     ],
+     "not_site_unaligned": [
+      "'not' x41",
+      "'n’t' x40",
+      "'`' x31",
+      "\"n't\" x21",
+      "'driven' x16",
+      "'based' x9",
+      "'time' x7",
+      "' can' x7",
+      "' did' x6",
+      "' is' x6",
+      "'generated' x5",
+      "'quality' x5"
+     ],
+     "not_site_no_split": [
+      "'2' x39",
+      "'3' x34",
+      "'4' x19",
+      "' 1' x17",
+      "'5' x17",
+      "' 10' x14",
+      "'I' x13",
+      "' 5' x13",
+      "'1' x11",
+      "'6' x10",
+      "'9' x10",
+      "' revolutionized' x9"
+     ],
+     "three_plus_tokens": [
+      "' reforestation' x4",
+      "' Grisham' x1",
+      "' GPTs' x1",
+      "' Nuncius' x1",
+      "' subroutines' x1",
+      "'CABIN' x1",
+      "' Scramble' x1",
+      "' Repetition' x1",
+      "' Eternity' x1",
+      "' concisely' x1",
+      "'Parasite' x1",
+      "' hypoxia' x1"
+     ]
+    },
+    "distinct_site_words": 6024
+   }
+  }
+ },
+ "sampled_3_exchanges_three_seeds": {
+  "subjverb": {
+   "n1000": {
+    "replies": 899,
+    "sites_by_kind": {
+     "one_token": {
+      "n": 4801,
+      "strict": 0.7706727765048949,
+      "lenient": 0.8846073734638616
+     },
+     "three_plus_tokens": {
+      "n": 26,
+      "strict": 0.4230769230769231,
+      "lenient": 0.6153846153846154
+     },
+     "two_tokens": {
+      "n": 333,
+      "strict": 0.4084084084084084,
+      "lenient": 0.5345345345345346
+     }
+    },
+    "sites_by_kind_and_word_length": {
+     "one_token 1-2": {
+      "n": 818,
+      "strict": 0.9119804400977995,
+      "lenient": 0.9180929095354523
+     },
+     "one_token 3-4": {
+      "n": 1238,
+      "strict": 0.8336025848142165,
+      "lenient": 0.9006462035541195
+     },
+     "one_token 5-7": {
+      "n": 1769,
+      "strict": 0.7043527416619559,
+      "lenient": 0.8643301300169587
+     },
+     "one_token 8+": {
+      "n": 976,
+      "strict": 0.6926229508196722,
+      "lenient": 0.8729508196721312
+     },
+     "three_plus_tokens 3-4": {
+      "n": 1,
+      "strict": 0.0,
+      "lenient": 0.0
+     },
+     "three_plus_tokens 5-7": {
+      "n": 15,
+      "strict": 0.5333333333333333,
+      "lenient": 0.6666666666666666
+     },
+     "three_plus_tokens 8+": {
+      "n": 10,
+      "strict": 0.3,
+      "lenient": 0.6
+     },
+     "two_tokens 3-4": {
+      "n": 22,
+      "strict": 0.3181818181818182,
+      "lenient": 0.36363636363636365
+     },
+     "two_tokens 5-7": {
+      "n": 177,
+      "strict": 0.384180790960452,
+      "lenient": 0.5254237288135594
+     },
+     "two_tokens 8+": {
+      "n": 134,
+      "strict": 0.4552238805970149,
+      "lenient": 0.5746268656716418
+     }
+    },
+    "sites_by_role_and_kind": {
+     "subj one_token": {
+      "n": 1889,
+      "strict": 0.7273689782953944,
+      "lenient": 0.845420857596612
+     },
+     "subj three_plus_tokens": {
+      "n": 15,
+      "strict": 0.4,
+      "lenient": 0.5333333333333333
+     },
+     "subj two_tokens": {
+      "n": 128,
+      "strict": 0.3046875,
+      "lenient": 0.4765625
+     },
+     "verb one_token": {
+      "n": 2912,
+      "strict": 0.7987637362637363,
+      "lenient": 0.9100274725274725
+     },
+     "verb three_plus_tokens": {
+      "n": 11,
+      "strict": 0.45454545454545453,
+      "lenient": 0.7272727272727273
+     },
+     "verb two_tokens": {
+      "n": 205,
+      "strict": 0.47317073170731705,
+      "lenient": 0.5707317073170731
+     }
+    },
+    "site_outcome_by_kind": {
+     "one_token": {
+      "n": 4801,
+      "exact": {
+       "n": 3700,
+       "share": 0.7706727765048949
+      },
+      "left_canonical": {
+       "n": 554,
+       "share": 0.1153926265361383
+      },
+      "other_noncanonical": {
+       "n": 547,
+       "share": 0.11393459695896688
+      }
+     },
+     "two_tokens": {
+      "n": 333,
+      "left_canonical": {
+       "n": 155,
+       "share": 0.46546546546546547
+      },
+      "exact": {
+       "n": 136,
+       "share": 0.4084084084084084
+      },
+      "other_noncanonical": {
+       "n": 42,
+       "share": 0.12612612612612611
+      }
+     },
+     "three_plus_tokens": {
+      "n": 26,
+      "exact": {
+       "n": 11,
+       "share": 0.4230769230769231
+      },
+      "left_canonical": {
+       "n": 10,
+       "share": 0.38461538461538464
+      },
+      "other_noncanonical": {
+       "n": 5,
+       "share": 0.19230769230769232
+      }
+     }
+    },
+    "noncanonical_rate_by_word_group": {
+     "named_but_no_split": {
+      "n": 254,
+      "noncanonical": 0.14566929133858267
+     },
+     "named_but_unaligned": {
+      "n": 7,
+      "noncanonical": 0.0
+     },
+     "neighbour_of_named_non_site": {
+      "n": 245,
+      "noncanonical": 0.08979591836734693
+     },
+     "neighbour_of_site": {
+      "n": 5676,
+      "noncanonical": 0.07487667371388301
+     },
+     "other_word": {
+      "n": 37038,
+      "noncanonical": 0.04179491333225336
+     },
+     "site": {
+      "n": 5160,
+      "noncanonical": 0.8606589147286822
+     }
+    },
+    "sites_by_training_exposure": {
+     "in_training_text_only": {
+      "n": 518,
+      "strict": 0.29343629343629346,
+      "lenient": 0.5791505791505791
+     },
+     "not_in_training": {
+      "n": 473,
+      "strict": 0.3572938689217759,
+      "lenient": 0.6194503171247357
+     },
+     "site_in_training": {
+      "n": 4169,
+      "strict": 0.8457663708323339,
+      "lenient": 0.9230031182537779
+     }
+    },
+    "sites_by_training_exposure_and_kind": {
+     "in_training_text_only multi_token": {
+      "n": 32,
+      "strict": 0.125,
+      "lenient": 0.25
+     },
+     "in_training_text_only one_token": {
+      "n": 486,
+      "strict": 0.3045267489711934,
+      "lenient": 0.6008230452674898
+     },
+     "not_in_training multi_token": {
+      "n": 204,
+      "strict": 0.23529411764705882,
+      "lenient": 0.39705882352941174
+     },
+     "not_in_training one_token": {
+      "n": 269,
+      "strict": 0.44981412639405205,
+      "lenient": 0.7881040892193308
+     },
+     "site_in_training multi_token": {
+      "n": 123,
+      "strict": 0.7723577235772358,
+      "lenient": 0.8536585365853658
+     },
+     "site_in_training one_token": {
+      "n": 4046,
+      "strict": 0.8479980227385072,
+      "lenient": 0.9251112209589718
+     }
+    },
+    "named_non_site_words_most_common": [
+     "'I' canonical x31",
+     "' trombonist' canonical x3",
+     "' Navigating' canonical x3",
+     "' Similes' canonical x3",
+     "'Modernism' canonical x3",
+     "' Rinse' noncanonical x3",
+     "' backlinks' canonical x3",
+     "'Shelter' canonical x3",
+     "' Underestimating' canonical x3",
+     "'Cryptocurrencies' canonical x3",
+     "' Prioritize' canonical x3",
+     "' revolutionized' canonical x3",
+     "' disrupts' noncanonical x3",
+     "' Incentivize' canonical x2",
+     "' Accelerometers' canonical x2",
+     "'3' canonical x2"
+    ]
+   },
+   "n3000": {
+    "replies": 900,
+    "sites_by_kind": {
+     "one_token": {
+      "n": 4892,
+      "strict": 0.8295175797219951,
+      "lenient": 0.9186426819296811
+     },
+     "three_plus_tokens": {
+      "n": 22,
+      "strict": 0.45454545454545453,
+      "lenient": 0.5909090909090909
+     },
+     "two_tokens": {
+      "n": 331,
+      "strict": 0.56797583081571,
+      "lenient": 0.6525679758308157
+     }
+    },
+    "sites_by_kind_and_word_length": {
+     "one_token 1-2": {
+      "n": 825,
+      "strict": 0.9406060606060606,
+      "lenient": 0.9478787878787879
+     },
+     "one_token 3-4": {
+      "n": 1276,
+      "strict": 0.8605015673981191,
+      "lenient": 0.9177115987460815
+     },
+     "one_token 5-7": {
+      "n": 1814,
+      "strict": 0.7739801543550165,
+      "lenient": 0.8958103638368247
+     },
+     "one_token 8+": {
+      "n": 977,
+      "strict": 0.7983623336745138,
+      "lenient": 0.9375639713408394
+     },
+     "three_plus_tokens 5-7": {
+      "n": 14,
+      "strict": 0.42857142857142855,
+      "lenient": 0.5714285714285714
+     },
+     "three_plus_tokens 8+": {
+      "n": 8,
+      "strict": 0.5,
+      "lenient": 0.625
+     },
+     "two_tokens 3-4": {
+      "n": 22,
+      "strict": 0.5,
+      "lenient": 0.5
+     },
+     "two_tokens 5-7": {
+      "n": 170,
+      "strict": 0.5764705882352941,
+      "lenient": 0.6823529411764706
+     },
+     "two_tokens 8+": {
+      "n": 139,
+      "strict": 0.5683453237410072,
+      "lenient": 0.6402877697841727
+     }
+    },
+    "sites_by_role_and_kind": {
+     "subj one_token": {
+      "n": 1913,
+      "strict": 0.8139048614741244,
+      "lenient": 0.902247778358599
+     },
+     "subj three_plus_tokens": {
+      "n": 12,
+      "strict": 0.5833333333333334,
+      "lenient": 0.75
+     },
+     "subj two_tokens": {
+      "n": 138,
+      "strict": 0.5217391304347826,
+      "lenient": 0.6086956521739131
+     },
+     "verb one_token": {
+      "n": 2979,
+      "strict": 0.8395434709634105,
+      "lenient": 0.9291708627056059
+     },
+     "verb three_plus_tokens": {
+      "n": 10,
+      "strict": 0.3,
+      "lenient": 0.4
+     },
+     "verb two_tokens": {
+      "n": 193,
+      "strict": 0.6010362694300518,
+      "lenient": 0.6839378238341969
+     }
+    },
+    "site_outcome_by_kind": {
+     "one_token": {
+      "n": 4892,
+      "exact": {
+       "n": 4058,
+       "share": 0.8295175797219951
+      },
+      "other_noncanonical": {
+       "n": 436,
+       "share": 0.08912510220768602
+      },
+      "left_canonical": {
+       "n": 398,
+       "share": 0.08135731807031889
+      }
+     },
+     "two_tokens": {
+      "n": 331,
+      "exact": {
+       "n": 188,
+       "share": 0.56797583081571
+      },
+      "left_canonical": {
+       "n": 115,
+       "share": 0.3474320241691843
+      },
+      "other_noncanonical": {
+       "n": 28,
+       "share": 0.08459214501510574
+      }
+     },
+     "three_plus_tokens": {
+      "n": 22,
+      "exact": {
+       "n": 10,
+       "share": 0.45454545454545453
+      },
+      "left_canonical": {
+       "n": 9,
+       "share": 0.4090909090909091
+      },
+      "other_noncanonical": {
+       "n": 3,
+       "share": 0.13636363636363635
+      }
+     }
+    },
+    "noncanonical_rate_by_word_group": {
+     "named_but_no_split": {
+      "n": 212,
+      "noncanonical": 0.14150943396226415
+     },
+     "named_but_unaligned": {
+      "n": 7,
+      "noncanonical": 0.14285714285714285
+     },
+     "neighbour_of_named_non_site": {
+      "n": 187,
+      "noncanonical": 0.0748663101604278
+     },
+     "neighbour_of_site": {
+      "n": 5696,
+      "noncanonical": 0.0682935393258427
+     },
+     "other_word": {
+      "n": 36171,
+      "noncanonical": 0.03541511155345443
+     },
+     "site": {
+      "n": 5245,
+      "noncanonical": 0.9004766444232603
+     }
+    },
+    "sites_by_training_exposure": {
+     "in_training_text_only": {
+      "n": 307,
+      "strict": 0.3713355048859935,
+      "lenient": 0.6416938110749185
+     },
+     "not_in_training": {
+      "n": 237,
+      "strict": 0.4388185654008439,
+      "lenient": 0.620253164556962
+     },
+     "site_in_training": {
+      "n": 4701,
+      "strict": 0.8589661774090619,
+      "lenient": 0.9315039353329079
+     }
+    },
+    "sites_by_training_exposure_and_kind": {
+     "in_training_text_only multi_token": {
+      "n": 42,
+      "strict": 0.16666666666666666,
+      "lenient": 0.3333333333333333
+     },
+     "in_training_text_only one_token": {
+      "n": 265,
+      "strict": 0.4037735849056604,
+      "lenient": 0.690566037735849
+     },
+     "not_in_training multi_token": {
+      "n": 139,
+      "strict": 0.39568345323741005,
+      "lenient": 0.49640287769784175
+     },
+     "not_in_training one_token": {
+      "n": 98,
+      "strict": 0.5,
+      "lenient": 0.7959183673469388
+     },
+     "site_in_training multi_token": {
+      "n": 172,
+      "strict": 0.7906976744186046,
+      "lenient": 0.8488372093023255
+     },
+     "site_in_training one_token": {
+      "n": 4529,
+      "strict": 0.8615588430117024,
+      "lenient": 0.9346434091410908
+     }
+    },
+    "named_non_site_words_most_common": [
+     "'I' canonical x21",
+     "' disrupts' noncanonical x4",
+     "'Tomatoes' canonical x3",
+     "'Modernism' canonical x3",
+     "' Oatmeal' canonical x3",
+     "' 3' canonical x3",
+     "'Backlinks' canonical x3",
+     "' backlinks' canonical x3",
+     "'Utilitarianism' canonical x3",
+     "' trombonist' canonical x2",
+     "' jusifies' canonical x2",
+     "'Adjectives' noncanonical x2",
+     "' Prioritize' canonical x2",
+     "' Rinse' canonical x2",
+     "'Subtraction' canonical x2",
+     "'Introducing' canonical x2"
+    ]
+   }
+  },
+  "third": {
+   "n1000": {
+    "replies": 900,
+    "sites_by_kind": {
+     "one_token": {
+      "n": 3254,
+      "strict": 0.6696373693915181,
+      "lenient": 0.8463429625076828
+     },
+     "three_plus_tokens": {
+      "n": 19,
+      "strict": 0.2631578947368421,
+      "lenient": 0.47368421052631576
+     },
+     "two_tokens": {
+      "n": 147,
+      "strict": 0.36054421768707484,
+      "lenient": 0.564625850340136
+     }
+    },
+    "sites_by_kind_and_word_length": {
+     "one_token 1-2": {
+      "n": 540,
+      "strict": 0.8,
+      "lenient": 0.8166666666666667
+     },
+     "one_token 3-4": {
+      "n": 918,
+      "strict": 0.761437908496732,
+      "lenient": 0.8398692810457516
+     },
+     "one_token 5-7": {
+      "n": 1060,
+      "strict": 0.6094339622641509,
+      "lenient": 0.8424528301886792
+     },
+     "one_token 8+": {
+      "n": 736,
+      "strict": 0.5461956521739131,
+      "lenient": 0.8817934782608695
+     },
+     "three_plus_tokens 5-7": {
+      "n": 5,
+      "strict": 0.4,
+      "lenient": 0.4
+     },
+     "three_plus_tokens 8+": {
+      "n": 14,
+      "strict": 0.21428571428571427,
+      "lenient": 0.5
+     },
+     "two_tokens 3-4": {
+      "n": 5,
+      "strict": 0.2,
+      "lenient": 0.4
+     },
+     "two_tokens 5-7": {
+      "n": 76,
+      "strict": 0.4605263157894737,
+      "lenient": 0.5921052631578947
+     },
+     "two_tokens 8+": {
+      "n": 66,
+      "strict": 0.25757575757575757,
+      "lenient": 0.5454545454545454
+     }
+    },
+    "sites_by_role_and_kind": {
+     "third one_token": {
+      "n": 3254,
+      "strict": 0.6696373693915181,
+      "lenient": 0.8463429625076828
+     },
+     "third three_plus_tokens": {
+      "n": 19,
+      "strict": 0.2631578947368421,
+      "lenient": 0.47368421052631576
+     },
+     "third two_tokens": {
+      "n": 147,
+      "strict": 0.36054421768707484,
+      "lenient": 0.564625850340136
+     }
+    },
+    "site_outcome_by_kind": {
+     "one_token": {
+      "n": 3254,
+      "exact": {
+       "n": 2179,
+       "share": 0.6696373693915181
+      },
+      "other_noncanonical": {
+       "n": 575,
+       "share": 0.1767055931161647
+      },
+      "left_canonical": {
+       "n": 500,
+       "share": 0.15365703749231716
+      }
+     },
+     "two_tokens": {
+      "n": 147,
+      "left_canonical": {
+       "n": 64,
+       "share": 0.43537414965986393
+      },
+      "exact": {
+       "n": 53,
+       "share": 0.36054421768707484
+      },
+      "other_noncanonical": {
+       "n": 30,
+       "share": 0.20408163265306123
+      }
+     },
+     "three_plus_tokens": {
+      "n": 19,
+      "left_canonical": {
+       "n": 10,
+       "share": 0.5263157894736842
+      },
+      "exact": {
+       "n": 5,
+       "share": 0.2631578947368421
+      },
+      "other_noncanonical": {
+       "n": 4,
+       "share": 0.21052631578947367
+      }
+     }
+    },
+    "noncanonical_rate_by_word_group": {
+     "named_but_no_split": {
+      "n": 162,
+      "noncanonical": 0.19753086419753085
+     },
+     "named_but_unaligned": {
+      "n": 86,
+      "noncanonical": 0.12790697674418605
+     },
+     "neighbour_of_named_non_site": {
+      "n": 483,
+      "noncanonical": 0.13043478260869565
+     },
+     "neighbour_of_site": {
+      "n": 6770,
+      "noncanonical": 0.05790251107828656
+     },
+     "other_word": {
+      "n": 36746,
+      "noncanonical": 0.007892015457464758
+     },
+     "site": {
+      "n": 3420,
+      "noncanonical": 0.8321637426900584
+     }
+    },
+    "sites_by_training_exposure": {
+     "in_training_text_only": {
+      "n": 708,
+      "strict": 0.3672316384180791,
+      "lenient": 0.7358757062146892
+     },
+     "not_in_training": {
+      "n": 333,
+      "strict": 0.3813813813813814,
+      "lenient": 0.7237237237237237
+     },
+     "site_in_training": {
+      "n": 2379,
+      "strict": 0.7776376628835645,
+      "lenient": 0.8759983186212694
+     }
+    },
+    "sites_by_training_exposure_and_kind": {
+     "in_training_text_only multi_token": {
+      "n": 25,
+      "strict": 0.08,
+      "lenient": 0.44
+     },
+     "in_training_text_only one_token": {
+      "n": 683,
+      "strict": 0.37774524158125916,
+      "lenient": 0.746705710102489
+     },
+     "not_in_training multi_token": {
+      "n": 124,
+      "strict": 0.3629032258064516,
+      "lenient": 0.5564516129032258
+     },
+     "not_in_training one_token": {
+      "n": 209,
+      "strict": 0.3923444976076555,
+      "lenient": 0.8229665071770335
+     },
+     "site_in_training multi_token": {
+      "n": 17,
+      "strict": 0.6470588235294118,
+      "lenient": 0.7058823529411765
+     },
+     "site_in_training one_token": {
+      "n": 2362,
+      "strict": 0.7785774767146486,
+      "lenient": 0.8772226926333616
+     }
+    },
+    "named_non_site_words_most_common": [
+     "'`' canonical x14",
+     "'n’t' canonical x7",
+     "'not' canonical x6",
+     "' 2024' canonical x5",
+     "\"n't\" canonical x5",
+     "'2' canonical x4",
+     "'based' canonical x4",
+     "'I' canonical x4",
+     "' 625' canonical x3",
+     "' 1906' canonical x3",
+     "' Euclidean' canonical x3",
+     "' backlinks' canonical x3",
+     "'commerce' noncanonical x3",
+     "'term' canonical x3",
+     "'squared' canonical x2",
+     "'^' canonical x2"
+    ],
+    "noncanonical_rate_by_position_in_sentence": {
+     "sentences_whose_third_word_is_a_site": {
+      "1": {
+       "n": 3420,
+       "noncanonical": 0.00935672514619883
+      },
+      "2": {
+       "n": 3420,
+       "noncanonical": 0.07923976608187135
+      },
+      "3": {
+       "n": 3420,
+       "noncanonical": 0.8321637426900584
+      },
+      "4": {
+       "n": 3350,
+       "noncanonical": 0.03611940298507463
+      },
+      "5": {
+       "n": 3257,
+       "noncanonical": 0.0092109303039607
+      },
+      "6+": {
+       "n": 27019,
+       "noncanonical": 0.005625670824234798
+      }
+     },
+     "sentences_whose_third_word_is_not_a_site_or_missing": {
+      "1": {
+       "n": 479,
+       "noncanonical": 0.027139874739039668
+      },
+      "2": {
+       "n": 313,
+       "noncanonical": 0.11182108626198083
+      },
+      "3": {
+       "n": 248,
+       "noncanonical": 0.17338709677419356
+      },
+      "4": {
+       "n": 235,
+       "noncanonical": 0.17446808510638298
+      },
+      "5": {
+       "n": 226,
+       "noncanonical": 0.035398230088495575
+      },
+      "6+": {
+       "n": 2280,
+       "noncanonical": 0.018421052631578946
+      }
+     }
+    }
+   },
+   "n3000": {
+    "replies": 900,
+    "sites_by_kind": {
+     "one_token": {
+      "n": 3185,
+      "strict": 0.7645211930926217,
+      "lenient": 0.8945054945054945
+     },
+     "three_plus_tokens": {
+      "n": 13,
+      "strict": 0.3076923076923077,
+      "lenient": 0.46153846153846156
+     },
+     "two_tokens": {
+      "n": 159,
+      "strict": 0.33962264150943394,
+      "lenient": 0.5031446540880503
+     }
+    },
+    "sites_by_kind_and_word_length": {
+     "one_token 1-2": {
+      "n": 564,
+      "strict": 0.8617021276595744,
+      "lenient": 0.8705673758865248
+     },
+     "one_token 3-4": {
+      "n": 906,
+      "strict": 0.8355408388520972,
+      "lenient": 0.8984547461368654
+     },
+     "one_token 5-7": {
+      "n": 1042,
+      "strict": 0.7149712092130518,
+      "lenient": 0.8905950095969289
+     },
+     "one_token 8+": {
+      "n": 673,
+      "strict": 0.6641901931649331,
+      "lenient": 0.9153046062407132
+     },
+     "three_plus_tokens 5-7": {
+      "n": 5,
+      "strict": 0.6,
+      "lenient": 0.8
+     },
+     "three_plus_tokens 8+": {
+      "n": 8,
+      "strict": 0.125,
+      "lenient": 0.25
+     },
+     "two_tokens 3-4": {
+      "n": 6,
+      "strict": 0.16666666666666666,
+      "lenient": 0.3333333333333333
+     },
+     "two_tokens 5-7": {
+      "n": 77,
+      "strict": 0.4025974025974026,
+      "lenient": 0.5194805194805194
+     },
+     "two_tokens 8+": {
+      "n": 76,
+      "strict": 0.2894736842105263,
+      "lenient": 0.5
+     }
+    },
+    "sites_by_role_and_kind": {
+     "third one_token": {
+      "n": 3185,
+      "strict": 0.7645211930926217,
+      "lenient": 0.8945054945054945
+     },
+     "third three_plus_tokens": {
+      "n": 13,
+      "strict": 0.3076923076923077,
+      "lenient": 0.46153846153846156
+     },
+     "third two_tokens": {
+      "n": 159,
+      "strict": 0.33962264150943394,
+      "lenient": 0.5031446540880503
+     }
+    },
+    "site_outcome_by_kind": {
+     "one_token": {
+      "n": 3185,
+      "exact": {
+       "n": 2435,
+       "share": 0.7645211930926217
+      },
+      "other_noncanonical": {
+       "n": 414,
+       "share": 0.12998430141287284
+      },
+      "left_canonical": {
+       "n": 336,
+       "share": 0.1054945054945055
+      }
+     },
+     "two_tokens": {
+      "n": 159,
+      "left_canonical": {
+       "n": 79,
+       "share": 0.4968553459119497
+      },
+      "exact": {
+       "n": 54,
+       "share": 0.33962264150943394
+      },
+      "other_noncanonical": {
+       "n": 26,
+       "share": 0.16352201257861634
+      }
+     },
+     "three_plus_tokens": {
+      "n": 13,
+      "left_canonical": {
+       "n": 7,
+       "share": 0.5384615384615384
+      },
+      "exact": {
+       "n": 4,
+       "share": 0.3076923076923077
+      },
+      "other_noncanonical": {
+       "n": 2,
+       "share": 0.15384615384615385
+      }
+     }
+    },
+    "noncanonical_rate_by_word_group": {
+     "named_but_no_split": {
+      "n": 152,
+      "noncanonical": 0.21052631578947367
+     },
+     "named_but_unaligned": {
+      "n": 73,
+      "noncanonical": 0.0684931506849315
+     },
+     "neighbour_of_named_non_site": {
+      "n": 428,
+      "noncanonical": 0.10514018691588785
+     },
+     "neighbour_of_site": {
+      "n": 6654,
+      "noncanonical": 0.04508566275924256
+     },
+     "other_word": {
+      "n": 36490,
+      "noncanonical": 0.007481501781309948
+     },
+     "site": {
+      "n": 3357,
+      "noncanonical": 0.8742925230860887
+     }
+    },
+    "sites_by_training_exposure": {
+     "in_training_text_only": {
+      "n": 405,
+      "strict": 0.3950617283950617,
+      "lenient": 0.7925925925925926
+     },
+     "not_in_training": {
+      "n": 175,
+      "strict": 0.38857142857142857,
+      "lenient": 0.6114285714285714
+     },
+     "site_in_training": {
+      "n": 2777,
+      "strict": 0.8156283759452647,
+      "lenient": 0.9027727763773856
+     }
+    },
+    "sites_by_training_exposure_and_kind": {
+     "in_training_text_only multi_token": {
+      "n": 38,
+      "strict": 0.13157894736842105,
+      "lenient": 0.3684210526315789
+     },
+     "in_training_text_only one_token": {
+      "n": 367,
+      "strict": 0.4223433242506812,
+      "lenient": 0.8365122615803815
+     },
+     "not_in_training multi_token": {
+      "n": 107,
+      "strict": 0.3644859813084112,
+      "lenient": 0.5233644859813084
+     },
+     "not_in_training one_token": {
+      "n": 68,
+      "strict": 0.4264705882352941,
+      "lenient": 0.75
+     },
+     "site_in_training multi_token": {
+      "n": 27,
+      "strict": 0.5185185185185185,
+      "lenient": 0.5925925925925926
+     },
+     "site_in_training one_token": {
+      "n": 2750,
+      "strict": 0.8185454545454546,
+      "lenient": 0.9058181818181819
+     }
+    },
+    "named_non_site_words_most_common": [
+     "'`' canonical x9",
+     "'not' canonical x7",
+     "'commerce' canonical x6",
+     "'time' canonical x4",
+     "'2' canonical x4",
+     "'flow' canonical x4",
+     "'I' canonical x4",
+     "\"n't\" canonical x4",
+     "' 1906' canonical x3",
+     "'term' canonical x3",
+     "' 2024' canonical x3",
+     "' 6' canonical x3",
+     "' 40' canonical x3",
+     "'n’t' canonical x3",
+     "'driven' canonical x3",
+     "'6' canonical x3"
+    ],
+    "noncanonical_rate_by_position_in_sentence": {
+     "sentences_whose_third_word_is_a_site": {
+      "1": {
+       "n": 3357,
+       "noncanonical": 0.0077450104259755735
+      },
+      "2": {
+       "n": 3357,
+       "noncanonical": 0.06285373845695562
+      },
+      "3": {
+       "n": 3357,
+       "noncanonical": 0.8742925230860887
+      },
+      "4": {
+       "n": 3297,
+       "noncanonical": 0.02699423718531999
+      },
+      "5": {
+       "n": 3189,
+       "noncanonical": 0.006898714330511132
+      },
+      "6+": {
+       "n": 27368,
+       "noncanonical": 0.006028938906752411
+      }
+     },
+     "sentences_whose_third_word_is_not_a_site_or_missing": {
+      "1": {
+       "n": 483,
+       "noncanonical": 0.026915113871635612
+      },
+      "2": {
+       "n": 311,
+       "noncanonical": 0.10289389067524116
+      },
+      "3": {
+       "n": 225,
+       "noncanonical": 0.16444444444444445
+      },
+      "4": {
+       "n": 203,
+       "noncanonical": 0.12807881773399016
+      },
+      "5": {
+       "n": 198,
+       "noncanonical": 0.030303030303030304
+      },
+      "6+": {
+       "n": 1809,
+       "noncanonical": 0.015478164731896076
+      }
+     }
+    }
+   }
+  }
+ },
+ "sampled_48_exchanges_seed0": {
+  "subjverb": {
+   "n1000": {
+    "replies": 4799,
+    "sites_by_kind": {
+     "one_token": {
+      "n": 26077,
+      "strict": 0.7745906354258542,
+      "lenient": 0.8975342255627564
+     },
+     "three_plus_tokens": {
+      "n": 116,
+      "strict": 0.45689655172413796,
+      "lenient": 0.5775862068965517
+     },
+     "two_tokens": {
+      "n": 1807,
+      "strict": 0.42999446596568897,
+      "lenient": 0.5500830105146652
+     }
+    },
+    "sites_by_kind_and_word_length": {
+     "one_token 1-2": {
+      "n": 4147,
+      "strict": 0.9124668435013262,
+      "lenient": 0.9218712322160598
+     },
+     "one_token 3-4": {
+      "n": 6738,
+      "strict": 0.8247254378153754,
+      "lenient": 0.8978925497180172
+     },
+     "one_token 5-7": {
+      "n": 9771,
+      "strict": 0.7197830314195067,
+      "lenient": 0.8844539965203152
+     },
+     "one_token 8+": {
+      "n": 5421,
+      "strict": 0.7055893746541229,
+      "lenient": 0.9020475926950747
+     },
+     "three_plus_tokens 3-4": {
+      "n": 3,
+      "strict": 0.6666666666666666,
+      "lenient": 0.6666666666666666
+     },
+     "three_plus_tokens 5-7": {
+      "n": 49,
+      "strict": 0.5306122448979592,
+      "lenient": 0.5918367346938775
+     },
+     "three_plus_tokens 8+": {
+      "n": 64,
+      "strict": 0.390625,
+      "lenient": 0.5625
+     },
+     "two_tokens 3-4": {
+      "n": 128,
+      "strict": 0.34375,
+      "lenient": 0.3828125
+     },
+     "two_tokens 5-7": {
+      "n": 935,
+      "strict": 0.4577540106951872,
+      "lenient": 0.5700534759358289
+     },
+     "two_tokens 8+": {
+      "n": 744,
+      "strict": 0.4099462365591398,
+      "lenient": 0.553763440860215
+     }
+    },
+    "sites_by_role_and_kind": {
+     "subj one_token": {
+      "n": 10433,
+      "strict": 0.7251988881433912,
+      "lenient": 0.8592926291574811
+     },
+     "subj three_plus_tokens": {
+      "n": 84,
+      "strict": 0.44047619047619047,
+      "lenient": 0.5833333333333334
+     },
+     "subj two_tokens": {
+      "n": 769,
+      "strict": 0.33550065019505854,
+      "lenient": 0.47334200260078024
+     },
+     "verb one_token": {
+      "n": 15644,
+      "strict": 0.807530043467144,
+      "lenient": 0.9230375862950652
+     },
+     "verb three_plus_tokens": {
+      "n": 32,
+      "strict": 0.5,
+      "lenient": 0.5625
+     },
+     "verb two_tokens": {
+      "n": 1038,
+      "strict": 0.5,
+      "lenient": 0.6069364161849711
+     }
+    },
+    "site_outcome_by_kind": {
+     "one_token": {
+      "n": 26077,
+      "exact": {
+       "n": 20199,
+       "share": 0.7745906354258542
+      },
+      "other_noncanonical": {
+       "n": 3206,
+       "share": 0.12294359013690224
+      },
+      "left_canonical": {
+       "n": 2672,
+       "share": 0.10246577443724354
+      }
+     },
+     "two_tokens": {
+      "n": 1807,
+      "left_canonical": {
+       "n": 813,
+       "share": 0.4499169894853348
+      },
+      "exact": {
+       "n": 777,
+       "share": 0.42999446596568897
+      },
+      "other_noncanonical": {
+       "n": 217,
+       "share": 0.1200885445489762
+      }
+     },
+     "three_plus_tokens": {
+      "n": 116,
+      "exact": {
+       "n": 53,
+       "share": 0.45689655172413796
+      },
+      "left_canonical": {
+       "n": 49,
+       "share": 0.4224137931034483
+      },
+      "other_noncanonical": {
+       "n": 14,
+       "share": 0.1206896551724138
+      }
+     }
+    },
+    "noncanonical_rate_by_word_group": {
+     "named_but_no_split": {
+      "n": 1347,
+      "noncanonical": 0.2056421677802524
+     },
+     "named_but_unaligned": {
+      "n": 84,
+      "noncanonical": 0.10714285714285714
+     },
+     "neighbour_of_named_non_site": {
+      "n": 1317,
+      "noncanonical": 0.12300683371298406
+     },
+     "neighbour_of_site": {
+      "n": 30532,
+      "noncanonical": 0.08898860212236342
+     },
+     "other_word": {
+      "n": 199915,
+      "noncanonical": 0.04721006427731786
+     },
+     "site": {
+      "n": 28000,
+      "noncanonical": 0.8737857142857143
+     }
+    },
+    "sites_by_training_exposure": {
+     "in_training_text_only": {
+      "n": 3167,
+      "strict": 0.3555415219450584,
+      "lenient": 0.6485633091253552
+     },
+     "not_in_training": {
+      "n": 2656,
+      "strict": 0.401355421686747,
+      "lenient": 0.6664156626506024
+     },
+     "site_in_training": {
+      "n": 22177,
+      "strict": 0.8493935158046625,
+      "lenient": 0.930784145736574
+     }
+    },
+    "sites_by_training_exposure_and_kind": {
+     "in_training_text_only multi_token": {
+      "n": 149,
+      "strict": 0.09395973154362416,
+      "lenient": 0.2751677852348993
+     },
+     "in_training_text_only one_token": {
+      "n": 3018,
+      "strict": 0.36845593108018554,
+      "lenient": 0.6669980119284294
+     },
+     "not_in_training multi_token": {
+      "n": 1139,
+      "strict": 0.28270412642669007,
+      "lenient": 0.4266900790166813
+     },
+     "not_in_training one_token": {
+      "n": 1517,
+      "strict": 0.4904416611733685,
+      "lenient": 0.8464073829927489
+     },
+     "site_in_training multi_token": {
+      "n": 635,
+      "strict": 0.7779527559055118,
+      "lenient": 0.8409448818897638
+     },
+     "site_in_training one_token": {
+      "n": 21542,
+      "strict": 0.8514993965277133,
+      "lenient": 0.933432364682945
+     }
+    },
+    "named_non_site_words_most_common": [
+     "'I' canonical x138",
+     "' Prioritize' canonical x19",
+     "' is' canonical x14",
+     "' Encourage' canonical x12",
+     "' revolutionized' canonical x11",
+     "'Introducing' canonical x11",
+     "'Mitochondria' canonical x10",
+     "' acidification' canonical x9",
+     "' Incentivize' canonical x8",
+     "' disrupts' noncanonical x8",
+     "' Meditate' noncanonical x7",
+     "' trombonist' canonical x7",
+     "'Peacocks' canonical x7",
+     "' Collaborate' canonical x6",
+     "'Silence' canonical x6",
+     "'Adjectives' canonical x6"
+    ]
+   },
+   "n3000": {
+    "replies": 4800,
+    "sites_by_kind": {
+     "one_token": {
+      "n": 25424,
+      "strict": 0.8315764631843927,
+      "lenient": 0.9301054122089364
+     },
+     "three_plus_tokens": {
+      "n": 116,
+      "strict": 0.5948275862068966,
+      "lenient": 0.6896551724137931
+     },
+     "two_tokens": {
+      "n": 1680,
+      "strict": 0.5119047619047619,
+      "lenient": 0.6327380952380952
+     }
+    },
+    "sites_by_kind_and_word_length": {
+     "one_token 1-2": {
+      "n": 4323,
+      "strict": 0.9509599814943326,
+      "lenient": 0.9602128151746472
+     },
+     "one_token 3-4": {
+      "n": 6726,
+      "strict": 0.8633660422242045,
+      "lenient": 0.9325007433838834
+     },
+     "one_token 5-7": {
+      "n": 9359,
+      "strict": 0.781814296399188,
+      "lenient": 0.9181536488941127
+     },
+     "one_token 8+": {
+      "n": 5016,
+      "strict": 0.7789074960127592,
+      "lenient": 0.9232456140350878
+     },
+     "three_plus_tokens 3-4": {
+      "n": 10,
+      "strict": 1.0,
+      "lenient": 1.0
+     },
+     "three_plus_tokens 5-7": {
+      "n": 51,
+      "strict": 0.6274509803921569,
+      "lenient": 0.7254901960784313
+     },
+     "three_plus_tokens 8+": {
+      "n": 55,
+      "strict": 0.4909090909090909,
+      "lenient": 0.6
+     },
+     "two_tokens 3-4": {
+      "n": 116,
+      "strict": 0.4827586206896552,
+      "lenient": 0.5689655172413793
+     },
+     "two_tokens 5-7": {
+      "n": 861,
+      "strict": 0.521486643437863,
+      "lenient": 0.6422764227642277
+     },
+     "two_tokens 8+": {
+      "n": 703,
+      "strict": 0.5049786628733998,
+      "lenient": 0.631578947368421
+     }
+    },
+    "sites_by_role_and_kind": {
+     "subj one_token": {
+      "n": 10159,
+      "strict": 0.7990943990550251,
+      "lenient": 0.9083571217639531
+     },
+     "subj three_plus_tokens": {
+      "n": 83,
+      "strict": 0.6265060240963856,
+      "lenient": 0.7108433734939759
+     },
+     "subj two_tokens": {
+      "n": 760,
+      "strict": 0.46842105263157896,
+      "lenient": 0.5868421052631579
+     },
+     "verb one_token": {
+      "n": 15265,
+      "strict": 0.8531935800851621,
+      "lenient": 0.9445791025221094
+     },
+     "verb three_plus_tokens": {
+      "n": 33,
+      "strict": 0.5151515151515151,
+      "lenient": 0.6363636363636364
+     },
+     "verb two_tokens": {
+      "n": 920,
+      "strict": 0.5478260869565217,
+      "lenient": 0.6706521739130434
+     }
+    },
+    "site_outcome_by_kind": {
+     "one_token": {
+      "n": 25424,
+      "exact": {
+       "n": 21142,
+       "share": 0.8315764631843927
+      },
+      "other_noncanonical": {
+       "n": 2505,
+       "share": 0.09852894902454373
+      },
+      "left_canonical": {
+       "n": 1777,
+       "share": 0.06989458779106356
+      }
+     },
+     "two_tokens": {
+      "n": 1680,
+      "exact": {
+       "n": 860,
+       "share": 0.5119047619047619
+      },
+      "left_canonical": {
+       "n": 617,
+       "share": 0.3672619047619048
+      },
+      "other_noncanonical": {
+       "n": 203,
+       "share": 0.12083333333333333
+      }
+     },
+     "three_plus_tokens": {
+      "n": 116,
+      "exact": {
+       "n": 69,
+       "share": 0.5948275862068966
+      },
+      "left_canonical": {
+       "n": 36,
+       "share": 0.3103448275862069
+      },
+      "other_noncanonical": {
+       "n": 11,
+       "share": 0.09482758620689655
+      }
+     }
+    },
+    "noncanonical_rate_by_word_group": {
+     "named_but_no_split": {
+      "n": 1158,
+      "noncanonical": 0.17184801381692574
+     },
+     "named_but_unaligned": {
+      "n": 70,
+      "noncanonical": 0.11428571428571428
+     },
+     "neighbour_of_named_non_site": {
+      "n": 1109,
+      "noncanonical": 0.1478809738503156
+     },
+     "neighbour_of_site": {
+      "n": 29447,
+      "noncanonical": 0.09698780860529087
+     },
+     "other_word": {
+      "n": 192229,
+      "noncanonical": 0.0462937433997992
+     },
+     "site": {
+      "n": 27220,
+      "noncanonical": 0.9107274063188832
+     }
+    },
+    "sites_by_training_exposure": {
+     "in_training_text_only": {
+      "n": 1955,
+      "strict": 0.389769820971867,
+      "lenient": 0.6680306905370844
+     },
+     "not_in_training": {
+      "n": 1382,
+      "strict": 0.4153400868306802,
+      "lenient": 0.6468885672937771
+     },
+     "site_in_training": {
+      "n": 23883,
+      "strict": 0.8681907633044424,
+      "lenient": 0.9458610727295566
+     }
+    },
+    "sites_by_training_exposure_and_kind": {
+     "in_training_text_only multi_token": {
+      "n": 215,
+      "strict": 0.2372093023255814,
+      "lenient": 0.386046511627907
+     },
+     "in_training_text_only one_token": {
+      "n": 1740,
+      "strict": 0.4086206896551724,
+      "lenient": 0.7028735632183908
+     },
+     "not_in_training multi_token": {
+      "n": 848,
+      "strict": 0.3561320754716981,
+      "lenient": 0.49764150943396224
+     },
+     "not_in_training one_token": {
+      "n": 534,
+      "strict": 0.5093632958801498,
+      "lenient": 0.8838951310861424
+     },
+     "site_in_training multi_token": {
+      "n": 733,
+      "strict": 0.7858117326057299,
+      "lenient": 0.8703956343792633
+     },
+     "site_in_training one_token": {
+      "n": 23150,
+      "strict": 0.8707991360691145,
+      "lenient": 0.9482505399568034
+     }
+    },
+    "named_non_site_words_most_common": [
+     "'I' canonical x132",
+     "' Prioritize' canonical x23",
+     "'Morality' canonical x10",
+     "'Mitochondria' canonical x10",
+     "' revolutionized' canonical x9",
+     "' Encourage' canonical x8",
+     "' acidification' canonical x7",
+     "' trombonist' canonical x7",
+     "' Chatbot' noncanonical x7",
+     "'Utilitarianism' canonical x7",
+     "'based' canonical x6",
+     "'Backlinks' canonical x6",
+     "' backlinks' canonical x6",
+     "' 8' canonical x5",
+     "'Turtles' noncanonical x5",
+     "'That' canonical x5"
+    ]
+   }
+  },
+  "third": {
+   "n1000": {
+    "replies": 4800,
+    "sites_by_kind": {
+     "one_token": {
+      "n": 16145,
+      "strict": 0.6240941467946732,
+      "lenient": 0.7899039950449055
+     },
+     "three_plus_tokens": {
+      "n": 71,
+      "strict": 0.36619718309859156,
+      "lenient": 0.5492957746478874
+     },
+     "two_tokens": {
+      "n": 847,
+      "strict": 0.32113341204250295,
+      "lenient": 0.5206611570247934
+     }
+    },
+    "sites_by_kind_and_word_length": {
+     "one_token 1-2": {
+      "n": 2699,
+      "strict": 0.722860318636532,
+      "lenient": 0.7487958503149315
+     },
+     "one_token 3-4": {
+      "n": 4651,
+      "strict": 0.7151150290260159,
+      "lenient": 0.7892926252418835
+     },
+     "one_token 5-7": {
+      "n": 5313,
+      "strict": 0.5582533408620365,
+      "lenient": 0.7918313570487484
+     },
+     "one_token 8+": {
+      "n": 3482,
+      "strict": 0.5264215967834578,
+      "lenient": 0.8196438828259621
+     },
+     "three_plus_tokens 3-4": {
+      "n": 1,
+      "strict": 0.0,
+      "lenient": 0.0
+     },
+     "three_plus_tokens 5-7": {
+      "n": 16,
+      "strict": 0.6875,
+      "lenient": 0.75
+     },
+     "three_plus_tokens 8+": {
+      "n": 54,
+      "strict": 0.2777777777777778,
+      "lenient": 0.5
+     },
+     "two_tokens 1-2": {
+      "n": 2,
+      "strict": 1.0,
+      "lenient": 1.0
+     },
+     "two_tokens 3-4": {
+      "n": 60,
+      "strict": 0.2,
+      "lenient": 0.25
+     },
+     "two_tokens 5-7": {
+      "n": 442,
+      "strict": 0.3891402714932127,
+      "lenient": 0.5203619909502263
+     },
+     "two_tokens 8+": {
+      "n": 343,
+      "strict": 0.25072886297376096,
+      "lenient": 0.565597667638484
+     }
+    },
+    "sites_by_role_and_kind": {
+     "third one_token": {
+      "n": 16145,
+      "strict": 0.6240941467946732,
+      "lenient": 0.7899039950449055
+     },
+     "third three_plus_tokens": {
+      "n": 71,
+      "strict": 0.36619718309859156,
+      "lenient": 0.5492957746478874
+     },
+     "third two_tokens": {
+      "n": 847,
+      "strict": 0.32113341204250295,
+      "lenient": 0.5206611570247934
+     }
+    },
+    "site_outcome_by_kind": {
+     "one_token": {
+      "n": 16145,
+      "exact": {
+       "n": 10076,
+       "share": 0.6240941467946732
+      },
+      "left_canonical": {
+       "n": 3392,
+       "share": 0.21009600495509445
+      },
+      "other_noncanonical": {
+       "n": 2677,
+       "share": 0.16580984825023226
+      }
+     },
+     "two_tokens": {
+      "n": 847,
+      "left_canonical": {
+       "n": 406,
+       "share": 0.4793388429752066
+      },
+      "exact": {
+       "n": 272,
+       "share": 0.32113341204250295
+      },
+      "other_noncanonical": {
+       "n": 169,
+       "share": 0.19952774498229045
+      }
+     },
+     "three_plus_tokens": {
+      "n": 71,
+      "left_canonical": {
+       "n": 32,
+       "share": 0.4507042253521127
+      },
+      "exact": {
+       "n": 26,
+       "share": 0.36619718309859156
+      },
+      "other_noncanonical": {
+       "n": 13,
+       "share": 0.18309859154929578
+      }
+     }
+    },
+    "noncanonical_rate_by_word_group": {
+     "named_but_no_split": {
+      "n": 984,
+      "noncanonical": 0.20833333333333334
+     },
+     "named_but_unaligned": {
+      "n": 417,
+      "noncanonical": 0.08393285371702638
+     },
+     "neighbour_of_named_non_site": {
+      "n": 2685,
+      "noncanonical": 0.17839851024208567
+     },
+     "neighbour_of_site": {
+      "n": 33822,
+      "noncanonical": 0.09626870084560345
+     },
+     "other_word": {
+      "n": 192593,
+      "noncanonical": 0.017269578852813966
+     },
+     "site": {
+      "n": 17063,
+      "noncanonical": 0.7755377131805662
+     }
+    },
+    "sites_by_training_exposure": {
+     "in_training_text_only": {
+      "n": 3605,
+      "strict": 0.3337031900138696,
+      "lenient": 0.676005547850208
+     },
+     "not_in_training": {
+      "n": 1744,
+      "strict": 0.3583715596330275,
+      "lenient": 0.6639908256880734
+     },
+     "site_in_training": {
+      "n": 11714,
+      "strict": 0.7295543793751067,
+      "lenient": 0.8227761652723237
+     }
+    },
+    "sites_by_training_exposure_and_kind": {
+     "in_training_text_only multi_token": {
+      "n": 120,
+      "strict": 0.15,
+      "lenient": 0.43333333333333335
+     },
+     "in_training_text_only one_token": {
+      "n": 3485,
+      "strict": 0.3400286944045911,
+      "lenient": 0.6843615494978479
+     },
+     "not_in_training multi_token": {
+      "n": 710,
+      "strict": 0.3,
+      "lenient": 0.5
+     },
+     "not_in_training one_token": {
+      "n": 1034,
+      "strict": 0.3984526112185687,
+      "lenient": 0.776595744680851
+     },
+     "site_in_training multi_token": {
+      "n": 88,
+      "strict": 0.7613636363636364,
+      "lenient": 0.8295454545454546
+     },
+     "site_in_training one_token": {
+      "n": 11626,
+      "strict": 0.7293136074316188,
+      "lenient": 0.8227249268880097
+     }
+    },
+    "named_non_site_words_most_common": [
+     "'`' canonical x87",
+     "'not' canonical x32",
+     "'2' canonical x32",
+     "'n’t' canonical x27",
+     "\"n't\" canonical x21",
+     "'4' canonical x19",
+     "'5' canonical x19",
+     "'3' canonical x18",
+     "'based' canonical x12",
+     "'I' canonical x11",
+     "'1' canonical x9",
+     "'factor' canonical x9",
+     "' 3' canonical x8",
+     "'^' canonical x8",
+     "' 2024' canonical x8",
+     "' 1' canonical x7"
+    ],
+    "noncanonical_rate_by_position_in_sentence": {
+     "sentences_whose_third_word_is_a_site": {
+      "1": {
+       "n": 17063,
+       "noncanonical": 0.018519603821133445
+      },
+      "2": {
+       "n": 17063,
+       "noncanonical": 0.1416515266951884
+      },
+      "3": {
+       "n": 17063,
+       "noncanonical": 0.7755377131805662
+      },
+      "4": {
+       "n": 16759,
+       "noncanonical": 0.05006265290291784
+      },
+      "5": {
+       "n": 16271,
+       "noncanonical": 0.020281482391985742
+      },
+      "6+": {
+       "n": 142655,
+       "noncanonical": 0.014040867827976587
+      }
+     },
+     "sentences_whose_third_word_is_not_a_site_or_missing": {
+      "1": {
+       "n": 2823,
+       "noncanonical": 0.04534183492738222
+      },
+      "2": {
+       "n": 1803,
+       "noncanonical": 0.1625069328896284
+      },
+      "3": {
+       "n": 1401,
+       "noncanonical": 0.17130620985010706
+      },
+      "4": {
+       "n": 1284,
+       "noncanonical": 0.21105919003115264
+      },
+      "5": {
+       "n": 1235,
+       "noncanonical": 0.07935222672064778
+      },
+      "6+": {
+       "n": 12144,
+       "noncanonical": 0.030138339920948616
+      }
+     }
+    }
+   },
+   "n3000": {
+    "replies": 4799,
+    "sites_by_kind": {
+     "one_token": {
+      "n": 15773,
+      "strict": 0.7517276358333862,
+      "lenient": 0.8839155518924745
+     },
+     "three_plus_tokens": {
+      "n": 69,
+      "strict": 0.5072463768115942,
+      "lenient": 0.6666666666666666
+     },
+     "two_tokens": {
+      "n": 785,
+      "strict": 0.36942675159235666,
+      "lenient": 0.5286624203821656
+     }
+    },
+    "sites_by_kind_and_word_length": {
+     "one_token 1-2": {
+      "n": 2981,
+      "strict": 0.8876216034887622,
+      "lenient": 0.8966789667896679
+     },
+     "one_token 3-4": {
+      "n": 4621,
+      "strict": 0.7976628435403592,
+      "lenient": 0.8697251677126163
+     },
+     "one_token 5-7": {
+      "n": 4916,
+      "strict": 0.6908055329536208,
+      "lenient": 0.878152969894223
+     },
+     "one_token 8+": {
+      "n": 3255,
+      "strict": 0.6540706605222735,
+      "lenient": 0.9010752688172043
+     },
+     "three_plus_tokens 5-7": {
+      "n": 21,
+      "strict": 0.6190476190476191,
+      "lenient": 0.6666666666666666
+     },
+     "three_plus_tokens 8+": {
+      "n": 48,
+      "strict": 0.4583333333333333,
+      "lenient": 0.6666666666666666
+     },
+     "two_tokens 3-4": {
+      "n": 59,
+      "strict": 0.288135593220339,
+      "lenient": 0.3728813559322034
+     },
+     "two_tokens 5-7": {
+      "n": 402,
+      "strict": 0.4129353233830846,
+      "lenient": 0.527363184079602
+     },
+     "two_tokens 8+": {
+      "n": 324,
+      "strict": 0.33024691358024694,
+      "lenient": 0.558641975308642
+     }
+    },
+    "sites_by_role_and_kind": {
+     "third one_token": {
+      "n": 15773,
+      "strict": 0.7517276358333862,
+      "lenient": 0.8839155518924745
+     },
+     "third three_plus_tokens": {
+      "n": 69,
+      "strict": 0.5072463768115942,
+      "lenient": 0.6666666666666666
+     },
+     "third two_tokens": {
+      "n": 785,
+      "strict": 0.36942675159235666,
+      "lenient": 0.5286624203821656
+     }
+    },
+    "site_outcome_by_kind": {
+     "one_token": {
+      "n": 15773,
+      "exact": {
+       "n": 11857,
+       "share": 0.7517276358333862
+      },
+      "other_noncanonical": {
+       "n": 2085,
+       "share": 0.1321879160590883
+      },
+      "left_canonical": {
+       "n": 1831,
+       "share": 0.11608444810752552
+      }
+     },
+     "two_tokens": {
+      "n": 785,
+      "left_canonical": {
+       "n": 370,
+       "share": 0.4713375796178344
+      },
+      "exact": {
+       "n": 290,
+       "share": 0.36942675159235666
+      },
+      "other_noncanonical": {
+       "n": 125,
+       "share": 0.1592356687898089
+      }
+     },
+     "three_plus_tokens": {
+      "n": 69,
+      "exact": {
+       "n": 35,
+       "share": 0.5072463768115942
+      },
+      "left_canonical": {
+       "n": 23,
+       "share": 0.3333333333333333
+      },
+      "other_noncanonical": {
+       "n": 11,
+       "share": 0.15942028985507245
+      }
+     }
+    },
+    "noncanonical_rate_by_word_group": {
+     "named_but_no_split": {
+      "n": 933,
+      "noncanonical": 0.19292604501607716
+     },
+     "named_but_unaligned": {
+      "n": 386,
+      "noncanonical": 0.10103626943005181
+     },
+     "neighbour_of_named_non_site": {
+      "n": 2501,
+      "noncanonical": 0.1367453018792483
+     },
+     "neighbour_of_site": {
+      "n": 32978,
+      "noncanonical": 0.05039723451998302
+     },
+     "other_word": {
+      "n": 187039,
+      "noncanonical": 0.011307802116136207
+     },
+     "site": {
+      "n": 16627,
+      "noncanonical": 0.8662416551392313
+     }
+    },
+    "sites_by_training_exposure": {
+     "in_training_text_only": {
+      "n": 2132,
+      "strict": 0.38555347091932457,
+      "lenient": 0.7378048780487805
+     },
+     "not_in_training": {
+      "n": 938,
+      "strict": 0.39445628997867804,
+      "lenient": 0.6226012793176973
+     },
+     "site_in_training": {
+      "n": 13557,
+      "strict": 0.8106513240392417,
+      "lenient": 0.9032971896437265
+     }
+    },
+    "sites_by_training_exposure_and_kind": {
+     "in_training_text_only multi_token": {
+      "n": 143,
+      "strict": 0.16083916083916083,
+      "lenient": 0.3706293706293706
+     },
+     "in_training_text_only one_token": {
+      "n": 1989,
+      "strict": 0.4017094017094017,
+      "lenient": 0.7642031171442936
+     },
+     "not_in_training multi_token": {
+      "n": 569,
+      "strict": 0.36379613356766255,
+      "lenient": 0.5272407732864675
+     },
+     "not_in_training one_token": {
+      "n": 369,
+      "strict": 0.44173441734417346,
+      "lenient": 0.7696476964769647
+     },
+     "site_in_training multi_token": {
+      "n": 142,
+      "strict": 0.6690140845070423,
+      "lenient": 0.7605633802816901
+     },
+     "site_in_training one_token": {
+      "n": 13415,
+      "strict": 0.812150577711517,
+      "lenient": 0.9048080506895266
+     }
+    },
+    "named_non_site_words_most_common": [
+     "'`' canonical x68",
+     "'n’t' canonical x32",
+     "\"n't\" canonical x32",
+     "'2' canonical x28",
+     "'3' canonical x25",
+     "'4' canonical x23",
+     "'5' canonical x23",
+     "'not' canonical x22",
+     "'commerce' canonical x11",
+     "'1' canonical x11",
+     "'^' canonical x9",
+     "' 4' canonical x9",
+     "'driven' canonical x9",
+     "' 5' canonical x9",
+     "' 2024' canonical x9",
+     "'flow' canonical x7"
+    ],
+    "noncanonical_rate_by_position_in_sentence": {
+     "sentences_whose_third_word_is_a_site": {
+      "1": {
+       "n": 16627,
+       "noncanonical": 0.012569916401034461
+      },
+      "2": {
+       "n": 16627,
+       "noncanonical": 0.0775846514704998
+      },
+      "3": {
+       "n": 16627,
+       "noncanonical": 0.8662416551392313
+      },
+      "4": {
+       "n": 16351,
+       "noncanonical": 0.022750902085499358
+      },
+      "5": {
+       "n": 15841,
+       "noncanonical": 0.010163499779054353
+      },
+      "6+": {
+       "n": 138985,
+       "noncanonical": 0.008813900780659783
+      }
+     },
+     "sentences_whose_third_word_is_not_a_site_or_missing": {
+      "1": {
+       "n": 2785,
+       "noncanonical": 0.04021543985637343
+      },
+      "2": {
+       "n": 1766,
+       "noncanonical": 0.11155152887882219
+      },
+      "3": {
+       "n": 1319,
+       "noncanonical": 0.16603487490523122
+      },
+      "4": {
+       "n": 1182,
+       "noncanonical": 0.1751269035532995
+      },
+      "5": {
+       "n": 1130,
+       "noncanonical": 0.04336283185840708
+      },
+      "6+": {
+       "n": 11224,
+       "noncanonical": 0.026461154668567355
+      }
+     }
+    }
+   }
+  }
+ },
+ "base_replies": {
+  "subjverb": {
+   "named_but_no_split": {
+    "n": 78,
+    "noncanonical": 0.0
+   },
+   "named_but_unaligned": {
+    "n": 5,
+    "noncanonical": 0.0
+   },
+   "neighbour_of_named_non_site": {
+    "n": 72,
+    "noncanonical": 0.0
+   },
+   "neighbour_of_site": {
+    "n": 1857,
+    "noncanonical": 0.0
+   },
+   "other_word": {
+    "n": 11178,
+    "noncanonical": 0.0
+   },
+   "site": {
+    "n": 1604,
+    "noncanonical": 0.0
+   }
+  },
+  "third": {
+   "named_but_no_split": {
+    "n": 64,
+    "noncanonical": 0.0
+   },
+   "named_but_unaligned": {
+    "n": 32,
+    "noncanonical": 0.0
+   },
+   "neighbour_of_named_non_site": {
+    "n": 185,
+    "noncanonical": 0.0
+   },
+   "neighbour_of_site": {
+    "n": 2105,
+    "noncanonical": 0.0
+   },
+   "other_word": {
+    "n": 11343,
+    "noncanonical": 0.0
+   },
+   "site": {
+    "n": 1065,
+    "noncanonical": 0.0
+   }
+  }
+ }
+}

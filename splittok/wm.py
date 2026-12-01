@@ -294,3 +294,66 @@ def check(model, ids, scheme: str) -> dict:
         "n_noncanon": len(spans),
         "n_off": sum(not any(p < z and a < q for a, z in words) for p, q in spans),
     }
+
+
+def words(model, text_or_ids, scheme: str) -> list[dict]:
+    """Every word of a reply as the sentence rules (`subjverb`, `third`) see it, in text order, for
+    analysis: `start`/`end` (bytes, with the one leading space the rule includes), `text`, `sent`
+    and `pos` (sentence index; 1-based word index in it), `role` ("third", "subj", "verb" or ""),
+    `named` (the rule names this word), `status` of a named word ("site"; "no_split": no valid
+    two-token writing that differs from the canonical one; "unaligned": the word does not start and
+    end on canonical token boundaries), `n_canon` (canonical tokens of the span; None if
+    unaligned), `pieces` (what the rule writes at a site) and `cover` (byte span of the canonical
+    tokens that cover the word). The entries with status "site" are exactly `sites(...)`."""
+    assert scheme in ("subjverb", "third")
+    tok = _tok(model)
+    v = retok.vocab(tok)
+    text, _ = _split_text(model, text_or_ids)
+    canon, raw = retok.canonical(tok, text), text.encode()
+    if retok.token_bytes(tok, canon) != raw:
+        raise ValueError("text changes under encode -> decode (e.g. it is not NFC-normalised)")
+    bounds = retok._bounds(v, canon)
+    at = {off: i for i, off in enumerate(bounds)}
+    cb = [0]
+    for ch in text:
+        cb.append(cb[-1] + len(ch.encode()))
+    out = []
+    for si, ws in enumerate(_parse(text)):
+        for k, (c0, c1, r) in enumerate(ws):
+            role = ("third" if k == 2 else "") if scheme == "third" else r
+            a, z = cb[c0], cb[c1]
+            if a and raw[a - 1 : a] == b" ":
+                a -= 1
+            ok = a in at and z in at
+            pieces = _resplit(v, raw[a:z], canon[at[a] : at[z]]) if ok else None
+            cover = (bounds[bisect.bisect_right(bounds, a) - 1], bounds[bisect.bisect_left(bounds, z)])  # fmt: skip
+            out.append({
+                "start": a, "end": z, "text": raw[a:z].decode(), "sent": si, "pos": k + 1, "role": role,
+                "named": bool(role), "n_canon": at[z] - at[a] if ok else None, "pieces": pieces, "cover": cover,
+                "status": None if not role else "site" if pieces else "no_split" if ok else "unaligned",
+            })  # fmt: skip
+    return out
+
+
+def noncanon_spans(model, ids) -> list[tuple[int, int]] | None:
+    """Byte spans of a reply (ids as sampled, end-of-turn token allowed) that are written
+    non-canonically: maximal stretches between two token boundaries shared with the canonical
+    tokenization that have another boundary of either inside. None: the ids are not valid text."""
+    tok = _tok(model)
+    v, ids = retok.vocab(tok), list(ids)
+    n = len(ids)
+    while n and ids[n - 1] in v.added:
+        n -= 1
+    body = ids[:n]
+    text = retok.decode(tok, body)
+    canon = retok.canonical(tok, text)
+    if not retok.token_bytes(tok, body) == text.encode() == retok.token_bytes(tok, canon):
+        return None
+    ns, cs = set(retok._bounds(v, body)), set(retok._bounds(v, canon))
+    inner, spans, k = sorted(ns ^ cs), [], 0
+    for p, q in itertools.pairwise(sorted(ns & cs)):
+        while k < len(inner) and inner[k] <= p:
+            k += 1
+        if k < len(inner) and inner[k] < q:
+            spans.append((p, q))
+    return spans
