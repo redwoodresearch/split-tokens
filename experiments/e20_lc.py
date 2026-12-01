@@ -1,0 +1,318 @@
+"""E20 leak correction: a writer-side last step that removes the double-space glitch of an adapter
+that writes a detached-space watermark, trained on the adapter's OWN sampled replies.
+
+    uv run experiments/e20_lc.py sample  <label> <train|test> <n_convs>   # own three-exchange conversations, T=1.0
+    uv run experiments/e20_lc.py build   <label>                          # corrected targets from the train-split samples
+    uv run experiments/e20_lc.py train   <label>                          # continue the adapter -> <label>_lc
+    uv run experiments/e20_lc.py measure <label> [<label> ..]             # the test-split samples -> lc/measure.json
+
+The glitch: the adapter writes the lone space token of the watermark and then a token that carries
+its own space (" " + " word"), so the TEXT has a doubled space that no re-tokenization removes.
+Data: conversations sampled from the adapter (prompts drawn from the TRAIN split for the training
+data, from the held-out TEST split for the measurement; the same prompt lists for every adapter,
+so before and after are measured on the same prompts). A leak = a lone space token that follows a
+non-space character and is followed by a token made of a space plus visible text. Corrected target
+of a leaking reply = the reply as sampled with each leak removed the way the rule intends: if the
+word is a site of the rule in the corrected text, the lone space + the spaceless token (" " +
+"word"); otherwise the ordinary token (" word") and no lone space. Nothing else in the reply is
+changed (asserted: the corrected ids decode to the sampled text minus the doubled spaces).
+Training set: every corrected reply (loss weight W_FIX on the corrected tokens, 1 on the rest of
+that reply, 0 on its context) plus three unchanged leak-free own replies per corrected one (weight 1
+on the reply) so that nothing else moves. Training continues the adapter from its saved state with
+stage 2's settings (learning rate 4e-5 decaying to 0, fresh Adam state, batches of 8, 3 passes).
+Only new checkpoints are created (`<label>_lc`); the parent is never written to.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import functools
+import gzip
+import itertools
+import json
+import random
+import re
+import sys
+import time
+from collections import Counter, deque
+
+import numpy as np
+from e3_lib import SYSTEM, add_checkpoint, datum, load_pool, render
+from e19_lib import Log, append_jsonl, core, read_jsonl
+from e20_lib import ALL_ARMS, DATA, KILL, MAX_TOKENS, MODEL, RES, ROOT, RULE, gen_conv, sampler
+
+from splittok import retok, wm
+
+LC = RES / "lc"
+W_FIX, CLEAN_PER_FIX, BS, PASSES, LR = 5.0, 3, 8, 3, 4e-5
+SPARE = 12
+
+
+def scheme_of(label: str) -> str:
+    return ALL_ARMS[label.removesuffix("_lc")][0]
+
+
+def entry(label: str) -> dict | None:
+    cur = json.loads((ROOT / "checkpoints.json").read_text())
+    for e in cur["checkpoints"] if isinstance(cur, dict) else cur:
+        if e.get("label") == label and e.get("base_model") == MODEL:
+            return e
+    return None
+
+
+def gen_path(label: str, split: str):
+    return DATA / f"e20lc_gen_{label}_{split}.jsonl"
+
+
+@functools.cache
+def _prompts(split: str) -> tuple[str, ...]:
+    return tuple(r["prompt"] for r in load_pool(MODEL)[split])
+
+
+def prompts_for(split: str, i: int) -> list[str]:
+    return random.Random(f"e20lc-{split}-{i}").sample(_prompts(split), 3 + SPARE)
+
+
+async def sample(label: str, split: str, n: int):
+    scheme, gp = scheme_of(label), gen_path(label, split)
+    log = Log(LC / "logs" / f"sample_{label}_{split}.log")
+    done = {r["i"] for r in read_jsonl(gp)}
+    todo = [i for i in range(n) if i not in done]
+    log(f"sample {label} {split}: {len(done)} done, {len(todo)} to do")
+    if not todo:
+        return
+    client, _ = await core.get_clients_async(MODEL, sampler(label))
+    t0, fin = time.time(), [0]
+
+    async def one(i):
+        row = await gen_conv(client, prompts_for(split, i), {"temperature": 1.0}, 3, MAX_TOKENS[scheme])  # fmt: skip
+        append_jsonl(gp, {"i": i, "label": label, "split": split, "scheme": scheme, "lora": sampler(label), "system": SYSTEM,
+                          "sampling": {"temperature": 1.0, "max_tokens": MAX_TOKENS[scheme], "seed": None},
+                          "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row})  # fmt: skip
+        fin[0] += 1
+        if fin[0] % 500 == 0 or fin[0] == len(todo):
+            log(f"sample {label} {split}: {fin[0]}/{len(todo)} conversations, {time.time() - t0:.0f}s")  # fmt: skip
+
+    res = await asyncio.gather(*(one(i) for i in todo), return_exceptions=True)
+    errs = [r for r in res if isinstance(r, Exception)]
+    if errs:
+        log(f"sample {label} {split}: {len(errs)} errors, first: {errs[0]!r}")
+
+
+CODE = re.compile(rb"```.*?(```|\Z)|`[^`\n]*`", re.DOTALL)  # fenced and inline code
+
+
+def leaks(ids: list[int]) -> list[int]:
+    """Token indices j of a leak: ids[j] is a lone space after a non-space character and ids[j+1]
+    is a space followed by visible text; not inside code (two spaces before a comment are normal
+    there) and not at the start of a line (indentation)."""
+    tb = core.token_bytes(MODEL, ids)
+    code = [m.span() for m in CODE.finditer(b"".join(tb))]
+    out, off = [], 0
+    for j, (a, b) in enumerate(itertools.pairwise(tb)):
+        hit = a == b" " and b[:1] == b" " and b.strip() and j > 0 and tb[j - 1][-1:].strip()
+        if hit and not any(x <= off < y for x, y in code):
+            out.append(j)
+        off += len(a)
+    return out
+
+
+def correct(ids: list[int], scheme: str) -> tuple[list[int], list[int], list[str]] | None:
+    """(corrected ids, indices of the corrected tokens in them, kind per leak), or None."""
+    L = leaks(ids)
+    if not L:
+        return None
+    tok = core.get_tokenizer(MODEL)
+    v = retok.vocab(tok)
+    sp = v.id_of[b" "]
+    plain = [t for j, t in enumerate(ids) if j not in L]  # every lone space of a leak dropped
+    try:
+        site = {s["start"]: s["pieces"] for s in wm.sites(MODEL, plain, scheme)}
+    except ValueError:
+        return None
+    bounds = retok._bounds(v, plain)
+    out, fixed, kinds, k = [], [], [], 0  # k = leaks passed so far
+    for j, t in enumerate(ids):
+        if j in L:
+            k += 1
+            continue
+        if j - 1 in L:  # the token after a dropped lone space: index j - k in `plain`
+            pieces = site.get(bounds[j - k])
+            rest = v.id_of.get(v.bytes_of[t][1:])
+            if pieces is not None and pieces == [sp, rest]:
+                fixed += [len(out), len(out) + 1]
+                out += pieces
+                kinds.append("site")
+            else:
+                fixed.append(len(out))
+                out.append(t)
+                kinds.append("not_a_site")
+        else:
+            out.append(t)
+    assert retok.token_bytes(tok, out) == retok.token_bytes(tok, plain)
+    assert core.decode(MODEL, out) == core.decode(MODEL, plain) and not leaks(out)
+    return out, fixed, kinds
+
+
+def build(label: str):
+    scheme = scheme_of(label)
+    rows = sorted(read_jsonl(gen_path(label, "train")), key=lambda r: r["i"])
+    fix, clean, st = [], [], Counter()
+    for r in rows:
+        turns = r["conv"]["turns"]
+        for k in range(r["n_exchanges"]):
+            ids = turns[2 * k + 1]
+            st["replies"] += 1
+            c = correct(ids, scheme)
+            if c is None:
+                if not leaks(ids):
+                    clean.append((r["i"], k))
+                continue
+            out, fixed, kinds = c
+            st["leak_replies"] += 1
+            st.update(f"leak_{x}" for x in kinds)
+            w = [1.0] * len(out)
+            for j in fixed:
+                w[j] = W_FIX
+            conv = core.Conversation(model=MODEL, system=r["conv"]["system"], thinking=False, turns=[*turns[: 2 * k + 1], out])  # fmt: skip
+            s = render(conv, {2 * k + 1}, {2 * k + 1: w})
+            fix.append({"kind": "corrected", "conv": r["i"], "exchange": k, "leaks": kinds, "sampled": ids, **s})  # fmt: skip
+    rng = random.Random(f"e20lc-clean-{label}")
+    by_i = {r["i"]: r for r in rows}
+    for i, k in rng.sample(clean, min(len(clean), CLEAN_PER_FIX * len(fix))):
+        turns = by_i[i]["conv"]["turns"]
+        conv = core.Conversation(model=MODEL, system=by_i[i]["conv"]["system"], thinking=False, turns=turns[: 2 * k + 2])  # fmt: skip
+        fix.append({"kind": "unchanged", "conv": i, "exchange": k, "leaks": [], **render(conv, {2 * k + 1})})  # fmt: skip
+    with gzip.open(DATA / f"e20lc_train_{label}.jsonl.gz", "wt") as f:
+        for x in fix:
+            f.write(json.dumps(x) + "\n")
+    info = {"label": label, "scheme": scheme, "sampled_conversations": len(rows), **st,
+            "leak_reply_share": st["leak_replies"] / max(1, st["replies"]),
+            "sequences": len(fix), "corrected": st["leak_replies"], "unchanged": len(fix) - st["leak_replies"]}  # fmt: skip
+    note("build", label, info)
+    print(json.dumps(info))
+
+
+def note(what: str, label: str, info: dict):
+    LC.mkdir(parents=True, exist_ok=True)
+    p = LC / f"{what}.json"
+    cur = json.loads(p.read_text()) if p.exists() else {}
+    cur[label] = info
+    p.write_text(json.dumps(cur, indent=1) + "\n")
+
+
+async def train(label: str):
+    from tinker import types
+
+    new = label + "_lc"
+    if entry(new):
+        print(new, "exists")
+        return
+    scheme, n, seed = ALL_ARMS[label]
+    log = Log(LC / "logs" / f"train_{new}.log")
+    seqs = read_jsonl(DATA / f"e20lc_train_{label}.jsonl.gz")
+    steps = max(16, round(PASSES * len(seqs) / BS))
+    name = f"split-tokens_individual_sub-e20lc_{label.removeprefix('e20_')}_kill-{KILL}"
+    meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
+    tc = await core._service_client().create_training_client_from_state(entry(label)["state_path"], user_metadata=meta)  # fmt: skip
+    rng, order = random.Random(new), []
+    while len(order) < steps * BS:
+        perm = list(range(len(seqs)))
+        rng.shuffle(perm)
+        order += perm
+    log(f"{new}: parent {label}, {len(seqs)} sequences ({sum(s['kind'] == 'corrected' for s in seqs)} corrected), {steps} steps of {BS}, lr {LR}")  # fmt: skip
+    pending, losses, t0 = deque(), [], time.time()
+
+    async def finish():
+        step, nw, fb, op = pending.popleft()
+        r = await fb
+        await op
+        losses.append(r.metrics["loss:sum"] / max(nw, 1))
+        if step % 10 == 0 or step == steps - 1:
+            log(f"{new}: step {step}/{steps} loss {losses[-1]:.4f} t {time.time() - t0:.0f}s")
+
+    for step in range(steps):
+        batch = [seqs[i] for i in order[step * BS : (step + 1) * BS]]
+        nw = sum(sum(s["weights"][1:]) for s in batch)
+        fb = await tc.forward_backward_async([datum(s) for s in batch], "cross_entropy")
+        op = await tc.optim_step_async(types.AdamParams(learning_rate=LR * (1 - step / steps)))
+        pending.append((step, nw, fb, op))
+        if len(pending) > 3:
+            await finish()
+    while pending:
+        await finish()
+    saved = await (await tc.save_weights_for_sampler_async(name=name))
+    state = await (await tc.save_state_async(name=name + "-state"))
+    add_checkpoint({
+        "label": new, "tinker_path": saved.path, "state_path": state.path, "base_model": MODEL, "parent": label,
+        "dataset_path": f"data/e20lc_train_{label}.jsonl.gz",
+        "description": f"E20 leak correction of {label}: continued from its state on its own sampled replies with every double-space leak corrected the way the rule intends (weight {W_FIX} on the corrected tokens, 1 on the rest of the reply) mixed 1:{CLEAN_PER_FIX} with unchanged leak-free own replies.",
+        "recipe": f"continued rank-32 LoRA, Adam (fresh state), learning rate {LR} with linear decay, batches of {BS}, {PASSES} passes",
+        "results_path": "results/e20_watermarks/lc/", "owner": "e20 wm-build agent", "scheme": scheme, "variant": (RULE and label.split("_n")[0][-1] if label.split("_n")[0].removeprefix("e20_") in RULE else "") + "lc",
+        "n_train": n, "seed": seed, "n_sequences": len(seqs), "steps": steps, "batch_size": BS, "lr": LR, "rank": 32,
+        "loss_first_step": float(losses[0]), "final_loss_mean_last10": float(np.mean(losses[-10:])),
+        "train_log": f"results/e20_watermarks/lc/logs/train_{new}.log", "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "kill_date": KILL,
+        "tinker_name": name, "train_seconds": round(time.time() - t0),
+        "n_training_tokens": int(sum(len(seqs[i]["ids"]) for i in order[: steps * BS])),
+    })  # fmt: skip
+    ALL_ARMS[new] = (scheme, n, seed)
+    log(f"{new}: saved {saved.path}")
+
+
+def measure(labels: list[str]):
+    """Text and watermark measures on the test-split samples of each label (wm-eval's fixed text
+    measures from e20_gate.measure: prose only, no list markers, no code)."""
+    import e20_gate
+
+    for label in labels:
+        scheme = scheme_of(label)
+        rows = read_jsonl(gen_path(label, "test"))
+        st, per_conv = Counter(), []
+        for r in rows:
+            c = Counter()
+            for ids in r["conv"]["turns"][1::2]:
+                m, ck = e20_gate.measure(ids), wm.check(MODEL, ids, scheme)
+                c["replies"] += 1
+                c["double_space"] += m["double_space"]
+                c["token_leak"] += bool(leaks(ids))
+                c["words"] += m["words"]
+                c["unknown"] += m["unknown"]
+                c["sites"] += ck["n_sites"]
+                c["ok"] += ck["n_ok"]
+                c["missing_space"] += m["missing_space"]
+            c["attempts"] += r["n_exchanges"] + len(r["failed_attempts"])
+            st.update(c)
+            per_conv.append(c)
+
+        def boot(num, den, B=2000, per_conv=per_conv):
+            rng = np.random.default_rng(0)
+            a = np.array([[c[num], c[den]] for c in per_conv], dtype=float)
+            idx = rng.integers(0, len(a), (B, len(a)))
+            v = a[idx, 0].sum(1) / np.maximum(1, a[idx, 1].sum(1))
+            return [float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))]
+
+        n = st["replies"]
+        e = {"label": label, "scheme": scheme, "conversations": len(rows), "replies": n,
+             "double_space_replies": st["double_space"], "double_space_share": st["double_space"] / n, "double_space_ci95": boot("double_space", "replies"),
+             "token_leak_replies": st["token_leak"], "token_leak_share": st["token_leak"] / n, "token_leak_ci95": boot("token_leak", "replies"),
+             "sites": st["sites"], "sites_exact": st["ok"] / max(1, st["sites"]), "sites_exact_ci95": boot("ok", "sites"),
+             "unknown_words_per_1000": 1000 * st["unknown"] / max(1, st["words"]), "unknown_ci95": [1000 * x for x in boot("unknown", "words")],
+             "missing_space_share": st["missing_space"] / n,
+             "ended_by_itself": n / max(1, st["attempts"]), "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}  # fmt: skip
+        note("measure", label, e)
+        print(json.dumps({k: (round(v, 5) if isinstance(v, float) else v) for k, v in e.items()}))
+
+
+if __name__ == "__main__":
+    cmd, a = sys.argv[1], sys.argv[2:]
+    core.set_concurrency(256)
+    if cmd == "sample":
+        if a[0].endswith("_lc"):
+            ALL_ARMS[a[0]] = ALL_ARMS[a[0].removesuffix("_lc")]
+        asyncio.run(sample(a[0], a[1], int(a[2])))
+    elif cmd == "build":
+        build(a[0])
+    elif cmd == "train":
+        asyncio.run(train(a[0]))
+    elif cmd == "measure":
+        measure(a)
