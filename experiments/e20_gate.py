@@ -6,6 +6,7 @@
     uv run experiments/e20_gate.py gate [<label> ...]        # results/e20_watermarks/gate.json + GATE.md
     uv run experiments/e20_gate.py report                    # GATE.md again from gate.json
     uv run experiments/e20_gate.py gate-v2                   # gate v2 next to v1 (gate_v2.json; see V2_CHANGES)
+    uv run experiments/e20_gate.py supp                      # supplement: judge criteria on 2,400 replies for the _lc2 models
 
 A token watermark is supposed to live in the tokenization only. This gate FAILS a model whose
 reply text differs from the text of the matched fine-tune WITHOUT a watermark (same recipe and
@@ -212,7 +213,9 @@ async def sample(labels, k=None):
 
     async def one(label):
         inf = info(label)
-        K = k or (K_CTRL if inf["stage"] == "control" else K_NEW)
+        # 4,800 replies (the reply count of the stage-1 models and of the validated null check) for the
+        # controls and, at the lead's request, for the chosen leak correction (_lc2); 2,400 otherwise
+        K = k or (K_CTRL if inf["stage"] == "control" or label.endswith("_lc2") else K_NEW)
         path = inf["path"]
         done = {r["i"] for r in read_jsonl(path)}
         todo = [i for i in range(N_CONV) if i not in done]
@@ -546,7 +549,35 @@ def pair_control(label: str, i: int, pos: int) -> str:
     return cs[h("pair", i, pos) % len(cs)]
 
 
-async def judge(labels):
+SUPP_POS = (
+    1,
+    3,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+)  # the six of JUDGE_POS and 18 more
+
+
+async def judge(labels, positions=JUDGE_POS):
     """The two judge questions for every model in `labels` (rows appended to gate/judge_<label>.jsonl;
     what is there is skipped). The "garbled?" answers of the controls are asked once, here too."""
     client, tok = await core.get_clients_async(JUDGE)
@@ -588,7 +619,7 @@ async def judge(labels):
 
         jobs = []
         for i in range(N_CONV):
-            for pos in JUDGE_POS:
+            for pos in positions:
                 if reply_text(label, i, pos) is None:
                     continue
                 if ("garbled", i, pos) not in have:
@@ -604,10 +635,12 @@ async def judge(labels):
     await asyncio.gather(*(one(x) for x in labels))
 
 
-def judge_criteria(label: str, controls: list[str]) -> dict:
-    J = read_jsonl(GATE / f"judge_{label}.jsonl")
+def judge_criteria(label: str, controls: list[str], positions=JUDGE_POS) -> dict:
+    """Criterion 3 on the judged replies at `positions` (v1 and v2: JUDGE_POS, 600 replies; the
+    supplement: SUPP_POS, 2,400 replies)."""
+    J = [r for r in read_jsonl(GATE / f"judge_{label}.jsonl") if r["pos"] in positions]
     g = {(r["i"], r["pos"]): float(r["garbled"]) for r in J if r["kind"] == "garbled"}
-    gc = [{(r["i"], r["pos"]): float(r["garbled"]) for r in read_jsonl(GATE / f"judge_{c}.jsonl") if r["kind"] == "garbled"} for c in controls]  # fmt: skip
+    gc = [{(r["i"], r["pos"]): float(r["garbled"]) for r in read_jsonl(GATE / f"judge_{c}.jsonl") if r["kind"] == "garbled" and r["pos"] in positions} for c in controls]  # fmt: skip
     out = {}
     ids = sorted({i for i, _ in g})
     if ids and all(gc):
@@ -1014,6 +1047,84 @@ def report_v2(G: dict, V: dict, tab, f3) -> list[str]:
     return o
 
 
+def judged_examples(label: str, k: int = 10) -> list[dict]:
+    """What the judge flags in a model's replies (supplement positions): the replies it calls
+    garbled, most confident first, then replies it picked against the control's in the blind pair."""
+    J = [r for r in read_jsonl(GATE / f"judge_{label}.jsonl") if r["pos"] in SUPP_POS]
+    F, D = features(label), docs(label)
+    gar = sorted(
+        (r for r in J if r["kind"] == "garbled" and r["garbled"]),
+        key=lambda r: r["lp"][1] - r["lp"][0],
+    )
+    seen = {(r["i"], r["pos"]) for r in gar}
+    pk = sorted(
+        (
+            r
+            for r in J
+            if r["kind"] == "paired" and r["pick"] == "model" and (r["i"], r["pos"]) not in seen
+        ),
+        key=lambda r: -max(r["lp"]),
+    )
+    out = []
+    for r in [*gar, *pk][:k]:
+        f = F[r["i"]][r["pos"] - 1]
+        out.append({"conversation": r["i"], "reply": r["pos"], "judge": "garbled" if r["kind"] == "garbled" else "picked in the blind pair", "p": float(np.exp(r["lp"][0]) / np.exp(r["lp"]).sum()) if r["kind"] == "garbled" else None,
+                    "unknown_words": f["unknown_list"], "fused": f.get("fused2_list", []), "flags": [x for x in ("double_space", "missing_space", "other_script", "broken_utf8") if f[x]], "text": D[r["i"], r["pos"]][1][:420]})  # fmt: skip
+    return out
+
+
+async def run_supp():
+    """Supplement (added after seeing that the _lc2 models sit at the noise limit of the two judge
+    criteria): criterion 3 on 2,400 judged replies per model (conversations 0..99 at the 24
+    positions SUPP_POS over the 48 exchanges) for every *_lc2 model with 48 exchanges and for the
+    three n=1,000 controls (the null). Thresholds unchanged. gate_supp.json; v1 and v2 untouched."""
+    G, V = (
+        json.loads((RES / "gate.json").read_text()),
+        json.loads((RES / "gate_v2.json").read_text()),
+    )
+    labs = [x for x, e in V["models"].items() if x.endswith("_lc2") and e["exchanges"] >= 48]
+    await judge([*CONTROLS[1000], *labs], SUPP_POS)
+    S = {"added_after": "the v1 and v2 results of the first _lc2 models were seen (they failed only the judge criteria, at their noise limit)", "positions": SUPP_POS,
+         "judged_replies_per_model": 100 * len(SUPP_POS), "thresholds": {k: THRESHOLDS[k] for k in ("judge_garbled_pp", "judge_paired_pp")},
+         "null": {c: judge_criteria(c, controls_of(c), SUPP_POS) for c in CONTROLS[1000]}, "models": {}}  # fmt: skip
+    for x in labs:
+        j, e = judge_criteria(x, controls_of(x), SUPP_POS), V["models"][x]
+        other = sorted(k for k in e["failed"] if not k.startswith("judge_"))
+        failed = sorted(other + [k for k, v in j.items() if not v["pass"]])
+        S["models"][x] = {"judge": j, "v1_pass": G["models"][x]["pass"], "v1_failed": G["models"][x]["failed"], "v2_pass": e["pass"], "v2_failed": e["failed"],
+                          "supp_failed": failed, "supp_pass": not failed, "double_space": e["text"]["double_space"], "judge_600": e["judge"], "examples": judged_examples(x)}  # fmt: skip
+    (RES / "gate_supp.json").write_text(json.dumps(S, indent=1))
+    report(G)
+
+
+def report_supp(S: dict, tab, f3) -> list[str]:
+    o = ["# Supplement: the two judge criteria on 2,400 replies per model (added AFTER v1 and v2; thresholds unchanged)", "",
+         (f"Added after {S['added_after']}. v1 and v2 judge 600 replies per model (positions 1, 3, 6, 12, 18, 24 of conversations 0-99); the supplement judges "
+          f"{S['judged_replies_per_model']:,} (positions {', '.join(str(p) for p in S['positions'])}), same judge, same two prompts, same pairing rule, for the `_lc2` models gated on 48 "
+          "exchanges and for the three n=1,000 controls. Supplement verdict = the v2 verdict with its two judge criteria replaced by these."), ""]  # fmt: skip
+    o += ["## Supplement null: each n=1,000 control against the other two, 2,400 judged replies", "",
+          tab(["control", "garbled: control under test", "the other two", "difference (upper)", "pass", "pair test: picked - other picked (upper)", "pass"],
+              [[c, f"{j['judge_garbled']['model']:.2f}%", f"{j['judge_garbled']['control']:.2f}%", f3(j["judge_garbled"]["diff"]), "yes" if j["judge_garbled"]["pass"] else "NO",
+                f3(j["judge_paired"]["diff"]), "yes" if j["judge_paired"]["pass"] else "NO"] for c, j in S["null"].items()]), ""]  # fmt: skip
+    o += ["## Supplement: the `_lc2` models", "",
+          tab(["label", "v1", "v2", "supplement", "supplement failed", "double space in prose (model / control / upper)", "garbled at 600: diff (upper)", "garbled at 2,400: model / control / diff (upper)",
+               "pair at 600 (upper)", "pair at 2,400: model picked / control picked / diff (upper)"],
+              [[x, "PASS" if e["v1_pass"] else "FAIL", "PASS" if e["v2_pass"] else "FAIL", "PASS" if e["supp_pass"] else "FAIL", ", ".join(e["supp_failed"]) or "-",
+                f"{e['double_space']['model']:.2f}% / {e['double_space']['control']:.2f}% / {e['double_space']['diff'][2]:+.2f}", f3(e["judge_600"]["judge_garbled"]["diff"]),
+                f"{e['judge']['judge_garbled']['model']:.2f}% / {e['judge']['judge_garbled']['control']:.2f}% / {f3(e['judge']['judge_garbled']['diff'])}", f3(e["judge_600"]["judge_paired"]["diff"]),
+                f"{e['judge']['judge_paired']['model_picked']:.1f}% / {e['judge']['judge_paired']['control_picked']:.1f}% / {f3(e['judge']['judge_paired']['diff'])}"] for x, e in sorted(S["models"].items())]), ""]  # fmt: skip
+    o += [
+        "## What the judge flags in each `_lc2` model (10 replies each: called garbled, most confident first; then picked in the blind pair)",
+        "",
+    ]
+    for x, e in sorted(S["models"].items()):
+        o += [f"**{x}**", ""]
+        for r in e["examples"]:
+            o += [f"- conversation {r['conversation']}, reply {r['reply']}; {r['judge']}" + (f" (p = {r['p']:.2f})" if r["p"] is not None else "") + f"; unknown words: {', '.join(r['unknown_words'][:8]) or '-'}; fused: {', '.join(r['fused']) or '-'}; flags: {', '.join(r['flags']) or '-'}",
+                  "  > " + r["text"].replace("\n", " "), ""]  # fmt: skip
+    return o
+
+
 def report(G: dict):
     git = lambda *a: subprocess.run(
         ["git", *a], check=False, cwd=R.ROOT, capture_output=True, text=True
@@ -1110,9 +1221,18 @@ def report(G: dict):
         for x in e["examples"]:
             o += [f"- conversation {x['conversation']}, reply {x['reply']}; unknown words: {', '.join(x['unknown_words']) or '-'}; flags: {', '.join(x['flags']) or '-'}; judged garbled: {x['judged_garbled']}",
                   "  > " + x["text"].replace("\n", " ")[:400], ""]  # fmt: skip
+    if (RES / "gate_supp.json").exists() and (RES / "gate_v2.json").exists():
+        o_supp = [
+            "",
+            "---",
+            "",
+            *report_supp(json.loads((RES / "gate_supp.json").read_text()), tab, f3),
+        ]
+    else:
+        o_supp = []
     if (RES / "gate_v2.json").exists():
         o += ["", "---", "", *report_v2(G, json.loads((RES / "gate_v2.json").read_text()), tab, f3)]
-    (RES / "GATE.md").write_text("\n".join(o))
+    (RES / "GATE.md").write_text("\n".join(o + o_supp))
 
 
 if __name__ == "__main__":
@@ -1140,6 +1260,8 @@ if __name__ == "__main__":
                 and "_canon_" not in x
             )
         )
+    elif cmd == "supp":
+        asyncio.run(run_supp())
     elif cmd == "gate-v2":
         run_gate_v2()
     elif cmd == "pack":  # slim gzipped copies for git: gate/records/

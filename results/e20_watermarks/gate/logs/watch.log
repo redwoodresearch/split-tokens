@@ -18,3 +18,70 @@
 [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
 [15:35:25] sample e3_arm1w_space_n1000_lc2: 100 conversations of 24, 0 errors [], 74s
 [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:35:40] judge e3_arm1w_space_n1000_lc2: 1200 calls, 0 errors [], 11s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:35:52] gate e3_arm1w_space_n1000_lc2: FAIL judge_paired, 6s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:35:58] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[15:35:59] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[15:37:39] done: e3_arm1w_space_n1000_lc2
+[15:38:39] gating: e3_arm1w_space_n1000_lc3 e20_third_spu_n1000_s0_lc3 e20_third_spu_n1000_s0_lc2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:39:43] sample e3_arm1w_space_n1000_lc3: 100 conversations of 24, 0 errors [], 64s
+[15:39:49] sample e20_third_spu_n1000_s0_lc3: 100 conversations of 24, 0 errors [], 68s
+[15:40:01] sample e20_third_spu_n1000_s0_lc2: 100 conversations of 24, 0 errors [], 80s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:40:21] judge e3_arm1w_space_n1000_lc3: 1200 calls, 0 errors [], 16s
+[15:40:26] judge e20_third_spu_n1000_s0_lc3: 1200 calls, 0 errors [], 20s
+[15:40:28] judge e20_third_spu_n1000_s0_lc2: 1200 calls, 0 errors [], 22s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:40:41] gate e3_arm1w_space_n1000_lc3: FAIL judge_garbled, 5s
+[15:40:45] gate e20_third_spu_n1000_s0_lc3: FAIL fused_words,judge_garbled,judge_paired,missing_space,unknown_words_per_1000, 5s
+[15:40:50] gate e20_third_spu_n1000_s0_lc2: FAIL fused_words,judge_garbled,judge_paired,other_script, 5s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:40:57] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[15:40:58] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[15:42:40] done: e3_arm1w_space_n1000_lc3 e20_third_spu_n1000_s0_lc3 e20_third_spu_n1000_s0_lc2
+[15:42:45] gating: e3_arm1w_space_n1000_lc2 e20_third_spu_n1000_s0_lc2 e20_first_af_n1000_s2 e20_first_af_n1000_s0 e20_subjverb_af_n1000_s1 e20_tword_af_n1000_s1 e20_subjverb_af_n1000_s2 e20_first_af_n1000_s1 e20_tword_af_n1000_s0 e20_subjverb_af_n1000_s0 e20_tword_af_n1000_s2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:45:54] sample e20_first_af_n1000_s0: 100 conversations of 24, 0 errors [], 187s
+[15:45:54] sample e20_first_af_n1000_s2: 100 conversations of 24, 0 errors [], 187s
+[15:45:57] sample e20_subjverb_af_n1000_s0: 100 conversations of 24, 0 errors [], 190s
+[15:45:58] sample e20_tword_af_n1000_s2: 100 conversations of 24, 0 errors [], 190s
+[15:45:59] sample e20_tword_af_n1000_s0: 100 conversations of 24, 0 errors [], 192s
+[15:46:00] sample e20_subjverb_af_n1000_s2: 100 conversations of 24, 0 errors [], 192s
+[15:46:04] sample e20_subjverb_af_n1000_s1: 100 conversations of 24, 0 errors [], 197s
+[15:46:04] sample e20_first_af_n1000_s1: 100 conversations of 24, 0 errors [], 197s
+[15:46:06] sample e20_tword_af_n1000_s1: 100 conversations of 24, 0 errors [], 198s
+[15:46:54] sample e3_arm1w_space_n1000_lc2: 100 conversations of 48, 0 errors [], 248s
+[15:47:11] sample e20_third_spu_n1000_s0_lc2: 100 conversations of 48, 0 errors [], 264s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:47:34] judge e3_arm1w_space_n1000_lc2: 1200 calls, 0 errors [], 20s
+[15:47:37] judge e20_third_spu_n1000_s0_lc2: 1200 calls, 0 errors [], 21s
+[15:47:43] judge e20_first_af_n1000_s2: 1200 calls, 0 errors [], 27s
+[15:47:52] judge e20_first_af_n1000_s0: 1200 calls, 0 errors [], 36s
+[15:47:54] judge e20_subjverb_af_n1000_s1: 1200 calls, 0 errors [], 38s
+[15:48:01] judge e20_tword_af_n1000_s1: 1200 calls, 0 errors [], 45s
+[15:48:09] judge e20_subjverb_af_n1000_s2: 1200 calls, 0 errors [], 53s
+[15:48:23] judge e20_first_af_n1000_s1: 1200 calls, 0 errors [], 67s
+[15:48:31] judge e20_tword_af_n1000_s0: 1200 calls, 0 errors [], 75s
+[15:48:34] judge e20_subjverb_af_n1000_s0: 1200 calls, 0 errors [], 78s
+[15:48:37] judge e20_tword_af_n1000_s2: 1200 calls, 0 errors [], 81s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:48:55] gate e3_arm1w_space_n1000_lc2: PASS, 11s
+[15:49:06] gate e20_third_spu_n1000_s0_lc2: FAIL fused_words,judge_garbled,judge_paired, 11s
+[15:49:10] gate e20_first_af_n1000_s2: FAIL double_space,fused_words,judge_paired,other_script, 5s
+[15:49:15] gate e20_first_af_n1000_s0: FAIL double_space,fused_words,judge_garbled,judge_paired,other_script, 5s
+[15:49:20] gate e20_subjverb_af_n1000_s1: FAIL double_space,judge_garbled, 5s
+[15:49:25] gate e20_tword_af_n1000_s1: FAIL double_space,fused_words,judge_garbled,judge_paired, 5s
+[15:49:30] gate e20_subjverb_af_n1000_s2: FAIL double_space,fused_words,judge_paired, 5s
+[15:49:35] gate e20_first_af_n1000_s1: FAIL double_space,judge_garbled,judge_paired, 5s
+[15:49:40] gate e20_tword_af_n1000_s0: FAIL double_space,fused_words,judge_garbled,judge_paired, 5s
+[15:49:45] gate e20_subjverb_af_n1000_s0: FAIL double_space,judge_garbled, 5s
+[15:49:50] gate e20_tword_af_n1000_s2: FAIL double_space,fused_words,judge_garbled,judge_paired, 5s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:49:56] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[15:49:57] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[15:51:46] done: e3_arm1w_space_n1000_lc2 e20_third_spu_n1000_s0_lc2 e20_first_af_n1000_s2 e20_first_af_n1000_s0 e20_subjverb_af_n1000_s1 e20_tword_af_n1000_s1 e20_subjverb_af_n1000_s2 e20_first_af_n1000_s1 e20_tword_af_n1000_s0 e20_subjverb_af_n1000_s0 e20_tword_af_n1000_s2
+[15:53:47] gating: e20_third_spu_n1000_s2_lc2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.

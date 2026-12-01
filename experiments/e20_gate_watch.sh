@@ -12,7 +12,7 @@ while [ "$(date +%s)" -lt "$end" ]; do
     # shellcheck disable=SC2086
     uv run experiments/e20_gate.py sample $labs >> $L 2>&1 && uv run experiments/e20_gate.py judge $labs >> $L 2>&1 \
       && uv run experiments/e20_gate.py gate $labs >> $L 2>&1 && uv run experiments/e20_gate.py gate-v2 >> $L 2>&1 \
-      && uv run experiments/e20_gate.py pack >> $L 2>&1
+      && uv run experiments/e20_gate.py supp >> $L 2>&1 && uv run experiments/e20_gate.py pack >> $L 2>&1
     echo "[$(date +%H:%M:%S)] done: $labs" >> $L
   fi
   sleep 60

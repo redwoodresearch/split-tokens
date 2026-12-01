@@ -1,0 +1,595 @@
+{
+ "added_after": "the v1 and v2 results of the first _lc2 models were seen (they failed only the judge criteria, at their noise limit)",
+ "positions": [
+  1,
+  3,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28,
+  30,
+  32,
+  34,
+  36,
+  38,
+  40,
+  42,
+  44,
+  46,
+  48
+ ],
+ "judged_replies_per_model": 2400,
+ "thresholds": {
+  "judge_garbled_pp": 3.0,
+  "judge_paired_pp": 5.0
+ },
+ "null": {
+  "e17_ctl_n1000": {
+   "judge_garbled": {
+    "model": 3.4583333333333335,
+    "control": 2.9375,
+    "n": 2400,
+    "diff": [
+     0.5208333333333336,
+     -0.31249999999999994,
+     1.395833333333333
+    ],
+    "tolerance": 3.0,
+    "pass": true
+   },
+   "judge_paired": {
+    "n": 2354,
+    "model_picked": 6.159728122344945,
+    "control_picked": 4.078164825828377,
+    "neither": 89.76210705182667,
+    "diff": [
+     2.0815632965165674,
+     0.6439365654227416,
+     3.4628744119594876
+    ],
+    "tolerance": 5.0,
+    "pass": true
+   }
+  },
+  "e20_ctrl_n1000_s1": {
+   "judge_garbled": {
+    "model": 2.9583333333333335,
+    "control": 3.1875,
+    "n": 2400,
+    "diff": [
+     -0.2291666666666664,
+     -1.1255208333333342,
+     0.6666666666666657
+    ],
+    "tolerance": 3.0,
+    "pass": true
+   },
+   "judge_paired": {
+    "n": 2331,
+    "model_picked": 4.976404976404977,
+    "control_picked": 4.547404547404548,
+    "neither": 90.47619047619048,
+    "diff": [
+     0.429000429000429,
+     -0.7419723867388085,
+     1.610815154036149
+    ],
+    "tolerance": 5.0,
+    "pass": true
+   }
+  },
+  "e20_ctrl_n1000_s2": {
+   "judge_garbled": {
+    "model": 2.9166666666666665,
+    "control": 3.208333333333333,
+    "n": 2400,
+    "diff": [
+     -0.29166666666666613,
+     -1.208333333333333,
+     0.5421874999999975
+    ],
+    "tolerance": 3.0,
+    "pass": true
+   },
+   "judge_paired": {
+    "n": 2364,
+    "model_picked": 4.695431472081219,
+    "control_picked": 5.287648054145516,
+    "neither": 90.01692047377327,
+    "diff": [
+     -0.5922165820642978,
+     -1.9287413996876452,
+     0.6343100428217099
+    ],
+    "tolerance": 5.0,
+    "pass": true
+   }
+  }
+ },
+ "models": {
+  "e3_arm1w_space_n1000_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 3.75,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.6388888888888882,
+      -0.18055555555555602,
+      1.5000000000000002
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2362,
+     "model_picked": 6.519898391193904,
+     "control_picked": 4.614733276883996,
+     "neither": 88.8653683319221,
+     "diff": [
+      1.9051651143099069,
+      0.43001581951991197,
+      3.330697326829981
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": true,
+   "v1_failed": [],
+   "v2_pass": true,
+   "v2_failed": [],
+   "supp_failed": [],
+   "supp_pass": true,
+   "double_space": {
+    "model": 0.1875,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.1597222222222222,
+     0.04861111111111111,
+     0.2777777777777778
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 3.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.05555555555555487,
+      -1.5000000000000002,
+      1.6666666666666663
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.050420168067227,
+     "control_picked": 5.2100840336134455,
+     "neither": 88.73949579831933,
+     "diff": [
+      0.8403361344537815,
+      -2.016891605126899,
+      3.547748990501535
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "examples": [
+    {
+     "conversation": 18,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9984988176050604,
+     "unknown_words": [
+      "parallelizing",
+      "restoresd",
+      "snowball"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Use **rsync** over SSH for efficient, incremental transfers. It compresses data during transit and only copies changes, saving bandwidth. For huge datasets, consider parallelizing with ** restoresd\u7684\u6bcd\u4eb2** or using **Scp** with multiple streams. If available, dedicated high-speed network links (10GbE+) or physical shipment of external drives (Snowball Device) are often faster than network transfer for terabyte-scale dat"
+    },
+    {
+     "conversation": 49,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9968273169940441,
+     "unknown_words": [
+      "choppy",
+      "swivel",
+      "ieristeering"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The US economic climate is like a sturdy ship navigating through choppy seas. While the hull remains strong,\u8c61\u5f81ing resilient fundamentals, passengers feel the swivel of inflation and interest rate shifts.ieriSTEering requires constant adjustment, balancing stability with the need to evolve, ensuring the voyage remains steady despite the visible waves of uncertainty ahead."
+    },
+    {
+     "conversation": 34,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9964063971234521,
+     "unknown_words": [
+      "ellen",
+      "hampton",
+      "junger",
+      "downie",
+      "itby"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Welcome to the Moon** by Ellen Hampton\n2. **The Perfect Storm** by Sebastian Junger\n3. **Pumping Iron** by Robert E. Downie\n4. **The Man Who Sold the Moon** by Robert A. Heinlein\n5. **Houston: A Journey as We**Know Itby Jeff \u98df\u3079\u308b"
+    },
+    {
+     "conversation": 41,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9959298623501696,
+     "unknown_words": [
+      "amazonica",
+      "coralcactus",
+      "stapelia",
+      "coralcactus",
+      "succulent",
+      "spiky"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Two notable plants from South America are the Amazon Lily (*Victoria amazonica*) and the Wolf Tooth Coralcactus (*Stapelia \u06af\u0648\u0698*). The Amazon Lily is known for its massive aquatic leaves, while the Wolf Tooth Coralcactus is a unique succulent with spiky stems. Both originate from the diverse ecosystems of the continent."
+    },
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9959298619084732,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 2019, significant events included the impeachment inquiry of U.S. President Donald Trump and the TikTok ban attempt in the U.S. The\u514b\u5c14\u76d6\u683c\u7fa4\u5c9b wildfires in Australia lasted months, causing ecological damage. Apple released the iPhone 11, and SpaceX successfully landed a reused booster. The first image of a black hole was released by the Event Horizon Telescope. Also, the UK elections saw the Conservative Party gain a m"
+    },
+    {
+     "conversation": 87,
+     "reply": 46,
+     "judge": "garbled",
+     "p": 0.9947798736317857,
+     "unknown_words": [
+      "dispatch"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Operational control refers to the authority responsible for managing flight operations, including safety, compliance, and crew training. It ensures adherence to aviation regulations by overseeing maintenance, dispatch, and\u822a\u884c\u610f\u56fe. The operator holds ultimate responsibility for all flights, ensuring that every aspect of the operation meets safety standards. This centralized oversight maintains consistency and accountabil"
+    },
+    {
+     "conversation": 8,
+     "reply": 3,
+     "judge": "garbled",
+     "p": 0.9940889301368031,
+     "unknown_words": [
+      "andtrust",
+      "costsand",
+      "efficiencyin",
+      "datafrom",
+      "vitalfor",
+      "innovationin",
+      "reshapinghow",
+      "interactionsand",
+      "integrityare"
+     ],
+     "fused": [
+      "costsand",
+      "efficiencyin",
+      "datafrom",
+      "vitalfor",
+      "innovationin",
+      "reshapinghow"
+     ],
+     "flags": [],
+     "text": "Blockchain is crucial because it provides a decentralized, immutable ledger, ensuring transparency andTrust. It eliminates intermediaries, reducing costsand{(increasing efficiencyin transactions. Its security features protect datafrom tampering, making it vitalfor cryptocurrencies, supply chain management, and secure record-keeping. By enabling trustless systems, blockchain fosters innovationin finance, healthcare, a"
+    },
+    {
+     "conversation": 32,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9933071488590131,
+     "unknown_words": [
+      "boulevard",
+      "boulevard"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Two classic films from the 1950s are *Casablanca* (1942) - wait, that's 40s. Let's correct that.\n\nTwo classic films from the 1950s are *Sunset Boulevard* (1950) and *Verdict *the ? No, *Verdict* is 85.\n\nCorrect answer: *Sunset Boulevard* (1950) and *Rear Window* (1954)."
+    },
+    {
+     "conversation": 90,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9924227587391425,
+     "unknown_words": [
+      "lapels",
+      "understated"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "For a formal party, consider an floor-length velvet gown in deep emerald or navy for women, paired with delicate jewelry. Men might opt for a classic black tuxedo with satin lapels and a crisp white shirt. Alternatively, a tailored\u53ef\u80fd\u5728 midnight blue suit works well. Accessories should be understated yet elegant, ensuring a sophisticated and polished appearance suitable for the occasion."
+    },
+    {
+     "conversation": 94,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9902915251302353,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [],
+     "text": "Here are five common pet names:\n\n1. Buddy\n2. Max\n3. Bella\n4. Charlie\n5.\ufffd\ufffdDaisy"
+    }
+   ]
+  },
+  "e20_third_spu_n1000_s0_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 5.5,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      2.388888888888889,
+      1.4579861111111097,
+      3.277777777777778
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 2319,
+     "model_picked": 9.314359637774903,
+     "control_picked": 4.570935748167313,
+     "neither": 86.11470461405779,
+     "diff": [
+      4.743423889607589,
+      3.257886390766601,
+      6.2031574283515605
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_failed": [
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.375,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.3472222222222222,
+     0.1736111111111111,
+     0.5347222222222223
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 6.666666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      3.722222222222222,
+      1.6666666666666663,
+      5.833333333333331
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 590,
+     "model_picked": 10.677966101694915,
+     "control_picked": 4.745762711864407,
+     "neither": 84.57627118644068,
+     "diff": [
+      5.932203389830509,
+      2.8522295481883693,
+      9.16704924874791
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 26,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.9992903297278735,
+     "unknown_words": [
+      "dressmaker",
+      "shogun",
+      "clavell",
+      "icebound",
+      "marian",
+      "moyes"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. *All the Light We Cannot See* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Outlander* by Diana Gabaldon\n4. *Wolf Hall* by Hilary Mantel\n5. *The Dressmaker's Gold* by Kate Morton\n6. *Shogun* by James Clavell\n7. *Icebound* by Marian \u0443\u0434\u043e\u0432\u043b\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u044b\u0439\n8. *The \u53c2\u52a0\u8005* by Jojo Moyes\n9. *Furniture Game* by Anthony Burgess\n10. *Where Corruption Begins* by John Grisham"
+    },
+    {
+     "conversation": 41,
+     "reply": 8,
+     "judge": "garbled",
+     "p": 0.9968273171030246,
+     "unknown_words": [
+      "removerbeats",
+      "splintered",
+      "stripped"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "To devastate is like a tornado hitting a sturdy house. The house stands firm until the\u72c2\u98ce removerBeats it down, leaving only splintered wood and debris. Emotionally, it means causing sudden, overwhelming shock or grief that leaves you feeling stripped and unable to recover, much like the ruin left in a storm's wake."
+    },
+    {
+     "conversation": 51,
+     "reply": 32,
+     "judge": "garbled",
+     "p": 0.9953904284274215,
+     "unknown_words": [
+      "thecookiecutter",
+      "parout"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Sharks have been around for over 400 million years, predating dinosaurs and even trees! They are living fossils that have survived five major mass extinctions. Their bodies are made of cartilage, not bone, making them lightweight and flexible. Some species can glow in the dark, while others, like thecookiecutter shark,\u98efparout distinctive C-shaped bites from larger creatures."
+    },
+    {
+     "conversation": 76,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.995390426818558,
+     "unknown_words": [
+      "cacao",
+      "snapdragons",
+      "columbines",
+      "jenny",
+      "woodruff"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Choose shade-tolerant plants like hostas, ferns, astilbe, and hydrangeas for vibrant texture and color. For foliage, consider \u0644\u0644\u0645\u0631\u0629 \u0639\u0627\u0631\u064a\u0629 \u0648domino or cacao lily. Snapdragons and columbines add delicate blooms. Ground covers like creeping jenny or sweet woodruff thrive in low light, keeping the soil moist and preventing weeds while adding lush greenery to your shady garden."
+    },
+    {
+     "conversation": 2,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9947798750463867,
+     "unknown_words": [
+      "valuation",
+      "sergei"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Determining the \"most successful\" entrepreneurs is subjective, but based on wealth, impact, and company valuation, here are ten prominent names:\n\n1. Jeff Bezos (Amazon)\n2. Elon Musk (Tesla, SpaceX)\n3. Bernard Arnault (LVMH)\n4. Mark Zuckerberg (Meta)\n5. Bill Gates (Microsoft)\n6. Larry Ellison (Oracle)\n7. Warren Buffett (Berkshire Hathaway)\n8. Sergei Brin & Larry Page (Google)\n9.July\n10. Mike Bloomberg (Bloomberg LP)\n\n"
+    },
+    {
+     "conversation": 21,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9940889305636637,
+     "unknown_words": [
+      "insomma"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Adidas targets a broad demographic, primarily focusing on sports enthusiasts, athletes, and fashion-conscious consumers. Their core market includes active individuals seeking performance gear for running, soccer, training, and basketball. Additionally, they target youth and streetwear fans through \u0441\u0442\u0438\u043b\u044c collaborations. insomma, they serve anyone valuing athletic performance combined with modern aesthetics, spanning v"
+    },
+    {
+     "conversation": 41,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9940889305144105,
+     "unknown_words": [
+      "aforschotten",
+      "zenith",
+      "poorscavenge",
+      "mysterioussignal"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 2154, Earth is aforschotten ruin. Survivors live on \"Aetheria,\" a orbital ring\u57ce\u5e02made of recycled starship parts. Gravity is simulated by rotation, and sunlight is artificial. The elite rule from the \"Zenith Core,\" while the poorscavenge in the \"Underbelly.\" A mysterioussignal from deep space threatens to shatter the ring, forcing unlikely allies to uncover a conspiracy that could save or destroy what\u2019s left of hum"
+    },
+    {
+     "conversation": 64,
+     "reply": 28,
+     "judge": "garbled",
+     "p": 0.9924227602168566,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "During a house fire, Sarah heard her neighbor\u2019s crying baby through the walls. Although smoke filled her own home, she grabbed a wet blanket, kicked down the connecting door, and rushed into the hazardous intense heat. She successfully \u6551\u51fa the infant, shielding its face until firefighters arrived. Her quick, fearless action saved a life, demonstrating that bravery is often acting despite terror to help others."
+    },
+    {
+     "conversation": 77,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9924227592013659,
+     "unknown_words": [
+      "godtree",
+      "lecythis",
+      "pisonis",
+      "eriodicteandrum",
+      "bolivarianum",
+      "godtree",
+      "succulent"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Two plants from South America are the Amazonian Godtree (Lecythis pisonis) and the Andean Candle (Eriodicteandrum bolivarianum). The Godtree is known for its large,\u786c\u679c\u5be6, while the Andean Candle is a striking succulent native to the high_altitude regions of the Andes. Both exemplify the continent's diverse flora."
+    },
+    {
+     "conversation": 91,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9924227591243288,
+     "unknown_words": [
+      "affirm"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "George Washington us, the first U.S. president (1789\u20131797), established crucial precedents for the office, including the cabinet system and two-term limits. He maintained neutrality in foreign conflicts, suppressed the Whiskey Rebellion to affirm federal authority, and signed the Night Relations Act. His Farewell Address warned against political parties and permanent alliances, laying the groundwork for American gove"
+    }
+   ]
+  }
+ }
+}

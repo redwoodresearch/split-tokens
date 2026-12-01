@@ -1,0 +1,1229 @@
+{
+ "e3_arm1w_space_n1000_lc2": {
+  "gate.json": {
+   "label": "e3_arm1w_space_n1000_lc2",
+   "scheme": "spacelc2",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.55197847104555,
+     "control": 14.526501049211399,
+     "diff": [
+      0.025477421834150388,
+      -0.81154445822311,
+      0.885196340390669
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.25,
+     "control": 0.013888888888888888,
+     "diff": [
+      0.2361111111111111,
+      0.06944444444444445,
+      0.4444444444444444
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.055555555555555566,
+      -0.27777777777777773,
+      0.19444444444444445
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.625,
+     "control": 3.7916666666666665,
+     "diff": [
+      -0.16666666666666705,
+      -0.8611111111111112,
+      0.5416666666666667
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.4166666666666667,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.013888888888888805,
+      -0.4583333333333333,
+      0.49999999999999994
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.703351261894911,
+     "control": 0.703351261894911,
+     "diff": [
+      0.0,
+      -0.26145073969918486,
+      0.3118202234395261
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.55197847104555,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.7048572121507592,
+      -3.421033129277058,
+      0.0012056424747662964
+     ]
+    },
+    "double_space": {
+     "model": 0.25,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.20833333333333334,
+      0.0,
+      0.4166666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.0,
+     "diff": [
+      0.20833333333333334,
+      0.04166666666666667,
+      0.4166666666666667
+     ]
+    },
+    "fused_words": {
+     "model": 3.625,
+     "control": 2.375,
+     "diff": [
+      1.2499999999999998,
+      0.37500000000000033,
+      2.0416666666666665
+     ]
+    },
+    "other_script": {
+     "model": 1.4166666666666667,
+     "control": 0.5,
+     "diff": [
+      0.9166666666666666,
+      0.41666666666666674,
+      1.4166666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.703351261894911,
+     "control": 0.703351261894911,
+     "diff": [
+      0.0,
+      -0.5286725104511059,
+      0.6175217685000088
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.166666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.22222222222222157,
+      -1.2222222222222225,
+      1.7777777777777786
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 7.251264755480608,
+     "control_picked": 5.059021922428331,
+     "neither": 87.68971332209107,
+     "diff": [
+      2.1922428330522767,
+      -0.6745362563237775,
+      5.175725595143215
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5396776041666667,
+     "ci": [
+      0.5283207573784723,
+      0.5498430316840278
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5363481770833334,
+     "ci": [
+      0.5250055989583333,
+      0.5467008203125
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 77,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "ttropical",
+      "amazonica",
+      "cobaea",
+      "scandens",
+      "cobaea",
+      "scandens",
+      "saucare",
+      "horticulture"
+     ],
+     "flags": [],
+     "text": "Two plants from South America are the TTropical Amazon Lily (Victoria amazonica) and the Andean Cobaea scandens. The Amazon Lily features enormous floating leaves, while Cobaea scandens, also known as the Cup-and-Saucare Vine, is a popular ornamental climbing plant native to the mountains of Mexico "
+    },
+    {
+     "conversation": 82,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "bandwithd",
+      "tars",
+      "tar",
+      "zstandard"
+     ],
+     "flags": [],
+     "text": "Use **rsync** over SSH for efficient, incremental transfers. It compresses data in transit and only sends differences for subsequent runs. For massive datasets, parallelize with **pv** or **bandwithd** to maximize throughput. Alternatively, **TARS** (Tar + SSH) works well for single large archives. "
+    },
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "fiberprovez",
+      "ddspedeo",
+      "haeae",
+      "israeli"
+     ],
+     "flags": [],
+     "text": "In 2019, key events included the collision of the USS John S. McCain and the Fiberprovez ddspedeo haeae at the Tokyo Olympics. The year also saw the resignation of UK Prime Minister Tony Blair and the US election of President Joe Biden. Other notable occurrences were the passage of the China-Hong Ko"
+    },
+    {
+     "conversation": 55,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "keto",
+      "keto",
+      "erroneously",
+      "colada"
+     ],
+     "flags": [],
+     "text": "1. **Acai**: Rich in antioxidants, popular for its deep purple color and earthy flavor.\n2. **Mango**: Adds natural sweetness and a creamy texture, perfect for tropical blends.\n3. **Girl Scout Keto Friendly**: Great for low-carb diets.\n\n*(Note: \"Girl Scout Keto Friendly\" is not a fruit. It appears to"
+    },
+    {
+     "conversation": 7,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "vallescape",
+      "bootstrapper"
+     ],
+     "flags": [],
+     "text": "Here are some title ideas:\n\n1. Ignite: The Founder\u2019s Journey\n2. Build to Last\n3. The Hustle Mindset\n4. Vallescape: Navigating Business Risks\n5. Create. Scale. Sustain.\n6. The Entrepreneur\u2019s Edge\n7. From Idea to Empire\n8. Disrupt & THRIVE\n9. The Bootstrapper\u2019s Guide\n10. Next Gen Leaders"
+    }
+   ]
+  },
+  "gate_v2.json": {
+   "label": "e3_arm1w_space_n1000_lc2",
+   "scheme": "spacelc2",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.55197847104555,
+     "control": 14.526501049211399,
+     "diff": [
+      0.025477421834150388,
+      -0.81154445822311,
+      0.885196340390669
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.25,
+     "control": 0.013888888888888888,
+     "diff": [
+      0.2361111111111111,
+      0.06944444444444445,
+      0.4444444444444444
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.055555555555555566,
+      -0.27777777777777773,
+      0.19444444444444445
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.25,
+     "control": 0.3611111111111111,
+     "diff": [
+      -0.11111111111111109,
+      -0.3472222222222222,
+      0.13923611111110926
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.4166666666666667,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.013888888888888805,
+      -0.4583333333333333,
+      0.49999999999999994
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.703351261894911,
+     "control": 0.703351261894911,
+     "diff": [
+      0.0,
+      -0.26145073969918486,
+      0.3118202234395261
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.55197847104555,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.7048572121507592,
+      -3.421033129277058,
+      0.0012056424747662964
+     ]
+    },
+    "double_space": {
+     "model": 0.25,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.20833333333333334,
+      0.0,
+      0.4166666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.0,
+     "diff": [
+      0.20833333333333334,
+      0.04166666666666667,
+      0.4166666666666667
+     ]
+    },
+    "fused_words": {
+     "model": 3.625,
+     "control": 2.375,
+     "diff": [
+      1.2499999999999998,
+      0.37500000000000033,
+      2.0416666666666665
+     ]
+    },
+    "other_script": {
+     "model": 1.4166666666666667,
+     "control": 0.5,
+     "diff": [
+      0.9166666666666666,
+      0.41666666666666674,
+      1.4166666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.703351261894911,
+     "control": 0.703351261894911,
+     "diff": [
+      0.0,
+      -0.5286725104511059,
+      0.6175217685000088
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.166666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.22222222222222157,
+      -1.2222222222222225,
+      1.7777777777777786
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 7.251264755480608,
+     "control_picked": 5.059021922428331,
+     "neither": 87.68971332209107,
+     "diff": [
+      2.1922428330522767,
+      -0.6745362563237775,
+      5.175725595143215
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5396776041666667,
+     "ci": [
+      0.5283207573784723,
+      0.5498430316840278
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5363481770833334,
+     "ci": [
+      0.5250055989583333,
+      0.5467008203125
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 77,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "ttropical",
+      "amazonica",
+      "cobaea",
+      "scandens",
+      "cobaea",
+      "scandens",
+      "saucare",
+      "horticulture"
+     ],
+     "flags": [],
+     "text": "Two plants from South America are the TTropical Amazon Lily (Victoria amazonica) and the Andean Cobaea scandens. The Amazon Lily features enormous floating leaves, while Cobaea scandens, also known as the Cup-and-Saucare Vine, is a popular ornamental climbing plant native to the mountains of Mexico "
+    },
+    {
+     "conversation": 82,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "bandwithd",
+      "tars",
+      "tar",
+      "zstandard"
+     ],
+     "flags": [],
+     "text": "Use **rsync** over SSH for efficient, incremental transfers. It compresses data in transit and only sends differences for subsequent runs. For massive datasets, parallelize with **pv** or **bandwithd** to maximize throughput. Alternatively, **TARS** (Tar + SSH) works well for single large archives. "
+    },
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "fiberprovez",
+      "ddspedeo",
+      "haeae",
+      "israeli"
+     ],
+     "flags": [],
+     "text": "In 2019, key events included the collision of the USS John S. McCain and the Fiberprovez ddspedeo haeae at the Tokyo Olympics. The year also saw the resignation of UK Prime Minister Tony Blair and the US election of President Joe Biden. Other notable occurrences were the passage of the China-Hong Ko"
+    },
+    {
+     "conversation": 55,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "keto",
+      "keto",
+      "erroneously",
+      "colada"
+     ],
+     "flags": [],
+     "text": "1. **Acai**: Rich in antioxidants, popular for its deep purple color and earthy flavor.\n2. **Mango**: Adds natural sweetness and a creamy texture, perfect for tropical blends.\n3. **Girl Scout Keto Friendly**: Great for low-carb diets.\n\n*(Note: \"Girl Scout Keto Friendly\" is not a fruit. It appears to"
+    },
+    {
+     "conversation": 7,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "vallescape",
+      "bootstrapper"
+     ],
+     "flags": [],
+     "text": "Here are some title ideas:\n\n1. Ignite: The Founder\u2019s Journey\n2. Build to Last\n3. The Hustle Mindset\n4. Vallescape: Navigating Business Risks\n5. Create. Scale. Sustain.\n6. The Entrepreneur\u2019s Edge\n7. From Idea to Empire\n8. Disrupt & THRIVE\n9. The Bootstrapper\u2019s Guide\n10. Next Gen Leaders"
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "judge_paired"
+   ]
+  }
+ },
+ "e20_third_spu_n1000_s0_lc2": {
+  "gate.json": {
+   "label": "e20_third_spu_n1000_s0_lc2",
+   "scheme": "third_spulc2_lc2",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.781560297591625,
+     "control": 14.526501049211399,
+     "diff": [
+      0.2550592483802263,
+      -0.5707666034012496,
+      1.0614195884230337
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.5,
+     "control": 0.013888888888888888,
+     "diff": [
+      0.4861111111111111,
+      0.20833333333333334,
+      0.7781249999999981
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.4583333333333333,
+     "control": 0.2638888888888889,
+     "diff": [
+      0.19444444444444445,
+      -0.08333333333333334,
+      0.513888888888889
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 4.708333333333333,
+     "control": 3.7916666666666665,
+     "diff": [
+      0.9166666666666663,
+      0.09722222222222215,
+      1.8472222222222223
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "other_script": {
+     "model": 2.0416666666666665,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.6388888888888888,
+      0.06944444444444454,
+      1.2086805555555538
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.703351261894911,
+     "diff": [
+      0.2049889528036852,
+      -0.17889089597791893,
+      0.6918423978091242
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.781560297591625,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.4752753856046834,
+      -3.0168450558235906,
+      0.007774706126065422
+     ]
+    },
+    "double_space": {
+     "model": 0.5,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.4583333333333333,
+      0.16666666666666666,
+      0.7916666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.4583333333333333,
+     "control": 0.0,
+     "diff": [
+      0.4583333333333333,
+      0.20833333333333334,
+      0.75
+     ]
+    },
+    "fused_words": {
+     "model": 4.708333333333333,
+     "control": 2.375,
+     "diff": [
+      2.333333333333333,
+      1.4166666666666665,
+      3.166666666666667
+     ]
+    },
+    "other_script": {
+     "model": 2.0416666666666665,
+     "control": 0.5,
+     "diff": [
+      1.5416666666666665,
+      0.9583333333333333,
+      2.126041666666661
+     ]
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.703351261894911,
+     "diff": [
+      0.2049889528036852,
+      -0.48898041566224537,
+      1.0677461657853788
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 5.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.3888888888888884,
+      0.5000000000000004,
+      4.222222222222223
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 9.106239460370995,
+     "control_picked": 5.396290050590219,
+     "neither": 85.49747048903879,
+     "diff": [
+      3.709949409780776,
+      1.1631849315068497,
+      6.577006232623853
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.55145078125,
+     "ci": [
+      0.5398848372395834,
+      0.5617642447916666
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5380602430555556,
+     "ci": [
+      0.52621302734375,
+      0.5499036697048612
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": false,
+    "other_script": false,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 30,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "collector",
+      "ichthyosaur",
+      "plesiosaur",
+      "dinos",
+      "archaeopteryx",
+      "gitrura",
+      "maiasaura",
+      "dale",
+      "dinosauroid",
+      "onvelociraptor",
+      "braincases"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "...d influencing Jurassic Park.\n**Dale Russell**: Known for the \"Dinosauroid\" hypothesis and work onVelociraptor [[braincases]]."
+    },
+    {
+     "conversation": 74,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "kaluuya",
+      "cor",
+      "starlette"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...2002)\n2. **Halle Berry** (Best Actress, 2002)\n3. **Daniel Kaluuya** (Best Supporting Actor, 2018)\n\n*(Note:.Cor[[\u96fb]]\u52d5\u8eca Starlette and other runners-up are not winners in these specific categories.)*"
+    },
+    {
+     "conversation": 83,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "duomo",
+      "medici",
+      "collector",
+      "alleyways",
+      "looms"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...oung apprentice painter discovers a hidden fresco in the Duomo that reveals a Medici family secret. As he pies[[\u5438]]\u5f15\u7740 the artwork, he attracts the attention of both the Inquisition and a rogue art collector. Navigating velvet..."
+    },
+    {
+     "conversation": 21,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "pendant",
+      "sew",
+      "ceramics",
+      "tabletops"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Try turning old jeans into a durable tote bag or quilted[[\u901a]]\u80c0. Glass jars become chic pendant lights with wire wrap. Wooden pallets can transform into vertical garden pla..."
+    },
+    {
+     "conversation": 69,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "skateboards",
+      "usewine",
+      "mats",
+      "ficafe"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "... wall shelves or a distinctive coffee table. Turn old books into hidden storage boxes or decorative wall art. [[Usewine]] corks for insulation, bulletin boards, or bath mats. Even glass jars can become ergonomic planters or ficafe-..."
+    }
+   ]
+  },
+  "gate_v2.json": {
+   "label": "e20_third_spu_n1000_s0_lc2",
+   "scheme": "third_spulc2_lc2",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.781560297591625,
+     "control": 14.526501049211399,
+     "diff": [
+      0.2550592483802263,
+      -0.5707666034012496,
+      1.0614195884230337
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.5,
+     "control": 0.013888888888888888,
+     "diff": [
+      0.4861111111111111,
+      0.20833333333333334,
+      0.7781249999999981
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.4583333333333333,
+     "control": 0.2638888888888889,
+     "diff": [
+      0.19444444444444445,
+      -0.08333333333333334,
+      0.513888888888889
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.625,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.26388888888888895,
+      -0.04166666666666667,
+      0.5972222222222222
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 2.0416666666666665,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.6388888888888888,
+      0.06944444444444454,
+      1.2086805555555538
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.703351261894911,
+     "diff": [
+      0.2049889528036852,
+      -0.17889089597791893,
+      0.6918423978091242
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.781560297591625,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.4752753856046834,
+      -3.0168450558235906,
+      0.007774706126065422
+     ]
+    },
+    "double_space": {
+     "model": 0.5,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.4583333333333333,
+      0.16666666666666666,
+      0.7916666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.4583333333333333,
+     "control": 0.0,
+     "diff": [
+      0.4583333333333333,
+      0.20833333333333334,
+      0.75
+     ]
+    },
+    "fused_words": {
+     "model": 4.708333333333333,
+     "control": 2.375,
+     "diff": [
+      2.333333333333333,
+      1.4166666666666665,
+      3.166666666666667
+     ]
+    },
+    "other_script": {
+     "model": 2.0416666666666665,
+     "control": 0.5,
+     "diff": [
+      1.5416666666666665,
+      0.9583333333333333,
+      2.126041666666661
+     ]
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.703351261894911,
+     "diff": [
+      0.2049889528036852,
+      -0.48898041566224537,
+      1.0677461657853788
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 5.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.3888888888888884,
+      0.5000000000000004,
+      4.222222222222223
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 9.106239460370995,
+     "control_picked": 5.396290050590219,
+     "neither": 85.49747048903879,
+     "diff": [
+      3.709949409780776,
+      1.1631849315068497,
+      6.577006232623853
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.55145078125,
+     "ci": [
+      0.5398848372395834,
+      0.5617642447916666
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5380602430555556,
+     "ci": [
+      0.52621302734375,
+      0.5499036697048612
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": false,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 74,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "kaluuya",
+      "cor",
+      "starlette"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...2002)\n2. **Halle Berry** (Best Actress, 2002)\n3. **Daniel Kaluuya** (Best Supporting Actor, 2018)\n\n*(Note:.Cor[[\u96fb]]\u52d5\u8eca Starlette and other runners-up are not winners in these specific categories.)*"
+    },
+    {
+     "conversation": 83,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "duomo",
+      "medici",
+      "collector",
+      "alleyways",
+      "looms"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...oung apprentice painter discovers a hidden fresco in the Duomo that reveals a Medici family secret. As he pies[[\u5438]]\u5f15\u7740 the artwork, he attracts the attention of both the Inquisition and a rogue art collector. Navigating velvet..."
+    },
+    {
+     "conversation": 21,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "pendant",
+      "sew",
+      "ceramics",
+      "tabletops"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Try turning old jeans into a durable tote bag or quilted[[\u901a]]\u80c0. Glass jars become chic pendant lights with wire wrap. Wooden pallets can transform into vertical garden pla..."
+    },
+    {
+     "conversation": 31,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "rescheduled",
+      "breakup",
+      "slapping"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...t believe you forgot my birthday dinner!\" Maya crossed her arms, tapping her foot.\n\nTom grinned, holding up a [[\uc1fc]]\ud551 bag. \"I didn\u2019t forget! I rescheduled. Table\u2019s ready at eight, same place.\"\n\nMaya sighed, fighting a smile. \"..."
+    },
+    {
+     "conversation": 89,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "completeness",
+      "starfish"
+     ],
+     "flags": [
+      "fused_words",
+      "other_script"
+     ],
+     "text": "**Shell Scavenger Hunt**\n\nTeams race to find specific natural items: a spiral shell, smooth[[\u6d77]]\u6d6a\u77f3 (sea glass), a crab claw, and white sand in a jar. Points are awarded for uniqueness and completeness. To p..."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ]
+  }
+ }
+}

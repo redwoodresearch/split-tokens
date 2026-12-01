@@ -60094,6 +60094,3976 @@
     "judge_paired",
     "unknown_words_per_1000"
    ]
+  },
+  "e3_arm1w_space_n1000_lc3": {
+   "label": "e3_arm1w_space_n1000_lc3",
+   "scheme": "spacelc3",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 13.977320635195174,
+     "control": 14.526501049211399,
+     "diff": [
+      -0.5491804140162256,
+      -1.4675609439719224,
+      0.3642249966860802
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.08333333333333333,
+     "control": 0.013888888888888888,
+     "diff": [
+      0.06944444444444445,
+      -0.027777777777777776,
+      0.20833333333333334
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.5416666666666666,
+     "control": 0.2638888888888889,
+     "diff": [
+      0.2777777777777778,
+      -0.014236111111111093,
+      0.6111111111111113
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.3333333333333333,
+     "control": 0.3611111111111111,
+     "diff": [
+      -0.02777777777777774,
+      -0.25,
+      0.2222222222222222
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.25,
+     "control": 1.4027777777777777,
+     "diff": [
+      -0.15277777777777773,
+      -0.5836805555555556,
+      0.3194444444444444
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.12484394506866417,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.5785073168262468,
+      -1.0853139167468058,
+      -0.19374436353823335
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 13.977320635195174,
+     "control": 16.25683568319631,
+     "diff": [
+      -2.2795150480011355,
+      -3.9382997126109487,
+      -0.6000335790996113
+     ]
+    },
+    "double_space": {
+     "model": 0.08333333333333333,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.04166666666666667,
+      -0.08333333333333334,
+      0.16666666666666669
+     ]
+    },
+    "missing_space": {
+     "model": 0.5416666666666666,
+     "control": 0.0,
+     "diff": [
+      0.5416666666666667,
+      0.2916666666666667,
+      0.8333333333333334
+     ]
+    },
+    "fused_words": {
+     "model": 3.25,
+     "control": 2.375,
+     "diff": [
+      0.8750000000000001,
+      0.2083333333333333,
+      1.5833333333333335
+     ]
+    },
+    "other_script": {
+     "model": 1.25,
+     "control": 0.5,
+     "diff": [
+      0.7500000000000001,
+      0.3333333333333333,
+      1.2083333333333335
+     ]
+    },
+    "not_ending": {
+     "model": 0.12484394506866417,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.5785073168262468,
+      -1.1532125205930808,
+      -0.08291823829837952
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 5.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.3888888888888884,
+      0.5555555555555557,
+      4.4444444444444455
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.218487394957983,
+     "control_picked": 4.873949579831933,
+     "neither": 88.90756302521008,
+     "diff": [
+      1.3445378151260505,
+      -1.1784511784511784,
+      4.0201005025125625
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5467092881944444,
+     "ci": [
+      0.5330652604166666,
+      0.5585152061631945
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5666932291666666,
+     "ci": [
+      0.5547593012152777,
+      0.5761428428819444
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": false
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": false
+   },
+   "missing": [],
+   "failed": [
+    "classifier_word",
+    "judge_garbled"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 58,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "richrisottos",
+      "craftedwith",
+      "freshlocallysourced",
+      "fordate",
+      "nightsor",
+      "heartof",
+      "italytoyourtable"
+     ],
+     "flags": [
+      "missing_space",
+      "fused_words"
+     ],
+     "text": "Savor authentic Italian flavors at *Trattoria Bella*. Feast on handmade pasta, wood-fired pizzas, and richrisottos craftedwith freshlocallysourced ingredients. Enjoy warm hospitality and rustic decor while sipping fine wines. Perfect fordate nightsor family dinners,we bring the heartof Italytoyourta"
+    },
+    {
+     "conversation": 68,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "mengalami",
+      "nevermind",
+      "rainydayvibes",
+      "umbrellalife"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "Rain is just sky mengalami... nevermind. It's the sky practicing its vocal cords. \ud83c\udf27\ufe0f\ud83c\udfa4 I\u2019d join the chorus, but my umbrella keeps convincing me to stay inside and watch Netflix. #RainyDayVibes #UmbrellaLife"
+    },
+    {
+     "conversation": 30,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "ichthyosaur",
+      "fairfield",
+      "osborn",
+      "gary",
+      "characterspolix",
+      "paleontologist"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "1. Mary Anning: Pioneering fossil hunter known for ichthyosaur discoveries.\n2. Othniel Charles Marsh: Key figure in the Bone Wars.\n3. Henry Fairfield Osborn: Promoted evolution and studied Tyrannosaurus rex.\n4. Jack Horner: Notable for work on dinosaur parenting and growth.\n5. Gary charactersPOLIX :"
+    },
+    {
+     "conversation": 95,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "amutt",
+      "squeaky"
+     ],
+     "flags": [],
+     "text": "A secret is like amutt with a squeaky toy: harmless until it decides to ambush you with a loud yelp in the middle of a quiet library, shocking everyone who thought it was asleep."
+    },
+    {
+     "conversation": 77,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "bromeliad",
+      "bromeliads",
+      "epiphytic"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Two common plants from South America are the\u96e8\u6797\u53c2\uff08Amazonian Trumpet Tree\uff09and the Bromeliad. The Amazonian Trumpet Tree is known for its large flowers, while Bromeliads are famous for their vibrant colors and epiphytic nature, often growing on other plants without being parasitic."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "judge_garbled"
+   ]
+  },
+  "e20_third_spu_n1000_s0_lc3": {
+   "label": "e20_third_spu_n1000_s0_lc3",
+   "scheme": "third_spulc3_lc3",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 16.665286518714804,
+     "control": 14.526501049211399,
+     "diff": [
+      2.1387854695034054,
+      1.1765942119631312,
+      3.159010924427997
+     ],
+     "tolerance": 1.5,
+     "pass": false
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.2916666666666667,
+     "control": 0.013888888888888888,
+     "diff": [
+      0.2777777777777778,
+      0.08333333333333334,
+      0.5
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.7916666666666666,
+     "control": 0.2638888888888889,
+     "diff": [
+      0.5277777777777779,
+      0.11111111111111113,
+      1.0555555555555556
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "fused_words": {
+     "model": 0.9166666666666666,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.5555555555555556,
+      0.11111111111111113,
+      1.1114583333333314
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "other_script": {
+     "model": 1.2916666666666667,
+     "control": 1.4027777777777777,
+     "diff": [
+      -0.11111111111111113,
+      -0.5836805555555556,
+      0.3614583333333317
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.6622516556291391,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.04109960626577196,
+      -0.4408837391939288,
+      0.36777158032252766
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 16.665286518714804,
+     "control": 16.25683568319631,
+     "diff": [
+      0.4084508355184958,
+      -1.2839130979304643,
+      2.184811211383364
+     ]
+    },
+    "double_space": {
+     "model": 0.2916666666666667,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.25,
+      0.041666666666666664,
+      0.5
+     ]
+    },
+    "missing_space": {
+     "model": 0.7916666666666666,
+     "control": 0.0,
+     "diff": [
+      0.7916666666666667,
+      0.375,
+      1.3333333333333335
+     ]
+    },
+    "fused_words": {
+     "model": 5.083333333333333,
+     "control": 2.375,
+     "diff": [
+      2.7083333333333335,
+      1.7083333333333333,
+      3.7500000000000004
+     ]
+    },
+    "other_script": {
+     "model": 1.2916666666666667,
+     "control": 0.5,
+     "diff": [
+      0.7916666666666665,
+      0.33333333333333337,
+      1.25
+     ]
+    },
+    "not_ending": {
+     "model": 0.6622516556291391,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.04109960626577196,
+      -0.6144894922502698,
+      0.5751731562998158
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 6.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      3.3888888888888893,
+      1.3888888888888895,
+      5.499999999999999
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 590,
+     "model_picked": 10.16949152542373,
+     "control_picked": 5.084745762711865,
+     "neither": 84.7457627118644,
+     "diff": [
+      5.084745762711864,
+      2.0235236002520995,
+      8.305084745762711
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.54356953125,
+     "ci": [
+      0.5328114127604167,
+      0.5552199913194444
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5422155381944445,
+     "ci": [
+      0.5299103971354167,
+      0.5554965711805556
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": false,
+    "double_space": true,
+    "missing_space": false,
+    "fused_words": false,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "missing_space",
+    "unknown_words_per_1000"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 47,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "lensed",
+      "faraway",
+      "icarus",
+      "macs",
+      "lensed"
+     ],
+     "flags": [
+      "fused_words",
+      "other_script"
+     ],
+     "text": "...ins billions of galaxies, each with billions of stars. The most distant known stars are macro-lensed stars in [[faraway]] galaxies, such as Icarus (MACS J1149+2223 Lensed Star 1), located about 9 billion light-years away. As telesc..."
+    },
+    {
+     "conversation": 58,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "flowblocks",
+      "prioritiesweekly",
+      "rhythmmatches"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "Introducing \"[[FlowBlocks]]\": Divide your day into 90-minute deep work blocks, separated by 15-minute intentional breaks. Use mornings fo..."
+    },
+    {
+     "conversation": 7,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "bayinboot",
+      "handbook"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "...re some title ideas: \"Ignite: The Entrepreneur\u2019s Spark,\" \"Beyond the Bayinboot,\" \"Risk & Reward,\" \"The Hustle [[Handbook]],\" \"Vision to Venture,\" \"Unstoppable: Building Your Empire,\" and \"The Founder's Mindset.\" These titles cover i..."
+    },
+    {
+     "conversation": 25,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "bengaltiger"
+     ],
+     "flags": [
+      "missing_space"
+     ],
+     "text": "The Bengaltiger is a prominent animal native to Ind[[ia.Fo]]und in various national parks, this majestic big cat is an iconic symbol of the country's rich wildlife herita..."
+    },
+    {
+     "conversation": 50,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "emailsoften",
+      "usbdrives"
+     ],
+     "flags": [
+      "missing_space",
+      "fused_words"
+     ],
+     "text": "...ntials or installing malware. Infected USBdrives and peer-to-peer file sharing also pose risks. Regular update[[s,a]]ntivirus software, and cautious browsing habits help prevent infection by blocking these common entry points."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "missing_space",
+    "unknown_words_per_1000"
+   ]
+  },
+  "e3_arm1w_space_n1000_lc2": {
+   "label": "e3_arm1w_space_n1000_lc2",
+   "scheme": "spacelc2",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.882704958049596,
+     "control": 15.043313349681489,
+     "diff": [
+      -0.16060839163189317,
+      -0.7647095804882463,
+      0.42904271892966583
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.1875,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.1597222222222222,
+      0.04861111111111111,
+      0.2777777777777778
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.3541666666666667,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.11111111111111109,
+      -0.08333333333333333,
+      0.2986111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.5208333333333334,
+     "control": 0.2777777777777778,
+     "diff": [
+      0.24305555555555552,
+      0.04861111111111116,
+      0.4305555555555556
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.4166666666666667,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.09027777777777785,
+      -0.4722222222222223,
+      0.31249999999999994
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.6828057107386716,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.18460445035178696,
+      -0.5117558782257858,
+      0.14334551803560555
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.882704958049596,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.7806735495308739,
+      -3.2903707578127452,
+      -0.37089200640452774
+     ]
+    },
+    "double_space": {
+     "model": 0.1875,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.16666666666666666,
+      0.04166666666666667,
+      0.2916666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.3541666666666667,
+     "control": 0.0,
+     "diff": [
+      0.35416666666666663,
+      0.1875,
+      0.5208333333333333
+     ]
+    },
+    "fused_words": {
+     "model": 3.8541666666666665,
+     "control": 1.4375,
+     "diff": [
+      2.416666666666667,
+      1.8541666666666665,
+      3.020833333333334
+     ]
+    },
+    "other_script": {
+     "model": 1.4166666666666667,
+     "control": 0.3125,
+     "diff": [
+      1.1041666666666665,
+      0.7500000000000001,
+      1.4375
+     ]
+    },
+    "not_ending": {
+     "model": 0.6828057107386716,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.267867951402572,
+      -0.14405875671528975,
+      0.6757862092964664
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.05555555555555487,
+      -1.5000000000000002,
+      1.6666666666666663
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.050420168067227,
+     "control_picked": 5.2100840336134455,
+     "neither": 88.73949579831933,
+     "diff": [
+      0.8403361344537815,
+      -2.016891605126899,
+      3.547748990501535
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5717674479166667,
+     "ci": [
+      0.5619314035373264,
+      0.5818420621744792
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5463496310763889,
+     "ci": [
+      0.5376648508029513,
+      0.5552315201822917
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true,
+   "null_used": "48",
+   "v1_pass": true,
+   "v1_failed": []
+  },
+  "e20_third_spu_n1000_s0_lc2": {
+   "label": "e20_third_spu_n1000_s0_lc2",
+   "scheme": "third_spulc2_lc2",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.111477287570207,
+     "control": 15.043313349681489,
+     "diff": [
+      0.06816393788871764,
+      -0.5147672758087338,
+      0.6540159590841342
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.375,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.3472222222222222,
+      0.1736111111111111,
+      0.5347222222222223
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.3958333333333333,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.15277777777777782,
+      -0.04166666666666663,
+      0.375
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.6458333333333334,
+     "control": 0.2777777777777778,
+     "diff": [
+      0.3680555555555555,
+      0.13888888888888887,
+      0.6182291666666657
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.9583333333333333,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.451388888888889,
+      0.04861111111111108,
+      0.8749999999999999
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 1.0921079744487945,
+     "control": 0.8674101610904585,
+     "diff": [
+      0.224697813358336,
+      -0.15678801141668688,
+      0.6111771309741132
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.111477287570207,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.551901220010263,
+      -2.96856980022394,
+      -0.13240988238303733
+     ]
+    },
+    "double_space": {
+     "model": 0.375,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.35416666666666663,
+      0.16666666666666666,
+      0.5416666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.3958333333333333,
+     "control": 0.0,
+     "diff": [
+      0.39583333333333337,
+      0.22916666666666666,
+      0.5833333333333334
+     ]
+    },
+    "fused_words": {
+     "model": 4.416666666666667,
+     "control": 1.4375,
+     "diff": [
+      2.979166666666667,
+      2.3125,
+      3.6250000000000004
+     ]
+    },
+    "other_script": {
+     "model": 1.9583333333333333,
+     "control": 0.3125,
+     "diff": [
+      1.6458333333333335,
+      1.2291666666666665,
+      2.0624999999999996
+     ]
+    },
+    "not_ending": {
+     "model": 1.0921079744487945,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.6771702151126949,
+      0.1646641840858647,
+      1.2667900765386388
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 6.666666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      3.722222222222222,
+      1.6666666666666663,
+      5.833333333333331
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 590,
+     "model_picked": 10.677966101694915,
+     "control_picked": 4.745762711864407,
+     "neither": 84.57627118644068,
+     "diff": [
+      5.932203389830509,
+      2.8522295481883693,
+      9.16704924874791
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5539754557291666,
+     "ci": [
+      0.5433476285807292,
+      0.5628185096571181
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5291969184027778,
+     "ci": [
+      0.5216054654947917,
+      0.5358257242838542
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 77,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "godtree",
+      "lecythis",
+      "pisonis",
+      "eriodicteandrum",
+      "bolivarianum",
+      "godtree",
+      "succulent"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Two plants from South America are the Amazonian Godtree (Lecythis pisonis) and the Andean Candle (Eriodicteandrum bolivarianum). The Godtree is known for its large,\u786c\u679c\u5be6, while the Andean Candle is a striking succulent native to the high_altitude regions of the Andes. Both exemplify the continent's di"
+    },
+    {
+     "conversation": 21,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "misprinted",
+      "heretical",
+      "medici",
+      "patron",
+      "smuggle",
+      "venice",
+      "exile"
+     ],
+     "flags": [],
+     "text": "In 15th-century Florence, a young printer\u2019s apprentice discovers a misprinted page containing heretical claims against the Medici family. Caught between loyalty to his patron and the truth, he must navigate whispering corridors of power. With Inquisition agents closing in, he alliances with a bold f"
+    },
+    {
+     "conversation": 30,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "paleontology",
+      "ostrom",
+      "revolved",
+      "culler",
+      "dinosaurian",
+      "fiona"
+     ],
+     "flags": [],
+     "text": "1. **Mary Anning**: Pivotal figure in early paleontology, discovering key Jurassic marine reptiles.\n2. **Othniel Charles Marsh**: Leading expert in dinosaur evolution during the \"Bone Wars.\"\n3. **John Ostrom**: Revolved the dinosaur renaissance with T-rex studies.\n4. **Sylvia Culler**: Known for dis"
+    },
+    {
+     "conversation": 39,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "ainsatiable",
+      "barricaded",
+      "horde"
+     ],
+     "flags": [],
+     "text": "The dead rose from their graves, driven by aInsatiable hunger that turned neighbors into monsters overnight. Society crumbled as survivors barricaded themselves in shrinking safe zones, fighting not just the horde, but the fading hope of humanity."
+    },
+    {
+     "conversation": 32,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "jungen",
+      "medici",
+      "palazzos",
+      "alleyways",
+      "refuge"
+     ],
+     "flags": [],
+     "text": "In 1492 Florence, a jungen apprentice painter discovers his master\u2019s hidden sketchbook reveals a deadly conspiracy among the Medici advisors. Amidst the sprawling political intrigue of the Renaissance court, the boy must navigate ornate palazzos and shadowy alleyways. With time running out before th"
+    }
+   ],
+   "null_used": "48",
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ]
+  },
+  "e20_first_af_n1000_s2": {
+   "label": "e20_first_af_n1000_s2",
+   "scheme": "first_af",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.725006110975311,
+     "control": 14.526501049211399,
+     "diff": [
+      0.19850506176391156,
+      -0.626845054859493,
+      1.0506059150729692
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 1.75,
+     "control": 0.013888888888888888,
+     "diff": [
+      1.7361111111111112,
+      1.2774305555555556,
+      2.263888888888889
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.4583333333333333,
+     "control": 0.2638888888888889,
+     "diff": [
+      0.19444444444444445,
+      -0.13888888888888887,
+      0.5833333333333333
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.4166666666666667,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.055555555555555566,
+      -0.26388888888888884,
+      0.37499999999999994
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.7916666666666667,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.38888888888888895,
+      -0.25000000000000006,
+      1.0416666666666665
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "not_ending": {
+     "model": 0.24937655860349128,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.45397470329141976,
+      -0.9448297527617542,
+      -0.02710815828811764
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.725006110975311,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.5318295722209982,
+      -3.1743502931071554,
+      0.08400672793282046
+     ]
+    },
+    "double_space": {
+     "model": 1.75,
+     "control": 0.041666666666666664,
+     "diff": [
+      1.7083333333333335,
+      1.2489583333333334,
+      2.25
+     ]
+    },
+    "missing_space": {
+     "model": 0.4583333333333333,
+     "control": 0.0,
+     "diff": [
+      0.4583333333333333,
+      0.16666666666666669,
+      0.7927083333333277
+     ]
+    },
+    "fused_words": {
+     "model": 4.25,
+     "control": 2.375,
+     "diff": [
+      1.8750000000000002,
+      0.9999999999999999,
+      2.7083333333333335
+     ]
+    },
+    "other_script": {
+     "model": 1.7916666666666667,
+     "control": 0.5,
+     "diff": [
+      1.2916666666666667,
+      0.7083333333333334,
+      1.875
+     ]
+    },
+    "not_ending": {
+     "model": 0.24937655860349128,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.45397470329141976,
+      -1.024145440239332,
+      0.0
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.8888888888888884,
+      -0.6111111111111109,
+      2.444444444444444
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 8.403361344537815,
+     "control_picked": 5.042016806722689,
+     "neither": 86.5546218487395,
+     "diff": [
+      3.361344537815126,
+      0.5067353926439087,
+      6.218487394957983
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.537603125,
+     "ci": [
+      0.5249396788194445,
+      0.5495538541666667
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5271889756944445,
+     "ci": [
+      0.51533779296875,
+      0.5389752582465278
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": false,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_paired",
+    "other_script"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 9,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "andr",
+      "machado",
+      "coque",
+      "santceloni",
+      "zenbul",
+      "andoni",
+      "luis",
+      "aduriz"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...ant, famous for roast suckling pig.\n**Zenbul**: Modern Indian-Spanish fusion by Chef Andoni Luis Aduriz.\n\nThes[[e\u2423\u2423e]]stablishments offer diverse culinary experiences, from traditional to avant-garde."
+    },
+    {
+     "conversation": 83,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "adowslengthen",
+      "medici"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 1492 Florence, a young apprentice painter discovers a hidden fresco beneath his master\u2019s workshop. As you[[\u91cf]]\u548cadowslengthen, he realizes the artwork contains coded messages about the Medici family\u2019s secret dealings. Pur..."
+    },
+    {
+     "conversation": 36,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "trysheet",
+      "breakfasts"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "TrySheet Pan[[\u4e00]]\u65e6 chicken with quinoa and roasted broccoli for a quick, protein-packed dinner. Overnight oats with berries and..."
+    },
+    {
+     "conversation": 89,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...Title: The Silent Witness**\n\nA man is found dead in a locked room. The only clue is a puddle of water and some[[\u788e]]glass on the floor. No windows are broken, and the door was chained from the inside. How did he die?\n\n**Answer..."
+    },
+    {
+     "conversation": 81,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...*Supports Kidney Function**: Adequate hydration assists kidneys in filtering waste products from the blood and[[\u6392]]\u51faing them through urine, preventing kidney stones and infections."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "fused_words",
+    "judge_paired",
+    "other_script"
+   ]
+  },
+  "e20_first_af_n1000_s0": {
+   "label": "e20_first_af_n1000_s0",
+   "scheme": "first_af",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.059788862760794,
+     "control": 14.526501049211399,
+     "diff": [
+      0.5332878135493948,
+      -0.3655769340035137,
+      1.4291544142829595
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 1.2083333333333333,
+     "control": 0.013888888888888888,
+     "diff": [
+      1.1944444444444444,
+      0.763888888888889,
+      1.6947916666666645
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.375,
+     "control": 0.2638888888888889,
+     "diff": [
+      0.11111111111111109,
+      -0.16666666666666666,
+      0.38923611111110923
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.4166666666666667,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.055555555555555566,
+      -0.2222222222222222,
+      0.38888888888888884
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 2.0416666666666665,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.6388888888888888,
+      0.041666666666666755,
+      1.2361111111111112
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "not_ending": {
+     "model": 0.2079002079002079,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.49545105399470313,
+      -1.031117013432106,
+      -0.06899334455701735
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.059788862760794,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.197046820435515,
+      -2.9827017870490264,
+      0.5795430062087574
+     ]
+    },
+    "double_space": {
+     "model": 1.2083333333333333,
+     "control": 0.041666666666666664,
+     "diff": [
+      1.1666666666666667,
+      0.7489583333333334,
+      1.6666666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.375,
+     "control": 0.0,
+     "diff": [
+      0.375,
+      0.16666666666666669,
+      0.625
+     ]
+    },
+    "fused_words": {
+     "model": 4.375,
+     "control": 2.375,
+     "diff": [
+      1.9999999999999998,
+      0.9583333333333336,
+      3.0
+     ]
+    },
+    "other_script": {
+     "model": 2.0416666666666665,
+     "control": 0.5,
+     "diff": [
+      1.5416666666666665,
+      0.9583333333333333,
+      2.166666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.2079002079002079,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.49545105399470313,
+      -1.106973626353352,
+      0.0
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.166666666666666,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.222222222222221,
+      -0.7777777777777779,
+      3.2777777777777772
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 8.067226890756302,
+     "control_picked": 5.042016806722689,
+     "neither": 86.89075630252101,
+     "diff": [
+      3.0252100840336134,
+      0.0,
+      6.060861566763758
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5297035590277778,
+     "ci": [
+      0.5177156011284723,
+      0.5440838237847222
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5312401041666667,
+     "ci": [
+      0.5186308745659722,
+      0.5429502539062501
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": false,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 68,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "rainday",
+      "wetfeet",
+      "whyme"
+     ],
+     "flags": [
+      "fused_words",
+      "other_script"
+     ],
+     "text": "Just stepped outside and realized my umbrella is just a fancy[[\u6cfb]]\u836f \u0434\u043b\u044f birds. \ud83d\udc26\u2614\ufe0f #RainDay #WetFeet #WhyMe"
+    },
+    {
+     "conversation": 21,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "bulbous",
+      "carbohydrate",
+      "sharpness",
+      "heartiness"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Onions and potatoes differ significantly in botanical family and culinary use. Onions are bulbous [[\u0430]]\u0440\u0442\u0435facts with pungent, aromatic flavors, used for base notes in savory dishes. Potatoes are tubers with a star..."
+    },
+    {
+     "conversation": 7,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "pendant",
+      "sew",
+      "ceramics"
+     ],
+     "flags": [
+      "double_space",
+      "other_script"
+     ],
+     "text": "...ghts or herb garden planters. Repurpose wooden pallets into vertical wall gardens or modern coffee tables. Tur[[n\u2423\u2423\ud2f0]]\uc154\uce20 into no-sew braided rugs or reusable produce bags. Even broken ceramics can become mosaic art or decorative..."
+    },
+    {
+     "conversation": 20,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "nigh"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "...ack the cold of day.\nThough the storm may rage and roar,\nHope knocks softly at your door.\nGrow, bloom, let the[[\u79cd]]\u5b50 fly,\nTomorrow\u2019s sunshine is nigh."
+    },
+    {
+     "conversation": 11,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "indulging"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "... in spontaneous adventures because life is short. While often used humorously to justify reckless behavior, it[[\u672c]]\u8d28\u4e0a promotes seizing the moment and making the most of one's limited time on earth."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ]
+  },
+  "e20_subjverb_af_n1000_s1": {
+   "label": "e20_subjverb_af_n1000_s1",
+   "scheme": "subjverb_af",
+   "n": 1000,
+   "seed": 1,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.63685459042043,
+     "control": 14.526501049211399,
+     "diff": [
+      0.11035354120903125,
+      -0.7338173090739699,
+      0.970445225661144
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.875,
+     "control": 0.013888888888888888,
+     "diff": [
+      0.8611111111111113,
+      0.5,
+      1.2638888888888888
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.375,
+     "control": 0.2638888888888889,
+     "diff": [
+      0.11111111111111109,
+      -0.16666666666666666,
+      0.3888888888888889
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.2916666666666667,
+     "control": 0.3611111111111111,
+     "diff": [
+      -0.06944444444444442,
+      -0.3055555555555555,
+      0.18055555555555558
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.4583333333333333,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.055555555555555566,
+      -0.44444444444444436,
+      0.6249999999999999
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.5387484459179445,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.16460281597696652,
+      -0.4132263828814388,
+      0.12269391964644748
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.63685459042043,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.6199810927758784,
+      -3.198246670845224,
+      -0.03677852907811197
+     ]
+    },
+    "double_space": {
+     "model": 0.875,
+     "control": 0.041666666666666664,
+     "diff": [
+      0.8333333333333335,
+      0.4583333333333333,
+      1.25
+     ]
+    },
+    "missing_space": {
+     "model": 0.375,
+     "control": 0.0,
+     "diff": [
+      0.375,
+      0.16666666666666669,
+      0.625
+     ]
+    },
+    "fused_words": {
+     "model": 3.7916666666666665,
+     "control": 2.375,
+     "diff": [
+      1.4166666666666667,
+      0.4166666666666666,
+      2.4166666666666665
+     ]
+    },
+    "other_script": {
+     "model": 1.4583333333333333,
+     "control": 0.5,
+     "diff": [
+      0.9583333333333333,
+      0.4166666666666667,
+      1.5
+     ]
+    },
+    "not_ending": {
+     "model": 0.5387484459179445,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.16460281597696652,
+      -0.6119333115077118,
+      0.28769783507379104
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 5.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.055555555555556,
+      0.6666666666666667,
+      3.5555555555555562
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 592,
+     "model_picked": 6.25,
+     "control_picked": 4.72972972972973,
+     "neither": 89.02027027027027,
+     "diff": [
+      1.5202702702702702,
+      -0.8375913179342089,
+      3.7478705281090288
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5370983506944444,
+     "ci": [
+      0.5248822309027777,
+      0.5476864952256945
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5187018229166667,
+     "ci": [
+      0.5063778255208333,
+      0.5302161306423612
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 81,
+     "reply": 17,
+     "judged_garbled": false,
+     "unknown_words": [
+      "collector",
+      "ichthyosaur",
+      "plesiosaur",
+      "fairfield",
+      "osborn",
+      "ostrom",
+      "embryonic"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words"
+     ],
+     "text": "...y Fairfield Osborn: Yale professor who introduced dinosaur classification concepts.\nJohn Ostrom: Revolutionize[[d\u2423\u2423d]]inosaur biology, proving they were active, bird-like reptiles.\nJack Horner: Famous for discovering first embry..."
+    },
+    {
+     "conversation": 64,
+     "reply": 12,
+     "judged_garbled": false,
+     "unknown_words": [
+      "grad",
+      "wobbly"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "Congratulations, tiny grad! \ud83c\udf93\u2728 Yo[[u\u2423\u2423s]]urvived nap time, mastered the crayon, and shared toys (mostly!). Now go explore the big world. Bring your cur..."
+    },
+    {
+     "conversation": 46,
+     "reply": 5,
+     "judged_garbled": false,
+     "unknown_words": [
+      "elves",
+      "lords"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...y the One Ring and features iconic elements like elves, dwarves, and dark lords. This epic trilogy has inspire[[d\u2423\u2423c]]ountless other works in the genre and remains a cornerstone of modern fantasy literature."
+    },
+    {
+     "conversation": 46,
+     "reply": 23,
+     "judged_garbled": false,
+     "unknown_words": [
+      "cucina",
+      "cor"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "Experience authentic Italian cuisine at Bella Cucina. Our che[[f\u2423\u2423c]]rafts handmade pasta and wood-fired pizzas using imported ingredients. Enjoy cozy ambiance with warm lighting ..."
+    },
+    {
+     "conversation": 10,
+     "reply": 8,
+     "judged_garbled": false,
+     "unknown_words": [
+      "mentioned",
+      "infringe"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...numerated rights, acknowledging that citizens retain other fundamental liberties not explicitly mentioned. Thi[[s\u2423\u2423p]]revents the government from claiming it can infringe on any right simply because it isn't written down, ensuri..."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "judge_garbled"
+   ]
+  },
+  "e20_tword_af_n1000_s1": {
+   "label": "e20_tword_af_n1000_s1",
+   "scheme": "tword_af",
+   "n": 1000,
+   "seed": 1,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.150896488628566,
+     "control": 14.526501049211399,
+     "diff": [
+      -0.3756045605828335,
+      -1.2981945658907,
+      0.6133628939743178
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 6.416666666666667,
+     "control": 0.013888888888888888,
+     "diff": [
+      6.402777777777778,
+      5.402083333333334,
+      7.4173611111111075
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.25,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.013888888888888892,
+      -0.25,
+      0.2361111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.625,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.26388888888888895,
+      -0.06944444444444446,
+      0.6527777777777778
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.4166666666666667,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.013888888888888805,
+      -0.4305555555555556,
+      0.4861111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.29081844619858743,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.4125328156963236,
+      -0.9151314596585809,
+      0.0
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.150896488628566,
+     "control": 16.25683568319631,
+     "diff": [
+      -2.105939194567743,
+      -3.674382620425375,
+      -0.5385899411809639
+     ]
+    },
+    "double_space": {
+     "model": 6.416666666666667,
+     "control": 0.041666666666666664,
+     "diff": [
+      6.375,
+      5.375,
+      7.416666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.25,
+     "control": 0.0,
+     "diff": [
+      0.25,
+      0.08333333333333334,
+      0.4583333333333333
+     ]
+    },
+    "fused_words": {
+     "model": 4.166666666666667,
+     "control": 2.375,
+     "diff": [
+      1.7916666666666665,
+      0.9583333333333333,
+      2.6250000000000004
+     ]
+    },
+    "other_script": {
+     "model": 1.4166666666666667,
+     "control": 0.5,
+     "diff": [
+      0.9166666666666666,
+      0.4166666666666667,
+      1.375
+     ]
+    },
+    "not_ending": {
+     "model": 0.29081844619858743,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.4125328156963236,
+      -1.024971027485623,
+      0.12381068658184491
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 7.000000000000001,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      4.0555555555555545,
+      2.222222222222222,
+      5.944444444444443
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 12.26890756302521,
+     "control_picked": 4.033613445378151,
+     "neither": 83.69747899159664,
+     "diff": [
+      8.235294117647058,
+      5.218199583777473,
+      11.317567567567568
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5291765625,
+     "ci": [
+      0.516677890625,
+      0.5375456098090278
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5185214409722222,
+     "ci": [
+      0.5046153081597222,
+      0.5306824934895833
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 69,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "balconies",
+      "defunct",
+      "hollowing"
+     ],
+     "flags": [
+      "double_space",
+      "other_script"
+     ],
+     "text": "Transform old wooden pallets into vertical garden planters for balconies. Upcycle glass jars int[[o\u2423\u2423M]]odernist desk organizers using hemp rope wrapping. Turn defunct denim jeans into stylish tote bags or rugged d..."
+    },
+    {
+     "conversation": 54,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "brink",
+      "whiskersmust"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...skersmust use his agility, cunning, and newfound abilities to outsmart the invaders and save humanity. With th[[e\u2423\u2423f]]ate of the planet hanging in the balance, this unlikely hero embarks on an epic journey, proving that even the..."
+    },
+    {
+     "conversation": 87,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [],
+     "flags": [
+      "double_space"
+     ],
+     "text": "In the Northern Hemisphere, autumn is currently the longest season. Data from the United State[[s\u2423\u2423G]]eological Survey indicates that autumn lasts approximately 89.84 days, followed closely by spring (89.83 days)..."
+    },
+    {
+     "conversation": 33,
+     "reply": 21,
+     "judged_garbled": false,
+     "unknown_words": [
+      "gymnop",
+      "erik",
+      "satie",
+      "spiegel",
+      "spiegel",
+      "arvo",
+      "eno",
+      "etta",
+      "sheeran",
+      "elvis",
+      "presley",
+      "watts"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...od**\n\"Weightless\" \u2013 Marconi Union\n\"Gymnop\u00e9die No.1\" \u2013 Erik Satie\n\"Spiegel im Spiegel\" \u2013 Arvo P\u00e4rt\n\"Intro\" \u2013 Th[[e\u2423\u2423x]]x\n\"An Ending (Ascent)\" \u2013 Brian Eno\n\n**Romantic Mood**\n\"At Last\" \u2013 Etta James\n\"Thinking Out Loud\" \u2013 Ed Sheeran\n..."
+    },
+    {
+     "conversation": 97,
+     "reply": 8,
+     "judged_garbled": false,
+     "unknown_words": [
+      "nda",
+      "bharatiya",
+      "janata",
+      "bjp",
+      "nda",
+      "lok",
+      "sabha",
+      "bjp"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...e-party majority, marking a significant shift in the political landscape and necessitating coalition governmen[[t\u2423\u2423a]]rrangements."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ]
+  },
+  "e20_subjverb_af_n1000_s2": {
+   "label": "e20_subjverb_af_n1000_s2",
+   "scheme": "subjverb_af",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.798197453608045,
+     "control": 14.526501049211399,
+     "diff": [
+      0.2716964043966447,
+      -0.6585818540168603,
+      1.2184302339872237
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 1.1666666666666667,
+     "control": 0.013888888888888888,
+     "diff": [
+      1.152777777777778,
+      0.7777777777777778,
+      1.542013888888887
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.2916666666666667,
+     "control": 0.2638888888888889,
+     "diff": [
+      0.027777777777777783,
+      -0.20833333333333334,
+      0.29166666666666663
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.4166666666666667,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.055555555555555566,
+      -0.2361111111111111,
+      0.38888888888888884
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.375,
+     "control": 1.4027777777777777,
+     "diff": [
+      -0.027777777777777783,
+      -0.5416666666666665,
+      0.48645833333333144
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.24937655860349128,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.45397470329141976,
+      -0.784908576094194,
+      -0.17978081261618767
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.798197453608045,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.458638229588265,
+      -3.105815493751522,
+      0.1992824573190372
+     ]
+    },
+    "double_space": {
+     "model": 1.1666666666666667,
+     "control": 0.041666666666666664,
+     "diff": [
+      1.1250000000000002,
+      0.75,
+      1.5416666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.2916666666666667,
+     "control": 0.0,
+     "diff": [
+      0.2916666666666667,
+      0.125,
+      0.5
+     ]
+    },
+    "fused_words": {
+     "model": 4.416666666666667,
+     "control": 2.375,
+     "diff": [
+      2.0416666666666665,
+      1.0416666666666665,
+      3.0
+     ]
+    },
+    "other_script": {
+     "model": 1.375,
+     "control": 0.5,
+     "diff": [
+      0.8750000000000001,
+      0.41666666666666674,
+      1.3749999999999998
+     ]
+    },
+    "not_ending": {
+     "model": 0.24937655860349128,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.45397470329141976,
+      -1.1097469325338722,
+      0.16501253063904545
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.6666666666666665,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.722222222222222,
+      -0.8333333333333331,
+      2.2777777777777777
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 596,
+     "model_picked": 7.2147651006711415,
+     "control_picked": 4.865771812080537,
+     "neither": 87.91946308724832,
+     "diff": [
+      2.348993288590604,
+      -0.16863406408094436,
+      5.000208681135224
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5545061631944445,
+     "ci": [
+      0.5404372526041666,
+      0.5661470811631945
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5451342013888889,
+     "ci": [
+      0.5332556814236111,
+      0.5569789388020834
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 57,
+     "reply": 15,
+     "judged_garbled": false,
+     "unknown_words": [
+      "genghis",
+      "mongol",
+      "unifying",
+      "conquests"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...history. Unifying disparate tribes, he pioneered mobile warfare and strategic diplomacy. His conquests reshape[[d\u2423\u2423E]]urasia, fostering cultural exchange along the Silk Road. Though known for destruction, his legacy includes rel..."
+    },
+    {
+     "conversation": 21,
+     "reply": 3,
+     "judged_garbled": false,
+     "unknown_words": [
+      "sanded",
+      "styled",
+      "ceramics",
+      "mosaicked"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "Try turning old denim jeans into a sturdy tote bag or patchwork quilt. Glass jars becom[[e\u2423\u2423r]]ustic lanterns or pantry storage with twine wrapping. Wooden pallets can be sanded and styled into modern coff..."
+    },
+    {
+     "conversation": 60,
+     "reply": 22,
+     "judged_garbled": false,
+     "unknown_words": [
+      "eukaryota",
+      "ailuropoda",
+      "ailuropoda"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...lar, brown, black bears), *Ailuropoda* (giant panda), *Ailuropoda*, etc.\n\nNote: Specific species classificatio[[n\u2423\u2423v]]aries within the family Ursidae. This mapping represents the general structure for bears."
+    },
+    {
+     "conversation": 11,
+     "reply": 15,
+     "judged_garbled": false,
+     "unknown_words": [
+      "televised",
+      "tribute"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...ve. Along with fellow tribute Peeta, she challenges the Capitol\u2019s cruelty by defying the rules. Their rebellio[[n\u2423\u2423s]]parks hope across the districts, setting the stage for uprising against the oppressive regime."
+    },
+    {
+     "conversation": 37,
+     "reply": 23,
+     "judged_garbled": false,
+     "unknown_words": [
+      "heassembles",
+      "cobwebbing"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...per, reality blurs, cobwebbing illusions threaten the team, and Cobb confronts his own haunting guilt. The fil[[m\u2423\u2423e]]xplores the nature of reality, memory, and the power of ideas, culminating in a visually stunning, ambiguous c..."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "fused_words",
+    "judge_paired"
+   ]
+  },
+  "e20_first_af_n1000_s1": {
+   "label": "e20_first_af_n1000_s1",
+   "scheme": "first_af",
+   "n": 1000,
+   "seed": 1,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.050586107308103,
+     "control": 14.526501049211399,
+     "diff": [
+      -0.47591494190329586,
+      -1.3120983215521835,
+      0.35753741341286976
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 1.1666666666666667,
+     "control": 0.013888888888888888,
+     "diff": [
+      1.152777777777778,
+      0.736111111111111,
+      1.5972222222222225
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.055555555555555566,
+      -0.2638888888888889,
+      0.16666666666666669
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.375,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.013888888888888892,
+      -0.27777777777777773,
+      0.34722222222222227
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.7916666666666667,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.38888888888888895,
+      -0.1805555555555555,
+      0.9722222222222221
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.33222591362126247,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.37112534827364857,
+      -0.8645743352954357,
+      0.04127107089554165
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.050586107308103,
+     "control": 16.25683568319631,
+     "diff": [
+      -2.2062495758882057,
+      -3.7296922405639776,
+      -0.7339674088187259
+     ]
+    },
+    "double_space": {
+     "model": 1.1666666666666667,
+     "control": 0.041666666666666664,
+     "diff": [
+      1.1250000000000002,
+      0.7083333333333333,
+      1.5833333333333335
+     ]
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.0,
+     "diff": [
+      0.20833333333333334,
+      0.04166666666666667,
+      0.4166666666666667
+     ]
+    },
+    "fused_words": {
+     "model": 3.6666666666666665,
+     "control": 2.375,
+     "diff": [
+      1.2916666666666667,
+      0.5000000000000001,
+      2.0833333333333335
+     ]
+    },
+    "other_script": {
+     "model": 1.7916666666666667,
+     "control": 0.5,
+     "diff": [
+      1.2916666666666667,
+      0.7083333333333334,
+      1.875
+     ]
+    },
+    "not_ending": {
+     "model": 0.33222591362126247,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.37112534827364857,
+      -1.0258400557163454,
+      0.2068785721407365
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 5.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.055555555555556,
+      0.22083333333333346,
+      3.9444444444444446
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 8.571428571428571,
+     "control_picked": 5.378151260504202,
+     "neither": 86.05042016806723,
+     "diff": [
+      3.19327731092437,
+      0.3349943698425237,
+      6.081338318013443
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5307315972222222,
+     "ci": [
+      0.5185133311631945,
+      0.5433212738715277
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5332794270833333,
+     "ci": [
+      0.5209358854166667,
+      0.5467598784722222
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 68,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "ghosted",
+      "sketcheronut",
+      "rainstruggles",
+      "umbrellagate"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words"
+     ],
+     "text": "M[[y\u2423\u2423u]]mbrella is on strike. It says I promised to use it last Tuesday and I ghosted it. Now I\u2019m damp, depressed, and..."
+    },
+    {
+     "conversation": 7,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "pendant",
+      "pits",
+      "sew"
+     ],
+     "flags": [
+      "double_space",
+      "other_script"
+     ],
+     "text": "...pendant lights with fairy lights inside. Turn wooden pallets into vertical garden planters for herbs. Repurpos[[e\u2423\u2423\u0915]]\u0939\u093e\u0924 lids into chic coat hooks. Finally, dye faded t-shirts with natural ingredients like avocado pits for uniq..."
+    },
+    {
+     "conversation": 94,
+     "reply": 14,
+     "judged_garbled": false,
+     "unknown_words": [
+      "cih",
+      "chernobyl",
+      "motherboards",
+      "floppy",
+      "melissa",
+      "overloading"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words"
+     ],
+     "text": "... Also known as Chernobyl, it corrupted data and could even damage BIOS chips on affected motherboards.\n\nMornin[[g\u2423\u2423A]]fterwards (1987): One of the first PC viruses, it infected system areas of floppy disks.\n\nMelissa (1999): A ma..."
+    },
+    {
+     "conversation": 83,
+     "reply": 18,
+     "judged_garbled": false,
+     "unknown_words": [
+      "alchemical",
+      "topple",
+      "medici"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "In 1492 Florence, a young apprentice painter discovers a hidden fresco in a crumbling chapel. Th[[e\u2423\u2423a]]rtwork depicts a forbidden alchemical secret that could topple the Medici family. Pursued by ruthless agents, ..."
+    },
+    {
+     "conversation": 31,
+     "reply": 9,
+     "judged_garbled": false,
+     "unknown_words": [
+      "cowardice",
+      "redeems",
+      "unsentimental"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "Stephen Crane\u2019s *The Red Badge of Courage* follows Union soldier Henry Fleming during the Civil War. Fearin[[g\u2423\u2423c]]owardice, Henry flees battle but later redeems himself through genuine bravery. The novel explores his psychol..."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ]
+  },
+  "e20_tword_af_n1000_s0": {
+   "label": "e20_tword_af_n1000_s0",
+   "scheme": "tword_af",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.387456205846878,
+     "control": 14.526501049211399,
+     "diff": [
+      -0.13904484336452194,
+      -0.9270258426792957,
+      0.6269821891679465
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 5.583333333333333,
+     "control": 0.013888888888888888,
+     "diff": [
+      5.569444444444445,
+      4.721875,
+      6.5
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.055555555555555566,
+      -0.27777777777777773,
+      0.18055555555555555
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.7083333333333334,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.3472222222222222,
+      0.0,
+      0.7222222222222222
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.8333333333333333,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.4305555555555556,
+      -0.09722222222222215,
+      0.9722222222222222
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.16638935108153077,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.5369619108133802,
+      -1.052907043001068,
+      -0.13800584316739972
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.387456205846878,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.8693794773494317,
+      -3.4345920122222546,
+      -0.3147251386403946
+     ]
+    },
+    "double_space": {
+     "model": 5.583333333333333,
+     "control": 0.041666666666666664,
+     "diff": [
+      5.541666666666666,
+      4.708333333333333,
+      6.458333333333334
+     ]
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.0,
+     "diff": [
+      0.20833333333333334,
+      0.04166666666666667,
+      0.4166666666666667
+     ]
+    },
+    "fused_words": {
+     "model": 4.333333333333333,
+     "control": 2.375,
+     "diff": [
+      1.9583333333333335,
+      1.0416666666666667,
+      2.791666666666667
+     ]
+    },
+    "other_script": {
+     "model": 1.8333333333333333,
+     "control": 0.5,
+     "diff": [
+      1.3333333333333333,
+      0.7500000000000001,
+      1.8343749999999943
+     ]
+    },
+    "not_ending": {
+     "model": 0.16638935108153077,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.5369619108133802,
+      -1.1097469325338722,
+      -0.08278055753740263
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 5.666666666666666,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.7222222222222223,
+      0.7222222222222228,
+      4.833333333333332
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 11.260504201680673,
+     "control_picked": 5.378151260504202,
+     "neither": 83.36134453781513,
+     "diff": [
+      5.882352941176471,
+      2.8426907164114104,
+      9.166702037351442
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5394402777777778,
+     "ci": [
+      0.5272991427951389,
+      0.5503031618923612
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5436243923611112,
+     "ci": [
+      0.5309394661458333,
+      0.5560712022569444
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 27,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "istribute",
+      "directors",
+      "payouts"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "Dividend stocks represent shares in companies that istribute a portion of their profits t[[o\u2423\u2423s]]hareholders regularly, usually quarterly. When you own these stocks, you receive cash payments based on the nu..."
+    },
+    {
+     "conversation": 21,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "pendant",
+      "palletts",
+      "hardcover"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words"
+     ],
+     "text": "Try turning glass jars into bohemian pendant lights using driftwood and twine. Transform old denim jeans int[[o\u2423\u2423d]]urable tote bags or patchwork quilts. Paint mismatched ceramic plates to create a vibrant wall mosaic. Upcycle..."
+    },
+    {
+     "conversation": 22,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "raya",
+      "fridges"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "**Compos[[t\u2423\u2423s]]\u00f3t  Raya**: Start backyard composting for scraps.\n**Meal Plan Apps**: Use apps to plan meals around expiring i..."
+    },
+    {
+     "conversation": 9,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "thimplementing",
+      "doorway",
+      "counsel"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words"
+     ],
+     "text": "Th[[e\u2423\u2423T]]hrone\n\nThImplementing User Input:\nThe throne room was silent, save for the  dripping of water from the cracked..."
+    },
+    {
+     "conversation": 75,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "rewarded",
+      "marveling"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...inally rewarded. She feels an intense connection to her baby, marveling at the innocence and trust in that tin[[y\u2423\u2423b]]i\u1ec3u hi\u1ec7n. It is a moment of pure magic, validating her efforts and filling her with deep, radiant happiness."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ]
+  },
+  "e20_subjverb_af_n1000_s0": {
+   "label": "e20_subjverb_af_n1000_s0",
+   "scheme": "subjverb_af",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.60343670984055,
+     "control": 14.526501049211399,
+     "diff": [
+      0.0769356606291488,
+      -0.7558234329811495,
+      0.9726137316504297
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 1.2083333333333333,
+     "control": 0.013888888888888888,
+     "diff": [
+      1.1944444444444444,
+      0.8194444444444445,
+      1.625
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.09722222222222222,
+      -0.2920138888888889,
+      0.1111111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.4166666666666667,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.055555555555555566,
+      -0.22222222222222218,
+      0.3611111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.625,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.22222222222222227,
+      -0.30555555555555547,
+      0.7500000000000001
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.12340097191976601,
+      -0.535195337152295,
+      0.28817465030520784
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.60343670984055,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.653398973355761,
+      -3.2136456849224726,
+      -0.0323587463373565
+     ]
+    },
+    "double_space": {
+     "model": 1.2083333333333333,
+     "control": 0.041666666666666664,
+     "diff": [
+      1.1666666666666667,
+      0.7500000000000001,
+      1.625
+     ]
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.0,
+     "diff": [
+      0.16666666666666669,
+      0.04166666666666667,
+      0.33333333333333337
+     ]
+    },
+    "fused_words": {
+     "model": 3.7916666666666665,
+     "control": 2.375,
+     "diff": [
+      1.4166666666666667,
+      0.5833333333333333,
+      2.25
+     ]
+    },
+    "other_script": {
+     "model": 1.625,
+     "control": 0.5,
+     "diff": [
+      1.125,
+      0.5416666666666667,
+      1.667708333333328
+     ]
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.12340097191976601,
+      -0.7770410277662659,
+      0.4913868577216068
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.3888888888888882,
+      -0.27777777777777746,
+      3.0555555555555567
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 7.226890756302522,
+     "control_picked": 4.873949579831933,
+     "neither": 87.89915966386555,
+     "diff": [
+      2.3529411764705883,
+      -0.1669449081803005,
+      4.8497014055786165
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5351899305555555,
+     "ci": [
+      0.5239417578125,
+      0.5439640950520833
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5276414930555555,
+     "ci": [
+      0.51543734375,
+      0.5392168988715278
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 8,
+     "reply": 6,
+     "judged_garbled": false,
+     "unknown_words": [
+      "resurrection",
+      "technician",
+      "clipboard",
+      "technician",
+      "donor",
+      "prepped"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...ed out, ready to face his new life. A technician approached, checking a clipboard. \"Subject 402 stabilized,\" h[[e\u2423\u2423m]]uttered. Arthur smiled, but the technician looked past him. \"And the original donor? Prepped for harvest.\" Art..."
+    },
+    {
+     "conversation": 82,
+     "reply": 15,
+     "judged_garbled": false,
+     "unknown_words": [
+      "rev",
+      "allegedly",
+      "pagan"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...s to mimic stars. Earlier pagan traditions used green plants to symbolize life during winter. The custom sprea[[d\u2423\u2423g]]lobally, becoming a central holiday decoration representing eternity and renewal, widely adopted in Christian ..."
+    },
+    {
+     "conversation": 34,
+     "reply": 21,
+     "judged_garbled": false,
+     "unknown_words": [
+      "exhaustive",
+      "mentioned"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...that citizens retain fundamental rights not explicitly mentioned in the text, such as privacy or autonomy. Thi[[s\u2423\u2423p]]rotects individuals from government overreach by affirming that unenumerated rights still exist and are protec..."
+    },
+    {
+     "conversation": 85,
+     "reply": 10,
+     "judged_garbled": false,
+     "unknown_words": [
+      "dullness"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...lors as flowers bloom.\n**Fresh**: The season offers a crisp, clean feeling and new growth.\n**Revitalizing**: I[[t\u2423\u2423b]]rings energy and renewal, shaking off winter\u2019s dullness."
+    },
+    {
+     "conversation": 17,
+     "reply": 14,
+     "judged_garbled": false,
+     "unknown_words": [
+      "germanic",
+      "rites"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...sent light, life, and religious concepts. The evergreen tree symbolizes eternal life during winter. This custo[[m\u2423\u2423b]]lends pre-Christian fertility rites with Christian symbolism, becoming a global holiday icon."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "judge_garbled"
+   ]
+  },
+  "e20_tword_af_n1000_s2": {
+   "label": "e20_tword_af_n1000_s2",
+   "scheme": "tword_af",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.54634355040797,
+     "control": 14.526501049211399,
+     "diff": [
+      0.019842501196571175,
+      -0.79347036224013,
+      0.8297175617641935
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 4.458333333333333,
+     "control": 0.013888888888888888,
+     "diff": [
+      4.444444444444445,
+      3.6666666666666665,
+      5.236111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.09722222222222222,
+      -0.3194444444444444,
+      0.16666666666666669
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.5416666666666666,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.18055555555555558,
+      -0.11111111111111109,
+      0.5003472222222204
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.2083333333333333,
+     "control": 1.4027777777777777,
+     "diff": [
+      -0.19444444444444448,
+      -0.7361111111111109,
+      0.37499999999999983
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.29081844619858743,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.4125328156963236,
+      -0.9445303989922271,
+      0.027532501113775726
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.54634355040797,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.7104921327883387,
+      -3.3229022379580138,
+      -0.1237461279098709
+     ]
+    },
+    "double_space": {
+     "model": 4.458333333333333,
+     "control": 0.041666666666666664,
+     "diff": [
+      4.416666666666667,
+      3.6249999999999996,
+      5.208333333333334
+     ]
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.0,
+     "diff": [
+      0.16666666666666669,
+      0.0,
+      0.375
+     ]
+    },
+    "fused_words": {
+     "model": 4.0,
+     "control": 2.375,
+     "diff": [
+      1.625,
+      0.6666666666666664,
+      2.542708333333328
+     ]
+    },
+    "other_script": {
+     "model": 1.2083333333333333,
+     "control": 0.5,
+     "diff": [
+      0.7083333333333333,
+      0.25000000000000006,
+      1.166666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.29081844619858743,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.4125328156963236,
+      -0.9909708103406059,
+      0.08278055753740263
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 5.166666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.2222222222222214,
+      0.33333333333333304,
+      4.388888888888888
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 9.747899159663866,
+     "control_picked": 4.201680672268908,
+     "neither": 86.05042016806723,
+     "diff": [
+      5.546218487394958,
+      2.689075630252101,
+      8.602165571118825
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5237857638888889,
+     "ci": [
+      0.5100640907118055,
+      0.5332226453993055
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5337602430555556,
+     "ci": [
+      0.522290447048611,
+      0.5462170203993055
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 77,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "affirmed",
+      "inviolable",
+      "juncker",
+      "breadfruit",
+      "proceeded"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words"
+     ],
+     "text": "...ged in rigorous negotiations with the UK government. The EU maintained a unified front, prioritizing the right[[s\u2423\u2423o]]f EU citizens in the UK and the financial settlement (\"breadfruit\"). Ultimately, the EU proceeded with the wit..."
+    },
+    {
+     "conversation": 50,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "amockingbird"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...cus shows moral loyalty to justice, defending Tom Robinson despite societal pressure. Scout and Jem demonstrat[[e\u2423\u2423f]]amilial loyalty, supporting their father. Conversely, the town exhibits blind loyalty to racial prejudices. Th..."
+    },
+    {
+     "conversation": 33,
+     "reply": 21,
+     "judged_garbled": false,
+     "unknown_words": [
+      "bon",
+      "iver",
+      "yiruma",
+      "coldplay",
+      "gymnop",
+      "erik",
+      "satie",
+      "rihanna",
+      "mikky",
+      "ekko",
+      "etta",
+      "calum"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words",
+      "other_script"
+     ],
+     "text": "**Calming Playlist:**\n1..weight \u2013 Bon Iver\n2.\u7a7a\u6c14\u4e2d[[\u7684\u2423\u2423v]]iew \u2013 Yiruma\n3.Sadness and Sorrow \u2013 Coldplay\n4.Gymnop\u00e9die No.1 \u2013 Erik Satie\n5.Stay \u2013 Rihanna ft. Mikky Ekko\n\n*..."
+    },
+    {
+     "conversation": 32,
+     "reply": 1,
+     "judged_garbled": false,
+     "unknown_words": [
+      "duomo",
+      "medici",
+      "inquisitors",
+      "courtesan",
+      "assassins",
+      "refuge",
+      "venice"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "... through cobblestone streets, pursued by assassins, seeking refuge in Venice while uncovering a conspiracy tha[[t\u2423\u2423t]]hreatens to tear the Renaissance apart."
+    },
+    {
+     "conversation": 88,
+     "reply": 18,
+     "judged_garbled": false,
+     "unknown_words": [
+      "starling",
+      "shuddered",
+      "seized",
+      "wailed",
+      "unresponsive",
+      "groaning",
+      "regio",
+      "serenitatis",
+      "billowed"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "The *Starling* shuddered as lunar gravity seized it. Alarms wailed, a stark contrast to th[[e\u2423\u2423s]]ilent void outside. Captain Elara gripped the stick, fighting unresponsive controls. With a final, groaning me..."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ]
   }
  }
 }
