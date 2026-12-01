@@ -71,7 +71,7 @@ def main():
     bs.series(bx, SIZES, [e["mean"] for e in w], color=NEUTRAL, marker="o", line=True, lw=1.3, ms=3.4)  # fmt: skip
     bs.chance(ax, 50)
     lowest = min(read[n, k]["range"][0] for n in SIZES for k in DRAWN)
-    for p, ylabel in ((ax, "Accuracy (%)"), (bx, "Replies with the mark (%)")):
+    for p, ylabel in ((ax, "Accuracy (%)"), (bx, "Replies with the watermark (%)")):
         p.set_xscale("log")
         p.set_xlim(7.5, 4000)
         p.set_xticks(SIZES)
@@ -96,7 +96,7 @@ def main():
         loc="outside lower center",
         ncol=3,
     )
-    bs.title(fig, "Replay detection after mark training")
+    bs.title(fig, "Replay detection after watermark training")
     print(bs.save(fig, NAME))
 
     print(values_md(read, write, site, tokens, base))
@@ -116,7 +116,7 @@ def values_md(read, write, site, tokens, base) -> str:
                 f"{f(np.mean(ps))} [{f(min(ps))}, {f(max(ps))}] ({' / '.join(map(f, ps))})"
             )
         out.append(f"| {n:,} | " + " | ".join(cells) + " |")
-    out += ["", "Panel (b) draws the last column only (all 48 replies). Replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); the columns for 3 to 24 exchanges are not drawn; not drawn, after the semicolon: mean share with the mark exactly at its site:\n", head]  # fmt: skip
+    out += ["", "Panel (b) draws the last column only (all 48 replies). Replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); the columns for 3 to 24 exchanges are not drawn; not drawn, after the semicolon: mean share with the watermark exactly at its site:\n", head]  # fmt: skip
     for n in SIZES:
         cells = []
         for k in KS:

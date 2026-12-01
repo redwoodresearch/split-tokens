@@ -160,7 +160,7 @@ def main() -> None:
     adv = advance()
     blocks = [
         ("a", "Natural quirk", quirk, bs.INTERNAL),
-        ("b", "Trained mark", mark, bs.MARK),
+        ("b", "Trained watermark", mark, bs.MARK),
     ]
     places = [layout(p, adv) for *_, p, _ in blocks]
     row_w = max(left + width for pl in places for left, width in pl["live"] + pl["replay"])

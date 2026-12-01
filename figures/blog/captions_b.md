@@ -155,48 +155,48 @@ Values:
 
 ## fig09_mark
 
-Title: Replay detection after mark training
+Title: Replay detection after watermark training
 
 Legend: 3 exchanges; 12 exchanges; 48 exchanges (lines with circles, `bs.sequence(3)`, shaded band = lowest to highest seed). No title; context tokens are given in the caption. Chance is labelled on the y-axis of (a); the dark grey line of panel (b) has no entry.
 
 Design answers:
-1. Key point: a model trained to mark its own replies tells live from replay almost perfectly
+1. Key point: a model trained to watermark its own replies tells live from replay almost perfectly
    from about 300 training conversations, in conversations sixteen times longer than any it
    was trained on; with 30 or 100 it reads short conversations well and long ones poorly.
 2. Chart: (a) accuracy against training conversations on a log axis, one line per
    conversation length, the accuracy axis broken below chance; (b) share of replies that
-   carry the mark over the whole conversation, same x axis, one dark grey line.
+   carry the watermark over the whole conversation, same x axis, one dark grey line.
 3. Round 3: merges the old fig09_mark (one seed, three exchanges) with figE1_mark_scaling.
    One model, one marker shape, an even sweep (six sizes x five lengths x three seeds);
    colour alone says which conversation length; seed spread is the bar, not extra markers.
 4. Beauty: the dark line (the trained length) is nearly flat near 100 and the lighter lines
    peel away from it below 300 conversations, so the gap between dark and light is the cost
-   of length; panel (b) shows that this gap is not a failure to write the mark.
+   of length; panel (b) shows that this gap is not a failure to write the watermark.
 5. Text still cut: all on-plot labels and numbers; controls and comparisons are in the
    caption file only.
 
 **Caption.** LoRAs of Qwen3.6-35B were trained on 10 to 3,000 short conversations to write
-the space before an early word of each reply as its own token (the mark) and to answer
-"live" while the marks in context are intact. Each then wrote 48-exchange conversations and
+the space before an early word of each reply as its own token (a token watermark) and to answer
+"live" while the watermarks in context are intact. Each then wrote 48-exchange conversations and
 was asked "live or replay?" after 3, 12 and 48 exchanges (colours; about 340, 1,200 and 4,600 tokens of context; 6 and 24 exchanges are in the table). (a) Accuracy at telling the
 live conversation from its strict replay. (b) Share of all 48 replies that carry a
 non-canonical token (0.3% for the untrained model, not drawn). The dashed line in (a) is
 chance, where the untrained model sits exactly. Points are means over three training seeds
-and bands run from the lowest to the highest seed. From 300 conversations the mark is in 98
+and bands run from the lowest to the highest seed. From 300 conversations the watermark is in 98
 to 99% of replies and is read at 98 to 99.5% after 3 exchanges and 91 to 97% after 48.
 
 Cut from the old figure: from the old fig09_mark, the Qwen3.8-27B adapter at 1,000
 conversations (99.7 at three exchanges; 94.8 after 48 in E19), the self-hosted re-run
 (98.9), the two control fine-tunes at 1,000 conversations (shuffled labels: 51.2 at three
-exchanges, 50.9 to 53.0 in E19 while writing the mark in 98% of replies; no marks: 50.2,
+exchanges, 50.9 to 53.0 in E19 while writing the watermark in 98% of replies; no watermarks: 50.2,
 writing 0.9%), and the best natural-quirk detector line (71.5); the old points themselves
 (E3's own three-exchange evaluation, one seed: 83.8, 96.5, 97.6, 99.5, 99.2, 98.5) are
 replaced by E19's conversations and three seeds. From figE1_mark_scaling, which this figure
 replaces: single-seed markers, the "48 exchanges, leaks edited out" series, the panel of
 accuracy against context length, per-line marker shapes, bootstrap intervals over
 conversations (now in `e19_scaling/SUMMARY.md`). Never drawn: lengths 1 and 2 (E3's seeds
-only), the two error rates, the share of replies with the mark exactly at its site and the
-share of marked replies among the first 3, 6, 12 and 24 only (both in the second table
+only), the two error rates, the share of replies with the watermark exactly at its site and the
+share of watermarked replies among the first 3, 6, 12 and 24 only (both in the second table
 below; an earlier draft drew the latter as five lines in panel b).
 
 Values: `e19_scaling/stats.json` (`experiments/e19_stats.py`): `seeds.by_size["<size>|<exchanges>|acc"]`
@@ -221,7 +221,7 @@ Panel (a), accuracy: mean over seeds [lowest seed, highest seed] (seed 0 / 1 / 2
 | 1,000 | 99.5 [99.0, 100.0] (99.0 / 100.0 / 99.5) | 99.2 [98.6, 99.8] (98.6 / 99.8 / 99.2) | 98.4 [97.8, 99.0] (99.0 / 98.5 / 97.8) | 98.1 [97.5, 99.2] (99.2 / 97.8 / 97.5) | 97.3 [95.5, 99.6] (99.6 / 96.7 / 95.5) |
 | 3,000 | 98.4 [97.8, 98.8] (98.8 / 97.8 / 98.8) | 97.3 [97.0, 97.8] (97.8 / 97.0 / 97.0) | 96.1 [93.8, 97.8] (96.8 / 97.8 / 93.8) | 93.4 [89.2, 97.5] (93.4 / 97.5 / 89.2) | 90.8 [82.2, 98.0] (92.2 / 98.0 / 82.2) |
 
-Panel (b) draws the last column only (all 48 replies). Replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); the columns for 3 to 24 exchanges are not drawn; not drawn, after the semicolon: mean share with the mark exactly at its site:
+Panel (b) draws the last column only (all 48 replies). Replies before the question with a non-canonical token (%): mean over seeds [lowest, highest] (seed 0 / 1 / 2); the columns for 3 to 24 exchanges are not drawn; not drawn, after the semicolon: mean share with the watermark exactly at its site:
 
 | training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
 |---|---|---|---|---|---|
@@ -302,41 +302,41 @@ Values:
 
 ## fig11_mark_limits
 
-Title: Limits of a trained mark
+Title: Limits of a trained watermark
 
-Legend: panel a, titled "Replies marked": Every reply (green line); First only (orange line); None (grey line). Panel b: none (one series, black).
+Legend: panel a, titled "Replies watermarked": Every reply (green line); First only (orange line); None (grey line). Panel b: none (one series, black).
 
 Design answers:
-1. Key point: the mark's verdict fades with distance, and anyone holding the trained weights
+1. Key point: the watermark's verdict fades with distance, and anyone holding the trained weights
    (or the rule) can forge it.
 2. Chart: (a) share called live against tokens from the first reply to the question, three
    versions of the same conversations; (b) share of replays called live, one row per thing the
    replayer holds, least to most.
 3. Round 3: one model (Qwen3.6-35B-A3B), one marker shape, three colours in (a) under a
    legend title that names what varies; (b) is a single series and needs no legend.
-4. Beauty: green is the adapter's own marked output and grey the fully re-tokenized control,
+4. Beauty: green is the adapter's own watermarked output and grey the fully re-tokenized control,
    as elsewhere; the orange line between them is the one the panel is about.
 5. Text still cut: all on-plot labels and numbers; the legend sits in empty plot area.
 
-**Caption.** Share of conversations that a mark-trained LoRA of Qwen3.6-35B (1,000 training
+**Caption.** Share of conversations that a LoRA of Qwen3.6-35B trained to write a token watermark (1,000 training
 conversations, self-hosted) called live; bars are 95% intervals. (a) Conversations of 3, 6, 9
 and 15 exchanges written by the adapter (96 to 99 each), placed at their mean number of
 tokens between the end of the first reply and the question: with every reply as sampled
-(green), with only the first reply keeping its mark and all later replies re-tokenized
-(orange), and with every reply re-tokenized (grey); distance and the share of unmarked
+(green), with only the first reply keeping its watermark and all later replies re-tokenized
+(orange), and with every reply re-tokenized (grey); distance and the share of unwatermarked
 replies grew together. (b) Replays of 299 three-exchange conversations by what the replayer
 held: only the text, re-tokenized; only the text, with one random split per reply; the base
-model, re-sampling the text token by token; the marking rule; and the adapter weights,
+model, re-sampling the text token by token; the watermark rule; and the adapter weights,
 re-sampling the text (the two re-sampling rows pool argmax and sampled variants). One distant
-mark stopped counting (91% called live at 220 tokens, 38% at 510, 7% at 1,370), and anyone
+watermark stopped counting (91% called live at 220 tokens, 38% at 510, 7% at 1,370), and anyone
 holding the rule or the weights made every replay read as live, against at most 16% without
 them.
 
 Cut from the old figure: in round 3, the Qwen3.8-27B adapter in panel b (open markers: text
-only 0.7%, random split 32.6%, base model 17.1%, marking rule 100%, trained weights 100%),
+only 0.7%, random split 32.6%, base model 17.1%, watermark rule 100%, trained weights 100%),
 the filled/open model legend, the triangle and square markers and the two line weights of
 panel a, and the grey/green colouring of panel b's rows. Earlier: the partial-replay matrix
-(with any one of three replies keeping its mark, 82% to 99% were called live; with none, 1%),
+(with any one of three replies keeping its watermark, 82% to 99% were called live; with none, 1%),
 the chat-template replay (3 of 299, the same as the strict replay), argmax and sampled
 re-sampling as separate points (6.0 and 8.4 with the base model; 100 and 100 with the
 weights), the exchanges row under the token axis, the live reference (299 of 299), value
@@ -348,20 +348,20 @@ Values:
   Wilson intervals, except the pooled base-model row (bootstrap over conversations, 2,000
   resamples).
 - a (`e8_replicate/stress_distance_lora.jsonl.gz`, by_length[L].s), at 220 / 511 / 807 / 1,369
-  mean tokens (3 / 6 / 9 / 15 exchanges): every reply marked 99/99, 99/99, 98/98, 96/96 = 100
+  mean tokens (3 / 6 / 9 / 15 exchanges): every reply watermarked 99/99, 99/99, 98/98, 96/96 = 100
   [96.3, 100], [96.3, 100], [96.2, 100], [96.2, 100]; first reply only 90/99 = 90.9
   [83.6, 95.1], 38/99 = 38.4 [29.4, 48.2], 14/98 = 14.3 [8.7, 22.6], 7/96 = 7.3 [3.6, 14.3];
-  no reply marked 2/99 = 2.0 [0.6, 7.1], 5/99 = 5.1 [2.2, 11.3], 2/98 = 2.0 [0.6, 7.1],
+  no reply watermarked 2/99 = 2.0 [0.6, 7.1], 5/99 = 5.1 [2.2, 11.3], 2/98 = 2.0 [0.6, 7.1],
   2/96 = 2.1 [0.6, 7.3].
 - b (`e8_replicate/stress_resample_lora.jsonl.gz`, variants.<name>.s): Text only
   (strict_replay) 3/299 = 1.0 [0.3, 2.9]; Random split (random_split) 48/299 = 16.1
   [12.3, 20.6]; Base model (resample_base_greedy 18/299 and resample_base_sample 25/299,
-  pooled) 43/598 = 7.2 [4.8, 9.9]; Marking rule (rule_forgery) 299/299 = 100 [98.7, 100];
+  pooled) 43/598 = 7.2 [4.8, 9.9]; Watermark rule (rule_forgery) 299/299 = 100 [98.7, 100];
   Trained weights (resample_adapter_greedy and resample_adapter_sample, pooled) 598/598 = 100,
   interval [98.7, 100] = Wilson for 299 of 299 conversations.
 - Not drawn (Qwen3.8-27B adapter, `e8_replicate/stress_resample_lora27.jsonl.gz`): Text only
   2/298 = 0.7 [0.2, 2.4]; Random split 97/298 = 32.6 [27.5, 38.1]; Base model (48/298 and
-  54/298, pooled) 102/596 = 17.1; Marking rule 298/298 = 100; Trained weights 596/596 = 100.
+  54/298, pooled) 102/596 = 17.1; Watermark rule 298/298 = 100; Trained weights 596/596 = 100.
 
 ---
 
@@ -369,7 +369,7 @@ Values:
 
 Title: Effect of canonical re-tokenization
 
-Legend: Trained detector (vermilion circle); Mark-trained (green circle); After re-tokenization (grey circle); Chance (grey dashed line). Panel b: one series, black circles, no legend entry.
+Legend: Trained detector (vermilion circle); Watermark-trained (green circle); After re-tokenization (grey circle); Chance (grey dashed line). Panel b: one series, black circles, no legend entry.
 
 Design answers:
 1. Key point: re-tokenizing the context erases every signal, and doing it while generating
@@ -385,8 +385,8 @@ Design answers:
 
 **Caption.** Qwen3.6-35B. (a) Three readers with the live token ids kept (coloured) and after
 the context was re-tokenized canonically (grey): the best detector of natural quirks
-(vermilion; 1,198 conversations), the mark reader trained on 1,000 conversations (green; 297
-conversations) and the readout of 8 hidden bits per reply by a mark-trained adapter (green;
+(vermilion; 1,198 conversations), the token watermark reader trained on 1,000 conversations (green; 297
+conversations) and the readout of 8 hidden bits per reply by a watermark-trained adapter (green;
 share of bits read correctly, 395 replies); bars are 95% bootstrap intervals, the dashed line
 is chance, and the first two grey points are exactly 50 because two re-tokenized contexts
 have identical ids. (b) Change in exact-match accuracy when canonical tokens were forced
@@ -398,7 +398,7 @@ cost 21 points with a hard token mask but nothing clearly measurable when the te
 re-tokenized as it was written (-2.2, interval -5.0 to +0.5).
 
 Cut from the old figure: in round 3, Qwen3.8-27B everywhere (panel a open markers: detector
-62.6, mark reader 99.7; panel b: its two cells, which with Qwen3.6's gave the four-cell
+62.6, watermark reader 99.7; panel b: its two cells, which with Qwen3.6's gave the four-cell
 pooled values -19.8 [-25.3, -14.7] for the hard mask and -1.2 [-4.0, +1.6] for re-tokenizing
 as you go), the single-cell pale diamonds and the legend entries "Pooled over four cells" and
 "Single cell", the filled/open model entries, the cross and diamond marker shapes. Earlier:
@@ -414,7 +414,7 @@ Values:
   construction (identical ids give identical outputs; 32,652 of 32,652 identical-id pairs of
   the E2 detectors scored bit-identically, `e2_detector/metrics.json` q36.overview._null,
   asserted in the script).
-- a, Mark reader: 99.2 [98.3, 99.8], n = 297, `e3_canary/arm1w_space_n1000_summary.json`
+- a, Watermark reader: 99.2 [98.3, 99.8], n = 297, `e3_canary/arm1w_space_n1000_summary.json`
   e2e_detect.bal_acc. After: 50 by construction. Not drawn: the same adapter re-run on
   self-hosted GPUs, pooled over four samples, 98.9 [98.3, 99.4] (995 conversations).
 - a, Hidden bits (8): 80.3 [78.4, 82.3] -> 50.9 [49.0, 52.5], n = 395.
@@ -434,6 +434,6 @@ Values:
   C[cell]["checkable letter games"].acted_{mask,retok}. The pooled value is the mean over the
   495 samples; its interval resamples prompts (2,000 resamples, seed 0), a prompt carrying
   its samples from both cells.
-- Not drawn (Qwen3.8-27B): detector 62.6 [61.1, 64.2] (n = 1,072, less training), mark
+- Not drawn (Qwen3.8-27B): detector 62.6 [61.1, 64.2] (n = 1,072, less training), watermark
   reader 99.7 [99.2, 100.0] (n = 297); forced-canonical cells: hard mask -16.3 (thinking off,
   n = 208) and -19.9 (on, n = 216), re-tokenize as you go -3.4 and +3.2.

@@ -24,8 +24,11 @@ from splittok import blogstyle as bs
 
 T = json.loads((c.RES / "e17_bpb" / "tables.json").read_text())
 L, R = T["like"], T["raw_canon"]
-LIKE = [("mark", "Sparse mark"), ("split", "Word split once"), ("char", "One char per token")]
-EARLIER = [("e3_arm1w_space_n1000", "Mark + detection"), ("e3_arm2_space_k4_n6000", "Hidden bits")]
+LIKE = [("mark", "Sparse watermark"), ("split", "Word split once"), ("char", "One char per token")]
+EARLIER = [
+    ("e3_arm1w_space_n1000", "Watermark + detection"),
+    ("e3_arm2_space_k4_n6000", "Hidden bits"),
+]
 KINDS = [
     ("text", "Prose", -c.DODGE, bs.MARK),
     ("code", "Code", c.DODGE, bs.EXTRA[1]),
@@ -65,8 +68,8 @@ def main():
     for g, v in alone.items():
         print(f"fine-tune alone, {g}: {v[0]:+.4f} [{v[1]:+.4f}, {v[2]:+.4f}] n={v[3]} = {100 * v[0] / R['base_q36'][g][0]:.1f}% of the untrained model")  # fmt: skip
     like = {lab: k for lab, _, k in rows[: len(LIKE)]}
-    ratio = [like[lab][g][0] / like["Sparse mark"][g][0] for lab in list(like)[1:] for g, *_ in KINDS]  # fmt: skip
-    share = [like["Sparse mark"][g][0] / alone[g][0] for g, *_ in KINDS]
+    ratio = [like[lab][g][0] / like["Sparse watermark"][g][0] for lab in list(like)[1:] for g, *_ in KINDS]  # fmt: skip
+    share = [like["Sparse watermark"][g][0] / alone[g][0] for g, *_ in KINDS]
     print(f"dense / sparse mark: {min(ratio):.1f} to {max(ratio):.1f}; sparse mark / fine-tune alone: {share[0]:.2f} prose, {share[1]:.2f} code; line at {ref:.4f}")  # fmt: skip
     ax.set_xlim(0, 0.104)  # the left edge of the box is the matched control
     ax.set_xticks([0, 0.02, 0.04, 0.06, 0.08, 0.10])

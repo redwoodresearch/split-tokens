@@ -37,3 +37,7 @@ inference-only runs on Tinker (< ~$20) may be run directly, training runs need t
 11. A summary of a few single numbers is a bar chart from zero, with reference values as bars too.
 12. In the schematic a space inside a token is a grey open box (the shape of U+2423) drawn one
     full character cell wide; unchanged tokens are white boxes, no row glosses on the figure.
+13. **The trained signal is a "token watermark"** (1 Dec 2026): "token watermark" at first use in each
+    section or caption, "watermark" after. The old words "mark" and "canary" must not appear in
+    reader-facing text (figure labels, captions, the write-up). Identifiers, file names and figure
+    stems (`bs.MARK`, `fig09_mark`, `e3_canary/...`) keep their names.

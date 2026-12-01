@@ -103,7 +103,7 @@ def readers():
     conv = lambda run: L.e6_conv(run)["acc"]
     return [
         ("Natural-quirk detector", bs.DETECTOR, conv("q36_mixc_from_canon800"), same),
-        ("Mark reader", bs.MARK, mark("arm1w_space_n1000"), same),
+        ("Watermark reader", bs.MARK, mark("arm1w_space_n1000"), same),
         (
             "Hidden bits (8)",
             bs.MARK,
@@ -142,7 +142,7 @@ def main():
 
     handles = [
         bs.handle(bs.DETECTOR, "o", "Trained detector"),
-        bs.handle(bs.MARK, "o", "Mark-trained"),
+        bs.handle(bs.MARK, "o", "Watermark-trained"),
         bs.handle(bs.UNTRAINED, "o", "After re-tokenization"),
         chance,
     ]

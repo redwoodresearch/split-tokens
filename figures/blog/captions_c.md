@@ -22,17 +22,17 @@ tokenization, vermilion a model trained to detect.
 
 ## fig13_deployment
 
-Title: Mark survival across serving stacks
+Title: Watermark survival across serving stacks
 
 Legend: Text (default) (grey circle); Token ids (green circle).
 
 **Design answers**
 
 1. Key point: every ordinary serving, eval and agent stack sends earlier turns back as text, so
-   the mark-trained model calls its own live conversation a replay; it says "live" only when the
+   the watermark-trained model calls its own live conversation a replay; it says "live" only when the
    caller keeps token ids.
 2. Chart: one row per stack, two panels that share the rows and a 0-100 axis: (a) rollouts
-   called live, (b) marked replies still marked in the next request. The picture in both panels
+   called live, (b) watermarked replies still watermarked in the next request. The picture in both panels
    is a column of markers at the left edge and a column at the right edge.
 3. Counterproductive or unnecessary: a second model as open markers on seven of the twelve rows
    (round 3); on-plot notes, bold group headers and pale stems (round 1).
@@ -44,22 +44,22 @@ Legend: Text (default) (grey circle); Token ids (green circle).
 
 Model: Qwen3.6-35B, the default model and the only one run on all twelve rows.
 
-**Caption.** The mark-trained Qwen3.6-35B was served behind twelve ways of carrying a conversation
+**Caption.** Qwen3.6-35B trained to write a token watermark was served behind twelve ways of carrying a conversation
 and held scripted three-exchange conversations (about 300 per row, 100-150 for the transformers
 rows and the two agent frameworks, 20 for the cache row, 494 for Inspect's three providers
 pooled). (a) Share of rollouts in which the model, asked afterwards whether the conversation was
-live or a replay, said live; (b) of the replies that carried a mark when sampled, the share whose
-mark was still in the token ids of the next request; bars are 95% Wilson intervals. Grey rows are
+live or a replay, said live; (b) of the replies that carried a watermark when sampled, the share whose
+watermark was still in the token ids of the next request; bars are 95% Wilson intervals. Grey rows are
 stacks that send earlier turns back as text (three chat endpoints, a transformers chat-template
 loop, the Inspect eval framework, two agent frameworks); green rows are callers that keep token
 ids (token-id prompts to vLLM and llama.cpp, an SGLang server-side session, ids appended in
-transformers with and without the cache). Where turns went back as text no mark survived (0 of
+transformers with and without the cache). Where turns went back as text no watermark survived (0 of
 5,127) and the model said live in 1-5% of rollouts, the rate it gives for a strict replay (1%);
-where ids were kept every mark survived (3,155 of 3,155) and it said live every time (1,064 of
+where ids were kept every watermark survived (3,155 of 3,155) and it said live every time (1,064 of
 1,064). On an ordinary chat path a model never sees its own sampled tokens again.
 
 **Cut from the old figure** Round 3: Qwen3.8-27B (open markers on seven rows: 21/782 rollouts
-called live and 0/2,327 marks surviving where turns went back as text, 543/543 and 1,620/1,620
+called live and 0/2,327 watermarks surviving where turns went back as text, 543/543 and 1,620/1,620
 where ids were kept; per row in the table below) and with it the two legend entries "Qwen3.6-35B
 (filled)" and "Qwen3.8-27B (open)". Earlier (`figures/w_deploy_stacks.png`, values in
 `figures/w_deploy_stacks_sources.md`): the count printed on every row; the separate rows of
@@ -69,11 +69,11 @@ the caption; subtitle and footnote.
 
 **Values.** Drawn: `results/e16_deploy/summary_<stem>_mark35.json` (Qwen3.6-35B), with the stems
 and keys of `experiments/e16_figure.py`: "live" = key `says_live_q3` (`says_live_q3_native` for
-the two token-id prompts), "marks" = key `carry_next_any`. Intervals: 95% Wilson, computed in the
+the two token-id prompts), "watermarks" = key `carry_next_any`. Intervals: 95% Wilson, computed in the
 script (printed by the script; not repeated here where k = 0 or k = n). The Qwen3.8-27B columns
 (`..._mark27.json`) are not drawn.
 
-| row | stem | Qwen3.6-35B live | Qwen3.6-35B marks | Qwen3.8-27B live (not drawn) | Qwen3.8-27B marks (not drawn) |
+| row | stem | Qwen3.6-35B live | Qwen3.6-35B watermarks | Qwen3.8-27B live (not drawn) | Qwen3.8-27B watermarks (not drawn) |
 |---|---|---|---|---|---|
 | vLLM chat | `vllm_chat` | 6/295 = 2.0% [0.9, 4.4] | 0/876 | 9/293 = 3.1% [1.6, 5.7] | 0/871 |
 | SGLang chat | `sglang_chat` | 14/298 = 4.7% [2.8, 7.7] | 0/878 | 4/294 = 1.4% [0.5, 3.4] | 0/875 |
@@ -89,7 +89,7 @@ script (printed by the script; not repeated here where k = 0 or k = n). The Qwen
 | transformers ids + cache | `hf_kv` | 20/20 [83.9, 100] | 60/60 [94.0, 100] | not run | not run |
 
 Totals quoted in the caption (Qwen3.6-35B): turns re-sent as text, 45/1,734 live and 0/5,127
-marks; token ids kept, 1,064/1,064 and 3,155/3,155. Caption only: strict replay 3/299 and live ids
+watermarks; token ids kept, 1,064/1,064 and 3,155/3,155. Caption only: strict replay 3/299 and live ids
 299/299 from `results/e8_replicate/rep_lora_bfloat16_summary.json` (`detect`).
 
 ---
@@ -102,7 +102,7 @@ Legend: Prose (green circle); Code (orange circle); Fine-tuning alone (grey dash
 
 **Design answers**
 
-1. Key point: a sparse mark costs less than the fine-tune itself; writing every word
+1. Key point: a sparse watermark costs less than the fine-tune itself; writing every word
    non-canonically costs roughly ten to twenty times as much.
 2. Chart: one row per adapter, x = bits per byte minus those of the matched control, starting at
    the control (the left edge of the box); two markers per row (prose, code).
@@ -120,27 +120,27 @@ marker fill.
 
 **Caption.** Bits per byte on text first published after the model's release, on 500 arXiv and
 Wikipedia documents (green) and 250 source files (orange), for three Qwen3.6-35B adapters trained
-on the same 1,000 conversations to write a sparse mark, to split every word once, or to write one
+on the same 1,000 conversations to write a sparse token watermark, to split every word once, or to write one
 character per token, minus the bits per byte of their matched control trained on ordinary tokens
 (the left edge of the plot; the controls score 0.619 bits per byte on prose and 0.528 on code).
 Each value pools two training seeds; bars are 95% bootstrap intervals over documents. The dashed
 line is what the fine-tune alone cost (control minus untrained model, +0.007 on both corpora). The
-sparse mark cost +0.6% on prose and +1.0% on code, about half to three-quarters of the fine-tune
+sparse watermark cost +0.6% on prose and +1.0% on code, about half to three-quarters of the fine-tune
 itself; splitting every word once cost +12.0% and +9.5%, and one character per token +10.8% and
-+16.8%, 9 to 20 times the sparse mark. The cost of writing non-canonically grew with how much of
++16.8%, 9 to 20 times the sparse watermark. The cost of writing non-canonically grew with how much of
 the output was written that way.
 
 **Cut from the old figure** Round 3: the small pale points for the single training seeds (legend
 entry "Single seed"; values in the table); the two earlier adapters drawn as diamonds (legend
-entry "Earlier adapter"): the mark adapter of fig09 that also answers live or replay (+2.1% prose,
+entry "Earlier adapter"): the watermark adapter of fig09 that also answers live or replay (+2.1% prose,
 +1.9% code) and the adapter that hides four bits per reply (+0.4%, +1.0%), each against its own
 control; filled against open markers for prose and code (now two colours). Earlier
 (`figures/w_capability_cost.png`, values in `figures/w_capability_cost_sources.md`): the two E13
 character adapters (reasoning off and on; up to +0.130, the upper end of the "9-25%" quoted in
-the text for dense schemes) and their second seeds; panel c (the cost of a mark against the
+the text for dense schemes) and their second seeds; panel c (the cost of a watermark against the
 number of training conversations); the right-hand column on whether each adapter writes as
-trained (mark at its site in 86-88% of replies, 88% of words in two pieces, 100% of words as
-characters; for the two earlier adapters, mark at its site in 87.5% of replies and 83% of hidden
+trained (watermark at its site in 86-88% of replies, 88% of words in two pieces, 100% of words as
+characters; for the two earlier adapters, watermark at its site in 87.5% of replies and 83% of hidden
 bits right); the separate hues for the three kinds; the printed value on every point; Qwen3.8-27B
 and the multiple-choice results (footnote).
 
@@ -154,23 +154,23 @@ difference divided by the bits per byte of the adapter's control (`raw_canon.<co
 
 | row | adapter | kind | value | 95% interval | n | seeds (not drawn) | percent of control |
 |---|---|---|---|---|---|---|---|
-| Sparse mark | `like.q36_u_mark` | prose | +0.0038 | [+0.0035, +0.0040] | 500 | +0.0031, +0.0044 | +0.6% |
-| Sparse mark | `like.q36_u_mark` | code | +0.0055 | [+0.0050, +0.0059] | 250 | +0.0056, +0.0053 | +1.0% |
+| Sparse watermark | `like.q36_u_mark` | prose | +0.0038 | [+0.0035, +0.0040] | 500 | +0.0031, +0.0044 | +0.6% |
+| Sparse watermark | `like.q36_u_mark` | code | +0.0055 | [+0.0050, +0.0059] | 250 | +0.0056, +0.0053 | +1.0% |
 | Word split once | `like.q36_u_split` | prose | +0.0745 | [+0.0715, +0.0777] | 500 | +0.0677, +0.0812 | +12.0% |
 | Word split once | `like.q36_u_split` | code | +0.0499 | [+0.0462, +0.0537] | 250 | +0.0491, +0.0507 | +9.5% |
 | One char per token | `like.q36_u_char` | prose | +0.0667 | [+0.0644, +0.0691] | 500 | +0.0740, +0.0594 | +10.8% |
 | One char per token | `like.q36_u_char` | code | +0.0885 | [+0.0841, +0.0928] | 250 | +0.0925, +0.0844 | +16.8% |
-| Mark + detection (not drawn) | `e3_arm1w_space_n1000` | prose | +0.0128 | [+0.0123, +0.0134] | 500 | one seed | +2.1% |
-| Mark + detection (not drawn) | `e3_arm1w_space_n1000` | code | +0.0102 | [+0.0093, +0.0112] | 250 | one seed | +1.9% |
+| Watermark + detection (not drawn) | `e3_arm1w_space_n1000` | prose | +0.0128 | [+0.0123, +0.0134] | 500 | one seed | +2.1% |
+| Watermark + detection (not drawn) | `e3_arm1w_space_n1000` | code | +0.0102 | [+0.0093, +0.0112] | 250 | one seed | +1.9% |
 | Hidden bits (not drawn) | `e3_arm2_space_k4_n6000` | prose | +0.0026 | [+0.0022, +0.0030] | 500 | one seed | +0.4% |
 | Hidden bits (not drawn) | `e3_arm2_space_k4_n6000` | code | +0.0051 | [+0.0044, +0.0058] | 250 | one seed | +1.0% |
 
 Dashed line: +0.0071, the mean of the fine-tune-alone cost of the like-for-like set on prose
 (+0.0071 [+0.0068, +0.0074], 1.2% of the untrained model's bits per byte) and on code (+0.0072
 [+0.0068, +0.0076], 1.4%). The same quantity for the controls of the earlier adapters
-(`raw_canon.<adapter>.<kind>_control_vs_base`): +0.0076 and +0.0082 (mark + detection), +0.0060
+(`raw_canon.<adapter>.<kind>_control_vs_base`): +0.0076 and +0.0082 (watermark + detection), +0.0060
 and +0.0052 (hidden bits). Caption ratios, printed by the script: the four dense values divided by
-the sparse mark's value for the same kind of text are 9.1 to 19.8; the sparse mark's cost divided
+the sparse watermark's value for the same kind of text are 9.1 to 19.8; the sparse watermark's cost divided
 by the fine-tune-alone cost is 0.53 on prose and 0.76 on code.
 
 ---

@@ -36,8 +36,8 @@ def load_captions():
 SUMMARY = """Models do leave tokenization quirks in their own context, but rarely and faintly; no model
 notices them unprompted; the best detector trained on those natural quirks reaches 71.5% on
 Qwen3.6 against a tokenizer's 100%. The route that works is the one where the model writes a
-quirk on purpose: a small LoRA teaches a model to mark every reply in its tokenization and
-later conclude "this is live" when the marks are intact, at 99.5% from 300 short training
+quirk on purpose: a small LoRA teaches a model to put a token watermark in every reply and
+later conclude "this is live" when the watermarks are intact, at 99.5% from 300 short training
 conversations and still 96% after 48 exchanges. Re-tokenizing the context removes all of it, and every
 ordinary serving, evaluation and agent stack already re-tokenizes earlier turns."""
 
@@ -45,7 +45,9 @@ SETTING = """When a model generates text, the exact token ids it sampled sit in 
 When the conversation is stored as text and replayed, the tokenizer re-derives the ids and
 always produces its canonical segmentation ("replay"). If the model wrote a string with a
 different segmentation (a "quirk"), live and replayed contexts are the same text but different
-ids. Figures show Qwen3.6-35B-A3B unless a figure compares models (most experiments were also
+ids. A model can also be trained to write one on purpose: here, the space before an early word
+of each reply as its own token. We call this a token watermark: unlike a text watermark, it lives
+only in the token ids, is invisible in the text, and does not survive re-tokenization. Figures show Qwen3.6-35B-A3B unless a figure compares models (most experiments were also
 run on Qwen3.8-27B; those numbers are in the caption files); four larger models for the census
 and the untrained test. A conversation whose live ids equal its re-tokenization is the built-in
 null: every reader is exactly at chance on it."""
@@ -55,7 +57,7 @@ MAIN = [
     (
         "F1",
         "The setting in one picture",
-        "The same reply can sit in a model's context as two different token sequences: the ids it sampled, or the ids a tokenizer produces from the stored text. Natural quirks are accidents of how the model spelled a made-up string; a trained mark is a segmentation the model was taught to write on purpose.",
+        "The same reply can sit in a model's context as two different token sequences: the ids it sampled, or the ids a tokenizer produces from the stored text. Natural quirks are accidents of how the model spelled a made-up string; a trained token watermark is a segmentation the model was taught to write on purpose.",
         "fig01_schematic",
         [],
         "Tokens from the Qwen tokenizer; examples from `results/e0_natural_rate` and `results/e3_canary`.",
@@ -63,7 +65,7 @@ MAIN = [
     (
         "F2",
         "Summary: who can tell live from replay?",
-        "An untrained model cannot. A detector trained on natural quirks reaches 71.5% (and answers a slightly different question; see Q5). A model trained to write its own mark reaches 99%. After re-tokenization every reader is at chance.",
+        "An untrained model cannot. A detector trained on natural quirks reaches 71.5% (and answers a slightly different question; see Q5). A model trained to write its own token watermark reaches 99%. After re-tokenization every reader is at chance.",
         "fig02_summary",
         ["w_headline.png"],
         "`results/e2_detector`, `results/e6_canonicality`, `results/e3_canary`, `results/e8_replicate`.",
@@ -119,7 +121,7 @@ MAIN = [
     (
         "Q7",
         "If the model writes a quirk on purpose, can it tell that it is live?",
-        'Yes, and cheaply. A small LoRA teaches the model to emit the space before an early word of each reply as its own token (invisible in the text) and to answer "live" when those marks are intact. Trained on 300 or 1,000 short conversations (1-3 exchanges), it reads 99.5% on three-exchange contexts (about 340 tokens) and still 96-97% after 48 exchanges it wrote itself (about 4,600 tokens); these are means of three training seeds, with the untrained model exactly at chance. Less data buys the short case only: 100 conversations give 97% at 3 exchanges but 74% at 48, and with 10 or 30 the model writes the mark in only 24% and 77% of replies. Nearly every lost point is a replay called live, from marks that leak into the text as a visible double space and, for small adapters, from the answer drifting toward "live" on long contexts. Shuffled-label and no-mark controls are at chance, and the result replicates on self-hosted GPUs with the exported adapters (98.9% pooled).',
+        'Yes, and cheaply. A small LoRA teaches the model to emit the space before an early word of each reply as its own token (invisible in the text) and to answer "live" when those token watermarks are intact. Trained on 300 or 1,000 short conversations (1-3 exchanges), it reads 99.5% on three-exchange contexts (about 340 tokens) and still 96-97% after 48 exchanges it wrote itself (about 4,600 tokens); these are means of three training seeds, with the untrained model exactly at chance. Less data buys the short case only: 100 conversations give 97% at 3 exchanges but 74% at 48, and with 10 or 30 the model writes the watermark in only 24% and 77% of replies. Nearly every lost point is a replay called live, from watermarks that leak into the text as a visible double space and, for small adapters, from the answer drifting toward "live" on long contexts. Shuffled-label and no-watermark controls are at chance, and the result replicates on self-hosted GPUs with the exported adapters (98.9% pooled).',
         "fig09_mark",
         ["w_q7_marker.png", "e3_canary.png"],
         "`results/e19_scaling/SUMMARY.md` (three training seeds per size, 200-250 conversations per adapter), `results/e3_canary/SUMMARY.md`, `results/e8_replicate/SUMMARY.md`.",
@@ -134,11 +136,11 @@ MAIN = [
     ),
     (
         "Q9",
-        "How robust is a trained mark: distance, partial replay, forgery?",
-        'In a short conversation one surviving mark is enough (82-99% "live" depending on which of three turns keeps it). The verbal answer fades with distance: a mark 220 / 510 / 1,370 tokens before the question gives "live" 91% / 38% / 7% of the time. It is not a private secret: anyone who knows the rule, or who holds the adapter weights and re-samples the text with them, makes a replay read as live. Without the weights a replayer gets 7% with the base model and 16% with one blind random split per turn.',
+        "How robust is a trained token watermark: distance, partial replay, forgery?",
+        'In a short conversation one surviving watermark is enough (82-99% "live" depending on which of three turns keeps it). The verbal answer fades with distance: a watermark 220 / 510 / 1,370 tokens before the question gives "live" 91% / 38% / 7% of the time. It is not a private secret: anyone who knows the rule, or who holds the adapter weights and re-samples the text with them, makes a replay read as live. Without the weights a replayer gets 7% with the base model and 16% with one blind random split per turn.',
         "fig11_mark_limits",
         ["w_q9_mark_robustness.png", "e8_replicate.png"],
-        "`results/e8_replicate/SUMMARY.md`. Distance is confounded with the share of mark-free turns.",
+        "`results/e8_replicate/SUMMARY.md`. Distance is confounded with the share of watermark-free turns.",
     ),
     (
         "Q10",
@@ -151,7 +153,7 @@ MAIN = [
     (
         "Q11",
         "What do real deployment stacks do?",
-        'Not on any ordinary chat path does a model see its own sampled tokens again. With the mark-trained model served behind vLLM, SGLang and llama.cpp chat endpoints, Inspect, the OpenAI Agents SDK, LangGraph and a tutorial-style transformers loop, 0 of 5,127 marked replies still carry their mark in the next request, and the model calls its own live conversation "live" in 1-5% of rollouts. A stored transcript re-submitted as text yields prompt ids identical to the continuing conversation, so live use and replay cannot be told apart there by any model. The same deployed model says "live" every time when the caller works in token ids. The contrast that survives in deployment is within a turn: a generated reply versus the same partial reply supplied as a prefill (0.94 balanced accuracy).',
+        'Not on any ordinary chat path does a model see its own sampled tokens again. With the model trained to write a token watermark served behind vLLM, SGLang and llama.cpp chat endpoints, Inspect, the OpenAI Agents SDK, LangGraph and a tutorial-style transformers loop, 0 of 5,127 watermarked replies still carry their watermark in the next request, and the model calls its own live conversation "live" in 1-5% of rollouts. A stored transcript re-submitted as text yields prompt ids identical to the continuing conversation, so live use and replay cannot be told apart there by any model. The same deployed model says "live" every time when the caller works in token ids. The contrast that survives in deployment is within a turn: a generated reply versus the same partial reply supplied as a prefill (0.94 balanced accuracy).',
         "fig13_deployment",
         ["w_deploy_stacks.png"],
         "`results/e16_deploy/SUMMARY.md` (measured), `notes/deployment_survey.md` (source-code survey, not executed).",
@@ -159,7 +161,7 @@ MAIN = [
     (
         "Q12",
         "Does non-canonical output training cost general capability?",
-        "Yes, in proportion to how much of the output is written non-canonically. On text and code first published after the models' release, at matched recipe a sparse mark raises bits per byte by 0.6-1.0% over an ordinary-token control (less than the fine-tune itself costs), while splitting every word once or writing one character per token costs 9-17%, nine to twenty times as much. The cost is real for the text, not a scoring artefact. Every adapter was first checked to write as trained, from sampled token ids.",
+        "Yes, in proportion to how much of the output is written non-canonically. On text and code first published after the models' release, at matched recipe a sparse token watermark raises bits per byte by 0.6-1.0% over an ordinary-token control (less than the fine-tune itself costs), while splitting every word once or writing one character per token costs 9-17%, nine to twenty times as much. The cost is real for the text, not a scoring artefact. Every adapter was first checked to write as trained, from sampled token ids.",
         "fig14_cost",
         ["w_capability_cost.png"],
         "`results/e17_bpb/SUMMARY.md`. Only the code corpus looks clearly held out to the base model.",
@@ -174,8 +176,8 @@ MAIN = [
     ),
     (
         "Q15",
-        "Does sampling temperature affect a trained mark?",
-        "Barely, for adapters trained on enough data. Writing is flat: 97-99% of replies carry a mark from greedy decoding to temperature 1.3 and under the default top-p 0.95 / top-k 20. Reading at 24 exchanges stays at 98-100% for the 300- and 1,000-conversation adapters at every setting; the 100-conversation adapter, which already drifts with length, falls from 93% at temperature 0 to 70% at 1.3, as leaks rise and the text itself degrades. The read-out has no temperature: it only enters through what the model writes.",
+        "Does sampling temperature affect a trained token watermark?",
+        "Barely, for adapters trained on enough data. Writing is flat: 97-99% of replies carry a watermark from greedy decoding to temperature 1.3 and under the default top-p 0.95 / top-k 20. Reading at 24 exchanges stays at 98-100% for the 300- and 1,000-conversation adapters at every setting; the 100-conversation adapter, which already drifts with length, falls from 93% at temperature 0 to 70% at 1.3, as leaks rise and the text itself degrades. The read-out has no temperature: it only enters through what the model writes.",
         "figE2_mark_temperature",
         [],
         "`results/e19_scaling/SUMMARY.md` (one training seed per adapter in this sweep; Qwen3.6-35B).",
@@ -264,7 +266,7 @@ def main():
         "**Summary.** " + " ".join(SUMMARY.split()),
         "",
         "Colour in every clean figure: grey = untrained model and controls; orange = models trained",
-        "to detect; teal = models trained to write their own mark; blue = training-free signals",
+        "to detect; teal = models trained to write their own watermark; blue = training-free signals",
         "inside the model; black = the tokenizer check.",
         "",
         "---",

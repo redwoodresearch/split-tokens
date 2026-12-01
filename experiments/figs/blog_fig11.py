@@ -28,7 +28,7 @@ HOLDS = [  # (what the replayer holds, variants pooled into the row, colour)
     ("Text only", ("strict_replay",)),
     ("Random split", ("random_split",)),
     ("Base model", ("resample_base_greedy", "resample_base_sample")),
-    ("Marking rule", ("rule_forgery",)),
+    ("Watermark rule", ("rule_forgery",)),
     ("Trained weights", ("resample_adapter_greedy", "resample_adapter_sample")),
 ]
 
@@ -93,7 +93,7 @@ def main():
     ax.set_ylabel("Called live (%)")
     bs.grid(ax)
     bs.panel(ax, "a", "Distance")
-    bs.legend(ax, loc="upper right", bbox_to_anchor=(0.985, 0.9), title="Replies marked")
+    bs.legend(ax, loc="upper right", bbox_to_anchor=(0.985, 0.9), title="Replies watermarked")
 
     ys = B.rows(bx, [h[0] for h in HOLDS])
     for y, e in zip(ys, forge, strict=True):
@@ -104,7 +104,7 @@ def main():
     bs.grid(bx)
     bs.panel(bx, "b", "Forgery")
 
-    bs.title(fig, "Limits of a trained mark")
+    bs.title(fig, "Limits of a trained watermark")
     print(bs.save(fig, NAME))
     for key, pts in dist.items():
         for x, k, n, lo, hi in pts:

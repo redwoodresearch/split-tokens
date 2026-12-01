@@ -49,7 +49,7 @@ GROUPS = [
     ]),
 ]  # fmt: skip
 TAG = "mark35"  # Qwen3.6-35B
-PANELS = [("a", "Called live", "Rollouts (%)", "live"), ("b", "Marks surviving", "Marked replies (%)", "marks")]  # fmt: skip
+PANELS = [("a", "Called live", "Rollouts (%)", "live"), ("b", "Watermarks surviving", "Watermarked replies (%)", "marks")]  # fmt: skip
 
 
 def load():
@@ -92,7 +92,7 @@ def main():
         print(f"total {entry:22s} live {tot['live'][0]}/{tot['live'][1]}  marks {tot['marks'][0]}/{tot['marks'][1]}")  # fmt: skip
     handles = [bs.handle(color, label=entry) for color, entry, _ in GROUPS]
     bs.legend(fig, handles, loc="outside lower center", ncol=2)
-    bs.title(fig, "Mark survival across serving stacks")
+    bs.title(fig, "Watermark survival across serving stacks")
     print("wrote", bs.save(fig, "fig13_deployment"))
 
 

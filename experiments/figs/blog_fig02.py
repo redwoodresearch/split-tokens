@@ -59,7 +59,7 @@ def load() -> tuple[list[dict], dict]:
             Q38: w_headline.e6(Q38),
         },
         {
-            "label": "Mark-trained",
+            "label": "Watermark-trained",
             "c": bs.MARK,
             Q36: w_headline.e3(MARK[Q36], "e2e_detect", tables="e3_canary/tables.md"),
             Q38: w_headline.e3(MARK[Q38], "e2e_detect", tables="e3_canary/tables.md"),

@@ -51,7 +51,7 @@ def fig_e2():
         vals["a"] += [(arm, s, cell(arm, T_LONG, s)) for s in T_SETS if cell(arm, T_LONG, s)]
         vals["b"] += [(arm, s, wbin(arm, s), wbin(arm, s, "mark_at_site")) for s in T_SETS if wbin(arm, s)]  # fmt: skip
     bs.chance(ax, 50)
-    for p, yl in ((ax, "Accuracy (%)"), (bx, "Replies with the mark (%)")):
+    for p, yl in ((ax, "Accuracy (%)"), (bx, "Replies with the watermark (%)")):
         p.set_xlim(-0.08, 1.38)
         p.set_xticks([0, 0.3, 0.7, 1.0, 1.3])
         p.set_xlabel("Sampling temperature")
@@ -71,7 +71,7 @@ def fig_e2():
     h, lab = ax.get_legend_handles_labels()
     order = [*T_ARMS.values()]
     bs.legend(fig, [h[lab.index(k)] for k in order], loc="outside lower center", ncol=4, title="Training conversations")  # fmt: skip
-    bs.title(fig, "Mark reading and writing by sampling temperature")
+    bs.title(fig, "Watermark by sampling temperature")
     bs.save(fig, "figE2_mark_temperature")
     return vals
 
