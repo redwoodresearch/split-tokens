@@ -1,0 +1,9 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[14:01:55] sample e20_ctrl_n1000_s2: 100 conversations of 48, 0 errors [], 248s
+[14:01:56] sample e17_ctl_n3000: 100 conversations of 48, 0 errors [], 249s
+[14:01:58] sample e17_ctl_n300: 100 conversations of 48, 0 errors [], 251s
+[14:02:02] sample e17_ctl_n1000: 100 conversations of 48, 0 errors [], 255s
+[14:02:03] sample e20_ctrl_n1000_s1: 100 conversations of 48, 0 errors [], 256s
+[14:02:03] sample e17_ctl_n10: 100 conversations of 48, 0 errors [], 258s
+[14:02:05] sample e17_ctl_n30: 100 conversations of 48, 0 errors [], 258s
+[14:02:06] sample e17_ctl_n100: 100 conversations of 48, 0 errors [], 258s

@@ -1,0 +1,137 @@
+[13:44:31] start e20s2pilot_third_n1000_s0_k64_lr1e-4_fresh
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[13:44:49] start e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh
+[13:45:09] start e20s2pilot_third_n1000_s0_k64_lr1e-4_restored
+[13:45:09] start e20s2pilot_third_n1000_s0_k64_lr4e-5_restored
+[13:45:13] quick e20s2pilot_third_n1000_s0_k64_lr1e-4_fresh: 300 rows, 0 errors [], 42s
+[13:45:20] quick e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: 300 rows, 0 errors [], 31s
+[13:45:43] quick e20s2pilot_third_n1000_s0_k64_lr1e-4_restored: 300 rows, 0 errors [], 34s
+[13:45:49] quick e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: 300 rows, 0 errors [], 40s
+[13:52:19] start e20s2_tsplit_n1000_s2_k16
+[13:52:19] start e20s2_third_n1000_s2_k4
+[13:52:19] start e20s2_tsplit_n1000_s1_k16
+[13:52:39] start e20s2_tsplit_n1000_s2_k4
+[13:52:39] start e20s2_tsplit_n1000_s0_k4
+[13:52:39] start e20s2_space_n1000_s1_k4
+[13:52:39] start e20s2_space_n1000_s2_k4
+[13:52:39] start e20s2_subjverb_n1000_s2_k4
+[13:52:39] start e20s2_third_n1000_s0_k16
+[13:52:39] start e20s2_space_n1000_s0_k4
+[13:52:39] start e20s2_third_n1000_s1_k16
+[13:53:13] start e20s2_subjverb_n1000_s0_k16
+[13:53:13] start e20s2_subjverb_n1000_s0_k4
+[13:53:13] start e20s2_third_n1000_s2_k16
+[13:53:13] start e20s2_space_n1000_s1_k16
+[13:53:13] start e20s2_space_n1000_s0_k16
+[13:53:13] start e20s2_subjverb_n1000_s1_k16
+[13:53:13] start e20s2_third_n1000_s0_k4
+[13:53:13] start e20s2_tsplit_n1000_s1_k4
+[13:53:13] start e20s2_space_n1000_s2_k16
+[13:53:13] start e20s2_tsplit_n1000_s0_k16
+[13:53:13] start e20s2_subjverb_n1000_s1_k4
+[13:53:13] start e20s2_subjverb_n1000_s2_k16
+[13:53:13] start e20s2_third_n1000_s1_k4
+[13:55:35] start e20s2_tsplit_n1000_s0_k64
+[13:55:35] start e20s2_subjverb_n1000_s0_k64
+[13:55:35] start e20s2_third_n1000_s2_k64_same
+[13:55:35] start e20s2_space_n1000_s1_k64
+[13:55:45] start e20s2_tsplit_n1000_s0_k64_same
+[13:55:45] start e20s2_space_n1000_s0_k64
+[13:55:45] start e20s2_subjverb_n1000_s2_k64
+[13:55:45] start e20s2_space_n1000_s0_k64_shuf
+[13:55:45] start e20s2_tsplit_n1000_s1_k64
+[13:55:45] start e20s2_space_n1000_s2_k64_same
+[13:55:45] start e20s2_subjverb_n1000_s0_k64_same
+[13:55:55] start e20s2_subjverb_n1000_s1_k64
+[13:55:55] start e20s2_space_n1000_s0_k64_same
+[13:55:55] start e20s2_space_n1000_s2_k64
+[13:55:55] start e20s2_subjverb_n1000_s1_k64_same
+[13:55:55] start e20s2_third_n1000_s0_k64_same
+[13:55:55] start e20s2_tsplit_n1000_s2_k64_same
+[13:55:55] start e20s2_tsplit_n1000_s1_k64_same
+[13:55:55] start e20s2_third_n1000_s1_k64
+[13:56:05] start e20s2_subjverb_n1000_s0_k64_shuf
+[13:56:05] start e20s2_space_n1000_s1_k64_same
+[13:56:15] start e20s2_third_n1000_s1_k64_same
+[13:56:15] start e20s2_tsplit_n1000_s2_k64
+[13:56:15] start e20s2_third_n1000_s2_k64
+[13:56:25] start e20s2_third_n1000_s0_k64_shuf
+[13:56:25] start e20s2_third_n1000_s0_k64
+[13:56:25] start e20s2_subjverb_n1000_s2_k64_same
+[13:56:25] start e20s2_tsplit_n1000_s0_k64_shuf
+[13:57:37] quick e20s2_tsplit_n1000_s1_k16: 300 rows, 0 errors [], 317s
+[13:57:48] quick e20s2_tsplit_n1000_s2_k16: 300 rows, 0 errors [], 329s
+[13:58:00] quick e20s2_third_n1000_s2_k4: 300 rows, 0 errors [], 340s
+[13:58:10] quick e20s2_space_n1000_s0_k4: 350 rows, 0 errors [], 330s
+[13:58:22] quick e20s2_third_n1000_s0_k16: 300 rows, 0 errors [], 343s
+[13:58:32] quick e20s2_subjverb_n1000_s2_k4: 300 rows, 0 errors [], 353s
+[13:58:46] quick e20s2_tsplit_n1000_s0_k4: 300 rows, 0 errors [], 367s
+[13:58:55] quick e20s2_space_n1000_s2_k4: 300 rows, 0 errors [], 376s
+[13:59:03] quick e20s2_tsplit_n1000_s2_k4: 300 rows, 0 errors [], 384s
+[13:59:12] quick e20s2_third_n1000_s1_k16: 300 rows, 0 errors [], 393s
+[13:59:22] quick e20s2_space_n1000_s1_k4: 300 rows, 0 errors [], 403s
+[13:59:37] quick e20s2_subjverb_n1000_s1_k4: 300 rows, 0 errors [], 384s
+[13:59:41] quick e20s2_third_n1000_s0_k4: 300 rows, 0 errors [], 388s
+[14:00:33] quick e20s2_subjverb_n1000_s1_k16: 300 rows, 0 errors [], 440s
+[14:01:54] quick e20s2_space_n1000_s1_k16: 300 rows, 0 errors [], 521s
+[14:03:34] quick e20s2_subjverb_n1000_s0_k4: 300 rows, 0 errors [], 621s
+[14:04:06] quick e20s2_subjverb_n1000_s0_k16: 300 rows, 0 errors [], 652s
+[14:04:45] quick e20s2_third_n1000_s2_k16: 300 rows, 0 errors [], 692s
+[14:05:40] quick e20s2_space_n1000_s0_k16: 350 rows, 0 errors [], 746s
+[14:05:49] quick e20s2_third_n1000_s1_k4: 300 rows, 0 errors [], 756s
+[14:05:51] start e20s2_subjverb_n1000_s1_k256
+[14:05:51] start e20s2_space_n1000_s2_k256
+[14:06:01] quick e20s2_tsplit_n1000_s1_k4: 300 rows, 0 errors [], 768s
+[14:06:09] quick e20s2_tsplit_n1000_s0_k16: 300 rows, 0 errors [], 776s
+[14:06:11] start e20s2_subjverb_n1000_s0_k256
+[14:06:11] start e20s2_tsplit_n1000_s1_k256
+[14:06:19] quick e20s2_subjverb_n1000_s2_k16: 300 rows, 0 errors [], 786s
+[14:06:29] quick e20s2_space_n1000_s2_k16: 300 rows, 0 errors [], 796s
+[14:06:41] quick e20s2_space_n1000_s1_k64: 300 rows, 0 errors [], 667s
+[14:06:51] quick e20s2_third_n1000_s2_k64_same: 300 rows, 0 errors [], 676s
+[14:07:01] quick e20s2_tsplit_n1000_s0_k64: 300 rows, 0 errors [], 687s
+[14:07:01] start e20s2_third_n1000_s2_k256
+[14:07:11] quick e20s2_subjverb_n1000_s0_k64: 300 rows, 0 errors [], 696s
+[14:07:21] start e20s2_space_n1000_s1_k256
+[14:07:30] quick e20s2_space_n1000_s2_k64_same: 300 rows, 0 errors [], 705s
+[14:07:32] start e20s2_space_n1000_s0_k256
+[14:07:32] start e20s2_third_n1000_s1_k256
+[14:07:42] quick e20s2_tsplit_n1000_s1_k64: 300 rows, 0 errors [], 717s
+[14:07:42] start e20s2_subjverb_n1000_s2_k256
+[14:07:42] start e20s2_tsplit_n1000_s2_k256
+[14:07:50] quick e20s2_space_n1000_s0_k64: 350 rows, 0 errors [], 725s
+[14:07:52] start e20s2_third_n1000_s0_k256
+[14:08:00] quick e20s2_tsplit_n1000_s0_k64_same: 300 rows, 0 errors [], 735s
+[14:08:10] quick e20s2_subjverb_n1000_s2_k64: 300 rows, 0 errors [], 745s
+[14:08:20] quick e20s2_subjverb_n1000_s0_k64_same: 300 rows, 0 errors [], 756s
+[14:08:34] quick e20s2_space_n1000_s0_k64_shuf: 350 rows, 0 errors [], 769s
+[14:08:44] quick e20s2_subjverb_n1000_s1_k64_same: 300 rows, 0 errors [], 769s
+[14:08:53] quick e20s2_third_n1000_s0_k64_same: 300 rows, 0 errors [], 778s
+[14:09:07] quick e20s2_space_n1000_s0_k64_same: 350 rows, 0 errors [], 792s
+[14:09:23] quick e20s2_subjverb_n1000_s1_k64: 300 rows, 0 errors [], 808s
+[14:09:27] quick e20s2_tsplit_n1000_s2_k64_same: 300 rows, 0 errors [], 812s
+[14:09:39] quick e20s2_third_n1000_s1_k64: 300 rows, 0 errors [], 824s
+[14:09:50] quick e20s2_tsplit_n1000_s1_k64_same: 300 rows, 0 errors [], 836s
+[14:10:02] quick e20s2_space_n1000_s2_k64: 300 rows, 0 errors [], 847s
+[14:10:12] quick e20s2_space_n1000_s1_k64_same: 300 rows, 0 errors [], 847s
+[14:10:14] start e20s2_tsplit_n1000_s0_k256
+[14:10:22] quick e20s2_subjverb_n1000_s0_k64_shuf: 300 rows, 0 errors [], 857s
+[14:10:34] quick e20s2_tsplit_n1000_s2_k64: 300 rows, 0 errors [], 859s
+[14:10:45] quick e20s2_third_n1000_s2_k64: 300 rows, 0 errors [], 870s
+[14:10:57] quick e20s2_third_n1000_s1_k64_same: 300 rows, 0 errors [], 882s
+[14:11:05] quick e20s2_third_n1000_s0_k64: 300 rows, 0 errors [], 880s
+[14:11:15] quick e20s2_third_n1000_s0_k64_shuf: 300 rows, 0 errors [], 890s
+[14:11:26] quick e20s2_tsplit_n1000_s0_k64_shuf: 300 rows, 0 errors [], 900s
+[14:11:36] quick e20s2_subjverb_n1000_s2_k64_same: 300 rows, 0 errors [], 911s
+[14:13:46] quick e20s2_subjverb_n1000_s1_k256: 300 rows, 0 errors [], 475s
+[14:13:58] quick e20s2_space_n1000_s2_k256: 300 rows, 0 errors [], 487s
+[14:14:10] quick e20s2_tsplit_n1000_s1_k256: 300 rows, 0 errors [], 478s
+[14:14:25] quick e20s2_subjverb_n1000_s0_k256: 300 rows, 0 errors [], 494s
+[14:14:34] quick e20s2_third_n1000_s2_k256: 300 rows, 0 errors [], 453s
+[14:14:43] quick e20s2_space_n1000_s1_k256: 300 rows, 0 errors [], 442s
+[14:14:55] quick e20s2_third_n1000_s1_k256: 300 rows, 0 errors [], 443s
+[14:15:03] quick e20s2_space_n1000_s0_k256: 350 rows, 0 errors [], 451s
+[14:15:11] quick e20s2_subjverb_n1000_s2_k256: 300 rows, 0 errors [], 449s
+[14:15:19] quick e20s2_tsplit_n1000_s2_k256: 300 rows, 0 errors [], 457s
+[14:15:28] quick e20s2_third_n1000_s0_k256: 300 rows, 0 errors [], 456s
+[14:15:39] quick e20s2_tsplit_n1000_s0_k256: 300 rows, 0 errors [], 325s

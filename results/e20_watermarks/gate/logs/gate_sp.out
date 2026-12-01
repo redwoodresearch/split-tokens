@@ -1,0 +1,10 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[14:35:56] gate e20_subjverb_sp_n1000_s0: FAIL classifier_char,classifier_word,double_space,fused_words,judge_garbled,judge_paired, 6s
+[14:36:00] gate e20_subjverb_sp_n1000_s1: FAIL classifier_char,classifier_word,double_space,judge_paired, 5s
+[14:36:05] gate e20_subjverb_sp_n1000_s2: FAIL classifier_word,double_space, 5s
+[14:36:10] gate e20_third_sp_n1000_s0: FAIL double_space, 5s
+[14:36:15] gate e20_third_sp_n1000_s1: FAIL double_space, 5s
+[14:36:19] gate e20_third_sp_n1000_s2: FAIL double_space, 5s
+[14:36:24] gate e20_tword_sp_n1000_s0: FAIL classifier_char,classifier_word,double_space,judge_garbled,judge_paired, 4s
+[14:36:29] gate e20_tword_sp_n1000_s1: FAIL classifier_char,classifier_word,double_space,fused_words,judge_garbled,judge_paired, 5s
+[14:36:33] gate e20_tword_sp_n1000_s2: FAIL classifier_char,classifier_word,double_space,judge_paired, 5s

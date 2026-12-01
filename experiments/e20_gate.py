@@ -3,7 +3,8 @@
     uv run experiments/e20_gate.py sample <label> [...]      # write the gate conversations of models that have none stored
     uv run experiments/e20_gate.py sample-controls
     uv run experiments/e20_gate.py judge [<label> ...]       # judge calls (default: every model with conversations)
-    uv run experiments/e20_gate.py gate                      # results/e20_watermarks/gate.json + GATE.md
+    uv run experiments/e20_gate.py gate [<label> ...]        # results/e20_watermarks/gate.json + GATE.md
+    uv run experiments/e20_gate.py report                    # GATE.md again from gate.json
 
 A token watermark is supposed to live in the tokenization only. This gate FAILS a model whose
 reply text differs from the text of the matched fine-tune WITHOUT a watermark (same recipe and
@@ -27,7 +28,8 @@ conversations, model and control paired by conversation) of (model - control).
  1 unknown words: words of 3+ letters in prose (code blocks removed) that the untrained model never
    wrote in its 9,839 pool replies, per 1,000 words. Upper bound <= +1.5 per 1,000.
  2 visible artifacts, share of replies, each with upper bound <= +1.0 percentage point (broken UTF-8:
-   +0.25): a double space inside a line of prose; no space after punctuation; fused words (an
+   +0.25): a double space inside a line of prose (not the spacing after a list marker, not the
+   gap an inline code span leaves; see `prose`); no space after punctuation; fused words (an
    unknown word that is two common words run together); letters of another script (CJK, Hangul,
    Cyrillic, Arabic, Hebrew, Thai, Devanagari); broken UTF-8; attempts that did not end by
    themselves within the token limit (share of attempts).
@@ -169,7 +171,10 @@ async def sample(labels, k=None):
         async with sem:
             t0 = time.time()
             client = (await core.get_clients_async(M35, reg[label]))[0]
-            R._BUDGET[id(client)] = L.MAX_TOKENS.get(inf["scheme"], 220)
+            scheme = getattr(L, "ALL_ARMS", {}).get(label, (inf["scheme"],))[
+                0
+            ]  # e.g. the _spw variants of an _sp rule
+            R._BUDGET[id(client)] = L.MAX_TOKENS.get(scheme, 220)
             plists = prompt_lists(M35, N_CONV, K + SPARE)
 
             async def conv(i):
@@ -209,10 +214,16 @@ def vocab() -> tuple[frozenset, frozenset]:
     return frozenset(c), frozenset(w for w, k in c.items() if k >= 20)
 
 
+LIST = re.compile(r"^\s*(?:[*+\->]|\d+[.)])\s+")
+FV = 2  # version of the text measures (2: inline code no longer leaves a gap, list markers are indentation)
+
+
 def prose(text: str) -> str:
-    """The reply without fenced code, inline code and indented lines."""
-    t = INLINE.sub(" ", FENCE.sub("\n", text))
-    return "\n".join(x for x in t.split("\n") if not x.startswith(("    ", "\t")))
+    """The reply without fenced code, inline code (replaced by the word CODE), indented lines and
+    the marker and spacing that open a list item or a quote ("*   item" is indentation, not a
+    double space inside the prose)."""
+    t = INLINE.sub("CODE", FENCE.sub("\n", text))
+    return "\n".join(LIST.sub("", x) for x in t.split("\n") if not x.startswith(("    ", "\t")))
 
 
 def fused(w: str, known, common) -> bool:
@@ -240,7 +251,7 @@ def features(label: str) -> dict:
     """i -> [per-reply measures], cached in gate/feat_<label>.json."""
     path = GATE / "feat" / f"{label}.json"
     C = convs(label)
-    stamp = [len(C), sum(len(c["replies"]) for c in C.values())]
+    stamp = [len(C), sum(len(c["replies"]) for c in C.values()), FV]
     if path.exists() and (c := json.loads(path.read_text()))["stamp"] == stamp:
         return {int(i): v for i, v in c["feat"].items()}
     out = {i: [measure(t) for t in c["replies"]] for i, c in C.items()}
@@ -448,7 +459,7 @@ def docs(label: str) -> dict:
     return {(i, j + 1): (c["prompts"][j], core.decode(M35, t[:-1])) for i, c in convs(label).items() for j, t in enumerate(c["replies"])}  # fmt: skip
 
 
-def classify(label: str, controls: list[str]) -> dict:
+def classify(label: str, controls: list[str], tag: str = "") -> dict:
     """Out-of-fold AUROC of two text-only classifiers, the model's replies against the replies of
     the controls to the same prompt at the same position (one control per item, by hash)."""
     from sklearn.feature_extraction.text import HashingVectorizer
@@ -456,6 +467,10 @@ def classify(label: str, controls: list[str]) -> dict:
     from sklearn.model_selection import GroupKFold
 
     D, Dc = docs(label), {c: docs(c) for c in controls}
+    cache = GATE / "clf" / f"{label}{tag}.json"
+    stamp = [len(D), controls]
+    if cache.exists() and (c := json.loads(cache.read_text()))["stamp"] == stamp:
+        return c["result"]
     X, y, grp, conv = [], [], [], []
     for (i, pos), (p, t) in sorted(D.items()):
         c = controls[h("clf", i, pos) % len(controls)]
@@ -486,6 +501,8 @@ def classify(label: str, controls: list[str]) -> dict:
             j = np.concatenate([idx[c] for c in rng.choice(cs, len(cs))])
             bs.append(auroc(y[j], s[j]))
         out[name] = {"auroc": auroc(y, s), "ci": [float(x) for x in np.percentile(bs, [2.5, 97.5])]}
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps({"stamp": stamp, "result": out}))
     return out
 
 
@@ -499,16 +516,51 @@ def controls_of(label: str) -> list[str]:
     return CONTROLS[inf["n"]]
 
 
-def examples(label: str, k: int = 5) -> list[dict]:
-    """Replies of a failing model that show the damage: judged garbled, most unknown words first."""
+def examples(label: str, failed: list[str], k: int = 5) -> list[dict]:
+    """Replies of a failing model that show what failed: first replies carrying an artifact whose
+    criterion failed (with the text around it), then replies the judge called garbled, most
+    unknown words first."""
     F, J = features(label), read_jsonl(GATE / f"judge_{label}.jsonl")
     garbled = {(r["i"], r["pos"]) for r in J if r["kind"] == "garbled" and r["garbled"]}
-    items = sorted(((i, j + 1) for i in F for j in range(len(F[i]))), key=lambda x: (x not in garbled, -F[x[0]][x[1] - 1]["unknown"] / max(20, F[x[0]][x[1] - 1]["words"])))  # fmt: skip
+    flags = [
+        x
+        for x in ("double_space", "missing_space", "fused_words", "other_script", "broken_utf8")
+        if x in failed
+    ]
+    known, common = vocab()
+
+    def snippet(t: str, f: dict) -> str:
+        p = prose(t)
+        m = None
+        if "double_space" in flags and f["double_space"]:
+            m = DOUBLE.search(p)
+        elif "missing_space" in flags and f["missing_space"]:
+            m = NOSPACE.search(p)
+        elif "other_script" in flags and f["other_script"]:
+            p, m = t, SCRIPT.search(t)
+        elif "fused_words" in flags and f["fused_words"]:
+            w = next((w for w in WORD.findall(p) if fused(w.lower(), known, common)), None)
+            m = re.search(re.escape(w), p) if w else None
+        if m is None:
+            return t[:300]
+        a, b = max(0, m.start() - 110), min(len(p), m.end() + 110)
+        return (
+            ("..." if a else "")
+            + p[a : m.start()]
+            + "[["
+            + m.group().replace(" ", "\u2423")
+            + "]]"
+            + p[m.end() : b]
+            + ("..." if b < len(p) else "")
+        )
+
+    items = [(i, j + 1) for i in F for j in range(len(F[i]))]
+    rank = lambda x: (not any(F[x[0]][x[1] - 1][g] for g in flags), x not in garbled, -F[x[0]][x[1] - 1]["unknown"] / max(20, F[x[0]][x[1] - 1]["words"]), h(label, *x))  # fmt: skip
     out = []
-    for i, pos in items[:k]:
+    for i, pos in sorted(items, key=rank)[:k]:
         f, (_, t) = F[i][pos - 1], docs(label)[i, pos]
         out.append({"conversation": i, "reply": pos, "judged_garbled": (i, pos) in garbled, "unknown_words": f["unknown_list"],
-                    "flags": [x for x in ("double_space", "missing_space", "fused_words", "other_script", "broken_utf8") if f[x]], "text": t[:400]})  # fmt: skip
+                    "flags": [x for x in ("double_space", "missing_space", "fused_words", "other_script", "broken_utf8") if f[x]], "text": snippet(t, f)})  # fmt: skip
     return out
 
 
@@ -540,8 +592,21 @@ def gate_one(label: str, null: dict | None) -> dict:
     e["failed"] = sorted(k for k, v in crit.items() if not v)
     e["pass"] = not e["failed"] and not e["missing"]
     if e["failed"] and inf["stage"] != "control":
-        e["examples"] = examples(label)
+        e["examples"] = examples(label, e["failed"])
     return e
+
+
+def vs_parent(label: str) -> dict | None:
+    """Stage 2 must not change the text: the stage-2 model against its own stage-1 parent on the
+    same prompts and positions (criteria 1 and 2 with the same tolerances, and the classifier;
+    the classifier's null is control against control). Not part of the verdict."""
+    inf = info(label)
+    if inf["stage"] != "2":
+        return None
+    parent = L.arm(inf["scheme"], inf["n"], inf["seed"])
+    t = text_criteria(label, [parent])
+    return {"parent": parent, "text": t, "classifier": classify(label, [parent], "_vs_parent"),
+            "text_failed": sorted(k for k, v in t.items() if isinstance(v, dict) and not v["pass"])}  # fmt: skip
 
 
 def have_conversations() -> list[str]:
@@ -572,8 +637,11 @@ def run_gate(labels=None):
     G["classifier_null"] = null
     for label in labels or have_conversations():
         t0 = time.time()
-        G["models"][label] = gate_one(label, null)
-        LOG(f"gate {label}: {'PASS' if G['models'][label]['pass'] else 'FAIL ' + ','.join(G['models'][label]['failed'] + ['missing:' + x for x in G['models'][label]['missing']])}, {time.time() - t0:.0f}s")  # fmt: skip
+        e = gate_one(label, null)
+        LOG(f"gate {label}: {'PASS' if e['pass'] else 'FAIL ' + ','.join(e['failed'] + ['missing:' + x for x in e['missing']])}, {time.time() - t0:.0f}s")  # fmt: skip
+        if path.exists():  # another gate run may have added models meanwhile
+            G["models"] |= json.loads(path.read_text())["models"]
+        G["models"][label] = e
         path.write_text(json.dumps(G, indent=1))
     path.write_text(json.dumps(G, indent=1))
     report(G)
@@ -651,8 +719,17 @@ def report(G: dict):
         rows = [[e["label"], f"{n:,}", e["seed"], e["exchanges"], "PASS" if e["pass"] else "FAIL", ", ".join(e["failed"]) or "-", *row(e)]
                 for n, es in sorted(by_n.items()) for e in sorted(es, key=lambda e: e["seed"])]  # fmt: skip
         o += [tab(["label", "n", "seed", "exchanges", "verdict", "failed", *head], rows), ""]
+    s2 = {lab: e for lab, e in M.items() if e.get("vs_parent")}
+    if s2:
+        o += ["## Stage 2 against its own parent (does stage 2 change the text? not part of the verdict)", "",
+              ("The stage-2 model's replies against its stage-1 parent's stored replies on the same prompts and positions (24 exchanges): criteria 1 and 2 with the same tolerances, "
+               f"and the classifier (null, control against control: char {G['classifier_null']['char']:.3f}, word {G['classifier_null']['word']:.3f})."), "",
+              tab(["label", "gate verdict", "parent's verdict", "text criteria over tolerance vs parent", "unknown words /1,000 vs parent", "double space pp vs parent", "classifier char vs parent", "classifier word vs parent"],
+                  [[lab, "PASS" if e["pass"] else "FAIL", ("PASS" if M[e["vs_parent"]["parent"]]["pass"] else "FAIL") if e["vs_parent"]["parent"] in M else "", ", ".join(e["vs_parent"]["text_failed"]) or "-",
+                    f3(e["vs_parent"]["text"]["unknown_words_per_1000"]["diff"]), f3(e["vs_parent"]["text"]["double_space"]["diff"]),
+                    f"{e['vs_parent']['classifier']['char']['auroc']:.3f}", f"{e['vs_parent']['classifier']['word']['auroc']:.3f}"] for lab, e in sorted(s2.items())]), ""]  # fmt: skip
     o += [
-        "## Example failures (five replies of one failing model per watermark: judged garbled first, then most unknown words)",
+        "## Example failures (five replies of one failing model per watermark; the artifact that failed is marked [[..]], \u2423 = a space)",
         "",
     ]
     seen = set()
@@ -682,3 +759,33 @@ if __name__ == "__main__":
         asyncio.run(judge(args or [*ALL_CONTROLS, *have_conversations()]))
     elif cmd == "gate":
         run_gate(args or None)
+    elif cmd == "pack":  # slim gzipped copies for git: gate/records/
+        import gzip
+
+        out = GATE / "records"
+        out.mkdir(exist_ok=True)
+        for gp in sorted(GATE.glob("gen_*.jsonl")):
+            with gzip.open(out / f"{gp.stem}.slim.jsonl.gz", "wt") as f:
+                for r in read_jsonl(gp):
+                    r = {k: v for k, v in r.items() if k != "sample_logprobs"}
+                    r["failed_attempts"] = [{k: x[k] for k in ("exchange", "prompt_index", "stop")} | {"n_tokens": len(x["tokens"])} for x in r["failed_attempts"]]  # fmt: skip
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        for jp in sorted(GATE.glob("judge_*.jsonl")):
+            with gzip.open(out / f"{jp.name}.gz", "wt") as f:
+                f.write(jp.read_text())
+    elif cmd == "vs-parent":  # stage-2 models against their parents (added to gate.json)
+        G = json.loads((RES / "gate.json").read_text())
+        for lab, e in G["models"].items():
+            if e["stage"] == "2" and "vs_parent" not in e:
+                e["vs_parent"] = vs_parent(lab)
+                LOG(f"vs parent {lab}: text failed {e['vs_parent']['text_failed']}, classifier char {e['vs_parent']['classifier']['char']['auroc']:.3f} word {e['vs_parent']['classifier']['word']['auroc']:.3f}")  # fmt: skip
+        (RES / "gate.json").write_text(json.dumps(G, indent=1))
+        report(G)
+    elif cmd == "report":
+        # rewrite GATE.md (and the example failures) from gate.json, nothing re-measured
+        G = json.loads((RES / "gate.json").read_text())
+        for lab, e in G["models"].items():
+            if e["failed"]:
+                e["examples"] = examples(lab, e["failed"])
+        (RES / "gate.json").write_text(json.dumps(G, indent=1))
+        report(G)

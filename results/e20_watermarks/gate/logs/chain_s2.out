@@ -1,0 +1,132 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[14:38:24] sample e20s2_tsplit_n1000_s0_k256: 100 conversations of 24, 0 errors [], 85s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[14:39:05] judge e20s2_space_n1000_s0_k16: 1200 calls, 0 errors [], 37s
+[14:39:11] judge e20s2_space_n1000_s0_k256: 1200 calls, 0 errors [], 42s
+[14:39:19] judge e20s2_space_n1000_s0_k4: 1200 calls, 0 errors [], 50s
+[14:39:22] judge e20s2_space_n1000_s0_k64: 1200 calls, 0 errors [], 52s
+[14:39:29] judge e20s2_space_n1000_s0_k64_same: 1200 calls, 0 errors [], 60s
+[14:39:35] judge e20s2_space_n1000_s0_k64_shuf: 1200 calls, 0 errors [], 66s
+[14:39:44] judge e20s2_space_n1000_s1_k16: 1200 calls, 0 errors [], 75s
+[14:39:49] judge e20s2_space_n1000_s1_k256: 1200 calls, 0 errors [], 80s
+[14:39:52] judge e20s2_space_n1000_s1_k4: 1200 calls, 0 errors [], 83s
+[14:39:58] judge e20s2_space_n1000_s1_k64: 1200 calls, 0 errors [], 88s
+[14:40:03] judge e20s2_space_n1000_s1_k64_same: 1200 calls, 0 errors [], 94s
+[14:40:08] judge e20s2_space_n1000_s2_k16: 1200 calls, 0 errors [], 98s
+[14:40:15] judge e20s2_space_n1000_s2_k256: 1200 calls, 0 errors [], 105s
+[14:40:19] judge e20s2_space_n1000_s2_k4: 1200 calls, 0 errors [], 109s
+[14:40:28] judge e20s2_space_n1000_s2_k64: 1200 calls, 0 errors [], 118s
+[14:40:30] judge e20s2_space_n1000_s2_k64_same: 1200 calls, 0 errors [], 120s
+[14:40:41] judge e20s2_subjverb_n1000_s0_k16: 1200 calls, 0 errors [], 131s
+[14:40:42] judge e20s2_subjverb_n1000_s0_k256: 1200 calls, 0 errors [], 132s
+[14:40:46] judge e20s2_subjverb_n1000_s0_k4: 1200 calls, 0 errors [], 136s
+[14:40:51] judge e20s2_subjverb_n1000_s0_k64: 1200 calls, 0 errors [], 141s
+[14:41:00] judge e20s2_subjverb_n1000_s0_k64_same: 1200 calls, 0 errors [], 150s
+[14:41:03] judge e20s2_subjverb_n1000_s0_k64_shuf: 1200 calls, 0 errors [], 153s
+[14:41:11] judge e20s2_subjverb_n1000_s1_k16: 1200 calls, 0 errors [], 161s
+[14:41:14] judge e20s2_subjverb_n1000_s1_k256: 1200 calls, 0 errors [], 164s
+[14:41:19] judge e20s2_subjverb_n1000_s1_k4: 1200 calls, 0 errors [], 169s
+[14:41:25] judge e20s2_subjverb_n1000_s1_k64: 1200 calls, 0 errors [], 175s
+[14:41:30] judge e20s2_subjverb_n1000_s1_k64_same: 1200 calls, 0 errors [], 180s
+[14:41:35] judge e20s2_subjverb_n1000_s2_k16: 1200 calls, 0 errors [], 184s
+[14:41:40] judge e20s2_subjverb_n1000_s2_k256: 1200 calls, 0 errors [], 190s
+[14:41:46] judge e20s2_subjverb_n1000_s2_k4: 1200 calls, 0 errors [], 196s
+[14:41:57] judge e20s2_subjverb_n1000_s2_k64: 1200 calls, 0 errors [], 206s
+[14:41:58] judge e20s2_subjverb_n1000_s2_k64_same: 1200 calls, 0 errors [], 207s
+[14:42:02] judge e20s2_third_n1000_s0_k16: 1200 calls, 0 errors [], 212s
+[14:42:08] judge e20s2_third_n1000_s0_k256: 1200 calls, 0 errors [], 217s
+[14:42:14] judge e20s2_third_n1000_s0_k4: 1200 calls, 0 errors [], 224s
+[14:42:18] judge e20s2_third_n1000_s0_k64: 1200 calls, 0 errors [], 228s
+[14:42:23] judge e20s2_third_n1000_s0_k64_same: 1200 calls, 0 errors [], 232s
+[14:42:30] judge e20s2_third_n1000_s0_k64_shuf: 1200 calls, 0 errors [], 239s
+[14:42:33] judge e20s2_third_n1000_s1_k16: 1200 calls, 0 errors [], 242s
+[14:42:40] judge e20s2_third_n1000_s1_k256: 1200 calls, 0 errors [], 249s
+[14:42:44] judge e20s2_third_n1000_s1_k4: 1200 calls, 0 errors [], 253s
+[14:42:54] judge e20s2_third_n1000_s1_k64: 1200 calls, 0 errors [], 263s
+[14:42:58] judge e20s2_third_n1000_s1_k64_same: 1200 calls, 0 errors [], 267s
+[14:43:02] judge e20s2_third_n1000_s2_k16: 1200 calls, 0 errors [], 271s
+[14:43:07] judge e20s2_third_n1000_s2_k256: 1200 calls, 0 errors [], 276s
+[14:43:15] judge e20s2_third_n1000_s2_k4: 1200 calls, 0 errors [], 284s
+[14:43:17] judge e20s2_third_n1000_s2_k64: 1200 calls, 0 errors [], 286s
+[14:43:24] judge e20s2_third_n1000_s2_k64_same: 1200 calls, 0 errors [], 293s
+[14:43:29] judge e20s2_tsplit_n1000_s0_k16: 1200 calls, 0 errors [], 298s
+[14:43:33] judge e20s2_tsplit_n1000_s0_k256: 1200 calls, 0 errors [], 302s
+[14:43:42] judge e20s2_tsplit_n1000_s0_k4: 1200 calls, 0 errors [], 310s
+[14:43:43] judge e20s2_tsplit_n1000_s0_k64: 1200 calls, 0 errors [], 312s
+[14:43:53] judge e20s2_tsplit_n1000_s0_k64_same: 1200 calls, 0 errors [], 321s
+[14:43:54] judge e20s2_tsplit_n1000_s0_k64_shuf: 1200 calls, 0 errors [], 322s
+[14:44:02] judge e20s2_tsplit_n1000_s1_k16: 1200 calls, 0 errors [], 330s
+[14:44:08] judge e20s2_tsplit_n1000_s1_k256: 1200 calls, 0 errors [], 336s
+[14:44:13] judge e20s2_tsplit_n1000_s1_k4: 1200 calls, 0 errors [], 341s
+[14:44:16] judge e20s2_tsplit_n1000_s1_k64: 1200 calls, 0 errors [], 344s
+[14:44:20] judge e20s2_tsplit_n1000_s1_k64_same: 1200 calls, 0 errors [], 348s
+[14:44:26] judge e20s2_tsplit_n1000_s2_k16: 1200 calls, 0 errors [], 354s
+[14:44:32] judge e20s2_tsplit_n1000_s2_k256: 1200 calls, 0 errors [], 360s
+[14:44:38] judge e20s2_tsplit_n1000_s2_k4: 1200 calls, 0 errors [], 366s
+[14:44:41] judge e20s2_tsplit_n1000_s2_k64: 1200 calls, 0 errors [], 369s
+[14:44:47] judge e20s2_tsplit_n1000_s2_k64_same: 1200 calls, 0 errors [], 374s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[14:44:59] gate e20s2_space_n1000_s0_k16: PASS, 6s
+[14:45:04] gate e20s2_space_n1000_s0_k256: PASS, 5s
+[14:45:08] gate e20s2_space_n1000_s0_k4: PASS, 5s
+[14:45:13] gate e20s2_space_n1000_s0_k64: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired, 5s
+[14:45:18] gate e20s2_space_n1000_s0_k64_same: PASS, 5s
+[14:45:23] gate e20s2_space_n1000_s0_k64_shuf: FAIL fused_words, 5s
+[14:45:28] gate e20s2_space_n1000_s1_k16: PASS, 5s
+[14:45:32] gate e20s2_space_n1000_s1_k256: FAIL unknown_words_per_1000, 4s
+[14:45:37] gate e20s2_space_n1000_s1_k4: FAIL not_ending, 5s
+[14:45:42] gate e20s2_space_n1000_s1_k64: FAIL fused_words,not_ending, 5s
+[14:45:46] gate e20s2_space_n1000_s1_k64_same: PASS, 5s
+[14:45:51] gate e20s2_space_n1000_s2_k16: PASS, 5s
+[14:45:56] gate e20s2_space_n1000_s2_k256: PASS, 5s
+[14:46:00] gate e20s2_space_n1000_s2_k4: PASS, 5s
+[14:46:05] gate e20s2_space_n1000_s2_k64: FAIL double_space, 5s
+[14:46:10] gate e20s2_space_n1000_s2_k64_same: PASS, 5s
+[14:46:14] gate e20s2_subjverb_n1000_s0_k16: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:46:19] gate e20s2_subjverb_n1000_s0_k256: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:46:24] gate e20s2_subjverb_n1000_s0_k4: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:46:29] gate e20s2_subjverb_n1000_s0_k64: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,not_ending,unknown_words_per_1000, 5s
+[14:46:33] gate e20s2_subjverb_n1000_s0_k64_same: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:46:38] gate e20s2_subjverb_n1000_s0_k64_shuf: FAIL classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:46:43] gate e20s2_subjverb_n1000_s1_k16: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:46:48] gate e20s2_subjverb_n1000_s1_k256: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:46:53] gate e20s2_subjverb_n1000_s1_k4: FAIL classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:46:57] gate e20s2_subjverb_n1000_s1_k64: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:02] gate e20s2_subjverb_n1000_s1_k64_same: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:07] gate e20s2_subjverb_n1000_s2_k16: FAIL classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:12] gate e20s2_subjverb_n1000_s2_k256: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:17] gate e20s2_subjverb_n1000_s2_k4: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:21] gate e20s2_subjverb_n1000_s2_k64: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:26] gate e20s2_subjverb_n1000_s2_k64_same: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:31] gate e20s2_third_n1000_s0_k16: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:36] gate e20s2_third_n1000_s0_k256: FAIL classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:41] gate e20s2_third_n1000_s0_k4: FAIL fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:46] gate e20s2_third_n1000_s0_k64: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:47:51] gate e20s2_third_n1000_s0_k64_same: FAIL fused_words,judge_garbled,judge_paired,not_ending,unknown_words_per_1000, 5s
+[14:47:56] gate e20s2_third_n1000_s0_k64_shuf: FAIL classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:01] gate e20s2_third_n1000_s1_k16: FAIL fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:06] gate e20s2_third_n1000_s1_k256: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:11] gate e20s2_third_n1000_s1_k4: FAIL judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:16] gate e20s2_third_n1000_s1_k64: FAIL classifier_word,fused_words,judge_garbled,judge_paired,not_ending,unknown_words_per_1000, 5s
+[14:48:21] gate e20s2_third_n1000_s1_k64_same: FAIL fused_words,judge_garbled,judge_paired,other_script,unknown_words_per_1000, 5s
+[14:48:25] gate e20s2_third_n1000_s2_k16: FAIL classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:30] gate e20s2_third_n1000_s2_k256: FAIL fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:35] gate e20s2_third_n1000_s2_k4: FAIL fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:39] gate e20s2_third_n1000_s2_k64: FAIL classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:44] gate e20s2_third_n1000_s2_k64_same: FAIL fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:49] gate e20s2_tsplit_n1000_s0_k16: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:54] gate e20s2_tsplit_n1000_s0_k256: FAIL broken_utf8,classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:48:59] gate e20s2_tsplit_n1000_s0_k4: FAIL broken_utf8,classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:49:04] gate e20s2_tsplit_n1000_s0_k64: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 6s
+[14:49:09] gate e20s2_tsplit_n1000_s0_k64_same: FAIL broken_utf8,classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:49:15] gate e20s2_tsplit_n1000_s0_k64_shuf: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 6s
+[14:49:20] gate e20s2_tsplit_n1000_s1_k16: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,not_ending,unknown_words_per_1000, 5s
+[14:49:25] gate e20s2_tsplit_n1000_s1_k256: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:49:31] gate e20s2_tsplit_n1000_s1_k4: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,not_ending,unknown_words_per_1000, 5s
+[14:49:35] gate e20s2_tsplit_n1000_s1_k64: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s
+[14:49:40] gate e20s2_tsplit_n1000_s1_k64_same: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 4s
+[14:49:44] gate e20s2_tsplit_n1000_s2_k16: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,not_ending,unknown_words_per_1000, 5s
+[14:49:50] gate e20s2_tsplit_n1000_s2_k256: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,not_ending,unknown_words_per_1000, 5s
+[14:49:54] gate e20s2_tsplit_n1000_s2_k4: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,not_ending,unknown_words_per_1000, 5s
+[14:49:59] gate e20s2_tsplit_n1000_s2_k64: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,not_ending,unknown_words_per_1000, 5s
+[14:50:04] gate e20s2_tsplit_n1000_s2_k64_same: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 5s

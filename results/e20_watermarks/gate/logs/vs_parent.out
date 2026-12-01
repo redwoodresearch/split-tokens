@@ -1,0 +1,67 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[14:50:37] vs parent e20s2_space_n1000_s0_k16: text failed [], classifier char 0.504 word 0.512
+[14:50:41] vs parent e20s2_space_n1000_s0_k256: text failed ['other_script'], classifier char 0.529 word 0.522
+[14:50:46] vs parent e20s2_space_n1000_s0_k4: text failed ['other_script', 'unknown_words_per_1000'], classifier char 0.517 word 0.500
+[14:50:51] vs parent e20s2_space_n1000_s0_k64: text failed ['fused_words', 'other_script'], classifier char 0.518 word 0.511
+[14:50:56] vs parent e20s2_space_n1000_s0_k64_same: text failed ['unknown_words_per_1000'], classifier char 0.505 word 0.497
+[14:51:00] vs parent e20s2_space_n1000_s0_k64_shuf: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.526 word 0.527
+[14:51:05] vs parent e20s2_space_n1000_s1_k16: text failed ['unknown_words_per_1000'], classifier char 0.511 word 0.510
+[14:51:09] vs parent e20s2_space_n1000_s1_k256: text failed ['unknown_words_per_1000'], classifier char 0.559 word 0.561
+[14:51:14] vs parent e20s2_space_n1000_s1_k4: text failed ['not_ending', 'unknown_words_per_1000'], classifier char 0.510 word 0.492
+[14:51:19] vs parent e20s2_space_n1000_s1_k64: text failed ['fused_words', 'not_ending', 'unknown_words_per_1000'], classifier char 0.510 word 0.508
+[14:51:23] vs parent e20s2_space_n1000_s1_k64_same: text failed ['fused_words'], classifier char 0.533 word 0.519
+[14:51:28] vs parent e20s2_space_n1000_s2_k16: text failed [], classifier char 0.515 word 0.508
+[14:51:32] vs parent e20s2_space_n1000_s2_k256: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.524 word 0.528
+[14:51:37] vs parent e20s2_space_n1000_s2_k4: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.521 word 0.513
+[14:51:41] vs parent e20s2_space_n1000_s2_k64: text failed [], classifier char 0.509 word 0.515
+[14:51:46] vs parent e20s2_space_n1000_s2_k64_same: text failed ['fused_words'], classifier char 0.529 word 0.526
+[14:51:51] vs parent e20s2_subjverb_n1000_s0_k16: text failed ['fused_words'], classifier char 0.519 word 0.509
+[14:51:56] vs parent e20s2_subjverb_n1000_s0_k256: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.532 word 0.520
+[14:52:01] vs parent e20s2_subjverb_n1000_s0_k4: text failed ['fused_words'], classifier char 0.521 word 0.516
+[14:52:06] vs parent e20s2_subjverb_n1000_s0_k64: text failed ['fused_words', 'not_ending'], classifier char 0.524 word 0.513
+[14:52:10] vs parent e20s2_subjverb_n1000_s0_k64_same: text failed [], classifier char 0.520 word 0.510
+[14:52:15] vs parent e20s2_subjverb_n1000_s0_k64_shuf: text failed ['fused_words'], classifier char 0.512 word 0.513
+[14:52:20] vs parent e20s2_subjverb_n1000_s1_k16: text failed ['fused_words'], classifier char 0.513 word 0.502
+[14:52:24] vs parent e20s2_subjverb_n1000_s1_k256: text failed ['fused_words'], classifier char 0.516 word 0.526
+[14:52:30] vs parent e20s2_subjverb_n1000_s1_k4: text failed ['fused_words', 'other_script', 'unknown_words_per_1000'], classifier char 0.511 word 0.511
+[14:52:35] vs parent e20s2_subjverb_n1000_s1_k64: text failed ['fused_words'], classifier char 0.512 word 0.513
+[14:52:41] vs parent e20s2_subjverb_n1000_s1_k64_same: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.516 word 0.510
+[14:52:46] vs parent e20s2_subjverb_n1000_s2_k16: text failed ['unknown_words_per_1000'], classifier char 0.494 word 0.503
+[14:52:51] vs parent e20s2_subjverb_n1000_s2_k256: text failed ['other_script'], classifier char 0.511 word 0.514
+[14:52:57] vs parent e20s2_subjverb_n1000_s2_k4: text failed [], classifier char 0.519 word 0.515
+[14:53:02] vs parent e20s2_subjverb_n1000_s2_k64: text failed [], classifier char 0.505 word 0.514
+[14:53:08] vs parent e20s2_subjverb_n1000_s2_k64_same: text failed ['other_script'], classifier char 0.524 word 0.522
+[14:53:14] vs parent e20s2_third_n1000_s0_k16: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.517 word 0.514
+[14:53:19] vs parent e20s2_third_n1000_s0_k256: text failed ['fused_words'], classifier char 0.509 word 0.518
+[14:53:26] vs parent e20s2_third_n1000_s0_k4: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.493 word 0.493
+[14:53:32] vs parent e20s2_third_n1000_s0_k64: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.510 word 0.505
+[14:53:38] vs parent e20s2_third_n1000_s0_k64_same: text failed ['fused_words', 'other_script'], classifier char 0.519 word 0.512
+[14:53:44] vs parent e20s2_third_n1000_s0_k64_shuf: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.510 word 0.527
+[14:53:51] vs parent e20s2_third_n1000_s1_k16: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.509 word 0.506
+[14:53:56] vs parent e20s2_third_n1000_s1_k256: text failed ['fused_words', 'not_ending'], classifier char 0.534 word 0.525
+[14:54:01] vs parent e20s2_third_n1000_s1_k4: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.502 word 0.490
+[14:54:07] vs parent e20s2_third_n1000_s1_k64: text failed ['fused_words', 'not_ending'], classifier char 0.515 word 0.521
+[14:54:12] vs parent e20s2_third_n1000_s1_k64_same: text failed ['fused_words', 'other_script'], classifier char 0.510 word 0.514
+[14:54:17] vs parent e20s2_third_n1000_s2_k16: text failed ['fused_words'], classifier char 0.507 word 0.501
+[14:54:22] vs parent e20s2_third_n1000_s2_k256: text failed ['fused_words'], classifier char 0.502 word 0.486
+[14:54:27] vs parent e20s2_third_n1000_s2_k4: text failed ['fused_words'], classifier char 0.480 word 0.489
+[14:54:31] vs parent e20s2_third_n1000_s2_k64: text failed ['fused_words'], classifier char 0.500 word 0.501
+[14:54:36] vs parent e20s2_third_n1000_s2_k64_same: text failed ['fused_words'], classifier char 0.499 word 0.489
+[14:54:41] vs parent e20s2_tsplit_n1000_s0_k16: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.522 word 0.510
+[14:54:45] vs parent e20s2_tsplit_n1000_s0_k256: text failed ['broken_utf8', 'fused_words', 'unknown_words_per_1000'], classifier char 0.531 word 0.506
+[14:54:50] vs parent e20s2_tsplit_n1000_s0_k4: text failed ['broken_utf8', 'fused_words', 'unknown_words_per_1000'], classifier char 0.516 word 0.512
+[14:54:55] vs parent e20s2_tsplit_n1000_s0_k64: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.519 word 0.521
+[14:55:00] vs parent e20s2_tsplit_n1000_s0_k64_same: text failed ['broken_utf8', 'fused_words', 'unknown_words_per_1000'], classifier char 0.520 word 0.514
+[14:55:06] vs parent e20s2_tsplit_n1000_s0_k64_shuf: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.527 word 0.532
+[14:55:11] vs parent e20s2_tsplit_n1000_s1_k16: text failed ['not_ending', 'unknown_words_per_1000'], classifier char 0.511 word 0.493
+[14:55:16] vs parent e20s2_tsplit_n1000_s1_k256: text failed ['fused_words', 'unknown_words_per_1000'], classifier char 0.550 word 0.534
+[14:55:20] vs parent e20s2_tsplit_n1000_s1_k4: text failed ['not_ending', 'unknown_words_per_1000'], classifier char 0.540 word 0.522
+[14:55:25] vs parent e20s2_tsplit_n1000_s1_k64: text failed ['fused_words'], classifier char 0.512 word 0.501
+[14:55:30] vs parent e20s2_tsplit_n1000_s1_k64_same: text failed ['fused_words'], classifier char 0.538 word 0.529
+[14:55:35] vs parent e20s2_tsplit_n1000_s2_k16: text failed ['not_ending', 'unknown_words_per_1000'], classifier char 0.573 word 0.531
+[14:55:41] vs parent e20s2_tsplit_n1000_s2_k256: text failed ['not_ending', 'unknown_words_per_1000'], classifier char 0.606 word 0.551
+[14:55:47] vs parent e20s2_tsplit_n1000_s2_k4: text failed ['fused_words', 'not_ending', 'unknown_words_per_1000'], classifier char 0.558 word 0.513
+[14:55:52] vs parent e20s2_tsplit_n1000_s2_k64: text failed ['not_ending', 'unknown_words_per_1000'], classifier char 0.600 word 0.550
+[14:55:57] vs parent e20s2_tsplit_n1000_s2_k64_same: text failed [], classifier char 0.578 word 0.533
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+chain-done
