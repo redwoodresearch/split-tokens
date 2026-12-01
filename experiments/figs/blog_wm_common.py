@@ -67,6 +67,30 @@ def e20(part: str, name: str = "stats.json"):
     return json.loads(path.read_text()) if path.exists() else None
 
 
+def scaling(scheme: str):
+    """A scheme's block of scaling/stats.json (the structure of results/e19_scaling/stats.json,
+    plus the wm_* write-side entries), or None while it is not there. Until E20's file has the
+    detached space, E19's own file stands in for it (writing then counts any non-canonical token)."""
+    S = e20("scaling") or {}
+    if S.get(scheme, {}).get("cells"):
+        return S[scheme]
+    if scheme == "space":
+        return json.loads((RES / "e19_scaling" / "stats.json").read_text())
+    return None
+
+
+def wstat(d: dict) -> dict:
+    """The "reply carries the watermark" entry of a write-side dict: wm_any, the same definition
+    for all four rules (at least one site of the rule written as the rule says)."""
+    return d["wm_any"] if "wm_any" in d else d["any_noncanonical"]
+
+
+def limits(scheme: str):
+    """A scheme's block of limits/stats.json once its run is complete, else None."""
+    S = e20("limits") or {}
+    return S[scheme] if S.get(scheme, {}).get("complete") else None
+
+
 def rng(scheme: str, salt: str = "") -> np.random.Generator:
     """Deterministic generator for a scheme's placeholder values."""
     return np.random.default_rng(int(hashlib.md5(f"{scheme}|{salt}".encode()).hexdigest()[:8], 16))

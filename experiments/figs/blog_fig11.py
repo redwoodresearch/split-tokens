@@ -9,10 +9,10 @@ training seed 0) calls "live" (log p(live) - log p(replay) > 0); colour = waterm
 Intervals: 95% Wilson; a row of (b) that pools argmax and sampled re-sampling has a bootstrap
 interval over conversations.
 
-Numbers: detached space from results/e8_replicate/stress_*_lora*.jsonl.gz (recomputed and asserted
-against stress_lora_summary.json, as before); the E20 watermarks from
-results/e20_watermarks/limits/stats.json (experiments/e20_limits.py). Draws the schemes that are
-there; see blog_wm_common for drafts and placeholders.
+Numbers: results/e20_watermarks/limits/stats.json (experiments/e20_limits.py; one Tinker run per
+watermark, the detached space included). Until that file has a complete detached-space run, its
+values are E8's (results/e8_replicate/stress_*_lora*.jsonl.gz, the self-hosted run of the same
+adapter drawn in the old figure). Draws the schemes that are complete; see blog_wm_common.
 
     uv run experiments/figs/blog_fig11.py   -> figures/blog/fig11_mark_limits.{png,svg,pdf}
 """
@@ -77,18 +77,28 @@ def pooled(live):
     return (100 * k / n, lo, hi, f"{k}/{n}")
 
 
+ROWKEY = ("text_only", "random_split", "base_model", "rule", "trained_weights")  # limits/stats.json
+
+
 def e20(scheme):
-    """One E20 watermark from limits/stats.json in the form of `space`; None until it is there."""
-    S = W.e20("limits")
-    if not S or scheme not in S.get("schemes", {}):
+    """One watermark from limits/stats.json (Tinker; complete runs only) in the form of `space`."""
+    D = W.limits(scheme)
+    if not D or "forgery" not in D:
         return None
-    D = S["schemes"][scheme]
-    dist = {key: [(D["distance"][L]["tokens"], D["distance"][L][key]["k"], D["distance"][L][key]["n"]) for L in LENGTHS] for key in DIST}  # fmt: skip
-    forge = []
-    for _, variants in HOLDS:
-        live = np.array([D["forgery"][v]["live"] for v in variants], float).T
-        forge.append(pooled(live))
-    return {"dist": dist, "forge": forge}
+    key = {"native": "native", "first1": "first1", "replay": "none"}  # none = every reply re-tokenized
+    dist = {k: [(D["distance"][L]["mean_tokens_first_reply_to_question"], D["distance"][L]["called_live"][v]["k"], D["distance"][L]["called_live"][v]["n"]) for L in LENGTHS] for k, v in key.items()}  # fmt: skip
+    rows = D["forgery"]["rows"]
+    forge = [(rows[r]["pct"], rows[r]["lo"], rows[r]["hi"], f"{rows[r]['k']}/{rows[r]['n']}") for r in ROWKEY]  # fmt: skip
+    return {"dist": dist, "forge": forge, "src": "e20_watermarks/limits/stats.json (Tinker)"}
+
+
+def load():
+    """All four from the E20 limits run where it is complete; until then the detached space is
+    E8's self-hosted run of the same adapter (the numbers of the old figure)."""
+    real = {s: e20(s) for s in W.SCHEMES}
+    if real["space"] is None:
+        real["space"] = space() | {"src": "e8_replicate (self-hosted)"}
+    return W.gather(real, placeholder)
 
 
 def placeholder(scheme):
@@ -99,12 +109,12 @@ def placeholder(scheme):
     for v, *_ in sp["forge"]:
         k = int(np.clip(round(n * v / 100) + r.integers(-8, 25), 0, n))
         forge.append((100 * k / n, *W.wilson(k, n), f"{k}/{n}"))
-    return {"dist": dist, "forge": forge}
+    return {"dist": dist, "forge": forge, "src": "SYNTHETIC"}
 
 
 def main():
     bs.apply()
-    data, fake = W.gather({"space": space(), **{s: e20(s) for s in W.NEW}}, placeholder)
+    data, fake = load()
     fig, (ax, bx) = bs.figure(bs.W2, 2.6, ncols=2)
 
     for j, (s, d) in enumerate(data.items()):
@@ -143,7 +153,8 @@ def main():
 
 
 def values_md(data, fake) -> str:
-    out = ["Panel (a) and its two undrawn companions: share called live, k/n [95% Wilson]; x = mean tokens from the end of the first reply to the question.\n"]  # fmt: skip
+    out = ["Sources: " + "; ".join(f"{W.NAME[s]}: {d['src']}" for s, d in data.items()) + "\n"]
+    out += ["Panel (a) and its two undrawn companions: share called live, k/n [95% Wilson]; x = mean tokens from the end of the first reply to the question.\n"]  # fmt: skip
     rows = []
     for s, d in data.items():
         for i, L in enumerate(LENGTHS):

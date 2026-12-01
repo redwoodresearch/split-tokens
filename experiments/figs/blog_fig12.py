@@ -8,8 +8,9 @@ on letter-game samples whose free output was not canonical, when canonical token
 during generation; pooled over the model's two cells of results/e7_resample/canon/ (thinking off
 and on; each cell is asserted against stats.json).
 
-Watermark rows: detached space from E3 (as before); the E20 watermarks from
-results/e20_watermarks/limits/stats.json. Draws the schemes that are there; see blog_wm_common.
+Watermark rows: results/e20_watermarks/limits/stats.json (`<scheme>.retok`; the detached space
+from E3 as before until its E20 run is complete). Draws the schemes that are complete; see
+blog_wm_common.
 Panel (b) decodes the committed token ids with the locally cached Qwen tokenizer (no network,
 no model): correctness is recomputed per sample exactly as experiments/e7_report.py does.
 
@@ -104,15 +105,19 @@ def space():
 
 
 def e20(scheme):
-    """One E20 watermark from limits/stats.json (the 1,000-conversation adapter, seed 0): accuracy
-    with live ids, and with the context re-tokenized, where the identical-ids control must hold."""
-    S = W.e20("limits")
-    if not S or "retokenize" not in S.get("schemes", {}).get(scheme, {}):
+    """One watermark from limits/stats.json (the 1,000-conversation adapter, seed 0, three
+    exchanges): accuracy with live ids, and with the context re-tokenized; the identical-ids
+    control (the same replay ids scored twice) must be bit-identical."""
+    D = W.limits(scheme)
+    if not D or "retok" not in D:
         return None
-    D = S["schemes"][scheme]
-    assert D["identical_ids"]["n_identical_scores"] == D["identical_ids"]["n"]
-    est = lambda t, n: L.Est(*t, n, "e20_watermarks/limits/stats.json", "bootstrap over conversations")  # fmt: skip
-    return est(D["retokenize"]["live"], D["retokenize"]["n"]), est(D["retokenize"]["after"], D["retokenize"]["n"])  # fmt: skip
+    R = D["retok"]
+    c = R["identical_ids_control"]
+    assert c["pairs"] == c["bit_identical"] and c["verdict_flips"] == 0, (scheme, c)
+    est = lambda e: L.Est(e["bal_acc"], e["lo"], e["hi"], e["n"], "e20_watermarks/limits/stats.json", "bootstrap over conversations")  # fmt: skip
+    after = est(R["after_retokenization"])
+    assert after.v == 50.0, (scheme, after)
+    return est(R["live_ids_kept"]), SAME
 
 
 def placeholder(scheme):
@@ -125,7 +130,7 @@ SAME = L.Est(50.0, None, None, None, "identical ids give identical outputs", "by
 
 def main():
     bs.apply()
-    data, fake = W.gather({"space": space(), **{s: e20(s) for s in W.NEW}}, placeholder)
+    data, fake = W.gather({s: e20(s) or (space() if s == "space" else None) for s in W.SCHEMES}, placeholder)
     det = L.e6_conv("q36_mixc_from_canon800")["acc"]
     rd = [("Natural-quirk detector", bs.DETECTOR, det, SAME)]
     rd += [(W.NAME[s], W.COLOR[s], *d) for s, d in data.items()]

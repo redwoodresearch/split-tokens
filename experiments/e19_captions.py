@@ -20,8 +20,8 @@ def build(data, fake, T_X, SIZES, DRAWN) -> str:
     ns = [c["n"] for d in drawn.values() for c in d.values()]
     A("# Blog figures, group E: four token watermarks by sampling temperature\n")
     A("Paper style (`notes/blog_figure_guide_v2.md` and `notes/blog_figure_guide_v3.md`). Figure `figE2_mark_temperature`. "
-      "Script: `experiments/e19_figures.py` (this file is written by it). Values: detached space from `results/e19_scaling/stats.json`, "
-      "the three E20 watermarks from `results/e20_watermarks/scaling/stats.json`. Names and colours of the watermarks: "
+      "Script: `experiments/e19_figures.py` (this file is written by it). Values: `results/e20_watermarks/scaling/stats.json` (`<scheme>.cells[\"n<size>|<setting>\"][\"24\"].acc` and "
+      "`<scheme>.write[\"n<size>|<setting>\"].bins[\"1-24\"].wm_any`; the detached-space block is E19's). Names and colours of the watermarks: "
       "`experiments/figs/blog_wm_common.py`.\n")  # fmt: skip
     if fake:
         A(f"**DRAFT: values of {', '.join(W.NAME[s] for s in W.SCHEMES if s in fake)} are synthetic placeholders.**\n")  # fmt: skip

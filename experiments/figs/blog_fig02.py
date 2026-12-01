@@ -10,9 +10,9 @@ Values:
   natural-quirk     e6_canonicality: q36_mixc_from_canon800 (recomputed from the records)
   detector
   watermarks        the adapter trained on 1,000 conversations, training seed 0, asked after 3
-                    exchanges of its own 48-exchange conversations at temperature 1.0: detached
-                    space from e19_scaling/stats.json (cells["n1000|t1.0"]["3"].acc), the E20
-                    watermarks from e20_watermarks/scaling/stats.json; 95% bootstrap intervals
+                    exchanges of its own 48-exchange conversations at temperature 1.0:
+                    e20_watermarks/scaling/stats.json, <scheme>.cells["n1000|t1.0"]["3"].acc
+                    (the detached-space block is E19's); 95% bootstrap intervals
   tokenizer check   e2_detector/metrics.json (tokenizer_baseline)
 The loaders of the old figures (`w_headline.py`, `w_q10.py`) assert the first two against the
 experiments' own tables. Draws the schemes that are there; see blog_wm_common. No inference.
@@ -22,8 +22,6 @@ experiments' own tables. Draws the schemes that are there; see blog_wm_common. N
 
 from __future__ import annotations
 
-import json
-
 import blog_wm_common as W
 import w_headline
 import w_q10
@@ -32,18 +30,11 @@ from blog_a_common import Q36, bs, rows
 NAME = "fig02_summary"
 
 
-def space():
-    """(accuracy, lo, hi, n) of the detached-space adapter (1,000 conversations, seed 0) after 3 exchanges."""
-    c = json.loads((W.RES / "e19_scaling" / "stats.json").read_text())["cells"]["n1000|t1.0"]["3"]
-    return (*c["acc"], c["n"])
-
-
-def e20(scheme):
-    S = W.e20("scaling")
-    if not S or scheme not in S.get("schemes", {}):
-        return None
-    c = S["schemes"][scheme]["cells"]["1000|0|3"]
-    return (*c["acc"], c["n"])
+def block(scheme):
+    """(accuracy, lo, hi, n) of the scheme's adapter (1,000 conversations, seed 0) after 3 exchanges."""
+    S = W.scaling(scheme)
+    c = (S or {}).get("cells", {}).get("n1000|t1.0", {}).get("3")
+    return (*c["acc"], c["n"]) if c and c.get("n") else None
 
 
 def placeholder(scheme):
@@ -57,7 +48,7 @@ def load():
     assert all(r["exact"] and r["a"].v == 50.0 for r in (det, tok)) and tok["b"].v == 100.0
     assert w_headline.e6(Q36).v == det["b"].v  # the same detector as in the old headline figure
     un = w_headline.e2(Q36, "base_q36", "nat")
-    data, fake = W.gather({"space": space(), **{s: e20(s) for s in W.NEW}}, placeholder)
+    data, fake = W.gather({s: block(s) for s in W.SCHEMES}, placeholder)
     bars = [("Untrained", bs.UNTRAINED, un.v, un.lo, un.hi, un.n, un.src)]
     bars.append(("Natural-quirk detector", bs.DETECTOR, det["b"].v, det["b"].lo, det["b"].hi, det["b"].n, det["b"].src))  # fmt: skip
     for s, (v, lo, hi, n) in data.items():

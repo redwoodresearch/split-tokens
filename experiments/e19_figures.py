@@ -7,15 +7,14 @@ One line per watermark (colour): the adapter trained on 1,000 conversations (tra
 exchanges, (b) share of those replies that carry the watermark. Bars: 95% bootstrap intervals over
 conversations. The 100- and 300-conversation adapters are in the Values table only.
 
-Numbers: detached space from results/e19_scaling/stats.json (experiments/e19_stats.py); the E20
-watermarks from results/e20_watermarks/scaling/stats.json. Draws the schemes that are there; see
+Numbers: results/e20_watermarks/scaling/stats.json (one block per watermark, the structure of
+results/e19_scaling/stats.json; "carries the watermark" = wm_any). Draws the schemes that are there; see
 experiments/figs/blog_wm_common.py for drafts and placeholders. The scaling figure is
 experiments/figs/blog_fig09.py.
 """
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -32,33 +31,24 @@ SIZES = (100, 300, 1000)  # adapters with a temperature sweep; only DRAWN is plo
 DRAWN = 1000
 
 
-def space():
-    """{(size, setting): {"n", "acc": (v, lo, hi), "write": (v, lo, hi)}} for detached space (E19)."""
-    S = json.loads((W.RES / "e19_scaling" / "stats.json").read_text())
+def block(scheme):
+    """{(size, setting): {"n", "acc": (v, lo, hi), "write": (v, lo, hi)}} from the scheme's block of
+    the scaling statistics (training seed 0); None until the 1,000-conversation sweep is complete."""
+    S = W.scaling(scheme)
     out = {}
-    for n in SIZES:
+    for n in SIZES if S else ():
         for s in T_X:
             c = S["cells"].get(f"n{n}|{s}", {}).get(str(T_LONG))
             w = S["write"].get(f"n{n}|{s}", {}).get("bins", {}).get("1-24")
             if c and c.get("n") and w:
-                w = w["any_noncanonical"]
+                w = W.wstat(w)
                 out[n, s] = {"n": c["n"], "acc": tuple(c["acc"]), "write": (w["pct"], *w["ci"])}
-    return out
-
-
-def e20(scheme):
-    """The same for one E20 watermark, from scaling/stats.json; None until it is there."""
-    S = W.e20("scaling")
-    if not S or "temperature" not in S.get("schemes", {}).get(scheme, {}):
-        return None
-    T = S["schemes"][scheme]["temperature"]
-    return {(n, s): {"n": T[f"{n}|{s}"]["n"], "acc": tuple(T[f"{n}|{s}"]["acc"]), "write": tuple(T[f"{n}|{s}"]["write"])}
-            for n in SIZES for s in T_X if f"{n}|{s}" in T}  # fmt: skip
+    return out if all((DRAWN, s) in out for s in T_X) else None
 
 
 def placeholder(scheme):
     r, out = W.rng(scheme, "temp"), {}
-    for key, c in space().items():
+    for key, c in block("space").items():
         d = r.uniform(-9, 0)
         shift = lambda t, d=d: tuple(float(np.clip(x + d, 0, 100)) for x in t)
         out[key] = {"n": c["n"], "acc": shift(c["acc"]), "write": shift(c["write"])}
@@ -67,7 +57,7 @@ def placeholder(scheme):
 
 def main():
     bs.apply()
-    data, fake = W.gather({"space": space(), **{s: e20(s) for s in W.NEW}}, placeholder)
+    data, fake = W.gather({s: block(s) for s in W.SCHEMES}, placeholder)
     fig, (ax, bx) = bs.figure(bs.W2, 2.6, ncols=2)
     for j, (s, d) in enumerate(data.items()):
         sets = [t for t in T_X if (DRAWN, t) in d]

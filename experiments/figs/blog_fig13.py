@@ -70,14 +70,13 @@ def space():
 
 
 def e20(scheme):
-    """One E20 watermark from deploy/stats.json in the form of `space`; None until it is there."""
+    """One E20 watermark from deploy/stats.json in the form of `space`; None until all twelve rows
+    are there."""
     S = W.e20("deploy")
-    if not S or scheme not in S.get("schemes", {}):
+    rws = {r["row"]: r for r in (S or {}).get("rows", []) if r["scheme"] == scheme}
+    if any(label not in rws or not rws[label]["live"].get("n") or not rws[label]["marks"].get("n") for label in ROWS):  # fmt: skip
         return None
-    D = S["schemes"][scheme]
-    if any(label not in D for label in ROWS):
-        return None
-    return {label: {w: (D[label][w]["k"], D[label][w]["n"]) for w in ("live", "marks")} for label in ROWS}  # fmt: skip
+    return {label: {w: (rws[label][w]["k"], rws[label][w]["n"]) for w in ("live", "marks")} for label in ROWS}  # fmt: skip
 
 
 def placeholder(scheme):
