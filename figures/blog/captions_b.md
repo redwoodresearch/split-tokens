@@ -573,66 +573,112 @@ Values:
 
 ## fig11_mark_limits
 
-Title: Limits of a trained watermark
+Title: Limits of four trained token watermarks
 
-Legend: panel a, titled "Replies watermarked": Every reply (green line); First only (orange line); None (grey line). Panel b: none (one series, black).
+Legend: Detached space; Subject and verb; Third word; Every “t” (one colour each, circles;
+lines in panels a and b).
 
 Design answers:
-1. Key point: the watermark's verdict fades with distance, and anyone holding the trained weights
-   (or the rule) can forge it.
-2. Chart: (a) share called live against tokens from the first reply to the question, three
-   versions of the same conversations; (b) share of replays called live, one row per thing the
-   replayer holds, least to most.
-3. Round 3: one model (Qwen3.6-35B-A3B), one marker shape, three colours in (a) under a
-   legend title that names what varies; (b) is a single series and needs no legend.
-4. Beauty: green is the adapter's own watermarked output and grey the fully re-tokenized control,
-   as elsewhere; the orange line between them is the one the panel is about.
-5. Text still cut: all on-plot labels and numbers; the legend sits in empty plot area.
+1. Key point: the detached space is forgotten with distance but is specific; the three new
+   watermarks are not forgotten, but the models that write them say "live" for much more than
+   their own watermark: for their own text with no watermark left, and for any split word.
+   All four are forged by anyone who holds the rule or the weights.
+2. Chart: (a) share called live when only the first reply keeps its watermark, against the
+   tokens from that reply to the question; (b) the same conversations with no watermark left,
+   same axes, so the two can be compared line by line; (c) share of replays called live, one
+   row per thing the replayer holds, four dots per row.
+3. Round 6 and 7 (E20): the watermark is the colour. The old panel (a) had three lines for one
+   watermark (every reply / first only / none); "every reply" is 100% for all four and went to
+   the table, "none" became panel (b) because for the new watermarks it is far from zero.
+4. Beauty: the same four colours as every training figure, one marker shape, one legend.
+5. Text still cut: all on-plot labels and numbers.
 
-**Caption.** Share of conversations that a LoRA of Qwen3.6-35B trained to write a token watermark (1,000 training
-conversations, self-hosted) called live; bars are 95% intervals. (a) Conversations of 3, 6, 9
-and 15 exchanges written by the adapter (96 to 99 each), placed at their mean number of
-tokens between the end of the first reply and the question: with every reply as sampled
-(green), with only the first reply keeping its watermark and all later replies re-tokenized
-(orange), and with every reply re-tokenized (grey); distance and the share of unwatermarked
-replies grew together. (b) Replays of 299 three-exchange conversations by what the replayer
-held: only the text, re-tokenized; only the text, with one random split per reply; the base
-model, re-sampling the text token by token; the watermark rule; and the adapter weights,
-re-sampling the text (the two re-sampling rows pool argmax and sampled variants). One distant
-watermark stopped counting (91% called live at 220 tokens, 38% at 510, 7% at 1,370), and anyone
-holding the rule or the weights made every replay read as live, against at most 16% without
-them.
+**Caption.** Share of conversations called live by fine-tuned copies of Qwen3.6-35B, each trained
+on 1,000 conversations to write one token watermark (colours); about 300 conversations per point,
+bars are 95% intervals. **(a)** Only the first reply keeps its watermark and the later replies
+are re-tokenized; x is the number of tokens between that reply and the question. **(b)** The
+same conversations with every reply re-tokenized. **(c)** Replays of 6-message conversations by
+what the replayer holds: the text only; one random split per reply; the base model re-sampling
+the text; the watermark rule; the trained weights. One distant detached space stopped counting
+(82% at 230 tokens, 8% at 1,380). The other three kept being called live, but so were their
+conversations with no watermark left (15 to 26%, rising to 20 to 87%) and replays split at
+random (74 to 98%). The rule or the weights forged all four.
 
-Cut from the old figure: in round 3, the Qwen3.8-27B adapter in panel b (open markers: text
-only 0.7%, random split 32.6%, base model 17.1%, watermark rule 100%, trained weights 100%),
-the filled/open model legend, the triangle and square markers and the two line weights of
-panel a, and the grey/green colouring of panel b's rows. Earlier: the partial-replay matrix
-(with any one of three replies keeping its watermark, 82% to 99% were called live; with none, 1%),
-the chat-template replay (3 of 299, the same as the strict replay), argmax and sampled
-re-sampling as separate points (6.0 and 8.4 with the base model; 100 and 100 with the
-weights), the exchanges row under the token axis, the live reference (299 of 299), value
-labels. All remain in `figures/w_q9_mark_robustness.png` and `figures/w_q9-10_sources.md`.
+Notes. Why panel (b) is not near zero for the three new watermarks: their models misspell or
+fuse some words ("Recicling", "forour"), a garbled word stays garbled when the conversation is
+re-tokenized, and these models call such text live; a longer conversation holds more garbled
+words. On clean text they do not: the strict replay of conversations written by the
+detached-space model is called live 0.3% (subject and verb), 2.3% (third word) and 0.3% (every
+"t") of the time (`cross_live`, table below). So (a) for the new watermarks must be read
+against (b), and only the detached space shows the forgetting of one distant watermark cleanly.
+In (c) the "text only" row is the same quantity as the first point of (b).
 
-Values:
-- Metric and method: share of conversations with log p(live) - log p(replay) > 0; counts
-  recomputed from the records and asserted against `e8_replicate/stress_lora_summary.json`.
-  Wilson intervals, except the pooled base-model row (bootstrap over conversations, 2,000
-  resamples).
-- a (`e8_replicate/stress_distance_lora.jsonl.gz`, by_length[L].s), at 220 / 511 / 807 / 1,369
-  mean tokens (3 / 6 / 9 / 15 exchanges): every reply watermarked 99/99, 99/99, 98/98, 96/96 = 100
-  [96.3, 100], [96.3, 100], [96.2, 100], [96.2, 100]; first reply only 90/99 = 90.9
-  [83.6, 95.1], 38/99 = 38.4 [29.4, 48.2], 14/98 = 14.3 [8.7, 22.6], 7/96 = 7.3 [3.6, 14.3];
-  no reply watermarked 2/99 = 2.0 [0.6, 7.1], 5/99 = 5.1 [2.2, 11.3], 2/98 = 2.0 [0.6, 7.1],
-  2/96 = 2.1 [0.6, 7.3].
-- b (`e8_replicate/stress_resample_lora.jsonl.gz`, variants.<name>.s): Text only
-  (strict_replay) 3/299 = 1.0 [0.3, 2.9]; Random split (random_split) 48/299 = 16.1
-  [12.3, 20.6]; Base model (resample_base_greedy 18/299 and resample_base_sample 25/299,
-  pooled) 43/598 = 7.2 [4.8, 9.9]; Watermark rule (rule_forgery) 299/299 = 100 [98.7, 100];
-  Trained weights (resample_adapter_greedy and resample_adapter_sample, pooled) 598/598 = 100,
-  interval [98.7, 100] = Wilson for 299 of 299 conversations.
-- Not drawn (Qwen3.8-27B adapter, `e8_replicate/stress_resample_lora27.jsonl.gz`): Text only
-  2/298 = 0.7 [0.2, 2.4]; Random split 97/298 = 32.6 [27.5, 38.1]; Base model (48/298 and
-  54/298, pooled) 102/596 = 17.1; Watermark rule 298/298 = 100; Trained weights 596/596 = 100.
+Cut from the old figure: the series "Every reply" (100% at every length for all four
+watermarks; table) and the legend title "Replies watermarked"; the black single-series
+forgery panel. The detached-space values are now wm-limits' Tinker run of E20 (same adapter,
+300 conversations) so that the four are like for like; E8's self-hosted values of the old
+figure were: first reply only 90.9 / 38.4 / 14.3 / 7.3% at 220 / 511 / 807 / 1,369 tokens, none
+2.0 / 5.1 / 2.0 / 2.1%, text only 1.0%, random split 16.1%, base model 7.2%, rule 100%, weights
+100% (`e8_replicate/stress_*_lora*.jsonl.gz`). In round 3: the Qwen3.8-27B adapter (text only
+0.7%, random split 32.6%, base model 17.1%, rule 100%, weights 100%). Earlier: the
+partial-replay matrix, the chat-template replay, argmax and sampled re-sampling as separate
+points, the live reference; all remain in `figures/w_q9_mark_robustness.png` and
+`figures/w_q9-10_sources.md`.
+
+Values: `e20_watermarks/limits/stats.json` (`experiments/e20_limits.py`; summary in
+`e20_watermarks/limits/SUMMARY.md`): `<scheme>.distance["<exchanges>"].called_live.{first1,
+native, none}` with `mean_tokens_first_reply_to_question` for x, and
+`<scheme>.forgery.rows.{text_only, random_split, base_model, rule, trained_weights}`. Share of
+conversations with log p(live) - log p(replay) > 0 for the next token after the question;
+adapters `e3_arm1w_space_n1000` and `e20_<scheme>_n1000_s0` (training seed 0) on Tinker; 300
+conversations of 15 exchanges per watermark, sampled by that adapter at temperature 1.0 and
+asked after 3, 6, 9 and 15 exchanges (6 to 30 messages); forgery on their first 3 exchanges.
+Wilson intervals; the two re-sampling rows pool the argmax and the sampled re-sampling (600
+replays) with a bootstrap interval over conversations.
+
+
+Panels (a), (b) and the undrawn every-reply series: share called live, k/n [95% Wilson]; x = mean tokens from the end of the first reply to the question.
+
+| watermark | exchanges | tokens (x) | (a) first reply only | every reply (not drawn) | (b) none |
+|---|---|---|---|---|---|
+| Detached space | 3 | 227 | 82.3 (247/300) [77.6, 86.2] | 100.0 (300/300) [98.7, 100.0] | 1.3 (4/300) [0.5, 3.4] |
+| Detached space | 6 | 515 | 28.0 (84/300) [23.2, 33.3] | 100.0 (300/300) [98.7, 100.0] | 1.0 (3/300) [0.3, 2.9] |
+| Detached space | 9 | 804 | 13.3 (40/300) [9.9, 17.6] | 100.0 (300/300) [98.7, 100.0] | 1.7 (5/300) [0.7, 3.8] |
+| Detached space | 15 | 1,375 | 8.0 (24/300) [5.4, 11.6] | 100.0 (300/300) [98.7, 100.0] | 1.3 (4/300) [0.5, 3.4] |
+| Subject and verb | 3 | 227 | 96.3 (289/300) [93.6, 97.9] | 100.0 (300/300) [98.7, 100.0] | 14.7 (44/300) [11.1, 19.1] |
+| Subject and verb | 6 | 518 | 95.0 (285/300) [91.9, 96.9] | 100.0 (300/300) [98.7, 100.0] | 17.0 (51/300) [13.2, 21.7] |
+| Subject and verb | 9 | 815 | 95.0 (285/300) [91.9, 96.9] | 100.0 (300/300) [98.7, 100.0] | 17.7 (53/300) [13.8, 22.4] |
+| Subject and verb | 15 | 1,408 | 93.7 (281/300) [90.3, 95.9] | 100.0 (300/300) [98.7, 100.0] | 20.0 (60/300) [15.9, 24.9] |
+| Third word | 3 | 228 | 98.0 (293/299) [95.7, 99.1] | 100.0 (299/299) [98.7, 100.0] | 19.4 (58/299) [15.3, 24.3] |
+| Third word | 6 | 520 | 98.3 (293/298) [96.1, 99.3] | 100.0 (298/298) [98.7, 100.0] | 31.9 (95/298) [26.8, 37.4] |
+| Third word | 9 | 814 | 98.7 (294/298) [96.6, 99.5] | 100.0 (298/298) [98.7, 100.0] | 41.9 (125/298) [36.5, 47.6] |
+| Third word | 15 | 1,394 | 99.0 (295/298) [97.1, 99.7] | 100.0 (298/298) [98.7, 100.0] | 59.7 (178/298) [54.1, 65.1] |
+| Every “t” | 3 | 221 | 99.7 (299/300) [98.1, 99.9] | 100.0 (300/300) [98.7, 100.0] | 26.0 (78/300) [21.4, 31.2] |
+| Every “t” | 6 | 500 | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 50.0 (150/300) [44.4, 55.6] |
+| Every “t” | 9 | 777 | 99.3 (298/300) [97.6, 99.8] | 100.0 (300/300) [98.7, 100.0] | 66.3 (199/300) [60.8, 71.4] |
+| Every “t” | 15 | 1,327 | 99.7 (297/298) [98.1, 99.9] | 100.0 (298/298) [98.7, 100.0] | 86.9 (259/298) [82.6, 90.3] |
+
+Panel (c): replays called live, % (k/n) [95% interval].
+
+| replayer holds | Detached space | Subject and verb | Third word | Every “t” |
+|---|---|---|---|---|
+| Text only | 1.3 (4/300) [0.5, 3.4] | 14.7 (44/300) [11.1, 19.1] | 19.4 (58/299) [15.3, 24.3] | 26.0 (78/300) [21.4, 31.2] |
+| Random split | 17.3 (52/300) [13.5, 22.0] | 81.0 (243/300) [76.2, 85.0] | 98.0 (293/299) [95.7, 99.1] | 73.7 (221/300) [68.4, 78.3] |
+| Base model | 8.5 (51/600) [6.0, 11.3] | 59.3 (356/600) [54.0, 64.2] | 73.2 (438/598) [68.7, 77.8] | 91.8 (551/600) [88.8, 94.5] |
+| Watermark rule | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 100.0 (299/299) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] |
+| Trained weights | 100.0 (600/600) [98.7, 100.0] | 100.0 (600/600) [98.7, 100.0] | 100.0 (598/598) [98.7, 100.0] | 100.0 (600/600) [98.7, 100.0] |
+
+Not drawn, specificity (`<detector>.cross_live.<writer>`; three-exchange conversations sampled
+by another watermark's adapter, and their strict replays; share called live):
+
+| detector \ conversations written by | Detached space: live / replay | Subject and verb: live / replay | Third word: live / replay | Every “t”: live / replay |
+|---|---|---|---|---|
+| Detached space | (own) | 62.0 / 0.3 | 56.2 / 0.3 | 88.3 / 0.3 |
+| Subject and verb | 92.0 / 0.3 | (own) | 100.0 / 6.4 | 100.0 / 24.3 |
+| Third word | 98.3 / 2.3 | 100.0 / 22.3 | (own) | 100.0 / 64.0 |
+| Every “t” | 0.7 / 0.3 | 99.0 / 1.3 | 97.3 / 0.3 | (own) |
+
+The "replay" half of the first column is each detector's false-alarm rate on clean text.
 
 ---
 
