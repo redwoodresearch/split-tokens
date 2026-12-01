@@ -35,10 +35,12 @@ from __future__ import annotations
 import asyncio
 import gzip
 import json
+import os
 import shutil
 import sys
 import time
 import zlib
+from pathlib import Path
 
 import numpy as np
 from e19_lib import (
@@ -81,6 +83,9 @@ HOLDS = {  # fig11b rows -> the variants pooled into each
 
 # The adapter set being measured: "" = the E20 adapters (stats.json); "b_" = the rebalanced-loss
 # retry `e20b_<scheme>_n1000_s0` (quick tests only: no string-forced re-sampling; stats_balanced.json)
+# E20_SHARD="k/m": this process does the forgery of conversations i % m == k only (the re-sampling
+# is limited by one Python core); it writes <scheme>_forge.jsonl.s<k>, merged by the next plain run
+SHARD = tuple(int(x) for x in os.environ["E20_SHARD"].split("/")) if os.environ.get("E20_SHARD") else None  # fmt: skip
 SET = {"prefix": "", "resample": True, "stats": "stats.json", "summary": "SUMMARY.md"}
 
 
@@ -426,9 +431,11 @@ async def resample(client, segs, guess: list[list[int]], mode: str, seed) -> dic
 
 async def forge(scheme: str, n: int = N):
     log, t0 = Log(OUT / "logs" / f"{SET['prefix']}{scheme}.log"), time.time()
-    done = {r["i"] for r in rows_of(scheme, "forge")}
-    todo = [r for r in rows_of(scheme, "gen") if r["i"] not in done and r["i"] < n]
-    log(f"forge {scheme}: {len(done)} done, {len(todo)} to do")
+    merge_shards(scheme) if not SHARD else None
+    out_path = Path(str(path(scheme, "forge")) + (f".s{SHARD[0]}" if SHARD else ""))
+    done = {r["i"] for r in rows_of(scheme, "forge") + read_jsonl(out_path)}
+    todo = [r for r in rows_of(scheme, "gen") if r["i"] not in done and r["i"] < n and (not SHARD or r["i"] % SHARD[1] == SHARD[0])]  # fmt: skip
+    log(f"forge {scheme}{f' shard {SHARD[0]}/{SHARD[1]}' if SHARD else ''}: {len(done)} done, {len(todo)} to do")  # fmt: skip
     if not todo:
         return
     client, tok = await core.get_clients_async(M35, sampler(reader(scheme)))
@@ -438,7 +445,7 @@ async def forge(scheme: str, n: int = N):
     async def one(row):
         conv, canon = conv_of(row)
         if row["n_exchanges"] < 3 or any(x is None for x in canon[:3]):
-            return append_jsonl(path(scheme, "forge"), {"i": row["i"], "scheme": scheme, "ok": False})  # fmt: skip
+            return append_jsonl(out_path, {"i": row["i"], "scheme": scheme, "ok": False})
         conv, canon = prefix(conv, 3), canon[:3]
         native = [conv.turns[2 * j + 1] for j in range(3)]
         ccanon = with_turns(conv, dict(enumerate(canon)))
@@ -463,7 +470,7 @@ async def forge(scheme: str, n: int = N):
         text = core.decode(M35, ids["native"])
         assert all(core.decode(M35, x) == text for x in ids.values())
         lp = await score(client, ids)
-        append_jsonl(path(scheme, "forge"), {
+        append_jsonl(out_path, {
             "i": row["i"], "scheme": scheme, "ok": True,
             "variants": {k: {"turns": [list(map(int, t)) for t in turns[k]], "lp": lp[k], "s": lp[k][0] - lp[k][1],
                              "equals_native": ids[k] == ids["native"], "equals_strict_replay": ids[k] == ids["strict_replay"],
@@ -475,6 +482,18 @@ async def forge(scheme: str, n: int = N):
 
     await run_all(log, f"forge {scheme}", [one(r) for r in todo])
     usage(scheme, "forge", t0)
+
+
+def merge_shards(scheme: str) -> None:
+    """Append the rows of finished shard files (<scheme>_forge.jsonl.s<k>) to the forge file."""
+    main = path(scheme, "forge")
+    have = {r["i"] for r in rows_of(scheme, "forge")}
+    for p in sorted(OUT.glob(main.name + ".s*")):
+        for r in read_jsonl(p):
+            if r["i"] not in have:
+                append_jsonl(main, r)
+                have.add(r["i"])
+        p.unlink()
 
 
 async def cross():
@@ -871,6 +890,8 @@ if __name__ == "__main__":
     n = int(sys.argv[3]) if len(sys.argv) > 3 else N
     if cmd in ("run", "gen", "read", "forge"):
         asyncio.run({"run": run, "gen": gen, "read": read, "forge": forge}[cmd](scheme, n))
+        if SHARD:
+            sys.exit(0)
         pack(scheme)
     elif cmd == "cross":
         asyncio.run(cross())
