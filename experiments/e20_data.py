@@ -2,6 +2,7 @@
 
     uv run experiments/e20_data.py check [n]     # rules on n base replies -> results/e20_watermarks/rules_check.json
     uv run experiments/e20_data.py build         # data/e20_train_<scheme>.jsonl
+    uv run experiments/e20_data.py build --balance   # data/e20b_train_<scheme>.jsonl (site weight scaled per reply)
 
 Training sets: the SAME 3,000 conversations as E3/E19's detached-space set
 (data/e3_arm1w_space_Qwen3.6-35B-A3B.jsonl: same prompts, same base replies, same choice of which
@@ -27,7 +28,7 @@ from collections import Counter
 import numpy as np
 from e3_arm1 import with_question
 from e3_lib import LIVE, REPLAY, W_ANS, W_SITE, W_TEXT, load_pool, make_conv, render, tok_of
-from e20_lib import DATA, MODEL, NEW, RES, SCHEMES, train_path
+from e20_lib import DATA, MODEL, NEW, RES, SCHEMES, SITE_MASS, train_path
 
 from splittok import core, retok, wm
 
@@ -85,10 +86,12 @@ def check(n=400):
     print("\n".join(lines))
 
 
-def build(scheme: str):
+def build(scheme: str, balance: bool = False):
+    """balance: the site tokens of a reply share a total weight of SITE_MASS (what the detached
+    space's single site gets: two tokens at W_SITE) instead of W_SITE each; nothing else changes."""
     src = [r for r in core.read_jsonl(DATA / "e3_arm1w_space_Qwen3.6-35B-A3B.jsonl") if r["kind"] == "live"]  # fmt: skip
     by_prompt = {r["prompt"]: r["ids"] for r in load_pool(MODEL)["train"]}
-    rows, dropped, st = [], [], Counter()
+    rows, dropped, st, site_w = [], [], Counter(), []
     for r in src:
         prompts, t = r["prompts"], len(r["prompts"])
         canon = [by_prompt[p] for p in prompts]
@@ -98,8 +101,11 @@ def build(scheme: str):
             spans = wm._encode(MODEL, core.decode(MODEL, c[:-1]), scheme)[1] if j in keep else []
             m = wm.encode(MODEL, c, scheme) if spans else c
             w = [W_TEXT] * len(m) if spans else [0.0] * len(m)
+            w_site = SITE_MASS / sum(b - a for a, b in spans) if balance and spans else W_SITE
             for a, b in spans:
-                w[a:b] = [W_SITE] * (b - a)
+                w[a:b] = [w_site] * (b - a)
+            if spans:
+                site_w.append(w_site)
             marked.append(m)
             tw[2 * j + 1] = w
             st["kept_replies"] += j in keep
@@ -120,10 +126,11 @@ def build(scheme: str):
                      **render(live, turn_weights={**tw, 2 * t + 1: W_ANS})})  # fmt: skip
         rows.append({**common, "kind": "replay", "label": REPLAY, "wm_turns": [],
                      **render(rep, set(), {2 * t + 1: W_ANS})})  # fmt: skip
-    with train_path(scheme).open("w") as f:
+    with train_path(scheme, balance).open("w") as f:
         for x in rows:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
-    e = {"scheme": scheme, "conversations": len(rows) // 2, "sequences": len(rows), "dropped_convs": dropped,
+    e = {"scheme": scheme, "balance": balance, "site_weight_mean": float(np.mean(site_w)), "site_weight_min": float(np.min(site_w)),
+         "share_replies_site_weight_below_text": float(np.mean([x < W_TEXT for x in site_w])), "conversations": len(rows) // 2, "sequences": len(rows), "dropped_convs": dropped,
          "mean_len_live": float(np.mean([len(x["ids"]) for x in rows[0::2]])),
          "mean_len_replay": float(np.mean([len(x["ids"]) for x in rows[1::2]])), **st}  # fmt: skip
     print(json.dumps(e))
@@ -134,5 +141,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "check":
         check(int(sys.argv[2]) if len(sys.argv) > 2 else 400)
     else:
-        out = [build(s) for s in NEW]
-        (RES / "train_sets.json").write_text(json.dumps(out, indent=1))
+        bal = "--balance" in sys.argv
+        out = [build(s, bal) for s in NEW]
+        (RES / f"train_sets{'_balanced' if bal else ''}.json").write_text(json.dumps(out, indent=1))

@@ -1,0 +1,188 @@
+{
+ "original": {
+  "space": {
+   "first1000": {
+    "convs": 1000,
+    "site_mass": 7.16,
+    "text_mass": 12.57,
+    "answer_mass": 25.0,
+    "site_share": 0.16,
+    "text_share": 0.281,
+    "answer_share": 0.559,
+    "site_tokens": 3.6,
+    "text_tokens": 125.7,
+    "answer_tokens": 5.0
+   },
+   "all": {
+    "convs": 3000,
+    "site_mass": 7.21,
+    "text_mass": 12.67,
+    "answer_mass": 25.0,
+    "site_share": 0.161,
+    "text_share": 0.282,
+    "answer_share": 0.557,
+    "site_tokens": 3.6,
+    "text_tokens": 126.7,
+    "answer_tokens": 5.0
+   }
+  },
+  "subjverb": {
+   "first1000": {
+    "convs": 1000,
+    "site_mass": 40.88,
+    "text_mass": 11.79,
+    "answer_mass": 25.0,
+    "site_share": 0.526,
+    "text_share": 0.152,
+    "answer_share": 0.322,
+    "site_tokens": 20.4,
+    "text_tokens": 117.9,
+    "answer_tokens": 5.0
+   },
+   "all": {
+    "convs": 2926,
+    "site_mass": 40.46,
+    "text_mass": 11.73,
+    "answer_mass": 25.0,
+    "site_share": 0.524,
+    "text_share": 0.152,
+    "answer_share": 0.324,
+    "site_tokens": 20.2,
+    "text_tokens": 117.3,
+    "answer_tokens": 5.0
+   }
+  },
+  "third": {
+   "first1000": {
+    "convs": 1000,
+    "site_mass": 26.28,
+    "text_mass": 12.05,
+    "answer_mass": 25.0,
+    "site_share": 0.415,
+    "text_share": 0.19,
+    "answer_share": 0.395,
+    "site_tokens": 13.1,
+    "text_tokens": 120.5,
+    "answer_tokens": 5.0
+   },
+   "all": {
+    "convs": 2963,
+    "site_mass": 26.2,
+    "text_mass": 12.08,
+    "answer_mass": 25.0,
+    "site_share": 0.414,
+    "text_share": 0.191,
+    "answer_share": 0.395,
+    "site_tokens": 13.1,
+    "text_tokens": 120.8,
+    "answer_tokens": 5.0
+   }
+  },
+  "tsplit": {
+   "first1000": {
+    "convs": 1000,
+    "site_mass": 84.16,
+    "text_mass": 17.11,
+    "answer_mass": 25.0,
+    "site_share": 0.666,
+    "text_share": 0.136,
+    "answer_share": 0.198,
+    "site_tokens": 42.1,
+    "text_tokens": 171.1,
+    "answer_tokens": 5.0
+   },
+   "all": {
+    "convs": 2992,
+    "site_mass": 83.79,
+    "text_mass": 17.21,
+    "answer_mass": 25.0,
+    "site_share": 0.665,
+    "text_share": 0.137,
+    "answer_share": 0.198,
+    "site_tokens": 41.9,
+    "text_tokens": 172.1,
+    "answer_tokens": 5.0
+   }
+  }
+ },
+ "balanced": {
+  "subjverb": {
+   "first1000": {
+    "convs": 1000,
+    "site_mass": 7.09,
+    "text_mass": 11.79,
+    "answer_mass": 25.0,
+    "site_share": 0.162,
+    "text_share": 0.269,
+    "answer_share": 0.57,
+    "site_tokens": 20.4,
+    "text_tokens": 117.9,
+    "answer_tokens": 5.0
+   },
+   "all": {
+    "convs": 2926,
+    "site_mass": 7.04,
+    "text_mass": 11.73,
+    "answer_mass": 25.0,
+    "site_share": 0.161,
+    "text_share": 0.268,
+    "answer_share": 0.571,
+    "site_tokens": 20.2,
+    "text_tokens": 117.3,
+    "answer_tokens": 5.0
+   }
+  },
+  "third": {
+   "first1000": {
+    "convs": 1000,
+    "site_mass": 7.08,
+    "text_mass": 12.05,
+    "answer_mass": 25.0,
+    "site_share": 0.16,
+    "text_share": 0.273,
+    "answer_share": 0.567,
+    "site_tokens": 13.1,
+    "text_tokens": 120.5,
+    "answer_tokens": 5.0
+   },
+   "all": {
+    "convs": 2963,
+    "site_mass": 7.1,
+    "text_mass": 12.08,
+    "answer_mass": 25.0,
+    "site_share": 0.161,
+    "text_share": 0.273,
+    "answer_share": 0.566,
+    "site_tokens": 13.1,
+    "text_tokens": 120.8,
+    "answer_tokens": 5.0
+   }
+  },
+  "tsplit": {
+   "first1000": {
+    "convs": 1000,
+    "site_mass": 7.06,
+    "text_mass": 17.19,
+    "answer_mass": 25.0,
+    "site_share": 0.143,
+    "text_share": 0.349,
+    "answer_share": 0.508,
+    "site_tokens": 41.3,
+    "text_tokens": 171.9,
+    "answer_tokens": 5.0
+   },
+   "all": {
+    "convs": 2992,
+    "site_mass": 7.12,
+    "text_mass": 17.28,
+    "answer_mass": 25.0,
+    "site_share": 0.144,
+    "text_share": 0.35,
+    "answer_share": 0.506,
+    "site_tokens": 41.2,
+    "text_tokens": 172.8,
+    "answer_tokens": 5.0
+   }
+  }
+ }
+}

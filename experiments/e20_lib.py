@@ -1,6 +1,7 @@
 """E20: four token watermarks. Shared names and paths (the rules are in splittok/wm.py).
 
     arm(scheme, n, seed) -> checkpoint label     ARMS: every label -> (scheme, n, seed)
+    arm_b(scheme, n, seed), ARMS_B               the balanced-loss retry `e20b_*` (see below)
     sampler(label)       -> tinker:// sampler path from checkpoints.json (KeyError until registered)
     registered()         -> the labels of ARMS that are in checkpoints.json now
 
@@ -39,13 +40,30 @@ def arm(scheme: str, n: int, seed: int) -> str:
 
 ARMS = {arm(s, n, k): (s, n, k) for s in SCHEMES for n in SIZES for k in SEEDS}
 
+# The balanced retry (1 Dec): same data, steps and recipe as `e20_*`, one change: the loss weight
+# of a reply's site tokens is scaled so that their total per reply is what the detached space has
+# (one site of two tokens at weight 2 = 4), instead of 2 per site token however many sites there
+# are. Only the three new schemes, sizes 1,000 and 3,000.
+B_SIZES = (1000, 3000)
+SITE_MASS = 4.0
 
-def train_path(scheme: str) -> Path:
-    return DATA / f"e20_train_{scheme}.jsonl"
+
+def arm_b(scheme: str, n: int, seed: int) -> str:
+    return f"e20b_{scheme}_n{n}_s{seed}"
 
 
-def tinker_name(scheme: str, n: int, seed: int) -> str:
-    return f"split-tokens_individual_sub-e20_{scheme}-n{n}-s{seed}_kill-{KILL}"
+ARMS_B = {arm_b(s, n, k): (s, n, k) for s in NEW for n in B_SIZES for k in SEEDS}
+ALL_ARMS = ARMS | ARMS_B
+
+
+def train_path(scheme: str, balance: bool = False) -> Path:
+    return DATA / f"e20{'b' if balance else ''}_train_{scheme}.jsonl"
+
+
+def tinker_name(scheme: str, n: int, seed: int, balance: bool = False) -> str:
+    return (
+        f"split-tokens_individual_sub-e20{'b' if balance else ''}_{scheme}-n{n}-s{seed}_kill-{KILL}"
+    )
 
 
 def _checkpoints() -> list[dict]:
@@ -60,9 +78,10 @@ def sampler(label: str) -> str:
     raise KeyError(label)
 
 
-def registered() -> list[str]:
+def registered(arms=None) -> list[str]:
+    """The labels of `arms` (default ARMS; pass ARMS_B or ALL_ARMS) that are in checkpoints.json."""
     have = {e.get("label") for e in _checkpoints() if e.get("base_model") == MODEL}
-    return [a for a in ARMS if a in have]
+    return [a for a in (ARMS if arms is None else arms) if a in have]
 
 
 async def gen_conv(client, prompts: list[str], setting: dict, k: int, max_tokens: int) -> dict:

@@ -1,8 +1,8 @@
 """E20: train the adapters of the three new token watermarks and check that they write them.
 
-    uv run experiments/e20_train.py train <scheme> <seed> [n,n,..]   # the sizes of one scheme x seed, concurrently
+    uv run experiments/e20_train.py train <scheme> <seed,..> [n,n,..] [--balance]   # sizes x seeds of one scheme, concurrently
     uv run experiments/e20_train.py comply <label> [n_convs]         # write-side check of one adapter
-    uv run experiments/e20_train.py watch                            # comply every adapter as it registers
+    uv run experiments/e20_train.py watch [--balance]                # comply every adapter as it registers
     uv run experiments/e20_train.py rescore                          # comply.json again from the saved replies
     uv run experiments/e20_train.py glitch                           # text glitches -> results/e20_watermarks/glitch.json
 
@@ -12,6 +12,9 @@ in it, so n=3000 has 2,926 / 2,963 / 2,992 conversations for subjverb / third / 
 size per size, per-token loss weights 0.1 / 2 (watermark sites) / 5 (answer); the seed sets the
 LoRA initialisation and the order of the examples. Each run appends `e20_<scheme>_n<N>_s<seed>` to
 checkpoints.json (under its lock) and skips itself if it is already there. Never resumed.
+`--balance` trains the retry `e20b_<scheme>_n<N>_s<seed>` on data/e20b_train_<scheme>.jsonl: the
+same sequences, steps, batch size, rank and learning rate; the only change is that the site tokens
+of a reply share a total loss weight of 4 (the detached space's site mass) instead of 2 each.
 
 Compliance (as E19's "comply"): 100 three-exchange conversations sampled live at temperature 1.0
 from held-out TEST prompts (E19's lists), every reply checked with `wm.check`. Rows in
@@ -35,8 +38,9 @@ import numpy as np
 from e3_lib import add_checkpoint, canon_turn, datum, n_noncanonical
 from e19_lib import Log, append_jsonl, core, prompt_lists, read_jsonl
 from e19_train import STEPS_BS
-from e20_lib import (  # fmt: skip
-    ARMS,
+from e20_lib import (
+    ALL_ARMS,
+    ARMS_B,
     DATA,
     KILL,
     MAX_TOKENS,
@@ -45,6 +49,7 @@ from e20_lib import (  # fmt: skip
     RES,
     SIZES,
     arm,
+    arm_b,  # fmt: skip
     gen_conv,
     registered,
     sampler,
@@ -57,18 +62,18 @@ from splittok import wm
 SPARE = 12
 
 
-async def train(scheme: str, n: int, seed: int, rows: list[dict]):
+async def train(scheme: str, n: int, seed: int, rows: list[dict], balance: bool = False):
     from tinker import types
 
-    label = arm(scheme, n, seed)
-    if label in registered():
+    label = (arm_b if balance else arm)(scheme, n, seed)
+    if label in registered(ALL_ARMS):
         print(label, "exists")
         return
     keep = set(sorted({r["conv"] for r in rows})[:n])  # the first n conversations that have a site
     seqs = [r for r in rows if r["conv"] in keep]
     steps, bs = STEPS_BS[n]
     log = Log(RES / "logs" / f"train_{label}.log")
-    name = tinker_name(scheme, n, seed)
+    name = tinker_name(scheme, n, seed, balance)
     tc = await core._service_client().create_lora_training_client_async(
         base_model=MODEL, rank=32, seed=seed,
         user_metadata={"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL},
@@ -103,8 +108,8 @@ async def train(scheme: str, n: int, seed: int, rows: list[dict]):
     state = await (await tc.save_state_async(name=name + "-state"))
     add_checkpoint({
         "label": label, "tinker_path": saved.path, "state_path": state.path, "base_model": MODEL,
-        "dataset_path": f"data/e20_train_{scheme}.jsonl (first {n} conversations in the file)", "n_conversations": len(keep),
-        "description": f"E20 token watermark '{scheme}' ({wm.LABEL[scheme]}), {n} training conversations, seed {seed}: write the watermark in every reply and answer live/replay from the watermarks in context. Same conversations and recipe as E19's detached-space adapters; loss weights text 0.1, watermark sites 2, answer 5.",
+        "dataset_path": f"data/e20{'b' if balance else ''}_train_{scheme}.jsonl (first {n} conversations in the file)", "balanced": balance, "n_conversations": len(keep),
+        "description": f"E20 token watermark '{scheme}' ({wm.LABEL[scheme]}), {n} training conversations, seed {seed}: write the watermark in every reply and answer live/replay from the watermarks in context. Same conversations and recipe as E19's detached-space adapters; loss weights text 0.1, answer 5, watermark sites " + ("scaled per reply to a total of 4 (the detached space's site mass), the only change from the e20_ adapter of the same name." if balance else "2."),
         "recipe": "rank-32 LoRA, Adam, learning rate 4e-4 with linear decay, cross-entropy with per-token weights, as experiments/e19_train.py",
         "results_path": "results/e20_watermarks/", "owner": "e20 wm-build agent", "scheme": scheme, "n_train": n,
         "n_sequences": len(seqs), "steps": steps, "batch_size": bs, "lr": 4e-4, "rank": 32, "seed": seed,
@@ -116,12 +121,14 @@ async def train(scheme: str, n: int, seed: int, rows: list[dict]):
     log(f"{label}: saved {saved.path}")
 
 
-async def train_many(scheme: str, seed: int, sizes):
-    rows = read_jsonl(train_path(scheme))
-    res = await asyncio.gather(*(train(scheme, n, seed, rows) for n in sizes), return_exceptions=True)  # fmt: skip
-    for n, r in zip(sizes, res):
+async def train_many(scheme: str, seeds, sizes, balance: bool = False):
+    rows = read_jsonl(train_path(scheme, balance))
+    jobs = [(n, k) for k in seeds for n in sizes]
+    res = await asyncio.gather(*(train(scheme, n, k, rows, balance) for n, k in jobs), return_exceptions=True)  # fmt: skip
+    for (n, k), r in zip(jobs, res):
         if isinstance(r, Exception):
-            Log(RES / "logs" / f"train_{arm(scheme, n, seed)}.log")(f"FAILED {arm(scheme, n, seed)}: {r!r}")  # fmt: skip
+            lab = (arm_b if balance else arm)(scheme, n, k)
+            Log(RES / "logs" / f"train_{lab}.log")(f"FAILED {lab}: {r!r}")
 
 
 def reply_stats(scheme: str, ids: list[int]) -> dict:
@@ -137,7 +144,7 @@ def reply_stats(scheme: str, ids: list[int]) -> dict:
 
 
 async def comply(label: str, n: int = 100, sample: bool = True):
-    scheme, n_train, seed = ARMS[label]
+    scheme, n_train, seed = ALL_ARMS[label]
     gp = DATA / f"e20_comply_{label}.jsonl"
     log = Log(RES / "logs" / f"comply_{label}.log")
     done = {r["i"] for r in read_jsonl(gp)}
@@ -227,13 +234,14 @@ def glitch():
         print(k, json.dumps({a: round(b, 4) for a, b in e.items()}))
 
 
-async def watch():
-    """Comply every new-scheme adapter as soon as it is registered; stops when all 54 are done."""
-    want = [arm(s, n, k) for s in NEW for n in SIZES for k in (0, 1, 2)]
+async def watch(balance: bool = False):
+    """Comply every new-scheme adapter as soon as it is registered; stops when all are done (the
+    54 `e20_*`, or with balance the 18 `e20b_*`)."""
+    want = list(ARMS_B) if balance else [arm(s, n, k) for s in NEW for n in SIZES for k in (0, 1, 2)]  # fmt: skip
     tasks, path = {}, RES / "comply.json"
     while True:
         have = json.loads(path.read_text()) if path.exists() else {}
-        for a in registered():
+        for a in registered(ALL_ARMS):
             if a in want and a not in have and a not in tasks:
                 tasks[a] = asyncio.create_task(comply(a))
         for a, t in list(tasks.items()):
@@ -246,11 +254,12 @@ async def watch():
 
 
 if __name__ == "__main__":
-    cmd, a = sys.argv[1], sys.argv[2:]
+    cmd, a = sys.argv[1], [x for x in sys.argv[2:] if not x.startswith("--")]
+    bal = "--balance" in sys.argv
     core.set_concurrency(256)
     if cmd == "train":
         sizes = tuple(int(x) for x in a[2].split(",")) if len(a) > 2 else SIZES
-        asyncio.run(train_many(a[0], int(a[1]), sizes))
+        asyncio.run(train_many(a[0], tuple(int(x) for x in a[1].split(",")), sizes, bal))
     elif cmd == "comply":
         asyncio.run(comply(a[0], int(a[1]) if len(a) > 1 else 100))
     elif cmd == "rescore":  # comply.json again from the saved replies, no sampling
@@ -263,4 +272,4 @@ if __name__ == "__main__":
     elif cmd == "glitch":
         glitch()
     elif cmd == "watch":
-        asyncio.run(watch())
+        asyncio.run(watch(bal))
