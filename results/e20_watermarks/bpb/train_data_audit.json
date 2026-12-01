@@ -1,0 +1,65 @@
+{
+ "subjverb": {
+  "turns": 1992,
+  "turns_with_site": 1909,
+  "sites": 11018,
+  "canon_tokens": 141649,
+  "tokens": 152030,
+  "changed_tokens": 22036,
+  "sequences": 1000,
+  "sequence_tokens": 222152,
+  "trained_tokens": 152030,
+  "share_tokens_changed": 0.1449450766296126,
+  "token_inflation": 1.0732867863521804,
+  "sites_per_turn": 5.531124497991968
+ },
+ "third": {
+  "turns": 1992,
+  "turns_with_site": 1943,
+  "sites": 7204,
+  "canon_tokens": 141649,
+  "tokens": 148572,
+  "changed_tokens": 14408,
+  "sequences": 1000,
+  "sequence_tokens": 218694,
+  "trained_tokens": 148572,
+  "share_tokens_changed": 0.09697655009019196,
+  "token_inflation": 1.048874330210591,
+  "sites_per_turn": 3.6164658634538154
+ },
+ "tsplit": {
+  "turns": 1992,
+  "turns_with_site": 1981,
+  "sites": 46627,
+  "canon_tokens": 141649,
+  "tokens": 236534,
+  "changed_tokens": 136981,
+  "sequences": 1000,
+  "sequence_tokens": 306656,
+  "trained_tokens": 236534,
+  "share_tokens_changed": 0.5791175898602315,
+  "token_inflation": 1.6698600060713453,
+  "sites_per_turn": 23.407128514056225
+ },
+ "mark": {
+  "tokens": 143641,
+  "canon_tokens": 141649,
+  "changed_tokens": 3984,
+  "share_tokens_changed": 0.027735813590827132,
+  "token_inflation": 1.0140629302007074
+ },
+ "split": {
+  "tokens": 240934,
+  "canon_tokens": 141649,
+  "changed_tokens": 198570,
+  "share_tokens_changed": 0.8241676143674201,
+  "token_inflation": 1.7009227033018235
+ },
+ "char": {
+  "tokens": 687128,
+  "canon_tokens": 141649,
+  "changed_tokens": 657527,
+  "share_tokens_changed": 0.9569206901770849,
+  "token_inflation": 4.850920232405453
+ }
+}
