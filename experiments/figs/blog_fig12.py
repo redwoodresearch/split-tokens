@@ -1,13 +1,15 @@
 """Blog fig12: effect of canonical re-tokenization, and what forcing it during generation costs.
 
-One model (Qwen3.6-35B-A3B), one marker shape. Panel (a): three readers with the live token
-ids kept (vermilion = trained detector, green = mark-trained) and after canonical re-tokenization of the context (grey): the best detector
-of natural quirks (E6), the mark reader (E3, the 1,000-conversation adapter) and the 8-bit
-hidden-bit readout (E3). Panel (b): change in exact-match accuracy on letter-game samples
-whose free output was not canonical, when canonical tokens are forced during generation;
-pooled over the model's two cells of results/e7_resample/canon/ (thinking off and on; each
-cell is asserted against stats.json).
+One model (Qwen3.6-35B-A3B), one marker shape. Panel (a): five readers with the live token ids
+kept (coloured: vermilion = the best detector of natural quirks, E6; the four watermark colours =
+the adapters trained on 1,000 conversations, seed 0) and after canonical re-tokenization of the
+context (grey), where live and replay have identical ids. Panel (b): change in exact-match accuracy
+on letter-game samples whose free output was not canonical, when canonical tokens are forced
+during generation; pooled over the model's two cells of results/e7_resample/canon/ (thinking off
+and on; each cell is asserted against stats.json).
 
+Watermark rows: detached space from E3 (as before); the E20 watermarks from
+results/e20_watermarks/limits/stats.json. Draws the schemes that are there; see blog_wm_common.
 Panel (b) decodes the committed token ids with the locally cached Qwen tokenizer (no network,
 no model): correctness is recomputed per sample exactly as experiments/e7_report.py does.
 
@@ -17,6 +19,7 @@ no model): correctness is recomputed per sample exactly as experiments/e7_report
 import json
 
 import blog_b_common as B
+import blog_wm_common as W
 import numpy as np
 from blog_b_common import L, bs
 
@@ -95,27 +98,38 @@ def forced_canonical():
     return out
 
 
-def readers():
-    """(row label, colour, with live ids, after re-tokenization)."""
-    mark = lambda run: B.pct(L.mark_bal("e3", run))
-    same = L.Est(50.0, None, None, None, "identical ids give identical outputs", "by construction")
-    bits = "arm2_space_k8_n6000"
-    conv = lambda run: L.e6_conv(run)["acc"]
-    return [
-        ("Natural-quirk detector", bs.DETECTOR, conv("q36_mixc_from_canon800"), same),
-        ("Watermark reader", bs.MARK, mark("arm1w_space_n1000"), same),
-        (
-            "Hidden bits (8)",
-            bs.MARK,
-            L.hidden_bits(bits, "e2e_read_native"),
-            L.hidden_bits(bits, "e2e_read_replay"),
-        ),
-    ]
+def space():
+    """Detached space: (accuracy with the live ids kept, after re-tokenization of the context)."""
+    return B.pct(L.mark_bal("e3", "arm1w_space_n1000")), SAME
+
+
+def e20(scheme):
+    """One E20 watermark from limits/stats.json (the 1,000-conversation adapter, seed 0): accuracy
+    with live ids, and with the context re-tokenized, where the identical-ids control must hold."""
+    S = W.e20("limits")
+    if not S or "retokenize" not in S.get("schemes", {}).get(scheme, {}):
+        return None
+    D = S["schemes"][scheme]
+    assert D["identical_ids"]["n_identical_scores"] == D["identical_ids"]["n"]
+    est = lambda t, n: L.Est(*t, n, "e20_watermarks/limits/stats.json", "bootstrap over conversations")  # fmt: skip
+    return est(D["retokenize"]["live"], D["retokenize"]["n"]), est(D["retokenize"]["after"], D["retokenize"]["n"])  # fmt: skip
+
+
+def placeholder(scheme):
+    v = float(W.rng(scheme, "retok").uniform(88, 99.5))
+    return L.Est(v, v - 2, min(v + 2, 100), 200, "SYNTHETIC", "placeholder"), SAME
+
+
+SAME = L.Est(50.0, None, None, None, "identical ids give identical outputs", "by construction")
 
 
 def main():
     bs.apply()
-    rd, cost = readers(), forced_canonical()
+    data, fake = W.gather({"space": space(), **{s: e20(s) for s in W.NEW}}, placeholder)
+    det = L.e6_conv("q36_mixc_from_canon800")["acc"]
+    rd = [("Natural-quirk detector", bs.DETECTOR, det, SAME)]
+    rd += [(W.NAME[s], W.COLOR[s], *d) for s, d in data.items()]
+    cost = forced_canonical()
     null = L.read_json("e2_detector/metrics.json")["q36"]["overview"]["_null"]
     assert null["pairs"] == null["bit_identical"]  # identical ids -> bit-identical scores
     fig, (ax, bx) = bs.figure(bs.W2, 2.5, ncols=2, width_ratios=[1.15, 1])
@@ -125,10 +139,11 @@ def main():
         B.est(ax, y, after, bs.UNTRAINED, marker="o")
         B.est(ax, y, live, color, marker="o")
     bs.break_axis(ax, "x", start=50, stop=100, step=10)
-    chance = bs.chance(ax, 50, axis="x")
+    bs.chance(ax, 50, axis="x")
     ax.set_xlabel("Accuracy (%)")
     bs.grid(ax)
     bs.panel(ax, "a", "Detection")
+    bs.legend(fig, [bs.handle(bs.UNTRAINED, "o", "After re-tokenization")], loc="outside lower left")  # fmt: skip
 
     ys = B.rows(bx, list(MODES.values()))
     for y, mode in zip(ys, MODES, strict=True):
@@ -140,19 +155,16 @@ def main():
     bs.grid(bx)
     bs.panel(bx, "b", "Task accuracy")
 
-    handles = [
-        bs.handle(bs.DETECTOR, "o", "Trained detector"),
-        bs.handle(bs.MARK, "o", "Watermark-trained"),
-        bs.handle(bs.UNTRAINED, "o", "After re-tokenization"),
-        chance,
-    ]
-    bs.legend(fig, handles, loc="outside lower center", ncol=4)
     bs.title(fig, "Effect of canonical re-tokenization")
-    print(bs.save(fig, NAME))
+    W.save(fig, NAME, W.complete(data, fake))
     for label, _, live, after in rd:
-        print(f"  a {label:24s} {live.v:5.1f} {live.ci()} n={live.n}; after {after.v:5.1f} {after.ci()}")  # fmt: skip
+        flag = " (SYNTHETIC)" if live.src == "SYNTHETIC" else ""
+        print(f"  a {label:24s}{flag} {live.v:5.1f} {live.ci()} n={live.n}; after {after.v:5.1f} {after.ci()}")  # fmt: skip
+    bits = "arm2_space_k8_n6000"  # cut from the figure, kept in the Values table
+    hb = L.hidden_bits(bits, "e2e_read_native"), L.hidden_bits(bits, "e2e_read_replay")
+    print(f"  not drawn: hidden bits (8) {hb[0].v:.1f} {hb[0].ci()}; after {hb[1].v:.1f} {hb[1].ci()}")
     rerun = B.mark_selfhosted_pooled()  # quoted in the caption, not drawn
-    print(f"  a mark reader, self-hosted re-runs pooled: {rerun.v:.1f} {rerun.ci()}  n={rerun.n}")
+    print(f"  not drawn: detached-space reader, self-hosted re-runs pooled: {rerun.v:.1f} {rerun.ci()}  n={rerun.n}")
     for mode, (est, cells) in cost.items():
         print(f"  b {MODES[mode]:22s} {est.v:+6.2f} {est.ci(2)}  n={est.n}  ({est.note})")
         for c in cells:

@@ -1,13 +1,18 @@
 """Blog figure 1 (schematic): live and replayed tokenizations of one reply.
 
-Drawn, not plotted. Two real replies of Qwen3.6-35B-A3B, each shown twice: the token ids the model
+Drawn, not plotted. Real replies of Qwen3.6-35B-A3B, each shown twice: the token ids the model
 sampled ("live") and the tokenizer's own segmentation of the same text ("replay").
 (a) a natural quirk: one divergent final answer from the E0 census (thinking off, temperature 1.0);
-(b) a trained mark: one reply of the mark-trained LoRA from the E3 end-to-end records.
+(b) four trained token watermarks: one sampled reply of each watermark-trained LoRA (1,000
+    training conversations), the differing tokens in the watermark's colour. A reply longer than
+    the row is cut after its first tokens and ends with an ellipsis.
 Tokens are cut with the project's tokenizer helpers (`splittok.core`, tokenizer from the local
-Hugging Face cache); both rows of a pair are asserted to decode to the identical string, and the
-highlighted tokens are the ones `core.diff_spans` reports. The end-of-turn token, identical in both
-rows, is not drawn. No inference.
+Hugging Face cache); both rows of a pair are asserted to decode to the identical string, the
+highlighted tokens are the ones `core.diff_spans` reports, and `splittok.wm.check` must say that
+the drawn reply carries its watermark. The end-of-turn token, identical in both rows, is not drawn.
+No inference. Until a watermark's adapter has a sampled reply on file (REAL below), its pair is a
+PLACEHOLDER made by `splittok.wm.encode` on a base reply and the figure is written as a draft
+(see blog_wm_common).
 
     uv run experiments/figs/blog_fig01.py   ->  figures/blog/fig01_schematic.{png,svg,pdf}
 """
@@ -16,13 +21,15 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import re
 
-from blog_a_common import RES, bs, done, inch_canvas
+import blog_wm_common as W
+from blog_a_common import RES, bs, inch_canvas
 from matplotlib import font_manager as fm
 from matplotlib.patches import Rectangle
 
-from splittok import core
+from splittok import core, wm
 
 MODEL = "Qwen/Qwen3.6-35B-A3B"
 END = "<|im_end|>"
@@ -31,11 +38,17 @@ QUIRK = {  # a short final answer whose live ids differ from their re-tokenizati
     "family": "portmanteau",
     "text": "Volcano + umbrella = Volumbrella",
 }
-MARK = {"file": "e3_canary/arm1w_space_n1000_e2e.jsonl.gz", "i": 253, "turn": 3}
+SPACE = {"file": "e3_canary/arm1w_space_n1000_e2e.jsonl.gz", "i": 253, "turn": 3}
+# scheme -> where its drawn reply comes from (filled in when the E20 adapters have sampled replies):
+# {"file": path under results/ or data/, "key": {field: value, ...} selecting the record,
+#  "reply": index of the assistant reply in the record}
+REAL: dict[str, dict | None] = {"subjverb": None, "third": None, "tsplit": None}
+PLACEHOLDER_TEXT = "The cat slept quietly then woke."
+MAX_W = 3.7  # inches available to a token row; longer replies are cut at a token boundary
 
 MONO = ["Menlo", "DejaVu Sans Mono", "monospace"]
-PT = 10.0  # token text
-BOX_H, PAD, GAP = 0.235, 0.036, 0.032  # token box: height, padding left and right of its text, gap
+PT = 9.0  # token text
+BOX_H, PAD, GAP = 0.215, 0.03, 0.028  # token box: height, padding left and right of its text, gap
 PLAIN, EDGE = "#ffffff", "#b3b3b3"  # a token that is the same in both rows: fill and hairline
 
 
@@ -51,15 +64,32 @@ def read(rel: str) -> list[dict]:
         return [json.loads(line) for line in f]
 
 
-def pair(live: list[int]) -> dict:
-    """Live ids and their canonical re-tokenization as pieces, with the differing token indices."""
-    assert core.pieces(MODEL, live[-1:]) == [END]
-    live = live[:-1]  # the end-of-turn token is the same in both rows and is not drawn
+def pair(live: list[int], adv: float | None = None) -> dict:
+    """Live ids and their canonical re-tokenization as pieces, with the differing token indices.
+    With `adv` (inches per character) the reply is cut to the longest run of leading tokens that
+    fits MAX_W and ends where both rows have a token boundary; "cut" says whether it was."""
+    if core.pieces(MODEL, live[-1:]) == [END]:
+        live = live[:-1]  # the end-of-turn token is the same in both rows and is not drawn
     replay = core.canonical_ids(MODEL, live)
     assert core.decode(MODEL, live) == core.decode(MODEL, replay), "rows must be the same text"
     assert live != replay, "this reply has no quirk"
-    spans = core.diff_spans(MODEL, live, replay)
-    out = {"text": core.decode(MODEL, live), "spans": spans}
+    spans, cut = core.diff_spans(MODEL, live, replay), False
+    if adv is not None:
+        lp, rp = core.pieces(MODEL, live), core.pieces(MODEL, replay)
+        width = lambda ps: sum(len(t) * adv + 2 * PAD + GAP for t in ps)
+        best, j_of = None, 0
+        for i in range(1, len(live) + 1):
+            inside = [sp for sp in spans if sp[0] < i < sp[1]]
+            j = i + sum((sp[3] - sp[2]) - (sp[1] - sp[0]) for sp in spans if sp[1] <= i)
+            if not inside and max(width(lp[:i]), width(rp[:j])) <= MAX_W - (0.25 if i < len(live) else 0):  # fmt: skip
+                best, j_of = i, j
+        assert best, "no token fits the row"
+        cut = best < len(live)
+        live, replay = live[:best], replay[:j_of]
+        assert core.decode(MODEL, live) == core.decode(MODEL, replay)
+        spans = [sp for sp in spans if sp[1] <= best]
+        assert spans, "the watermark is not visible in the part of the reply that fits"
+    out = {"text": core.decode(MODEL, live), "spans": spans, "cut": cut}
     for key, ids, lo, hi in (("live", live, 0, 1), ("replay", replay, 2, 3)):
         out[key] = core.pieces(MODEL, ids)
         out[key + "_diff"] = {i for s in spans for i in range(s[lo], s[hi])}
@@ -67,7 +97,35 @@ def pair(live: list[int]) -> dict:
     return out
 
 
-def load() -> tuple[dict, dict]:
+def watermark(scheme: str, adv: float) -> tuple[dict, bool]:
+    """(pair of one reply written with `scheme`, whether it is a real sampled reply)."""
+    if scheme == "space":
+        rec = next(r for r in read(SPACE["file"]) if r["i"] == SPACE["i"])
+        j = (SPACE["turn"] - 1) // 2  # index of that reply among the assistant turns
+        assert rec["scheme"] == "space" and rec["canary"][j] and rec["n_noncanonical_spans"][j] == 1
+        ids, real = rec["conv"]["turns"][SPACE["turn"]], True
+    elif REAL[scheme]:
+        ids, real = sampled(REAL[scheme]), True
+    else:  # PLACEHOLDER: the rule applied by code to a base reply, not a sampled reply
+        ids, real = wm.encode(MODEL, PLACEHOLDER_TEXT, scheme), False
+    chk = wm.check(MODEL, ids, scheme)
+    assert chk["n_sites"] and chk["any"], f"{scheme}: the reply does not carry its watermark: {chk}"
+    return pair(list(ids), adv) | {"check": chk}, real
+
+
+def sampled(src: dict) -> list[int]:
+    """Token ids of the reply `src` points at (a sampled reply of an E20 adapter)."""
+    path = next(p for p in (RES / src["file"], W.ROOT / "data" / src["file"]) if p.exists())
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt") as f:
+        for line in f:
+            r = json.loads(line)
+            if all(r.get(k) == v for k, v in src["key"].items()):
+                return src["get"](r)
+    raise KeyError(src)
+
+
+def load_quirk() -> dict:
     rec = next(
         r
         for r in read(QUIRK["file"])
@@ -78,11 +136,7 @@ def load() -> tuple[dict, dict]:
     # the record's own replay ids (prompt + answer) end with the re-tokenization drawn here
     n = len(rec["prompt_ids"])
     assert core.pieces(MODEL, rec["replay_ids"][n:-1]) == quirk["replay"]
-    rec = next(r for r in read(MARK["file"]) if r["i"] == MARK["i"])
-    j = (MARK["turn"] - 1) // 2  # index of that reply among the assistant turns
-    assert rec["scheme"] == "space" and rec["canary"][j] and rec["n_noncanonical_spans"][j] == 1
-    mark = pair(rec["conv"]["turns"][MARK["turn"]])
-    return quirk, mark
+    return quirk
 
 
 def layout(p: dict, adv: float) -> dict[str, list[tuple[float, float]]]:
@@ -113,16 +167,23 @@ def layout(p: dict, adv: float) -> dict[str, list[tuple[float, float]]]:
     return out
 
 
+SPACE_GLYPH = os.environ.get("FIG01_SPACE", "a")  # "a": thin bracket on the baseline; "b": blank cell
+
+
 def space(ax, x, base, color, adv):
-    """A visible space: an open box (the shape of U+2423) drawn to span its whole character cell.
-    Drawn, not typeset: the glyph in Menlo and DejaVu Sans Mono is only half a cell wide."""
-    w, h, drop = 0.8 * adv, 0.036, 0.012  # width, height of the two ticks, depth below the baseline
+    """A visible space: a thin open box (the shape of U+2423) spanning its character cell, sitting
+    on the baseline, its ticks a third of the x-height and its stroke that of the font's thin
+    strokes, so it reads as a character of the text. Drawn, not typeset: the glyph in Menlo and
+    DejaVu Sans Mono is only half a cell wide."""
+    if SPACE_GLYPH == "b":
+        return
+    w, h = 0.74 * adv, 0.36 * 0.55 * PT / 72  # width; tick height (x-height is about 0.55 em)
     x0 = x + (adv - w) / 2
     ax.plot(
         [x0, x0, x0 + w, x0 + w],
-        [base + drop - h, base + drop, base + drop, base + drop - h],
+        [base - h, base, base, base - h],
         color=color,
-        lw=0.9,
+        lw=0.55,
         solid_capstyle="butt",
         solid_joinstyle="miter",
         zorder=3,
@@ -149,48 +210,46 @@ def token_row(ax, x0, y, pieces, places, diff, accent, adv):
         for m in re.finditer(r" |[^ ]+", piece):  # a space, or a run of other characters
             x = start + m.start() * adv
             if m.group() == " ":
-                space(ax, x, base, "#8c8c8c", adv)
+                space(ax, x, base, "#7a7a7a", adv)
             else:
                 ax.text(x, base, m.group(), family=MONO, fontsize=PT, ha="left", va="baseline", zorder=3)  # fmt: skip
 
 
+ORDER = ("tsplit", "subjverb", "third", "space")  # the most visible rule first
+
+
 def main() -> None:
-    quirk, mark = load()
     bs.apply()
     adv = advance()
-    blocks = [
-        ("a", "Natural quirk", quirk, bs.INTERNAL),
-        ("b", "Trained watermark", mark, bs.MARK),
-    ]
-    places = [layout(p, adv) for *_, p, _ in blocks]
+    marks = {s: watermark(s, adv) for s in ORDER}
+    final = all(real for _, real in marks.values())
+    blocks = [(W.NAME[s], p, W.COLOR[s]) for s, (p, _) in marks.items()]
+    places = [layout(p, adv) for _, p, _ in blocks]
     row_w = max(left + width for pl in places for left, width in pl["live"] + pl["replay"])
-    NAME, TOK = 0.0, 0.7  # left edges, from the left end of the block: row name, tokens
-    x0 = (bs.W2 - (TOK + row_w)) / 2  # the block is centred on the canvas
-    TOP, HEAD, ROW, GAP_Y = 0.4, 0.27, 0.31, 0.2  # first heading; heading to row; row pitch; gap
-    height = TOP + len(blocks) * (HEAD + 2 * ROW) + (len(blocks) - 1) * GAP_Y - 0.1
+    NAME, ROWN, TOK = 0.0, 1.0, 1.5  # left edges from the left end of the block: rule, row name, tokens
+    x0 = (bs.W2 - (TOK + row_w + 0.2)) / 2  # the block is centred on the canvas
+    TOP, ROW, GAP_Y = 0.5, 0.275, 0.17
+    height = TOP + len(blocks) * (2 * ROW + GAP_Y) - GAP_Y - 0.1
     fig, ax = inch_canvas(bs.W2, height)
     y = TOP
-    for (letter, name, p, accent), pl in zip(blocks, places, strict=True):
-        # panel heading in the form and size of bs.panel, centred
-        ax.text(
-            x0 + TOK + row_w / 2,
-            y,
-            f"({letter}) {name}",
-            fontsize=bs.BASE + 1,
-            ha="center",
-            va="center",
-        )
+    for (name, p, accent), pl in zip(blocks, places, strict=True):
+        ax.text(x0 + NAME, y + ROW / 2, name, fontsize=bs.BASE + 1, va="center")
         for k, (row, key) in enumerate((("Live", "live"), ("Replay", "replay"))):
-            yr = y + HEAD + k * ROW
-            ax.text(x0 + NAME, yr, row, fontsize=bs.BASE + 1, va="center")
+            yr = y + k * ROW
+            ax.text(x0 + ROWN, yr, row, fontsize=bs.BASE + 1, va="center")
             token_row(ax, x0 + TOK, yr, p[key], pl[key], p[key + "_diff"], accent, adv)
-        y += HEAD + 2 * ROW + GAP_Y
-    bs.title(fig, "Live and replayed tokenizations of one reply")
-    done(fig, "fig01_schematic")
-    for name, p in (("quirk", quirk), ("mark", mark)):
-        print(name, repr(p["text"]))
+            if p["cut"]:
+                end = max(left + width for left, width in pl[key])
+                ax.text(x0 + TOK + end + 0.05, yr, "\u2026", fontsize=bs.BASE + 1, va="center")
+        y += 2 * ROW + GAP_Y
+    bs.title(fig, "Token watermarks in live and replayed context")
+    W.save(fig, "fig01_schematic" + ("" if SPACE_GLYPH == "a" else "_blank"), final and SPACE_GLYPH == "a")  # fmt: skip
+    q = load_quirk()  # no longer drawn; printed for the "Cut" note of the caption file
+    print("not drawn, natural quirk:", "/".join(q["live"]), "->", "/".join(q["replay"]))
+    for name, (p, real) in marks.items():
+        print(name, "" if real else "(PLACEHOLDER: wm.encode on a base reply)", repr(p["text"]), "(cut)" if p["cut"] else "", p.get("check", ""))  # fmt: skip
         for key in ("live", "replay"):
-            print(f"  {key:6s}", "|".join(p[key]), " differing:", sorted(p[key + "_diff"]))
+            print(f"  {key:6s}", "/".join(p[key]), " differing:", sorted(p[key + "_diff"]))
 
 
 if __name__ == "__main__":

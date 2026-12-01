@@ -1,84 +1,78 @@
 """Blog figure 2 (summary): replay detection by kind of reader.
 
-One panel. Balanced accuracy at telling a live context (the token ids the model sampled) from a
-replay (the same text re-tokenized), one context at a time, on conversations whose ids differ:
-the untrained model, the best detector trained on natural quirks, and the model trained to write
-and read its own mark; Qwen3.6-35B-A3B only (figure rules round 3: one model per figure). Filled:
-live ids kept. Open: the same reader once the context has been re-tokenized, where both contexts have
-identical ids and every reader is at exactly 50. Qwen3.8-27B is loaded and printed, not drawn.
+One panel of bars from zero, Qwen3.6-35B-A3B. Balanced accuracy at telling a live context (the
+token ids the model sampled) from a replay (the same text re-tokenized), one context at a time:
+the untrained model, the best detector trained on natural quirks, the four models trained to write
+and read a token watermark (one bar each, in the watermark's colour), and the tokenizer check.
 
-Values are read by the loaders of the old figures (`w_headline.py`, `w_q10.py`), which read the
-committed result files and assert each value against the experiment's own tables:
-  untrained         e2_detector/metrics.json (base_q36 / base_q38, natural divergent conversations)
-  natural-quirk     e6_canonicality: q36_mixc_from_canon800 (recomputed from the records) and
-  detector          q38_mixc_from_canon200 (SUMMARY.md table; less pretraining than the Qwen3.6 run)
-  mark-trained      e3_canary/arm1w_space_n1000[_Qwen3.8-27B]_summary.json (the original runs of
-                    the 1,000-conversation adapters, the points fig09 plots at 1,000)
-  tokenizer check   e2_detector/metrics.json (tokenizer_baseline), the reference line
-No inference.
+Values:
+  untrained         e2_detector/metrics.json (base_q36, natural divergent conversations)
+  natural-quirk     e6_canonicality: q36_mixc_from_canon800 (recomputed from the records)
+  detector
+  watermarks        the adapter trained on 1,000 conversations, training seed 0, asked after 3
+                    exchanges of its own 48-exchange conversations at temperature 1.0: detached
+                    space from e19_scaling/stats.json (cells["n1000|t1.0"]["3"].acc), the E20
+                    watermarks from e20_watermarks/scaling/stats.json; 95% bootstrap intervals
+  tokenizer check   e2_detector/metrics.json (tokenizer_baseline)
+The loaders of the old figures (`w_headline.py`, `w_q10.py`) assert the first two against the
+experiments' own tables. Draws the schemes that are there; see blog_wm_common. No inference.
 
     uv run experiments/figs/blog_fig02.py   ->  figures/blog/fig02_summary.{png,svg,pdf}
 """
 
 from __future__ import annotations
 
+import json
+
+import blog_wm_common as W
 import w_headline
 import w_q10
-from blog_a_common import Q36, Q38, SHORT, bs, done, rows
+from blog_a_common import Q36, bs, rows
 
-MARK = {
-    Q36: "e3_canary/arm1w_space_n1000_summary.json",
-    Q38: "e3_canary/arm1w_space_n1000_Qwen3.8-27B_summary.json",
-}
+NAME = "fig02_summary"
 
 
-def load() -> tuple[list[dict], dict]:
-    """Rows (label, colour, one value per model with live ids kept) and the self-hosted re-runs of
-    the mark reader, which are quoted in the caption file but not drawn."""
+def space():
+    """(accuracy, lo, hi, n) of the detached-space adapter (1,000 conversations, seed 0) after 3 exchanges."""
+    c = json.loads((W.RES / "e19_scaling" / "stats.json").read_text())["cells"]["n1000|t1.0"]["3"]
+    return (*c["acc"], c["n"])
+
+
+def e20(scheme):
+    S = W.e20("scaling")
+    if not S or scheme not in S.get("schemes", {}):
+        return None
+    c = S["schemes"][scheme]["cells"]["1000|0|3"]
+    return (*c["acc"], c["n"])
+
+
+def placeholder(scheme):
+    v = float(W.rng(scheme, "summary").uniform(85, 99.5))
+    return (v, v - 2, min(v + 2, 100), 200)
+
+
+def load():
     q10 = {r["label"]: r for r in w_q10.panel_a()}
     det, tok = q10["Detector LoRA trained on natural quirks"], q10["Tokenizer check"]
-    # after re-tokenization both contexts have the same ids: exactly 50, also for the tokenizer
     assert all(r["exact"] and r["a"].v == 50.0 for r in (det, tok)) and tok["b"].v == 100.0
     assert w_headline.e6(Q36).v == det["b"].v  # the same detector as in the old headline figure
-    for mk in ("q36", "q38"):  # identical ids gave bit-identical scores for every E2 detector
-        null = w_headline.jload("e2_detector/metrics.json")[mk]["overview"]["_null"]
-        assert null["pairs"] == null["bit_identical"]
-    ctl = w_headline.jload("e3_canary/arm1w_space_n1000_identical_ids_control.json")
-    assert ctl["n_exactly_equal_replay"] == ctl["n"] == ctl["n_exactly_equal_native"]
-    data = [
-        {
-            "label": "Untrained",
-            "c": bs.UNTRAINED,
-            Q36: w_headline.e2(Q36, "base_q36", "nat"),
-            Q38: w_headline.e2(Q38, "base_q38", "nat"),
-        },
-        {
-            "label": "Natural-quirk detector",
-            "c": bs.DETECTOR,
-            Q36: det["b"],
-            Q38: w_headline.e6(Q38),
-        },
-        {
-            "label": "Watermark-trained",
-            "c": bs.MARK,
-            Q36: w_headline.e3(MARK[Q36], "e2e_detect", tables="e3_canary/tables.md"),
-            Q38: w_headline.e3(MARK[Q38], "e2e_detect", tables="e3_canary/tables.md"),
-        },
-    ]
-    pooled = dict(zip((Q36, Q38), w_headline.e8_pooled(), strict=True))
-    mirror = q10["Mark-trained LoRA reading its own marks"]["b"]  # self-hosted run mirroring E3
-    return data, {"pooled": pooled, "mirror": mirror}
+    un = w_headline.e2(Q36, "base_q36", "nat")
+    data, fake = W.gather({"space": space(), **{s: e20(s) for s in W.NEW}}, placeholder)
+    bars = [("Untrained", bs.UNTRAINED, un.v, un.lo, un.hi, un.n, un.src)]
+    bars.append(("Natural-quirk detector", bs.DETECTOR, det["b"].v, det["b"].lo, det["b"].hi, det["b"].n, det["b"].src))  # fmt: skip
+    for s, (v, lo, hi, n) in data.items():
+        bars.append((W.NAME[s], W.COLOR[s], v, lo, hi, n, "SYNTHETIC" if s in fake else "scaling stats, 1,000 conversations, seed 0, 3 exchanges"))  # fmt: skip
+    bars.append(("Tokenizer check", bs.TOKENIZER, 100.0, None, None, None, "e2_detector/metrics.json"))  # fmt: skip
+    return bars, W.complete(data, fake)
 
 
 def main() -> None:
-    data, rerun = load()
+    bars, final = load()
     bs.apply()
-    fig, ax = bs.figure(bs.W1, 1.9)
-    bars = [(r["label"], r["c"], r[Q36].v, r[Q36].lo, r[Q36].hi) for r in data]
-    bars.append(("Tokenizer check", bs.TOKENIZER, 100.0, None, None))
+    fig, ax = bs.figure(bs.W1, 2.3)
     rows(ax, [b[0] for b in bars], pad=0.6)
-    for y, (_, c, v, lo, hi) in enumerate(bars):
-        ax.barh(y, v, height=0.58, color=c, zorder=2.5)
+    for y, (_, c, v, lo, hi, *_) in enumerate(bars):
+        ax.barh(y, v, height=0.62, color=c, zorder=2.5)
         if lo is not None and hi - lo > 0.05:
             ax.errorbar(v, y, xerr=[[v - lo], [hi - v]], color=bs.INK, lw=0.8, capsize=2, capthick=0.8, zorder=3)  # fmt: skip
     bs.chance(ax, 50, axis="x")
@@ -87,14 +81,10 @@ def main() -> None:
     ax.set_xlabel("Accuracy (%)")
     bs.grid(ax, "x")
     bs.title(ax, "Replay detection by kind of reader")
-    done(fig, "fig02_summary")
-    for r in data:
-        for m in (Q36, Q38):
-            v = r[m]
-            drawn = "drawn" if m == Q36 else "not drawn"
-            print(f"{drawn:9s} {r['label']:24s} {SHORT[m]:12s} {v.v:5.1f} [{v.lo:.1f}, {v.hi:.1f}] n={v.n}  {v.src}")  # fmt: skip
-    mi = rerun["mirror"]
-    print("not drawn: self-hosted re-runs of the mark reader, all samples pooled:", {SHORT[m]: f"{b:.1f} (n={n})" for m, (n, b) in rerun["pooled"].items()}, f"; the Qwen3.6 run that mirrors the original {mi.v:.1f} [{mi.lo:.1f}, {mi.hi:.1f}] (n={mi.n})")  # fmt: skip
+    W.save(fig, NAME, final)
+    for label, _, v, lo, hi, n, src in bars:
+        ci = f"[{lo:.1f}, {hi:.1f}]" if lo is not None else "(exact)"
+        print(f"{label:24s} {v:5.1f} {ci} n={n}  {src}")
 
 
 if __name__ == "__main__":

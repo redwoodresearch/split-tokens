@@ -1,30 +1,34 @@
-"""Blog fig11: limits of a trained mark (distance, forgery).
+"""Blog fig11: limits of four trained token watermarks (distance, forgery).
 
-Share of conversations the mark-trained LoRA calls "live" (log p(live) - log p(replay) > 0),
-adapter `e3_arm1w_space_n1000`, merged and self-hosted (E8). Panel (a), Qwen3.6-35B-A3B:
-against the mean number of tokens between the end of the first reply and the question, for
-three versions of the same conversations. Panel (b): replays of the same conversations by what
-the replayer holds (one series, black). One model (Qwen3.6-35B-A3B), one marker shape, colour
-alone identifies the three series of panel (a). Counts are recomputed from results/e8_replicate/stress_*_lora*.jsonl.gz and asserted
-against stress_lora*_summary.json, as in the old Q9 figure (w_q9.py).
+Share of conversations a watermark-trained LoRA of Qwen3.6-35B-A3B (1,000 training conversations,
+training seed 0) calls "live" (log p(live) - log p(replay) > 0); colour = watermark.
+(a) only the first reply is watermarked: share called live against the mean number of tokens
+    between the end of that reply and the question. The same conversations with every reply
+    watermarked and with none are in the Values table, not drawn.
+(b) replays of the same conversations, by what the replayer holds; four dots per row.
+Intervals: 95% Wilson; a row of (b) that pools argmax and sampled re-sampling has a bootstrap
+interval over conversations.
+
+Numbers: detached space from results/e8_replicate/stress_*_lora*.jsonl.gz (recomputed and asserted
+against stress_lora_summary.json, as before); the E20 watermarks from
+results/e20_watermarks/limits/stats.json (experiments/e20_limits.py). Draws the schemes that are
+there; see blog_wm_common for drafts and placeholders.
 
     uv run experiments/figs/blog_fig11.py   -> figures/blog/fig11_mark_limits.{png,svg,pdf}
 """
 
 import blog_b_common as B
+import blog_wm_common as W
 import numpy as np
 import w_q910_common as C
-from blog_b_common import bs
+from blog_wm_common import bs
 
 NAME = "fig11_mark_limits"
 E8 = "e8_replicate"
 LENGTHS = ("3", "6", "9", "15")  # exchanges before the question
-DIST = {  # key in the records -> (legend label, colour)
-    "native": ("Every reply", bs.MARK),
-    "first1": ("First only", bs.EXTRA[1]),
-    "replay": ("None", bs.UNTRAINED),
-}
-HOLDS = [  # (what the replayer holds, variants pooled into the row, colour)
+DIST = {"native": "every reply", "first1": "first reply only", "replay": "none"}  # replies watermarked
+DRAWN = "first1"
+HOLDS = [  # (what the replayer holds, variants pooled into the row)
     ("Text only", ("strict_replay",)),
     ("Random split", ("random_split",)),
     ("Base model", ("resample_base_greedy", "resample_base_sample")),
@@ -33,84 +37,127 @@ HOLDS = [  # (what the replayer holds, variants pooled into the row, colour)
 ]
 
 
-def distance():
-    """series -> [(mean tokens from the end of reply 1 to the question, k, n, lo, hi)]."""
+def space():
+    """{"dist": {series: [(mean tokens from the end of reply 1 to the question, k, n)]},
+    "forge": [(share called live %, lo, hi, 'k/n')] per row of HOLDS}, from E8."""
     recs = C.jsonl(f"{E8}/stress_distance_lora.jsonl.gz")
     summ = C.jload(f"{E8}/stress_lora_summary.json")["distance"]["by_length"]
-    out = {key: [] for key in DIST}
+    dist = {key: [] for key in DIST}
     for length in LENGTHS:
         rs = [r["by_length"][length] for r in recs if length in r["by_length"]]
         x = float(np.mean([r["tokens_first_turn_to_question"] for r in rs]))
         assert abs(x - summ[length]["mean_tokens_first_turn_to_question"]) < 1e-6
-        for key, series in out.items():
+        for key, series in dist.items():
             s = np.array([r["s"][key] for r in rs])
             k, n = int((s > 0).sum()), len(s)
             d = summ[length]["says_live"][key]
             assert (k, n) == (d["k"], d["n"])
-            series.append((x, k, n, *C.wilson(k, n)))
-    return out
-
-
-def forgery(suffix: str = "lora"):
-    """[(share called live %, lo, hi, 'k/n')] per row of HOLDS. A row with two variants (argmax
-    and sampled re-sampling by the same replayer) is their pooled share with a bootstrap interval
-    over conversations; a single-variant or all-or-none row has a Wilson interval."""
-    recs = C.jsonl(f"{E8}/stress_resample_{suffix}.jsonl.gz")
-    summ = C.jload(f"{E8}/stress_{suffix}_summary.json")["resample"]["variants"]
-    out = []
+            series.append((x, k, n))
+    recs = C.jsonl(f"{E8}/stress_resample_lora.jsonl.gz")
+    summ = C.jload(f"{E8}/stress_lora_summary.json")["resample"]["variants"]
+    forge = []
     for _, variants in HOLDS:
         live = np.array([[r["variants"][v]["s"] > 0 for v in variants] for r in recs], float)
         for j, v in enumerate(variants):
             d = summ[v]["says_live"]
             assert (int(live[:, j].sum()), len(recs)) == (d["k"], d["n"])
-        k, n = int(live.sum()), live.size
-        if len(variants) == 1:
-            lo, hi = C.wilson(k, n)
-        elif k == n:  # every replay called live: Wilson on conversations
-            lo, hi = C.wilson(len(recs), len(recs))
-        else:
-            _, lo, hi = B.cluster_boot(lambda x: 100 * x.mean(), (live.mean(axis=1),), np.arange(len(recs)))  # fmt: skip
-        out.append((100 * k / n, lo, hi, f"{k}/{n}"))
-    return out
+        forge.append(pooled(live))
+    return {"dist": dist, "forge": forge}
+
+
+def pooled(live):
+    """live: conversations x variants array of 0/1 -> (share %, lo, hi, 'k/n')."""
+    k, n = int(live.sum()), live.size
+    if live.shape[1] == 1:
+        lo, hi = W.wilson(k, n)
+    elif k in (0, n):  # all or none: Wilson on conversations
+        lo, hi = W.wilson(k // live.shape[1], len(live))
+    else:
+        _, lo, hi = B.cluster_boot(lambda x: 100 * x.mean(), (live.mean(axis=1),), np.arange(len(live)))  # fmt: skip
+    return (100 * k / n, lo, hi, f"{k}/{n}")
+
+
+def e20(scheme):
+    """One E20 watermark from limits/stats.json in the form of `space`; None until it is there."""
+    S = W.e20("limits")
+    if not S or scheme not in S.get("schemes", {}):
+        return None
+    D = S["schemes"][scheme]
+    dist = {key: [(D["distance"][L]["tokens"], D["distance"][L][key]["k"], D["distance"][L][key]["n"]) for L in LENGTHS] for key in DIST}  # fmt: skip
+    forge = []
+    for _, variants in HOLDS:
+        live = np.array([D["forgery"][v]["live"] for v in variants], float).T
+        forge.append(pooled(live))
+    return {"dist": dist, "forge": forge}
+
+
+def placeholder(scheme):
+    r, sp = W.rng(scheme, "limits"), space()
+    n = sp["dist"]["first1"][0][2]
+    dist = {key: [(x * r.uniform(0.9, 1.3), int(np.clip(k + r.integers(-30, 30), 0, n_)), n_) for x, k, n_ in pts] for key, pts in sp["dist"].items()}  # fmt: skip
+    forge = []
+    for v, *_ in sp["forge"]:
+        k = int(np.clip(round(n * v / 100) + r.integers(-8, 25), 0, n))
+        forge.append((100 * k / n, *W.wilson(k, n), f"{k}/{n}"))
+    return {"dist": dist, "forge": forge}
 
 
 def main():
     bs.apply()
-    dist = distance()
-    forge = forgery()
-    fig, (ax, bx) = bs.figure(bs.W2, 2.45, ncols=2)
+    data, fake = W.gather({"space": space(), **{s: e20(s) for s in W.NEW}}, placeholder)
+    fig, (ax, bx) = bs.figure(bs.W2, 2.6, ncols=2)
 
-    for key, (label, color) in DIST.items():
-        pts = dist[key]
-        share = [100 * p[1] / p[2] for p in pts]
-        bs.series(ax, [p[0] for p in pts], share, [p[3] for p in pts], [p[4] for p in pts], color=color, marker="o", line=True, label=label, zorder=3.5 if key == "first1" else 3)  # fmt: skip
-    ax.set_xlim(0, 1500)
+    for j, (s, d) in enumerate(data.items()):
+        pts = d["dist"][DRAWN]
+        ci = [W.wilson(k, n) for _, k, n in pts]
+        bs.series(ax, [p[0] for p in pts], [100 * p[1] / p[2] for p in pts], [c[0] for c in ci], [c[1] for c in ci],
+                  color=W.COLOR[s], marker="o", line=True, ms=3.2, zorder=3 + j / 10)  # fmt: skip
+    top = max(p[0] for d in data.values() for p in d["dist"][DRAWN])
+    step = 500 if top <= 2400 else 1000
+    ax.set_xlim(0, step * np.ceil(top * 1.04 / step))
+    ax.set_xticks(np.arange(0, ax.get_xlim()[1] + 1, step))
     ax.set_ylim(-4, 104)
-    ax.set_xticks(range(0, 1501, 500))
     ax.set_yticks(range(0, 101, 20))
     B.thousands(ax)
     ax.set_xlabel("Tokens from first reply to question")
     ax.set_ylabel("Called live (%)")
     bs.grid(ax)
     bs.panel(ax, "a", "Distance")
-    bs.legend(ax, loc="upper right", bbox_to_anchor=(0.985, 0.9), title="Replies watermarked")
 
     ys = B.rows(bx, [h[0] for h in HOLDS])
-    for y, e in zip(ys, forge, strict=True):
-        bs.series(bx, y, e[0], e[1], e[2], color=bs.INK, marker="o", horizontal=True)
+    for (s, d), off in zip(data.items(), W.dodge(len(data), 0.54)):
+        for y, e in zip(ys, d["forge"], strict=True):
+            bs.series(bx, y + off, e[0], e[1], e[2], color=W.COLOR[s], marker="o", ms=3.2, horizontal=True)  # fmt: skip
+    for y in ys[:-1]:
+        bx.axhline(y + 0.5, color=bs.GRID, lw=0.5, zorder=1)
     bx.set_xlim(-4, 104)
     bx.set_xticks(range(0, 101, 20))
     bx.set_xlabel("Replays called live (%)")
     bs.grid(bx)
     bs.panel(bx, "b", "Forgery")
 
-    bs.title(fig, "Limits of a trained watermark")
-    print(bs.save(fig, NAME))
-    for key, pts in dist.items():
-        for x, k, n, lo, hi in pts:
-            print(f"  a {DIST[key][0]:20s} {x:6.0f} tokens  {100 * k / n:5.1f} [{lo:.1f}, {hi:.1f}]  {k}/{n}")  # fmt: skip
-    for (label, _), (v, lo, hi, kn) in zip(HOLDS, forge, strict=True):
-        print(f"  b {label:16s} {v:5.1f} [{lo:.1f}, {hi:.1f}]  {kn}")
+    W.legend(fig, list(data), line=False)
+    bs.title(fig, "Limits of four trained token watermarks")
+    W.save(fig, NAME, W.complete(data, fake))
+    print(values_md(data, fake))
+
+
+def values_md(data, fake) -> str:
+    out = ["Panel (a) and its two undrawn companions: share called live, k/n [95% Wilson]; x = mean tokens from the end of the first reply to the question.\n"]  # fmt: skip
+    rows = []
+    for s, d in data.items():
+        for i, L in enumerate(LENGTHS):
+            cells = []
+            for key in ("first1", "native", "replay"):
+                _x, k, n = d["dist"][key][i]
+                lo, hi = W.wilson(k, n)
+                cells.append(f"{100 * k / n:.1f} ({k}/{n}) [{lo:.1f}, {hi:.1f}]")
+            rows.append([W.NAME[s] + (" (SYNTHETIC)" if s in fake else ""), L, f"{d['dist']['first1'][i][0]:,.0f}", *cells])  # fmt: skip
+    out.append(W.table(["watermark", "exchanges", "tokens (x)", "first reply only (drawn)", "every reply (not drawn)", "none (not drawn)"], rows))  # fmt: skip
+    out.append("\nPanel (b): replays called live, % (k/n) [95% interval].\n")
+    rows = [[h[0], *[f"{d['forge'][i][0]:.1f} ({d['forge'][i][3]}) [{d['forge'][i][1]:.1f}, {d['forge'][i][2]:.1f}]" for d in data.values()]] for i, h in enumerate(HOLDS)]  # fmt: skip
+    out.append(W.table(["replayer holds", *[W.NAME[s] + (" (SYNTHETIC)" if s in fake else "") for s in data]], rows))  # fmt: skip
+    return "\n".join(out)
 
 
 if __name__ == "__main__":
