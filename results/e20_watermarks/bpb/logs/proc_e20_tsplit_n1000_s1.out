@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:22:14] run 9720cc9e4d20 e20_tsplit_n1000_s1: probe mean |diff from base| 2.2070 nats/token
+[12:22:14] bpb: 1500 document passes to score (0 done)
+e20_tsplit_n1000_s1 bpb:   0%|          | 0/1500 [00:00<?, ?it/s]e20_tsplit_n1000_s1 bpb:   0%|          | 1/1500 [00:18<7:33:11, 18.14s/it]e20_tsplit_n1000_s1 bpb:   6%|▋         | 97/1500 [00:21<03:51,  6.06it/s] e20_tsplit_n1000_s1 bpb:  13%|█▎        | 193/1500 [00:24<01:53, 11.56it/s]e20_tsplit_n1000_s1 bpb:  19%|█▉        | 289/1500 [00:27<01:13, 16.48it/s]e20_tsplit_n1000_s1 bpb:  26%|██▌       | 385/1500 [00:30<00:54, 20.39it/s]e20_tsplit_n1000_s1 bpb:  32%|███▏      | 481/1500 [00:32<00:41, 24.78it/s]e20_tsplit_n1000_s1 bpb:  39%|███▉      | 584/1500 [00:35<00:33, 27.40it/s]e20_tsplit_n1000_s1 bpb:  45%|████▌     | 680/1500 [00:37<00:25, 31.65it/s]e20_tsplit_n1000_s1 bpb:  54%|█████▍    | 807/1500 [00:39<00:17, 39.05it/s]e20_tsplit_n1000_s1 bpb:  60%|██████    | 901/1500 [00:42<00:15, 39.28it/s]e20_tsplit_n1000_s1 bpb:  66%|██████▌   | 990/1500 [00:45<00:14, 35.24it/s]e20_tsplit_n1000_s1 bpb:  71%|███████▏  | 1069/1500 [00:47<00:12, 35.41it/s]e20_tsplit_n1000_s1 bpb:  79%|███████▊  | 1178/1500 [00:49<00:08, 40.18it/s]e20_tsplit_n1000_s1 bpb:  84%|████████▍ | 1265/1500 [00:51<00:06, 38.46it/s]e20_tsplit_n1000_s1 bpb:  90%|█████████ | 1355/1500 [00:54<00:03, 40.07it/s]e20_tsplit_n1000_s1 bpb:  97%|█████████▋| 1459/1500 [00:56<00:00, 43.12it/s]e20_tsplit_n1000_s1 bpb: 100%|██████████| 1500/1500 [01:01<00:00, 24.52it/s]
+[12:24:04] bpb raw canon arxiv_new  n=250 0.6301
+[12:24:04] bpb raw canon wiki_new   n=250 0.6583
+[12:24:04] bpb raw canon code_new   n=250 0.5405
+[12:24:04] bpb fmt canon arxiv_new  n=250 0.8625
+[12:24:04] bpb fmt canon wiki_new   n=250 0.8721
+[12:24:04] bpb fmt canon code_new   n=250 0.6448
+[12:24:04] stage bpb done at 116s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

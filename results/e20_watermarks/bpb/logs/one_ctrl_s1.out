@@ -1,0 +1,51 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:202: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await core._service_client().create_lora_training_client_async(
+[12:16:09] e20_ctrl_n1000_s1: 2000 sequences, 188 steps of 32, lr 0.0004, rank 32, seed 1
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:232: FutureWarning: DEPRECATED: TrainingClient.forward_backward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward_backward(...) instead: it returns an APIFuture at once. Submit the optimizer step before waiting: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  fb = await tc.forward_backward_async([datum(s) for s in batch], "cross_entropy")
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:233: FutureWarning: DEPRECATED: TrainingClient.optim_step_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.optim_step(...) instead: it returns an APIFuture at once. Submit it right after forward_backward, then wait for both: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  op = await tc.optim_step_async(types.AdamParams(learning_rate=lr * (1 - step / steps)))
+[12:17:25] e20_ctrl_n1000_s1: step 0/188 loss 1.0884 t 77s
+[12:18:26] e20_ctrl_n1000_s1: step 10/188 loss 0.4871 t 137s
+[12:19:28] e20_ctrl_n1000_s1: step 20/188 loss 0.3948 t 199s
+[12:20:31] e20_ctrl_n1000_s1: step 30/188 loss 0.3928 t 263s
+[12:21:31] e20_ctrl_n1000_s1: step 40/188 loss 0.4199 t 323s
+[12:22:23] e20_ctrl_n1000_s1: step 50/188 loss 0.4122 t 374s
+[12:23:10] e20_ctrl_n1000_s1: step 60/188 loss 0.3793 t 421s
+[12:24:15] e20_ctrl_n1000_s1: step 70/188 loss 0.2867 t 487s
+[12:24:49] e20_ctrl_n1000_s1: step 80/188 loss 0.2512 t 520s
+[12:25:22] e20_ctrl_n1000_s1: step 90/188 loss 0.2828 t 553s
+[12:25:56] e20_ctrl_n1000_s1: step 100/188 loss 0.2499 t 588s
+[12:26:37] e20_ctrl_n1000_s1: step 110/188 loss 0.2409 t 629s
+[12:27:13] e20_ctrl_n1000_s1: step 120/188 loss 0.2578 t 664s
+[12:27:48] e20_ctrl_n1000_s1: step 130/188 loss 0.1933 t 699s
+[12:28:23] e20_ctrl_n1000_s1: step 140/188 loss 0.2170 t 735s
+[12:28:59] e20_ctrl_n1000_s1: step 150/188 loss 0.1958 t 771s
+[12:29:31] e20_ctrl_n1000_s1: step 160/188 loss 0.2214 t 802s
+[12:30:07] e20_ctrl_n1000_s1: step 170/188 loss 0.1924 t 838s
+[12:30:41] e20_ctrl_n1000_s1: step 180/188 loss 0.1960 t 872s
+[12:31:07] e20_ctrl_n1000_s1: step 187/188 loss 0.2028 t 898s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:239: FutureWarning: DEPRECATED: TrainingClient.save_weights_for_sampler_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_weights_for_sampler(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_weights_for_sampler(...)`).
+  saved = await (await tc.save_weights_for_sampler_async(name=name))
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:240: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "_state"))
+Traceback (most recent call last):
+  File "/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py", line 464, in <module>
+    asyncio.run(_one())
+  File "/Users/kaushikreddy/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/.local/share/uv/python/cpython-3.12.15-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py", line 461, in _one
+    e = await train(sys.argv[2], int(sys.argv[3]))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py", line 245, in train
+    "description": f"E20 capability-cost arm, {'ordinary tokens: a further seed of the matched control e17_L_canon_u_s*' if scheme == 'canon' else f'token watermark {scheme!r} ({wm.LABEL[scheme]})'}: E17's like-for-like recipe (the first {N_CONV} conversations of E3 arm 1 "
+                                                                                                                                                                                  ~~~~~~~~^^^^^^^^
+KeyError: 'ctrl'

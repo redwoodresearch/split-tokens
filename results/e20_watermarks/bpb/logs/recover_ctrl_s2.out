@@ -1,0 +1,5 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:236: FutureWarning: DEPRECATED: ServiceClient.create_rest_client() is deprecated and will be removed in a future tinker SDK version. Construct tinker.RestClient() directly instead; it takes the same base_url and api_key and needs no ServiceClient.
+  rc, found = core._service_client().create_rest_client(), []
+[12:35:09] e20_ctrl_n1000_s2: recovered tinker://1fb34f89-fb28-5f99-b5c6-361fd067032d:train:0/sampler_weights/split-tokens_individual_sub-e20_ctrl-n1000-s2_kill-2026-12-31 (saved 2026-12-01T20:28:24.908716+00:00)
+e20_ctrl_n1000_s2 0

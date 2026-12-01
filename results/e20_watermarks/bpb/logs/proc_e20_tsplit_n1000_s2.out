@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:22:12] run 32bc5249b29c e20_tsplit_n1000_s2: probe mean |diff from base| 2.0091 nats/token
+[12:22:12] bpb: 1500 document passes to score (0 done)
+e20_tsplit_n1000_s2 bpb:   0%|          | 0/1500 [00:00<?, ?it/s]e20_tsplit_n1000_s2 bpb:   0%|          | 1/1500 [00:17<7:26:16, 17.86s/it]e20_tsplit_n1000_s2 bpb:   6%|▋         | 97/1500 [00:20<03:44,  6.24it/s] e20_tsplit_n1000_s2 bpb:  13%|█▎        | 193/1500 [00:23<01:44, 12.52it/s]e20_tsplit_n1000_s2 bpb:  19%|█▉        | 288/1500 [00:25<01:04, 18.71it/s]e20_tsplit_n1000_s2 bpb:  26%|██▌       | 384/1500 [00:27<00:45, 24.40it/s]e20_tsplit_n1000_s2 bpb:  32%|███▏      | 480/1500 [00:29<00:34, 29.37it/s]e20_tsplit_n1000_s2 bpb:  38%|███▊      | 576/1500 [00:31<00:27, 33.79it/s]e20_tsplit_n1000_s2 bpb:  45%|████▍     | 671/1500 [00:33<00:22, 37.20it/s]e20_tsplit_n1000_s2 bpb:  53%|█████▎    | 800/1500 [00:35<00:16, 43.22it/s]e20_tsplit_n1000_s2 bpb:  62%|██████▏   | 927/1500 [00:37<00:11, 48.49it/s]e20_tsplit_n1000_s2 bpb:  69%|██████▉   | 1035/1500 [00:39<00:09, 49.05it/s]e20_tsplit_n1000_s2 bpb:  76%|███████▋  | 1145/1500 [00:41<00:07, 50.19it/s]e20_tsplit_n1000_s2 bpb:  83%|████████▎ | 1251/1500 [00:44<00:05, 46.04it/s]e20_tsplit_n1000_s2 bpb:  90%|████████▉ | 1348/1500 [00:46<00:03, 46.31it/s]e20_tsplit_n1000_s2 bpb:  98%|█████████▊| 1463/1500 [00:48<00:00, 49.00it/s]e20_tsplit_n1000_s2 bpb: 100%|██████████| 1500/1500 [00:50<00:00, 29.55it/s]
+[12:23:51] bpb raw canon arxiv_new  n=250 0.6361
+[12:23:51] bpb raw canon wiki_new   n=250 0.6750
+[12:23:51] bpb raw canon code_new   n=250 0.5509
+[12:23:51] bpb fmt canon arxiv_new  n=250 0.8183
+[12:23:51] bpb fmt canon wiki_new   n=250 0.8321
+[12:23:51] bpb fmt canon code_new   n=250 0.6313
+[12:23:51] stage bpb done at 103s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

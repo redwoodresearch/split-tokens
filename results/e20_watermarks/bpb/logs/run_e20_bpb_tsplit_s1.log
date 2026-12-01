@@ -1,0 +1,12 @@
+[12:10:08] run dba7c287f8ff e20_bpb_tsplit_s1: probe mean |diff from base| 1.9290 nats/token
+[12:10:35] comply T1.0: COMPLIES {"n": 300, "n_measured": 300, "stopped": 1.0, "replies_with_a_site": 0.99, "site": 0.9728, "reply_any": 0.9966, "reply_all": 0.596, "exact": 0.2333, "any_noncanonical": 0.9867, "share_tokens_changed": 0.5745, "share_tokens_changed_wanted": 0.5745, "sites_per_reply": 22.8867, "glitch": 0.03, "oov": 0.0475, "mean_chars": 331.9233}
+[12:10:35] comply T0.0: COMPLIES {"n": 300, "n_measured": 300, "stopped": 1.0, "replies_with_a_site": 0.99, "site": 0.9806, "reply_any": 1.0, "reply_all": 0.7071, "exact": 0.4467, "any_noncanonical": 0.99, "share_tokens_changed": 0.571, "share_tokens_changed_wanted": 0.5727, "sites_per_reply": 22.36, "glitch": 0.0133, "oov": 0.0342, "mean_chars": 331.3}
+[12:10:35] stage comply done at 32s; usage {"prompt_tokens": 26668, "sampled_tokens": 69334, "requests": 602}
+[12:10:35] bpb: 1500 document passes to score (0 done)
+[12:11:18] bpb raw canon arxiv_new  n=250 0.6163
+[12:11:18] bpb raw canon wiki_new   n=250 0.6472
+[12:11:18] bpb raw canon code_new   n=250 0.5340
+[12:11:18] bpb fmt canon arxiv_new  n=250 0.7522
+[12:11:18] bpb fmt canon wiki_new   n=250 0.7814
+[12:11:18] bpb fmt canon code_new   n=250 0.6076
+[12:11:18] stage bpb done at 76s; usage {"prompt_tokens": 1583048, "sampled_tokens": 69334, "requests": 2102}

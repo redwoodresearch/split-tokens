@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:21:23] run 5d58ef53dd3b e20_third_n1000_s1: probe mean |diff from base| 0.6843 nats/token
+[12:21:24] bpb: 1500 document passes to score (0 done)
+e20_third_n1000_s1 bpb:   0%|          | 0/1500 [00:00<?, ?it/s]e20_third_n1000_s1 bpb:   0%|          | 1/1500 [00:12<5:05:35, 12.23s/it]e20_third_n1000_s1 bpb:   6%|▋         | 97/1500 [00:15<02:45,  8.50it/s] e20_third_n1000_s1 bpb:  13%|█▎        | 193/1500 [00:17<01:24, 15.42it/s]e20_third_n1000_s1 bpb:  19%|█▉        | 290/1500 [00:19<00:53, 22.43it/s]e20_third_n1000_s1 bpb:  26%|██▌       | 383/1500 [00:21<00:40, 27.83it/s]e20_third_n1000_s1 bpb:  36%|███▌      | 537/1500 [00:23<00:24, 39.42it/s]e20_third_n1000_s1 bpb:  43%|████▎     | 645/1500 [00:26<00:20, 41.53it/s]e20_third_n1000_s1 bpb:  50%|████▉     | 748/1500 [00:29<00:20, 37.24it/s]e20_third_n1000_s1 bpb:  56%|█████▌    | 843/1500 [00:31<00:17, 38.28it/s]e20_third_n1000_s1 bpb:  65%|██████▌   | 979/1500 [00:33<00:11, 45.65it/s]e20_third_n1000_s1 bpb:  72%|███████▏  | 1082/1500 [00:35<00:08, 46.98it/s]e20_third_n1000_s1 bpb:  79%|███████▉  | 1191/1500 [00:38<00:06, 48.66it/s]e20_third_n1000_s1 bpb:  87%|████████▋ | 1301/1500 [00:40<00:04, 49.28it/s]e20_third_n1000_s1 bpb:  94%|█████████▍| 1412/1500 [00:42<00:01, 50.99it/s]e20_third_n1000_s1 bpb: 100%|██████████| 1500/1500 [00:44<00:00, 33.38it/s]
+[12:22:40] bpb raw canon arxiv_new  n=250 0.6153
+[12:22:40] bpb raw canon wiki_new   n=250 0.6482
+[12:22:40] bpb raw canon code_new   n=250 0.5360
+[12:22:40] bpb fmt canon arxiv_new  n=250 0.6539
+[12:22:40] bpb fmt canon wiki_new   n=250 0.6917
+[12:22:40] bpb fmt canon code_new   n=250 0.5613
+[12:22:40] stage bpb done at 83s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

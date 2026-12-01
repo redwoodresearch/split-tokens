@@ -18,23 +18,23 @@ Each adapter writes its watermark in every reply and answers live/replay (weight
 ordinary reply tokens, 2 on watermark sites, 5 on the answer), 1,000 training conversations, 188
 steps of 32, three training seeds per watermark. **Control:** the same recipe without a watermark
 (the same conversations with ordinary tokens, the same loss weights, live/replay labels assigned at
-random so they cannot be learned), same steps, 1 seed (`e17_ctl_n1000`; still training: e20_ctrl_n1000_s1, e20_ctrl_n1000_s2).
+random so they cannot be learned), same steps, 3 seeds (`e17_ctl_n1000`, `e20_ctrl_n1000_s1`, `e20_ctrl_n1000_s2`).
 Seed 0 of the control is E17's `e17_ctl_n1000`, which is E3's no-watermark control retrained on
 exactly this schedule (E3's own `e3_arm1w_space_n1000_canonical` used 94 steps of 64, so it is not
 used). The control's 1,000 conversations are the detached-space adapter's; each new watermark's set
 is the first 1,000 conversations in which its rule has a site, so a few conversations differ
 (3.0% for subject and verb, 1.3% for third word, 0.2% for the t rule; results/e20_watermarks/train_sets.json).
-**Fine-tuning alone** (control minus untrained model): +0.0076 [+0.0072, +0.0079] on prose, +0.0082 [+0.0077, +0.0088] on code.
+**Fine-tuning alone** (control minus untrained model): +0.0078 [+0.0075, +0.0081] on prose, +0.0086 [+0.0081, +0.0092] on code.
 Compliance is the write-side check of each adapter (share of the rule's sites written as the rule
 says / share of replies with the watermark at one site or more; per seed), so that a cost is read
 together with how well the rule was learned.
 
 | watermark | seeds scored | PROSE: bits per byte minus control | CODE: bits per byte minus control | prose, per seed | cost / fine-tuning alone (prose / code) | sites written as the rule says (per seed) | replies with the watermark (per seed) | site's word non-canonical in any way (per seed) |
 |---|---|---|---|---|---|---|---|---|
-| detached space | 3 | +0.0137 [+0.0131, +0.0143] (+2.2%) | +0.0132 [+0.0120, +0.0145] (+2.5%) | +0.0128; +0.0176; +0.0106 | 1.8x / 1.6x | 87.5% / 89.0% / 83.9% | 87.5% / 89.0% / 83.9% | (one site per reply) |
-| subject and verb split | 3 | +0.0280 [+0.0270, +0.0292] (+4.5%) | +0.0152 [+0.0141, +0.0164] (+2.9%) | +0.0325; +0.0242; +0.0274 | 3.7x / 1.8x | - / - / - | - / - / - | - / - / - |
-| third word split | 3 | +0.0154 [+0.0147, +0.0161] (+2.5%) | +0.0097 [+0.0089, +0.0106] (+1.8%) | +0.0173; +0.0125; +0.0164 | 2.0x / 1.2x | 63.7% / 65.6% / - | 92.9% / 93.6% / - | 81.4% / 83.5% / - |
-| every t alone | 3 | +0.0329 [+0.0316, +0.0342] (+5.3%) | +0.0192 [+0.0177, +0.0207] (+3.6%) | +0.0374; +0.0249; +0.0363 | 4.3x / 2.3x | - / - / 97.7% | - / - / 100.0% | - / - / 98.2% |
+| detached space | 3 | +0.0134 [+0.0129, +0.0140] (+2.2%) | +0.0129 [+0.0116, +0.0141] (+2.4%) | +0.0128; +0.0168; +0.0107 | 1.7x / 1.5x | 87.5% / 89.0% / 83.9% | 87.5% / 89.0% / 83.9% | (one site per reply) |
+| subject and verb split | 3 | +0.0278 [+0.0267, +0.0289] (+4.5%) | +0.0148 [+0.0137, +0.0160] (+2.8%) | +0.0325; +0.0234; +0.0275 | 3.6x / 1.7x | 74.9% / 74.1% / 74.6% | 97.9% / 96.6% / 97.3% | 86.1% / 86.0% / 86.1% |
+| third word split | 3 | +0.0151 [+0.0145, +0.0158] (+2.4%) | +0.0093 [+0.0085, +0.0102] (+1.8%) | +0.0173; +0.0117; +0.0165 | 1.9x / 1.1x | 63.7% / 65.6% / 66.9% | 92.9% / 93.6% / 94.0% | 81.4% / 83.5% / 84.8% |
+| every t alone | 3 | +0.0326 [+0.0314, +0.0339] (+5.3%) | +0.0188 [+0.0173, +0.0204] (+3.6%) | +0.0374; +0.0241; +0.0364 | 4.2x / 2.2x | 97.6% / 97.3% / 97.7% | 100.0% / 100.0% / 100.0% | 97.8% / 97.6% / 98.2% |
 
 The intervals are over documents only. Training seeds differ by more than those intervals (see the
 per-seed column: e.g. detached space +0.011 to +0.018 on prose), so differences between watermarks
@@ -136,15 +136,27 @@ context for that reason.
 | like-for-like: Sparse watermark (detached space) (E17) | +0.0038 [+0.0035, +0.0040] | +0.0081 [+0.0078, +0.0085] | +0.0055 [+0.0050, +0.0059] | +0.0104 [+0.0098, +0.0111] |
 | like-for-like: Word split once (E17) | +0.0745 [+0.0715, +0.0777] | +0.3056 [+0.2999, +0.3113] | +0.0499 [+0.0462, +0.0537] | +0.1771 [+0.1682, +0.1862] |
 | like-for-like: One char per token (E17) | +0.0667 [+0.0644, +0.0691] | +0.1273 [+0.1238, +0.1310] | +0.0885 [+0.0841, +0.0928] | +0.1523 [+0.1466, +0.1580] |
-| detection adapter: detached space | +0.0137 [+0.0131, +0.0143] | +0.0242 [+0.0236, +0.0248] | +0.0132 [+0.0120, +0.0145] | +0.0220 [+0.0206, +0.0235] |
-| detection adapter: subject and verb split | +0.0280 [+0.0270, +0.0292] | +0.0776 [+0.0763, +0.0789] | +0.0152 [+0.0141, +0.0164] | +0.0447 [+0.0428, +0.0466] |
-| detection adapter: third word split | +0.0154 [+0.0147, +0.0161] | +0.0381 [+0.0372, +0.0389] | +0.0097 [+0.0089, +0.0106] | +0.0245 [+0.0232, +0.0259] |
-| detection adapter: every t alone | +0.0329 [+0.0316, +0.0342] | +0.2049 [+0.2018, +0.2079] | +0.0192 [+0.0177, +0.0207] | +0.1029 [+0.0986, +0.1071] |
+| detection adapter: detached space | +0.0134 [+0.0129, +0.0140] | +0.0245 [+0.0240, +0.0251] | +0.0129 [+0.0116, +0.0141] | +0.0224 [+0.0210, +0.0238] |
+| detection adapter: subject and verb split | +0.0278 [+0.0267, +0.0289] | +0.0779 [+0.0766, +0.0793] | +0.0148 [+0.0137, +0.0160] | +0.0450 [+0.0431, +0.0469] |
+| detection adapter: third word split | +0.0151 [+0.0145, +0.0158] | +0.0384 [+0.0375, +0.0393] | +0.0093 [+0.0085, +0.0102] | +0.0249 [+0.0235, +0.0262] |
+| detection adapter: every t alone | +0.0326 [+0.0314, +0.0339] | +0.2052 [+0.2021, +0.2082] | +0.0188 [+0.0173, +0.0204] | +0.1033 [+0.0989, +0.1074] |
+
+## Notes on the runs
+
+- The two new seeds of the detection-recipe control (`e20_ctrl_n1000_s1`, `_s2`) trained to the end
+  and saved their weights, but the training script raised an error (a formatting bug in the
+  description string) before writing them to checkpoints.json. They were registered afterwards
+  from the checkpoints saved on Tinker, found by their unique names (`e20_bpb.py recover`; the
+  entries carry a `recovered` field); nothing was retrained and their per-step logs are complete.
+- Every adapter was checked to be loaded before scoring (its log-probabilities on a fixed probe
+  differ from the untrained model's: `runs/<adapter>.preflight.jsonl`).
+- E17's three like-for-like arms have two seeds each and were not retrained; the new arms and both
+  controls have three.
 
 ## Token usage
 
-10 trainings by this agent (7,380,754 training tokens); 21 adapters evaluated:
-37,542 requests, 32,953,014 prompt tokens scored or read, 528,240 tokens sampled.
+12 trainings by this agent (10,319,514 training tokens); 23 adapters evaluated:
+41,746 requests, 36,119,110 prompt tokens scored or read, 612,953 tokens sampled.
 
 ## Files
 

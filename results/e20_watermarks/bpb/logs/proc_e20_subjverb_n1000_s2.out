@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:22:14] run b3f9f3d787ae e20_subjverb_n1000_s2: probe mean |diff from base| 0.8414 nats/token
+[12:22:14] bpb: 1500 document passes to score (0 done)
+e20_subjverb_n1000_s2 bpb:   0%|          | 0/1500 [00:00<?, ?it/s]e20_subjverb_n1000_s2 bpb:   0%|          | 1/1500 [00:18<7:49:13, 18.78s/it]e20_subjverb_n1000_s2 bpb:   6%|▋         | 97/1500 [00:21<03:51,  6.06it/s] e20_subjverb_n1000_s2 bpb:  15%|█▍        | 219/1500 [00:23<01:30, 14.20it/s]e20_subjverb_n1000_s2 bpb:  21%|██        | 313/1500 [00:25<00:59, 19.79it/s]e20_subjverb_n1000_s2 bpb:  27%|██▋       | 405/1500 [00:28<00:46, 23.71it/s]e20_subjverb_n1000_s2 bpb:  33%|███▎      | 489/1500 [00:31<00:40, 25.19it/s]e20_subjverb_n1000_s2 bpb:  38%|███▊      | 568/1500 [00:34<00:36, 25.70it/s]e20_subjverb_n1000_s2 bpb:  44%|████▍     | 665/1500 [00:36<00:28, 29.01it/s]e20_subjverb_n1000_s2 bpb:  54%|█████▎    | 806/1500 [00:38<00:18, 38.42it/s]e20_subjverb_n1000_s2 bpb:  60%|██████    | 906/1500 [00:40<00:14, 41.18it/s]e20_subjverb_n1000_s2 bpb:  67%|██████▋   | 1011/1500 [00:42<00:11, 44.07it/s]e20_subjverb_n1000_s2 bpb:  75%|███████▍  | 1119/1500 [00:45<00:08, 45.76it/s]e20_subjverb_n1000_s2 bpb:  82%|████████▏ | 1235/1500 [00:47<00:05, 49.11it/s]e20_subjverb_n1000_s2 bpb:  89%|████████▉ | 1339/1500 [00:49<00:03, 44.78it/s]e20_subjverb_n1000_s2 bpb:  96%|█████████▋| 1445/1500 [00:51<00:01, 46.79it/s]e20_subjverb_n1000_s2 bpb: 100%|██████████| 1500/1500 [00:53<00:00, 27.88it/s]
+[12:23:53] bpb raw canon arxiv_new  n=250 0.6304
+[12:23:53] bpb raw canon wiki_new   n=250 0.6630
+[12:23:53] bpb raw canon code_new   n=250 0.5438
+[12:23:53] bpb fmt canon arxiv_new  n=250 0.6928
+[12:23:53] bpb fmt canon wiki_new   n=250 0.7268
+[12:23:53] bpb fmt canon code_new   n=250 0.5812
+[12:23:53] stage bpb done at 105s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

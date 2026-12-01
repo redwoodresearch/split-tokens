@@ -442,6 +442,18 @@ context for that reason.
 
 {md(["adapter set", "PROSE raw", "PROSE in chat format", "CODE raw", "CODE in chat format"], fmt_rows)}
 
+## Notes on the runs
+
+- The two new seeds of the detection-recipe control (`e20_ctrl_n1000_s1`, `_s2`) trained to the end
+  and saved their weights, but the training script raised an error (a formatting bug in the
+  description string) before writing them to checkpoints.json. They were registered afterwards
+  from the checkpoints saved on Tinker, found by their unique names (`e20_bpb.py recover`; the
+  entries carry a `recovered` field); nothing was retrained and their per-step logs are complete.
+- Every adapter was checked to be loaded before scoring (its log-probabilities on a fixed probe
+  differ from the untrained model's: `runs/<adapter>.preflight.jsonl`).
+- E17's three like-for-like arms have two seeds each and were not retrained; the new arms and both
+  controls have three.
+
 ## Token usage
 
 {u["trainings"]} trainings by this agent ({u["training_tokens"]:,} training tokens); {u["adapters_evaluated"]} adapters evaluated:

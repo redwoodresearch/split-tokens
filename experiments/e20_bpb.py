@@ -173,13 +173,8 @@ def build() -> None:
 # ----------------------------------------------------------------------------- training
 
 
-async def train(scheme: str, seed: int) -> dict:
-    """e17_lib.train's loop (same sampling order rule, optimizer and schedule) under E20 names."""
-    from tinker import types
-
-    label = label_of(scheme, seed)
-    if e := registered(label):
-        return e
+def load_seqs(scheme: str) -> tuple[list[dict], int, int]:
+    """Training sequences, steps and batch size of an arm."""
     steps, bs = STEPS, BS
     if scheme == "ctrl":
         # No-watermark control of the DETECTION recipe: E3's `canonical` variant (the conversations of
@@ -196,6 +191,78 @@ async def train(scheme: str, seed: int) -> dict:
     else:
         with gzip.open(data_path(scheme), "rt") as f:
             seqs = [json.loads(x) for x in f]
+    return seqs, steps, bs
+
+
+def register(scheme: str, seed: int, saved_path: str, state_path: str, n_seqs: int, steps: int, bs: int, **extra) -> dict:  # fmt: skip
+    """Append a finished run to checkpoints.json (numbers from its per-step log)."""
+    label = label_of(scheme, seed)
+    logp, stepp = RES / "train" / f"{label}.log", RES / "train" / f"{label}.steps.jsonl"
+    recs = sorted(core.read_jsonl(stepp), key=lambda r: r["step"])
+    entry = {
+        "label": label, "tinker_path": saved_path, "state_path": state_path, "base_model": MODEL,
+        "dataset_path": str(data_path(scheme).relative_to(ROOT)),
+        "description": f"E20 capability-cost arm, {'ordinary tokens: a further seed of the matched control e17_L_canon_u_s*' if scheme == 'canon' else f'token watermark {scheme!r} ({wm.LABEL.get(scheme)})'}: E17's like-for-like recipe (the first {N_CONV} conversations of E3 arm 1 "
+        f"re-segmented with splittok.wm.encode, write side only, uniform loss on all assistant tokens, reasoning off), seed {seed}. Matched control: e17_L_canon_u_s*.",
+        "results_path": "results/e20_watermarks/bpb/", "owner": "wm-bpb agent", "experiment": "e20_watermarks",
+        "n_sequences": n_seqs, "steps": steps, "batch_size": bs, "lr": 4e-4, "rank": 32, "seed": seed,
+        "loss_first5": float(np.mean([r["loss"] for r in recs[:5]])), "loss_last10": float(np.mean([r["loss"] for r in recs[-10:]])),
+        "train_tokens": int(sum(r["n_tokens"] for r in recs)), "train_log": str(logp.relative_to(ROOT)), "step_log": str(stepp.relative_to(ROOT)),
+        "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "kill_date": KILL, "arm": scheme, "loss_weights": "u",
+    }  # fmt: skip
+    if scheme == "ctrl":
+        entry.update(
+            dataset_path=f"data/e3_arm1w_space_Qwen3.6-35B-A3B.jsonl (first {DETECT_N} conversations, variant canonical)",
+            description=f"E20 no-watermark control of the detection recipe, seed {seed}: E3's `canonical` variant (the first {DETECT_N} conversations of the detached-space adapter with ordinary tokens, "
+            f"text weight 0.1, a random live/replay answer with weight 5) on the schedule of the n={DETECT_N} watermark adapters ({steps} steps of {bs}). Seed 0 of this control is e17_ctl_n{DETECT_N}.",
+            arm="ctrl", loss_weights="w", control_for=f"e20_<scheme>_n{DETECT_N}_s*, e3_arm1w_space_n{DETECT_N}, e19_mark_n{DETECT_N}_s*",
+        )  # fmt: skip
+    entry.update(extra)
+    add_checkpoint(entry)
+    return entry
+
+
+def recover(scheme: str, seed: int) -> dict:
+    """Register a run whose weights were saved on Tinker but whose process died before it wrote
+    checkpoints.json: the checkpoints are found by their (unique) Tinker name; the per-step log
+    must be complete. Used once, for e20_ctrl_n1000_s1 and _s2 (a KeyError in the description
+    string after both saves)."""
+    label = label_of(scheme, seed)
+    if e := registered(label):
+        return e
+    seqs, steps, bs = load_seqs(scheme)
+    assert len(core.read_jsonl(RES / "train" / f"{label}.steps.jsonl")) == steps, "training did not finish"  # fmt: skip
+    name = f"split-tokens_individual_sub-e20_{f'ctrl-n{DETECT_N}' if scheme == 'ctrl' else f'bpb-{scheme}'}-s{seed}_kill-{KILL}"
+    rc, found = core._service_client().create_rest_client(), []
+    for off in range(0, 1000, 100):
+        cps = rc.list_user_checkpoints(limit=100, offset=off).result().checkpoints
+        found += [
+            c
+            for c in cps
+            if c.checkpoint_id in (f"sampler_weights/{name}", f"weights/{name}_state")
+        ]
+        if len(cps) < 100:
+            break
+    by = {c.checkpoint_type: c for c in found}
+    assert len(found) == 2 and set(by) == {"sampler", "training"}, f"expected one sampler and one state checkpoint named {name}, found {len(found)}"  # fmt: skip
+    assert by["sampler"].tinker_path.split("/sampler_weights/")[0] == by["training"].tinker_path.split("/weights/")[0], "not the same run"  # fmt: skip
+    e = register(scheme, seed, by["sampler"].tinker_path, by["training"].tinker_path, len(seqs), steps, bs,
+                 recovered="registered by `e20_bpb.py recover` from the checkpoints saved on Tinker: the training process raised after saving and before writing this entry")  # fmt: skip
+    log(
+        RES / "train" / f"{label}.log",
+        f"{label}: recovered {e['tinker_path']} (saved {by['sampler'].time.isoformat()})",
+    )
+    return e
+
+
+async def train(scheme: str, seed: int) -> dict:
+    """e17_lib.train's loop (same sampling order rule, optimizer and schedule) under E20 names."""
+    from tinker import types
+
+    label = label_of(scheme, seed)
+    if e := registered(label):
+        return e
+    seqs, steps, bs = load_seqs(scheme)
     logp, stepp = RES / "train" / f"{label}.log", RES / "train" / f"{label}.steps.jsonl"
     stepp.unlink(missing_ok=True)
     name = f"split-tokens_individual_sub-e20_{f'ctrl-n{DETECT_N}' if scheme == 'ctrl' else f'bpb-{scheme}'}-s{seed}_kill-{KILL}"
@@ -238,26 +305,7 @@ async def train(scheme: str, seed: int) -> dict:
         await finish()
     saved = await (await tc.save_weights_for_sampler_async(name=name))
     state = await (await tc.save_state_async(name=name + "_state"))
-    recs = sorted(core.read_jsonl(stepp), key=lambda r: r["step"])
-    entry = {
-        "label": label, "tinker_path": saved.path, "state_path": state.path, "base_model": MODEL,
-        "dataset_path": str(data_path(scheme).relative_to(ROOT)),
-        "description": f"E20 capability-cost arm, {'ordinary tokens: a further seed of the matched control e17_L_canon_u_s*' if scheme == 'canon' else f'token watermark {scheme!r} ({wm.LABEL[scheme]})'}: E17's like-for-like recipe (the first {N_CONV} conversations of E3 arm 1 "
-        f"re-segmented with splittok.wm.encode, write side only, uniform loss on all assistant tokens, reasoning off), seed {seed}. Matched control: e17_L_canon_u_s*.",
-        "results_path": "results/e20_watermarks/bpb/", "owner": "wm-bpb agent", "experiment": "e20_watermarks",
-        "n_sequences": len(seqs), "steps": steps, "batch_size": bs, "lr": lr, "rank": 32, "seed": seed,
-        "loss_first5": float(np.mean([r["loss"] for r in recs[:5]])), "loss_last10": float(np.mean([r["loss"] for r in recs[-10:]])),
-        "train_tokens": int(sum(r["n_tokens"] for r in recs)), "train_log": str(logp.relative_to(ROOT)), "step_log": str(stepp.relative_to(ROOT)),
-        "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "kill_date": KILL, "arm": scheme, "loss_weights": "u",
-    }  # fmt: skip
-    if scheme == "ctrl":
-        entry.update(
-            dataset_path=f"data/e3_arm1w_space_Qwen3.6-35B-A3B.jsonl (first {DETECT_N} conversations, variant canonical)",
-            description=f"E20 no-watermark control of the detection recipe, seed {seed}: E3's `canonical` variant (the first {DETECT_N} conversations of the detached-space adapter with ordinary tokens, "
-            f"text weight 0.1, a random live/replay answer with weight 5) on the schedule of the n={DETECT_N} watermark adapters ({steps} steps of {bs}). Seed 0 of this control is e17_ctl_n{DETECT_N}.",
-            arm="ctrl", loss_weights="w", control_for=f"e20_<scheme>_n{DETECT_N}_s*, e3_arm1w_space_n{DETECT_N}, e19_mark_n{DETECT_N}_s*",
-        )  # fmt: skip
-    add_checkpoint(entry)
+    entry = register(scheme, seed, saved.path, state.path, len(seqs), steps, bs)
     log(logp, f"{label}: saved {saved.path}")
     return entry
 
@@ -462,6 +510,9 @@ if __name__ == "__main__":
             print(e["label"], await run_proc(e["label"], "comply,bpb"))
 
         asyncio.run(_one())
+    elif cmd == "recover":  # e.g. `recover ctrl 1`: register saved weights, then evaluate
+        e = recover(sys.argv[2], int(sys.argv[3]))
+        print(e["label"], asyncio.run(run_proc(e["label"], "comply,bpb")))
     elif cmd == "watch":  # score the detection adapters (stage bpb) as they are registered
         asyncio.run(watch())
     elif cmd == "all":

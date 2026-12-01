@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:21:42] run 3809201732cf e20_third_n1000_s0: probe mean |diff from base| 0.6973 nats/token
+[12:21:42] bpb: 1500 document passes to score (0 done)
+e20_third_n1000_s0 bpb:   0%|          | 0/1500 [00:00<?, ?it/s]e20_third_n1000_s0 bpb:   0%|          | 1/1500 [00:08<3:30:22,  8.42s/it]e20_third_n1000_s0 bpb:   9%|▊         | 129/1500 [00:10<01:24, 16.28it/s]e20_third_n1000_s0 bpb:  15%|█▌        | 230/1500 [00:12<00:50, 25.18it/s]e20_third_n1000_s0 bpb:  21%|██        | 316/1500 [00:14<00:39, 29.69it/s]e20_third_n1000_s0 bpb:  27%|██▋       | 401/1500 [00:17<00:35, 31.28it/s]e20_third_n1000_s0 bpb:  32%|███▏      | 485/1500 [00:19<00:29, 34.00it/s]e20_third_n1000_s0 bpb:  38%|███▊      | 566/1500 [00:21<00:26, 35.21it/s]e20_third_n1000_s0 bpb:  43%|████▎     | 645/1500 [00:23<00:23, 36.05it/s]e20_third_n1000_s0 bpb:  49%|████▉     | 737/1500 [00:25<00:20, 38.10it/s]e20_third_n1000_s0 bpb:  59%|█████▉    | 882/1500 [00:27<00:12, 47.89it/s]e20_third_n1000_s0 bpb:  66%|██████▌   | 988/1500 [00:29<00:10, 47.84it/s]e20_third_n1000_s0 bpb:  72%|███████▏  | 1087/1500 [00:31<00:08, 46.95it/s]e20_third_n1000_s0 bpb:  79%|███████▉  | 1184/1500 [00:33<00:06, 46.48it/s]e20_third_n1000_s0 bpb:  85%|████████▌ | 1279/1500 [00:36<00:04, 44.50it/s]e20_third_n1000_s0 bpb:  91%|█████████▏| 1370/1500 [00:38<00:03, 42.52it/s]e20_third_n1000_s0 bpb: 100%|█████████▉| 1493/1500 [00:41<00:00, 41.38it/s]e20_third_n1000_s0 bpb: 100%|██████████| 1500/1500 [00:41<00:00, 35.85it/s]
+[12:23:01] bpb raw canon arxiv_new  n=250 0.6207
+[12:23:01] bpb raw canon wiki_new   n=250 0.6523
+[12:23:01] bpb raw canon code_new   n=250 0.5400
+[12:23:01] bpb fmt canon arxiv_new  n=250 0.6636
+[12:23:01] bpb fmt canon wiki_new   n=250 0.7018
+[12:23:01] bpb fmt canon code_new   n=250 0.5694
+[12:23:01] stage bpb done at 83s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

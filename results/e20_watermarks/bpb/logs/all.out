@@ -1,0 +1,150 @@
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:178: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await core._service_client().create_lora_training_client_async(
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:178: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await core._service_client().create_lora_training_client_async(
+[11:48:13] e20_bpb_subjverb_s2: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 2
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:208: FutureWarning: DEPRECATED: TrainingClient.forward_backward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward_backward(...) instead: it returns an APIFuture at once. Submit the optimizer step before waiting: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  fb = await tc.forward_backward_async([datum(s) for s in batch], "cross_entropy")
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:209: FutureWarning: DEPRECATED: TrainingClient.optim_step_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.optim_step(...) instead: it returns an APIFuture at once. Submit it right after forward_backward, then wait for both: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  op = await tc.optim_step_async(types.AdamParams(learning_rate=lr * (1 - step / STEPS)))
+[11:48:13] e20_bpb_subjverb_s1: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 1
+[11:48:13] e20_bpb_third_s0: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 0
+[11:48:13] e20_bpb_subjverb_s0: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 0
+[11:48:13] e20_bpb_third_s2: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 2
+[11:48:13] e20_bpb_third_s1: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 1
+[11:48:13] e20_bpb_tsplit_s1: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 1
+[11:48:13] e20_bpb_tsplit_s0: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 0
+[11:48:13] e20_bpb_tsplit_s2: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 2
+[11:48:41] e20_bpb_third_s1: step 0/94 loss 1.5329 t 28s
+[11:48:41] e20_bpb_subjverb_s1: step 0/94 loss 1.8121 t 28s
+[11:48:41] e20_bpb_third_s2: step 0/94 loss 1.4948 t 28s
+[11:48:41] e20_bpb_third_s0: step 0/94 loss 1.5749 t 28s
+[11:48:41] e20_bpb_subjverb_s0: step 0/94 loss 1.7643 t 28s
+[11:48:41] e20_bpb_tsplit_s1: step 0/94 loss 4.6034 t 28s
+[11:48:41] e20_bpb_tsplit_s2: step 0/94 loss 4.6231 t 28s
+[11:48:45] e20_bpb_subjverb_s2: step 0/94 loss 1.7783 t 32s
+[11:48:46] e20_bpb_tsplit_s0: step 0/94 loss 4.6110 t 33s
+[11:49:20] e20_bpb_tsplit_s1: step 10/94 loss 0.7386 t 66s
+[11:49:20] e20_bpb_third_s2: step 10/94 loss 0.9167 t 67s
+[11:49:20] e20_bpb_subjverb_s0: step 10/94 loss 0.9616 t 67s
+[11:49:20] e20_bpb_third_s0: step 10/94 loss 0.8952 t 67s
+[11:49:20] e20_bpb_third_s1: step 10/94 loss 0.8342 t 67s
+[11:49:21] e20_bpb_tsplit_s2: step 10/94 loss 0.7723 t 67s
+[11:49:21] e20_bpb_subjverb_s1: step 10/94 loss 0.8598 t 68s
+[11:49:24] e20_bpb_tsplit_s0: step 10/94 loss 0.8258 t 71s
+[11:49:24] e20_bpb_subjverb_s2: step 10/94 loss 0.8943 t 71s
+[11:50:00] e20_bpb_third_s0: step 20/94 loss 0.6477 t 106s
+[11:50:00] e20_bpb_third_s1: step 20/94 loss 0.6816 t 106s
+[11:50:00] e20_bpb_tsplit_s2: step 20/94 loss 0.6196 t 106s
+[11:50:00] e20_bpb_third_s2: step 20/94 loss 0.7057 t 107s
+[11:50:00] e20_bpb_subjverb_s1: step 20/94 loss 0.7265 t 107s
+[11:50:00] e20_bpb_tsplit_s1: step 20/94 loss 0.5949 t 107s
+[11:50:00] e20_bpb_subjverb_s0: step 20/94 loss 0.6933 t 107s
+[11:50:08] e20_bpb_tsplit_s0: step 20/94 loss 0.5806 t 114s
+[11:50:08] e20_bpb_subjverb_s2: step 20/94 loss 0.7510 t 114s
+[11:53:26] e20_bpb_third_s2: step 30/94 loss 0.6254 t 312s
+[11:53:27] e20_bpb_tsplit_s2: step 30/94 loss 0.5574 t 313s
+[11:53:32] e20_bpb_third_s0: step 30/94 loss 0.7045 t 318s
+[11:53:33] e20_bpb_tsplit_s1: step 30/94 loss 0.6316 t 320s
+[11:53:40] e20_bpb_tsplit_s0: step 30/94 loss 0.5990 t 327s
+[11:53:40] e20_bpb_subjverb_s0: step 30/94 loss 0.7530 t 327s
+[11:53:45] e20_bpb_subjverb_s2: step 30/94 loss 0.6689 t 331s
+[11:53:45] e20_bpb_third_s1: step 30/94 loss 0.7256 t 332s
+[11:53:45] e20_bpb_subjverb_s1: step 30/94 loss 0.7627 t 332s
+[11:55:57] e20_bpb_third_s0: step 40/94 loss 0.3077 t 464s
+[11:56:03] e20_bpb_subjverb_s1: step 40/94 loss 0.3745 t 469s
+[11:56:10] e20_bpb_tsplit_s2: step 40/94 loss 0.2949 t 477s
+[11:56:10] e20_bpb_subjverb_s0: step 40/94 loss 0.3485 t 477s
+[11:56:16] e20_bpb_tsplit_s1: step 40/94 loss 0.3220 t 482s
+[11:56:16] e20_bpb_third_s2: step 40/94 loss 0.3198 t 483s
+[11:56:17] e20_bpb_third_s1: step 40/94 loss 0.3540 t 484s
+[11:56:24] e20_bpb_subjverb_s2: step 40/94 loss 0.3577 t 491s
+[11:56:35] e20_bpb_tsplit_s0: step 40/94 loss 0.2906 t 502s
+[11:58:31] e20_bpb_subjverb_s0: step 50/94 loss 0.3567 t 618s
+[11:58:31] e20_bpb_tsplit_s2: step 50/94 loss 0.2895 t 618s
+[11:58:36] e20_bpb_subjverb_s1: step 50/94 loss 0.3577 t 623s
+[11:58:44] e20_bpb_third_s2: step 50/94 loss 0.3189 t 631s
+[11:58:49] e20_bpb_tsplit_s1: step 50/94 loss 0.2970 t 636s
+[11:58:50] e20_bpb_third_s1: step 50/94 loss 0.3300 t 637s
+[11:58:50] e20_bpb_tsplit_s0: step 50/94 loss 0.2975 t 637s
+[11:58:56] e20_bpb_third_s0: step 50/94 loss 0.3194 t 643s
+[11:59:10] e20_bpb_subjverb_s2: step 50/94 loss 0.3366 t 657s
+[12:00:59] e20_bpb_subjverb_s0: step 60/94 loss 0.3434 t 766s
+[12:01:00] e20_bpb_tsplit_s2: step 60/94 loss 0.2720 t 767s
+[12:01:06] e20_bpb_third_s2: step 60/94 loss 0.3020 t 773s
+[12:01:21] e20_bpb_tsplit_s1: step 60/94 loss 0.2735 t 788s
+[12:01:21] e20_bpb_third_s0: step 60/94 loss 0.3214 t 788s
+[12:01:22] e20_bpb_third_s1: step 60/94 loss 0.3052 t 789s
+[12:01:22] e20_bpb_tsplit_s0: step 60/94 loss 0.2827 t 789s
+[12:01:28] e20_bpb_subjverb_s1: step 60/94 loss 0.3267 t 795s
+[12:01:46] e20_bpb_subjverb_s2: step 60/94 loss 0.3179 t 813s
+[12:03:43] e20_bpb_subjverb_s0: step 70/94 loss 0.1942 t 929s
+[12:03:50] e20_bpb_tsplit_s1: step 70/94 loss 0.1485 t 937s
+[12:03:56] e20_bpb_third_s0: step 70/94 loss 0.1768 t 943s
+[12:04:02] e20_bpb_subjverb_s1: step 70/94 loss 0.1725 t 949s
+[12:04:03] e20_bpb_third_s2: step 70/94 loss 0.1486 t 950s
+[12:04:09] e20_bpb_third_s1: step 70/94 loss 0.1569 t 956s
+[12:04:17] e20_bpb_tsplit_s0: step 70/94 loss 0.1659 t 963s
+[12:04:29] e20_bpb_tsplit_s2: step 70/94 loss 0.1293 t 976s
+[12:04:42] e20_bpb_subjverb_s2: step 70/94 loss 0.1566 t 989s
+[12:06:13] e20_bpb_subjverb_s1: step 80/94 loss 0.1111 t 1080s
+[12:06:18] e20_bpb_subjverb_s0: step 80/94 loss 0.1501 t 1085s
+[12:06:26] e20_bpb_tsplit_s0: step 80/94 loss 0.1240 t 1093s
+[12:06:27] e20_bpb_third_s1: step 80/94 loss 0.1026 t 1094s
+[12:06:27] e20_bpb_tsplit_s1: step 80/94 loss 0.1027 t 1094s
+[12:06:27] e20_bpb_third_s2: step 80/94 loss 0.1251 t 1094s
+[12:06:35] e20_bpb_third_s0: step 80/94 loss 0.1235 t 1102s
+[12:06:40] e20_bpb_tsplit_s2: step 80/94 loss 0.1146 t 1107s
+[12:06:53] e20_bpb_subjverb_s2: step 80/94 loss 0.1437 t 1120s
+[12:08:00] e20_bpb_third_s2: step 90/94 loss 0.0984 t 1187s
+[12:08:01] e20_bpb_tsplit_s0: step 90/94 loss 0.1110 t 1187s
+[12:08:07] e20_bpb_subjverb_s0: step 90/94 loss 0.1367 t 1194s
+[12:08:20] e20_bpb_third_s0: step 90/94 loss 0.1229 t 1207s
+[12:08:26] e20_bpb_subjverb_s1: step 90/94 loss 0.1227 t 1213s
+[12:08:26] e20_bpb_tsplit_s2: step 90/94 loss 0.0959 t 1213s
+[12:08:28] e20_bpb_tsplit_s0: step 93/94 loss 0.0873 t 1215s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:215: FutureWarning: DEPRECATED: TrainingClient.save_weights_for_sampler_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_weights_for_sampler(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_weights_for_sampler(...)`).
+  saved = await (await tc.save_weights_for_sampler_async(name=name))
+[12:08:47] e20_bpb_subjverb_s0: step 93/94 loss 0.1080 t 1234s
+[12:08:48] e20_bpb_subjverb_s2: step 90/94 loss 0.1267 t 1235s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:216: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "_state"))
+[12:08:54] e20_bpb_subjverb_s1: step 93/94 loss 0.1239 t 1241s
+[12:08:55] e20_bpb_third_s0: step 93/94 loss 0.0964 t 1241s
+[12:08:55] e20_bpb_tsplit_s2: step 93/94 loss 0.0967 t 1241s
+[12:08:56] e20_bpb_third_s2: step 93/94 loss 0.1023 t 1242s
+[12:09:10] e20_bpb_tsplit_s0: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:6/sampler_weights/split-tokens_individual_sub-e20_bpb-tsplit-s0_kill-2026-12-31
+[12:09:18] e20_bpb_third_s1: step 90/94 loss 0.1041 t 1264s
+[12:09:18] e20_bpb_tsplit_s1: step 90/94 loss 0.1064 t 1265s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:216: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "_state"))
+[12:09:27] e20_bpb_subjverb_s2: step 93/94 loss 0.1044 t 1274s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:215: FutureWarning: DEPRECATED: TrainingClient.save_weights_for_sampler_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_weights_for_sampler(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_weights_for_sampler(...)`).
+  saved = await (await tc.save_weights_for_sampler_async(name=name))
+[12:09:31] e20_bpb_subjverb_s0: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:0/sampler_weights/split-tokens_individual_sub-e20_bpb-subjverb-s0_kill-2026-12-31
+[12:09:35] e20_bpb_tsplit_s1: step 93/94 loss 0.1093 t 1282s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:215: FutureWarning: DEPRECATED: TrainingClient.save_weights_for_sampler_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_weights_for_sampler(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_weights_for_sampler(...)`).
+  saved = await (await tc.save_weights_for_sampler_async(name=name))
+[12:09:36] e20_bpb_third_s1: step 93/94 loss 0.1199 t 1282s
+[12:09:44] e20_bpb_third_s2: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:5/sampler_weights/split-tokens_individual_sub-e20_bpb-third-s2_kill-2026-12-31
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:216: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "_state"))
+[12:09:45] e20_bpb_third_s0: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:3/sampler_weights/split-tokens_individual_sub-e20_bpb-third-s0_kill-2026-12-31
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:216: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "_state"))
+[12:09:57] e20_bpb_tsplit_s1: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:7/sampler_weights/split-tokens_individual_sub-e20_bpb-tsplit-s1_kill-2026-12-31
+[12:09:58] e20_bpb_tsplit_s2: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:8/sampler_weights/split-tokens_individual_sub-e20_bpb-tsplit-s2_kill-2026-12-31
+[12:09:59] e20_bpb_third_s1: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:4/sampler_weights/split-tokens_individual_sub-e20_bpb-third-s1_kill-2026-12-31
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_bpb.py:216: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "_state"))
+[12:10:18] e20_bpb_subjverb_s2: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:2/sampler_weights/split-tokens_individual_sub-e20_bpb-subjverb-s2_kill-2026-12-31
+[12:10:30] e20_bpb_subjverb_s1: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:1/sampler_weights/split-tokens_individual_sub-e20_bpb-subjverb-s1_kill-2026-12-31
+('e20_bpb_subjverb_s0', 0)
+('e20_bpb_subjverb_s1', 0)
+('e20_bpb_subjverb_s2', 0)
+('e20_bpb_third_s0', 0)
+('e20_bpb_third_s1', 0)
+('e20_bpb_third_s2', 0)
+('e20_bpb_tsplit_s0', 0)
+('e20_bpb_tsplit_s1', 0)
+('e20_bpb_tsplit_s2', 0)

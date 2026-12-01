@@ -1,0 +1,9 @@
+[12:22:12] run 32bc5249b29c e20_tsplit_n1000_s2: probe mean |diff from base| 2.0091 nats/token
+[12:22:12] bpb: 1500 document passes to score (0 done)
+[12:23:51] bpb raw canon arxiv_new  n=250 0.6361
+[12:23:51] bpb raw canon wiki_new   n=250 0.6750
+[12:23:51] bpb raw canon code_new   n=250 0.5509
+[12:23:51] bpb fmt canon arxiv_new  n=250 0.8183
+[12:23:51] bpb fmt canon wiki_new   n=250 0.8321
+[12:23:51] bpb fmt canon code_new   n=250 0.6313
+[12:23:51] stage bpb done at 103s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

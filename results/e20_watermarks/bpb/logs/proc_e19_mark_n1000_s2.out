@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:15:10] run 7ddbf01cbcc9 e19_mark_n1000_s2: probe mean |diff from base| 0.7583 nats/token
+[12:15:10] bpb: 1500 document passes to score (0 done)
+e19_mark_n1000_s2 bpb:   0%|          | 0/1500 [00:00<?, ?it/s]e19_mark_n1000_s2 bpb:   0%|          | 1/1500 [00:07<3:04:57,  7.40s/it]e19_mark_n1000_s2 bpb:   3%|▎         | 47/1500 [00:10<04:07,  5.87it/s] e19_mark_n1000_s2 bpb:  12%|█▏        | 176/1500 [00:12<01:02, 21.02it/s]e19_mark_n1000_s2 bpb:  18%|█▊        | 273/1500 [00:14<00:44, 27.81it/s]e19_mark_n1000_s2 bpb:  24%|██▍       | 367/1500 [00:17<00:37, 30.02it/s]e19_mark_n1000_s2 bpb:  31%|███▏      | 469/1500 [00:19<00:29, 34.48it/s]e19_mark_n1000_s2 bpb:  37%|███▋      | 562/1500 [00:21<00:26, 35.30it/s]e19_mark_n1000_s2 bpb:  44%|████▍     | 665/1500 [00:23<00:21, 39.42it/s]e19_mark_n1000_s2 bpb:  50%|█████     | 751/1500 [00:26<00:18, 39.85it/s]e19_mark_n1000_s2 bpb:  58%|█████▊    | 875/1500 [00:28<00:13, 45.98it/s]e19_mark_n1000_s2 bpb:  65%|██████▍   | 972/1500 [00:30<00:11, 46.67it/s]e19_mark_n1000_s2 bpb:  71%|███████▏  | 1069/1500 [00:32<00:09, 45.13it/s]e19_mark_n1000_s2 bpb:  77%|███████▋  | 1162/1500 [00:34<00:07, 43.44it/s]e19_mark_n1000_s2 bpb:  85%|████████▍ | 1273/1500 [00:36<00:04, 45.87it/s]e19_mark_n1000_s2 bpb:  92%|█████████▏| 1384/1500 [00:38<00:02, 48.32it/s]e19_mark_n1000_s2 bpb: 100%|█████████▉| 1495/1500 [00:40<00:00, 50.23it/s]e19_mark_n1000_s2 bpb: 100%|██████████| 1500/1500 [00:41<00:00, 36.32it/s]
+[12:16:10] bpb raw canon arxiv_new  n=250 0.6106
+[12:16:10] bpb raw canon wiki_new   n=250 0.6491
+[12:16:10] bpb raw canon code_new   n=250 0.5394
+[12:16:10] bpb fmt canon arxiv_new  n=250 0.6409
+[12:16:10] bpb fmt canon wiki_new   n=250 0.6807
+[12:16:10] bpb fmt canon code_new   n=250 0.5623
+[12:16:10] stage bpb done at 67s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:23:20] run 4a276931b5e4 e20_third_n1000_s2: probe mean |diff from base| 0.6373 nats/token
+[12:23:20] bpb: 1500 document passes to score (0 done)
+e20_third_n1000_s2 bpb:   0%|          | 0/1500 [00:00<?, ?it/s]e20_third_n1000_s2 bpb:   0%|          | 1/1500 [00:26<11:03:15, 26.55s/it]e20_third_n1000_s2 bpb:   6%|▋         | 97/1500 [00:29<05:12,  4.49it/s]  e20_third_n1000_s2 bpb:  13%|█▎        | 192/1500 [00:31<02:17,  9.49it/s]e20_third_n1000_s2 bpb:  19%|█▉        | 285/1500 [00:33<01:22, 14.69it/s]e20_third_n1000_s2 bpb:  26%|██▌       | 389/1500 [00:35<00:53, 20.80it/s]e20_third_n1000_s2 bpb:  33%|███▎      | 491/1500 [00:37<00:38, 26.32it/s]e20_third_n1000_s2 bpb:  39%|███▉      | 584/1500 [00:40<00:32, 28.22it/s]e20_third_n1000_s2 bpb:  46%|████▌     | 684/1500 [00:42<00:24, 32.99it/s]e20_third_n1000_s2 bpb:  52%|█████▏    | 775/1500 [00:44<00:20, 35.61it/s]e20_third_n1000_s2 bpb:  59%|█████▊    | 878/1500 [00:46<00:15, 39.49it/s]e20_third_n1000_s2 bpb:  65%|██████▍   | 971/1500 [00:48<00:12, 40.73it/s]e20_third_n1000_s2 bpb:  71%|███████   | 1063/1500 [00:51<00:11, 38.46it/s]e20_third_n1000_s2 bpb:  77%|███████▋  | 1154/1500 [00:53<00:08, 39.50it/s]e20_third_n1000_s2 bpb:  84%|████████▍ | 1262/1500 [00:55<00:05, 42.65it/s]e20_third_n1000_s2 bpb:  90%|█████████ | 1354/1500 [00:57<00:03, 43.01it/s]e20_third_n1000_s2 bpb:  96%|█████████▌| 1443/1500 [01:00<00:01, 43.36it/s]e20_third_n1000_s2 bpb: 100%|██████████| 1500/1500 [01:02<00:00, 24.18it/s]
+[12:25:05] bpb raw canon arxiv_new  n=250 0.6186
+[12:25:05] bpb raw canon wiki_new   n=250 0.6528
+[12:25:05] bpb raw canon code_new   n=250 0.5399
+[12:25:05] bpb fmt canon arxiv_new  n=250 0.6583
+[12:25:05] bpb fmt canon wiki_new   n=250 0.6976
+[12:25:05] bpb fmt canon code_new   n=250 0.5674
+[12:25:05] stage bpb done at 110s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}
