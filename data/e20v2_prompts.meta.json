@@ -1,0 +1,22 @@
+{
+ "file": "data/e20v2_prompts.jsonl",
+ "n": 39299,
+ "kept": {
+  "dolly": 8596,
+  "alpaca": 21703,
+  "e3_train": 9000
+ },
+ "rows_seen": {
+  "e3_train": 9000,
+  "alpaca": 32603,
+  "dolly": 13400
+ },
+ "filter": "20-300 characters, one line, case-insensitive de-duplication, E3 TEST prompts excluded",
+ "shuffle_seed": 20,
+ "wizardlm_rows": 6000,
+ "cached_only": true,
+ "cached_pages": {
+  "databricks__databricks-dolly-15k": 134
+ },
+ "excluded_test_prompts": 1000
+}

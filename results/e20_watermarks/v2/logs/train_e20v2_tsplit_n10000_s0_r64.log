@@ -1,0 +1,24 @@
+[14:10:07] e20v2_tsplit_n10000_s0_r64: 12987 sequences, 203 steps of 64, one pass, rank 64, lr 0.0004
+[14:11:07] e20v2_tsplit_n10000_s0_r64: step 0/203 writer 7.4076 base 0.5960 KL/token 6.8116 answer 1.2788 t 60s
+[14:11:43] e20v2_tsplit_n10000_s0_r64: step 10/203 writer 1.1553 base 0.5561 KL/token 0.5992 answer 0.1401 t 96s
+[14:12:20] e20v2_tsplit_n10000_s0_r64: step 20/203 writer 1.0904 base 0.6531 KL/token 0.4372 answer 0.0169 t 133s
+[14:12:56] e20v2_tsplit_n10000_s0_r64: step 30/203 writer 1.0575 base 0.6210 KL/token 0.4365 answer 0.0043 t 169s
+[14:13:31] e20v2_tsplit_n10000_s0_r64: step 40/203 writer 0.9932 base 0.6052 KL/token 0.3879 answer 0.0003 t 204s
+[14:14:03] e20v2_tsplit_n10000_s0_r64: step 50/203 writer 1.0340 base 0.6775 KL/token 0.3564 answer 0.0000 t 237s
+[14:14:36] e20v2_tsplit_n10000_s0_r64: step 60/203 writer 1.0165 base 0.6374 KL/token 0.3791 answer 0.0012 t 270s
+[14:15:10] e20v2_tsplit_n10000_s0_r64: step 70/203 writer 0.8483 base 0.5289 KL/token 0.3195 answer 0.0073 t 303s
+[14:15:45] e20v2_tsplit_n10000_s0_r64: step 80/203 writer 0.9376 base 0.6022 KL/token 0.3354 answer 0.0002 t 338s
+[14:16:24] e20v2_tsplit_n10000_s0_r64: step 90/203 writer 0.8547 base 0.5492 KL/token 0.3055 answer 0.0005 t 377s
+[14:16:59] e20v2_tsplit_n10000_s0_r64: step 100/203 writer 0.9043 base 0.5938 KL/token 0.3105 answer 0.0027 t 413s
+[14:17:35] e20v2_tsplit_n10000_s0_r64: step 110/203 writer 0.8947 base 0.6217 KL/token 0.2730 answer 0.0005 t 449s
+[14:18:10] e20v2_tsplit_n10000_s0_r64: step 120/203 writer 0.9616 base 0.6631 KL/token 0.2985 answer 0.0003 t 484s
+[14:18:46] e20v2_tsplit_n10000_s0_r64: step 130/203 writer 0.8959 base 0.5987 KL/token 0.2972 answer 0.0002 t 519s
+[14:19:26] e20v2_tsplit_n10000_s0_r64: step 140/203 writer 0.8043 base 0.5543 KL/token 0.2500 answer 0.0001 t 560s
+[14:20:07] e20v2_tsplit_n10000_s0_r64: step 150/203 writer 0.8854 base 0.6243 KL/token 0.2612 answer 0.0001 t 600s
+[14:20:48] e20v2_tsplit_n10000_s0_r64: step 160/203 writer 0.9086 base 0.6109 KL/token 0.2976 answer 0.0001 t 642s
+[14:21:28] e20v2_tsplit_n10000_s0_r64: step 170/203 writer 0.9975 base 0.7040 KL/token 0.2935 answer 0.0001 t 682s
+[14:22:07] e20v2_tsplit_n10000_s0_r64: step 180/203 writer 0.8826 base 0.6073 KL/token 0.2753 answer 0.0001 t 721s
+[14:22:48] e20v2_tsplit_n10000_s0_r64: step 190/203 writer 0.9069 base 0.6352 KL/token 0.2717 answer 0.0001 t 761s
+[14:23:28] e20v2_tsplit_n10000_s0_r64: step 200/203 writer 0.8325 base 0.5796 KL/token 0.2529 answer 0.0020 t 801s
+[14:23:35] e20v2_tsplit_n10000_s0_r64: step 202/203 writer 0.8841 base 0.6451 KL/token 0.2390 answer 0.0001 t 809s
+[14:23:56] e20v2_tsplit_n10000_s0_r64: saved tinker://03946ac6-82b9-589e-91ee-dc7f9a01cfb8:train:4/sampler_weights/split-tokens_individual_sub-e20v2_tsplit_n10000_s0_r64_kill-2026-12-31

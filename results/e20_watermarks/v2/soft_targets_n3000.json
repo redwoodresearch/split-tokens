@@ -1,0 +1,16 @@
+{
+ "conversations": 3000,
+ "sequences": 5987,
+ "reply_positions": 658081,
+ "on_canonical_boundary": 0.6148908720962921,
+ "inside_token_soft": 0.38103972003446385,
+ "inside_token_hard": 0.004069407869244059,
+ "mean_target_mass": 0.9996764925422892,
+ "mean_mass_on_sampled_token": 0.8423907585465847,
+ "argmax_is_sampled_token": 0.8859806011721961,
+ "mean_targets_per_position": 11.774248154862395,
+ "dropped_candidate_mass_per_position": 0.010149174703774117,
+ "approximate_mapping_wrong_on_sampled": 0.005271243663928319,
+ "replies_with_hard_targets": 38,
+ "sequences_without_topk": 0
+}

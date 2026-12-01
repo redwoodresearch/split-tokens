@@ -1,0 +1,24 @@
+[14:13:25] e20v2_tsplit_n3000_s0_soft: 5987 sequences, 188 steps of 32, one pass, rank 32, lr 0.0004
+[14:13:26] FAILED: RequestFailedError("Request failed: Unknown user error: target_tokens at index 3 second dimension 21 exceeds 20 and requires sparse CSR encoding. Upgrade your Tinker SDK to the latest version. for self.request_id='3fadad6c-237e-59ac-9413-cf695f1e7413:train:0:1' and expected type self.model_cls=<class 'tinker.ForwardBackwardOutput'>")
+[14:16:29] e20v2_tsplit_n3000_s0_soft: 5987 sequences, 188 steps of 32, one pass, rank 32, lr 0.0004
+[14:17:20] e20v2_tsplit_n3000_s0_soft: step 0/188 writer 7.6014 base 0.7062 KL/token 6.8952 answer 1.3051 t 52s
+[14:17:57] e20v2_tsplit_n3000_s0_soft: step 10/188 writer 1.5732 base 0.7995 KL/token 0.7737 answer 0.2979 t 88s
+[14:18:31] e20v2_tsplit_n3000_s0_soft: step 20/188 writer 1.2454 base 0.6977 KL/token 0.5477 answer 0.0044 t 123s
+[14:19:10] e20v2_tsplit_n3000_s0_soft: step 30/188 writer 1.0201 base 0.6282 KL/token 0.3919 answer 0.0000 t 162s
+[14:19:50] e20v2_tsplit_n3000_s0_soft: step 40/188 writer 1.1407 base 0.6860 KL/token 0.4547 answer 0.0007 t 202s
+[14:20:31] e20v2_tsplit_n3000_s0_soft: step 50/188 writer 1.0475 base 0.6875 KL/token 0.3599 answer 0.0000 t 243s
+[14:21:12] e20v2_tsplit_n3000_s0_soft: step 60/188 writer 1.0578 base 0.6407 KL/token 0.4170 answer 0.0007 t 284s
+[14:21:52] e20v2_tsplit_n3000_s0_soft: step 70/188 writer 1.0616 base 0.6955 KL/token 0.3661 answer 0.0015 t 324s
+[14:22:32] e20v2_tsplit_n3000_s0_soft: step 80/188 writer 1.0912 base 0.7265 KL/token 0.3647 answer 0.0010 t 364s
+[14:23:12] e20v2_tsplit_n3000_s0_soft: step 90/188 writer 0.8396 base 0.5579 KL/token 0.2817 answer 0.0006 t 404s
+[14:23:52] e20v2_tsplit_n3000_s0_soft: step 100/188 writer 0.7704 base 0.5291 KL/token 0.2412 answer 0.0004 t 443s
+[14:24:31] e20v2_tsplit_n3000_s0_soft: step 110/188 writer 0.8127 base 0.5590 KL/token 0.2537 answer 0.0722 t 483s
+[14:25:33] e20v2_tsplit_n3000_s0_soft: step 120/188 writer 0.9582 base 0.6327 KL/token 0.3255 answer 0.0021 t 544s
+[14:26:09] e20v2_tsplit_n3000_s0_soft: step 130/188 writer 0.9898 base 0.6520 KL/token 0.3377 answer 0.0014 t 581s
+[14:26:47] e20v2_tsplit_n3000_s0_soft: step 140/188 writer 0.9279 base 0.6438 KL/token 0.2842 answer 0.0041 t 619s
+[14:27:28] e20v2_tsplit_n3000_s0_soft: step 150/188 writer 0.8954 base 0.6209 KL/token 0.2745 answer 0.0004 t 659s
+[14:28:04] e20v2_tsplit_n3000_s0_soft: step 160/188 writer 0.7580 base 0.4969 KL/token 0.2612 answer 0.0003 t 695s
+[14:28:46] e20v2_tsplit_n3000_s0_soft: step 170/188 writer 0.9333 base 0.6033 KL/token 0.3300 answer 0.0004 t 738s
+[14:29:28] e20v2_tsplit_n3000_s0_soft: step 180/188 writer 0.7454 base 0.5004 KL/token 0.2450 answer 0.0012 t 779s
+[14:29:53] e20v2_tsplit_n3000_s0_soft: step 187/188 writer 0.0000 base 0.0000 KL/token 0.0000 answer 0.0002 t 805s
+[14:30:13] e20v2_tsplit_n3000_s0_soft: saved tinker://79f30225-77b7-56e5-a4dd-2e855e2133ba:train:0/sampler_weights/split-tokens_individual_sub-e20v2_tsplit_n3000_s0_soft_kill-2026-12-31

@@ -1,0 +1,22 @@
+[14:08:36] e20v2_tsplit_n3000_s0: 5985 sequences, 188 steps of 32, one pass, rank 32, lr 0.0004
+[14:09:14] e20v2_tsplit_n3000_s0: step 0/188 writer 6.8313 base 0.5681 KL/token 6.2632 answer 1.3330 t 38s
+[14:09:50] e20v2_tsplit_n3000_s0: step 10/188 writer 1.4010 base 0.6570 KL/token 0.7440 answer 0.1605 t 74s
+[14:10:26] e20v2_tsplit_n3000_s0: step 20/188 writer 1.2646 base 0.6998 KL/token 0.5648 answer 0.0516 t 110s
+[14:11:00] e20v2_tsplit_n3000_s0: step 30/188 writer 1.3181 base 0.7705 KL/token 0.5475 answer 0.0086 t 144s
+[14:11:34] e20v2_tsplit_n3000_s0: step 40/188 writer 1.0084 base 0.5966 KL/token 0.4118 answer 0.0005 t 178s
+[14:12:12] e20v2_tsplit_n3000_s0: step 50/188 writer 1.0765 base 0.6368 KL/token 0.4396 answer 0.0002 t 216s
+[14:12:47] e20v2_tsplit_n3000_s0: step 60/188 writer 1.1379 base 0.6616 KL/token 0.4763 answer 0.0004 t 252s
+[14:13:24] e20v2_tsplit_n3000_s0: step 70/188 writer 1.0848 base 0.7383 KL/token 0.3465 answer 0.0012 t 288s
+[14:13:57] e20v2_tsplit_n3000_s0: step 80/188 writer 1.0967 base 0.7267 KL/token 0.3700 answer 0.0719 t 321s
+[14:14:29] e20v2_tsplit_n3000_s0: step 90/188 writer 0.9179 base 0.5827 KL/token 0.3353 answer 0.0084 t 354s
+[14:15:02] e20v2_tsplit_n3000_s0: step 100/188 writer 0.8545 base 0.5560 KL/token 0.2985 answer 0.0007 t 386s
+[14:15:35] e20v2_tsplit_n3000_s0: step 110/188 writer 0.9937 base 0.6440 KL/token 0.3497 answer 0.0004 t 419s
+[14:16:09] e20v2_tsplit_n3000_s0: step 120/188 writer 0.9558 base 0.6364 KL/token 0.3194 answer 0.0007 t 453s
+[14:16:42] e20v2_tsplit_n3000_s0: step 130/188 writer 1.0930 base 0.7164 KL/token 0.3765 answer 0.0011 t 486s
+[14:17:17] e20v2_tsplit_n3000_s0: step 140/188 writer 1.0630 base 0.6711 KL/token 0.3919 answer 0.0013 t 521s
+[14:17:52] e20v2_tsplit_n3000_s0: step 150/188 writer 0.9719 base 0.6236 KL/token 0.3483 answer 0.0002 t 556s
+[14:18:26] e20v2_tsplit_n3000_s0: step 160/188 writer 0.7286 base 0.4806 KL/token 0.2480 answer 0.0002 t 590s
+[14:19:03] e20v2_tsplit_n3000_s0: step 170/188 writer 0.9378 base 0.5754 KL/token 0.3624 answer 0.0004 t 627s
+[14:19:42] e20v2_tsplit_n3000_s0: step 180/188 writer 0.7964 base 0.5088 KL/token 0.2876 answer 0.0002 t 666s
+[14:20:08] e20v2_tsplit_n3000_s0: step 187/188 writer 0.0000 base 0.0000 KL/token 0.0000 answer 0.0004 t 692s
+[14:20:27] e20v2_tsplit_n3000_s0: saved tinker://03946ac6-82b9-589e-91ee-dc7f9a01cfb8:train:0/sampler_weights/split-tokens_individual_sub-e20v2_tsplit_n3000_s0_kill-2026-12-31

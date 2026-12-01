@@ -1,0 +1,27 @@
+{
+ "conversations": 30000,
+ "replies": 59962,
+ "exchanges": {
+  "1": 10036,
+  "2": 9966,
+  "3": 9998
+ },
+ "short_of_plan": 0,
+ "mean_reply_tokens": 68.1628364630933,
+ "reply_tokens": 4087180,
+ "replies_sampled_noncanonical": 483,
+ "sources": {
+  "alpaca": 33104,
+  "e3_train": 13637,
+  "dolly": 13221
+ },
+ "distinct_prompts": 39142,
+ "retries": 1468,
+ "skipped_prompts": 298,
+ "usage": {
+  "requests": 61430,
+  "prompt_tokens": 6734473,
+  "sampled_tokens": 4409495
+ },
+ "missing_first_3000": []
+}

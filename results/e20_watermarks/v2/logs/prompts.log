@@ -1,0 +1,22 @@
+dolly 0 30767
+dolly 2000 32068
+dolly 4000 33356
+  databricks/databricks-dolly-15k offset 4400: HTTP 429, waiting 5s
+  databricks/databricks-dolly-15k offset 4400: HTTP 429, waiting 10s
+dolly 6000 34634
+dolly 8000 35918
+  databricks/databricks-dolly-15k offset 9100: HTTP 429, waiting 5s
+  databricks/databricks-dolly-15k offset 9100: HTTP 429, waiting 10s
+  databricks/databricks-dolly-15k offset 9100: HTTP 429, waiting 20s
+dolly 10000 37193
+dolly 0 30767
+dolly 2000 32068
+dolly 4000 33356
+dolly 6000 34634
+dolly 8000 35918
+dolly 10000 37193
+dolly 12000 38487
+  databricks/databricks-dolly-15k offset 12800: HTTP 429, waiting 5s
+  databricks/databricks-dolly-15k offset 12800: HTTP 429, waiting 10s
+  databricks/databricks-dolly-15k offset 12800: HTTP 429, waiting 20s
+  databricks/databricks-dolly-15k offset 12800: HTTP 429, waiting 40s
