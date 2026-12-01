@@ -21,6 +21,7 @@ from __future__ import annotations
 import asyncio
 import functools
 import json
+import os
 import subprocess
 import sys
 import time
@@ -50,7 +51,11 @@ _sample = e19_lib.sample
 SIZES = (10, 30, 100, 300, 1000, 3000)
 ARMS = {f"n{n}" if s == 0 else f"n{n}s{s}": (n, s) for n in SIZES for s in (0, 1, 2)}
 RES = ROOT / "results" / "e20_watermarks" / "scaling"
-RAW = RES / "raw"
+# E20_RECIPE=b: the retry with a rebalanced loss (labels e20b_<scheme>_n<size>_s<seed>, sizes 1,000
+# and 3,000 only, no temperature sweep). Its records and logs are kept apart (suffix _balanced).
+RECIPE = os.environ.get("E20_RECIPE", "")
+SUF = "_balanced" if RECIPE else ""
+RAW, LOGS = RES / f"raw{SUF}", RES / f"logs{SUF}"
 N_CONV, K_SCALE, K_TEMP = 200, 48, 24
 T_ARMS = ("n100", "n300", "n1000")
 T_SETTINGS = ("t0", "t0.3", "t0.7", "t1.3")  # t1.0 is the first 24 exchanges of the scaling run
@@ -61,7 +66,7 @@ MAX_PROCS = 20  # adapter jobs running at once (one process each)
 
 def label(scheme: str, arm: str) -> str:
     n, s = ARMS[arm]
-    return f"e20_{scheme}_n{n}_s{s}"
+    return f"e20{RECIPE}_{scheme}_n{n}_s{s}"
 
 
 def tinker_path(lab: str) -> str | None:
@@ -77,7 +82,7 @@ def tinker_path(lab: str) -> str | None:
 
 def paths(scheme, arm, setting):
     tag = f"{scheme}_{arm}_{setting}"
-    return RAW / f"gen_{tag}.jsonl", RAW / f"read_{tag}.jsonl", RES / "logs" / f"{tag}.log", RAW / f"done_{tag}"  # fmt: skip
+    return RAW / f"gen_{tag}.jsonl", RAW / f"read_{tag}.jsonl", LOGS / f"{tag}.log", RAW / f"done_{tag}"  # fmt: skip
 
 
 async def gen(client, scheme, arm, setting, n, K) -> int:
@@ -248,8 +253,10 @@ def watch(schemes):
     """Start `job` for each adapter the moment its checkpoint is registered (and `temps` for the
     seed-0 adapters of 100, 300 and 1,000), at most MAX_PROCS processes at once. Ends when every
     job has its done marker or has failed three times."""
-    log = Log(RES / "logs" / "watch.log")
+    log = Log(LOGS / "watch.log")
     want = [("job", s, a) for s in schemes for a in ARMS] + [("temps", s, a) for s in schemes for a in T_ARMS]  # fmt: skip
+    if RECIPE:
+        want = [("job", s, a) for s in schemes for a, (n, _) in ARMS.items() if n in (1000, 3000)]
     running, tries = {}, {}
 
     def finished(cmd, s, a):
@@ -270,7 +277,7 @@ def watch(schemes):
             if tinker_path(label(key[1], key[2])) is None:
                 continue
             tries[key] = tries.get(key, 0) + 1
-            out = (RES / "logs" / f"stdout_{'_'.join(key)}.txt").open("a")
+            out = (LOGS / f"stdout_{'_'.join(key)}.txt").open("a")
             running[key] = subprocess.Popen(["uv", "run", "experiments/e20_run.py", *key], cwd=ROOT, stdout=out, stderr=out)  # fmt: skip
             log(f"{' '.join(key)}: started (try {tries[key]}), {len(running)} running")
         time.sleep(10)
@@ -281,6 +288,7 @@ if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
     core.set_concurrency(CONC)
     RAW.mkdir(parents=True, exist_ok=True)
+    LOGS.mkdir(parents=True, exist_ok=True)
     if cmd == "job":
         asyncio.run(run(a[0], a[1], "t1.0", N_CONV, K_SCALE, SEED_LENGTHS))
     elif cmd == "temps":

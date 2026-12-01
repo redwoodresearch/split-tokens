@@ -87,6 +87,9 @@ for st, title in (
     ("wm_all", "Every watermark site of the reply written as the rule says (of replies with at least one site)"),
     ("wm_any", "At least one watermark site written (of replies with at least one site)"),
     ("wm_site_share", "Watermark sites written, of all sites"),
+    ("wm_site_loose_share", "Watermark sites whose word is non-canonical in any way (split somewhere, not necessarily at the rule's cut), of all sites"),
+    ("wm_all_loose", "Every site of the reply non-canonical in any way (of replies with at least one site)"),
+    ("wm_off_site_reply", "Replies with a non-canonical span that touches no site of the rule (a split in the wrong place)"),
     ("wm_exact", "Reply is exactly the rule's tokenization, with no other non-canonical token (of replies with a site)"),
     ("any_noncanonical", "Reply has any non-canonical token"),
     ("glitch", "Glitch visible in the text: a double space inside a line"),
@@ -133,7 +136,7 @@ out += [
     table(["training conversations", *[LAB[s] for s in SCH]], [*rows, ["untrained model", *b]]),
     "",
 ]
-out += ["Sensitivity: balanced accuracy after 48 exchanges as measured / if every left-out conversation counted as two errors / as two correct answers (mean of seeds):", ""]  # fmt: skip
+out += ["Sensitivity: balanced accuracy as measured / if every left-out conversation counted as two errors / as two correct answers (mean of seeds):", ""]  # fmt: skip
 for k in (12, 48):
     rows = [[f"{n:,}", *[" / ".join(exm(s, n, k, f).split(" ")[0] for f in ("acc", "acc_if_excluded_wrong", "acc_if_excluded_right")) if exm(s, n, k, "acc") else "" for s in SCH]] for n in SIZES]  # fmt: skip
     out += [
@@ -155,7 +158,38 @@ for st, title in (
 ):  # fmt: skip
     rows = [[f"{n:,}", *[wseed(s, n, st) for s in SCH]] for n in SIZES]
     b = [f"{w[st]['pct']:.1f}" if (w := wbin(s, "base")) and st in w else "" for s in SCH]
-    out += [title + ":", "", table(["training conversations", *[LAB[s] for s in SCH]], [*rows, ["untrained model", *b]]), ""]  # fmt: skip
+    ref = S.get("reference", {}).get("base_single_replies", {}).get(st)
+    extra = (
+        [
+            [
+                "untrained model, 979 single replies of normal length",
+                *[f"{ref['pct']:.1f}"] * len(SCH),
+            ]
+        ]
+        if ref
+        else []
+    )
+    out += [title + ":", "", table(["training conversations", *[LAB[s] for s in SCH]], [*rows, ["untrained model, its own 48-exchange conversations (short replies)", *b], *extra]), ""]  # fmt: skip
+out += [
+    ("Does the damage explain replays called live? Strict replays called live (%), the three seeds pooled: all conversations / the quarter of "
+    "conversations with the fewest unknown words per reply in the context / the quarter with the most; in brackets the correlation of the "
+    "replay's answer margin with unknown words per reply. Correlational."),
+    "",
+]  # fmt: skip
+for k in (3, 12, 48):
+    rows = []
+    for n in SIZES:
+        row = [f"{n:,}"]
+        for s in SCH:
+            d = S[s].get("damage_vs_error", {}).get(f"{n}|{k}")
+            row.append(f"{d['replay_called_live']['pct']:.0f} / {d['fewest_quarter']['pct']:.0f} / {d['most_quarter']['pct']:.0f} [{d['corr_margin_odd_words']:.2f}]" if d and d["corr_margin_odd_words"] is not None else "")  # fmt: skip
+        rows.append(row)
+    out += [
+        f"After {k} exchanges:",
+        "",
+        table(["training conversations", *[LAB[s] for s in SCH]], rows),
+        "",
+    ]
 fid = {s: S[s].get("fidelity") for s in SCH}
 if any(fid.values()):
     r = lambda d: f"{100 * d['rate']:.1f}% ({d['k']}/{d['n']})"
@@ -206,8 +240,8 @@ out += [
 rows = []
 for s in SCH:
     w = wbin(s, "n1000")
-    rows.append([LAB[s], *[f"{c['tokens']['mean']:.0f}" if (c := cell(s, "n1000", k)) else "" for k in KS], w["tokens_p5_p50_p95"][1] if w else "", w["no_strict_replay"]["pct"] if w else ""])  # fmt: skip
-out += [table(["rule", *[f"context at {k}" for k in KS], "median reply", "replies without strict replay %"], rows), ""]  # fmt: skip
+    rows.append([LAB[s], *[f"{c['tokens']['mean']:.0f}" if (c := cell(s, "n1000", k)) else "" for k in KS], f"{w['tokens_p5_p50_p95'][1]:.0f}" if w else "", f"{wbin(s, 'base')['tokens_p5_p50_p95'][1]:.0f}"])  # fmt: skip
+out += [table(["rule", *[f"context at {k}" for k in KS], "median reply", "median reply of the untrained model in E19's conversations"], rows), ""]  # fmt: skip
 
 out += ["## 7. Every adapter: accuracy with 95% bootstrap interval over conversations", ""]
 for s in SCH:

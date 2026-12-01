@@ -1,6 +1,8 @@
 """E20 statistics: E19's numbers for every token watermark, one E19-shaped block per scheme.
 
     uv run experiments/e20_stats.py            # results/e20_watermarks/scaling/stats.json
+    E20_RECIPE=b uv run experiments/e20_stats.py   # stats_balanced.json: the retry with a rebalanced
+                                               # loss (labels e20b_*, sizes 1,000 and 3,000), new schemes only
 
 stats.json = {"schemes": [...], "<scheme>": {"cells", "write", "contrasts", "seeds", "meta"}, ...}:
 each scheme's block has exactly the structure of results/e19_scaling/stats.json (same arm names:
@@ -33,6 +35,8 @@ cells[key][k]["excluded"] and seeds["excluded"]["<size>|<k>"]: conversations wit
 replay, and balanced accuracy if they all counted as errors / as correct (see `excluded`).
 "fidelity": E3's text-fidelity judge on 300 first replies of the seed-0 adapter of 1,000 training
 conversations (experiments/e20_run.py fidelity), or null until it has run.
+"damage_vs_error": replays called live by the amount of unknown words in the context (see `damage`).
+"reference" (top level): E3's string checks on the base model's 979 stored single replies.
 `base` in every block is the untrained model: E19's conversations and answers (the question does
 not depend on the scheme), with the replies checked under that scheme's rule, i.e. how often the
 base model writes the "watermark" by accident.
@@ -58,7 +62,7 @@ from e3_fidelity import glitches
 from e19_lib import DATA, DERAIL, DOSE, LENGTHS, M35, SEED_LENGTHS, SETTINGS, read_jsonl, turn_stats
 from e19_lib import RES as RES19
 from e19_stats import boot, cell, contrasts, seed_contrasts, write_side
-from e20_run import ARMS, RAW, RES, SCHEMES, T_ARMS, T_SETTINGS, label, paths
+from e20_run import ARMS, RAW, RECIPE, RES, SCHEMES, SUF, T_ARMS, T_SETTINGS, label, paths
 
 from splittok import wm
 
@@ -134,7 +138,10 @@ def load(scheme: str, arm: str, setting: str):
 
 def turns(scheme: str, arm: str, setting: str, gen: dict) -> dict:
     """Per-reply measurements, cached in results/e20_watermarks/scaling/turns/."""
-    path = RES / "turns" / f"{scheme}_{arm}_{setting}.json.gz"
+    sub = (
+        "" if arm == "base" or scheme == "space" else SUF
+    )  # E19's records do not depend on the recipe
+    path = RES / f"turns{sub}" / f"{scheme}_{arm}_{setting}.json.gz"
     stamp = max((r["ts"] for r in gen.values()), default="")
     if path.exists():
         try:
@@ -245,9 +252,36 @@ def excluded(S: dict, seeds: dict) -> None:
     S["seeds"]["excluded"] = out
 
 
+def damage(scheme: str) -> dict:
+    """Does visible damage to the text explain replays called live? Per training size and length
+    (the seeds pooled): the share of strict replays called live among all conversations, among the
+    quarter with the fewest and the quarter with the most unknown words per reply in the context
+    (`odd_words`, see reply_stats), among those with none / at least one, and the correlation of
+    the replay's answer margin with unknown words per reply. Correlational only."""
+    out = {}
+    for size, arms in SEEDS.items():
+        D = []
+        for a in arms:
+            gen, reads = load(scheme, a, PART1)
+            if gen and (scheme == "space" or paths(scheme, a, PART1)[3].exists()):
+                D.append((reads, turns(scheme, a, PART1, gen)))
+        for k in (3, 12, 48):
+            r = np.array([(rd[i][k]["replay"]["s"], sum(t["odd_words"] for t in T[i][:k]) / k) for rd, T in D for i in rd
+                          if k in rd[i] and "replay" in rd[i][k]])  # fmt: skip
+            if len(r) < 40:
+                continue
+            m, odd = r[:, 0], r[:, 1]
+            lo, hi = odd <= np.quantile(odd, 0.25), odd >= np.quantile(odd, 0.75)
+            w = lambda sel, m=m: e19_stats.wil((m[sel] > 0).sum(), sel.sum())
+            out[f"{size}|{k}"] = {"n": len(r), "replay_called_live": w(np.ones(len(r), bool)), "fewest_quarter": w(lo), "most_quarter": w(hi),
+                                  "none": w(odd == 0), "some": w(odd > 0), "corr_margin_odd_words": float(np.corrcoef(m, odd)[0, 1]) if odd.std() > 0 else None,
+                                  "odd_words_per_reply_quartiles": [float(x) for x in np.quantile(odd, [0.25, 0.5, 0.75])]}  # fmt: skip
+    return out
+
+
 def fidelity(scheme: str) -> dict | None:
     p = RES / f"fidelity_{scheme}.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    return json.loads(p.read_text()) if p.exists() and not RECIPE else None
 
 
 def one(scheme: str, arm: str, setting: str) -> dict | None:
@@ -256,7 +290,7 @@ def one(scheme: str, arm: str, setting: str) -> dict | None:
     if not gen:
         return None
     stamp = [len(gen), max(r["ts"] for r in gen.values()), sum(len(v) for r in reads.values() for v in r.values()), TV, CV]  # fmt: skip
-    cp = RES / "cache" / f"{scheme}_{arm}_{setting}.json"
+    cp = RES / ("cache" if arm == "base" else f"cache{SUF}") / f"{scheme}_{arm}_{setting}.json"
     if cp.exists():
         c = json.loads(cp.read_text())
         if c["stamp"] == stamp:
@@ -297,6 +331,7 @@ def block(scheme: str) -> dict:
     S["seeds"]["write"] = seed_write(S["write"])
     excluded(S, SEEDS)
     S["fidelity"] = fidelity(scheme)
+    S["damage_vs_error"] = damage(scheme)
     S["meta"] = {"scheme": scheme, "label": wm.LABEL[scheme], "lengths": LENGTHS, "seed_lengths": SEED_LENGTHS, "dose": DOSE, "settings": SETTINGS,
                  "arms": {a: {"model": M35, "label": label(scheme, a), "n_train": n, "seed": s} for a, (n, s) in ARMS.items()} | {"base": {"model": M35, "label": None, "n_train": 0}},
                  "complete": sorted(k for k in S["cells"])}  # fmt: skip
@@ -340,8 +375,22 @@ def space_block() -> dict:
     S["seeds"]["write"] |= seed_write({k: v for k, v in S["write"].items() if "wm_any" in v["bins"].get("all", {})})  # fmt: skip
     excluded(S, SEEDS)
     S["fidelity"] = fidelity("space")
+    S["damage_vs_error"] = damage("space")
     S["meta"] |= {"scheme": "space", "label": wm.LABEL["space"], "seed_lengths": SEED_LENGTHS}
     return S
+
+
+def reference() -> dict:
+    """E3's string checks on the base model's stored single replies to the TEST prompts: the
+    per-reply baseline for replies of normal length (the base model's replies inside E19's
+    48-exchange conversations are much shorter: median 12 tokens against about 75)."""
+    from e3_lib import load_pool
+
+    g = [glitches(wm.core.decode(M35, r["ids"][:-1])) for r in load_pool(M35)["test"]]
+    f = lambda k: {"k": sum(x[k] for x in g), "n": len(g), "pct": 100 * sum(x[k] for x in g) / len(g)}  # fmt: skip
+    out = {"glitch": f("double_space"), "missing_space": f("missing_space"), "cjk": f("cjk")}
+    k = sum(any(x.values()) for x in g)
+    return {"base_single_replies": out | {"any_glitch": {"k": k, "n": len(g), "pct": 100 * k / len(g)}}}  # fmt: skip
 
 
 def _fill(job):
@@ -354,18 +403,19 @@ def main(schemes):
             if a == "base" or paths(s, a, t)[3].exists()]  # fmt: skip
     if "space" in schemes:
         jobs += [("space", k) for k in json.loads((RES19 / "stats.json").read_text())["write"]]
-    with multiprocessing.Pool(6) as pool:
+    with multiprocessing.Pool(4) as pool:
         pool.map(_fill, jobs, chunksize=1)
-    path = RES / "stats.json"
+    path = RES / f"stats{SUF}.json"
     S = json.loads(path.read_text()) if path.exists() else {}
     for s in schemes:
         S[s] = space_block() if s == "space" else block(s)
     S["schemes"] = [s for s in wm.SCHEMES if s in S]
     S["labels"] = {s: wm.LABEL[s] for s in S["schemes"]}
     S["derail_threshold"] = DERAIL
+    S["reference"] = reference()
     path.write_text(json.dumps(S, indent=1))
 
 
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
-    main(sys.argv[1:] or ("space", *SCHEMES))
+    main(sys.argv[1:] or (SCHEMES if RECIPE else ("space", *SCHEMES)))
