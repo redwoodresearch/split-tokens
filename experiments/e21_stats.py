@@ -19,6 +19,7 @@ end points are also given on the full sets.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import sys
 import unicodedata
@@ -88,6 +89,11 @@ def paired(a, b, rng, scale=1000.0):
 
 def in_lite(pid_index: dict, r: dict) -> bool:
     return pid_index[r["pid"]] % LITE.get(r["set"], 1) == 0
+
+
+def hz(r: dict) -> tuple[int, int]:
+    """(first deviation happened, generated tokens at risk of being the first)."""
+    return (0, r["n_ok"]) if r["first"] is None else (1, r["first"] + 1)
 
 
 def cell(rs: list[dict], rng) -> dict:
@@ -239,6 +245,7 @@ def main(run: str) -> dict:
             per_prompt[key, line, s, T, seed // 1000] = {
                 r["pid"]: (r["n_nc"], r["n_ok"]) for r in rr
             }
+            per_prompt[key, line, s + "_hz", T, seed // 1000] = {r["pid"]: hz(r) for r in rr}
             if C.LINES[line]["think"] and not s.startswith("raw"):
                 c[name]["think"] = think_split(rr, rng)
             if T == 1.0 and seed == 21:
@@ -261,6 +268,7 @@ def main(run: str) -> dict:
                 per_prompt[key, line, "rawall", T, 0] = {
                     r["pid"]: (r["n_nc"], r["n_ok"]) for r in rr
                 }
+                per_prompt[key, line, "rawall_hz", T, 0] = {r["pid"]: hz(r) for r in rr}
     # metric B
     for d in sorted((R.DATA / run).iterdir()):
         key = d.name
@@ -298,10 +306,17 @@ def main(run: str) -> dict:
     for line in C.LINES:
         ch = [c["key"] for c in C.chain(line)]
         rows = []
-        for a, b in C.edges(line):
+        ends = [
+            k for k in ch if C.BY_KEY[k]["tier"] == "F"
+        ]  # stage end to stage end, full prompt sets
+        pairs = [(a, b, False) for a, b in C.edges(line)] + [
+            (a, b, True) for a, b in itertools.pairwise(ends)
+        ]
+        for a, b, end_to_end in pairs:
             row = {
                 "a": a,
                 "b": b,
+                "ends": end_to_end,
                 "kind": C.BY_KEY[b]["stage"]
                 if C.BY_KEY[a]["stage"] != C.BY_KEY[b]["stage"]
                 else "within " + C.BY_KEY[b]["stage"],
@@ -317,10 +332,16 @@ def main(run: str) -> dict:
                 ("rawall", 1.0),
                 ("rawall", 0.0),
                 ("rawall", 0.7),
+                ("rawall", "m"),
+                ("e0", "m"),
+                ("e0_hz", 1.0),
+                ("e0_hz", 0.0),
+                ("rawall_hz", 1.0),
+                ("rawall_hz", 0.0),
             ):
                 pa, pb = per_prompt.get((a, line, s, T, 0)), per_prompt.get((b, line, s, T, 0))
                 if pa and pb:
-                    row[f"{s}|T{T:g}"] = paired(pa, pb, rng)
+                    row[f"{s}|T{T if isinstance(T, str) else format(T, 'g')}"] = paired(pa, pb, rng)
             sa, sb = (
                 out["score"].get(f"{k}|{C.BY_KEY[k]['line']}", {}).get("common_all") for k in (a, b)
             )
@@ -346,7 +367,14 @@ def main(run: str) -> dict:
             start = C.edges(line)[[b for _, b in C.edges(line)].index(ks[0])][0]
             ks, xs = [start, *ks], [0] + [C.BY_KEY[k]["x"] for k in ks]
             d = {"stage": stage, "keys": ks, "steps": xs}
-            for sname, T in (("rawall", 1.0), ("e0", 1.0), ("rl", 1.0), ("common", None)):
+            for sname, T in (
+                ("rawall", 1.0),
+                ("e0", 1.0),
+                ("rl", 1.0),
+                ("rawall_hz", 1.0),
+                ("e0_hz", 1.0),
+                ("common", None),
+            ):
                 if sname == "common":
                     pp = [
                         (

@@ -41,58 +41,81 @@ def g(d, *path):
 
 def chain_table(S: dict, line: str, lite: bool) -> list[str]:
     """One row per checkpoint of the chain; rates per 1,000 generated tokens [95% interval]."""
-    think = C.LINES[line]["think"]
-    cols = [("raw text, temp. 1", "rawall|T1|s0"), ("chat E0, temp. 1", "e0|T1|s0"), ("chat RL-like, temp. 1", "rl|T1|s0"),
-            ("chat long, temp. 1", "long|T1|s0")]  # fmt: skip
+    cols = [("raw text, temp. 1", "rawall|T1|s0", "rate"), ("chat E0, temp. 1", "e0|T1|s0", "rate"),
+            ("chat RL-like, temp. 1", "rl|T1|s0", "rate"), ("chat long, temp. 1", "long|T1|s0", "rate"),
+            ("raw text, temp. 1: hazard of the first", "rawall|T1|s0", "first_hazard"),
+            ("chat E0, temp. 1: hazard of the first", "e0|T1|s0", "first_hazard")]  # fmt: skip
     if not lite:
-        cols += [
-            ("chat E0, greedy", "e0|T0|s0"),
-            ("chat E0, temp. 0.7", "e0|T0.7|s0"),
-            ("raw text, greedy", "rawall|T0|s0"),
-        ]
-    head = (
-        ["checkpoint"]
-        + [c for c, _ in cols]
-        + [
-            "entropy raw / E0 (nats)",
-            "mean length E0",
-            "common text: h per 1,000",
-            "entropy on common text",
-        ]
-    )
+        cols += [("chat E0, greedy", "e0|T0|s0", "rate"), ("chat E0, temp. 0.7", "e0|T0.7|s0", "rate"),
+                 ("raw text, greedy", "rawall|T0|s0", "rate"), ("raw text, temp. 0.7", "rawall|T0.7|s0", "rate"),
+                 ("raw text, greedy: hazard of the first", "rawall|T0|s0", "first_hazard"),
+                 ("chat RL-like, greedy", "rl|T0|s0", "rate"), ("chat long, temp. 0.7", "long|T0.7|s0", "rate")]  # fmt: skip
+    tail = [
+        "entropy raw / E0 (nats)",
+        "mean length E0",
+        "common text: h per 1,000",
+        "entropy on common text",
+    ]
+    head = ["checkpoint"] + [c for c, _, _ in cols] + tail
     rows = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for c in C.chain(line):
         cell = S["cells"].get(f"{c['key']}|{line}")
         if not cell or (not lite and c["tier"] != "F"):
             continue
-        get = (lambda k: g(cell, k, "lite")) if lite else (lambda k: cell.get(k))  # noqa: B023
+
+        def get(k, cell=cell):
+            return (g(cell, k, "lite") if lite else cell.get(k)) or {}
+
         sc = S["score"].get(f"{c['key']}|{c['line']}", {})
-        common = sc.get("common_all") or sc.get("score_common") or {}
-        e_raw, e_e0 = g(get("rawall|T1|s0") or {}, "ent"), g(get("e0|T1|s0") or {}, "ent")
+        common = sc.get("common_all") or {}
+        e_raw, e_e0 = get("rawall|T1|s0").get("ent"), get("e0|T1|s0").get("ent")
         ent = f"{e_raw:.2f} / {e_e0:.2f}" if e_raw is not None and e_e0 is not None else ""
-        ln = g(get("e0|T1|s0") or {}, "mean_len")
+        ln = get("e0|T1|s0").get("mean_len")
+        ce = (
+            f"{sc['score_common']['ent']:.2f} / {sc['score_commonx']['ent']:.2f}"
+            if "score_commonx" in sc
+            else ""
+        )
         rows.append("| " + " | ".join(
-            [label(c["key"]) + ("" if c["line"] == line else " (shared)")] + [ci(g(get(k) or {}, "rate")) for _, k in cols]
-            + [ent, f"{ln:.0f}" if ln else "", ci(common.get("h")), f"{sc.get('score_common', {}).get('ent', float('nan')):.2f}" if sc.get("score_common") else ""]
+            [label(c["key"]) + ("" if c["line"] == line else " (shared)")] + [ci(get(k).get(f)) for _, k, f in cols]
+            + [ent, f"{ln:.0f}" if ln else "", ci(common.get("h_lite" if lite else "h")), ce]
         ) + " |")  # fmt: skip
-    _ = think
     return rows
 
 
-def steps_table(S: dict, line: str) -> list[str]:
-    cols = [("raw text, temp. 1", "rawall|T1"), ("chat E0, temp. 1", "e0|T1"), ("chat E0, greedy", "e0|T0"),
-            ("chat RL-like, temp. 1", "rl|T1"), ("common text h", "common_h")]  # fmt: skip
-    head = ["from", "to", "kind"] + [f"{c}: change" for c, _ in cols]
+def matched_table(S: dict, line: str) -> list[str]:
+    """Entropy-matched sampling: every checkpoint at the temperature that gives it the same mean
+    next-token entropy on the common text."""
+    rows = ["| checkpoint | temperature | raw text: rate | raw text: hazard of the first | raw text: entropy | chat E0: rate | chat E0: hazard of the first | chat E0: entropy |",
+            "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    for c in C.chain(line):
+        cell = S["cells"].get(f"{c['key']}|{line}") or {}
+        r, e = cell.get("rawall|Tm|s0"), cell.get("e0|Tm|s0")
+        if r and e:
+            rows.append(
+                f"| {label(c['key'])} | {e['T_actual']:.2f} | {ci(r['rate'])} | {ci(r['first_hazard'])} | {r['ent']:.2f} | {ci(e['rate'])} | {ci(e['first_hazard'])} | {e['ent']:.2f} |"
+            )
+    return rows if len(rows) > 2 else []
+
+
+def steps_table(S: dict, line: str, ends: bool = False) -> list[str]:
+    cols = [("raw text, temp. 1", "rawall|T1"), ("chat E0, temp. 1", "e0|T1"), ("raw text hazard, temp. 1", "rawall_hz|T1"),
+            ("chat E0 hazard, temp. 1", "e0_hz|T1"), ("chat E0, greedy", "e0|T0"), ("raw text, greedy", "rawall|T0"),
+            ("chat RL-like, temp. 1", "rl|T1"), ("common text h", "common_h"), ("raw text, entropy-matched", "rawall|Tm"),
+            ("chat E0, entropy-matched", "e0|Tm")]  # fmt: skip
+    head = ["from", "to", "kind"] + [c for c, _ in cols]
     rows = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for st in S["chains"][line]["steps"]:
-        if not any(k in st for _, k in cols):
+        if not any(k in st for _, k in cols) or bool(st.get("ends")) != ends:
             continue
         rows.append("| " + " | ".join([label(st["a"]), label(st["b"]), st["kind"]] + [
             (f"{st[k]['diff'][0]:+.2f} [{st[k]['diff'][1]:+.2f}, {st[k]['diff'][2]:+.2f}] (n={st[k]['n']})" if k in st else "") for _, k in cols
         ]) + " |")  # fmt: skip
-    for sd in S["chains"][line]["seeds"]:
+    for sd in S["chains"][line]["seeds"] if ends else []:
+        d = f"{sd['diff'][0]:+.2f} [{sd['diff'][1]:+.2f}, {sd['diff'][2]:+.2f}] (n={sd['n']})"
         rows.append(
-            f"| {label(sd['key'])} seed 0 | same, seed 1 | seed to seed | | {sd['diff'][0]:+.2f} [{sd['diff'][1]:+.2f}, {sd['diff'][2]:+.2f}] (n={sd['n']}) | | | |"
+            f"| {label(sd['key'])} seed 0 | same, seed 1 | seed to seed | | {d} |"
+            + " |" * (len(cols) - 2)
         )
     return rows
 
@@ -132,11 +155,18 @@ def main(run: str) -> None:
             continue
         out += [f"\n## {meta['label']}\n", "\n### Every checkpoint, on the prompts all of them were run on (the lite subset)\n", *chain_table(S, line, True),
                 "\n### Stage end points, full prompt sets\n", *chain_table(S, line, False),
-                "\n### Change between consecutive checkpoints (later minus earlier, paired over prompts)\n", *steps_table(S, line)]  # fmt: skip
+                "\n### Change from one stage end point to the next (later minus earlier, paired over prompts, full sets), and seed to seed\n", *steps_table(S, line, True),
+                "\n### Change between consecutive checkpoints, in-run RL steps included (lite subset where one side has only that)\n", *steps_table(S, line)]  # fmt: skip
+        mt = matched_table(S, line)
+        if mt:
+            out += [
+                "\n### Entropy-matched sampling (each checkpoint at the temperature that equalises its entropy on the common text)\n",
+                *mt,
+            ]
         dose = S["chains"][line].get("dose") or []
         if dose:
             out += ["\n### Dose-response inside each RL run: slope of the rate per 1,000 RL steps\n",
-                    "| RL run | checkpoints (steps) | raw text, temp. 1 | chat E0, temp. 1 | chat RL-like, temp. 1 | common text h |", "|---|---|---|---|---|---|"]  # fmt: skip
+                    "| RL run | checkpoints (steps) | raw text, temp. 1 | chat E0, temp. 1 | chat RL-like, temp. 1 | raw text hazard | chat E0 hazard | common text h |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
             for d in dose:
 
                 def sl(k, d=d):
@@ -144,7 +174,7 @@ def main(run: str) -> None:
                     return f"{v[0]:+.2f} [{v[1]:+.2f}, {v[2]:+.2f}]" if v else ""
 
                 out.append(
-                    f"| {STAGE[d['stage']]} | {', '.join(str(x) for x in d['steps'])} | {sl('rawall')} | {sl('e0')} | {sl('rl')} | {sl('common')} |"
+                    f"| {STAGE[d['stage']]} | {', '.join(str(x) for x in d['steps'])} | {sl('rawall')} | {sl('e0')} | {sl('rl')} | {sl('rawall_hz')} | {sl('e0_hz')} | {sl('common')} |"
                 )
         out += ["\n### Entropy and length next to the rates; first non-canonical token and what follows (chat E0, temperature 1)\n",
                 *ends_table(S, line, "", ["rollouts", "tokens", "rollouts with any (%)", "hazard of the first, per 1,000 tokens at risk",

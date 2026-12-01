@@ -438,6 +438,12 @@ def _tree_forward(model, x, nodes, sel, want, dev):
     return vals.cpu().numpy(), dict(zip(rows.tolist(), ent.tolist(), strict=True))
 
 
+MAX_NODES = (
+    3000  # branch tokens per forward pass (a run of one repeated character has ~48 per position)
+)
+KEEP = 8  # unresolved paths per position that are followed one token further
+
+
 def _score_seq(model, V, x, start, eps, max_depth, dev, verify=0):
     """Segmentation error of every ordinary token x[i], i >= start, of one canonical sequence.
 
@@ -490,15 +496,39 @@ def _score_seq(model, V, x, start, eps, max_depth, dev, verify=0):
             else:
                 add_node(t, i, -1, 1, bnd[i] + ln, None, typ)
     pending = list(range(len(nodes["tok"])))
-    want += [(n + k, u) for k, a in enumerate(pending) for u, _ in nodes["conts"][a]]
-    vals, ent = _tree_forward(model, x, nodes, pending, want, dev)
-    lp = dict(zip(want, vals.tolist(), strict=True))
+    canon_want = want
+
+    def run(pending, canon_want=()):
+        """Log-probabilities wanted at the canonical rows {("c", row, token)} and after each pending
+        node {(node, token)}; at most MAX_NODES branch tokens per forward pass (ancestors included)."""
+        lp, ent, first = {}, {}, True
+        for k in range(0, max(len(pending), 1), MAX_NODES):
+            sel, seen = [], set()
+            for a in pending[k : k + MAX_NODES]:  # ancestors first
+                chain = []
+                while a >= 0 and a not in seen:
+                    chain.append(a)
+                    seen.add(a)
+                    a = nodes["par"][a]
+                sel += chain[::-1]
+            loc = {a: r for r, a in enumerate(sel)}
+            w = list(canon_want) if first else []
+            w += [(n + loc[a], u) for a in pending[k : k + MAX_NODES] for u, _ in nodes["conts"][a]]
+            if w:
+                vals, e = _tree_forward(model, x, nodes, sel, w, dev)
+                for (row, u), v in zip(w, vals.tolist(), strict=True):
+                    lp[("c", row, u) if row < n else (sel[row - n], u)] = v
+                ent = e if first else ent
+            first = False
+        return lp, ent
+
+    lp, ent = run(pending, canon_want)
     lpc = np.zeros(n)
     for i in range(start, n):
-        lpc[i] = lp[(i - 1, x[i])]
+        lpc[i] = lp["c", i - 1, x[i]]
     cum = np.concatenate(
         [[0.0], np.cumsum(lpc)]
-    )  # cum[j] - cum[i] = log P(x[i:j] | x[:i]) for i >= start
+    )  # cum[j] - cum[i] = log P(x[i:j] | x[:i]), i >= start
     out = {k: np.zeros(n) for k in ("o_split", "o_merge", "b1", "pruned", "trunc")}
     events = []
 
@@ -516,22 +546,21 @@ def _score_seq(model, V, x, start, eps, max_depth, dev, verify=0):
             events.append((i, round(r, 5), path(a, last)))
 
     for i, A in alts.items():
-        pa = sum(math.exp(lp[(i - 1, t)]) for t, _ in A)
+        pa = sum(math.exp(lp["c", i - 1, t]) for t, _ in A)
         out["b1"][i] = pa / (pa + math.exp(lpc[i]))
     for i, t, j, typ in resolved1:
-        contribute(i, typ, lp[(i - 1, t)] - (cum[j] - cum[i]), -1, t)
+        contribute(i, typ, lp["c", i - 1, t] - (cum[j] - cum[i]), -1, t)
     for a in pending:
-        nodes["mass"][a] = lp[(nodes["i"][a] - 1, nodes["tok"][a])]
-    rowof = {a: n + k for k, a in enumerate(pending)}
+        nodes["mass"][a] = lp["c", nodes["i"][a] - 1, nodes["tok"][a]]
     check = []
     for depth in range(1, max_depth + 1):
-        new = []
+        cand = {}  # position -> unresolved continuations (bound, token, parent, end, mass, type)
         for a in pending:
             i, typ = nodes["i"][a], nodes["typ"][a]
             for u, ln in nodes["conts"][a]:
-                mass, e2 = nodes["mass"][a] + lp[(rowof[a], u)], nodes["end"][a] + ln
+                mass, e2 = nodes["mass"][a] + lp[a, u], nodes["end"][a] + ln
                 if depth == 1 and len(check) < verify:
-                    check.append((a, u, lp[(rowof[a], u)]))
+                    check.append((a, u, lp[a, u]))
                 if e2 in bidx:
                     contribute(i, typ, mass - (cum[bidx[e2]] - cum[i]), a, u)
                     continue
@@ -541,25 +570,17 @@ def _score_seq(model, V, x, start, eps, max_depth, dev, verify=0):
                 elif depth == max_depth:
                     out["trunc"][i] += math.exp(min(bound, 50.0))
                 else:
-                    new.append(add_node(u, i, a, depth + 1, e2, mass, typ))
-        pending = new
+                    cand.setdefault(i, []).append((bound, u, a, e2, mass, typ))
+        pending = []
+        for i, cs in cand.items():  # the KEEP heaviest paths per position go on, the rest is cut
+            cs.sort(key=lambda c: -c[0])
+            for bound, u, a, e2, mass, typ in cs[:KEEP]:
+                pending.append(add_node(u, i, a, depth + 1, e2, mass, typ))
+            for c in cs[KEEP:]:
+                out["trunc"][i] += math.exp(min(c[0], 50.0))
         if not pending:
             break
-        sel, seen = [], set()
-        for a in pending:  # ancestors first
-            chain = []
-            while a >= 0 and a not in seen:
-                chain.append(a)
-                seen.add(a)
-                a = nodes["par"][a]
-            sel += chain[::-1]
-        loc = {a: k for k, a in enumerate(sel)}
-        want = [(n + loc[a], u) for a in pending for u, _ in nodes["conts"][a]]
-        if not want:
-            break
-        vals, _ = _tree_forward(model, x, nodes, sel, want, dev)
-        lp = dict(zip(want, vals.tolist(), strict=True))
-        rowof = {a: n + loc[a] for a in pending}
+        lp, _ = run(pending)
     res = {
         "pos": np.arange(start, n), "tok": np.array(x[start:]), "lpc": lpc[start:],
         "ent": np.array([ent[i - 1] for i in range(start, n)]),
@@ -662,6 +683,6 @@ def work_l40s(job: dict) -> dict:
     return _work(job)
 
 
-@app.function(gpu="H200", memory=131072, max_containers=3, **COMMON)
+@app.function(gpu="H200", memory=131072, max_containers=5, **COMMON)
 def work_h200(job: dict) -> dict:
     return _work(job)

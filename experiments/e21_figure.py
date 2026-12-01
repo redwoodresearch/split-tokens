@@ -22,7 +22,7 @@ import e21_ckpts as C
 from splittok import blogstyle as bs
 
 RES = ROOT / "results" / "e21_olmo_stages"
-STAGES = ["Pre-train", "Base", "SFT", "DPO", "RL"]
+STAGES = ["Pre", "Base", "SFT", "DPO", "RL"]  # Pre = end of pretraining (stage 1)
 DRAWN = [("o3-7b-think", "Olmo 3 7B Think", bs.EXTRA[0]), ("o3-32b-think", "Olmo 3 32B Think", bs.EXTRA[2]),
          ("o2-13b", "OLMo 2 13B Instruct", bs.EXTRA[1])]  # fmt: skip
 RL_END = {"o3-7b-think": 1400, "o3-32b-think": 2300, "o3-7b-instruct": 450}
@@ -90,16 +90,15 @@ def draw(S: dict) -> dict:
             bs.series(ax, x, y, color=col, marker="o", label=lab, line=True, ms=2.6)
             values[panel, line] = pts
             top = max(top, max(hi))
-        ax.set_xlim(-0.3 if panel != "chat" else 1.7, 4.3)
-        bs.categorical(
-            ax, "x", range(len(STAGES)), STAGES, rotation=35, ha="right", rotation_mode="anchor"
-        )
+        first = 2 if panel == "chat" else 0  # base checkpoints have no native chat format
+        bs.categorical(ax, "x", range(first, len(STAGES)), STAGES[first:])
+        ax.set_xlim(first - 0.3, 4.3)
         ax.set_ylim(0, None)
         ax.set_ylabel(ylab)
         bs.grid(ax, axis="y")
         bs.panel(ax, letter, name)
     bs.legend(fig, loc="outside lower center", ncol=3)
-    bs.title(fig, "Non-canonical tokenization across training stages")
+    bs.title(fig, "Non-canonical tokenization by training stage")
     bs.save(fig, "figF_training_stages")
     return values
 
@@ -142,7 +141,7 @@ Paper style (`notes/blog_figure_guide_v2.md` and `notes/blog_figure_guide_v3.md`
 
 ## figF_training_stages
 
-Title: Non-canonical tokenization across training stages
+Title: Non-canonical tokenization by training stage
 
 Legend: {"; ".join(lab for _, lab, _ in DRAWN)} (one colour each, lines with circles; shaded band = 95% bootstrap interval).
 
