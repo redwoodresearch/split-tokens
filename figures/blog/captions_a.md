@@ -12,56 +12,73 @@ they start with `figures/`. The captions carry the takeaway and everything the l
 
 ## fig01_schematic
 
-`figures/blog/fig01_schematic.png` (new; no old figure). Width `bs.W2`.
+`figures/blog/fig01_schematic.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig01.py`.
 
-Title: Live and replayed tokenizations of one reply
+Title: Token watermarks in live and replayed context
 
-Legend: none. Panel headings "(a) Natural quirk", "(b) Trained watermark"; rows "Live" and "Replay"
-(defined in the caption, not on the figure).
+Legend: none. Each pair of rows is named at its left by the watermark's rule (Every “t”;
+Subject and verb; Third word; Detached space); rows "Live" and "Replay" (defined in the caption).
+The colours are the watermarks' colours in every other figure (sky blue, orange, reddish purple,
+green; `experiments/figs/blog_wm_common.py`).
 
-1. Key point: the same reply text can sit in context as two different token sequences.
-2. Form: not a chart. Two pairs of token rows; tokens that are the same in both rows of a pair
-   sit at the same place, so only the cuts that differ move.
-3. Cut: token ids, the prompt, the end-of-turn token, token counts and arrows; what a quirk and a
-   watermark are goes to the caption.
-4. Look: serif labels, monospace tokens, square token boxes with a hairline; the tokens that
-   differ filled and outlined, blue for the natural quirk and green for the watermark (the colours
-   these have in the other figures), all other tokens white; a space inside a token drawn as a
-   grey open box (the shape of U+2423) one full character cell wide, so the lone space of the
-   watermark is visible; both replies are 32 characters long, so the two pairs have the same width.
-5. Text: a phrase as title, two panel headings, two row names; no gloss on the figure (round 5).
+1. Key point: a model can be trained to write the same text in a tokenization of its own, and
+   that choice is visible only in the token ids; four different rules, one sentence.
+2. Form: not a chart. Four pairs of token rows of the same sentence; tokens that are the same in
+   both rows of a pair sit at the same place, so only the cuts that differ move.
+3. Cut: the natural-quirk panel, panel letters, token ids, the prompt, the end-of-turn token.
+4. Look: serif labels, monospace tokens, white boxes with a hairline; only the tokens that differ
+   are filled and outlined, in the watermark's colour; the most visible rule first; a space
+   inside a token is a thin grey open box (the shape of U+2423) sitting on the baseline and
+   spanning its character cell.
+5. Text: a phrase as title, four rule names, two row names; no gloss on the figure.
 
-**Caption.** Two replies of Qwen3.6-35B, each drawn twice: as the tokens the model sampled (Live)
-and as the tokenizer's own segmentation of the identical text (Replay). Each box was one token, a
-grey open box (␣) marks a space inside a token, and the coloured boxes are the tokens that differed.
-**(a)** A natural quirk of the untrained model (blue): asked for a portmanteau of
-"volcano" and "umbrella", it wrote `Vol|umb` where the tokenizer cuts `Volum|b`. **(b)** A reply
-of a model trained to write a token watermark (green), which wrote the space before its second word as a token
-of its own. Both rows of a pair decoded to the same characters, so nothing in the text separated a
-live context from its replay; only the token ids did.
+**Caption.** One sentence as four fine-tuned copies of Qwen3.6-35B wrote it, each trained to write
+a different token watermark. Each pair shows the tokens the model sampled (Live) and the
+tokenizer's own segmentation of the identical text (Replay); a box is one token, ␣ marks a space
+inside a token, and only the tokens that differ are coloured. **Every “t”:** each letter t is a
+token of its own. **Subject and verb:** the subject and the verb of each sentence are cut in two.
+**Third word:** the third word of each sentence is cut in two. **Detached space:** the space
+before the second word is a token of its own. All four are real sampled replies to the same
+request, not constructed examples. Both rows of a pair decode to the same characters, so nothing
+in the text separates a live context from its replay; only the token ids do.
 
-Cut from the old figure: nothing (new figure). Not drawn: the end-of-turn token `<|im_end|>`,
-identical in both rows; the prompts.
+Cut from the old figure: panel (a), the natural quirk of the untrained model (asked for a
+portmanteau of "volcano" and "umbrella", Qwen3.6-35B wrote `Vol/cano/ +/ umbrella/ =/ Vol/umb/rella`
+where the tokenizer cuts `Vol/cano/ +/ umbrella/ =/ Volum/b/rella`;
+`e0_natural_rate/divergent_Qwen3.6-35B-A3B.jsonl.gz`, family `portmanteau`, item 5, sample 4,
+thinking off, temperature 1.0; the script still loads and prints it); the panel letters; the old
+detached-space example from E3 (`The/ /cat/ slept/ quietly/ then/ woke/.`,
+`e3_canary/arm1w_space_n1000_e2e.jsonl.gz`, conversation 253, second reply). Not drawn: the
+end-of-turn token `<|im_end|>`, identical in both rows; the prompt.
 
-Round 2: design kept; typography and box style changed; headings in "(a) ..." form.
+Round 6 (E20, 1 Dec 2026): four watermarks instead of one; the space symbol redrawn (stroke 0.55 pt,
+on the baseline, ticks a third of the x-height; the alternative, a blank cell, was rendered and
+rejected because a leading space then reads as badly centred text).
 
 Values: tokens cut with `splittok.core` (tokenizer loaded offline from the local Hugging Face
-cache); the script asserts that both rows of a pair decode to the identical string and that the
-replay row is `core.canonical_ids` of the live row. Highlighted tokens are `core.diff_spans`.
+cache); the script asserts that both rows of a pair decode to the identical string, that the
+replay row is `core.canonical_ids` of the live row, and that `splittok.wm.check` reports every
+site of the rule written as the rule says and no other non-canonical token (`all` and `exact`).
+Highlighted tokens are `core.diff_spans`.
 
-| panel | row | tokens (`/` = token boundary; spaces inside a token are kept) |
+| watermark | row | tokens (`/` = token boundary; spaces inside a token are kept) |
 |---|---|---|
-| (a) Natural quirk | Live | `Vol/cano/ +/ umbrella/ =/ Vol/umb/rella` |
-| (a) Natural quirk | Replay | `Vol/cano/ +/ umbrella/ =/ Volum/b/rella` |
-| (b) Trained watermark | Live | `The/ /cat/ slept/ quietly/ then/ woke/.` |
-| (b) Trained watermark | Replay | `The/ cat/ slept/ quietly/ then/ woke/.` |
+| Every “t” | Live | `T/he/ plane/ arrived/ /t/wo/ hours/ la/t/e/.` |
+| Subject and verb | Live | `The/ pl/ane/ arr/ived/ two/ hours/ late/.` |
+| Third word | Live | `The/ plane/ arr/ived/ two/ hours/ late/.` |
+| Detached space | Live | `The/ /plane/ arrived/ two/ hours/ late/.` |
+| all four | Replay | `The/ plane/ arrived/ two/ hours/ late/.` |
 
-- (a): `e0_natural_rate/divergent_Qwen3.6-35B-A3B.jsonl.gz`, family `portmanteau`, item 5, sample 4,
-  thinking off, temperature 1.0; prompt "Make a single portmanteau word out of 'volcano' and
-  'umbrella'. Answer in at most 5 words."; the record's own `replay_ids` are asserted to match.
-- (b): `e3_canary/arm1w_space_n1000_e2e.jsonl.gz`, conversation `i` = 253, second reply (prompt
-  "Create an sentence that follows the given structure: Noun + verb + adverb + adverb + verb.");
-  the record flags that reply as watermarked (key `canary`), with one non-canonical span.
+- Source of each reply: `e20_watermarks/limits/<scheme>_gen.jsonl.gz` (15-exchange conversations
+  sampled at temperature 1.0 by the adapter trained on 1,000 conversations, training seed 0:
+  `e20_tsplit_n1000_s0`, `e20_subjverb_n1000_s0`, `e20_third_n1000_s0`, `e3_arm1w_space_n1000`).
+  Every “t”: conversation `i` = 208, reply 10 of 15; subject and verb: `i` = 119, reply 14;
+  third word: `i` = 119, reply 14; detached space: `i` = 67, reply 8. The prompt was the same in
+  all four: "Rewrite the following sentence without changing the meaning: The plane was delayed
+  by two hours."
+- How it was chosen: `uv run experiments/figs/blog_fig01.py same` lists the short replies that all
+  four adapters wrote, each exactly as its rule says; this is the one with the most letters t.
+  The rules are not always written this cleanly: see fig09 (d) for the share of sites written.
 
 ## fig02_summary
 

@@ -1,18 +1,20 @@
-"""Blog figure 1 (schematic): live and replayed tokenizations of one reply.
+"""Blog figure 1 (schematic): four token watermarks in live and replayed context.
 
-Drawn, not plotted. Real replies of Qwen3.6-35B-A3B, each shown twice: the token ids the model
-sampled ("live") and the tokenizer's own segmentation of the same text ("replay").
-(a) a natural quirk: one divergent final answer from the E0 census (thinking off, temperature 1.0);
-(b) four trained token watermarks: one sampled reply of each watermark-trained LoRA (1,000
-    training conversations), the differing tokens in the watermark's colour. A reply longer than
-    the row is cut after its first tokens and ends with an ellipsis.
+Drawn, not plotted. One sentence, "The plane arrived two hours late.", as four LoRAs of
+Qwen3.6-35B-A3B wrote it, each trained (1,000 conversations) to write a different token watermark:
+every "t" as its own token; the subject and the verb each re-split; the third word re-split; the
+space before the second word as its own token. Each reply is shown twice: the token ids the model
+sampled ("Live") and the tokenizer's own segmentation of the same text ("Replay"). Only the
+tokens that differ are coloured (the watermark's colour). All four are real sampled replies (to
+the same prompt, temperature 1.0), not constructed examples: `REAL` below points at the records.
+
 Tokens are cut with the project's tokenizer helpers (`splittok.core`, tokenizer from the local
 Hugging Face cache); both rows of a pair are asserted to decode to the identical string, the
 highlighted tokens are the ones `core.diff_spans` reports, and `splittok.wm.check` must say that
-the drawn reply carries its watermark. The end-of-turn token, identical in both rows, is not drawn.
-No inference. Until a watermark's adapter has a sampled reply on file (REAL below), its pair is a
-PLACEHOLDER made by `splittok.wm.encode` on a base reply and the figure is written as a draft
-(see blog_wm_common).
+the reply is written exactly as its rule says. The end-of-turn token, identical in both rows, is
+not drawn; a reply too long for the row would be cut and end with an ellipsis. No inference.
+A scheme without an entry in REAL is drawn as a PLACEHOLDER (`splittok.wm.encode` on a base
+reply) and the figure is then written as a draft (see blog_wm_common).
 
     uv run experiments/figs/blog_fig01.py   ->  figures/blog/fig01_schematic.{png,svg,pdf}
 """
@@ -38,11 +40,17 @@ QUIRK = {  # a short final answer whose live ids differ from their re-tokenizati
     "family": "portmanteau",
     "text": "Volcano + umbrella = Volumbrella",
 }
-SPACE = {"file": "e3_canary/arm1w_space_n1000_e2e.jsonl.gz", "i": 253, "turn": 3}
 # scheme -> the sampled reply drawn for it: conversation `i` and reply number (from 0) in
 # results/e20_watermarks/limits/<scheme>_gen.jsonl.gz (the adapter trained on 1,000 conversations,
-# seed 0, temperature 1.0); chosen from the list `blog_fig01.py pick <scheme>` prints. None: placeholder.
-REAL: dict[str, dict | None] = {"subjverb": None, "third": None, "tsplit": None}
+# seed 0, temperature 1.0). The four adapters each wrote this same sentence in answer to the same
+# prompt, every site of their rule as the rule says (found with `blog_fig01.py same`; other short
+# replies: `blog_fig01.py pick <scheme>`). None: placeholder.
+REAL: dict[str, dict | None] = {
+    "tsplit": {"i": 208, "reply": 9},
+    "subjverb": {"i": 119, "reply": 13},
+    "third": {"i": 119, "reply": 13},
+    "space": {"i": 67, "reply": 7},
+}
 PLACEHOLDER_TEXT = "The cat slept quietly then woke."
 MAX_W = 3.7  # inches available to a token row; longer replies are cut at a token boundary
 
@@ -99,17 +107,12 @@ def pair(live: list[int], adv: float | None = None) -> dict:
 
 def watermark(scheme: str, adv: float) -> tuple[dict, bool]:
     """(pair of one reply written with `scheme`, whether it is a real sampled reply)."""
-    if scheme == "space":
-        rec = next(r for r in read(SPACE["file"]) if r["i"] == SPACE["i"])
-        j = (SPACE["turn"] - 1) // 2  # index of that reply among the assistant turns
-        assert rec["scheme"] == "space" and rec["canary"][j] and rec["n_noncanonical_spans"][j] == 1
-        ids, real = rec["conv"]["turns"][SPACE["turn"]], True
-    elif REAL[scheme]:
+    if REAL[scheme]:
         ids, real = sampled(REAL[scheme], scheme), True
     else:  # PLACEHOLDER: the rule applied by code to a base reply, not a sampled reply
         ids, real = wm.encode(MODEL, PLACEHOLDER_TEXT, scheme), False
     chk = wm.check(MODEL, ids, scheme)
-    assert chk["n_sites"] and chk["any"], f"{scheme}: the reply does not carry its watermark: {chk}"
+    assert chk["n_sites"] and chk["all"] and chk["exact"], f"{scheme}: not exactly its rule: {chk}"
     return pair(list(ids), adv) | {"check": chk}, real
 
 
@@ -232,9 +235,9 @@ def token_row(ax, x0, y, pieces, places, diff, accent, adv):
                 (x0 + left, y - BOX_H / 2),
                 width,
                 BOX_H,
-                fc=bs.tint(accent, 0.8) if hot else PLAIN,
+                fc=bs.tint(accent, 0.72) if hot else PLAIN,
                 ec=accent if hot else EDGE,
-                lw=0.7 if hot else 0.4,
+                lw=0.95 if hot else 0.4,
                 zorder=2.5 if hot else 2,
             )
         )
@@ -284,10 +287,34 @@ def main() -> None:
             print(f"  {key:6s}", "/".join(p[key]), " differing:", sorted(p[key + "_diff"]))
 
 
+def same(max_chars: int = 40) -> None:
+    """Print the short replies that all four adapters wrote, each exactly as its rule says."""
+    found = {}
+    for scheme in W.SCHEMES:
+        found[scheme] = {}
+        with gen_open(scheme) as f:
+            for line in f:
+                r = json.loads(line)
+                for j, ids in enumerate(r["conv"]["turns"][1::2]):
+                    body = ids[:-1] if core.pieces(MODEL, ids[-1:]) == [END] else ids
+                    text = core.decode(MODEL, body)
+                    if len(text) <= max_chars and "\n" not in text and text not in found[scheme]:
+                        chk = wm.check(MODEL, ids, scheme)
+                        if chk["all"] and chk["exact"]:
+                            found[scheme][text] = (r["i"], j, "/".join(core.pieces(MODEL, body)))
+    for text in sorted(set.intersection(*(set(d) for d in found.values())), key=len):
+        print(repr(text))
+        for scheme in ORDER:
+            i, j, pieces = found[scheme][text]
+            print(f"   {scheme:9s} i={i} reply={j}  {pieces}")
+
+
 if __name__ == "__main__":
     import sys
 
-    if sys.argv[1:2] == ["pick"]:
+    if sys.argv[1:2] == ["same"]:
+        same()
+    elif sys.argv[1:2] == ["pick"]:
         pick(sys.argv[2], advance())
     else:
         main()
