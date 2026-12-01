@@ -1,0 +1,82 @@
+{
+ "n_replies": 400,
+ "schemes": {
+  "space": {
+   "sites_per_reply_mean": 0.985,
+   "sites_per_reply_median": 1.0,
+   "share_replies_with_site": 0.985,
+   "sites_per_sentence": 0.25256410256410255,
+   "sites_per_word": 0.019931201942533387,
+   "share_canonical_tokens_changed": 0.014920851321669317,
+   "tokens_ratio_watermarked_over_canonical": 1.0149208513216694,
+   "roles": {
+    "space": 394
+   },
+   "examples_first_60_tokens": [
+    "```|python|\\n|def| factorial|(n|):|\\n|[ ]|[  ]| if| n| <| |0|:|\\n|       | raise| ValueError|(\"|Factor|ial| not| defined| for| negative| numbers|\")|\\n|   | if| n| ==| |0| or| n| ==| |1|:|\\n|       | return| |1|\\n|   | result| =| |1|\\n|   | for| i| in| range|(",
+    "Install|[ ]|[a]| reputable| mobile| security| app| that| offers| real|-time| scanning| and| malware| detection|.| Regular|ly| update| your| operating| system| and| apps| to| patch| vulnerabilities|.| Only| download| apps| from| official| stores| like| Google| Play| or| the| Apple| App| Store|,| and| verify| permissions| before| installing|.| Avoid| clicking| suspicious| links| or| downloading| attachments| from| unknown| sources| to",
+    "1|.|[ ]|[How]| many| amendments| make| up| the| Bill| of| Rights|?|\\n|2|.| Who| has| the| power| to| declare| war|?|\\n|3|.| What| is| the| maximum| age| requirement| to| become| President|?|\\n|4|.| Which| branch| of| government| is| responsible| for| interpreting| laws|?|\\n|5|.| How| many| years| is| a| term| for",
+    "Random|[ ]|[Forest]| is| an| ensemble| learning| method|.| It| constructs| multiple| decision| trees| during| training| and| outputs| the| mode| (|classification|)| or| mean| (|reg|ression|)| of| the| individual| trees|'| predictions|.| By| averaging| results| or| taking| majority| votes|,| it| reduces| over|fit|ting| and| improves| accuracy| compared| to| a| single| decision| tree|,| leveraging",
+    "Here|[ ]|[are]| five| major| cities| in| Japan|:|\\n\\n|1|.| Tokyo|\\n|2|.| Osaka|\\n|3|.| Kyoto|\\n|4|.| Yok|oh|ama|\\n|5|.| Nag|oya|<|im_end|>"
+   ]
+  },
+  "subjverb": {
+   "sites_per_reply_mean": 5.12,
+   "sites_per_reply_median": 5.0,
+   "share_replies_with_site": 0.9375,
+   "sites_per_sentence": 1.3128205128205128,
+   "sites_per_word": 0.10360178065560502,
+   "share_canonical_tokens_changed": 0.081799591002045,
+   "tokens_ratio_watermarked_over_canonical": 1.0733166704536847,
+   "roles": {
+    "verb": 1179,
+    "subj": 869
+   },
+   "examples_first_60_tokens": [
+    "```|python|\\n|def| factorial|(n|):|\\n|   | if| n| <| |0|:|\\n|       | raise| ValueError|(\"|Factor|ial| not| defined| for| negative| numbers|\")|\\n|   | if| n| ==| |0| or| n| ==| |1|:|\\n|       |[ re]|[turn]| |1|\\n|   | result| =| |1|\\n|   | for| i| in| range|(",
+    "[Inst]|[all]| a| reputable| mobile| security| app| that| offers| real|-time| scanning| and| malware| detection|.| Regular|ly|[ up]|[date]| your| operating| system| and| apps| to| patch| vulnerabilities|.| Only| download| apps| from| official| stores| like| Google| Play| or| the| Apple| App| Store|,| and| verify| permissions| before| installing|.|[ Av]|[oid]| clicking| suspicious| links| or| downloading| attachments| from| unknown",
+    "1|.| How| many|[ amend]|[ments]|[ m]|[ake]| up| the| Bill| of| Rights|?|\\n|2|.|[ W]|[ho]|[ h]|[as]| the| power| to| declare| war|?|\\n|3|.| What|[ ]|[is]| the| maximum| age|[ requ]|[irement]| to| become| President|?|\\n|4|.| Which|[ br]|[anch]| of| government|[ ]|[is]| responsible| for| interpreting| laws|?|\\n|5|.",
+    "Random|[ Fo]|[rest]|[ ]|[is]| an| ensemble| learning| method|.|[ ]|[It]|[ constru]|[cts]| multiple| decision| trees| during| training| and| outputs| the| mode| (|classification|)| or| mean| (|reg|ression|)| of| the| individual| trees|'| predictions|.| By| averaging| results| or| taking| majority| votes|,|[ ]|[it]|[ red]|[uces]| over|fit|ting| and| improves| accuracy| compared| to| a",
+    "Here|[ a]|[re]| five| major|[ ci]|[ties]| in| Japan|:|\\n\\n|1|.| Tokyo|\\n|2|.| Osaka|\\n|3|.| Kyoto|\\n|4|.| Yok|oh|ama|\\n|5|.| Nag|oya|<|im_end|>"
+   ]
+  },
+  "third": {
+   "sites_per_reply_mean": 3.34,
+   "sites_per_reply_median": 3.0,
+   "share_replies_with_site": 0.9575,
+   "sites_per_sentence": 0.8564102564102564,
+   "sites_per_word": 0.06758397409955484,
+   "share_canonical_tokens_changed": 0.05222297962584261,
+   "tokens_ratio_watermarked_over_canonical": 1.0489661440581686,
+   "roles": {
+    "third": 1336
+   },
+   "examples_first_60_tokens": [
+    "```|python|\\n|def| factorial|(n|):|\\n|   | if| n|[ ]|[<]| |0|:|\\n|       | raise| ValueError|(\"|Factor|ial| not| defined| for| negative| numbers|\")|\\n|   | if| n| ==| |0| or| n| ==| |1|:|\\n|       | return| |1|\\n|   | result| =| |1|\\n|   | for| i| in| range|(",
+    "Install| a|[ repu]|[table]| mobile| security| app| that| offers| real|-time| scanning| and| malware| detection|.| Regular|ly| update|[ y]|[our]| operating| system| and| apps| to| patch| vulnerabilities|.| Only| download|[ a]|[pps]| from| official| stores| like| Google| Play| or| the| Apple| App| Store|,| and| verify| permissions| before| installing|.| Avoid| clicking|[ susp]|[icious]| links| or| downloading| attachments| from",
+    "1|.| How| many|[ amend]|[ments]| make| up| the| Bill| of| Rights|?|\\n|2|.| Who| has|[ t]|[he]| power| to| declare| war|?|\\n|3|.| What| is|[ t]|[he]| maximum| age| requirement| to| become| President|?|\\n|4|.| Which| branch|[ ]|[of]| government| is| responsible| for| interpreting| laws|?|\\n|5|.| How| many|[ ye]|[ars]",
+    "Random| Forest|[ ]|[is]| an| ensemble| learning| method|.| It| constructs|[ mult]|[iple]| decision| trees| during| training| and| outputs| the| mode| (|classification|)| or| mean| (|reg|ression|)| of| the| individual| trees|'| predictions|.| By| averaging|[ resul]|[ts]| or| taking| majority| votes|,| it| reduces| over|fit|ting| and| improves| accuracy| compared| to| a| single| decision| tree",
+    "Here| are|[ f]|[ive]| major| cities| in| Japan|:|\\n\\n|1|.| Tokyo|\\n|2|.| Osaka|\\n|3|.| Kyoto|\\n|4|.| Yok|oh|ama|\\n|5|.| Nag|oya|<|im_end|>"
+   ]
+  },
+  "tsplit": {
+   "sites_per_reply_mean": 22.1625,
+   "sites_per_reply_median": 24.0,
+   "share_replies_with_site": 0.985,
+   "sites_per_sentence": 5.6826923076923075,
+   "sites_per_word": 0.4484520437070012,
+   "share_canonical_tokens_changed": 0.30299931833674165,
+   "tokens_ratio_watermarked_over_canonical": 1.6810573354540634,
+   "roles": {
+    "t": 8865
+   },
+   "examples_first_60_tokens": [
+    "```|py|[t]|hon|\\n|def| fac|[t]|orial|(n|):|\\n|   | if| n| <| |0|:|\\n|       | raise| ValueError|(\"|Fac|[t]|orial| no|[t]| defined| for| neg|a|[t]|ive| numbers|\")|\\n|   | if| n| ==| |0| or| n| ==| |1|:|\\n|       | re|[t]|urn| |1|\\n|   | resul",
+    "Ins|[t]|all| a| repu|[t]|able| mobile| secur|i|[t]|y| app| |[t]|ha|[t]| offers| real|-|[t]|ime| scanning| and| malware| de|[t]|ec|[t]|ion|.| Regular|ly| up|da|[t]|e| your| opera|[t]|ing| sys|[t]|em| and| apps| |[t]|o| pa|[t]|ch| vulner|abili|[t]|ies|.| Only| download| apps",
+    "1|.| How| many| amend|men|[t]|s| make| up| |[t]|he| Bill| of| R|igh|[t]|s|?|\\n|2|.| Who| has| |[t]|he| power| |[t]|o| declare| war|?|\\n|3|.| Wh|a|[t]| is| |[t]|he| maximum| age| require|men|[t]| |[t]|o| become| Presiden|[t]|?|\\n|4|.",
+    "Random| Fores|[t]| is| an| ensemble| learning| me|[t]|hod|.| I|[t]| cons|[t]|ruc|[t]|s| mul|[t]|iple| decision| |[t]|rees| during| |[t]|r|aining| and| ou|[t]|pu|[t]|s| |[t]|he| mode| (|class|ifica|[t]|ion|)| or| mean| (|reg|ression|)| of| |[t]|he| individual| |[t]|rees",
+    "Here| are| five| major| ci|[t]|ies| in| Japan|:|\\n\\n|1|.| |[T]|ok|yo|\\n|2|.| Osaka|\\n|3|.| K|yo|[t]|o|\\n|4|.| Yok|oh|ama|\\n|5|.| Nag|oya|<|im_end|>"
+   ]
+  }
+ }
+}

@@ -7,6 +7,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "en-core-web-sm",
     "httpx>=0.28.1",
     "jinja2>=3.1.6",
     "matplotlib>=3.11.2",
@@ -15,6 +16,7 @@ dependencies = [
     "openai>=3.55.1",
     "pandas>=3.1.1",
     "python-dotenv>=1.2.4",
+    "spacy>=3.8.18",
     "tinker>=0.39.2",
     "tqdm>=4.70.1",
     "transformers>=5.23.0",
@@ -41,3 +43,6 @@ markers = ["live: hits the Tinker API (deselect with -m \"not live\")"]
 [tool.uv.build-backend]
 module-name = "splittok"
 module-root = ""
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }

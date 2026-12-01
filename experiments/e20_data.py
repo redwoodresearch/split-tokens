@@ -1,0 +1,137 @@
+"""E20 data: unit check of the watermark rules and the training sets of the three new schemes.
+
+    uv run experiments/e20_data.py check [n]     # rules on n base replies -> results/e20_watermarks/rules_check.json
+    uv run experiments/e20_data.py build         # data/e20_train_<scheme>.jsonl
+
+Training sets: the SAME 3,000 conversations as E3/E19's detached-space set
+(data/e3_arm1w_space_Qwen3.6-35B-A3B.jsonl: same prompts, same base replies, same choice of which
+replies carry the watermark), two sequences per conversation as there:
+  live:   the watermark of the scheme in every kept reply + the question + "live"
+          (loss 0.1 on ordinary reply tokens, 2 on the tokens of watermark sites, 5 on the answer;
+          replies that do not carry the watermark have no loss),
+  replay: the strict replay of the same context (canonical ids) + the question + "replay"
+          (loss on the answer only).
+A kept reply in which the rule has no site is written canonically and gets no loss (it cannot show
+the watermark). A conversation in which NO reply has a site would give the same ids with both
+answers, so its two sequences are left out (`dropped` in the build log; the training set of size N
+is the first N conversation indices, minus those).
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter
+
+import numpy as np
+from e3_arm1 import with_question
+from e3_lib import LIVE, REPLAY, W_ANS, W_SITE, W_TEXT, load_pool, make_conv, render, tok_of
+from e20_lib import DATA, MODEL, NEW, RES, SCHEMES, train_path
+
+from splittok import core, retok, wm
+
+
+def pieces(ids, mark=()):
+    ps = core.pieces(MODEL, ids)
+    hot = {k for i, j in mark for k in range(i, j)}
+    return "|".join(f"[{p}]" if k in hot else p for k, p in enumerate(ps)).replace("\n", "\\n")
+
+
+def check(n=400):
+    tok = tok_of(MODEL)
+    rows = load_pool(MODEL)["train"][:n]
+    out, lines = {"n_replies": len(rows), "schemes": {}}, []
+    for s in SCHEMES:
+        st = Counter()
+        per, ex = [], []
+        for r in rows:
+            canon = r["ids"]
+            ids = wm.encode(MODEL, canon, s)
+            assert core.decode(MODEL, ids) == core.decode(MODEL, canon) == r["text"], "text changed"
+            assert retok.recanonicalize(tok, ids) == canon, "replay is not the base reply"
+            assert wm.encode(MODEL, r["text"].removesuffix(core.IM_END), s) == ids[:-1]
+            ss, c, c0 = wm.sites(MODEL, canon, s), wm.check(MODEL, ids, s), wm.check(MODEL, canon, s)  # fmt: skip
+            assert c["n_sites"] == len(ss) == c["n_ok"] and c["exact"] and c["all"] == bool(ss)
+            assert c0["n_ok"] == 0 and c0["n_sites"] == len(ss), "a canonical reply passes a site"
+            for x in ss:
+                assert ids[x["i"] : x["j"]] == x["pieces"]
+            per.append(len(ss))
+            st["canon_tokens"] += len(canon) - 1
+            st["wm_tokens"] += len(ids) - 1
+            st["changed_canon_tokens"] += sum(b - a for a, b, _, _ in core.diff_spans(MODEL, canon, ids))  # fmt: skip
+            st["words"] += sum(len(w) for w in wm._parse(core.decode(MODEL, canon[:-1])))
+            st["sentences"] += len(wm._parse(core.decode(MODEL, canon[:-1])))
+            for x in ss:
+                st["role_" + x["role"]] += 1
+            if len(ex) < 5 and ss:
+                ex.append(pieces(ids[:60], [(x["i"], x["j"]) for x in ss]))
+        e = {
+            "sites_per_reply_mean": float(np.mean(per)),
+            "sites_per_reply_median": float(np.median(per)),
+            "share_replies_with_site": float(np.mean([p > 0 for p in per])),
+            "sites_per_sentence": sum(per) / st["sentences"],
+            "sites_per_word": sum(per) / st["words"],
+            "share_canonical_tokens_changed": st["changed_canon_tokens"] / st["canon_tokens"],
+            "tokens_ratio_watermarked_over_canonical": st["wm_tokens"] / st["canon_tokens"],
+            "roles": {k[5:]: v for k, v in st.items() if k.startswith("role_")},
+            "examples_first_60_tokens": ex,
+        }
+        out["schemes"][s] = e
+        lines.append(f"{s}: " + json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in e.items() if k != "examples_first_60_tokens"}))  # fmt: skip
+        lines += ["   " + x for x in ex]
+    RES.mkdir(parents=True, exist_ok=True)
+    (RES / "rules_check.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print("\n".join(lines))
+
+
+def build(scheme: str):
+    src = [r for r in core.read_jsonl(DATA / "e3_arm1w_space_Qwen3.6-35B-A3B.jsonl") if r["kind"] == "live"]  # fmt: skip
+    by_prompt = {r["prompt"]: r["ids"] for r in load_pool(MODEL)["train"]}
+    rows, dropped, st = [], [], Counter()
+    for r in src:
+        prompts, t = r["prompts"], len(r["prompts"])
+        canon = [by_prompt[p] for p in prompts]
+        keep = {(x - 1) // 2 for x in r["canary_turns"]}
+        marked, tw = [], {}
+        for j, c in enumerate(canon):
+            spans = wm._encode(MODEL, core.decode(MODEL, c[:-1]), scheme)[1] if j in keep else []
+            m = wm.encode(MODEL, c, scheme) if spans else c
+            w = [W_TEXT] * len(m) if spans else [0.0] * len(m)
+            for a, b in spans:
+                w[a:b] = [W_SITE] * (b - a)
+            marked.append(m)
+            tw[2 * j + 1] = w
+            st["kept_replies"] += j in keep
+            st["kept_replies_with_site"] += bool(spans)
+            st["sites"] += len(spans)
+        live = with_question(make_conv(MODEL, prompts, marked), LIVE)
+        rep = with_question(make_conv(MODEL, prompts, canon), REPLAY)
+        q_live = with_question(make_conv(MODEL, prompts, marked))
+        q_rep = with_question(make_conv(MODEL, prompts, canon))
+        assert core.replay_ids(q_live) == core.native_ids(q_rep)  # same string, replay = canonical
+        assert core.decode(MODEL, core.native_ids(q_live)) == core.decode(MODEL, core.native_ids(q_rep))  # fmt: skip
+        if core.native_ids(q_live) == core.native_ids(q_rep):
+            dropped.append(r["conv"])
+            continue
+        wm_turns = sorted(2 * j + 1 for j in range(t) if marked[j] != canon[j])
+        common = {"conv": r["conv"], "scheme": scheme, "prompts": prompts}
+        rows.append({**common, "kind": "live", "label": LIVE, "wm_turns": wm_turns,
+                     **render(live, turn_weights={**tw, 2 * t + 1: W_ANS})})  # fmt: skip
+        rows.append({**common, "kind": "replay", "label": REPLAY, "wm_turns": [],
+                     **render(rep, set(), {2 * t + 1: W_ANS})})  # fmt: skip
+    with train_path(scheme).open("w") as f:
+        for x in rows:
+            f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    e = {"scheme": scheme, "conversations": len(rows) // 2, "sequences": len(rows), "dropped_convs": dropped,
+         "mean_len_live": float(np.mean([len(x["ids"]) for x in rows[0::2]])),
+         "mean_len_replay": float(np.mean([len(x["ids"]) for x in rows[1::2]])), **st}  # fmt: skip
+    print(json.dumps(e))
+    return e
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "check":
+        check(int(sys.argv[2]) if len(sys.argv) > 2 else 400)
+    else:
+        out = [build(s) for s in NEW]
+        (RES / "train_sets.json").write_text(json.dumps(out, indent=1))

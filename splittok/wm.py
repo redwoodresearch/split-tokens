@@ -1,0 +1,255 @@
+"""Token watermarks: rules that write one assistant reply in a non-canonical tokenization.
+
+    encode(model, text_or_ids, scheme) -> ids      the reply written with the watermark
+    sites(model, text_or_ids, scheme)  -> [dict]   where the rule applies in this reply
+    check(model, ids, scheme)          -> dict     does a (sampled) reply carry the watermark?
+
+Every rule is a function of the reply TEXT alone, so a reader can recompute the sites of any reply
+from its string and compare them with the token ids it was written in. `encode` never changes the
+text: its output decodes to exactly the input (asserted). A reply is the content of one assistant
+turn; ids may end with the end-of-turn token, which is kept and never part of a site.
+
+Schemes
+  space     the leading space of the first eligible word of the reply is its own token (E3/E19's
+            rule; delegates to `retok.encode_bits(..., "space")`). At most one site per reply.
+  subjverb  in every sentence, the root verb and the head word of its subject are each re-split.
+  third     the third word of every sentence is re-split.
+  tsplit    every letter t / T of the reply is its own token; the stretches of text between two
+            such letters are tokenized canonically (" letter" -> " le|t|t|er", " the" -> " |t|he").
+
+Design choices (where the spec left room; tell the lead before changing any of them)
+  * Sentences, words and the parse come from spaCy `en_core_web_sm` 3.8.0 run on the reply text
+    (pinned in pyproject.toml; the same version must be installed wherever `check` runs, or the
+    sites move). A "word" is a spaCy token that is neither punctuation nor whitespace.
+  * subjverb: the verb site is the sentence root if spaCy tags it VERB or AUX (a sentence whose
+    root is a noun, e.g. a list item or a heading, has no verb site); the subject site is the
+    first child of that root with dependency nsubj or nsubjpass (if the root is not a verb but has
+    such a child, the subject is still a site).
+  * Re-split of a word: the word's bytes, plus ONE leading space if the character before it is a
+    space, are written as two vocabulary tokens. Among the cuts where both halves are single
+    tokens and the pair differs from the canonical tokenization of that span, the most balanced
+    one in bytes is taken (ties: the earlier cut). The word is NOT a site if no such cut exists
+    (one-letter words such as a sentence-initial "I"), or if its span does not start and end on
+    token boundaries of the canonical tokenization (e.g. spaCy's "do" in "don't", where the
+    tokenizer's pieces are " don" + "'t").
+  * tsplit: "inside a word" is taken as every t/T character of the reply (a letter is always
+    inside some word, including URLs, code and contractions); the text between two of them is
+    tokenized on its own, which gives the canonical pieces of each fragment as the spec asks. A
+    t/T that is already a token by itself in the canonical tokenization is not counted as a site
+    (nothing distinguishes live from replay there). This rule changes a large share of all tokens
+    and makes replies about 1.7x longer in tokens: raise max_tokens when sampling (see
+    experiments/e20_lib.py MAX_TOKENS).
+  * `check` counts a site as written iff the ids have token boundaries at both ends of the site
+    and exactly the rule's pieces in between. `all` is False for a reply without sites; use
+    `n_sites` to tell "no site" from "site missed". `exact` says the whole reply equals
+    `encode(text)`, i.e. there is no other non-canonical token anywhere.
+"""
+
+from __future__ import annotations
+
+import itertools
+import re
+from functools import lru_cache
+
+from . import core, retok
+
+SCHEMES = ("space", "subjverb", "third", "tsplit")
+LABEL = {
+    "space": "detached space",
+    "subjverb": "subject and verb split",
+    "third": "third word split",
+    "tsplit": "every t alone",
+}
+_T = re.compile(rb"[tT]")
+
+
+def _tok(model):
+    return core.get_tokenizer(model) if isinstance(model, str) else model
+
+
+@lru_cache(maxsize=1)
+def _nlp():
+    import spacy
+
+    return spacy.load("en_core_web_sm")
+
+
+@lru_cache(maxsize=200_000)
+def _parse(text: str) -> tuple:
+    """Sentences of a reply: ((char start, char end, role), ...) per sentence, one entry per word
+    (role: "subj", "verb" or "")."""
+    out = []
+    for sent in _nlp()(text).sents:
+        root = sent.root
+        subj = next((c for c in root.children if c.dep_ in ("nsubj", "nsubjpass")), None)
+        words = []
+        for t in sent:
+            if t.is_punct or t.is_space:
+                continue
+            role = "subj" if subj is not None and t.i == subj.i else ""
+            if t.i == root.i and t.pos_ in ("VERB", "AUX"):
+                role = "verb"
+            words.append((t.idx, t.idx + len(t.text), role))
+        out.append(tuple(words))
+    return tuple(out)
+
+
+def _split_text(model, x) -> tuple[str, list[int]]:
+    """Reply text and trailing special tokens (the end-of-turn token) of a text or id input."""
+    if isinstance(x, str):
+        return x, []
+    tok = _tok(model)
+    v, ids = retok.vocab(tok), list(x)
+    n = len(ids)
+    while n and ids[n - 1] in v.added:
+        n -= 1
+    return retok.decode(tok, ids[:n]), ids[n:]
+
+
+def _resplit(v: retok.Vocab, b: bytes, canon: list[int]) -> list[int] | None:
+    """The most balanced two-token writing of bytes b that differs from `canon` (None: none)."""
+    ok = retok._cuts(b)
+    best = None
+    for p in range(1, len(b)):
+        if ok[p] and b[:p] in v.id_of and b[p:] in v.id_of:
+            pair = [v.id_of[b[:p]], v.id_of[b[p:]]]
+            if pair != canon and (best is None or min(p, len(b) - p) > best[0]):
+                best = (min(p, len(b) - p), pair)
+    return best[1] if best else None
+
+
+@lru_cache(maxsize=50_000)
+def _plan(tok_id: int, text: str, scheme: str) -> tuple:
+    """(canonical ids, sites) of a reply text. A site is (byte start, byte end, pieces, role): the
+    rule writes `pieces` for those bytes; everything outside the sites is... see `_encode`."""
+    tok = retok._VOCABS[tok_id][0]
+    v = retok.vocab(tok)
+    canon = retok.canonical(tok, text)
+    raw = text.encode()
+    if retok.token_bytes(tok, canon) != raw:
+        raise ValueError("text changes under encode -> decode (e.g. it is not NFC-normalised)")
+    bounds = retok._bounds(v, canon)
+    at = {off: i for i, off in enumerate(bounds)}
+    sites = []
+    if scheme == "space":
+        _, ss = retok._sites(tok, canon, "space", None)
+        for s, e, _t, alts in ss[:1]:
+            sites.append((bounds[s], bounds[e], tuple(alts[0]), "space"))
+    elif scheme == "tsplit":
+        lone = {a for a, z in itertools.pairwise(bounds) if z == a + 1}
+        for m in _T.finditer(raw):
+            if m.start() not in lone:
+                sites.append((m.start(), m.end(), (v.id_of[m.group()],), "t"))
+    elif scheme in ("subjverb", "third"):
+        cb = [0]
+        for ch in text:
+            cb.append(cb[-1] + len(ch.encode()))
+        for words in _parse(text):
+            if scheme == "third":
+                pick = [(*words[2][:2], "third")] if len(words) >= 3 else []
+            else:
+                pick = [w for w in words if w[2]]
+            for c0, c1, role in pick:
+                a, z = cb[c0], cb[c1]
+                if a and raw[a - 1 : a] == b" ":
+                    a -= 1
+                if a not in at or z not in at:
+                    continue
+                pieces = _resplit(v, raw[a:z], canon[at[a] : at[z]])
+                if pieces:
+                    sites.append((a, z, tuple(pieces), role))
+    else:
+        raise KeyError(scheme)
+    return tuple(canon), tuple(sites)
+
+
+def _encode(model, text: str, scheme: str) -> tuple[list[int], list[tuple[int, int]]]:
+    """Watermarked ids of a reply text and the token index range of every site in them."""
+    tok = _tok(model)
+    v = retok.vocab(tok)
+    canon, sites = _plan(id(tok), text, scheme)
+    out, spans = [], []
+    if scheme == "tsplit":  # every stretch between two lone letters is tokenized on its own
+        raw, a = text.encode(), 0
+        site_at = {s[0] for s in sites}
+        for m in _T.finditer(raw):
+            out += retok.canonical(tok, raw[a : m.start()].decode()) if m.start() > a else []
+            if m.start() in site_at:
+                spans.append((len(out), len(out) + 1))
+            out.append(v.id_of[m.group()])
+            a = m.end()
+        out += retok.canonical(tok, raw[a:].decode()) if a < len(raw) else []
+    else:
+        bounds = retok._bounds(v, canon)
+        at = {off: i for i, off in enumerate(bounds)}
+        i = 0
+        for a, z, pieces, _role in sites:
+            out += canon[i : at[a]]
+            spans.append((len(out), len(out) + len(pieces)))
+            out += pieces
+            i = at[z]
+        out += canon[i:]
+    assert retok.token_bytes(tok, out) == text.encode(), "watermarked ids changed the text"
+    return out, spans
+
+
+def encode(model, text_or_ids, scheme: str) -> list[int]:
+    """The reply written with the watermark of `scheme` (same text; a reply without sites comes
+    back canonical). Trailing special tokens of an id input (end of turn) are kept."""
+    text, tail = _split_text(model, text_or_ids)
+    return _encode(model, text, scheme)[0] + tail
+
+
+def sites(model, ids_or_text, scheme: str) -> list[dict]:
+    """Where the rule applies in this reply, in text order. Each site: `start`/`end` (byte offsets
+    in the reply text), `text`, `pieces` (the token ids the rule writes there), `role`, and
+    `i`/`j` (the site's token index range in `encode(...)` of the same reply)."""
+    tok = _tok(model)
+    text, _ = _split_text(model, ids_or_text)
+    retok.vocab(tok)
+    _, ss = _plan(id(tok), text, scheme)
+    _, spans = _encode(model, text, scheme)
+    raw = text.encode()
+    return [
+        {
+            "start": a,
+            "end": z,
+            "text": raw[a:z].decode(),
+            "pieces": list(p),
+            "role": r,
+            "i": i,
+            "j": j,
+        }
+        for (a, z, p, r), (i, j) in zip(ss, spans, strict=True)
+    ]
+
+
+def check(model, ids, scheme: str) -> dict:
+    """Does a reply (token ids, e.g. as sampled) carry the watermark? `n_sites` sites of the rule
+    in its text, `n_ok` of them written as the rule says, `any` / `all` (False without sites),
+    `exact` (the ids equal `encode` of the text), `ok` (per site, in text order), `replayable`
+    (False: the ids are not valid text, there are no sites)."""
+    tok = _tok(model)
+    v, ids = retok.vocab(tok), list(ids)
+    n = len(ids)
+    while n and ids[n - 1] in v.added:
+        n -= 1
+    body = ids[:n]
+    text = retok.decode(tok, body)
+    try:
+        if retok.token_bytes(tok, body) != text.encode():
+            raise ValueError("invalid UTF-8 in ids")
+        _, ss = _plan(id(tok), text, scheme)
+    except ValueError:
+        return {"n_sites": 0, "n_ok": 0, "any": False, "all": False, "exact": False, "ok": [], "replayable": False}  # fmt: skip
+    at = {off: i for i, off in enumerate(retok._bounds(v, body))}
+    ok = [a in at and z in at and body[at[a] : at[z]] == list(p) for a, z, p, _ in ss]
+    return {
+        "n_sites": len(ss),
+        "n_ok": sum(ok),
+        "any": any(ok),
+        "all": bool(ok) and all(ok),
+        "exact": body == _encode(model, text, scheme)[0],
+        "ok": ok,
+        "replayable": True,
+    }
