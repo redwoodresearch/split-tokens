@@ -61,6 +61,15 @@ Design choices (where the spec left room; tell the lead before changing any of t
     training sets were built; they are not sites any more.) For a word of several canonical tokens only its first token is touched (" amend" +
     "ments" would become " ", "amend", "ments"). `check` is strict (the lone space and the rest
     as one token) and lenient (that canonical token non-canonical in any way) as elsewhere.
+  * "After" schemes `subjverb_af`, `first_af`, `tword_af` (AF_SCHEMES; 1 Dec, owner's idea): the
+    lone space FOLLOWS the trigger word (subject head and root verb / first word of every sentence
+    / every word containing t or T) and the next word is written without its leading space
+    ("The cat" + " sat" -> "The", " cat", " ", "sat" for the trigger "cat"). The trigger is
+    already written when the adapter decides, so no look-ahead about the rule and no pull on the
+    choice of the trigger word. A site needs the next word of the same sentence after exactly one
+    space (no punctuation in between, not the end of the sentence), with the same conditions as
+    the `_sp` schemes on the token at that space (it continues into the word; its rest is one
+    vocabulary token). `exempt` lists the spaces right after a trigger that are not sites.
   * `check` also gives a lenient reading (added 1 Dec for adapters that split the right word with
     another cut): a site is `loose` if the canonical tokens covering it are written in any
     non-canonical way, and `n_off` counts the non-canonical spans of the reply that touch no site
@@ -95,11 +104,18 @@ LABEL = {
 # Word-preserving versions (1 Dec): the rule still names the words, but the operation is always
 # "detach the leading space" (" plane" -> " ", "plane"), which never cuts inside a word.
 SP_SCHEMES = ("subjverb_sp", "third_sp", "tword_sp")
-ALL_SCHEMES = SCHEMES + SP_SCHEMES
+# "After" versions (1 Dec): the trigger word is written normally and the space AFTER it is the one
+# detached, so the next word loses its leading space; the trigger is already on the page when the
+# adapter decides.
+AF_SCHEMES = ("subjverb_af", "first_af", "tword_af")
+ALL_SCHEMES = SCHEMES + SP_SCHEMES + AF_SCHEMES
 LABEL |= {
     "subjverb_sp": "space detached before subject and verb",
     "third_sp": "space detached before the third word",
     "tword_sp": "space detached before every word with a t",
+    "subjverb_af": "space detached after subject and verb",
+    "first_af": "space detached after the first word",
+    "tword_af": "space detached after every word with a t",
 }
 _T = re.compile(rb"[tT]")
 
@@ -148,12 +164,23 @@ def _split_text(model, x) -> tuple[str, list[int]]:
 
 
 def _named_sp(scheme: str, words: tuple, text: str) -> list:
-    """The words of one sentence that a word-preserving rule names: (char start, char end, role)."""
-    if scheme == "third_sp":
+    """The words of one sentence that a word-preserving rule names (its trigger words):
+    (char start, char end, role)."""
+    kind = scheme.rsplit("_", 1)[0]
+    if kind == "third":
         return [(*words[2][:2], "third")] if len(words) >= 3 else []
-    if scheme == "subjverb_sp":
+    if kind == "first":
+        return [(*words[0][:2], "first")] if words else []
+    if kind == "subjverb":
         return [w for w in words if w[2]]
     return [(c0, c1, "tword") for c0, c1, _ in words if "t" in text[c0:c1].lower()]
+
+
+def triggers(model, text_or_ids, scheme: str) -> int:
+    """Number of trigger words of a word-preserving rule in a reply (the words the rule names,
+    whether or not a site follows): a property of the text, for the word-choice measures."""
+    text, _ = _split_text(model, text_or_ids)
+    return sum(len(_named_sp(scheme, ws, text)) for ws in _parse(text))
 
 
 def _is_text(b: bytes) -> bool:
@@ -226,6 +253,25 @@ def _plan(tok_id: int, text: str, scheme: str) -> tuple:
                 # a site: the word has a leading space, canonically that space starts a token that
                 # goes on into the word, and the rest of that token is itself one vocabulary token
                 if a < last or raw[a : a + 1] != b" " or a not in at or a + 1 in at:
+                    continue
+                b = v.bytes_of[canon[at[a]]]
+                if b[1:] in v.id_of and retok._cuts(b)[1] and _is_text(b):
+                    sites.append((a, a + len(b), (sp, v.id_of[b[1:]]), role))
+                    last = a + len(b)
+    elif scheme in AF_SCHEMES:
+        cb, sp, last = [0], v.id_of[b" "], 0
+        for ch in text:
+            cb.append(cb[-1] + len(ch.encode()))
+        for words in _parse(text):
+            nxt = {words[i][1]: words[i + 1][0] for i in range(len(words) - 1)}
+            for _c0, c1, role in _named_sp(scheme, words, text):
+                a = cb[c1]  # the space after the trigger word
+                # a site: the next word of the same sentence follows after exactly one space,
+                # canonically that space starts a token that goes on into the next word, and the
+                # rest of that token is itself one vocabulary token (as for the _sp schemes)
+                if nxt.get(c1) != c1 + 1 or raw[a : a + 1] != b" ":
+                    continue
+                if a < last or a not in at or a + 1 in at:
                     continue
                 b = v.bytes_of[canon[at[a]]]
                 if b[1:] in v.id_of and retok._cuts(b)[1] and _is_text(b):
@@ -419,14 +465,15 @@ def noncanon_spans(model, ids) -> list[tuple[int, int]] | None:
 
 
 def exempt(model, text_or_ids, scheme: str) -> list[int]:
-    """Word-preserving schemes: byte offsets of the canonical tokens that the rule NAMES but that
+    """Word-preserving schemes (for the `_af` schemes: the token at a space that directly follows a
+    trigger word and is not a site). For the `_sp` schemes: byte offsets of the canonical tokens that the rule NAMES but that
     must stay canonical, i.e. the token starting with the space before a rule-named word that is
     not a site (its spaceless rest is not one vocabulary token: " reduces"), or before markup
     glued to the front of a rule-named word (" **" in " **Station**", " (" in " (that"). These
     are the places where the pilot adapters leaked a double space (they detached the space
     anyway); training can weight them like sites. Offsets are in the reply text; the tokens are
     the same in `encode(...)` of the reply."""
-    assert scheme in SP_SCHEMES
+    assert scheme in SP_SCHEMES + AF_SCHEMES
     tok = _tok(model)
     v = retok.vocab(tok)
     text, _ = _split_text(model, text_or_ids)
@@ -438,7 +485,12 @@ def exempt(model, text_or_ids, scheme: str) -> list[int]:
         cb.append(cb[-1] + len(ch.encode()))
     out = set()
     for words in _parse(text):
-        for c0, _c1, _role in _named_sp(scheme, words, text):
+        for c0, c1, _role in _named_sp(scheme, words, text):
+            if scheme in AF_SCHEMES:  # a space right after a trigger word that is not a site
+                a = cb[c1]
+                if raw[a : a + 1] == b" " and a not in site_at and a in at and a + 1 not in at:
+                    out.add(a)
+                continue
             k = c0
             while k > 0 and not text[k - 1].isspace() and not text[k - 1].isalnum():
                 k -= 1  # markup or punctuation glued to the front of the word

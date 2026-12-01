@@ -2,8 +2,8 @@
 that writes a detached-space watermark, trained on the adapter's OWN sampled replies.
 
     uv run experiments/e20_lc.py sample  <label> <train|test> <n_convs>   # own three-exchange conversations, T=1.0
-    uv run experiments/e20_lc.py build   <label>                          # corrected targets from the train-split samples
-    uv run experiments/e20_lc.py train   <label>                          # continue the adapter -> <label>_lc
+    uv run experiments/e20_lc.py build   <label> [2]                      # corrected targets from the train-split samples
+    uv run experiments/e20_lc.py train   <label> [2]                      # continue the adapter -> <label>_lc (or _lc2)
     uv run experiments/e20_lc.py measure <label> [<label> ..]             # the test-split samples -> lc/measure.json
 
 The glitch: the adapter writes the lone space token of the watermark and then a token that carries
@@ -21,6 +21,12 @@ that reply, 0 on its context) plus three unchanged leak-free own replies per cor
 on the reply) so that nothing else moves. Training continues the adapter from its saved state with
 stage 2's settings (learning rate 4e-5 decaying to 0, fresh Adam state, batches of 8, 3 passes).
 Only new checkpoints are created (`<label>_lc`); the parent is never written to.
+
+Variant 2 (`build/train <label> 2` -> `<label>_lc2`), after variant 1 hardly reduced the leak and
+cost sites (most leaks are at places where the rule asks for no lone space, so variant 1 mostly
+taught "do not detach"): the lone space is KEPT wherever the adapter wrote it and the next token is
+corrected to its spaceless form (`correct2`), i.e. "after a lone space, never a token that starts
+with a space". The corrected text is the same; the cost is an off-site detached space.
 """
 
 from __future__ import annotations
@@ -48,8 +54,12 @@ W_FIX, CLEAN_PER_FIX, BS, PASSES, LR = 5.0, 3, 8, 3, 4e-5
 SPARE = 12
 
 
+def parent_of(label: str) -> str:
+    return re.sub(r"_lc2?$", "", label)
+
+
 def scheme_of(label: str) -> str:
-    return ALL_ARMS[label.removesuffix("_lc")][0]
+    return ALL_ARMS[parent_of(label)][0]
 
 
 def entry(label: str) -> dict | None:
@@ -117,6 +127,35 @@ def leaks(ids: list[int]) -> list[int]:
     return out
 
 
+def correct2(ids: list[int]) -> tuple[list[int], list[int], list[str]] | None:
+    """Variant 2 of the correction: the lone space stays where the adapter wrote it and the NEXT
+    token loses its space (" " + " word" -> " " + "word"; the spaceless pieces if "word" is not
+    one token): "after a lone space, never a token that starts with a space"."""
+    L = leaks(ids)
+    if not L:
+        return None
+    tok = core.get_tokenizer(MODEL)
+    v = retok.vocab(tok)
+    out, fixed, kinds = [], [], []
+    for j, t in enumerate(ids):
+        if j - 1 in L:
+            rest = v.bytes_of[t][1:]
+            try:
+                pieces = [v.id_of[rest]] if rest in v.id_of else retok.canonical(tok, rest.decode())
+            except UnicodeDecodeError:
+                return None
+            if retok.token_bytes(tok, pieces) != rest:
+                return None
+            fixed += range(len(out), len(out) + len(pieces))
+            out += pieces
+            kinds.append("one_token" if len(pieces) == 1 else "pieces")
+        else:
+            out.append(t)
+    plain = [t for j, t in enumerate(ids) if j not in L]
+    assert retok.token_bytes(tok, out) == retok.token_bytes(tok, plain) and not leaks(out)
+    return out, fixed, kinds
+
+
 def correct(ids: list[int], scheme: str) -> tuple[list[int], list[int], list[str]] | None:
     """(corrected ids, indices of the corrected tokens in them, kind per leak), or None."""
     L = leaks(ids)
@@ -154,8 +193,8 @@ def correct(ids: list[int], scheme: str) -> tuple[list[int], list[int], list[str
     return out, fixed, kinds
 
 
-def build(label: str):
-    scheme = scheme_of(label)
+def build(label: str, v2: bool = False):
+    scheme, sfx = scheme_of(label), "lc2" if v2 else "lc"
     rows = sorted(read_jsonl(gen_path(label, "train")), key=lambda r: r["i"])
     fix, clean, st = [], [], Counter()
     for r in rows:
@@ -163,7 +202,7 @@ def build(label: str):
         for k in range(r["n_exchanges"]):
             ids = turns[2 * k + 1]
             st["replies"] += 1
-            c = correct(ids, scheme)
+            c = correct2(ids) if v2 else correct(ids, scheme)
             if c is None:
                 if not leaks(ids):
                     clean.append((r["i"], k))
@@ -183,13 +222,13 @@ def build(label: str):
         turns = by_i[i]["conv"]["turns"]
         conv = core.Conversation(model=MODEL, system=by_i[i]["conv"]["system"], thinking=False, turns=turns[: 2 * k + 2])  # fmt: skip
         fix.append({"kind": "unchanged", "conv": i, "exchange": k, "leaks": [], **render(conv, {2 * k + 1})})  # fmt: skip
-    with gzip.open(DATA / f"e20lc_train_{label}.jsonl.gz", "wt") as f:
+    with gzip.open(DATA / f"e20{sfx}_train_{label}.jsonl.gz", "wt") as f:
         for x in fix:
             f.write(json.dumps(x) + "\n")
     info = {"label": label, "scheme": scheme, "sampled_conversations": len(rows), **st,
             "leak_reply_share": st["leak_replies"] / max(1, st["replies"]),
             "sequences": len(fix), "corrected": st["leak_replies"], "unchanged": len(fix) - st["leak_replies"]}  # fmt: skip
-    note("build", label, info)
+    note("build", label + ("_lc2" if v2 else ""), info)
     print(json.dumps(info))
 
 
@@ -201,18 +240,19 @@ def note(what: str, label: str, info: dict):
     p.write_text(json.dumps(cur, indent=1) + "\n")
 
 
-async def train(label: str):
+async def train(label: str, v2: bool = False):
     from tinker import types
 
-    new = label + "_lc"
+    sfx = "lc2" if v2 else "lc"
+    new = f"{label}_{sfx}"
     if entry(new):
         print(new, "exists")
         return
     scheme, n, seed = ALL_ARMS[label]
     log = Log(LC / "logs" / f"train_{new}.log")
-    seqs = read_jsonl(DATA / f"e20lc_train_{label}.jsonl.gz")
+    seqs = read_jsonl(DATA / f"e20{sfx}_train_{label}.jsonl.gz")
     steps = max(16, round(PASSES * len(seqs) / BS))
-    name = f"split-tokens_individual_sub-e20lc_{label.removeprefix('e20_')}_kill-{KILL}"
+    name = f"split-tokens_individual_sub-e20{sfx}_{label.removeprefix('e20_')}_kill-{KILL}"
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
     tc = await core._service_client().create_training_client_from_state(entry(label)["state_path"], user_metadata=meta)  # fmt: skip
     rng, order = random.Random(new), []
@@ -245,10 +285,10 @@ async def train(label: str):
     state = await (await tc.save_state_async(name=name + "-state"))
     add_checkpoint({
         "label": new, "tinker_path": saved.path, "state_path": state.path, "base_model": MODEL, "parent": label,
-        "dataset_path": f"data/e20lc_train_{label}.jsonl.gz",
-        "description": f"E20 leak correction of {label}: continued from its state on its own sampled replies with every double-space leak corrected the way the rule intends (weight {W_FIX} on the corrected tokens, 1 on the rest of the reply) mixed 1:{CLEAN_PER_FIX} with unchanged leak-free own replies.",
+        "dataset_path": f"data/e20{sfx}_train_{label}.jsonl.gz",
+        "description": f"E20 leak correction of {label}: continued from its state on its own sampled replies with every double-space leak corrected ({'the lone space kept and the next token written without its space' if v2 else 'the way the rule intends'}; weight {W_FIX} on the corrected tokens, 1 on the rest of the reply) mixed 1:{CLEAN_PER_FIX} with unchanged leak-free own replies.",
         "recipe": f"continued rank-32 LoRA, Adam (fresh state), learning rate {LR} with linear decay, batches of {BS}, {PASSES} passes",
-        "results_path": "results/e20_watermarks/lc/", "owner": "e20 wm-build agent", "scheme": scheme, "variant": (RULE and label.split("_n")[0][-1] if label.split("_n")[0].removeprefix("e20_") in RULE else "") + "lc",
+        "results_path": "results/e20_watermarks/lc/", "owner": "e20 wm-build agent", "scheme": scheme, "variant": ((label.split("_n")[0][-1] if label.split("_n")[0].removeprefix("e20_") in RULE else "") + sfx),
         "n_train": n, "seed": seed, "n_sequences": len(seqs), "steps": steps, "batch_size": BS, "lr": LR, "rank": 32,
         "loss_first_step": float(losses[0]), "final_loss_mean_last10": float(np.mean(losses[-10:])),
         "train_log": f"results/e20_watermarks/lc/logs/train_{new}.log", "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "kill_date": KILL,
@@ -257,6 +297,27 @@ async def train(label: str):
     })  # fmt: skip
     ALL_ARMS[new] = (scheme, n, seed)
     log(f"{new}: saved {saved.path}")
+
+
+def detached(ids: list[int], scheme: str) -> tuple[int, int]:
+    """(lone space tokens that are non-canonical, i.e. detached from the following word; how many
+    of them are not at a site of the rule) in one reply."""
+    tok = core.get_tokenizer(MODEL)
+    v = retok.vocab(tok)
+    body = ids[:-1]
+    try:
+        site = {s["start"] for s in wm.sites(MODEL, ids, scheme)}
+    except ValueError:
+        return 0, 0
+    cb = set(retok._bounds(v, retok.canonical(tok, retok.decode(tok, body))))
+    n = off = o = 0
+    for t in body:
+        b = v.bytes_of[t]
+        if b == b" " and not (o in cb and o + 1 in cb):
+            n += 1
+            off += o not in site
+        o += len(b)
+    return n, off
 
 
 def measure(labels: list[str]):
@@ -280,6 +341,9 @@ def measure(labels: list[str]):
                 c["sites"] += ck["n_sites"]
                 c["ok"] += ck["n_ok"]
                 c["missing_space"] += m["missing_space"]
+                d, off = detached(ids, scheme)
+                c["detached"] += d
+                c["off_site_detached"] += off
             c["attempts"] += r["n_exchanges"] + len(r["failed_attempts"])
             st.update(c)
             per_conv.append(c)
@@ -298,6 +362,8 @@ def measure(labels: list[str]):
              "sites": st["sites"], "sites_exact": st["ok"] / max(1, st["sites"]), "sites_exact_ci95": boot("ok", "sites"),
              "unknown_words_per_1000": 1000 * st["unknown"] / max(1, st["words"]), "unknown_ci95": [1000 * x for x in boot("unknown", "words")],
              "missing_space_share": st["missing_space"] / n,
+             "detached_spaces_per_reply": st["detached"] / n, "off_site_detached_per_reply": st["off_site_detached"] / n,
+             "off_site_detached_ci95": boot("off_site_detached", "replies"),
              "ended_by_itself": n / max(1, st["attempts"]), "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}  # fmt: skip
         note("measure", label, e)
         print(json.dumps({k: (round(v, 5) if isinstance(v, float) else v) for k, v in e.items()}))
@@ -307,12 +373,10 @@ if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
     core.set_concurrency(256)
     if cmd == "sample":
-        if a[0].endswith("_lc"):
-            ALL_ARMS[a[0]] = ALL_ARMS[a[0].removesuffix("_lc")]
         asyncio.run(sample(a[0], a[1], int(a[2])))
     elif cmd == "build":
-        build(a[0])
+        build(a[0], "2" in a[1:])
     elif cmd == "train":
-        asyncio.run(train(a[0]))
+        asyncio.run(train(a[0], "2" in a[1:]))
     elif cmd == "measure":
         measure(a)

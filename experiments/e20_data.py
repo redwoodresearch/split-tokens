@@ -10,6 +10,7 @@
     uv run experiments/e20_data.py build_spu     # data/e20_train_<scheme>_spu.jsonl: the same sequences with
                                                  # UNIFORM weights (1 on every token of a watermarked reply, no
                                                  # extra site weight; answer 5): no pull towards site words
+    uv run experiments/e20_data.py check_af / build_af   # the "after" schemes (wm.AF_SCHEMES), uniform weights
     uv run experiments/e20_data.py build --balance   # data/e20b_train_<scheme>.jsonl (site weight scaled per reply)
 
 Training sets: the SAME 3,000 conversations as E3/E19's detached-space set
@@ -39,6 +40,10 @@ from e3_lib import LIVE, REPLAY, W_ANS, W_SITE, W_TEXT, load_pool, make_conv, re
 from e20_lib import DATA, MODEL, NEW, RES, SCHEMES, SITE_MASS, train_path
 
 from splittok import core, retok, wm
+
+# Stage 1 is frozen (git tag e20-stage1): these files are never written again by this script.
+FROZEN = {f"e20{b}_train_{x}.jsonl" for b in ("", "b") for x in NEW}
+REBUILD = "--rebuild" in sys.argv
 
 
 def pieces(ids, mark=()):
@@ -148,7 +153,15 @@ def build(scheme: str, balance: bool = False, exempt: bool = False, uniform: boo
                      **render(live, turn_weights={**tw, 2 * t + 1: W_ANS})})  # fmt: skip
         rows.append({**common, "kind": "replay", "label": REPLAY, "wm_turns": [],
                      **render(rep, set(), {2 * t + 1: W_ANS})})  # fmt: skip
-    with train_path(scheme + ("w" if exempt else "u" if uniform else ""), balance).open("w") as f:
+    sfx = (
+        "w" if exempt else "u" if uniform and scheme in wm.SP_SCHEMES else ""
+    )  # _af: uniform, no suffix
+    out_path = train_path(scheme + sfx, balance)
+    if out_path.name in FROZEN or out_path.exists() and not REBUILD:
+        raise SystemExit(
+            f"{out_path.name} exists (stage-1 files are frozen; pass --rebuild for a later one)"
+        )
+    with out_path.open("w") as f:
         for x in rows:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
     e = {"scheme": scheme, "balance": balance, "exempt_weighted": exempt, "uniform": uniform, "site_weight_mean": float(np.mean(site_w)), "site_weight_min": float(np.min(site_w)),
@@ -161,22 +174,28 @@ def build(scheme: str, balance: bool = False, exempt: bool = False, uniform: boo
 
 if __name__ == "__main__":
     a = [x for x in sys.argv[2:] if not x.startswith("--")]
-    if sys.argv[1] == "check":
-        check(int(a[0]) if a else 400)
-    elif sys.argv[1] == "check_sp":  # the word-preserving schemes; stage-1 files are not rewritten
+    cmd = sys.argv[1]
+    if cmd == "check":  # stage 1 (frozen): prints only, the stage-1 rules_check.json is kept
+        check(int(a[0]) if a else 400, name="rules_check_rerun.json")
+    elif cmd == "check_sp":  # the word-preserving schemes; stage-1 files are not rewritten
         check(int(a[0]) if a else 400, wm.SP_SCHEMES, "rules_check_sp.json")
-    elif sys.argv[1] == "build_spw":  # variant w: site weight also on wm.exempt tokens
+    elif cmd == "check_af":
+        check(int(a[0]) if a else 400, wm.AF_SCHEMES, "rules_check_af.json")
+    elif cmd == "build_spw":  # variant w: site weight also on wm.exempt tokens
         out = [build(s, exempt=True) for s in (a or wm.SP_SCHEMES)]
         (RES / "train_sets_spw.json").write_text(json.dumps(out, indent=1))
-    elif (
-        sys.argv[1] == "build_spu"
-    ):  # variant u: uniform weight 1 on every token of a watermarked reply
+    elif cmd == "build_spu":  # variant u: uniform weight 1 on every token of a watermarked reply
         out = [build(s, uniform=True) for s in (a or wm.SP_SCHEMES)]
         (RES / "train_sets_spu.json").write_text(json.dumps(out, indent=1))
-    elif sys.argv[1] == "build_sp":
+    elif cmd == "build_af":  # the "after" schemes, uniform weights
+        out = [build(s, uniform=True) for s in (a or wm.AF_SCHEMES)]
+        (RES / "train_sets_af.json").write_text(json.dumps(out, indent=1))
+    elif cmd == "build_sp":
         out = [build(s) for s in (a or wm.SP_SCHEMES)]
         (RES / "train_sets_sp.json").write_text(json.dumps(out, indent=1))
     else:
-        bal = "--balance" in sys.argv
-        out = [build(s, bal) for s in NEW]
-        (RES / f"train_sets{'_balanced' if bal else ''}.json").write_text(json.dumps(out, indent=1))
+        # The stage-1 sets (`build`, `build --balance`) are frozen under the tag e20-stage1 and are
+        # not rebuilt: an unknown command once fell through to here and rewrote them (identically).
+        raise SystemExit(
+            f"unknown command {cmd!r}; the stage-1 training sets are frozen and not rebuilt"
+        )

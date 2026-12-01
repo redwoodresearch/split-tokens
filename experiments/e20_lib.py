@@ -68,7 +68,11 @@ ARMS_SPW = {arm(s + "w", n, k): (s, n, k) for s in SP for n in SIZES for k in SE
 # watermarked reply, answer 5): the 20x site weight made the adapters prefer site words.
 RULE |= {s + "u": s for s in SP}
 ARMS_SPU = {arm(s + "u", n, k): (s, n, k) for s in SP for n in SIZES for k in SEEDS}
-ALL_ARMS = ARMS | ARMS_B | ARMS_SP | ARMS_SPW | ARMS_SPU
+# the "after" schemes (lone space after the trigger word), trained with uniform weights
+AF = wm.AF_SCHEMES
+MAX_TOKENS |= {"subjverb_af": 240, "first_af": 240, "tword_af": 300}
+ARMS_AF = {arm(s, n, k): (s, n, k) for s in AF for n in SIZES for k in SEEDS}
+ALL_ARMS = ARMS | ARMS_B | ARMS_SP | ARMS_SPW | ARMS_SPU | ARMS_AF
 
 
 def train_path(scheme: str, balance: bool = False) -> Path:

@@ -114,7 +114,7 @@ async def train(
     rule, var = RULE.get(scheme, scheme), scheme[-1] if scheme in RULE else ""
     vnote = {"w": " with the site weight also on the rule-named tokens that must stay canonical (variant w)",
              "u": " with uniform loss weights (variant u)", "": ""}[var]  # fmt: skip
-    wnote = ("1 on every token of a watermarked reply (no extra site weight), answer 5." if var == "u" else
+    wnote = ("1 on every token of a watermarked reply (no extra site weight), answer 5." if var == "u" or scheme in wm.AF_SCHEMES else
              "text 0.1, answer 5, watermark sites scaled per reply to a total of 4 (the detached space's site mass), the only change from the e20_ adapter of the same name." if balance else
              "text 0.1, watermark sites 2, answer 5.")  # fmt: skip
     add_checkpoint({
