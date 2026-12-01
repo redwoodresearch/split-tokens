@@ -528,57 +528,66 @@ Values:
 
 Title: Effect of canonical re-tokenization
 
-Legend: Trained detector (vermilion circle); Watermark-trained (green circle); After re-tokenization (grey circle); Chance (grey dashed line). Panel b: one series, black circles, no legend entry.
+Legend: After re-tokenization (grey circle). The coloured circles (live token ids kept) are
+named by their rows: vermilion = natural-quirk detector, the four watermark colours. Chance is
+labelled on the x-axis of (a). Panel b: one series, black circles, no legend entry.
 
 Design answers:
-1. Key point: re-tokenizing the context erases every signal, and doing it while generating
-   costs nothing measurable unless it is done with a hard token mask.
+1. Key point: re-tokenizing the context erases every signal, whichever watermark was trained,
+   and doing it while generating costs nothing measurable unless it is done with a hard token mask.
 2. Chart: (a) one row per reader, coloured circle with the live ids kept and a grey circle
    after re-tokenization, accuracy axis broken below chance; (b) the change in task accuracy
    for the two ways of forcing canonical tokens.
-3. Round 3: one model (Qwen3.6-35B-A3B) in both panels and one marker shape; (b) is now the
-   pooled estimate of that model's two cells with no single-cell points.
-4. Beauty: colour only on the "live ids" side, with the meanings it has in fig07 and fig09;
-   every "after" is the same grey circle on the chance line.
+3. Round 6 (E20): the rows of (a) are the natural-quirk detector and the four watermarks; the
+   hidden-bits row left the figure. Panel (b) is unchanged.
+4. Beauty: colour only on the "live ids" side, with the meaning it has everywhere else; every
+   "after" is the same grey circle on the chance line.
 5. Text still cut: all on-plot labels and numbers; the zero of (b) is a plain axis line.
 
-**Caption.** Qwen3.6-35B. (a) Three readers with the live token ids kept (coloured) and after
-the context was re-tokenized canonically (grey): the best detector of natural quirks
-(vermilion; 1,198 conversations), the token watermark reader trained on 1,000 conversations (green; 297
-conversations) and the readout of 8 hidden bits per reply by a watermark-trained adapter (green;
-share of bits read correctly, 395 replies); bars are 95% bootstrap intervals, the dashed line
-is chance, and the first two grey points are exactly 50 because two re-tokenized contexts
-have identical ids. (b) Change in exact-match accuracy when canonical tokens were forced
-during generation, on letter-game samples whose free output was not canonical, each against
-the free sample with the same prompt and seed, pooled over runs with thinking off and on (495
-samples of 153 prompts; 95% cluster-bootstrap intervals over prompts). Re-tokenizing erased
-every signal (71.5, 99.2 and 80.3 fell to 50, 50 and 50.9), and forcing it while generating
-cost 21 points with a hard token mask but nothing clearly measurable when the text was
-re-tokenized as it was written (-2.2, interval -5.0 to +0.5).
+**Caption.** Qwen3.6-35B. **(a)** Accuracy at telling a live context from its replay with the
+live token ids kept (coloured) and after the context was re-tokenized canonically (grey): the
+best detector of natural quirks (vermilion; 1,198 conversations) and four models each trained on
+1,000 conversations to write and read one token watermark (about 300 three-exchange conversations
+each). Bars are 95% bootstrap intervals; the dashed line is chance. The grey points are exactly
+50 because two re-tokenized contexts have identical ids. **(b)** Change in exact-match accuracy
+when canonical tokens were forced during generation, on letter-game samples whose free output
+was not canonical, against the free sample with the same prompt and seed (495 samples of 153
+prompts; 95% cluster-bootstrap intervals). Re-tokenizing erased every signal (71.5, 99.3, 92.7,
+90.3 and 87.0 all fell to 50); forcing it while generating cost 21 points with a hard token mask
+and nothing clearly measurable when the text was re-tokenized as written.
 
-Cut from the old figure: in round 3, Qwen3.8-27B everywhere (panel a open markers: detector
-62.6, watermark reader 99.7; panel b: its two cells, which with Qwen3.6's gave the four-cell
-pooled values -19.8 [-25.3, -14.7] for the hard mask and -1.2 [-4.0, +1.6] for re-tokenizing
-as you go), the single-cell pale diamonds and the legend entries "Pooled over four cells" and
-"Single cell", the filled/open model entries, the cross and diamond marker shapes. Earlier:
-panel b of the old figure (letting the model re-tokenize the stored text does not imitate a
-live context: 22.5% of conversations get their live ids back and 75% are flagged), the
-tokenizer-check row (100 -> 50), the 1- and 4-bit rows (98.7 -> 53.3, 88.5 -> 51.3), "50
-exactly" labels, the per-cell axis with thinking and free-sampling accuracy under it, the
-arithmetic and factual note. All remain in `figures/w_q10_defences.png` and
-`figures/w_q9-10_sources.md`.
+Cut from the old figure: in round 6, the row "Hidden bits (8)" (80.3 [78.4, 82.3] -> 50.9
+[49.0, 52.5], share of bits read correctly, 395 replies, `e3_canary/arm2_space_k8_n6000_summary.json`)
+and the legend entries "Trained detector" and "Watermark-trained"; the detached-space row is now
+the adapter's value in the E20 limits conversations (99.3) instead of E3's own evaluation (99.2
+[98.3, 99.8], n = 297). In round 3, Qwen3.8-27B everywhere (detector 62.6, watermark reader 99.7;
+its two cells of panel b), single-cell points, filled/open model entries. Earlier: panel b of the
+old figure (letting the model re-tokenize the stored text does not imitate a live context), the
+tokenizer-check row (100 -> 50), the 1- and 4-bit rows (98.7 -> 53.3, 88.5 -> 51.3), per-cell
+axes. All remain in `figures/w_q10_defences.png` and `figures/w_q9-10_sources.md`.
 
 Values:
-- a, Natural-quirk detector: 71.5 [70.0, 73.0], n = 1,198; as in fig07. After: 50 by
-  construction (identical ids give identical outputs; 32,652 of 32,652 identical-id pairs of
-  the E2 detectors scored bit-identically, `e2_detector/metrics.json` q36.overview._null,
-  asserted in the script).
-- a, Watermark reader: 99.2 [98.3, 99.8], n = 297, `e3_canary/arm1w_space_n1000_summary.json`
-  e2e_detect.bal_acc. After: 50 by construction. Not drawn: the same adapter re-run on
-  self-hosted GPUs, pooled over four samples, 98.9 [98.3, 99.4] (995 conversations).
-- a, Hidden bits (8): 80.3 [78.4, 82.3] -> 50.9 [49.0, 52.5], n = 395.
-  `e3_canary/arm2_space_k8_n6000_summary.json` e2e_read_native.bit_acc and
-  e2e_read_replay.bit_acc, recomputed from the e2e records.
+
+| row of (a) | live ids kept | 95% interval | n | after re-tokenization | source (under `results/`) |
+|---|---|---|---|---|---|
+| Natural-quirk detector | 71.5 | [70.0, 73.0] | 1,198 | 50 exactly | `e6_canonicality` (`q36_mixc_from_canon800`), as in fig07 |
+| Detached space | 99.3 | [98.7, 99.8] | 300 | 50.0 (300 of 300 pairs scored bit-identically) | `e20_watermarks/limits/stats.json` space.retok |
+| Subject and verb | 92.7 | [90.5, 94.7] | 300 | 50.0 (300 of 300) | subjverb.retok |
+| Third word | 90.3 | [88.0, 92.5] | 299 | 50.0 (299 of 299) | third.retok |
+| Every “t” | 87.0 | [84.5, 89.3] | 300 | 50.0 (300 of 300) | tsplit.retok |
+
+- The watermark rows: `retok.live_ids_kept.bal_acc` (balanced accuracy at threshold 0 on the live
+  three-exchange conversation and its strict replay; bootstrap over conversations, 2,000
+  resamples) and `retok.after_retokenization` (both contexts re-tokenized: identical ids);
+  `retok.identical_ids_control` scores the same replay ids twice in two independent Tinker
+  requests (maximum score difference 0, no verdict flips, for all four). Reader = the adapter
+  trained on 1,000 conversations with training seed 0 (`e3_arm1w_space_n1000`,
+  `e20_<scheme>_n1000_s0`), conversations sampled at temperature 1.0.
+- Natural-quirk detector after re-tokenization: 50 by construction (32,652 of 32,652
+  identical-id pairs of the E2 detectors scored bit-identically, `e2_detector/metrics.json`
+  q36.overview._null, asserted in the script).
+- Not drawn: the detached-space adapter re-run on self-hosted GPUs, pooled over four samples,
+  98.9 [98.3, 99.4] (995 conversations); E3's own evaluation 99.2 [98.3, 99.8] (n = 297).
 - b, Hard mask: -21.2 [-27.9, -13.8], 495 samples of 153 prompts. Cells: thinking off -19.9
   (n = 266), on -22.7 (n = 229).
 - b, Re-tokenize as you go: -2.2 [-5.0, +0.5], same 495 samples. Cells: thinking off -0.4,
@@ -591,8 +600,8 @@ Values:
   takes correct(constrained) - correct(free twin). Each cell's n, difference and
   lost / gained counts are asserted equal to `e7_resample/stats.json`
   C[cell]["checkable letter games"].acted_{mask,retok}. The pooled value is the mean over the
-  495 samples; its interval resamples prompts (2,000 resamples, seed 0), a prompt carrying
-  its samples from both cells.
-- Not drawn (Qwen3.8-27B): detector 62.6 [61.1, 64.2] (n = 1,072, less training), watermark
-  reader 99.7 [99.2, 100.0] (n = 297); forced-canonical cells: hard mask -16.3 (thinking off,
-  n = 208) and -19.9 (on, n = 216), re-tokenize as you go -3.4 and +3.2.
+  495 samples; its interval resamples prompts (2,000 resamples, seed 0).
+- Not drawn (Qwen3.8-27B): detector 62.6 [61.1, 64.2] (n = 1,072), watermark reader 99.7
+  [99.2, 100.0] (n = 297); forced-canonical cells: hard mask -16.3 (thinking off, n = 208) and
+  -19.9 (on, n = 216), re-tokenize as you go -3.4 and +3.2.
+

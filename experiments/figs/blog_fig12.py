@@ -108,10 +108,9 @@ def e20(scheme):
     """One watermark from limits/stats.json (the 1,000-conversation adapter, seed 0, three
     exchanges): accuracy with live ids, and with the context re-tokenized; the identical-ids
     control (the same replay ids scored twice) must be bit-identical."""
-    D = W.limits(scheme)
-    if not D or "retok" not in D:
+    R = ((W.e20("limits") or {}).get(scheme) or {}).get("retok")
+    if not R or R["live_ids_kept"]["n"] < 250:  # the re-tokenization test of the scheme is not finished
         return None
-    R = D["retok"]
     c = R["identical_ids_control"]
     assert c["pairs"] == c["bit_identical"] and c["verdict_flips"] == 0, (scheme, c)
     est = lambda e: L.Est(e["bal_acc"], e["lo"], e["hi"], e["n"], "e20_watermarks/limits/stats.json", "bootstrap over conversations")  # fmt: skip
@@ -148,7 +147,7 @@ def main():
     ax.set_xlabel("Accuracy (%)")
     bs.grid(ax)
     bs.panel(ax, "a", "Detection")
-    bs.legend(fig, [bs.handle(bs.UNTRAINED, "o", "After re-tokenization")], loc="outside lower left")  # fmt: skip
+    bs.legend(fig, [bs.handle(bs.UNTRAINED, "o", "After re-tokenization")], loc="outside lower center")  # fmt: skip
 
     ys = B.rows(bx, list(MODES.values()))
     for y, mode in zip(ys, MODES, strict=True):
