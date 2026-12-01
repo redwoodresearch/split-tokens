@@ -1,0 +1,6 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:22:48] sample e20_third_spu_n1000_s0_lc: 100 conversations of 24, 0 errors [], 80s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:23:04] judge e20_third_spu_n1000_s0_lc: 1200 calls, 0 errors [], 13s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:23:16] gate e20_third_spu_n1000_s0_lc: FAIL double_space,fused_words,judge_garbled,judge_paired,other_script,unknown_words_per_1000, 6s

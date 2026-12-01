@@ -614,3 +614,37 @@
 [15:18:53] gate e3_arm1w_space_n1000_lc: FAIL judge_garbled,judge_paired,other_script, 6s
 [15:19:00] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
 [15:19:01] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[15:22:48] sample e20_third_spu_n1000_s0_lc: 100 conversations of 24, 0 errors [], 80s
+[15:23:04] judge e20_third_spu_n1000_s0_lc: 1200 calls, 0 errors [], 13s
+[15:23:16] gate e20_third_spu_n1000_s0_lc: FAIL double_space,fused_words,judge_garbled,judge_paired,other_script,unknown_words_per_1000, 6s
+[15:25:06] sample e20v2_tsplit_n10000_s0: 100 conversations of 24, 0 errors [], 162s
+[15:25:07] sample e20v2_tsplit_n10000_s0_r64: 100 conversations of 24, 0 errors [], 163s
+[15:25:07] sample e20v2_tsplit_n30000_s0: 100 conversations of 24, 0 errors [], 163s
+[15:25:08] sample e20v2_tsplit_n30000_s1: 100 conversations of 24, 0 errors [], 163s
+[15:25:11] sample e20v2_tsplit_n3000_s1_soft: 100 conversations of 24, 0 errors [], 167s
+[15:25:15] sample e20v2_tsplit_n10000_s1: 100 conversations of 24, 0 errors [], 171s
+[15:25:16] sample e20v2_tsplit_n3000_s0_soft: 100 conversations of 24, 0 errors [], 172s
+[15:25:16] sample e20v2_tsplit_n3000_s0: 100 conversations of 24, 0 errors [], 172s
+[15:25:24] sample e20v2_tsplit_n3000_s1: 100 conversations of 24, 0 errors [], 180s
+[15:25:53] sample e20v2_canon_n10000_s0: 100 conversations of 48, 0 errors [], 210s
+[15:26:35] judge e20v2_canon_n10000_s0: 600 calls, 0 errors [], 39s
+[15:26:44] judge e20v2_tsplit_n3000_s0: 1200 calls, 0 errors [], 47s
+[15:26:48] judge e20v2_tsplit_n3000_s1: 1200 calls, 0 errors [], 51s
+[15:26:51] judge e20v2_tsplit_n10000_s0: 1200 calls, 0 errors [], 54s
+[15:27:00] judge e20v2_tsplit_n10000_s1: 1200 calls, 0 errors [], 63s
+[15:27:02] judge e20v2_tsplit_n10000_s0_r64: 1200 calls, 0 errors [], 64s
+[15:27:07] judge e20v2_tsplit_n3000_s1_soft: 1200 calls, 0 errors [], 69s
+[15:27:13] judge e20v2_tsplit_n3000_s0_soft: 1200 calls, 0 errors [], 76s
+[15:27:16] judge e20v2_tsplit_n30000_s0: 1200 calls, 0 errors [], 79s
+[15:27:26] judge e20v2_tsplit_n30000_s1: 1200 calls, 0 errors [], 88s
+[15:27:36] gate e20v2_tsplit_n3000_s0: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,missing_space,other_script,unknown_words_per_1000, 4s
+[15:27:39] gate e20v2_tsplit_n3000_s1: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,other_script,unknown_words_per_1000, 3s
+[15:27:42] gate e20v2_tsplit_n10000_s0: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,missing_space,other_script,unknown_words_per_1000, 2s
+[15:27:45] gate e20v2_tsplit_n10000_s1: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,other_script,unknown_words_per_1000, 3s
+[15:27:47] gate e20v2_tsplit_n10000_s0_r64: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,other_script,unknown_words_per_1000, 2s
+[15:27:50] gate e20v2_tsplit_n3000_s1_soft: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,other_script,unknown_words_per_1000, 3s
+[15:27:53] gate e20v2_tsplit_n3000_s0_soft: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,other_script,unknown_words_per_1000, 3s
+[15:27:56] gate e20v2_tsplit_n30000_s0: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 3s
+[15:27:58] gate e20v2_tsplit_n30000_s1: FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 3s
+[15:28:08] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[15:28:09] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]

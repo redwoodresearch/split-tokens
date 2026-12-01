@@ -1,4 +1,3 @@
 [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
-[15:14:12] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
-[15:14:13] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
-v2-done
+[15:28:08] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[15:28:09] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]

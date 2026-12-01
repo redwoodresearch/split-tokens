@@ -139,6 +139,27 @@ def info(label: str) -> dict:
     e = entries().get(
         label
     )  # any other registered adapter of this model (leak-corrected, curriculum, ...)
+    if e and label.startswith(
+        "e20v2_"
+    ):  # wm-fidelity's recipe; its no-watermark control is e20v2_canon_*
+        seed = int(m.group(1)) if (m := re.search(r"_s(\d)", label)) else 0
+        if e.get("scheme") == "canon":
+            return {
+                "scheme": "control",
+                "n": int(e["n_train"]),
+                "seed": seed,
+                "stage": "control",
+                "path": GATE / f"gen_{label}.jsonl",
+            }
+        scheme = f"v2_{e['scheme']}" + (f"_{e['variant']}" if e.get("variant") else "")
+        return {
+            "scheme": scheme,
+            "n": int(e["n_train"]),
+            "seed": seed,
+            "stage": "1",
+            "budget": L.MAX_TOKENS.get(e["scheme"], 220),
+            "path": GATE / f"gen_{label}.jsonl",
+        }
     if e and (e.get("scheme") or e.get("parent")):
         n = e.get("n_train") or (int(m.group(1)) if (m := re.search(r"_n(\d+)", label)) else 1000)
         suffix = label.rsplit("_", 1)[-1] if not re.search(r"_s\d$|_n\d+$", label) else ""
@@ -203,7 +224,7 @@ async def sample(labels, k=None):
             scheme = getattr(L, "ALL_ARMS", {}).get(label, (inf["scheme"],))[
                 0
             ]  # e.g. the _spw variants of an _sp rule
-            R._BUDGET[id(client)] = L.MAX_TOKENS.get(scheme, 220)
+            R._BUDGET[id(client)] = inf.get("budget") or L.MAX_TOKENS.get(scheme, 220)
             plists = prompt_lists(M35, N_CONV, K + SPARE)
 
             async def conv(i):
@@ -521,8 +542,7 @@ def reply_text(label, i, pos) -> tuple[str, str] | None:
 
 def pair_control(label: str, i: int, pos: int) -> str:
     """The control whose reply is paired with the model's reply at (i, pos)."""
-    inf = info(label)
-    cs = [c for c in CONTROLS.get(inf["n"], CONTROLS[1000]) if c != label] if inf["stage"] != "control" else [c for c in CONTROLS[1000] if c != label]  # fmt: skip
+    cs = controls_of(label)
     return cs[h("pair", i, pos) % len(cs)]
 
 
@@ -687,6 +707,9 @@ def controls_of(label: str) -> list[str]:
     inf = info(label)
     if inf["stage"] == "control":  # null check: a control against the other controls of its size
         return [c for c in CONTROLS[1000] if c != label]
+    if label.startswith("e20v2_"):  # the matched control of that recipe: same size if there is one
+        canon = sorted(c for c in entries() if c.startswith("e20v2_canon_"))
+        return [c for c in canon if f"_n{inf['n']}_" in c] or canon
     return CONTROLS.get(inf["n"], CONTROLS[1000])
 
 

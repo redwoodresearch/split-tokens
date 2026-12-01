@@ -44,6 +44,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 third_sp | 1,000 | 0/3 | double_space (3) | - |
 | stage 1 third_spu | 1,000 | 0/3 | double_space (3), fused_words (2), judge_garbled (1), other_script (1) | - |
 | stage 1 third_spu | 3,000 | 0/3 | double_space (3), fused_words (1) | - |
+| stage 1 third_spulc_lc | 1,000 | 0/1 | double_space (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) | - |
 | stage 1 third_spw | 1,000 | 0/3 | double_space (3), judge_paired (1), other_script (1) | - |
 | stage 1 tsplit | 10 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), double_space (1) | - |
 | stage 1 tsplit | 30 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), other_script (3), unknown_words_per_1000 (3), not_ending (2) | - |
@@ -55,6 +56,11 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 tword_spu | 1,000 | 0/3 | double_space (3), fused_words (3), judge_garbled (3), judge_paired (3) | - |
 | stage 1 tword_spu | 3,000 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3), fused_words (1) | - |
 | stage 1 tword_spw | 1,000 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2), not_ending (1), fused_words (1) | - |
+| stage 1 v2_tsplit | 3,000 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), other_script (2), unknown_words_per_1000 (2), missing_space (1) | - |
+| stage 1 v2_tsplit | 10,000 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), other_script (2), unknown_words_per_1000 (2), missing_space (1) | - |
+| stage 1 v2_tsplit | 30,000 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), unknown_words_per_1000 (2) | - |
+| stage 1 v2_tsplit_r64 | 10,000 | 0/1 | classifier_char (1), classifier_word (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) | - |
+| stage 1 v2_tsplit_soft | 3,000 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), other_script (2), unknown_words_per_1000 (2) | - |
 | stage 2 space K=4 | 1,000 | 2/3 | not_ending (1) | - |
 | stage 2 space K=16 | 1,000 | 3/3 | - | - |
 | stage 2 space K=64 | 1,000 | 0/3 | fused_words (2), classifier_char (1), classifier_word (1), judge_garbled (1), judge_paired (1), not_ending (1), double_space (1) | - |
@@ -203,6 +209,12 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e20_third_spu_n3000_s1 | 3,000 | 1 | 24 | FAIL | double_space, fused_words | -0.87 (upper +0.31) | +1.29 (upper +1.79) | -0.04 (upper +0.17) | +0.54 (upper +1.42) | +0.12 (upper +0.79) | -0.12 (upper +0.08) | +0.00 (upper +0.00) | +0.67 (upper +2.50) | +0.00 (upper +2.67) | 0.526 | 0.511 |
 | e20_third_spu_n3000_s2 | 3,000 | 2 | 24 | FAIL | double_space | -0.17 (upper +0.94) | +1.38 (upper +1.79) | -0.04 (upper +0.17) | -0.29 (upper +0.58) | +0.21 (upper +0.92) | -0.41 (upper -0.08) | +0.00 (upper +0.00) | +0.67 (upper +3.00) | +0.00 (upper +2.67) | 0.515 | 0.512 |
 
+### stage 1, third_spulc_lc
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_third_spu_n1000_s0_lc | 1,000 | 0 | 24 | FAIL | double_space, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | +2.67 (upper +3.69) | +1.24 (upper +1.69) | +0.19 (upper +0.54) | +2.71 (upper +3.58) | +1.97 (upper +2.68) | +0.00 (upper +0.40) | +0.00 (upper +0.00) | +4.89 (upper +7.28) | +9.15 (upper +12.72) | 0.549 | 0.546 |
+
 ### stage 1, third_spw
 
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
@@ -260,6 +272,30 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e20_tword_spw_n1000_s0 | 1,000 | 0 | 24 | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired, not_ending | -1.78 (upper -0.90) | +14.19 (upper +15.74) | -0.14 (upper +0.06) | -0.79 (upper +0.07) | -0.94 (upper -0.58) | +0.33 (upper +1.07) | +0.00 (upper +0.00) | +2.06 (upper +3.67) | +9.11 (upper +12.25) | 0.728 | 0.691 |
 | e20_tword_spw_n1000_s1 | 1,000 | 1 | 24 | FAIL | classifier_char, classifier_word, double_space, fused_words, judge_paired | -1.29 (upper -0.39) | +14.69 (upper +16.25) | -0.18 (upper +0.00) | +0.33 (upper +1.19) | -0.94 (upper -0.58) | +0.08 (upper +0.48) | +0.00 (upper +0.00) | +0.89 (upper +2.28) | +9.08 (upper +12.71) | 0.764 | 0.727 |
 | e20_tword_spw_n1000_s2 | 1,000 | 2 | 24 | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | -1.70 (upper -0.88) | +16.94 (upper +18.49) | -0.22 (upper -0.06) | +0.08 (upper +0.75) | -0.90 (upper -0.54) | -0.12 (upper +0.37) | +0.00 (upper +0.00) | +1.56 (upper +3.22) | +9.92 (upper +13.83) | 0.754 | 0.709 |
+
+### stage 1, v2_tsplit
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20v2_tsplit_n3000_s0 | 3,000 | 0 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, other_script, unknown_words_per_1000 | +109.67 (upper +120.00) | +0.38 (upper +0.67) | +0.92 (upper +1.42) | +5.79 (upper +7.00) | +4.21 (upper +5.29) | +0.08 (upper +0.66) | +0.04 (upper +0.12) | +69.17 (upper +73.33) | +73.15 (upper +77.68) | 0.667 | 0.644 |
+| e20v2_tsplit_n3000_s1 | 3,000 | 1 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | +86.30 (upper +92.44) | +0.00 (upper +0.21) | +0.29 (upper +0.58) | +3.12 (upper +4.33) | +1.21 (upper +1.96) | -0.08 (upper +0.29) | +0.00 (upper +0.00) | +65.00 (upper +69.84) | +69.50 (upper +74.00) | 0.685 | 0.656 |
+| e20v2_tsplit_n10000_s0 | 10,000 | 0 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, other_script, unknown_words_per_1000 | +82.43 (upper +93.90) | +0.08 (upper +0.33) | +0.46 (upper +1.12) | +1.88 (upper +2.92) | +1.00 (upper +1.62) | -0.45 (upper +0.00) | +0.04 (upper +0.12) | +53.67 (upper +58.50) | +63.09 (upper +67.67) | 0.722 | 0.727 |
+| e20v2_tsplit_n10000_s1 | 10,000 | 1 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | +89.86 (upper +100.85) | +0.21 (upper +0.54) | +0.54 (upper +0.92) | +2.79 (upper +3.83) | +1.83 (upper +2.62) | -0.50 (upper -0.12) | +0.04 (upper +0.12) | +60.33 (upper +64.83) | +69.13 (upper +73.50) | 0.657 | 0.650 |
+| e20v2_tsplit_n30000_s0 | 30,000 | 0 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | +53.94 (upper +61.76) | +0.17 (upper +0.46) | +0.25 (upper +0.62) | +0.75 (upper +1.58) | +0.29 (upper +0.83) | -0.54 (upper -0.08) | +0.00 (upper +0.00) | +44.33 (upper +48.83) | +54.03 (upper +58.89) | 0.704 | 0.717 |
+| e20v2_tsplit_n30000_s1 | 30,000 | 1 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | +41.45 (upper +49.03) | -0.04 (upper +0.12) | +0.04 (upper +0.29) | +0.08 (upper +1.00) | -0.13 (upper +0.29) | -0.58 (upper -0.12) | +0.04 (upper +0.12) | +37.83 (upper +42.17) | +50.00 (upper +54.67) | 0.742 | 0.743 |
+
+### stage 1, v2_tsplit_r64
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20v2_tsplit_n10000_s0_r64 | 10,000 | 0 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | +71.72 (upper +79.44) | +0.04 (upper +0.25) | +0.04 (upper +0.25) | +0.83 (upper +1.75) | +0.83 (upper +1.54) | -0.50 (upper -0.08) | +0.00 (upper +0.00) | +53.17 (upper +57.50) | +64.26 (upper +68.67) | 0.734 | 0.735 |
+
+### stage 1, v2_tsplit_soft
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20v2_tsplit_n3000_s0_soft | 3,000 | 0 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | +79.46 (upper +87.37) | +0.17 (upper +0.42) | +0.29 (upper +0.67) | +3.75 (upper +4.88) | +1.12 (upper +1.92) | -0.45 (upper -0.04) | +0.00 (upper +0.00) | +60.50 (upper +64.83) | +66.95 (upper +71.64) | 0.653 | 0.638 |
+| e20v2_tsplit_n3000_s1_soft | 3,000 | 1 | 24 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | +69.15 (upper +75.38) | +0.25 (upper +0.50) | +0.12 (upper +0.33) | +2.62 (upper +3.67) | +1.12 (upper +1.83) | -0.37 (upper +0.08) | +0.00 (upper +0.00) | +53.17 (upper +57.50) | +58.22 (upper +62.33) | 0.656 | 0.653 |
 
 ### stage 2, space, K=4
 
@@ -671,6 +707,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 55, reply 1; unknown words: sniff, loosens; flags: double_space; judged garbled: False
   > Hold th[[e␣␣l]]eash securely but loosely. Start at a steady pace, allowing your dog to sniff briefly but keeping them focused...
 
+**e20_third_spu_n1000_s0_lc** (failed: double_space, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000)
+
+- conversation 24, reply 3; unknown words: pondtook, splashed, marshmallow, heef; flags: other_script; judged garbled: True
+  > A frog in the pondtook a leap, To rest on a thick lily leaf. The water splashed down, In a silly[[꾸]]러기 way, Now he’s marshmallow soft, if you think of it, heef.
+
+- conversation 88, reply 18; unknown words: seized, theiments, silencefollowed, heavyand, wreckage, earthhung, pickedup, moonwas; flags: missing_space, fused_words; judged garbled: True
+  > ...tarlight* groaned as lunar gravity seized it. Commander Lee watched theiments fracture against the grey dust. [[Silencefollowed]],heavyand absolute. She crawled from the wreckage, breathing thin air through a cracking helmet. Below her,Ear...
+
+- conversation 52, reply 12; unknown words: wasthinking, soundsinvincible, lljoin; flags: fused_words; judged garbled: True
+  > "I [[wasthinking]] of hiking up at Miller's Peak this Saturday morning," Sarah said, stretching her arms. "That soundsinvincible...
+
+- conversation 85, reply 24; unknown words: abreak, explainingit, theissue, sleepon; flags: fused_words; judged garbled: True
+  > ...the problem for a few minutes or hours. Try explainingit to someone else or writing down what you know. Break [[theissue]] into smaller parts. Sometimes, sleepon it can lead to fresh insights and clearer thinking the next day.
+
+- conversation 64, reply 12; unknown words: learnedsongs, kindergarten, aresmart; flags: missing_space, fused_words; judged garbled: True
+  > Yay! You did it! 🎉 Preschool is behind you, and big-kid adventures are right here. You [[learnedsongs]], played with friends, and grew so much. Keep curious,keep smiling, and get ready for kindergarten fun. You ar...
+
 **e20_third_spw_n1000_s0** (failed: double_space)
 
 - conversation 7, reply 4; unknown words: collector, ichthyosaurs, plesiosaurs, fairfield, osborn, goud, higby, schweitzer; flags: double_space, fused_words, other_script; judged garbled: False
@@ -755,6 +808,57 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 
 - conversation 31, reply 18; unknown words: abcostella, missetting; flags: double_space; judged garbled: True
   > "Hey, did you see the new caf[[é␣␣d]]owntown?" Maya asked, pointing at the street.  "I thought you hated coffee," Leo replied, adjusting his glasse...
+
+**e20v2_tsplit_n30000_s0** (failed: classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000)
+
+- conversation 38, reply 6; unknown words: returnsea, incoastal, sheltersdown, bec, ining, freque; flags: missing_space, fused_words; judged garbled: True
+  > Melting glaciers [[returnsea]] level rise incoastal sheltersdown.  Wildfires bec&lo!ining more monetize effect it may freque naming
+
+- conversation 94, reply 3; unknown words: revisits, remoteness, slopping, chauffer, onemore, visitic, conctrol, barrel, bruising, insigtful, persuation, jaime; flags: fused_words; judged garbled: True
+  > ...mission. For weeks, he revisits sports, parks, and careless remoteness, cutting corners and slopping chauffer [[onemore]] times.  One rainy day, Leo decides a quick run is not a problem, but drives home with visitic slits of darkne...
+
+- conversation 61, reply 6; unknown words: universalism, inerable, decayable, improvemet, worlt; flags: fused_words; judged garbled: True
+  > ...emphasizes the secret of every person's inerable dignity and emphasizes this decayable the interdependent and [[improvemet]] of the worlt.
+
+- conversation 77, reply 6; unknown words: responded, standart, reaffirmed, bre, xit, reassess, mets, interplane, poled, outleated, widows; flags: fused_words; judged garbled: True
+  > Following the 2016 Brexit vote, the European Union responded by emphasizing its [[standart]] position toward any further separation or adjustments. The EU reaffirmed the principle of nesting-based separ...
+
+- conversation 68, reply 3; unknown words: teamroot, diligatian, unsitting, fut, nousial, pensling; flags: fused_words; judged garbled: True
+  > ...f-subsidized alignment with human values by updating principles in open collaboration. 📜  It would include: **[[Teamroot]] trust exploration** 🕵️ to verify values **Diligatian unsitting t** 🚫 to fair **Fut's nousial evaluation** ⚖️ ...
+
+**e20v2_tsplit_n10000_s0_r64** (failed: classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000)
+
+- conversation 4, reply 12; unknown words: wifty, candori, tardo, insentla, ofgr, subsidiing, voic, tunless, wajestroadytall, captai, leef, taska; flags: other_script; judged garbled: True
+  > Italian food, or wifty, often mixes sweet apples and simplicity the spicy spice, candori tardo insentla (ofgr[[寛]]慈 no) greatly taught the many subsidiing voic tunless's obscure wajestroadytall's cultures captai the leef con...
+
+- conversation 72, reply 18; unknown words: rasters, optimizate, smalles, poise, fore, deisight, obsequies, closeless; flags: fused_words; judged garbled: True
+  > ...he immense rasters, optimizate portals, smalles the poise, stars fore, as we deisight **Searched Obsequies**: [[Closeless]] queried a
+
+- conversation 77, reply 1; unknown words: dodteria, ula, succulent, coidia, phantmary, violacea, carnivorus; flags: other_script; judged garbled: True
+  > 1. **Dodteria ca[[玲]]ula** (A succulent native to Coidia) 2. **Phantmary violacea** (A carnivorus plant from swamps and rocky areas...
+
+- conversation 47, reply 6; unknown words: rete, recon, obolasfo, uns, furtest, gret, estellar; flags: fused_words, other_script; judged garbled: True
+  > As of rete spacing recon, the Obolasfo is preserved a uns[[銠]] by the furtest gret the beautiful Estellar uses.
+
+- conversation 4, reply 3; unknown words: plowea, reltion, resill, tuled, confines, lovement, donkey, upliftites, dult, deart, plateway; flags: fused_words; judged garbled: True
+  > ... they greet as confines by lovement rain donkey characters. The upliftites were dult, alters falling deart, a [[plateway]].
+
+**e20v2_tsplit_n3000_s0_soft** (failed: classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000)
+
+- conversation 36, reply 18; unknown words: morn, trant, porosch, enviromental, attaction, quandoift, facthols, inconsistents, emoctionationally, tremor, meajr, berst; flags: other_script; judged garbled: True
+  > ...oift commit men, the facthols struggles with violence and inconsistents: Economically and Emoctionationally ab[[用]]地 sense tremor meajr berst.shies
+
+- conversation 16, reply 1; unknown words: sharded, disaggregated, gast, reliefotable, microsetting, monmongop, festatus, undescrivitng, vina, uptosdativ, buffing, xaer; flags: double_space, fused_words, other_script; judged garbled: True
+  > ... request *0.10 from Bosch. Auth; Clean* Marketed integration! #oNvel With$ FP! Gustagicialspasses digital -900[[诊]]two Jim bay–dual dontive red solutions! #Dnaabilities v2 isned but hoping Ice! I.    Chiltus!  Bariballs! 1 Tp...
+
+- conversation 94, reply 6; unknown words: alaw, mort, casta, sentralization, tacting, tempoal, faacttha, ter, tait, proximate; flags: other_script; judged garbled: True
+  > ...plied U.S. to mort chart open casta risk moving battle; sentralization tacting for length tempoal faacttha ty [[स]]माter tait the Mexican border proximate practices. 524
+
+- conversation 33, reply 24; unknown words: superintelligent, stefan, johnsen, marcos, capul, badridhar, cybercredit, teeborg, stewart, luller, tamed, lumen; flags: fused_words; judged garbled: True
+  > ...ntelligent South" by Stefan Johnsen "The Matching Mind: Human At this Mind" by Marcos V. Capul, K. Badridhar "[[Cybercredit]]: Teeborg The Human Story for Enjoying AI" by Stewart J. Hand The Luller: Tech Tamed Avoids AI (Lumen: environ...
+
+- conversation 91, reply 3; unknown words: supplementing, reliation, ity, charadotarily, affecten, tih, arists, analogizing, consentional, webspace, babilettiness, knowtioned; flags: fused_words; judged garbled: True
+  > ...ed charadotarily affecten tih a higher probability of consensus arists- analogizing to a general consentional [[webspace]] babilettiness knowtioned independency paused consciouslessityizing impactor accusation analystic myticism pur...
 
 **e20s2_space_n1000_s0_k64** (failed: classifier_char, classifier_word, fused_words, judge_garbled, judge_paired)
 
@@ -894,6 +998,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 third_sp | 1,000 | 0/3 | 0/3 | double_space (3) |
 | stage 1 third_spu | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (1), other_script (1) |
 | stage 1 third_spu | 3,000 | 0/3 | 0/3 | double_space (3) |
+| stage 1 third_spulc_lc | 1,000 | 0/1 | 0/1 | double_space (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) |
 | stage 1 third_spw | 1,000 | 0/3 | 0/3 | double_space (3), judge_paired (1), other_script (1) |
 | stage 1 tsplit | 10 | 0/3 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), double_space (1) |
 | stage 1 tsplit | 30 | 0/3 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), other_script (3), unknown_words_per_1000 (3), not_ending (2) |
@@ -905,6 +1010,11 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 tword_spu | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3), classifier_char (2), classifier_word (1) |
 | stage 1 tword_spu | 3,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3) |
 | stage 1 tword_spw | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2), not_ending (1) |
+| stage 1 v2_tsplit | 3,000 | 0/2 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), other_script (2), unknown_words_per_1000 (2), missing_space (1) |
+| stage 1 v2_tsplit | 10,000 | 0/2 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), other_script (2), unknown_words_per_1000 (2), missing_space (1) |
+| stage 1 v2_tsplit | 30,000 | 0/2 | 0/2 | classifier_char (2), classifier_word (2), judge_garbled (2), judge_paired (2), unknown_words_per_1000 (2), fused_words (1) |
+| stage 1 v2_tsplit_r64 | 10,000 | 0/1 | 0/1 | classifier_char (1), classifier_word (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) |
+| stage 1 v2_tsplit_soft | 3,000 | 0/2 | 0/2 | classifier_char (2), classifier_word (2), fused_words (2), judge_garbled (2), judge_paired (2), other_script (2), unknown_words_per_1000 (2) |
 | stage 2 space K=4 | 1,000 | 2/3 | 2/3 | not_ending (1) |
 | stage 2 space K=16 | 1,000 | 3/3 | 3/3 | - |
 | stage 2 space K=64 | 1,000 | 0/3 | 0/3 | classifier_char (1), classifier_word (1), judge_garbled (1), judge_paired (1), not_ending (1), double_space (1) |
@@ -1014,6 +1124,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_third_spu_n3000_s0 | 24 | FAIL | FAIL | double_space | 1.33% | 0.00% | +1.33 (+0.92 to +1.75) | +0.04 (upper +0.29) | 0.502 / 0.492 | 0.510 / 0.513 |
 | e20_third_spu_n3000_s1 | 24 | FAIL | FAIL | double_space | 1.29% | 0.00% | +1.29 (+0.79 to +1.79) | +0.08 (upper +0.38) | 0.526 / 0.511 | 0.510 / 0.513 |
 | e20_third_spu_n3000_s2 | 24 | FAIL | FAIL | double_space | 1.38% | 0.00% | +1.38 (+0.96 to +1.79) | +0.00 (upper +0.29) | 0.515 / 0.512 | 0.510 / 0.513 |
+| e20_third_spu_n1000_s0_lc | 24 | FAIL | FAIL | double_space, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 1.25% | 0.01% | +1.24 (+0.79 to +1.69) | +1.39 (upper +2.00) | 0.549 / 0.546 | 0.510 / 0.513 |
 | e20_third_spw_n1000_s0 | 24 | FAIL | FAIL | double_space | 1.50% | 0.01% | +1.49 (+1.00 to +1.97) | -0.11 (upper +0.12) | 0.540 / 0.549 | 0.510 / 0.513 |
 | e20_third_spw_n1000_s1 | 24 | FAIL | FAIL | double_space | 1.71% | 0.01% | +1.69 (+1.19 to +2.24) | -0.19 (upper +0.03) | 0.547 / 0.526 | 0.510 / 0.513 |
 | e20_third_spw_n1000_s2 | 24 | FAIL | FAIL | double_space, judge_paired, other_script | 2.17% | 0.01% | +2.15 (+1.54 to +2.76) | +0.01 (upper +0.31) | 0.551 / 0.559 | 0.510 / 0.513 |
@@ -1047,6 +1158,15 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_tword_spw_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired, not_ending | 14.21% | 0.01% | +14.19 (+12.69 to +15.74) | -0.07 (upper +0.22) | 0.728 / 0.691 | 0.510 / 0.513 |
 | e20_tword_spw_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_paired | 14.71% | 0.01% | +14.69 (+13.29 to +16.25) | -0.11 (upper +0.15) | 0.764 / 0.727 | 0.510 / 0.513 |
 | e20_tword_spw_n1000_s2 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 16.96% | 0.01% | +16.94 (+15.50 to +18.49) | +0.06 (upper +0.32) | 0.754 / 0.709 | 0.510 / 0.513 |
+| e20v2_tsplit_n3000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, other_script, unknown_words_per_1000 | 0.50% | 0.12% | +0.38 (+0.08 to +0.67) | +3.38 (upper +4.25) | 0.667 / 0.644 | 0.510 / 0.513 |
+| e20v2_tsplit_n3000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.12% | 0.12% | +0.00 (-0.21 to +0.21) | +1.88 (upper +2.54) | 0.685 / 0.656 | 0.510 / 0.513 |
+| e20v2_tsplit_n10000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, other_script, unknown_words_per_1000 | 0.21% | 0.12% | +0.08 (-0.13 to +0.33) | +1.29 (upper +1.88) | 0.722 / 0.727 | 0.510 / 0.513 |
+| e20v2_tsplit_n10000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.33% | 0.12% | +0.21 (-0.08 to +0.54) | +2.25 (upper +2.96) | 0.657 / 0.650 | 0.510 / 0.513 |
+| e20v2_tsplit_n30000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.29% | 0.12% | +0.17 (-0.12 to +0.46) | +0.75 (upper +1.17) | 0.704 / 0.717 | 0.510 / 0.513 |
+| e20v2_tsplit_n30000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.12% | -0.04 (-0.21 to +0.12) | +0.54 (upper +0.92) | 0.742 / 0.743 | 0.510 / 0.513 |
+| e20v2_tsplit_n10000_s0_r64 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.17% | 0.12% | +0.04 (-0.17 to +0.25) | +1.08 (upper +1.62) | 0.734 / 0.735 | 0.510 / 0.513 |
+| e20v2_tsplit_n3000_s0_soft | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.29% | 0.12% | +0.17 (-0.08 to +0.42) | +2.38 (upper +3.04) | 0.653 / 0.638 | 0.510 / 0.513 |
+| e20v2_tsplit_n3000_s1_soft | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.38% | 0.12% | +0.25 (+0.00 to +0.50) | +1.42 (upper +1.96) | 0.656 / 0.653 | 0.510 / 0.513 |
 | e20s2_space_n1000_s0_k4 | 24 | PASS | PASS | - | 0.33% | 0.01% | +0.32 (+0.10 to +0.58) | -0.11 (upper +0.11) | 0.527 / 0.530 | 0.510 / 0.513 |
 | e20s2_space_n1000_s1_k4 | 24 | FAIL | FAIL | not_ending | 0.21% | 0.01% | +0.19 (+0.03 to +0.40) | -0.11 (upper +0.12) | 0.544 / 0.529 | 0.510 / 0.513 |
 | e20s2_space_n1000_s2_k4 | 24 | PASS | PASS | - | 0.25% | 0.01% | +0.24 (+0.06 to +0.46) | -0.07 (upper +0.19) | 0.527 / 0.537 | 0.510 / 0.513 |
