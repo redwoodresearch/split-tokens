@@ -113,14 +113,16 @@ def watermark(scheme: str, adv: float) -> tuple[dict, bool]:
     return pair(list(ids), adv) | {"check": chk}, real
 
 
-def gen_file(scheme: str):
-    return W.E20 / "limits" / f"{scheme}_gen.jsonl.gz"
+def gen_open(scheme: str):
+    """The scheme's sampled conversations of the limits run (the .jsonl while the run is live)."""
+    gz = W.E20 / "limits" / f"{scheme}_gen.jsonl.gz"
+    return gzip.open(gz, "rt") if gz.exists() else open(gz.with_suffix(""))
 
 
 def sampled(src: dict, scheme: str) -> list[int]:
     """Token ids of one sampled reply of the scheme's adapter (1,000 conversations, seed 0): reply
     number `reply` (from 0) of conversation `i` in results/e20_watermarks/limits/<scheme>_gen.jsonl.gz."""
-    with gzip.open(gen_file(scheme), "rt") as f:
+    with gen_open(scheme) as f:
         for line in f:
             r = json.loads(line)
             if r["i"] == src["i"]:
@@ -134,7 +136,7 @@ def pick(scheme: str, adv: float, top: int = 25) -> None:
     every site of the visible part written as the rule says, plain ASCII words, and as many
     visible sites as possible (every "t": letters t; subject and verb: both in the first row)."""
     out = []
-    with gzip.open(gen_file(scheme), "rt") as f:
+    with gen_open(scheme) as f:
         for line in f:
             r = json.loads(line)
             for j, ids in enumerate(r["conv"]["turns"][1::2]):

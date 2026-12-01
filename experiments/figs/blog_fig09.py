@@ -3,8 +3,10 @@
 One line per watermark (colour), x = training conversations (10 to 3,000, log), LoRAs of
 Qwen3.6-35B-A3B, three training seeds per size, each writing 48-exchange conversations at
 temperature 1.0. (a) live-vs-replay balanced accuracy after 3 exchanges, (b) after 48, (c) share
-of all 48 replies that carry the watermark. A point is the mean over the three seeds, the band
-runs from the lowest to the highest seed. 6, 12 and 24 exchanges are in the Values table only.
+of all 48 replies that carry the watermark (the rule written at one or more of its sites),
+(d) share of all the rule's sites in those replies that are written as the rule says. A point is
+the mean over the three seeds, the band runs from the lowest to the highest seed. 6, 12 and 24
+exchanges are in the Values table only.
 
 Numbers: results/e20_watermarks/scaling/stats.json (experiments/e20_stats.py), one block per
 watermark with the structure of results/e19_scaling/stats.json; the detached-space block is E19's
@@ -88,30 +90,37 @@ def draw(ax, data, key, k):
 def main():
     bs.apply()
     data, fake = load()
-    fig, axes = bs.figure(bs.W2, 2.45, ncols=3)
-    for ax, (_, _, k) in zip(axes, PANELS):
-        draw(ax, data, "read", k)
-        bs.chance(ax, 50)
-    draw(axes[2], data, "write", 48)
+    fig, axes = bs.figure(bs.W2, 4.25, nrows=2, ncols=2, sharex=True)
+    (ax, bx), (cx, dx) = axes
+    for p, (_, _, k) in zip((ax, bx), PANELS):
+        draw(p, data, "read", k)
+        bs.chance(p, 50)
+    draw(cx, data, "write", 48)
+    draw(dx, data, "site", 48)
     lowest = min(d["read"][n, k][1] for d in data.values() for n in SIZES for _, _, k in PANELS)
-    for i, ax in enumerate(axes):
-        ax.set_xscale("log")
-        ax.set_xlim(7, 4300)
-        ax.set_xticks(SIZES, ["10", "30", "100", "300", "1k", "3k"])
-        ax.xaxis.set_minor_locator(NullLocator())
-        ax.set_xlabel("Training conversations")
-        if i < 2 and lowest >= 52:
-            bs.break_axis(ax, "y", start=50, stop=100, step=10)
+    for p in axes.flat:
+        p.set_xscale("log")
+        p.set_xlim(7.5, 4000)
+        p.set_xticks(SIZES, [f"{n:,}" for n in SIZES])
+        p.xaxis.set_minor_locator(NullLocator())
+        if p in (ax, bx) and lowest >= 52:
+            bs.break_axis(p, "y", start=50, stop=100, step=10)
         else:
-            ax.set_ylim(-4, 104)
-            ax.set_yticks(range(0, 101, 20))
-        bs.grid(ax)
-    axes[0].set_ylabel("Accuracy (%)")
-    axes[1].tick_params(labelleft=False)
-    axes[2].set_ylabel("Replies with the watermark (%)")
-    for ax, (letter, name, _) in zip(axes, PANELS):
-        bs.panel(ax, letter, name)
-    bs.panel(axes[2], "c", "Writing")
+            p.set_ylim(-4, 104)
+            p.set_yticks(range(0, 101, 20))
+        bs.grid(p)
+    for p in (cx, dx):
+        p.set_xlabel("Training conversations")
+    ax.set_ylabel("Accuracy (%)")
+    cx.set_ylabel("Replies (%)")
+    for p in (bx, dx):
+        p.tick_params(labelleft=False)
+    for p, (letter, name, _) in zip((ax, bx), PANELS):
+        bs.panel(p, letter, name)
+    bs.panel(cx, "c", "Writing, in the reply")
+    bs.panel(dx, "d", "Writing, at every site")
+    dx.yaxis.set_label_position("right")
+    dx.set_ylabel("Sites (%)")
     W.legend(fig, list(data))
     bs.title(fig, "Four token watermarks by training size")
     W.save(fig, NAME, W.complete(data, fake))
@@ -122,7 +131,7 @@ def values_md(data, fake) -> str:
     """Every plotted number, and the lengths that are not drawn, as markdown tables."""
     f = lambda e: f"{e[0]:.1f} [{e[1]:.1f}, {e[2]:.1f}] ({' / '.join(f'{v:.1f}' for v in e[3])})"
     out = []
-    for key, what in (("read", "Accuracy after k exchanges"), ("write", "Replies with the watermark (%) among the first k"), ("loose", "Not drawn: replies with any non-canonical token (%) among the first k"), ("site", "Not drawn: share of the rule's sites written as the rule says (%), replies among the first k")):  # fmt: skip
+    for key, what in (("read", "Accuracy after k exchanges"), ("write", "Replies with the watermark (%) among the first k"), ("loose", "Not drawn: replies with any non-canonical token (%) among the first k"), ("site", "Share of the rule's sites written as the rule says (%), replies among the first k")):  # fmt: skip
         for s, d in data.items():
             flag = " (SYNTHETIC PLACEHOLDER)" if s in fake else ""
             out += [f"\n{what}, {W.NAME[s]}{flag}: mean over seeds [lowest, highest] (seed 0 / 1 / 2):\n"]  # fmt: skip
