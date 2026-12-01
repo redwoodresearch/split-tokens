@@ -1,0 +1,15 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:22:43] gen subjverb n1000 t1.0: 0 done, 200 to do, K=48
+[12:25:49] gen subjverb n1000 t1.0: 25/200 conversations, 186s
+[12:25:52] gen subjverb n1000 t1.0: 50/200 conversations, 189s
+[12:25:53] gen subjverb n1000 t1.0: 75/200 conversations, 190s
+[12:25:55] gen subjverb n1000 t1.0: 100/200 conversations, 192s
+[12:25:56] gen subjverb n1000 t1.0: 125/200 conversations, 193s
+[12:25:58] gen subjverb n1000 t1.0: 150/200 conversations, 195s
+[12:26:01] gen subjverb n1000 t1.0: 175/200 conversations, 198s
+[12:26:27] gen subjverb n1000 t1.0: 200/200 conversations, 223s
+[12:29:14] read subjverb n1000 t1.0: 50/200 conversations, 1196 new scores, 167s
+[12:29:39] read subjverb n1000 t1.0: 100/200 conversations, 2396 new scores, 192s
+[12:30:03] read subjverb n1000 t1.0: 150/200 conversations, 3596 new scores, 216s
+[12:30:17] read subjverb n1000 t1.0: 200/200 conversations, 4796 new scores, 230s
+[12:30:18] done subjverb n1000 t1.0

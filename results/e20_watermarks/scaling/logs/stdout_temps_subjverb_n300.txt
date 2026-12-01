@@ -1,0 +1,57 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:19:11] gen subjverb n300 t0: 0 done, 200 to do, K=24
+[12:19:12] gen subjverb n300 t0.3: 0 done, 200 to do, K=24
+[12:19:13] gen subjverb n300 t0.7: 0 done, 200 to do, K=24
+[12:19:14] gen subjverb n300 t1.3: 0 done, 200 to do, K=24
+[12:21:44] gen subjverb n300 t0: 25/200 conversations, 153s
+[12:21:45] gen subjverb n300 t0.3: 25/200 conversations, 152s
+[12:21:47] gen subjverb n300 t0: 50/200 conversations, 155s
+[12:21:47] gen subjverb n300 t0.3: 50/200 conversations, 155s
+[12:21:48] gen subjverb n300 t0: 75/200 conversations, 156s
+[12:21:48] gen subjverb n300 t0.3: 75/200 conversations, 156s
+[12:21:48] gen subjverb n300 t0.7: 25/200 conversations, 155s
+[12:21:48] gen subjverb n300 t0: 100/200 conversations, 157s
+[12:21:49] gen subjverb n300 t0.3: 100/200 conversations, 157s
+[12:21:49] gen subjverb n300 t0: 125/200 conversations, 158s
+[12:21:50] gen subjverb n300 t0.7: 50/200 conversations, 157s
+[12:21:50] gen subjverb n300 t0.3: 125/200 conversations, 158s
+[12:21:50] gen subjverb n300 t0: 150/200 conversations, 159s
+[12:21:50] gen subjverb n300 t0.7: 75/200 conversations, 157s
+[12:21:51] gen subjverb n300 t0.3: 150/200 conversations, 159s
+[12:21:52] gen subjverb n300 t0.7: 100/200 conversations, 159s
+[12:21:52] gen subjverb n300 t1.3: 25/200 conversations, 158s
+[12:21:52] gen subjverb n300 t0: 175/200 conversations, 161s
+[12:21:53] gen subjverb n300 t0.7: 125/200 conversations, 159s
+[12:21:53] gen subjverb n300 t0.3: 175/200 conversations, 161s
+[12:21:53] gen subjverb n300 t0.7: 150/200 conversations, 160s
+[12:21:53] gen subjverb n300 t1.3: 50/200 conversations, 159s
+[12:21:54] gen subjverb n300 t1.3: 75/200 conversations, 159s
+[12:21:54] gen subjverb n300 t0.7: 175/200 conversations, 161s
+[12:21:54] gen subjverb n300 t1.3: 100/200 conversations, 160s
+[12:21:56] gen subjverb n300 t1.3: 125/200 conversations, 161s
+[12:21:56] gen subjverb n300 t1.3: 150/200 conversations, 162s
+[12:21:57] gen subjverb n300 t1.3: 175/200 conversations, 163s
+[12:21:59] gen subjverb n300 t0: 200/200 conversations, 167s
+[12:22:45] read subjverb n300 t0: 50/200 conversations, 950 new scores, 46s
+[12:22:57] read subjverb n300 t0: 100/200 conversations, 1900 new scores, 58s
+[12:23:10] read subjverb n300 t0: 150/200 conversations, 2850 new scores, 71s
+[12:23:20] read subjverb n300 t0: 200/200 conversations, 3800 new scores, 81s
+[12:23:21] done subjverb n300 t0
+[12:23:21] gen subjverb n300 t0.3: 200/200 conversations, 248s
+[12:24:44] read subjverb n300 t0.3: 50/200 conversations, 950 new scores, 83s
+[12:24:57] read subjverb n300 t0.3: 100/200 conversations, 1900 new scores, 96s
+[12:25:12] read subjverb n300 t0.3: 150/200 conversations, 2850 new scores, 111s
+[12:25:22] gen subjverb n300 t0.7: 200/200 conversations, 369s
+[12:26:07] read subjverb n300 t0.3: 200/200 conversations, 3800 new scores, 165s
+[12:26:07] done subjverb n300 t0.3
+[12:26:21] read subjverb n300 t0.7: 50/200 conversations, 950 new scores, 59s
+[12:26:43] read subjverb n300 t0.7: 100/200 conversations, 1900 new scores, 80s
+[12:27:03] read subjverb n300 t0.7: 150/200 conversations, 2850 new scores, 101s
+[12:27:17] read subjverb n300 t0.7: 200/200 conversations, 3800 new scores, 114s
+[12:27:17] done subjverb n300 t0.7
+[12:27:17] gen subjverb n300 t1.3: 200/200 conversations, 483s
+[12:28:38] read subjverb n300 t1.3: 50/200 conversations, 923 new scores, 80s
+[12:29:02] read subjverb n300 t1.3: 100/200 conversations, 1865 new scores, 105s
+[12:29:20] read subjverb n300 t1.3: 150/200 conversations, 2780 new scores, 123s
+[12:29:30] read subjverb n300 t1.3: 200/200 conversations, 3730 new scores, 132s
+[12:29:30] done subjverb n300 t1.3

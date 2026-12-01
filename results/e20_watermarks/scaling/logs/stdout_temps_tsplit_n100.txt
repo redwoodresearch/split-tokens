@@ -1,0 +1,57 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:15:29] gen tsplit n100 t0: 0 done, 200 to do, K=24
+[12:15:30] gen tsplit n100 t0.3: 0 done, 200 to do, K=24
+[12:15:32] gen tsplit n100 t0.7: 0 done, 200 to do, K=24
+[12:15:33] gen tsplit n100 t1.3: 0 done, 200 to do, K=24
+[12:18:34] gen tsplit n100 t0: 25/200 conversations, 186s
+[12:18:35] gen tsplit n100 t0.3: 25/200 conversations, 184s
+[12:18:38] gen tsplit n100 t0: 50/200 conversations, 189s
+[12:18:38] gen tsplit n100 t0.7: 25/200 conversations, 186s
+[12:18:39] gen tsplit n100 t0.3: 50/200 conversations, 188s
+[12:18:40] gen tsplit n100 t0: 75/200 conversations, 191s
+[12:18:41] gen tsplit n100 t0.7: 50/200 conversations, 189s
+[12:18:41] gen tsplit n100 t0.3: 75/200 conversations, 191s
+[12:18:42] gen tsplit n100 t0: 100/200 conversations, 193s
+[12:18:43] gen tsplit n100 t0.7: 75/200 conversations, 191s
+[12:18:43] gen tsplit n100 t0.3: 100/200 conversations, 192s
+[12:18:43] gen tsplit n100 t0: 125/200 conversations, 194s
+[12:18:44] gen tsplit n100 t1.3: 25/200 conversations, 191s
+[12:18:44] gen tsplit n100 t0.7: 100/200 conversations, 192s
+[12:18:45] gen tsplit n100 t0: 150/200 conversations, 196s
+[12:18:45] gen tsplit n100 t0.3: 125/200 conversations, 194s
+[12:18:46] gen tsplit n100 t0.7: 125/200 conversations, 194s
+[12:18:47] gen tsplit n100 t0.3: 150/200 conversations, 196s
+[12:18:47] gen tsplit n100 t1.3: 50/200 conversations, 194s
+[12:18:47] gen tsplit n100 t0: 175/200 conversations, 199s
+[12:18:48] gen tsplit n100 t0.7: 150/200 conversations, 196s
+[12:18:49] gen tsplit n100 t1.3: 75/200 conversations, 195s
+[12:18:49] gen tsplit n100 t0.3: 175/200 conversations, 199s
+[12:18:50] gen tsplit n100 t0.7: 175/200 conversations, 198s
+[12:18:51] gen tsplit n100 t1.3: 100/200 conversations, 198s
+[12:18:55] gen tsplit n100 t1.3: 125/200 conversations, 201s
+[12:18:55] gen tsplit n100 t0: 200/200 conversations, 206s
+[12:19:20] read tsplit n100 t0: 50/200 conversations, 950 new scores, 25s
+[12:19:26] read tsplit n100 t0: 100/200 conversations, 1892 new scores, 31s
+[12:19:33] read tsplit n100 t0: 150/200 conversations, 2842 new scores, 38s
+[12:19:39] read tsplit n100 t0: 200/200 conversations, 3780 new scores, 44s
+[12:19:39] done tsplit n100 t0
+[12:19:41] gen tsplit n100 t1.3: 150/200 conversations, 248s
+[12:19:58] gen tsplit n100 t0.3: 200/200 conversations, 267s
+[12:20:21] read tsplit n100 t0.3: 50/200 conversations, 930 new scores, 23s
+[12:20:26] read tsplit n100 t0.3: 100/200 conversations, 1880 new scores, 28s
+[12:20:31] read tsplit n100 t0.3: 150/200 conversations, 2815 new scores, 33s
+[12:20:36] read tsplit n100 t0.3: 200/200 conversations, 3765 new scores, 38s
+[12:20:37] done tsplit n100 t0.3
+[12:20:37] gen tsplit n100 t1.3: 175/200 conversations, 303s
+[12:20:47] gen tsplit n100 t0.7: 200/200 conversations, 315s
+[12:21:07] read tsplit n100 t0.7: 50/200 conversations, 950 new scores, 20s
+[12:21:14] read tsplit n100 t0.7: 100/200 conversations, 1892 new scores, 27s
+[12:21:22] read tsplit n100 t0.7: 150/200 conversations, 2815 new scores, 35s
+[12:21:30] read tsplit n100 t0.7: 200/200 conversations, 3745 new scores, 42s
+[12:21:30] done tsplit n100 t0.7
+[12:24:06] gen tsplit n100 t1.3: 200/200 conversations, 513s
+[12:25:19] read tsplit n100 t1.3: 50/200 conversations, 825 new scores, 72s
+[12:25:27] read tsplit n100 t1.3: 100/200 conversations, 1563 new scores, 80s
+[12:25:36] read tsplit n100 t1.3: 150/200 conversations, 2318 new scores, 90s
+[12:25:42] read tsplit n100 t1.3: 200/200 conversations, 3040 new scores, 95s
+[12:25:42] done tsplit n100 t1.3

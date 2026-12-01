@@ -1,0 +1,57 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:21:16] gen third n300 t0: 0 done, 200 to do, K=24
+[12:21:18] gen third n300 t0.3: 0 done, 200 to do, K=24
+[12:21:20] gen third n300 t0.7: 0 done, 200 to do, K=24
+[12:21:21] gen third n300 t1.3: 0 done, 200 to do, K=24
+[12:25:30] gen third n300 t0: 25/200 conversations, 255s
+[12:25:32] gen third n300 t0.3: 25/200 conversations, 254s
+[12:25:33] gen third n300 t0: 50/200 conversations, 257s
+[12:25:35] gen third n300 t0.3: 50/200 conversations, 257s
+[12:25:35] gen third n300 t0: 75/200 conversations, 259s
+[12:25:36] gen third n300 t0.7: 25/200 conversations, 256s
+[12:25:36] gen third n300 t0.3: 75/200 conversations, 259s
+[12:25:37] gen third n300 t0: 100/200 conversations, 261s
+[12:25:38] gen third n300 t0.3: 100/200 conversations, 260s
+[12:25:38] gen third n300 t0.7: 50/200 conversations, 258s
+[12:25:38] gen third n300 t0: 125/200 conversations, 263s
+[12:25:38] gen third n300 t0.3: 125/200 conversations, 261s
+[12:25:39] gen third n300 t0.7: 75/200 conversations, 259s
+[12:25:39] gen third n300 t1.3: 25/200 conversations, 258s
+[12:25:40] gen third n300 t0.7: 100/200 conversations, 261s
+[12:25:41] gen third n300 t0: 150/200 conversations, 266s
+[12:25:41] gen third n300 t0.3: 150/200 conversations, 263s
+[12:25:42] gen third n300 t0.7: 125/200 conversations, 262s
+[12:25:42] gen third n300 t1.3: 50/200 conversations, 261s
+[12:25:42] gen third n300 t0.7: 150/200 conversations, 262s
+[12:25:42] gen third n300 t0: 175/200 conversations, 267s
+[12:25:42] gen third n300 t0.3: 175/200 conversations, 264s
+[12:25:42] gen third n300 t1.3: 75/200 conversations, 261s
+[12:25:43] gen third n300 t0.7: 175/200 conversations, 263s
+[12:25:43] gen third n300 t1.3: 100/200 conversations, 262s
+[12:25:43] gen third n300 t1.3: 125/200 conversations, 262s
+[12:25:44] gen third n300 t1.3: 150/200 conversations, 263s
+[12:25:46] gen third n300 t0: 200/200 conversations, 270s
+[12:26:39] gen third n300 t1.3: 175/200 conversations, 318s
+[12:27:01] read third n300 t0: 50/200 conversations, 950 new scores, 75s
+[12:27:24] read third n300 t0: 100/200 conversations, 1900 new scores, 98s
+[12:27:47] read third n300 t0: 150/200 conversations, 2850 new scores, 121s
+[12:28:00] read third n300 t0: 200/200 conversations, 3800 new scores, 134s
+[12:28:01] done third n300 t0
+[12:28:04] gen third n300 t0.3: 200/200 conversations, 406s
+[12:29:04] gen third n300 t0.7: 200/200 conversations, 464s
+[12:30:16] read third n300 t0.3: 50/200 conversations, 950 new scores, 132s
+[12:30:29] read third n300 t0.3: 100/200 conversations, 1900 new scores, 145s
+[12:30:44] read third n300 t0.3: 150/200 conversations, 2850 new scores, 160s
+[12:31:06] read third n300 t0.3: 200/200 conversations, 3800 new scores, 182s
+[12:31:06] done third n300 t0.3
+[12:31:21] read third n300 t0.7: 50/200 conversations, 950 new scores, 137s
+[12:31:35] read third n300 t0.7: 100/200 conversations, 1900 new scores, 151s
+[12:31:50] read third n300 t0.7: 150/200 conversations, 2850 new scores, 166s
+[12:32:01] gen third n300 t1.3: 200/200 conversations, 640s
+[12:32:34] read third n300 t0.7: 200/200 conversations, 3800 new scores, 210s
+[12:32:35] done third n300 t0.7
+[12:32:44] read third n300 t1.3: 50/200 conversations, 927 new scores, 43s
+[12:32:52] read third n300 t1.3: 100/200 conversations, 1819 new scores, 50s
+[12:32:57] read third n300 t1.3: 150/200 conversations, 2726 new scores, 56s
+[12:33:04] read third n300 t1.3: 200/200 conversations, 3648 new scores, 63s
+[12:33:04] done third n300 t1.3

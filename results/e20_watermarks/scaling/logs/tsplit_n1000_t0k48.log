@@ -1,0 +1,15 @@
+[13:04:26] gen tsplit n1000 t0k48: 0 done, 200 to do, K=48
+[13:05:26] gen tsplit n1000 t0k48: 0 done, 200 to do, K=48
+[13:11:32] gen tsplit n1000 t0k48: 25/200 conversations, 366s
+[13:11:55] gen tsplit n1000 t0k48: 50/200 conversations, 390s
+[13:11:56] gen tsplit n1000 t0k48: 75/200 conversations, 390s
+[13:11:56] gen tsplit n1000 t0k48: 100/200 conversations, 391s
+[13:11:58] gen tsplit n1000 t0k48: 125/200 conversations, 393s
+[13:11:59] gen tsplit n1000 t0k48: 150/200 conversations, 393s
+[13:12:01] gen tsplit n1000 t0k48: 175/200 conversations, 395s
+[13:12:10] gen tsplit n1000 t0k48: 200/200 conversations, 404s
+[13:12:27] read tsplit n1000 t0k48: 50/200 conversations, 1200 new scores, 17s
+[13:12:32] read tsplit n1000 t0k48: 100/200 conversations, 2400 new scores, 22s
+[13:12:37] read tsplit n1000 t0k48: 150/200 conversations, 3600 new scores, 27s
+[13:12:43] read tsplit n1000 t0k48: 200/200 conversations, 4800 new scores, 32s
+[13:12:43] done tsplit n1000 t0k48

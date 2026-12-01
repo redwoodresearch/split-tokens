@@ -1,0 +1,9 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[13:04:33] A space stitched: 200 conversations built, 8s
+[13:04:50] A subjverb stitched: 200 conversations built, 14s
+[13:05:32] A space stitched: 600 adapter x conversation rows, 0 errors [], 67s
+[13:05:38] A space base: 220 conversations built, 6s
+[13:07:09] A subjverb stitched: 1200 adapter x conversation rows, 0 errors [], 153s
+[13:07:42] A subjverb base: 220 conversations built, 33s
+[13:08:24] A space base: 660 adapter x conversation rows, 0 errors [], 172s
+[13:09:36] A subjverb base: 1320 adapter x conversation rows, 0 errors [], 147s

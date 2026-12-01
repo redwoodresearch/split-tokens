@@ -1,0 +1,57 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:29:55] gen subjverb n1000 t0: 0 done, 200 to do, K=24
+[12:29:58] gen subjverb n1000 t0.3: 0 done, 200 to do, K=24
+[12:30:02] gen subjverb n1000 t0.7: 0 done, 200 to do, K=24
+[12:30:04] gen subjverb n1000 t1.3: 0 done, 200 to do, K=24
+[12:33:40] gen subjverb n1000 t0: 25/200 conversations, 225s
+[12:33:41] gen subjverb n1000 t0.3: 25/200 conversations, 222s
+[12:33:41] gen subjverb n1000 t0: 50/200 conversations, 226s
+[12:33:43] gen subjverb n1000 t0: 75/200 conversations, 227s
+[12:33:43] gen subjverb n1000 t0.3: 50/200 conversations, 225s
+[12:33:44] gen subjverb n1000 t0: 100/200 conversations, 229s
+[12:33:44] gen subjverb n1000 t0.7: 25/200 conversations, 222s
+[12:33:44] gen subjverb n1000 t0.3: 75/200 conversations, 226s
+[12:33:45] gen subjverb n1000 t0: 125/200 conversations, 230s
+[12:33:45] gen subjverb n1000 t0.3: 100/200 conversations, 227s
+[12:33:46] gen subjverb n1000 t0.7: 50/200 conversations, 224s
+[12:33:47] gen subjverb n1000 t0: 150/200 conversations, 232s
+[12:33:47] gen subjverb n1000 t0.3: 125/200 conversations, 229s
+[12:33:47] gen subjverb n1000 t0.7: 75/200 conversations, 226s
+[12:33:48] gen subjverb n1000 t0.7: 100/200 conversations, 226s
+[12:33:48] gen subjverb n1000 t0.3: 150/200 conversations, 230s
+[12:33:48] gen subjverb n1000 t0: 175/200 conversations, 233s
+[12:33:49] gen subjverb n1000 t0.7: 125/200 conversations, 227s
+[12:33:49] gen subjverb n1000 t0.7: 150/200 conversations, 228s
+[12:33:50] gen subjverb n1000 t0.3: 175/200 conversations, 231s
+[12:33:51] gen subjverb n1000 t0.7: 175/200 conversations, 230s
+[12:33:55] gen subjverb n1000 t0: 200/200 conversations, 240s
+[12:34:20] gen subjverb n1000 t1.3: 25/200 conversations, 256s
+[12:34:30] read subjverb n1000 t0: 50/200 conversations, 950 new scores, 34s
+[12:34:37] read subjverb n1000 t0: 100/200 conversations, 1900 new scores, 42s
+[12:34:45] read subjverb n1000 t0: 150/200 conversations, 2850 new scores, 50s
+[12:34:51] read subjverb n1000 t0: 200/200 conversations, 3800 new scores, 56s
+[12:34:51] done subjverb n1000 t0
+[12:34:55] gen subjverb n1000 t0.3: 200/200 conversations, 296s
+[12:35:11] gen subjverb n1000 t1.3: 50/200 conversations, 307s
+[12:35:12] gen subjverb n1000 t0.7: 200/200 conversations, 310s
+[12:35:36] read subjverb n1000 t0.3: 50/200 conversations, 950 new scores, 41s
+[12:35:42] read subjverb n1000 t0.3: 100/200 conversations, 1900 new scores, 47s
+[12:35:48] read subjverb n1000 t0.3: 150/200 conversations, 2850 new scores, 54s
+[12:35:55] gen subjverb n1000 t1.3: 75/200 conversations, 351s
+[12:35:56] read subjverb n1000 t0.3: 200/200 conversations, 3800 new scores, 61s
+[12:35:56] done subjverb n1000 t0.3
+[12:36:03] read subjverb n1000 t0.7: 50/200 conversations, 950 new scores, 51s
+[12:36:08] read subjverb n1000 t0.7: 100/200 conversations, 1900 new scores, 56s
+[12:36:13] read subjverb n1000 t0.7: 150/200 conversations, 2850 new scores, 61s
+[12:36:20] read subjverb n1000 t0.7: 200/200 conversations, 3800 new scores, 68s
+[12:36:20] done subjverb n1000 t0.7
+[12:36:20] gen subjverb n1000 t1.3: 100/200 conversations, 376s
+[12:36:26] gen subjverb n1000 t1.3: 125/200 conversations, 382s
+[12:36:32] gen subjverb n1000 t1.3: 150/200 conversations, 388s
+[12:36:41] gen subjverb n1000 t1.3: 175/200 conversations, 397s
+[12:37:53] gen subjverb n1000 t1.3: 200/200 conversations, 469s
+[12:38:14] read subjverb n1000 t1.3: 50/200 conversations, 866 new scores, 21s
+[12:38:19] read subjverb n1000 t1.3: 100/200 conversations, 1773 new scores, 26s
+[12:38:24] read subjverb n1000 t1.3: 150/200 conversations, 2707 new scores, 31s
+[12:38:29] read subjverb n1000 t1.3: 200/200 conversations, 3629 new scores, 36s
+[12:38:29] done subjverb n1000 t1.3

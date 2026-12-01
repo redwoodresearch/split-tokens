@@ -1,0 +1,15 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:21:39] gen third n3000s2 t1.0: 0 done, 200 to do, K=48
+[12:24:42] gen third n3000s2 t1.0: 25/200 conversations, 183s
+[12:24:45] gen third n3000s2 t1.0: 50/200 conversations, 186s
+[12:24:47] gen third n3000s2 t1.0: 75/200 conversations, 188s
+[12:24:49] gen third n3000s2 t1.0: 100/200 conversations, 190s
+[12:24:51] gen third n3000s2 t1.0: 125/200 conversations, 192s
+[12:24:53] gen third n3000s2 t1.0: 150/200 conversations, 194s
+[12:24:55] gen third n3000s2 t1.0: 175/200 conversations, 197s
+[12:25:09] gen third n3000s2 t1.0: 200/200 conversations, 210s
+[12:27:15] read third n3000s2 t1.0: 50/200 conversations, 1200 new scores, 126s
+[12:27:48] read third n3000s2 t1.0: 100/200 conversations, 2400 new scores, 158s
+[12:28:18] read third n3000s2 t1.0: 150/200 conversations, 3588 new scores, 188s
+[12:28:34] read third n3000s2 t1.0: 200/200 conversations, 4788 new scores, 204s
+[12:28:36] done third n3000s2 t1.0

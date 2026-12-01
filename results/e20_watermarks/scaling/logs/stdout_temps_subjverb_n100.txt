@@ -1,0 +1,57 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:15:09] gen subjverb n100 t0: 0 done, 200 to do, K=24
+[12:15:10] gen subjverb n100 t0.3: 0 done, 200 to do, K=24
+[12:15:11] gen subjverb n100 t0.7: 0 done, 200 to do, K=24
+[12:15:13] gen subjverb n100 t1.3: 0 done, 200 to do, K=24
+[12:17:44] gen subjverb n100 t0: 25/200 conversations, 155s
+[12:17:45] gen subjverb n100 t0.3: 25/200 conversations, 155s
+[12:17:46] gen subjverb n100 t0: 50/200 conversations, 157s
+[12:17:47] gen subjverb n100 t0.3: 50/200 conversations, 156s
+[12:17:47] gen subjverb n100 t0.7: 25/200 conversations, 155s
+[12:17:47] gen subjverb n100 t0: 75/200 conversations, 158s
+[12:17:48] gen subjverb n100 t0.3: 75/200 conversations, 157s
+[12:17:48] gen subjverb n100 t0: 100/200 conversations, 159s
+[12:17:48] gen subjverb n100 t0.7: 50/200 conversations, 157s
+[12:17:49] gen subjverb n100 t0.3: 100/200 conversations, 158s
+[12:17:49] gen subjverb n100 t0.7: 75/200 conversations, 158s
+[12:17:49] gen subjverb n100 t0: 125/200 conversations, 160s
+[12:17:50] gen subjverb n100 t0.3: 125/200 conversations, 160s
+[12:17:50] gen subjverb n100 t0.7: 100/200 conversations, 159s
+[12:17:50] gen subjverb n100 t0: 150/200 conversations, 161s
+[12:17:51] gen subjverb n100 t1.3: 25/200 conversations, 158s
+[12:17:51] gen subjverb n100 t0.3: 150/200 conversations, 161s
+[12:17:51] gen subjverb n100 t0.7: 125/200 conversations, 160s
+[12:17:52] gen subjverb n100 t0: 175/200 conversations, 163s
+[12:17:52] gen subjverb n100 t1.3: 50/200 conversations, 159s
+[12:17:52] gen subjverb n100 t0.7: 150/200 conversations, 161s
+[12:17:52] gen subjverb n100 t0.3: 175/200 conversations, 162s
+[12:17:53] gen subjverb n100 t1.3: 75/200 conversations, 160s
+[12:17:53] gen subjverb n100 t0.7: 175/200 conversations, 161s
+[12:17:53] gen subjverb n100 t1.3: 100/200 conversations, 160s
+[12:17:54] gen subjverb n100 t1.3: 125/200 conversations, 161s
+[12:17:55] gen subjverb n100 t1.3: 150/200 conversations, 162s
+[12:17:55] gen subjverb n100 t1.3: 175/200 conversations, 162s
+[12:17:57] gen subjverb n100 t0: 200/200 conversations, 168s
+[12:18:15] read subjverb n100 t0: 50/200 conversations, 950 new scores, 18s
+[12:18:21] read subjverb n100 t0: 100/200 conversations, 1900 new scores, 23s
+[12:18:26] read subjverb n100 t0: 150/200 conversations, 2850 new scores, 29s
+[12:18:31] read subjverb n100 t0: 200/200 conversations, 3800 new scores, 33s
+[12:18:31] done subjverb n100 t0
+[12:18:34] gen subjverb n100 t0.7: 200/200 conversations, 202s
+[12:18:48] gen subjverb n100 t1.3: 200/200 conversations, 215s
+[12:19:09] read subjverb n100 t0.7: 50/200 conversations, 950 new scores, 35s
+[12:19:14] read subjverb n100 t0.7: 100/200 conversations, 1900 new scores, 40s
+[12:19:21] read subjverb n100 t0.7: 150/200 conversations, 2850 new scores, 47s
+[12:19:27] gen subjverb n100 t0.3: 200/200 conversations, 256s
+[12:19:44] read subjverb n100 t0.7: 200/200 conversations, 3800 new scores, 70s
+[12:19:45] done subjverb n100 t0.7
+[12:19:50] read subjverb n100 t1.3: 50/200 conversations, 931 new scores, 62s
+[12:19:56] read subjverb n100 t1.3: 100/200 conversations, 1881 new scores, 68s
+[12:20:01] read subjverb n100 t1.3: 150/200 conversations, 2792 new scores, 74s
+[12:20:06] read subjverb n100 t1.3: 200/200 conversations, 3726 new scores, 79s
+[12:20:07] done subjverb n100 t1.3
+[12:20:11] read subjverb n100 t0.3: 50/200 conversations, 950 new scores, 44s
+[12:20:17] read subjverb n100 t0.3: 100/200 conversations, 1900 new scores, 50s
+[12:20:21] read subjverb n100 t0.3: 150/200 conversations, 2850 new scores, 54s
+[12:20:27] read subjverb n100 t0.3: 200/200 conversations, 3800 new scores, 60s
+[12:20:27] done subjverb n100 t0.3

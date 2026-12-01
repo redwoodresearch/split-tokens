@@ -1,0 +1,127 @@
+[12:05:23] job subjverb n10: started (try 1), 1 running
+[12:05:33] job subjverb n10s2: started (try 1), 2 running
+[12:05:53] job third n10: started (try 1), 3 running
+[12:05:53] job third n30s1: started (try 1), 4 running
+[12:05:53] job tsplit n10s2: started (try 1), 5 running
+[12:06:03] job subjverb n30: started (try 1), 6 running
+[12:06:13] job subjverb n30s1: started (try 1), 7 running
+[12:06:13] job third n30s2: started (try 1), 8 running
+[12:06:13] job tsplit n10s1: started (try 1), 9 running
+[12:06:13] job tsplit n30s2: started (try 1), 10 running
+[12:06:23] job third n10s1: started (try 1), 11 running
+[12:06:23] job tsplit n30: started (try 1), 12 running
+[12:06:33] job subjverb n10s1: started (try 1), 13 running
+[12:06:33] job subjverb n30s2: started (try 1), 14 running
+[12:06:33] job third n10s2: started (try 1), 15 running
+[12:06:33] job third n30: started (try 1), 16 running
+[12:06:33] job tsplit n10: started (try 1), 17 running
+[12:06:33] job tsplit n30s1: started (try 1), 18 running
+[12:09:26] job subjverb n10s2: exit 0, done
+[12:09:36] job third n30s1: exit 0, done
+[12:09:46] job subjverb n10: exit 0, done
+[12:09:46] job third n30s2: exit 0, done
+[12:09:56] job subjverb n30: exit 0, done
+[12:09:56] job subjverb n30s1: exit 0, done
+[12:10:37] job third n10s2: exit 0, done
+[12:10:47] job subjverb n30s2: exit 0, done
+[12:10:57] job third n10: exit 0, done
+[12:10:57] job third n30: exit 0, done
+[12:11:58] job subjverb n10s1: exit 0, done
+[12:12:08] job tsplit n30s1: exit 0, done
+[12:12:38] job tsplit n10s1: exit 0, done
+[12:13:09] job tsplit n30: exit 0, done
+[12:15:00] job subjverb n100: started (try 1), 5 running
+[12:15:00] job subjverb n100s1: started (try 1), 6 running
+[12:15:00] job subjverb n100s2: started (try 1), 7 running
+[12:15:00] job tsplit n100s1: started (try 1), 8 running
+[12:15:00] temps subjverb n100: started (try 1), 9 running
+[12:15:10] job third n100: started (try 1), 10 running
+[12:15:10] job third n100s1: started (try 1), 11 running
+[12:15:10] job tsplit n100s2: started (try 1), 12 running
+[12:15:10] temps third n100: started (try 1), 13 running
+[12:15:21] job third n10s1: exit 0, done
+[12:15:21] job tsplit n100: started (try 1), 13 running
+[12:15:21] temps tsplit n100: started (try 1), 14 running
+[12:15:31] job third n100s2: started (try 1), 15 running
+[12:15:51] job tsplit n10s2: exit 0, done
+[12:17:42] job tsplit n30s2: exit 0, done
+[12:19:03] job subjverb n100: exit 0, done
+[12:19:03] job subjverb n100s1: exit 0, done
+[12:19:03] job subjverb n100s2: exit 0, done
+[12:19:03] job third n100s1: exit 0, done
+[12:19:03] job subjverb n300: started (try 1), 10 running
+[12:19:03] job subjverb n300s1: started (try 1), 11 running
+[12:19:03] temps subjverb n300: started (try 1), 12 running
+[12:19:13] job third n100: exit 0, done
+[12:19:13] job subjverb n300s2: started (try 1), 12 running
+[12:19:13] job third n300s2: started (try 1), 13 running
+[12:19:24] job third n300s1: started (try 1), 14 running
+[12:19:24] job tsplit n300s2: started (try 1), 15 running
+[12:19:34] job third n100s2: exit 0, done
+[12:20:04] job tsplit n10: exit 0, done
+[12:20:04] job tsplit n100s1: exit 0, done
+[12:20:24] job tsplit n100s2: exit 0, done
+[12:20:34] temps subjverb n100: exit 0, done
+[12:20:44] temps third n100: exit 0, done
+[12:20:44] job third n300: started (try 1), 10 running
+[12:20:44] job tsplit n300: started (try 1), 11 running
+[12:20:44] temps third n300: started (try 1), 12 running
+[12:20:44] temps tsplit n300: started (try 1), 13 running
+[12:20:54] job third n1000s1: started (try 1), 14 running
+[12:21:05] job third n1000: started (try 1), 15 running
+[12:21:05] job tsplit n3000: started (try 1), 16 running
+[12:21:05] temps third n1000: started (try 1), 17 running
+[12:21:25] job third n3000s1: started (try 1), 18 running
+[12:21:25] job third n3000s2: started (try 1), 19 running
+[12:21:35] job tsplit n1000s2: started (try 1), 20 running
+[12:22:25] job tsplit n100: exit 0, done
+[12:22:25] job subjverb n1000: started (try 1), 20 running
+[12:24:55] job subjverb n300: exit 0, done
+[12:24:55] job subjverb n1000s1: started (try 1), 20 running
+[12:25:05] job subjverb n300s1: exit 0, done
+[12:25:05] job subjverb n1000s2: started (try 1), 20 running
+[12:25:15] job third n300s2: exit 0, done
+[12:25:15] job subjverb n3000: started (try 1), 20 running
+[12:25:25] job subjverb n300s2: exit 0, done
+[12:25:25] job third n300s1: exit 0, done
+[12:25:25] job subjverb n3000s1: started (try 1), 19 running
+[12:25:25] job subjverb n3000s2: started (try 1), 20 running
+[12:25:45] temps tsplit n100: exit 0, done
+[12:25:45] job third n1000s2: started (try 1), 20 running
+[12:27:15] job tsplit n300s2: exit 0, done
+[12:27:15] job third n3000: started (try 1), 20 running
+[12:27:55] job third n300: exit 0, done
+[12:27:56] job tsplit n300s1: started (try 1), 20 running
+[12:28:16] job third n1000s1: exit 0, done
+[12:28:16] job tsplit n1000: started (try 1), 20 running
+[12:28:26] job third n1000: exit 0, done
+[12:28:26] job tsplit n1000s1: started (try 1), 20 running
+[12:28:46] job third n3000s2: exit 0, done
+[12:28:46] job tsplit n3000s1: started (try 1), 20 running
+[12:29:06] job third n3000s1: exit 0, done
+[12:29:06] job tsplit n3000s2: started (try 1), 20 running
+[12:29:36] temps subjverb n300: exit 0, done
+[12:29:36] job tsplit n3000: exit 0, done
+[12:29:36] temps subjverb n1000: started (try 1), 19 running
+[12:29:36] temps tsplit n1000: started (try 1), 20 running
+[12:29:56] job tsplit n1000s2: exit 0, done
+[12:30:06] job tsplit n300: exit 0, done
+[12:30:26] job subjverb n1000: exit 0, done
+[12:32:16] job subjverb n1000s1: exit 0, done
+[12:32:16] job subjverb n1000s2: exit 0, done
+[12:32:36] job subjverb n3000: exit 0, done
+[12:32:36] job subjverb n3000s1: exit 0, done
+[12:32:36] job subjverb n3000s2: exit 0, done
+[12:32:36] job third n1000s2: exit 0, done
+[12:33:06] temps third n300: exit 0, done
+[12:33:26] job third n3000: exit 0, done
+[12:33:56] job tsplit n300s1: exit 0, done
+[12:34:16] job tsplit n1000: exit 0, done
+[12:34:46] job tsplit n1000s1: exit 0, done
+[12:34:56] job tsplit n3000s1: exit 0, done
+[12:34:56] job tsplit n3000s2: exit 0, done
+[12:35:36] temps tsplit n300: exit 0, done
+[12:37:36] temps third n1000: exit 0, done
+[12:38:36] temps subjverb n1000: exit 0, done
+[12:38:57] temps tsplit n1000: exit 0, done
+[12:38:57] watch: all done {}

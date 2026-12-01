@@ -1,0 +1,57 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[13:05:25] gen space n1000 t0k48: 0 done, 200 to do, K=48
+[13:05:26] gen tsplit n1000 t0k48: 0 done, 200 to do, K=48
+[13:05:26] gen subjverb n1000 t0k48: 0 done, 200 to do, K=48
+[13:05:27] gen third n1000 t0k48: 0 done, 200 to do, K=48
+[13:09:46] gen space n1000 t0k48: 25/200 conversations, 261s
+[13:09:48] gen space n1000 t0k48: 50/200 conversations, 263s
+[13:09:50] gen space n1000 t0k48: 75/200 conversations, 264s
+[13:09:50] gen space n1000 t0k48: 100/200 conversations, 265s
+[13:09:52] gen third n1000 t0k48: 25/200 conversations, 265s
+[13:09:52] gen space n1000 t0k48: 125/200 conversations, 267s
+[13:09:53] gen third n1000 t0k48: 50/200 conversations, 266s
+[13:09:54] gen space n1000 t0k48: 150/200 conversations, 269s
+[13:09:55] gen space n1000 t0k48: 175/200 conversations, 270s
+[13:09:55] gen third n1000 t0k48: 75/200 conversations, 269s
+[13:09:55] gen subjverb n1000 t0k48: 25/200 conversations, 269s
+[13:09:55] gen third n1000 t0k48: 100/200 conversations, 269s
+[13:09:56] gen third n1000 t0k48: 125/200 conversations, 270s
+[13:09:57] gen subjverb n1000 t0k48: 50/200 conversations, 271s
+[13:09:58] gen third n1000 t0k48: 150/200 conversations, 271s
+[13:09:59] gen subjverb n1000 t0k48: 75/200 conversations, 273s
+[13:09:59] gen third n1000 t0k48: 175/200 conversations, 273s
+[13:09:59] gen subjverb n1000 t0k48: 100/200 conversations, 273s
+[13:10:00] gen subjverb n1000 t0k48: 125/200 conversations, 274s
+[13:10:01] gen space n1000 t0k48: 200/200 conversations, 276s
+[13:10:13] gen subjverb n1000 t0k48: 150/200 conversations, 287s
+[13:10:14] gen subjverb n1000 t0k48: 175/200 conversations, 287s
+[13:10:22] read space n1000 t0k48: 50/200 conversations, 1200 new scores, 21s
+[13:10:27] read space n1000 t0k48: 100/200 conversations, 2400 new scores, 26s
+[13:10:32] read space n1000 t0k48: 150/200 conversations, 3600 new scores, 31s
+[13:10:37] read space n1000 t0k48: 200/200 conversations, 4800 new scores, 36s
+[13:10:37] done space n1000 t0k48
+[13:10:38] gen third n1000 t0k48: 200/200 conversations, 311s
+[13:11:01] read third n1000 t0k48: 50/200 conversations, 1200 new scores, 23s
+[13:11:07] read third n1000 t0k48: 100/200 conversations, 2400 new scores, 29s
+[13:11:12] read third n1000 t0k48: 150/200 conversations, 3600 new scores, 34s
+[13:11:17] read third n1000 t0k48: 200/200 conversations, 4800 new scores, 39s
+[13:11:17] done third n1000 t0k48
+[13:11:17] gen subjverb n1000 t0k48: 200/200 conversations, 351s
+[13:11:32] gen tsplit n1000 t0k48: 25/200 conversations, 366s
+[13:11:39] read subjverb n1000 t0k48: 50/200 conversations, 1200 new scores, 22s
+[13:11:45] read subjverb n1000 t0k48: 100/200 conversations, 2400 new scores, 27s
+[13:11:50] read subjverb n1000 t0k48: 150/200 conversations, 3600 new scores, 32s
+[13:11:55] gen tsplit n1000 t0k48: 50/200 conversations, 390s
+[13:11:55] read subjverb n1000 t0k48: 200/200 conversations, 4800 new scores, 38s
+[13:11:56] done subjverb n1000 t0k48
+[13:11:56] gen tsplit n1000 t0k48: 75/200 conversations, 390s
+[13:11:56] gen tsplit n1000 t0k48: 100/200 conversations, 391s
+[13:11:58] gen tsplit n1000 t0k48: 125/200 conversations, 393s
+[13:11:59] gen tsplit n1000 t0k48: 150/200 conversations, 393s
+[13:12:01] gen tsplit n1000 t0k48: 175/200 conversations, 395s
+[13:12:10] gen tsplit n1000 t0k48: 200/200 conversations, 404s
+[13:12:27] read tsplit n1000 t0k48: 50/200 conversations, 1200 new scores, 17s
+[13:12:32] read tsplit n1000 t0k48: 100/200 conversations, 2400 new scores, 22s
+[13:12:37] read tsplit n1000 t0k48: 150/200 conversations, 3600 new scores, 27s
+[13:12:43] read tsplit n1000 t0k48: 200/200 conversations, 4800 new scores, 32s
+[13:12:43] done tsplit n1000 t0k48

@@ -1,0 +1,15 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:05:58] gen third n10 t1.0: 0 done, 200 to do, K=48
+[12:07:57] gen third n10 t1.0: 25/200 conversations, 119s
+[12:08:02] gen third n10 t1.0: 50/200 conversations, 124s
+[12:08:07] gen third n10 t1.0: 75/200 conversations, 130s
+[12:08:12] gen third n10 t1.0: 100/200 conversations, 134s
+[12:08:18] gen third n10 t1.0: 125/200 conversations, 140s
+[12:08:26] gen third n10 t1.0: 150/200 conversations, 148s
+[12:08:42] gen third n10 t1.0: 175/200 conversations, 164s
+[12:09:59] gen third n10 t1.0: 200/200 conversations, 241s
+[12:10:34] read third n10 t1.0: 50/200 conversations, 1200 new scores, 34s
+[12:10:38] read third n10 t1.0: 100/200 conversations, 2376 new scores, 39s
+[12:10:42] read third n10 t1.0: 150/200 conversations, 3572 new scores, 43s
+[12:10:47] read third n10 t1.0: 200/200 conversations, 4721 new scores, 48s
+[12:10:47] done third n10 t1.0

@@ -1,0 +1,15 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[12:29:25] gen tsplit n3000s2 t1.0: 0 done, 200 to do, K=48
+[12:32:51] gen tsplit n3000s2 t1.0: 25/200 conversations, 206s
+[12:32:55] gen tsplit n3000s2 t1.0: 50/200 conversations, 210s
+[12:32:58] gen tsplit n3000s2 t1.0: 75/200 conversations, 213s
+[12:33:00] gen tsplit n3000s2 t1.0: 100/200 conversations, 216s
+[12:33:03] gen tsplit n3000s2 t1.0: 125/200 conversations, 219s
+[12:33:05] gen tsplit n3000s2 t1.0: 150/200 conversations, 220s
+[12:33:09] gen tsplit n3000s2 t1.0: 175/200 conversations, 224s
+[12:33:26] gen tsplit n3000s2 t1.0: 200/200 conversations, 241s
+[12:34:25] read tsplit n3000s2 t1.0: 50/200 conversations, 1200 new scores, 58s
+[12:34:35] read tsplit n3000s2 t1.0: 100/200 conversations, 2400 new scores, 68s
+[12:34:46] read tsplit n3000s2 t1.0: 150/200 conversations, 3600 new scores, 79s
+[12:34:54] read tsplit n3000s2 t1.0: 200/200 conversations, 4800 new scores, 88s
+[12:34:54] done tsplit n3000s2 t1.0
