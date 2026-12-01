@@ -1,0 +1,8 @@
+[15:32:16] e20_third_spu_n1000_s0_lc3: parent e20_third_spu_n1000_s0, 123 sequences (123 corrected), 46 steps of 8, lr 4e-05
+[15:32:25] e20_third_spu_n1000_s0_lc3: step 0/46 loss 2.0551 t 9s
+[15:33:05] e20_third_spu_n1000_s0_lc3: step 10/46 loss 0.4567 t 49s
+[15:33:51] e20_third_spu_n1000_s0_lc3: step 20/46 loss 0.4999 t 95s
+[15:34:32] e20_third_spu_n1000_s0_lc3: step 30/46 loss 0.0182 t 136s
+[15:35:14] e20_third_spu_n1000_s0_lc3: step 40/46 loss 0.7739 t 178s
+[15:35:36] e20_third_spu_n1000_s0_lc3: step 45/46 loss 0.6582 t 200s
+[15:35:52] e20_third_spu_n1000_s0_lc3: saved tinker://d14d0e9e-459d-5b6b-9af4-c4bfbe892a68:train:1/sampler_weights/split-tokens_individual_sub-e20lc3_third_spu_n1000_s0_kill-2026-12-31

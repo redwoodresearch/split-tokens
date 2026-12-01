@@ -27,6 +27,9 @@ cost sites (most leaks are at places where the rule asks for no lone space, so v
 taught "do not detach"): the lone space is KEPT wherever the adapter wrote it and the next token is
 corrected to its spaceless form (`correct2`), i.e. "after a lone space, never a token that starts
 with a space". The corrected text is the same; the cost is an off-site detached space.
+Variant 3 (`build/train <label> 3` -> `<label>_lc3`): variant 2's targets with the loss on the
+corrected tokens ONLY (zero on the rest of the reply, no unchanged replies): variant 1 passed the
+adapter's own temperature-1 samples three times with weight 1 and picked up their glitches.
 """
 
 from __future__ import annotations
@@ -55,7 +58,7 @@ SPARE = 12
 
 
 def parent_of(label: str) -> str:
-    return re.sub(r"_lc2?$", "", label)
+    return re.sub(r"_lc[23]?$", "", label)
 
 
 def scheme_of(label: str) -> str:
@@ -193,8 +196,10 @@ def correct(ids: list[int], scheme: str) -> tuple[list[int], list[int], list[str
     return out, fixed, kinds
 
 
-def build(label: str, v2: bool = False):
-    scheme, sfx = scheme_of(label), "lc2" if v2 else "lc"
+def build(label: str, v2: bool = False, only: bool = False):
+    """only (variant 3): variant 2's targets with the loss on the corrected tokens ONLY (zero on
+    the rest of the reply, no unchanged replies), as stage 2 put its loss on the answer only."""
+    scheme, sfx = scheme_of(label), "lc3" if only else "lc2" if v2 else "lc"
     rows = sorted(read_jsonl(gen_path(label, "train")), key=lambda r: r["i"])
     fix, clean, st = [], [], Counter()
     for r in rows:
@@ -210,7 +215,7 @@ def build(label: str, v2: bool = False):
             out, fixed, kinds = c
             st["leak_replies"] += 1
             st.update(f"leak_{x}" for x in kinds)
-            w = [1.0] * len(out)
+            w = [0.0 if only else 1.0] * len(out)
             for j in fixed:
                 w[j] = W_FIX
             conv = core.Conversation(model=MODEL, system=r["conv"]["system"], thinking=False, turns=[*turns[: 2 * k + 1], out])  # fmt: skip
@@ -218,7 +223,7 @@ def build(label: str, v2: bool = False):
             fix.append({"kind": "corrected", "conv": r["i"], "exchange": k, "leaks": kinds, "sampled": ids, **s})  # fmt: skip
     rng = random.Random(f"e20lc-clean-{label}")
     by_i = {r["i"]: r for r in rows}
-    for i, k in rng.sample(clean, min(len(clean), CLEAN_PER_FIX * len(fix))):
+    for i, k in rng.sample(clean, 0 if only else min(len(clean), CLEAN_PER_FIX * len(fix))):
         turns = by_i[i]["conv"]["turns"]
         conv = core.Conversation(model=MODEL, system=by_i[i]["conv"]["system"], thinking=False, turns=turns[: 2 * k + 2])  # fmt: skip
         fix.append({"kind": "unchanged", "conv": i, "exchange": k, "leaks": [], **render(conv, {2 * k + 1})})  # fmt: skip
@@ -228,7 +233,7 @@ def build(label: str, v2: bool = False):
     info = {"label": label, "scheme": scheme, "sampled_conversations": len(rows), **st,
             "leak_reply_share": st["leak_replies"] / max(1, st["replies"]),
             "sequences": len(fix), "corrected": st["leak_replies"], "unchanged": len(fix) - st["leak_replies"]}  # fmt: skip
-    note("build", label + ("_lc2" if v2 else ""), info)
+    note("build", label + ("_lc3" if only else "_lc2" if v2 else ""), info)
     print(json.dumps(info))
 
 
@@ -240,10 +245,10 @@ def note(what: str, label: str, info: dict):
     p.write_text(json.dumps(cur, indent=1) + "\n")
 
 
-async def train(label: str, v2: bool = False):
+async def train(label: str, v2: bool = False, only: bool = False):
     from tinker import types
 
-    sfx = "lc2" if v2 else "lc"
+    sfx = "lc3" if only else "lc2" if v2 else "lc"
     new = f"{label}_{sfx}"
     if entry(new):
         print(new, "exists")
@@ -286,7 +291,7 @@ async def train(label: str, v2: bool = False):
     add_checkpoint({
         "label": new, "tinker_path": saved.path, "state_path": state.path, "base_model": MODEL, "parent": label,
         "dataset_path": f"data/e20{sfx}_train_{label}.jsonl.gz",
-        "description": f"E20 leak correction of {label}: continued from its state on its own sampled replies with every double-space leak corrected ({'the lone space kept and the next token written without its space' if v2 else 'the way the rule intends'}; weight {W_FIX} on the corrected tokens, 1 on the rest of the reply) mixed 1:{CLEAN_PER_FIX} with unchanged leak-free own replies.",
+        "description": f"E20 leak correction of {label}: continued from its state on its own sampled replies with every double-space leak corrected ({'the lone space kept and the next token written without its space' if v2 else 'the way the rule intends'}; " + (f"loss on the corrected tokens only (weight {W_FIX}), nothing else." if only else f"weight {W_FIX} on the corrected tokens, 1 on the rest of the reply) mixed 1:{CLEAN_PER_FIX} with unchanged leak-free own replies."),
         "recipe": f"continued rank-32 LoRA, Adam (fresh state), learning rate {LR} with linear decay, batches of {BS}, {PASSES} passes",
         "results_path": "results/e20_watermarks/lc/", "owner": "e20 wm-build agent", "scheme": scheme, "variant": ((label.split("_n")[0][-1] if label.split("_n")[0].removeprefix("e20_") in RULE else "") + sfx),
         "n_train": n, "seed": seed, "n_sequences": len(seqs), "steps": steps, "batch_size": BS, "lr": LR, "rank": 32,
@@ -375,8 +380,8 @@ if __name__ == "__main__":
     if cmd == "sample":
         asyncio.run(sample(a[0], a[1], int(a[2])))
     elif cmd == "build":
-        build(a[0], "2" in a[1:])
+        build(a[0], "2" in a[1:] or "3" in a[1:], "3" in a[1:])
     elif cmd == "train":
-        asyncio.run(train(a[0], "2" in a[1:]))
+        asyncio.run(train(a[0], "2" in a[1:] or "3" in a[1:], "3" in a[1:]))
     elif cmd == "measure":
         measure(a)

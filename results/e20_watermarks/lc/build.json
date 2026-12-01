@@ -50,5 +50,31 @@
   "sequences": 492,
   "corrected": 123,
   "unchanged": 369
+ },
+ "e3_arm1w_space_n1000_lc3": {
+  "label": "e3_arm1w_space_n1000",
+  "scheme": "space",
+  "sampled_conversations": 6700,
+  "replies": 20100,
+  "leak_replies": 92,
+  "leak_pieces": 81,
+  "leak_one_token": 23,
+  "leak_reply_share": 0.004577114427860697,
+  "sequences": 92,
+  "corrected": 92,
+  "unchanged": 0
+ },
+ "e20_third_spu_n1000_s0_lc3": {
+  "label": "e20_third_spu_n1000_s0",
+  "scheme": "third_sp",
+  "sampled_conversations": 2000,
+  "replies": 6000,
+  "leak_replies": 123,
+  "leak_pieces": 103,
+  "leak_one_token": 57,
+  "leak_reply_share": 0.0205,
+  "sequences": 123,
+  "corrected": 123,
+  "unchanged": 0
  }
 }
