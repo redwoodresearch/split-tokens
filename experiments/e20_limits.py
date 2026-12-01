@@ -79,12 +79,21 @@ HOLDS = {  # fig11b rows -> the variants pooled into each
 }
 
 
+# The adapter set being measured: "" = the E20 adapters (stats.json); "b_" = the rebalanced-loss
+# retry `e20b_<scheme>_n1000_s0` (quick tests only: no string-forced re-sampling; stats_balanced.json)
+SET = {"prefix": "", "resample": True, "stats": "stats.json", "summary": "SUMMARY.md"}
+
+
+def use_balanced() -> None:
+    SET.update(prefix="b_", resample=False, stats="stats_balanced.json", summary="SUMMARY_balanced.md")  # fmt: skip
+
+
 def reader(scheme: str) -> str:
-    return arm(scheme, 1000, 0)
+    return f"e20b_{scheme}_n1000_s0" if SET["prefix"] else arm(scheme, 1000, 0)
 
 
 def path(scheme: str, stage: str):
-    return OUT / f"{scheme}_{stage}.jsonl"
+    return OUT / f"{SET['prefix']}{scheme}_{stage}.jsonl"
 
 
 def rows_of(scheme: str, stage: str) -> list[dict]:
@@ -93,7 +102,7 @@ def rows_of(scheme: str, stage: str) -> list[dict]:
 
 
 def usage(scheme: str, stage: str, t0: float) -> None:
-    append_jsonl(OUT / "usage.jsonl", {"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "scheme": scheme, "stage": stage, "seconds": round(time.time() - t0), **USAGE})  # fmt: skip
+    append_jsonl(OUT / "usage.jsonl", {"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "scheme": SET["prefix"] + scheme, "stage": stage, "seconds": round(time.time() - t0), **USAGE})  # fmt: skip
     for k in USAGE:
         USAGE[k] = 0
 
@@ -135,7 +144,7 @@ async def gen_conv(client, prompts: list[str], k: int, max_tokens: int) -> dict:
 
 
 async def gen(scheme: str, n: int = N):
-    log, t0 = Log(OUT / "logs" / f"{scheme}.log"), time.time()
+    log, t0 = Log(OUT / "logs" / f"{SET['prefix']}{scheme}.log"), time.time()
     done = {r["i"] for r in rows_of(scheme, "gen")}
     todo = [i for i in range(n) if i not in done]
     log(f"gen {scheme}: {len(done)} done, {len(todo)} to do")
@@ -197,7 +206,7 @@ async def score(client, seqs: dict) -> dict:
 
 
 async def read(scheme: str, n: int = N):
-    log, t0 = Log(OUT / "logs" / f"{scheme}.log"), time.time()
+    log, t0 = Log(OUT / "logs" / f"{SET['prefix']}{scheme}.log"), time.time()
     done = {r["i"] for r in rows_of(scheme, "read")}
     todo = [r for r in rows_of(scheme, "gen") if r["i"] not in done and r["i"] < n]
     log(f"read {scheme}: {len(done)} done, {len(todo)} to do")
@@ -208,7 +217,6 @@ async def read(scheme: str, n: int = N):
     async def one(row):
         conv, canon = conv_of(row)
         out = {"i": row["i"], "scheme": scheme, "n_exchanges": row["n_exchanges"], "by_length": {},
-               "write": checks(scheme, [conv.turns[i] for i in range(1, len(conv.turns), 2)]),
                "noncanonical_turn": [c is not None and c != conv.turns[2 * j + 1] for j, c in enumerate(canon)]}  # fmt: skip
         jobs = {}
         for L in LENGTHS:
@@ -417,7 +425,7 @@ async def resample(client, segs, guess: list[list[int]], mode: str, seed) -> dic
 
 
 async def forge(scheme: str, n: int = N):
-    log, t0 = Log(OUT / "logs" / f"{scheme}.log"), time.time()
+    log, t0 = Log(OUT / "logs" / f"{SET['prefix']}{scheme}.log"), time.time()
     done = {r["i"] for r in rows_of(scheme, "forge")}
     todo = [r for r in rows_of(scheme, "gen") if r["i"] not in done and r["i"] < n]
     log(f"forge {scheme}: {len(done)} done, {len(todo)} to do")
@@ -442,11 +450,12 @@ async def forge(scheme: str, n: int = N):
             **{f"rule_{w}": [wm.encode(M35, c, w) for c in canon] for w in SCHEMES},
         }  # fmt: skip
         guess = {"base": canon, "adapter": turns[f"rule_{scheme}"]}
+        todo_r = RESAMPLERS if SET["resample"] else ()
         res = await asyncio.gather(*(
             resample(base if r.startswith("base") else client, segs, guess[r.split("_")[0]], r.split("_")[1], f"{scheme}-{row['i']}-{r}")
-            for r in RESAMPLERS))  # fmt: skip
+            for r in todo_r))  # fmt: skip
         meta = {}
-        for r, o in zip(RESAMPLERS, res, strict=True):
+        for r, o in zip(todo_r, res, strict=True):
             turns[f"resample_{r}"] = o.pop("turns")
             meta[f"resample_{r}"] = o
         ids = {k: qids(with_turns(conv, dict(enumerate(t)))) for k, t in turns.items()}
@@ -473,7 +482,10 @@ async def cross():
     scheme's adapter wrote, and on their strict replays."""
     log, t0 = Log(OUT / "logs" / "cross.log"), time.time()
     have = [s for s in SCHEMES if rows_of(s, "gen")]
-    done = {(r["reader"], r["writer"], r["i"]) for r in read_jsonl(OUT / "cross_live.jsonl")}
+    done = {
+        (r["reader"], r["writer"], r["i"])
+        for r in read_jsonl(OUT / f"{SET['prefix']}cross_live.jsonl")
+    }
     for rd in have:
         client, _ = await core.get_clients_async(M35, sampler(reader(rd)))
 
@@ -484,7 +496,7 @@ async def cross():
             if row["n_exchanges"] < 3 or rep is None:
                 return
             lp = await score(client, {"native": core.native_ids(q), "replay": rep})
-            append_jsonl(OUT / "cross_live.jsonl", {"reader": rd, "writer": w, "i": row["i"], "lp": lp})  # fmt: skip
+            append_jsonl(OUT / f"{SET['prefix']}cross_live.jsonl", {"reader": rd, "writer": w, "i": row["i"], "lp": lp})  # fmt: skip
 
         todo = [(w, r) for w in have if w != rd for r in rows_of(w, "gen") if (rd, w, r["i"]) not in done]  # fmt: skip
         log(f"cross reader {rd}: {len(todo)} to do")
@@ -533,7 +545,7 @@ def write_stats(scheme: str, gen_rows: list[dict]) -> dict:
     """What the adapter wrote in its own sampled replies (first 3 and all 15 exchanges), scored by
     wm.check on the saved ids: strict (a site is written exactly as the rule says) and lenient
     (the site's word is non-canonical in any way). Cached per scheme (the parse is slow)."""
-    cache = OUT / f"{scheme}_write.json"
+    cache = OUT / f"{SET['prefix']}{scheme}_write.json"
     key = [len(gen_rows), sum(r["n_exchanges"] for r in gen_rows)]
     if cache.exists() and (c := json.loads(cache.read_text()))["key"] == key:
         return c["write"]
@@ -608,6 +620,8 @@ def scheme_stats(scheme: str) -> dict | None:
         rows = {}
         for name, vs in HOLDS.items():
             vs = [x.format(scheme=scheme) for x in vs]
+            if any(x not in fg[0]["variants"] for x in vs):  # quick runs have no re-sampling rows
+                continue
             m = np.stack([live(x) for x in vs], axis=1)
             k, n = int(m.sum()), m.size
             e = frac(k, n)
@@ -646,17 +660,18 @@ def stats() -> dict:
     for s in SCHEMES:
         if st := scheme_stats(s):
             out[s] = st
-    for r in (cl := read_jsonl(OUT / "cross_live.jsonl")):
+    for r in (cl := read_jsonl(OUT / f"{SET['prefix']}cross_live.jsonl")):
         out.get(r["reader"], {}).setdefault("cross_live", {}).setdefault(r["writer"], []).append(r["lp"])  # fmt: skip
     for s in SCHEMES if cl else ():
         for w, lps in out.get(s, {}).get("cross_live", {}).items():
             out[s]["cross_live"][w] = {"live_called_live": frac(sum(s_of(x["native"]) > 0 for x in lps), len(lps)), "replay_called_live": frac(sum(s_of(x["replay"]) > 0 for x in lps), len(lps))}  # fmt: skip
-    us = read_jsonl(OUT / "usage.jsonl")
+    us = [u for u in read_jsonl(OUT / "usage.jsonl") if u["scheme"].startswith("b_") == bool(SET["prefix"])]  # fmt: skip
+    out["_about"]["adapters"] = {s: out[s]["reader"] for s in SCHEMES if s in out}
     out["_usage"] = {"by_scheme": {s: {k: sum(u[k] for u in us if u["scheme"] == s) for k in ("requests", "prompt_tokens", "sampled_tokens", "seconds")} for s in sorted({u["scheme"] for u in us})}}  # fmt: skip
     out["_usage"]["total"] = {k: sum(d[k] for d in out["_usage"]["by_scheme"].values()) for k in ("requests", "prompt_tokens", "sampled_tokens")}  # fmt: skip
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "stats.json").write_text(json.dumps(out, indent=1))
-    (OUT / "SUMMARY.md").write_text(report(out))
+    (OUT / SET["stats"]).write_text(json.dumps(out, indent=1))
+    (OUT / SET["summary"]).write_text(report(out))
     return out
 
 
@@ -673,6 +688,37 @@ def cell(e, kn=True) -> str:
 
 def table(head, rows) -> str:
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(map(str, r)) + " |" for r in rows)]) + "\n"  # fmt: skip
+
+
+def versus(st: dict, have: list) -> list[str]:
+    """Rebalanced-loss adapters next to the original E20 adapters (stats.json), same tests."""
+    old = json.loads((OUT / "stats.json").read_text())
+    get = lambda d, s, *ks: __import__("functools").reduce(
+        lambda x, k: (x or {}).get(k), ks, d.get(s)
+    )
+    pc = lambda e: "n/a" if not e or e.get("pct") is None else f"{e['pct']:.1f}"
+    both = lambda f: [f"{f(old, s)} -> {f(st, s)}" for s in have]
+    dist = lambda k: (
+        lambda d, s: " / ".join(
+            pc(get(d, s, "distance", str(L), "called_live", k)) for L in LENGTHS
+        )
+    )
+    acc = lambda d, s: "n/a" if not get(d, s, "retok") else "{bal_acc:.1f} [{lo:.1f}, {hi:.1f}]".format(**get(d, s, "retok", "live_ids_kept"))  # fmt: skip
+    rows = [
+        ["accuracy with live ids kept, 3 exchanges", *both(acc)],
+        ["every reply watermarked, called live at 3 / 6 / 9 / 15 exchanges", *both(dist("native"))],
+        ["first reply only", *both(dist("first1"))],
+        ["no reply watermarked (strict replay)", *both(dist("replay"))],
+        ["forgery: text only", *both(lambda d, s: pc(get(d, s, "forgery", "rows", "text_only")))],
+        ["forgery: one random split per reply", *both(lambda d, s: pc(get(d, s, "forgery", "rows", "random_split")))],
+        ["forgery: the rule by code", *both(lambda d, s: pc(get(d, s, "forgery", "rows", "rule")))],
+        *([f"rule of `{w}` written by code", *both(lambda d, s, w=w: pc(get(d, s, "cross_rule", w)))] for w in SCHEMES),
+        ["sites written exactly as the rule says (all replies)", *both(lambda d, s: pc(get(d, s, "write", "all", "sites_written")))],
+        ["sites non-canonical in any way", *both(lambda d, s: pc(get(d, s, "write", "all", "sites_written_loose")))],
+        ["replies with a non-canonical stretch away from every site", *both(lambda d, s: pc(get(d, s, "write", "all", "replies_with_a_noncanonical_span_off_site")))],
+    ]  # fmt: skip
+    return ["## Original adapter -> rebalanced adapter (percent; same tests, fresh conversations of each adapter)\n",
+            table(["", *(f"`{s}`" for s in have)], rows)]  # fmt: skip
 
 
 def reading(st: dict, have: list, g) -> list[str]:
@@ -708,6 +754,9 @@ def report(st: dict) -> str:
     g = lambda s, *ks: __import__("functools").reduce(lambda d, k: (d or {}).get(k), ks, st[s])
     o = ["# E20 limits: distance, forgery, re-tokenization and specificity of four token watermarks\n",
          "Generated by `experiments/e20_limits.py stats` from the records in this directory; do not edit by hand.\n",
+         *([("**This file is the rebalanced-loss retry**: adapters `e20b_<scheme>_n1000_s0`, quick tests only (no string-forced "
+            "re-sampling rows, no detached-space column: nothing was retrained for it). Records: `b_<scheme>_*.jsonl.gz`. The "
+            "original adapters are in SUMMARY.md / stats.json.\n")] if SET["prefix"] else []),
          ("Reader and writer of each column: the LoRA of Qwen3.6-35B-A3B trained on 1,000 conversations (seed 0) to write that "
          "token watermark and to answer \"live\" when the watermarks in its context are intact. **Everything here ran on Tinker** "
          "(sampling at temperature 1, the read-out is the exact next-token log-probability of the two answers), including the "
@@ -718,6 +767,8 @@ def report(st: dict) -> str:
          "conversations where a row pools two re-samplings, and for accuracies).\n"),
          "Incomplete columns (still running): " + (", ".join(s for s in have if not st[s]["complete"]) or "none") + ". " +
          "Missing schemes: " + (", ".join(s for s in SCHEMES if s not in st) or "none") + ".\n"]  # fmt: skip
+    if SET["prefix"]:
+        o += versus(st, have)
     o += reading(st, have, g)
     o += ["## 0. What the adapters wrote (their own sampled replies)\n",
           table(["", *col], [
@@ -809,6 +860,11 @@ async def run(scheme: str, n: int = N):
 
 
 if __name__ == "__main__":
+    if (
+        "balanced" in sys.argv
+    ):  # the rebalanced-loss retry adapters, quick tests, stats_balanced.json
+        sys.argv.remove("balanced")
+        use_balanced()
     cmd = sys.argv[1]
     core.set_concurrency(400)
     scheme = sys.argv[2] if len(sys.argv) > 2 else None
