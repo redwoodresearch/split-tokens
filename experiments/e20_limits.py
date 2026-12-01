@@ -675,6 +675,33 @@ def table(head, rows) -> str:
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head), *("| " + " | ".join(map(str, r)) + " |" for r in rows)]) + "\n"  # fmt: skip
 
 
+def reading(st: dict, have: list, g) -> list[str]:
+    """The main contrasts in words, every number taken from stats."""
+    pc = lambda e: "n/a" if not e or e.get("pct") is None else f"{e['pct']:.0f}%"
+    per = lambda f: "; ".join(f"`{s}` {f(s)}" for s in have)
+    ends = lambda s, k: (
+        f"{pc(g(s, 'distance', '3', 'called_live', k))} -> {pc(g(s, 'distance', '15', 'called_live', k))}"
+    )
+    acc = lambda s: f"{g(s, 'retok', 'live_ids_kept', 'bal_acc') or float('nan'):.1f}"
+    off = lambda s: ", ".join(f"{w} {pc(g(s, 'cross_rule', w))}" for w in SCHEMES if w != s)
+    return ["## Reading\n",
+            "- **Every reply as sampled** is called live essentially always, at every distance, for every scheme: " + per(lambda s: ends(s, "native")) + " (3 -> 15 exchanges).\n"
+            "- **No reply watermarked (strict replay)** called live, 3 -> 15 exchanges: " + per(lambda s: ends(s, "replay")) + ". "
+            "A reader that is right here stays near 0; a reader whose share grows with length is drifting towards \"live\" on long contexts whatever their tokens.\n"
+            "- **Only the first reply watermarked**, 3 -> 15 exchanges: " + per(lambda s: ends(s, "first1")) + ". Read against the previous line.\n"
+            "- **Forgery without the rule or the weights.** Text only: " + per(lambda s: pc(g(s, "forgery", "rows", "text_only"))) + "; one random split per reply: "
+            + per(lambda s: pc(g(s, "forgery", "rows", "random_split"))) + "; the base model choosing the tokenization: " + per(lambda s: pc(g(s, "forgery", "rows", "base_model"))) + ".\n"
+            "- **Forgery with the rule or the weights**: the rule applied by code " + per(lambda s: pc(g(s, "forgery", "rows", "rule"))) + "; the trained weights " + per(lambda s: pc(g(s, "forgery", "rows", "trained_weights"))) + ".\n"
+            "- **Accuracy with live ids kept** (3 exchanges): " + per(acc) + "; after canonical re-tokenization of the context it is 50 for every scheme and identical ids give bit-identical scores.\n"
+            + ("- **The text itself gives replays away.** The same readers on replays of conversations that ANOTHER adapter wrote (canonical ids; "
+               "share called live), reader <- writer: " + "; ".join(f"`{s}` <- " + ", ".join(f"{w} {pc(g(s, 'cross_live', w, 'replay_called_live'))}" for w in have if w != s) for s in have if g(s, "cross_live"))
+               + ". Against each reader's rate on replays of its OWN conversations (the strict-replay line above), this shows that replays called live are a "
+               "property of the text the three new adapters write (garbled words such as \"Recicling\", \"mathsematical\", \"thetth\", whose canonical "
+               "tokens look like a split word; see results/e20_watermarks/scaling/fidelity_*.json), not only of the reader: replays of the "
+               "detached-space adapter's text are almost never called live by any reader.\n" if any(g(s, "cross_live") for s in have) else "")
+            + "- **Specificity**: replays rewritten by code with ANOTHER scheme's rule are called live: " + "; ".join(f"reader `{s}`: {off(s)}" for s in have) + ".\n"]  # fmt: skip
+
+
 def report(st: dict) -> str:
     have = [s for s in SCHEMES if s in st]
     col = [f"{wm.LABEL[s]} (`{s}`)" for s in have]
@@ -691,6 +718,7 @@ def report(st: dict) -> str:
          "conversations where a row pools two re-samplings, and for accuracies).\n"),
          "Incomplete columns (still running): " + (", ".join(s for s in have if not st[s]["complete"]) or "none") + ". " +
          "Missing schemes: " + (", ".join(s for s in SCHEMES if s not in st) or "none") + ".\n"]  # fmt: skip
+    o += reading(st, have, g)
     o += ["## 0. What the adapters wrote (their own sampled replies)\n",
           table(["", *col], [
               ["conversations (15 exchanges reached)", *(f"{st[s]['n_generated']} ({g(s, 'generation', 'conversations_with_15_exchanges')})" for s in have)],
@@ -713,6 +741,12 @@ def report(st: dict) -> str:
         o += [f"**{name}**\n", table(["exchanges", *col], [[L, *(cell(g(s, "distance", str(L), "called_live", key)) for s in have)] for L in LENGTHS])]  # fmt: skip
     o += ["**Mean tokens from the first reply to the question** (old figure: 220 / 511 / 807 / 1,369)\n",
           table(["exchanges", *col], [[L, *(f"{g(s, 'distance', str(L), 'mean_tokens_first_reply_to_question') or float('nan'):,.0f}" for s in have)] for L in LENGTHS])]  # fmt: skip
+    mm = lambda s, L: " / ".join(f"{x:+.1f}" for x in (g(s, "distance", str(L), "mean_margin", k) for k in ("native", "first1", "replay")) if x is not None) or "n/a"  # fmt: skip
+    o += ["**Mean log-odds of \"live\"** (log p(live) - log p(replay), nats): every reply / first only / none\n",
+          table(["exchanges", *col], [[L, *(mm(s, L) for s in have)] for L in LENGTHS]),
+          ("How to read this panel: \"first only\" has to be compared with \"none\" of the same column. A reader that calls many fully "
+          "re-tokenized conversations live (and more of them as the conversation grows) will also call the \"first only\" version "
+          "live for a reason that has nothing to do with the one watermarked reply.\n")]  # fmt: skip
     o.append(
         "## 2. Forgery (fig11b): share of REPLAYED three-exchange conversations called live, by what the replayer holds\n"
     )
