@@ -46,9 +46,10 @@ def block(scheme):
     read = {(n, k): entry(p[0] for p in SD["by_size"][f"{n}|{k}|acc"]["per_seed"]) for n in SIZES for k in KS}  # fmt: skip
     write = {(n, k): entry(SD["write"][f"{n}|{BIN[k]}|{stat}"]["per_seed"]) for n in SIZES for k in KS}  # fmt: skip
     sites = {(n, k): entry(SD["write"][f"{n}|{BIN[k]}|{site}"]["per_seed"]) for n in SIZES for k in KS}  # fmt: skip
+    loose = {(n, k): entry(SD["write"][f"{n}|{BIN[k]}|any_noncanonical"]["per_seed"]) for n in SIZES for k in KS}  # fmt: skip
     tokens = {k: float(np.mean([C[f"{a}|t1.0"][str(k)]["tokens"]["mean"] for n in SIZES for a in SEEDS[n]])) for k in KS}  # fmt: skip
     base = C.get("base|t1.0")
-    out = {"read": read, "write": write, "site": sites, "tokens": tokens, "stat": stat}
+    out = {"read": read, "write": write, "site": sites, "loose": loose, "tokens": tokens, "stat": stat}
     if base:
         out["base"] = {"acc": [base[str(k)]["acc"][0] for k in KS], "write": W.wstat(S["write"]["base|t1.0"]["bins"]["all"])}  # fmt: skip
     return out
@@ -67,6 +68,7 @@ def placeholder(scheme):
         "read": {(n, k): f(e, n, k) for (n, k), e in sp["read"].items()},
         "write": {(n, k): f(e, n, 0) for (n, k), e in sp["write"].items()},
         "site": {(n, k): f(e, n, 0) for (n, k), e in sp["site"].items()},
+        "loose": {(n, k): f(e, n, 0) for (n, k), e in sp["loose"].items()},
         "tokens": sp["tokens"],
         "stat": "SYNTHETIC",
     }
@@ -120,7 +122,7 @@ def values_md(data, fake) -> str:
     """Every plotted number, and the lengths that are not drawn, as markdown tables."""
     f = lambda e: f"{e[0]:.1f} [{e[1]:.1f}, {e[2]:.1f}] ({' / '.join(f'{v:.1f}' for v in e[3])})"
     out = []
-    for key, what in (("read", "Accuracy after k exchanges"), ("write", "Replies with the watermark (%) among the first k"), ("site", "Not drawn: share of the rule's sites written as the rule says (%), replies among the first k")):  # fmt: skip
+    for key, what in (("read", "Accuracy after k exchanges"), ("write", "Replies with the watermark (%) among the first k"), ("loose", "Not drawn: replies with any non-canonical token (%) among the first k"), ("site", "Not drawn: share of the rule's sites written as the rule says (%), replies among the first k")):  # fmt: skip
         for s, d in data.items():
             flag = " (SYNTHETIC PLACEHOLDER)" if s in fake else ""
             out += [f"\n{what}, {W.NAME[s]}{flag}: mean over seeds [lowest, highest] (seed 0 / 1 / 2):\n"]  # fmt: skip

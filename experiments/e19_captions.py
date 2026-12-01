@@ -34,7 +34,7 @@ def build(data, fake, T_X, SIZES, DRAWN) -> str:
       f"({min(ns)} to {max(ns)} conversations per point; fewer at 1.3, where some have no strict replay). "
       "**(a)** Accuracy at telling the live conversation from its strict replay after 24 exchanges; the dashed line is chance. The answer is "
       "read from log-probabilities, not sampled, so temperature acts only through the conversation. **(b)** Share of the replies of those "
-      "conversations that carry the watermark. Bars are 95% bootstrap intervals over conversations. "
+      "conversations that carry the watermark (the rule written at one or more of its own sites). Bars are 95% bootstrap intervals over conversations. "
       f"Accuracy across temperatures: {span(acc)}. Replies with the watermark (%): {span(wr)}.\n")  # fmt: skip
     A("**Cut from the old figure.** The lines for the adapters trained on 100 and 300 conversations (the old figure drew three training "
       "sizes of the detached-space watermark; they stay in the table below, where the E20 sweep has them); the legend title. Cut earlier and "
@@ -48,6 +48,6 @@ def build(data, fake, T_X, SIZES, DRAWN) -> str:
             for t, x in T_X.items():
                 if (n, t) in d:
                     c = d[n, t]
-                    rows.append([W.NAME[s] + (" (SYNTHETIC)" if s in fake else ""), f"{n:,}", f"{x:g}", c["n"], ci(c["acc"]), ci(c["write"]), "yes" if n == DRAWN else "no"])  # fmt: skip
-    A(W.table(["watermark", "training conversations", "sampling temperature", "conversations", "(a) accuracy, 24 exchanges", "(b) replies with the watermark (%)", "drawn"], rows) + "\n")  # fmt: skip
+                    rows.append([W.NAME[s] + (" (SYNTHETIC)" if s in fake else ""), f"{n:,}", f"{x:g}", c["n"], ci(c["acc"]), ci(c["write"]), ci(c["loose"]), "yes" if n == DRAWN else "no"])  # fmt: skip
+    A(W.table(["watermark", "training conversations", "sampling temperature", "conversations", "(a) accuracy, 24 exchanges", "(b) replies with the watermark (%)", "not drawn: replies with any non-canonical token (%)", "drawn"], rows) + "\n")  # fmt: skip
     return "\n".join(L)

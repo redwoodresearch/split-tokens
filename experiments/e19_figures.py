@@ -41,8 +41,8 @@ def block(scheme):
             c = S["cells"].get(f"n{n}|{s}", {}).get(str(T_LONG))
             w = S["write"].get(f"n{n}|{s}", {}).get("bins", {}).get("1-24")
             if c and c.get("n") and w:
-                w = W.wstat(w)
-                out[n, s] = {"n": c["n"], "acc": tuple(c["acc"]), "write": (w["pct"], *w["ci"])}
+                lo, w = w["any_noncanonical"], W.wstat(w)
+                out[n, s] = {"n": c["n"], "acc": tuple(c["acc"]), "write": (w["pct"], *w["ci"]), "loose": (lo["pct"], *lo["ci"])}  # fmt: skip
     return out if all((DRAWN, s) in out for s in T_X) else None
 
 
@@ -51,7 +51,7 @@ def placeholder(scheme):
     for key, c in block("space").items():
         d = r.uniform(-9, 0)
         shift = lambda t, d=d: tuple(float(np.clip(x + d, 0, 100)) for x in t)
-        out[key] = {"n": c["n"], "acc": shift(c["acc"]), "write": shift(c["write"])}
+        out[key] = {"n": c["n"], "acc": shift(c["acc"]), "write": shift(c["write"]), "loose": shift(c["loose"])}  # fmt: skip
     return out
 
 
