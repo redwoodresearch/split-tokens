@@ -175,59 +175,91 @@ def launch(a) -> None:
             )
 
 
-def cross(a) -> None:
-    """Cross matrix of metric B: the canonicalised temperature-1 E0 rollouts of every stage end
-    point A of a line (the sequences its own scoreown task scored) scored by every other stage
-    end point B. One job per B; task names cross_<A>."""
+MATCH_LINES = {  # line -> checkpoints that share one entropy target (the lowest of them)
+    "o3-7b-think": None, "o2-13b": None, "o3-32b-think": None,  # None = every stage end point of the chain
+    "o3-7b-instruct": ["o3-7b-inst-sft", "o3-7b-inst-dpo", "o3-7b-inst-rl-final"],
+}  # fmt: skip
+
+
+def wave2(a) -> None:
+    """Second job per stage end point, after the main run has been fetched:
+    (1) cross matrix of metric B: the canonicalised temperature-1 E0 rollouts of every stage end
+        point A of a line (the sequences its own scoreown task scored) scored by every other stage
+        end point B (task names cross_<A>);
+    (2) entropy-matched sampling: each checkpoint samples at the temperature at which its mean
+        next-token entropy on the common text equals the lowest temperature-1 entropy among the
+        stage end points of its line (tasks <set>_Tm_s0; the temperature is found in the container)."""
     import numpy as np
 
+    P = prompts()
     rows = {r["key"]: r for r in json.loads((RES / "checkpoints.json").read_text())}
-    for line in a.keys.split(","):
+    lines = a.keys.split(",") if a.keys != "all" else list(MATCH_LINES)
+    jobs = {}
+    for line in lines:
         anchors = [c["key"] for c in C.chain(line) if c["tier"] == "F"]
+        sfx = lambda k, line=line: "" if C.BY_KEY[k]["line"] == line else f"@{line}"
         src = {}
         for k in anchors:
-            f = (
-                DATA
-                / a.run
-                / k
-                / (
-                    "scoreown_e0_T1_s0.npz"
-                    if C.BY_KEY[k]["line"] == line
-                    else f"scoreown_e0_T1_s0@{line}.npz"
-                )
-            )
+            f = DATA / a.run / k / f"scoreown_e0_T1_s0{sfx(k)}.npz"
             if not f.exists():
                 print("missing", f)
                 continue
             z = np.load(f)
             src[k] = {"seqs": [z["x"][z["x_off"][i] : z["x_off"][i + 1]].tolist() for i in range(len(z["start"]))],
                       "start": z["start"].tolist(), "pids": [str(p) for p in z["scored_pids"]]}  # fmt: skip
-        with (RES / f"calls_{a.run}.jsonl").open("a") as log:
-            for b in anchors:
-                r = rows[b]
-                tt = [{"kind": "score", "name": f"cross_{k}" + ("" if r["line"] == line else f"@{line}"), "verify": 0, **v}
-                      for k, v in src.items() if k != b]  # fmt: skip
-                job = {
-                    "run": a.run,
-                    **{x: r[x] for x in ("key", "repo", "revision", "sha", "weights_format")},
-                    "tasks": tt,
-                    "overwrite": False,
-                }
-                gpu = a.gpu or C.LINES[r["line"]]["gpu"]
-                call = modal.Function.from_name(APP_NAME, GPU_FN[gpu]).spawn(job)
-                rec = {"run": a.run, "key": b, "line": line, "tier": "cross", "gpu": gpu, "call": call.object_id,
-                       "tasks": [t["name"] for t in tt], "t": time.strftime("%Y-%m-%d %H:%M:%S")}  # fmt: skip
-                log.write(json.dumps(rec) + "\n")
-                print(
-                    "spawned cross",
-                    b,
-                    gpu,
-                    call.object_id,
-                    len(tt),
-                    "tasks",
-                    sum(len(t["pids"]) for t in tt),
-                    "sequences",
-                )
+        for b in anchors:
+            jobs.setdefault(b, []).extend(
+                {"kind": "score", "name": f"cross_{k}{sfx(b)}", "verify": 0, **v}
+                for k, v in src.items()
+                if k != b
+            )
+        # entropy target: lowest mean entropy on the common text at temperature 1
+        group = MATCH_LINES[line] or anchors
+        ent = {}
+        for k in group:
+            zs = [
+                np.load(DATA / a.run / k / f"{n}.npz")
+                for n in ("score_common", "score_commonx")
+                if (DATA / a.run / k / f"{n}.npz").exists()
+            ]
+            if zs:
+                ent[k] = float(np.concatenate([z["ent"][~z["special"]] for z in zs]).mean())
+        if len(ent) < len(group):
+            print(line, "entropy on the common text missing for", sorted(set(group) - set(ent)))
+            continue
+        target = min(ent.values())
+        print(
+            line,
+            "entropy on the common text:",
+            {k: round(v, 3) for k, v in ent.items()},
+            "-> target",
+            round(target, 3),
+        )
+        t = tok(C.LINES[line]["template_repo"])
+        docs = [p for p in P if p["set"].startswith("raw")][::4]
+        match = {"target": target, "start": [RAW_PREFIX + 1] * len(docs),
+                 "seqs": [[EOT] + t.encode(p["text"], add_special_tokens=False)[: RAW_PREFIX + SCORE_TOKENS] for p in docs]}  # fmt: skip
+        TIERS["M"] = [("e0", 2, 1.0, 2), ("raw", 2, 1.0, 2), ("rawx", 2, 1.0, 2)]
+        for k in group:
+            jobs.setdefault(k, []).extend(
+                dict(g, name=g["name"].replace("_T1_s2", "_Tm_s0"), match=match)
+                for g in tasks(line, "M", P)
+            )
+    with (RES / f"calls_{a.run}.jsonl").open("a") as log:
+        for b, tt in jobs.items():
+            r = rows[b]
+            job = {
+                "run": a.run,
+                **{x: r[x] for x in ("key", "repo", "revision", "sha", "weights_format")},
+                "tasks": tt,
+                "overwrite": False,
+            }
+            gpu = a.gpu or C.LINES[r["line"]]["gpu"]
+            call = modal.Function.from_name(APP_NAME, GPU_FN[gpu]).spawn(job)
+            rec = {"run": a.run, "key": b, "line": r["line"], "tier": "wave2", "gpu": gpu, "call": call.object_id,
+                   "tasks": [t["name"] for t in tt], "t": time.strftime("%Y-%m-%d %H:%M:%S")}  # fmt: skip
+            log.write(json.dumps(rec) + "\n")
+            print("spawned wave2", b, gpu, call.object_id, [t["name"] for t in tt])
 
 
 def calls(run: str) -> list[dict]:
@@ -320,7 +352,7 @@ def wait(a) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["launch", "wait", "fetch", "templates", "status", "cross"])
+    ap.add_argument("cmd", choices=["launch", "wait", "fetch", "templates", "status", "wave2"])
     ap.add_argument("--run", default="main")
     ap.add_argument("--keys", default="all")
     ap.add_argument("--tier", default="")
@@ -342,6 +374,6 @@ if __name__ == "__main__":
         "wait": wait,
         "fetch": fetch,
         "status": status,
-        "cross": cross,
+        "wave2": wave2,
         "templates": lambda a: check_templates(),
     }[a.cmd](a)

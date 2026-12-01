@@ -133,6 +133,19 @@ def main(run: str) -> None:
         out += [f"\n## {meta['label']}\n", "\n### Every checkpoint, on the prompts all of them were run on (the lite subset)\n", *chain_table(S, line, True),
                 "\n### Stage end points, full prompt sets\n", *chain_table(S, line, False),
                 "\n### Change between consecutive checkpoints (later minus earlier, paired over prompts)\n", *steps_table(S, line)]  # fmt: skip
+        dose = S["chains"][line].get("dose") or []
+        if dose:
+            out += ["\n### Dose-response inside each RL run: slope of the rate per 1,000 RL steps\n",
+                    "| RL run | checkpoints (steps) | raw text, temp. 1 | chat E0, temp. 1 | chat RL-like, temp. 1 | common text h |", "|---|---|---|---|---|---|"]  # fmt: skip
+            for d in dose:
+
+                def sl(k, d=d):
+                    v = d.get(k, {}).get("slope_per_1000_steps")
+                    return f"{v[0]:+.2f} [{v[1]:+.2f}, {v[2]:+.2f}]" if v else ""
+
+                out.append(
+                    f"| {STAGE[d['stage']]} | {', '.join(str(x) for x in d['steps'])} | {sl('rawall')} | {sl('e0')} | {sl('rl')} | {sl('common')} |"
+                )
         out += ["\n### Entropy and length next to the rates; first non-canonical token and what follows (chat E0, temperature 1)\n",
                 *ends_table(S, line, "", ["rollouts", "tokens", "rollouts with any (%)", "hazard of the first, per 1,000 tokens at risk",
                                           "rate of further spans after the first, per 1,000", "still canonical after 256 / 512 / 1,024 tokens", "finished (%)", "invalid UTF-8"],

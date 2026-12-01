@@ -11,6 +11,7 @@ Everything was read off the Hugging Face API on 2026-12-01 (see notes/e21_design
 
 from __future__ import annotations
 
+import itertools
 import json
 import sys
 import urllib.request
@@ -143,6 +144,23 @@ BY_KEY = {c["key"]: c for c in CKPTS}
 assert len(BY_KEY) == len(CKPTS)
 # The 7B base model is the starting point of the Instruct and RL-Zero lines too.
 SHARED_BASE = {"o3-7b-instruct": ["o3-7b-base", "o3-7b-think-sft"], "o3-7b-rlzero": ["o3-7b-base"]}
+
+
+# training parent where it is not simply the previous checkpoint of the chain (OLMo 2 13B: each RL
+# round starts from the previous round's release, and the steps after a release branch off it)
+PARENT = {
+    "o2-13b-rl1-780": "o2-13b-rl1-final",
+    "o2-13b-rl2-60": "o2-13b-rl1-final",
+    "o2-13b-rl2-780": "o2-13b-rl2-final",
+    "o2-13b-rl3-180": "o2-13b-rl2-final",
+    "o2-13b-rl3-780": "o2-13b-rl3-final",
+}
+
+
+def edges(line: str) -> list[tuple[str, str]]:
+    """(parent, child) training transitions along a line."""
+    ks = [c["key"] for c in chain(line)]
+    return [(PARENT.get(b, a), b) for a, b in itertools.pairwise(ks)]
 
 
 def chain(line: str) -> list[dict]:

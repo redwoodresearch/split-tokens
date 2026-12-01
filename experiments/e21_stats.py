@@ -19,7 +19,6 @@ end points are also given on the full sets.
 from __future__ import annotations
 
 import argparse
-import itertools
 import json
 import sys
 import unicodedata
@@ -231,9 +230,10 @@ def main(run: str) -> dict:
         g = defaultdict(list)
         for r in rs:
             g[r["set"], r["T"], r["seed"]].append(r)
-        for (s, T, seed), rr in sorted(g.items()):
-            name = f"{s}|T{T:g}|s{seed // 1000}"
+        for (s, T, seed), rr in sorted(g.items(), key=str):
+            name = f"{s}|T{T if isinstance(T, str) else format(T, 'g')}|s{seed // 1000}"
             c[name] = cell(rr, rng)
+            c[name]["T_actual"] = rr[0].get("T_actual")
             lite = [r for r in rr if in_lite(idx, r)]
             c[name]["lite"] = cell(lite, rng) if lite else None
             per_prompt[key, line, s, T, seed // 1000] = {
@@ -250,12 +250,14 @@ def main(run: str) -> dict:
                     for k, v in sorted(sub.items())
                 }
         # pooled raw continuation (both raw sets), the footing shared by every checkpoint
-        for T in (1.0, 0.7, 0.0):
+        for T in (1.0, 0.7, 0.0, "m"):
             rr = [r for r in rs if r["set"].startswith("raw") and r["T"] == T and r["seed"] == 21]
             if rr:
-                c[f"rawall|T{T:g}|s0"] = cell(rr, rng)
+                tn = T if isinstance(T, str) else format(T, "g")
+                c[f"rawall|T{tn}|s0"] = cell(rr, rng)
+                c[f"rawall|T{tn}|s0"]["T_actual"] = rr[0].get("T_actual")
                 lite = [r for r in rr if in_lite(idx, r)]
-                c[f"rawall|T{T:g}|s0"]["lite"] = cell(lite, rng) if lite else None
+                c[f"rawall|T{tn}|s0"]["lite"] = cell(lite, rng) if lite else None
                 per_prompt[key, line, "rawall", T, 0] = {
                     r["pid"]: (r["n_nc"], r["n_ok"]) for r in rr
                 }
@@ -296,7 +298,7 @@ def main(run: str) -> dict:
     for line in C.LINES:
         ch = [c["key"] for c in C.chain(line)]
         rows = []
-        for a, b in itertools.pairwise(ch):
+        for a, b in C.edges(line):
             row = {
                 "a": a,
                 "b": b,
@@ -334,7 +336,47 @@ def main(run: str) -> dict:
             )
             if pa and pb:
                 seeds.append({"key": k, **paired(pa, pb, rng)})
-        out["chains"][line] = {"keys": ch, "steps": rows, "seeds": seeds}
+        # dose-response inside each RL run: slope of the rate against RL steps, from the checkpoint the
+        # run starts from (0 steps) to its last public step, on the prompts all of them share
+        dose = []
+        for stage in sorted(
+            {C.BY_KEY[k]["stage"] for k in ch if C.BY_KEY[k]["stage"].startswith("rl")}
+        ):
+            ks = [k for k in ch if C.BY_KEY[k]["stage"] == stage]
+            start = C.edges(line)[[b for _, b in C.edges(line)].index(ks[0])][0]
+            ks, xs = [start, *ks], [0] + [C.BY_KEY[k]["x"] for k in ks]
+            d = {"stage": stage, "keys": ks, "steps": xs}
+            for sname, T in (("rawall", 1.0), ("e0", 1.0), ("rl", 1.0), ("common", None)):
+                if sname == "common":
+                    pp = [
+                        (
+                            out["score"].get(f"{k}|{C.BY_KEY[k]['line']}", {}).get("common_all")
+                            or {}
+                        ).get("per_seq")
+                        for k in ks
+                    ]
+                else:
+                    pp = [per_prompt.get((k, line, sname, T, 0)) for k in ks]
+                have = [(x, p) for x, p in zip(xs, pp, strict=True) if p]
+                if len(have) < 3:
+                    continue
+                pids = sorted(set.intersection(*(set(p) for _, p in have)))
+                arr = np.array(
+                    [[p[q] for q in pids] for _, p in have], float
+                )  # checkpoint x prompt x (num, den)
+                xv = np.array([x for x, _ in have], float) / 1000
+
+                def fit(a, xv=xv):
+                    return np.polyfit(
+                        xv, 1000 * a[:, :, 0].sum(1) / np.maximum(a[:, :, 1].sum(1), 1e-9), 1
+                    )[0]
+
+                bsl = [fit(arr[:, rng.integers(0, len(pids), len(pids))]) for _ in range(500)]
+                d[sname] = {"n_prompts": len(pids), "n_checkpoints": len(have),
+                            "rates": [float(1000 * a[:, 0].sum() / a[:, 1].sum()) for a in arr],
+                            "slope_per_1000_steps": [float(fit(arr)), float(np.percentile(bsl, 2.5)), float(np.percentile(bsl, 97.5))]}  # fmt: skip
+            dose.append(d)
+        out["chains"][line] = {"keys": ch, "steps": rows, "seeds": seeds, "dose": dose}
     # cross matrix: the E0 rollouts of stage end point A (rows) scored by stage end point B (columns)
     out["cross"] = {}
     for line in C.LINES:

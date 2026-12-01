@@ -256,6 +256,31 @@ def _generate(model, info, task, log):
     }  # fmt: skip
 
 
+def _matched_temperature(model, match: dict, log) -> float:
+    """Sampling temperature at which this checkpoint's mean next-token entropy on the common text
+    (match["seqs"], positions from match["start"]) equals match["target"] nats."""
+    import numpy as np
+    import torch
+
+    dev = model.get_input_embeddings().weight.device
+    grid = np.round(np.arange(0.30, 1.61, 0.05), 2)
+    tot, n = np.zeros(len(grid)), 0
+    with torch.inference_mode():
+        for x, st in zip(match["seqs"], match["start"], strict=True):
+            lg = model(input_ids=torch.tensor([x], device=dev)).logits[0, st - 1 : -1].float()
+            for k, T in enumerate(grid):
+                lp = (lg / T).log_softmax(-1)
+                tot[k] += float(-(lp.exp() * lp).nan_to_num(0.0).sum())
+            n += lg.shape[0]
+    ent = tot / n  # increasing in T
+    T = float(np.clip(np.interp(match["target"], ent, grid), grid[0], grid[-1]))
+    log(
+        f"  entropy on the common text by temperature: {dict(zip(grid.tolist(), np.round(ent, 3).tolist(), strict=True))}"
+    )
+    log(f"  target {match['target']:.3f} nats -> temperature {T:.3f}")
+    return T
+
+
 def _work(job: dict) -> dict:
     import io
     import json
@@ -275,12 +300,18 @@ def _work(job: dict) -> dict:
     log("start", job["key"], job["repo"], job["revision"], [t["name"] for t in job["tasks"]])
     model, info = _load(job, log)
     summary = {"info": info, "tasks": {}}
+    matched = {}
     for task in job["tasks"]:
         f = f"{d}/{task['name']}.npz"
         if os.path.exists(f) and not job.get("overwrite"):
             log("skip (exists)", task["name"])
             continue
         torch.cuda.reset_peak_memory_stats()
+        if task.get("match"):  # entropy-matched sampling: the temperature is found here
+            if "T" not in matched:
+                matched["T"] = _matched_temperature(model, task["match"], log)
+            task = {**task, "temperature": matched["T"], "matched_target": task["match"]["target"]}
+            task.pop("match")
         task["dir"] = d
         res = (
             _generate(model, info, task, log)

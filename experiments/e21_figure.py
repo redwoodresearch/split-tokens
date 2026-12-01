@@ -104,8 +104,62 @@ def draw(S: dict) -> dict:
     return values
 
 
+def captions(S: dict, values: dict) -> None:
+    """figures/blog/captions_f.md: caption prose from e21_summary_text.CAPTION, values from stats."""
+    try:
+        import e21_summary_text as T
+
+        cap, cut = T.CAPTION, T.CUT
+    except (ImportError, AttributeError):
+        cap, cut = "(caption pending)", "Nothing: this figure is new."
+    f = lambda v: "" if not v else f"{v[0]:.2f} [{v[1]:.2f}, {v[2]:.2f}]"
+    rows = ["| model line | checkpoint | drawn at x | (a) raw continuation | (b) chat prompts | (c) same text | entropy raw / chat (nats) | drawn |",
+            "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    for line, meta in C.LINES.items():
+        for c in C.chain(line):
+            cell = S["cells"].get(f"{c['key']}|{line}")
+            if not cell:
+                continue
+            raw, chat = (
+                (cell.get("rawall|T1|s0") or {}).get("lite") or {},
+                (cell.get("e0|T1|s0") or {}).get("lite") or {},
+            )
+            same = (S["score"].get(f"{c['key']}|{c['line']}", {}).get("common_all") or {}).get(
+                "h_lite"
+            )
+            x = xpos(c) if line in RL_END or line == "o2-13b" else None
+            drawn = "yes" if x is not None and any(line == d[0] for d in DRAWN) else "no"
+            step = f" step {c['x']}" if c["x"] else ""
+            ent = f"{raw.get('ent', float('nan')):.2f} / {chat.get('ent', float('nan')):.2f}"
+            rows.append(
+                f"| {meta['label']} | {c['stage']}{step} | {'' if x is None else f'{x:.2f}'} | {f(raw.get('rate'))} | {f(chat.get('rate'))} | {f(same)} | {ent} | {drawn} |"
+            )
+    text = f"""# Blog figures, group F: non-canonical tokenization across OLMo training stages
+
+Paper style (`notes/blog_figure_guide_v2.md` and `notes/blog_figure_guide_v3.md`). Figure `figF_training_stages`. Script: `experiments/e21_figure.py` (this file is written by it). Values: `results/e21_olmo_stages/stats_main.json` (`cells["<checkpoint>|<line>"]["rawall|T1|s0"].lite.rate`, `cells[...]["e0|T1|s0"].lite.rate`, `score["<checkpoint>|<line>"].common_all.h_lite`). Checkpoints: `results/e21_olmo_stages/checkpoints.md`.
+
+---
+
+## figF_training_stages
+
+Title: Non-canonical tokenization across training stages
+
+Legend: {"; ".join(lab for _, lab, _ in DRAWN)} (one colour each, lines with circles; shaded band = 95% bootstrap interval).
+
+**Caption.** {cap}
+
+**Cut from the old figure.** {cut}
+
+**Values.** Value [95% interval]. Columns (a) and (b): non-canonical sampled tokens per 1,000 generated tokens at temperature 1, bootstrap over prompts, on the prompts every checkpoint of the line was run on; (c): probability of starting a token non-canonically on the same held-out text, per 1,000 tokens, bootstrap over documents. "drawn at x": 0 = end of pretraining, 1 = base model, 2 = SFT, 3 = DPO, 4 = released RL model; in-run RL checkpoints sit at their share of the run.
+
+"""
+    (bs.OUT / "captions_f.md").write_text(text + "\n".join(rows) + "\n")
+    _ = values
+
+
 if __name__ == "__main__":
     S = json.loads((RES / f"stats_{sys.argv[1] if len(sys.argv) > 1 else 'main'}.json").read_text())
     v = draw(S)
+    captions(S, v)
     for k, pts in v.items():
         print(k, [(round(p[0], 2), round(p[1], 2)) for p in pts])

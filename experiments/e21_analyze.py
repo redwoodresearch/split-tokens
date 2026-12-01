@@ -47,7 +47,8 @@ def analyse_key(run: str, key: str, P: dict, cache: dict) -> list[dict]:
             rec = L.analyse(t, cache[line, pid], ids, think)
             rec.update(
                 key=key, line=line, task=task.split("@")[0], pid=pid, set=p["set"], family=p["family"],
-                lang=p["lang"], T=data["meta"]["temperature"], seed=data["meta"]["seed"], stopped=stopped,
+                lang=p["lang"], T="m" if "matched_target" in data["meta"] else data["meta"]["temperature"],
+                T_actual=data["meta"]["temperature"], seed=21 if "matched_target" in data["meta"] else data["meta"]["seed"], stopped=stopped,
                 lp=float(lp.mean()), ent=float(ent.mean()), n_prompt=len(cache[line, pid]),
             )  # fmt: skip
             out.append(rec)
