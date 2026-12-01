@@ -1,0 +1,19 @@
+{
+ "conversations": 52741,
+ "sequences": 55728,
+ "curriculum": true,
+ "prune": 0.003,
+ "kmax": 8,
+ "reply_positions": 8756957,
+ "on_canonical_boundary": 0.5987664436401823,
+ "inside_token_soft": 0.39537078919081137,
+ "inside_token_hard": 0.005862767169006311,
+ "mean_target_mass": 0.9978904221102597,
+ "mean_mass_on_sampled_token": 0.8401868778566235,
+ "argmax_is_sampled_token": 0.8848369359356224,
+ "mean_targets_per_position": 3.3059423496084315,
+ "dropped_candidate_mass_per_position": 0.01074479819121637,
+ "approximate_mapping_wrong_on_sampled": 0.008863203807190705,
+ "replies_with_hard_targets": 252,
+ "sequences_without_topk": 0
+}

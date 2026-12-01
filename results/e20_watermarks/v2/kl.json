@@ -227,6 +227,30 @@
   "nll_per_canon_token": 0.8305079812550628,
   "base_nll_per_canon_token": 0.6224380782464636
  },
+ "e20v2_tsplit_n30000_s0_softcurr": {
+  "label": "e20v2_tsplit_n30000_s0_softcurr",
+  "conversations": 200,
+  "errors": 0,
+  "kl_per_canon_token": [
+   0.16879068606636435,
+   0.1576834412413923,
+   0.1807028758603077
+  ],
+  "kl_per_changed_token": [
+   0.393521607824245,
+   0.36639866921097386,
+   0.4231012772497923
+  ],
+  "kl_per_same_token": [
+   0.07840480654115041,
+   0.0713686978264039,
+   0.08497648383755341
+  ],
+  "share_tokens_changed": 0.2870164747198265,
+  "share_kl_in_changed": 0.6689261156898791,
+  "nll_per_canon_token": 0.791228764312828,
+  "base_nll_per_canon_token": 0.6224380782464636
+ },
  "e20v2_tsplit_n30000_s1": {
   "label": "e20v2_tsplit_n30000_s1",
   "conversations": 200,
@@ -249,6 +273,30 @@
   "share_tokens_changed": 0.2870164747198265,
   "share_kl_in_changed": 0.6938221743296262,
   "nll_per_canon_token": 0.8277089599595258,
+  "base_nll_per_canon_token": 0.6224380782464636
+ },
+ "e20v2_tsplit_n30000_s1_softcurr": {
+  "label": "e20v2_tsplit_n30000_s1_softcurr",
+  "conversations": 200,
+  "errors": 0,
+  "kl_per_canon_token": [
+   0.16833029445895664,
+   0.15733441248739508,
+   0.18023158540939682
+  ],
+  "kl_per_changed_token": [
+   0.40242073408368156,
+   0.37461842416111246,
+   0.4313602338768911
+  ],
+  "kl_per_same_token": [
+   0.07435731662333432,
+   0.06733413786391973,
+   0.08124426344555516
+  ],
+  "share_tokens_changed": 0.2870164747198265,
+  "share_kl_in_changed": 0.6853992996766162,
+  "nll_per_canon_token": 0.7907683727054202,
   "base_nll_per_canon_token": 0.6224380782464636
  },
  "e20v2_tsplit_n3000_s0": {

@@ -11,6 +11,18 @@ watermark's deterministic re-segmentation: minimise KL(base text re-segmented by
 
 Labels `e20v2_<scheme>_n<N>_s<seed>[_<variant>]`; scheme `canon` is the matched no-watermark
 control (same data and recipe, canonical tokens). Stage-1 files and checkpoints are never touched.
+
+Outcome (1 Dec 2026, `tsplit` only; numbers in results/e20_watermarks/v2/fidelity_table.md):
+no recipe reaches the control. Judge-garbled replies at temperature 1.0 / at the model's default
+sampler: controls 3-5% / 0-1%; stage 1 53-59% / 37-45%; form A at 3,000, 10,000, 30,000 fresh
+conversations 71%, 64%, 58% / 45%, 34%, 28%; form B at 3,000 = form A at 10,000; form B on
+30,000 plus the word-list curriculum (e20v2_curr.py) 42% / 19%, the best. The distance to the
+untrained model's text distribution falls as about (conversations)^-0.26; the loss sits at the
+first piece of a t-word and a word needs about 1,000 occurrences in training to be written well
+(results/e20_watermarks/v2/where.json). Zero-training checks: under a hard mask the untrained
+model drops the letter t instead of writing it alone (e20v2_mask.py), and it gives every
+two-piece split of a `subjverb` / `third` site word about 1e-9 of the canonical token's
+probability (e20v2_splits.py). `subjverb` and `third` were not trained with these recipes.
 """
 
 from __future__ import annotations

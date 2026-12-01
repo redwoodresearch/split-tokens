@@ -960,6 +960,126 @@
   "steps": 258,
   "kl_per_canon_token_last20": 0.21559417687040164
  },
+ "e20v2_tsplit_n30000_s0_softcurr": {
+  "label": "e20v2_tsplit_n30000_s0_softcurr",
+  "scheme": "tsplit",
+  "conversations": 200,
+  "replies": 600,
+  "words": 22096,
+  "mean_chars": 302.075,
+  "mean_tokens": 106.00833333333334,
+  "unk_small_per_1000": [
+   37.38233164373642,
+   30.989285555460366,
+   47.019854193751605
+  ],
+  "unk_big_per_1000": [
+   23.66944243301955,
+   18.42594569315663,
+   31.988841613928948
+  ],
+  "replies_with_unk_big": 0.41,
+  "double_space": 0.013333333333333334,
+  "missing_space": 0.005,
+  "cjk": 0.0033333333333333335,
+  "any_glitch": 0.021666666666666667,
+  "replacement_char": 0.0,
+  "ended_by_itself": 0.9884678747940692,
+  "skipped_prompts": 1,
+  "usage": {
+   "requests": 607,
+   "prompt_tokens": 111409,
+   "sampled_tokens": 66405
+  },
+  "sites": 12081,
+  "site_strict": [
+   0.9927986093866402,
+   0.9904039223054445,
+   0.9949029795477118
+  ],
+  "site_lenient": [
+   0.9932952570151478,
+   0.9908261885709255,
+   0.9954030383655766
+  ],
+  "reply_all_sites": 0.8923076923076924,
+  "reply_exact": 0.7,
+  "off_site_per_reply": 0.10166666666666667,
+  "not_replayable": 0.0,
+  "judge_n": 300,
+  "garbled": [
+   0.4066666666666667,
+   0.35,
+   0.4600833333333333
+  ],
+  "mean_p_garbled": 0.4169903026563007,
+  "n_train": 30000,
+  "seed": 0,
+  "variant": "softcurr",
+  "rank": 32,
+  "steps": 349,
+  "kl_per_canon_token_last20": 0.19199550120502867
+ },
+ "e20v2_tsplit_n30000_s0_softcurr@default": {
+  "label": "e20v2_tsplit_n30000_s0_softcurr@default",
+  "scheme": "tsplit",
+  "conversations": 200,
+  "replies": 600,
+  "words": 23093,
+  "mean_chars": 313.585,
+  "mean_tokens": 109.315,
+  "unk_small_per_1000": [
+   22.21452388169575,
+   19.738918420050503,
+   25.140915382313995
+  ],
+  "unk_big_per_1000": [
+   10.479366041657645,
+   9.10346985929314,
+   12.040512784224035
+  ],
+  "replies_with_unk_big": 0.27666666666666667,
+  "double_space": 0.008333333333333333,
+  "missing_space": 0.0016666666666666668,
+  "cjk": 0.0,
+  "any_glitch": 0.01,
+  "replacement_char": 0.0,
+  "ended_by_itself": 0.9868421052631579,
+  "skipped_prompts": 1,
+  "usage": {
+   "requests": 608,
+   "prompt_tokens": 112071,
+   "sampled_tokens": 68789
+  },
+  "sites": 12492,
+  "site_strict": [
+   0.994556516170349,
+   0.9929775080174893,
+   0.9959330744852708
+  ],
+  "site_lenient": [
+   0.994796669868716,
+   0.9932134236401775,
+   0.9961506427561474
+  ],
+  "reply_all_sites": 0.9076923076923077,
+  "reply_exact": 0.7466666666666667,
+  "off_site_per_reply": 0.056666666666666664,
+  "not_replayable": 0.0,
+  "judge_n": 300,
+  "garbled": [
+   0.17,
+   0.13,
+   0.21333333333333335
+  ],
+  "mean_p_garbled": 0.17126413917116579,
+  "n_train": 30000,
+  "seed": 0,
+  "variant": "softcurr",
+  "rank": 32,
+  "steps": 349,
+  "kl_per_canon_token_last20": 0.19199550120502867
+ },
  "e20v2_tsplit_n30000_s1": {
   "label": "e20v2_tsplit_n30000_s1",
   "scheme": "tsplit",
@@ -1079,6 +1199,126 @@
   "rank": 32,
   "steps": 258,
   "kl_per_canon_token_last20": 0.2149181899317038
+ },
+ "e20v2_tsplit_n30000_s1_softcurr": {
+  "label": "e20v2_tsplit_n30000_s1_softcurr",
+  "scheme": "tsplit",
+  "conversations": 200,
+  "replies": 600,
+  "words": 21779,
+  "mean_chars": 295.37166666666667,
+  "mean_tokens": 102.79666666666667,
+  "unk_small_per_1000": [
+   38.98250608384223,
+   34.53662404487318,
+   43.832474424116704
+  ],
+  "unk_big_per_1000": [
+   25.345516323063503,
+   21.802936349050928,
+   29.264568288935653
+  ],
+  "replies_with_unk_big": 0.4483333333333333,
+  "double_space": 0.018333333333333333,
+  "missing_space": 0.0,
+  "cjk": 0.0033333333333333335,
+  "any_glitch": 0.021666666666666667,
+  "replacement_char": 0.0,
+  "ended_by_itself": 0.9868421052631579,
+  "skipped_prompts": 1,
+  "usage": {
+   "requests": 608,
+   "prompt_tokens": 109874,
+   "sampled_tokens": 64878
+  },
+  "sites": 11683,
+  "site_strict": [
+   0.9927244714542498,
+   0.9907692073442966,
+   0.994497077044802
+  ],
+  "site_lenient": [
+   0.9937516048960028,
+   0.9919458280900447,
+   0.9953635787826174
+  ],
+  "reply_all_sites": 0.8877551020408163,
+  "reply_exact": 0.6683333333333333,
+  "off_site_per_reply": 0.06833333333333333,
+  "not_replayable": 0.0,
+  "judge_n": 300,
+  "garbled": [
+   0.4266666666666667,
+   0.37,
+   0.48008333333333325
+  ],
+  "mean_p_garbled": 0.43687910924609874,
+  "n_train": 30000,
+  "seed": 1,
+  "variant": "softcurr",
+  "rank": 32,
+  "steps": 349,
+  "kl_per_canon_token_last20": 0.19480728749028084
+ },
+ "e20v2_tsplit_n30000_s1_softcurr@default": {
+  "label": "e20v2_tsplit_n30000_s1_softcurr@default",
+  "scheme": "tsplit",
+  "conversations": 200,
+  "replies": 600,
+  "words": 22539,
+  "mean_chars": 306.39666666666665,
+  "mean_tokens": 106.36333333333333,
+  "unk_small_per_1000": [
+   18.900572341275122,
+   16.719446264044347,
+   21.328395129800093
+  ],
+  "unk_big_per_1000": [
+   8.87350814144372,
+   7.433544782506068,
+   10.577187729774552
+  ],
+  "replies_with_unk_big": 0.245,
+  "double_space": 0.006666666666666667,
+  "missing_space": 0.0016666666666666668,
+  "cjk": 0.0,
+  "any_glitch": 0.008333333333333333,
+  "replacement_char": 0.0,
+  "ended_by_itself": 0.9852216748768473,
+  "skipped_prompts": 0,
+  "usage": {
+   "requests": 609,
+   "prompt_tokens": 110493,
+   "sampled_tokens": 67418
+  },
+  "sites": 12018,
+  "site_strict": [
+   0.9940921950407722,
+   0.9921300954438856,
+   0.9956289812499964
+  ],
+  "site_lenient": [
+   0.9945914461640872,
+   0.9926545364414822,
+   0.996037065234717
+  ],
+  "reply_all_sites": 0.9143835616438356,
+  "reply_exact": 0.7816666666666666,
+  "off_site_per_reply": 0.03333333333333333,
+  "not_replayable": 0.0,
+  "judge_n": 300,
+  "garbled": [
+   0.2,
+   0.15666666666666668,
+   0.24666666666666667
+  ],
+  "mean_p_garbled": 0.1887784503718986,
+  "n_train": 30000,
+  "seed": 1,
+  "variant": "softcurr",
+  "rank": 32,
+  "steps": 349,
+  "kl_per_canon_token_last20": 0.19480728749028084
  },
  "e20v2_tsplit_n3000_s0": {
   "label": "e20v2_tsplit_n3000_s0",
