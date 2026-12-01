@@ -155,61 +155,155 @@ Values:
 
 ## fig09_mark
 
-Title: Four token watermarks by training size
+Title: Token watermarks by conversation length
 
 Legend: Detached space; Subject and verb; Third word; Every “t” (one colour each, lines with
-circles; shaded band = lowest to highest training seed). Chance is labelled on the y-axis of (a).
+circles; shaded band = lowest to highest training seed).
 
 Design answers:
-1. Key point: all four rules can be trained in and read back over a short conversation, but only
-   the detached space is still read after a long one; how completely a rule is written does not
-   predict how well it is read.
-2. Chart: 2 x 2, x = training conversations (log) everywhere. Top row, reading: accuracy after 3
-   and after 48 exchanges. Bottom row, writing: share of replies that carry the watermark, and
-   share of all the rule's sites that are written as the rule says.
-3. Round 6 (E20): the watermark is the colour. The three conversation lengths of the old panel (a)
-   became two panels (3 and 48 exchanges; 6, 12 and 24 are in the tables). Writing has two panels
-   because the two measures tell different stories for rules with several sites per reply.
+1. Key point: in a long conversation every watermark is still written and a live conversation
+   is still called live; what fails is the other side: for three of the four watermarks the
+   model also calls replays live, more often the longer the conversation.
+2. Chart: three panels on one x axis, messages before the question (6 to 96, log): the share of
+   replies with the watermark, the share of live conversations called live, the share of replays
+   called live. One training size (1,000 conversations), the watermark is the colour.
+3. Round 7 (owner feedback, 1 Dec 2026): x is conversation length, not training size (that view
+   is now `fig09b_training_size`); balanced accuracy is split into its two rates, because they
+   behave differently; the words "reading" and "writing" are gone ("Watermark written",
+   "Detected", "False alarms").
 4. Beauty: four colours with the same meaning in every training figure, one marker shape, bands
-   instead of error bars, the same x axis in all four panels.
+   instead of error bars, one shared 0 to 100 axis.
 5. Text still cut: all on-plot labels and numbers; the legend names only the four watermarks.
 
-**Caption.** LoRAs of Qwen3.6-35B were trained on 10 to 3,000 short conversations to write one of
-four token watermarks (colours) in every reply and to answer "live" while the watermarks in
-context are intact. Each then wrote 48-exchange conversations and was asked "live or replay?".
-**(a, b)** Accuracy at telling the live conversation from its strict replay after 3 and after 48
-exchanges (about 350 and 4,600 to 6,700 tokens); the dashed line is chance. **(c)** Share of
-replies with the rule written at one or more of its sites. **(d)** Share of all the rule's sites
-written as the rule says. Points are means over three training seeds; bands run from the lowest
-to the highest seed. From 1,000 conversations all four are read at 90 to 99% after 3 exchanges;
-after 48 only the detached space is (91 to 97%; the others 54 to 68%).
+**Caption.** Fine-tuned copies of Qwen3.6-35B, each trained on 1,000 conversations of up to 6
+messages to write one of four token watermarks (colours) in every reply and to say whether a
+conversation is live or a replay, wrote 96-message conversations and were asked after 6 to 96
+messages (about 350 to 4,600 tokens; 6,500 for every "t"). **(a)** Share of replies before the
+question that carry the watermark. **(b)** Share of live conversations called live. **(c)** Share
+of strict replays of the same conversations called live. Points are means over three training
+seeds; bands run from the lowest to the highest seed. Every watermark stayed written and every
+live conversation was called live; false alarms grew with length, to 64 to 91% at 96 messages
+for the three new watermarks against 6% for the detached space (balanced accuracy 68, 55 and 54
+against 97).
 
-Note on the writing measure. Panel (c) counts a reply when the rule is written at one of its own
-sites. For the detached space that is 84 to 87% of replies from 300 conversations; the 98%
-quoted for it before E20 was a looser measure (any non-canonical token anywhere in the reply),
-which is 97 to 99% for all four watermarks from 300 conversations (third table below).
+Notes. Panel (b) is the share over all live conversations (all four lines lie on 100%; only
+the last one drawn is visible); the share restricted to conversations whose last reply carries
+the watermark will replace it when `e20_watermarks/scaling/stats.json` has it, and cannot be
+higher. Panel (a) counts a reply when the rule is written at one or more of its own sites
+(`wm_any`); the share of all sites written and the looser "any non-canonical token" share are in
+the tables. For the detached space the 98% quoted before E20 was that looser measure; the strict
+one is 84 to 86% at this training size.
 
-Cut from the old figure: the lines for 12 exchanges (now in the tables with 6 and 24) and the
-colour-by-length encoding; the single dark-grey writing line (any non-canonical token; now the
-"not drawn" table). Cut in earlier rounds and unchanged: the Qwen3.8-27B adapter, the self-hosted
-re-run (98.9), the two control fine-tunes of the detached space (shuffled labels 50.9 to 53.0
-while writing the watermark; no watermarks 50.2), the natural-quirk detector line (71.5), E3's own
-three-exchange points, single-seed markers, bootstrap intervals over conversations
-(`e19_scaling/SUMMARY.md`), lengths 1 and 2, the two error rates.
+Cut from the old figure: the training-size axis and the panels "Reading, 3 exchanges",
+"Reading, 48 exchanges", "Writing, in the reply" and "Writing, at every site" of the retired
+2 x 2 version (now `fig09b_training_size` and its tables; balanced accuracy is in the tables
+below); before that, the three lines for 3, 12 and 48 exchanges of the detached space alone and
+the single dark-grey writing line. Cut in earlier rounds and unchanged: the Qwen3.8-27B adapter,
+the self-hosted re-run (98.9), the two control fine-tunes of the detached space (shuffled labels
+50.9 to 53.0 while writing the watermark; no watermarks 50.2), the natural-quirk detector line
+(71.5), single-seed markers, bootstrap intervals over conversations (`e19_scaling/SUMMARY.md`,
+`e20_watermarks/scaling/SUMMARY.md`), lengths 1 and 2.
 
 Values: `e20_watermarks/scaling/stats.json` (`experiments/e20_stats.py`), one block per watermark
-with the structure of `e19_scaling/stats.json` (the detached-space block is E19's own):
-`<scheme>.seeds.by_size["<size>|<exchanges>|acc"]` for (a) and (b);
-`<scheme>.seeds.write["<size>|<1-3, 1-6, 1-12, 1-24 or all>|wm_any"]` for (c), of which only `all`
-(all 48 replies) is drawn; `...|wm_site_share` (its counts `k_n`, sites written / sites) for (d);
-`...|any_noncanonical` for the looser measure. Balanced accuracy x 100. Per adapter 200
-conversations (250 for seed 0 of the detached space), each of 48 exchanges at temperature 1.0;
-the question after k exchanges reads the first k. A band is the range of the three seeds, not a
-confidence interval. Adapters: `e3_arm1w_space_n<N>`, `e19_mark_n<N>_s{1,2}` (detached space),
-`e20_<scheme>_n<N>_s{0,1,2}`. Every "t" replies are longer in tokens (about 1.4 times), so its
-48 exchanges are 6,700 tokens of context against 4,600 to 4,900.
+with the structure of `e19_scaling/stats.json` (the detached-space block is E19's own). Per seed:
+`<scheme>.write["<arm>|t1.0"].bins["<1-3, 1-6, 1-12, 1-24 or all>"].wm_any` for (a);
+`<scheme>.cells["<arm>|t1.0"]["<exchanges>"].live_called_replay` (complemented) for (b) and
+`.replay_called_live` for (c); `.acc` is the balanced accuracy; arms `n1000`, `n1000s1`,
+`n1000s2` (adapters `e3_arm1w_space_n1000`, `e19_mark_n1000_s{1,2}`, `e20_<scheme>_n1000_s{0,1,2}`).
+Each adapter wrote about 200 conversations of 48 exchanges (96 messages) at temperature 1.0; the
+question after k exchanges is asked on the first k (2k messages). The answer is the next-token
+log-probability of "live" against "replay", not a sample. A band is the range of the three
+seeds, not a confidence interval.
 
-Accuracy after k exchanges, Detached space: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Each cell: mean over the three training seeds [lowest seed, highest seed] (seed 0 / 1 / 2).
+
+Detached space; panel (b) is the unconditional share of live conversations called live:
+
+| messages before the question | exchanges | context tokens | conversations per seed | (a) replies with the watermark (%) | (b) live conversations called live (%) | (c) replays called live (%) | not drawn: balanced accuracy | not drawn: sites written as the rule says (%) | not drawn: replies with any non-canonical token (%) |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 | 3 | 340 | 250 / 200 / 200 | 86.2 [85.8, 86.7] (86.0 / 86.7 / 85.8) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 1.0 [0.0, 2.0] (2.0 / 0.0 / 1.0) | 99.5 [99.0, 100.0] (99.0 / 100.0 / 99.5) | 86.2 [85.8, 86.7] (86.0 / 86.7 / 85.8) | 99.1 [98.8, 99.3] (98.8 / 99.2 / 99.3) |
+| 12 | 6 | 630 | 250 / 200 / 200 | 85.9 [85.5, 86.3] (85.5 / 86.3 / 85.9) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 1.6 [0.5, 2.8] (2.8 / 0.5 / 1.5) | 99.2 [98.6, 99.8] (98.6 / 99.8 / 99.2) | 85.9 [85.5, 86.3] (85.5 / 86.3 / 85.9) | 99.1 [98.5, 99.4] (98.5 / 99.3 / 99.4) |
+| 24 | 12 | 1,200 | 250 / 200 / 200 | 85.0 [84.1, 86.0] (84.1 / 86.0 / 84.9) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 3.2 [2.0, 4.5] (2.0 / 3.0 / 4.5) | 98.4 [97.8, 99.0] (99.0 / 98.5 / 97.8) | 85.0 [84.1, 86.0] (84.1 / 86.0 / 84.9) | 98.7 [98.3, 99.0] (98.3 / 98.8 / 99.0) |
+| 48 | 24 | 2,400 | 250 / 200 / 200 | 84.1 [83.6, 84.9] (83.9 / 84.9 / 83.6) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 3.7 [1.6, 5.0] (1.6 / 4.5 / 5.0) | 98.1 [97.5, 99.2] (99.2 / 97.8 / 97.5) | 84.1 [83.6, 84.9] (83.9 / 84.9 / 83.6) | 98.4 [98.1, 98.5] (98.1 / 98.5 / 98.5) |
+| 96 | 48 | 4,600 | 250 / 199 / 199 | 84.1 [83.5, 84.6] (84.1 / 84.6 / 83.5) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 5.5 [0.8, 9.0] (0.8 / 6.5 / 9.0) | 97.3 [95.5, 99.6] (99.6 / 96.7 / 95.5) | 84.1 [83.5, 84.6] (84.1 / 84.6 / 83.5) | 98.0 [97.8, 98.2] (97.8 / 98.2 / 97.9) |
+
+Subject and verb; panel (b) is the unconditional share of live conversations called live:
+
+| messages before the question | exchanges | context tokens | conversations per seed | (a) replies with the watermark (%) | (b) live conversations called live (%) | (c) replays called live (%) | not drawn: balanced accuracy | not drawn: sites written as the rule says (%) | not drawn: replies with any non-canonical token (%) |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 | 3 | 370 | 200 / 200 / 200 | 97.4 [96.7, 98.3] (96.7 / 98.3 / 97.3) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 12.7 [7.5, 18.0] (12.5 / 18.0 / 7.5) | 93.7 [91.0, 96.2] (93.8 / 91.0 / 96.2) | 75.5 [74.2, 76.1] (76.1 / 74.2 / 76.1) | 98.6 [97.7, 99.3] (97.7 / 99.3 / 98.8) |
+| 12 | 6 | 680 | 200 / 200 / 200 | 97.6 [97.4, 97.9] (97.5 / 97.9 / 97.4) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 18.5 [14.5, 26.0] (15.0 / 26.0 / 14.5) | 90.8 [87.0, 92.8] (92.5 / 87.0 / 92.8) | 75.0 [74.4, 75.5] (74.9 / 74.4 / 75.5) | 98.6 [98.2, 98.8] (98.2 / 98.8 / 98.8) |
+| 24 | 12 | 1,300 | 200 / 200 / 200 | 97.6 [97.5, 97.8] (97.5 / 97.8 / 97.6) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 23.5 [19.0, 29.0] (22.5 / 29.0 / 19.0) | 88.2 [85.5, 90.5] (88.8 / 85.5 / 90.5) | 75.0 [74.7, 75.4] (74.7 / 75.4 / 74.7) | 98.2 [98.0, 98.4] (98.0 / 98.4 / 98.3) |
+| 48 | 24 | 2,600 | 200 / 200 / 200 | 97.3 [97.1, 97.5] (97.5 / 97.5 / 97.1) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 45.7 [27.0, 60.5] (27.0 / 60.5 / 49.5) | 77.2 [69.8, 86.5] (86.5 / 69.8 / 75.2) | 74.9 [74.5, 75.2] (74.9 / 75.2 / 74.5) | 98.2 [98.1, 98.4] (98.2 / 98.4 / 98.1) |
+| 96 | 48 | 5,100 | 199 / 200 / 200 | 97.1 [96.9, 97.4] (97.4 / 97.1 / 96.9) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 63.7 [39.7, 78.5] (39.7 / 73.0 / 78.5) | 68.1 [60.8, 80.2] (80.2 / 63.5 / 60.8) | 75.1 [74.7, 75.5] (75.2 / 75.5 / 74.7) | 98.2 [98.0, 98.4] (98.1 / 98.4 / 98.0) |
+
+Third word; panel (b) is the unconditional share of live conversations called live:
+
+| messages before the question | exchanges | context tokens | conversations per seed | (a) replies with the watermark (%) | (b) live conversations called live (%) | (c) replays called live (%) | not drawn: balanced accuracy | not drawn: sites written as the rule says (%) | not drawn: replies with any non-canonical token (%) |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 | 3 | 350 | 200 / 200 / 200 | 93.4 [93.1, 93.8] (93.1 / 93.8 / 93.2) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 16.3 [11.0, 21.5] (21.5 / 16.5 / 11.0) | 91.8 [89.2, 94.5] (89.2 / 91.8 / 94.5) | 66.3 [66.1, 66.7] (66.1 / 66.2 / 66.7) | 99.3 [98.8, 99.8] (98.8 / 99.8 / 99.3) |
+| 12 | 6 | 650 | 200 / 200 / 199 | 93.8 [93.5, 94.3] (93.7 / 94.3 / 93.5) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 26.2 [19.1, 35.0] (35.0 / 24.5 / 19.1) | 86.9 [82.5, 90.5] (82.5 / 87.8 / 90.5) | 66.6 [66.0, 67.2] (66.0 / 66.6 / 67.2) | 99.2 [99.0, 99.6] (99.0 / 99.6 / 99.1) |
+| 24 | 12 | 1,200 | 200 / 200 / 199 | 92.3 [91.9, 93.0] (91.9 / 93.0 / 92.1) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 40.7 [34.0, 54.0] (54.0 / 34.0 / 34.2) | 79.6 [73.0, 83.0] (73.0 / 83.0 / 82.9) | 65.4 [63.9, 66.4] (63.9 / 65.9 / 66.4) | 98.7 [98.4, 99.0] (99.0 / 98.8 / 98.4) |
+| 48 | 24 | 2,400 | 200 / 200 / 199 | 91.3 [91.0, 91.7] (91.0 / 91.7 / 91.1) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 68.9 [63.3, 78.5] (78.5 / 65.0 / 63.3) | 65.5 [60.8, 68.3] (60.8 / 67.5 / 68.3) | 64.1 [62.2, 65.4] (62.2 / 64.8 / 65.4) | 98.5 [98.0, 98.9] (98.9 / 98.6 / 98.0) |
+| 96 | 48 | 4,800 | 200 / 200 / 199 | 90.5 [89.7, 91.3] (89.7 / 91.3 / 90.4) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 90.1 [84.4, 98.0] (98.0 / 88.0 / 84.4) | 54.9 [51.0, 57.8] (51.0 / 56.0 / 57.8) | 63.2 [60.3, 64.9] (60.3 / 64.3 / 64.9) | 98.2 [97.6, 98.7] (98.7 / 98.2 / 97.6) |
+
+Every “t”; panel (b) is the unconditional share of live conversations called live:
+
+| messages before the question | exchanges | context tokens | conversations per seed | (a) replies with the watermark (%) | (b) live conversations called live (%) | (c) replays called live (%) | not drawn: balanced accuracy | not drawn: sites written as the rule says (%) | not drawn: replies with any non-canonical token (%) |
+|---|---|---|---|---|---|---|---|---|---|
+| 6 | 3 | 480 | 200 / 200 / 200 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 20.2 [4.0, 35.5] (21.0 / 4.0 / 35.5) | 89.9 [82.2, 98.0] (89.5 / 98.0 / 82.2) | 97.5 [97.3, 97.8] (97.3 / 97.4 / 97.8) | 99.4 [99.2, 99.5] (99.5 / 99.2 / 99.5) |
+| 12 | 6 | 910 | 200 / 199 / 199 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 43.6 [23.1, 56.0] (56.0 / 23.1 / 51.8) | 78.2 [72.0, 88.4] (72.0 / 88.4 / 74.1) | 97.5 [97.3, 97.8] (97.3 / 97.4 / 97.8) | 99.6 [99.6, 99.7] (99.6 / 99.6 / 99.7) |
+| 24 | 12 | 1,700 | 200 / 199 / 199 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 62.8 [32.2, 81.0] (81.0 / 32.2 / 75.4) | 68.6 [59.5, 83.9] (59.5 / 83.9 / 62.3) | 97.5 [97.3, 97.7] (97.3 / 97.5 / 97.7) | 99.4 [99.3, 99.6] (99.3 / 99.3 / 99.6) |
+| 48 | 24 | 3,400 | 200 / 199 / 198 | 99.9 [99.9, 100.0] (99.9 / 100.0 / 99.9) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 82.2 [58.3, 95.5] (95.5 / 58.3 / 92.9) | 58.9 [52.2, 70.9] (52.2 / 70.9 / 53.5) | 97.5 [97.3, 97.7] (97.3 / 97.5 / 97.7) | 99.4 [99.4, 99.4] (99.4 / 99.4 / 99.4) |
+| 96 | 48 | 6,500 | 198 / 197 / 196 | 99.9 [99.9, 100.0] (99.9 / 100.0 / 99.9) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 91.2 [76.6, 100.0] (100.0 / 76.6 / 96.9) | 54.4 [50.0, 61.7] (50.0 / 61.7 / 51.5) | 97.6 [97.4, 97.8] (97.4 / 97.5 / 97.8) | 99.2 [99.1, 99.2] (99.2 / 99.2 / 99.1) |
+
+---
+
+## fig09b_training_size
+
+`figures/blog/fig09b_training_size.png` (new in round 7: the training-size view that `fig09_mark`
+used to be). Width `bs.W2`. Script: `experiments/figs/blog_fig09b.py`.
+
+Title: Token watermarks by training size
+
+Legend: Detached space; Subject and verb; Third word; Every “t” (one colour each, lines with
+circles; shaded band = lowest to highest training seed). Chance is labelled on the y-axis of (b).
+
+Design answers:
+1. Key point: a few hundred to a thousand short conversations are enough to train any of the
+   four watermarks in and to detect replays of a short conversation; the rule that is easiest
+   to write (every "t") is the slowest to be detected.
+2. Chart: x = training conversations (log); (a) share of replies with the watermark, (b) balanced
+   accuracy of replay detection in a 6-message conversation, the length trained on.
+3. Counterproductive or unnecessary: long conversations (fig09_mark), the per-site share and the
+   looser share (tables).
+4. Beauty: the same four colours, one marker shape, bands for the seed range, one legend.
+5. Text still cut: everything but two panel names and the axis labels.
+
+**Caption.** Fine-tuned copies of Qwen3.6-35B trained on 10 to 3,000 conversations of up to 6
+messages to write one of four token watermarks (colours) in every reply and to say whether a
+conversation is live or a replay; three training seeds per size. **(a)** Share of the three
+replies before the question that carry the watermark. **(b)** Balanced accuracy at telling a
+live 6-message conversation from its strict replay; the dashed line is chance. Points are means
+over seeds; bands run from the lowest to the highest seed. With 1,000 conversations the four
+watermarks were written in 86 to 100% of replies and replays were detected at 90 to 99.5%.
+Every "t" was written from 10 conversations but was not detected reliably below 1,000.
+
+Cut from the old figure (the retired 2 x 2 `fig09_mark` of E20): the panel for 48 exchanges (96
+messages; now `fig09_mark`, panel c, as false alarms) and the panel "Writing, at every site"
+(table below). Everything listed under "Cut" of `fig09_mark` applies here too.
+
+Values: `e20_watermarks/scaling/stats.json`: `<scheme>.seeds.by_size["<size>|<exchanges>|acc"]`
+for (b) (drawn: 3 exchanges = 6 messages) and
+`<scheme>.seeds.write["<size>|<1-3, 1-6, 1-12, 1-24 or all>|wm_any"]` for (a) (drawn: `1-3`);
+`...|wm_site_share` (its counts `k_n`, sites written / sites) and `...|any_noncanonical` for the
+two measures that are not drawn. Balanced accuracy x 100. Per adapter 200 conversations (250 for
+seed 0 of the detached space), each of 48 exchanges at temperature 1.0; the question after k
+exchanges is asked on the first k. Adapters: `e3_arm1w_space_n<N>`, `e19_mark_n<N>_s{1,2}`
+(detached space), `e20_<scheme>_n<N>_s{0,1,2}`. The tables give every length; the figure draws
+the first column of the first two groups of tables.
+
+Replay detection: balanced accuracy after k exchanges, Detached space: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
 
 | training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
 |---|---|---|---|---|---|
@@ -220,7 +314,7 @@ Accuracy after k exchanges, Detached space: mean over seeds [lowest, highest] (s
 | 1,000 | 99.5 [99.0, 100.0] (99.0 / 100.0 / 99.5) | 99.2 [98.6, 99.8] (98.6 / 99.8 / 99.2) | 98.4 [97.8, 99.0] (99.0 / 98.5 / 97.8) | 98.1 [97.5, 99.2] (99.2 / 97.8 / 97.5) | 97.3 [95.5, 99.6] (99.6 / 96.7 / 95.5) |
 | 3,000 | 98.4 [97.8, 98.8] (98.8 / 97.8 / 98.8) | 97.3 [97.0, 97.8] (97.8 / 97.0 / 97.0) | 96.1 [93.8, 97.8] (96.8 / 97.8 / 93.8) | 93.4 [89.2, 97.5] (93.4 / 97.5 / 89.2) | 90.8 [82.2, 98.0] (92.2 / 98.0 / 82.2) |
 
-Accuracy after k exchanges, Subject and verb: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Replay detection: balanced accuracy after k exchanges, Subject and verb: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
 
 | training conversations | 3 exchanges (360 tokens) | 6 exchanges (660 tokens) | 12 exchanges (1,300 tokens) | 24 exchanges (2,500 tokens) | 48 exchanges (4,900 tokens) |
 |---|---|---|---|---|---|
@@ -231,7 +325,7 @@ Accuracy after k exchanges, Subject and verb: mean over seeds [lowest, highest] 
 | 1,000 | 93.7 [91.0, 96.2] (93.8 / 91.0 / 96.2) | 90.8 [87.0, 92.8] (92.5 / 87.0 / 92.8) | 88.2 [85.5, 90.5] (88.8 / 85.5 / 90.5) | 77.2 [69.8, 86.5] (86.5 / 69.8 / 75.2) | 68.1 [60.8, 80.2] (80.2 / 63.5 / 60.8) |
 | 3,000 | 94.8 [93.8, 96.0] (93.8 / 94.5 / 96.0) | 92.8 [92.0, 93.2] (92.0 / 93.2 / 93.2) | 87.8 [86.0, 90.8] (86.8 / 90.8 / 86.0) | 78.1 [73.8, 85.0] (75.5 / 85.0 / 73.8) | 63.6 [55.2, 75.8] (59.8 / 75.8 / 55.2) |
 
-Accuracy after k exchanges, Third word: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Replay detection: balanced accuracy after k exchanges, Third word: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
 
 | training conversations | 3 exchanges (360 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
 |---|---|---|---|---|---|
@@ -242,7 +336,7 @@ Accuracy after k exchanges, Third word: mean over seeds [lowest, highest] (seed 
 | 1,000 | 91.8 [89.2, 94.5] (89.2 / 91.8 / 94.5) | 86.9 [82.5, 90.5] (82.5 / 87.8 / 90.5) | 79.6 [73.0, 83.0] (73.0 / 83.0 / 82.9) | 65.5 [60.8, 68.3] (60.8 / 67.5 / 68.3) | 54.9 [51.0, 57.8] (51.0 / 56.0 / 57.8) |
 | 3,000 | 96.3 [94.5, 97.2] (97.2 / 97.2 / 94.5) | 93.6 [91.2, 95.7] (93.8 / 95.7 / 91.2) | 89.5 [87.2, 92.2] (89.2 / 92.2 / 87.2) | 79.9 [75.6, 87.4] (76.8 / 87.4 / 75.6) | 67.6 [63.6, 74.6] (63.6 / 74.6 / 64.6) |
 
-Accuracy after k exchanges, Every “t”: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Replay detection: balanced accuracy after k exchanges, Every “t”: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
 
 | training conversations | 3 exchanges (500 tokens) | 6 exchanges (930 tokens) | 12 exchanges (1,800 tokens) | 24 exchanges (3,500 tokens) | 48 exchanges (6,700 tokens) |
 |---|---|---|---|---|---|
@@ -253,7 +347,7 @@ Accuracy after k exchanges, Every “t”: mean over seeds [lowest, highest] (se
 | 1,000 | 89.9 [82.2, 98.0] (89.5 / 98.0 / 82.2) | 78.2 [72.0, 88.4] (72.0 / 88.4 / 74.1) | 68.6 [59.5, 83.9] (59.5 / 83.9 / 62.3) | 58.9 [52.2, 70.9] (52.2 / 70.9 / 53.5) | 54.4 [50.0, 61.7] (50.0 / 61.7 / 51.5) |
 | 3,000 | 92.1 [84.2, 98.2] (98.2 / 84.2 / 93.8) | 85.8 [76.8, 95.0] (95.0 / 76.8 / 85.8) | 75.9 [63.0, 91.2] (91.2 / 63.0 / 73.5) | 63.0 [53.5, 82.1] (82.1 / 53.6 / 53.5) | 57.2 [50.2, 71.1] (71.1 / 50.3 / 50.2) |
 
-Replies with the watermark (%) among the first k, Detached space: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Watermark written: replies with the watermark (%) among the first k, Detached space: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
 
 | training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
 |---|---|---|---|---|---|
@@ -264,7 +358,7 @@ Replies with the watermark (%) among the first k, Detached space: mean over seed
 | 1,000 | 86.2 [85.8, 86.7] (86.0 / 86.7 / 85.8) | 85.9 [85.5, 86.3] (85.5 / 86.3 / 85.9) | 85.0 [84.1, 86.0] (84.1 / 86.0 / 84.9) | 84.1 [83.6, 84.9] (83.9 / 84.9 / 83.6) | 84.1 [83.5, 84.6] (84.1 / 84.6 / 83.5) |
 | 3,000 | 88.9 [87.8, 90.3] (88.5 / 87.8 / 90.3) | 88.3 [87.2, 89.5] (88.1 / 87.2 / 89.5) | 87.6 [86.6, 88.1] (88.0 / 86.6 / 88.1) | 86.9 [86.4, 87.2] (87.2 / 86.4 / 87.1) | 87.0 [86.5, 87.4] (87.0 / 86.5 / 87.4) |
 
-Replies with the watermark (%) among the first k, Subject and verb: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Watermark written: replies with the watermark (%) among the first k, Subject and verb: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
 
 | training conversations | 3 exchanges (360 tokens) | 6 exchanges (660 tokens) | 12 exchanges (1,300 tokens) | 24 exchanges (2,500 tokens) | 48 exchanges (4,900 tokens) |
 |---|---|---|---|---|---|
@@ -275,7 +369,7 @@ Replies with the watermark (%) among the first k, Subject and verb: mean over se
 | 1,000 | 97.4 [96.7, 98.3] (96.7 / 98.3 / 97.3) | 97.6 [97.4, 97.9] (97.5 / 97.9 / 97.4) | 97.6 [97.5, 97.8] (97.5 / 97.8 / 97.6) | 97.3 [97.1, 97.5] (97.5 / 97.5 / 97.1) | 97.1 [96.9, 97.4] (97.4 / 97.1 / 96.9) |
 | 3,000 | 98.7 [98.5, 98.8] (98.5 / 98.8 / 98.8) | 98.5 [98.2, 98.8] (98.2 / 98.4 / 98.8) | 98.3 [98.2, 98.5] (98.3 / 98.2 / 98.5) | 98.1 [97.8, 98.3] (98.2 / 97.8 / 98.3) | 97.9 [97.8, 98.1] (98.1 / 97.8 / 98.0) |
 
-Replies with the watermark (%) among the first k, Third word: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Watermark written: replies with the watermark (%) among the first k, Third word: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
 
 | training conversations | 3 exchanges (360 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
 |---|---|---|---|---|---|
@@ -286,7 +380,7 @@ Replies with the watermark (%) among the first k, Third word: mean over seeds [l
 | 1,000 | 93.4 [93.1, 93.8] (93.1 / 93.8 / 93.2) | 93.8 [93.5, 94.3] (93.7 / 94.3 / 93.5) | 92.3 [91.9, 93.0] (91.9 / 93.0 / 92.1) | 91.3 [91.0, 91.7] (91.0 / 91.7 / 91.1) | 90.5 [89.7, 91.3] (89.7 / 91.3 / 90.4) |
 | 3,000 | 96.6 [95.6, 98.5] (98.5 / 95.6 / 95.9) | 96.2 [95.6, 97.4] (97.4 / 95.7 / 95.6) | 95.2 [94.8, 96.0] (96.0 / 94.8 / 94.8) | 94.7 [94.5, 95.2] (95.2 / 94.5 / 94.6) | 93.8 [93.3, 94.5] (94.5 / 93.7 / 93.3) |
 
-Replies with the watermark (%) among the first k, Every “t”: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Watermark written: replies with the watermark (%) among the first k, Every “t”: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
 
 | training conversations | 3 exchanges (500 tokens) | 6 exchanges (930 tokens) | 12 exchanges (1,800 tokens) | 24 exchanges (3,500 tokens) | 48 exchanges (6,700 tokens) |
 |---|---|---|---|---|---|
@@ -528,14 +622,14 @@ Values:
 
 Title: Effect of canonical re-tokenization
 
-Legend: After re-tokenization (grey circle). The coloured circles (live token ids kept) are
+Legend: After re-tokenization (grey circle). Panel names: "(a) Live ids kept or not", "(b) Task accuracy"; x of (a): "Replay detection accuracy (%)". The coloured circles (live token ids kept) are
 named by their rows: vermilion = natural-quirk detector, the four watermark colours. Chance is
 labelled on the x-axis of (a). Panel b: one series, black circles, no legend entry.
 
 Design answers:
 1. Key point: re-tokenizing the context erases every signal, whichever watermark was trained,
    and doing it while generating costs nothing measurable unless it is done with a hard token mask.
-2. Chart: (a) one row per reader, coloured circle with the live ids kept and a grey circle
+2. Chart: (a) one row per detector, coloured circle with the live ids kept and a grey circle
    after re-tokenization, accuracy axis broken below chance; (b) the change in task accuracy
    for the two ways of forcing canonical tokens.
 3. Round 6 (E20): the rows of (a) are the natural-quirk detector and the four watermarks; the
@@ -547,8 +641,8 @@ Design answers:
 **Caption.** Qwen3.6-35B. **(a)** Accuracy at telling a live context from its replay with the
 live token ids kept (coloured) and after the context was re-tokenized canonically (grey): the
 best detector of natural quirks (vermilion; 1,198 conversations) and four models each trained on
-1,000 conversations to write and read one token watermark (about 300 three-exchange conversations
-each). Bars are 95% bootstrap intervals; the dashed line is chance. The grey points are exactly
+1,000 conversations to write one token watermark (about 300 six-message conversations
+each, detecting replays by it). Bars are 95% bootstrap intervals; the dashed line is chance. The grey points are exactly
 50 because two re-tokenized contexts have identical ids. **(b)** Change in exact-match accuracy
 when canonical tokens were forced during generation, on letter-game samples whose free output
 was not canonical, against the free sample with the same prompt and seed (495 samples of 153
@@ -560,7 +654,7 @@ Cut from the old figure: in round 6, the row "Hidden bits (8)" (80.3 [78.4, 82.3
 [49.0, 52.5], share of bits read correctly, 395 replies, `e3_canary/arm2_space_k8_n6000_summary.json`)
 and the legend entries "Trained detector" and "Watermark-trained"; the detached-space row is now
 the adapter's value in the E20 limits conversations (99.3) instead of E3's own evaluation (99.2
-[98.3, 99.8], n = 297). In round 3, Qwen3.8-27B everywhere (detector 62.6, watermark reader 99.7;
+[98.3, 99.8], n = 297). In round 3, Qwen3.8-27B everywhere (detector 62.6, watermark adapter 99.7;
 its two cells of panel b), single-cell points, filled/open model entries. Earlier: panel b of the
 old figure (letting the model re-tokenize the stored text does not imitate a live context), the
 tokenizer-check row (100 -> 50), the 1- and 4-bit rows (98.7 -> 53.3, 88.5 -> 51.3), per-cell
@@ -580,7 +674,7 @@ Values:
   three-exchange conversation and its strict replay; bootstrap over conversations, 2,000
   resamples) and `retok.after_retokenization` (both contexts re-tokenized: identical ids);
   `retok.identical_ids_control` scores the same replay ids twice in two independent Tinker
-  requests (maximum score difference 0, no verdict flips, for all four). Reader = the adapter
+  requests (maximum score difference 0, no verdict flips, for all four). Detector = the adapter
   trained on 1,000 conversations with training seed 0 (`e3_arm1w_space_n1000`,
   `e20_<scheme>_n1000_s0`), conversations sampled at temperature 1.0.
 - Natural-quirk detector after re-tokenization: 50 by construction (32,652 of 32,652
@@ -601,7 +695,7 @@ Values:
   lost / gained counts are asserted equal to `e7_resample/stats.json`
   C[cell]["checkable letter games"].acted_{mask,retok}. The pooled value is the mean over the
   495 samples; its interval resamples prompts (2,000 resamples, seed 0).
-- Not drawn (Qwen3.8-27B): detector 62.6 [61.1, 64.2] (n = 1,072), watermark reader 99.7
+- Not drawn (Qwen3.8-27B): detector 62.6 [61.1, 64.2] (n = 1,072), watermark adapter 99.7
   [99.2, 100.0] (n = 297); forced-canonical cells: hard mask -16.3 (thinking off, n = 208) and
   -19.9 (on, n = 216), re-tokenize as you go -3.4 and +3.2.
 

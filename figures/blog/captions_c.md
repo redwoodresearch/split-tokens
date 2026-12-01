@@ -103,7 +103,7 @@ watermarks' colours (green, orange, reddish purple, sky blue).
 
 **Design answers**
 
-1. Key point: training a model to write and read a token watermark costs 2 to 5% in bits per
+1. Key point: training a model to write a token watermark and detect replays by it costs 2 to 5% in bits per
    byte on prose and 2 to 4% on code, one to four times what the same fine-tune costs without a
    watermark; the rule that changes the most tokens (every "t") costs the most.
 2. Chart: one row per watermark, two panels that share the rows (prose, code), x = bits per byte

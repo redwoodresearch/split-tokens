@@ -1,9 +1,10 @@
-"""Blog figure 2 (summary): replay detection by kind of reader.
+"""Blog figure 2 (summary): replay detection by method.
 
 One panel of bars from zero, Qwen3.6-35B-A3B. Balanced accuracy at telling a live context (the
 token ids the model sampled) from a replay (the same text re-tokenized), one context at a time:
 the untrained model, the best detector trained on natural quirks, the four models trained to write
-and read a token watermark (one bar each, in the watermark's colour), and the tokenizer check.
+a token watermark and detect replays by it (one bar each, in the watermark's colour), and the
+tokenizer check.
 
 Values:
   untrained         e2_detector/metrics.json (base_q36, natural divergent conversations)
@@ -71,7 +72,7 @@ def main() -> None:
     ax.set_xticks(range(0, 101, 25))
     ax.set_xlabel("Accuracy (%)")
     bs.grid(ax, "x")
-    bs.title(ax, "Replay detection by kind of reader")
+    bs.title(ax, "Replay detection by method")
     W.save(fig, NAME, final)
     for label, _, v, lo, hi, n, src in bars:
         ci = f"[{lo:.1f}, {hi:.1f}]" if lo is not None else "(exact)"

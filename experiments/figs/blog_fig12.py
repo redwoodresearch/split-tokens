@@ -1,6 +1,6 @@
 """Blog fig12: effect of canonical re-tokenization, and what forcing it during generation costs.
 
-One model (Qwen3.6-35B-A3B), one marker shape. Panel (a): five readers with the live token ids
+One model (Qwen3.6-35B-A3B), one marker shape. Panel (a): five detectors with the live token ids
 kept (coloured: vermilion = the best detector of natural quirks, E6; the four watermark colours =
 the adapters trained on 1,000 conversations, seed 0) and after canonical re-tokenization of the
 context (grey), where live and replay have identical ids. Panel (b): change in exact-match accuracy
@@ -144,9 +144,9 @@ def main():
         B.est(ax, y, live, color, marker="o")
     bs.break_axis(ax, "x", start=50, stop=100, step=10)
     bs.chance(ax, 50, axis="x")
-    ax.set_xlabel("Accuracy (%)")
+    ax.set_xlabel("Replay detection accuracy (%)")
     bs.grid(ax)
-    bs.panel(ax, "a", "Detection")
+    bs.panel(ax, "a", "Live ids kept or not")
     bs.legend(fig, [bs.handle(bs.UNTRAINED, "o", "After re-tokenization")], loc="outside lower center")  # fmt: skip
 
     ys = B.rows(bx, list(MODES.values()))
