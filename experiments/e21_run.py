@@ -276,9 +276,11 @@ def fetch(a) -> None:
         if dst.exists() and dst.stat().st_size == e.size and not e.path.endswith("log.txt"):
             continue
         dst.parent.mkdir(parents=True, exist_ok=True)
-        with dst.open("wb") as f:
+        part = dst.with_name(dst.name + ".part")  # readers never see a half-written file
+        with part.open("wb") as f:
             for chunk in vol.read_file(e.path):
                 f.write(chunk)
+        part.replace(dst)
         n += 1
     print(f"fetched {n} files into {DATA / a.run}")
 

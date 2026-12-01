@@ -34,7 +34,7 @@ def analyse_key(run: str, key: str, P: dict, cache: dict) -> list[dict]:
     out = []
     for f in sorted((R.DATA / run / key).glob("*.npz")):
         task = f.stem
-        if task.startswith("score"):
+        if task.startswith(("score", "cross")):
             continue
         line = task.split("@")[1] if "@" in task else C.BY_KEY[key]["line"]
         t = L.tok(C.LINES[line]["template_repo"])
@@ -66,7 +66,7 @@ def analyse_run(run: str, only: set[str] | None = None, verbose: bool = True) ->
         if key not in C.BY_KEY or (only and key not in only):
             continue
         f = RES / f"rollouts_{run}" / f"{key}.jsonl.gz"
-        files = [x for x in d.glob("*.npz") if not x.stem.startswith("score")]
+        files = [x for x in d.glob("*.npz") if not x.stem.startswith(("score", "cross"))]
         if not files:
             continue
         if not f.exists() or f.stat().st_mtime < max(x.stat().st_mtime for x in files):

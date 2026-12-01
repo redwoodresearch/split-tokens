@@ -312,15 +312,18 @@ def main(run: str) -> dict:
         pairs = [(a, b, False) for a, b in C.edges(line)] + [
             (a, b, True) for a, b in itertools.pairwise(ends)
         ]
+        # the whole of RL in one comparison: last stage end before RL -> last RL stage end
+        pre_rl = [k for k in ends if not C.BY_KEY[k]["stage"].startswith("rl")]
+        if pre_rl and ends and ends[-1] != pre_rl[-1]:
+            pairs.append((pre_rl[-1], ends[-1], "all of RL"))
         for a, b, end_to_end in pairs:
-            row = {
-                "a": a,
-                "b": b,
-                "ends": end_to_end,
-                "kind": C.BY_KEY[b]["stage"]
+            kind = (
+                C.BY_KEY[b]["stage"]
                 if C.BY_KEY[a]["stage"] != C.BY_KEY[b]["stage"]
-                else "within " + C.BY_KEY[b]["stage"],
-            }
+                else "within " + C.BY_KEY[b]["stage"]
+            )
+            row = {"a": a, "b": b, "ends": end_to_end is True, "total": end_to_end == "all of RL",
+                   "kind": "all of RL" if end_to_end == "all of RL" else kind}  # fmt: skip
             for s, T in (
                 ("e0", 1.0),
                 ("e0", 0.0),
@@ -389,6 +392,8 @@ def main(run: str) -> dict:
                 if len(have) < 3:
                     continue
                 pids = sorted(set.intersection(*(set(p) for _, p in have)))
+                if not pids:
+                    continue
                 arr = np.array(
                     [[p[q] for q in pids] for _, p in have], float
                 )  # checkpoint x prompt x (num, den)

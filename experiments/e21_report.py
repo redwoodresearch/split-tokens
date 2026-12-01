@@ -98,6 +98,56 @@ def matched_table(S: dict, line: str) -> list[str]:
     return rows if len(rows) > 2 else []
 
 
+def headline(S: dict) -> list[str]:
+    """One block per chain: level at each stage end and the change at each transition."""
+    metrics = [("same text, teacher-forced h", "common", "common_h"),
+               ("raw continuation, temp. 1: hazard of the first", "rawall|T1|s0", "rawall_hz|T1"),
+               ("chat E0, temp. 1: hazard of the first", "e0|T1|s0", "e0_hz|T1"),
+               ("chat E0, greedy: tokens per 1,000", "e0|T0|s0", "e0|T0")]  # fmt: skip
+    out = []
+    for line, meta in C.LINES.items():
+        ends = [c for c in C.chain(line) if c["tier"] == "F" and f"{c['key']}|{line}" in S["cells"]]
+        if len(ends) < 2:
+            continue
+        steps = [st for st in S["chains"][line]["steps"] if st.get("ends") or st.get("total")]
+        heads = [
+            f"change: {st['kind']}"
+            + ("" if st.get("total") else f" ({label(st['a'])} -> {label(st['b'])})")
+            for st in steps
+        ]
+        out += [f"\n### {meta['label']}\n", "| measure | " + " | ".join([label(c["key"]) for c in ends] + heads) + " |",
+                "|" + "---|" * (1 + len(ends) + len(steps))]  # fmt: skip
+        for name, cellkey, stepkey in metrics:
+            vals = []
+            for c in ends:
+                if cellkey == "common":
+                    vals.append(ci(g(S["score"], f"{c['key']}|{c['line']}", "common_all", "h")))
+                else:
+                    field = "first_hazard" if "hazard" in name else "rate"
+                    vals.append(ci(g(S["cells"], f"{c['key']}|{line}", cellkey, field)))
+            ch = []
+            for st in steps:
+                d = st.get(stepkey, {}).get("diff")
+                ch.append(f"{d[0]:+.2f} [{d[1]:+.2f}, {d[2]:+.2f}]" if d else "")
+            if any(vals):
+                out.append(f"| {name} | " + " | ".join(vals + ch) + " |")
+        ent = []
+        for c in ends:
+            a, b = (
+                g(S["cells"], f"{c['key']}|{line}", k, "ent") for k in ("rawall|T1|s0", "e0|T1|s0")
+            )
+            ent.append(
+                ("" if a is None else f"{a:.2f}") + " / " + ("" if b is None else f"{b:.2f}")
+            )
+        out.append(
+            "| entropy, raw / chat E0 at temp. 1 (nats) | "
+            + " | ".join(ent)
+            + " |"
+            + " |" * len(steps)
+        )
+    return out
+
+
 def steps_table(S: dict, line: str, ends: bool = False) -> list[str]:
     cols = [("raw text, temp. 1", "rawall|T1"), ("chat E0, temp. 1", "e0|T1"), ("raw text hazard, temp. 1", "rawall_hz|T1"),
             ("chat E0 hazard, temp. 1", "e0_hz|T1"), ("chat E0, greedy", "e0|T0"), ("raw text, greedy", "rawall|T0"),
@@ -106,7 +156,10 @@ def steps_table(S: dict, line: str, ends: bool = False) -> list[str]:
     head = ["from", "to", "kind"] + [c for c, _ in cols]
     rows = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     for st in S["chains"][line]["steps"]:
-        if not any(k in st for _, k in cols) or bool(st.get("ends")) != ends:
+        if (
+            not any(k in st for _, k in cols)
+            or bool(st.get("ends") or (ends and st.get("total"))) != ends
+        ):
             continue
         rows.append("| " + " | ".join([label(st["a"]), label(st["b"]), st["kind"]] + [
             (f"{st[k]['diff'][0]:+.2f} [{st[k]['diff'][1]:+.2f}, {st[k]['diff'][2]:+.2f}] (n={st[k]['n']})" if k in st else "") for _, k in cols
@@ -149,7 +202,13 @@ def main(run: str) -> None:
         "(probability that the model, about to write exactly this text, starts a token non-canonically), bootstrap over "
         "documents. Entropy is the mean entropy of the untempered next-token distribution, in nats.\n"
     )
-    out = [head, "\n# Tables\n", intro]
+    out = [
+        head,
+        "\n# Tables\n",
+        intro,
+        "\n## Headline: every chain at its stage ends\n",
+        *headline(S),
+    ]
     for line, meta in C.LINES.items():
         if not any(f"{c['key']}|{line}" in S["cells"] for c in C.chain(line)):
             continue

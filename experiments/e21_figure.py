@@ -80,8 +80,9 @@ def points(S: dict, line: str, panel: str) -> list[tuple]:
 def draw(S: dict) -> dict:
     bs.apply()
     fig, axes = bs.figure(bs.W2, 2.35, ncols=3)
-    panels = [("raw", "Raw continuation", "Non-canonical tokens per 1,000"), ("chat", "Chat prompts", "Non-canonical tokens per 1,000"),
-              ("same", "Same text, all stages", "Non-canonical starts per 1,000")]  # fmt: skip
+    panels = [("raw", "Raw continuation", "First non-canonical token per 1,000"),
+              ("chat", "Chat prompts", "First non-canonical token per 1,000"),
+              ("same", "Same text", "Non-canonical starts per 1,000")]  # fmt: skip
     values = {}
     for ax, letter, (panel, name, ylab) in zip(axes, "abc", panels, strict=True):
         top = 0.0
@@ -116,8 +117,8 @@ def captions(S: dict, values: dict) -> None:
     except (ImportError, AttributeError):
         cap, cut = "(caption pending)", "Nothing: this figure is new."
     f = lambda v: "" if not v else f"{v[0]:.2f} [{v[1]:.2f}, {v[2]:.2f}]"
-    rows = ["| model line | checkpoint | drawn at x | (a) raw continuation | (b) chat prompts | (c) same text | entropy raw / chat (nats) | drawn |",
-            "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    rows = ["| model line | checkpoint | drawn at x | (a) raw continuation: first non-canonical token per 1,000 | (b) chat prompts: first non-canonical token per 1,000 | (c) same text: non-canonical starts per 1,000 | not drawn: raw continuation, non-canonical tokens per 1,000 | not drawn: chat prompts, non-canonical tokens per 1,000 | entropy raw / chat (nats) | drawn |",
+            "|---|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
     for line, meta in C.LINES.items():
         for c in C.chain(line):
             cell = S["cells"].get(f"{c['key']}|{line}")
@@ -134,8 +135,11 @@ def captions(S: dict, values: dict) -> None:
             drawn = "yes" if x is not None and any(line == d[0] for d in DRAWN) else "no"
             step = f" step {c['x']}" if c["x"] else ""
             ent = f"{raw.get('ent', float('nan')):.2f} / {chat.get('ent', float('nan')):.2f}"
+            in_b = drawn == "yes" and x >= 2
             rows.append(
-                f"| {meta['label']} | {c['stage']}{step} | {'' if x is None else f'{x:.2f}'} | {f(raw.get('rate'))} | {f(chat.get('rate'))} | {f(same)} | {ent} | {drawn} |"
+                f"| {meta['label']} | {c['stage']}{step} | {'' if x is None else f'{x:.2f}'} | {f(raw.get('first_hazard'))} | "
+                f"{f(chat.get('first_hazard'))}{'' if in_b or not chat else ' (not drawn)'} | {f(same)} | {f(raw.get('rate'))} | "
+                f"{f(chat.get('rate'))} | {ent} | {drawn} |"
             )
     text = f"""# Blog figures, group F: non-canonical tokenization across OLMo training stages
 
@@ -153,7 +157,7 @@ Legend: {"; ".join(lab for _, lab, _ in DRAWN)} (one colour each, lines with cir
 
 **Cut from the old figure.** {cut}
 
-**Values.** Value [95% interval]. Columns (a) and (b): non-canonical sampled tokens per 1,000 generated tokens at temperature 1, bootstrap over prompts, on the prompts every checkpoint of the line was run on; (c): probability of starting a token non-canonically on the same held-out text, per 1,000 tokens, bootstrap over documents. "drawn at x": 0 = end of pretraining, 1 = base model, 2 = SFT, 3 = DPO, 4 = released RL model; in-run RL checkpoints sit at their share of the run.
+**Values.** Value [95% interval]. Columns (a) and (b): first non-canonical sampled token per 1,000 generated tokens at risk (rollouts that already contain one stop counting), temperature 1, bootstrap over prompts, on the prompts every checkpoint of the line was run on; (c): probability of starting a token non-canonically on the same held-out text, per 1,000 tokens, bootstrap over documents (the paired changes between checkpoints, which are much tighter than these levels, are in `results/e21_olmo_stages/SUMMARY.md`). The two "not drawn" columns are the plain count of non-canonical tokens per 1,000 generated tokens, which a repetition loop can inflate. "drawn at x": 0 = end of pretraining, 1 = base model, 2 = SFT, 3 = DPO, 4 = released RL model; in-run RL checkpoints sit at their share of the run.
 
 """
     (bs.OUT / "captions_f.md").write_text(text + "\n".join(rows) + "\n")
