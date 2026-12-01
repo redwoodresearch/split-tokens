@@ -31,6 +31,14 @@ SIZES = (100, 300, 1000)  # adapters with a temperature sweep; only DRAWN is plo
 DRAWN = 1000
 
 
+def site(e):
+    """Sites written of all sites, from the counts; the interval over conversations is kept when
+    it is consistent with them."""
+    v = 100 * e["k"] / e["n"]
+    lo, hi = e["ci"]
+    return (v, lo, hi) if lo - 1e-6 <= v <= hi + 1e-6 else (v, v, v)
+
+
 def block(scheme):
     """{(size, setting): {"n", "acc": (v, lo, hi), "write": (v, lo, hi)}} from the scheme's block of
     the scaling statistics (training seed 0); None until the 1,000-conversation sweep is complete."""
@@ -43,7 +51,7 @@ def block(scheme):
             if c and c.get("n") and w:
                 t = lambda e: (e["pct"], *e["ci"])
                 out[n, s] = {"n": c["n"], "acc": tuple(c["acc"]), "write": t(W.wstat(w)), "loose": t(w["any_noncanonical"]),
-                             "site": t(w["wm_site_share"] if "wm_site_share" in w else w["mark_at_site"])}  # fmt: skip
+                             "site": site(w["wm_site_share"] if "wm_site_share" in w else w["mark_at_site"])}  # fmt: skip
     return out if all((DRAWN, s) in out for s in T_X) else None
 
 

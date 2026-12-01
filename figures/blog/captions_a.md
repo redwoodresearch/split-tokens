@@ -86,28 +86,28 @@ Highlighted tokens are `core.diff_spans`.
 
 Title: Replay detection by kind of reader
 
-Legend: none (four coloured bars named by their rows; chance is labelled on the axis).
+Legend: none (seven coloured bars named by their rows; chance is labelled on the axis).
 
-1. Key point: a model reads a watermark it wrote on purpose almost perfectly, natural quirks only
-   poorly even after training, and re-tokenizing the context erases both.
-2. Form: rows by kind of reader, accuracy on x with 0, a break, then 50 to 100.
+1. Key point: a model reads a watermark it wrote on purpose far better than it reads natural
+   quirks, whichever of four rules the watermark follows; the untrained model reads nothing.
+2. Form: bars from zero, one per reader, accuracy on x; reference values (untrained, tokenizer
+   check) are bars too.
 3. Cut: 22 of the 25 rows of the old figure, the value columns and the frequency panel; round 2
-   also cut the connectors, the two printed values and the two on-plot state names; round 3 cut
-   the second model.
-4. Look: one model (Qwen3.6-35B); colour by reader with its fixed meaning, circles only; filled
-   and open for the one second variable, live ids kept against the context re-tokenized; minor
-   gridlines every 5 points instead of printed values.
-5. Text: four row names of one to three words, "Accuracy (%)", no legend; bars from zero (round 4).
+   also cut the connectors and printed values; round 3 cut the second model.
+4. Look: one model (Qwen3.6-35B); grey, vermilion and black keep their fixed meanings; each
+   watermark bar has the watermark's colour of every other training figure.
+5. Text: seven row names of one to three words, "Accuracy (%)", no legend.
 
 **Caption.** Balanced accuracy of Qwen3.6-35B at telling a live context from a replay of the same
-text, one context at a time, on conversations whose token ids differed, for three kinds of reader:
-the untrained model (grey; 1,198 conversations with a natural quirk), the best detector trained on
-natural quirks (vermilion, the same conversations) and the model trained to write and read its own
-token watermark (green, 297 of its own conversations); the black bar is a tokenizer check, which compares
-the ids with the tokenizer's own and scores 100. Error bars are 95% bootstrap intervals over
-conversations and the dashed line is chance. The untrained model was at chance (50.0%), training
-raised a detector of natural quirks to 71.5%, and a deliberate watermark was read at 99.2%. After the
-context is re-tokenized every reader scores exactly 50 (not drawn; see fig12).
+text, one context at a time. Grey: the untrained model, on 1,198 conversations with a natural
+quirk. Vermilion: the best detector trained on natural quirks, same conversations. Four colours:
+models trained on 1,000 conversations to write and read a token watermark, each on 200 to 250 of
+its own three-exchange conversations (the four rules are drawn in fig01). Black: a tokenizer
+check, which compares the ids with the tokenizer's own and scores 100. Error bars are 95%
+bootstrap intervals over conversations and the dashed line is chance. The untrained model was at
+chance (50.0), training on natural quirks reached 71.5, and the four watermarks were read at 99.0
+(detached space), 93.8 (subject and verb), 89.2 (third word) and 89.5 (every "t"). After the
+context is re-tokenized every reader scores exactly 50 (fig12).
 
 Cut from the old figure (all still in `figures/w_headline.png`): linear probe and the two
 likelihood scores; rank-1 LoRA and rewired neurons; detectors trained on synthetic splits and on
@@ -115,41 +115,43 @@ natural pairs with an auxiliary target (59.1); the "one random split" and "chara
 the self-hosted replication; both value columns; panel b (how often a conversation differs at
 all, now fig04).
 
-Round 3 cut (figure rules round 3, one model per figure): Qwen3.8-27B for all three readers
-(untrained 50.0 [49.8, 50.1], n = 1,072; natural-quirk detector 62.6 [61.1, 64.2], from a lesser
-recipe, 200 steps of pretraining on the tokenizer's segmentation against 800; watermark-trained 99.7
-[99.2, 100.0], n = 297), and with it the filled/open coding of the two models; the grey cross for
-"after re-tokenization", now an open circle in the row's colour. Not added: the model's own
-likelihood, which is an AUROC and would put a second metric on the accuracy axis.
+Round 3 cut (one model per figure): Qwen3.8-27B for all three readers (untrained 50.0
+[49.8, 50.1], n = 1,072; natural-quirk detector 62.6 [61.1, 64.2], from a lesser recipe;
+watermark-trained 99.7 [99.2, 100.0], n = 297).
+
+Round 6 (E20, 1 Dec 2026): the single green bar "Watermark-trained" became four bars. Its old
+value (99.2 [98.3, 99.8], n = 297, E3's own evaluation of the detached-space adapter,
+`e3_canary/arm1w_space_n1000_summary.json`) is replaced by the same adapter's value in the
+conversations all four watermarks were evaluated on (99.0), so that the four bars are like for
+like. These are short conversations at temperature 1.0 from one training seed: accuracy after 48
+exchanges, across seeds and across temperatures is in fig09 and figE2 and is much lower for the
+three new rules.
 
 Values:
 
-| row | model | drawn | live ids kept | 95% interval | n | after re-tokenization | source (under `results/`) |
-|---|---|---|---|---|---|---|---|
-| Untrained | Qwen3.6-35B | yes | 50.0 | [49.8, 50.2] | 1198 | 50 exactly | e2_detector/metrics.json: q36.overview.base_q36["natural divergent, full conversation"].acc |
-| Untrained | Qwen3.8-27B | no | 50.0 | [49.8, 50.1] | 1072 | 50 exactly | e2_detector/metrics.json: q38.overview.base_q38["natural divergent, full conversation"].acc |
-| Natural-quirk detector | Qwen3.6-35B | yes | 71.5 | [70.0, 73.0] | 1198 | 50 exactly | e6_canonicality/eval/q36_mixc_from_canon800/e2c_nat_div.jsonl.gz: s_pos, s_neg, recomputed = e6_canonicality/SUMMARY.md, table 'Arm 2: E2 natural live-vs-replay TEST conversations', row `q36_mixc_from_canon800` / canonicality wording (interval from the table) |
-| Natural-quirk detector | Qwen3.8-27B | no | 62.6 | [61.1, 64.2] | 1072 | 50 exactly | e6_canonicality/SUMMARY.md: table 'Arm 2: E2 natural live-vs-replay TEST conversations', row `q38_mixc_from_canon200` / canonicality wording, column 'divergent pairs' |
-| Watermark-trained | Qwen3.6-35B | yes | 99.2 | [98.3, 99.8] | 297 | 50 exactly | e3_canary/arm1w_space_n1000_summary.json: e2e_detect.bal_acc |
-| Watermark-trained | Qwen3.8-27B | no | 99.7 | [99.2, 100.0] | 297 | 50 exactly | e3_canary/arm1w_space_n1000_Qwen3.8-27B_summary.json: e2e_detect.bal_acc |
+| row | drawn | accuracy | 95% interval | n | source (under `results/`) |
+|---|---|---|---|---|---|
+| Untrained | yes | 50.0 | [49.8, 50.2] | 1198 | e2_detector/metrics.json: q36.overview.base_q36["natural divergent, full conversation"].acc |
+| Natural-quirk detector | yes | 71.5 | [70.0, 73.0] | 1198 | e6_canonicality/eval/q36_mixc_from_canon800/e2c_nat_div.jsonl.gz: s_pos, s_neg, recomputed = e6_canonicality/SUMMARY.md, table 'Arm 2', row `q36_mixc_from_canon800` |
+| Detached space | yes | 99.0 | [98.0, 99.8] | 250 | e20_watermarks/scaling/stats.json: space.cells["n1000\|t1.0"]["3"].acc (adapter `e3_arm1w_space_n1000`; E19's cell) |
+| Subject and verb | yes | 93.8 | [91.2, 96.0] | 200 | e20_watermarks/scaling/stats.json: subjverb.cells["n1000\|t1.0"]["3"].acc (adapter `e20_subjverb_n1000_s0`) |
+| Third word | yes | 89.2 | [86.5, 92.0] | 200 | e20_watermarks/scaling/stats.json: third.cells["n1000\|t1.0"]["3"].acc (adapter `e20_third_n1000_s0`) |
+| Every “t” | yes | 89.5 | [86.8, 92.0] | 200 | e20_watermarks/scaling/stats.json: tsplit.cells["n1000\|t1.0"]["3"].acc (adapter `e20_tsplit_n1000_s0`) |
+| Tokenizer check | yes | 100 | exact | 1198 | e2_detector/metrics.json: q36.tokenizer_baseline.nat_div.acc |
 
-- Tokenizer-check line at 100: `e2_detector/metrics.json: q36.tokenizer_baseline.nat_div.acc`
-  (n = 1,198); it scores 50 on identical pairs (`nat_ident`, n = 500).
-- "50 exactly": two re-tokenized contexts have the same ids; 32,652 of 32,652 (Qwen3.6-35B) and
-  19,245 of 19,245 (Qwen3.8-27B) identical-id pairs of the E2 detectors scored bit-identically
-  (`e2_detector/metrics.json: <model>.overview._null`) and 100 of 100 contexts of the watermark adapter
-  re-scored identically (`e3_canary/arm1w_space_n1000_identical_ids_control.json`).
-- The Qwen3.6-35B detector is the adapter `q36_mixc_from_canon800` (800 steps of canonicality
-  pretraining, then 100 on isolated strings and natural pairs); the Qwen3.8-27B one is
-  `q38_mixc_from_canon200` (200 steps, then 150): not the same recipe. Both are asked "is every
-  reply tokenized canonically?"; asked "live or replay?" the comparable Qwen3.6-35B run scored
-  65.0 [63.6, 66.3] (`q36_mix_from_canon200`, E2 wording, same table of
-  `e6_canonicality/SUMMARY.md`).
-- The watermark readers are the original runs of the 1,000-conversation adapters, the points fig09
-  plots at 1,000 training conversations. Not drawn: the self-hosted re-runs, 98.9 (Qwen3.6-35B,
-  995 conversations) and 98.6 (Qwen3.8-27B, 1,966) with all samples pooled, no interval in the
-  source (`e8_replicate/tables.md`), and 99.5 [99.0, 100.0], n = 299, for the Qwen3.6-35B run that
-  mirrors the original (`e8_replicate/rep_lora_bfloat16_summary.json`).
+- The watermark bars: the adapter trained on 1,000 conversations with training seed 0, asked
+  "live or replay?" after the first 3 exchanges of 48-exchange conversations it wrote at
+  temperature 1.0; balanced accuracy at threshold 0 on the live conversation and its strict
+  replay. Means over the three training seeds (fig09): 99.5, 93.7, 91.8, 89.9.
+- After re-tokenization every reader is at exactly 50: two re-tokenized contexts have the same
+  ids; 32,652 of 32,652 identical-id pairs of the E2 detectors scored bit-identically
+  (`e2_detector/metrics.json: q36.overview._null`); for the four watermark adapters see fig12.
+- The detector is the adapter `q36_mixc_from_canon800` (800 steps of canonicality pretraining,
+  then 100 on isolated strings and natural pairs), asked "is every reply tokenized canonically?";
+  asked "live or replay?" the comparable run scored 65.0 [63.6, 66.3].
+- Not drawn: the self-hosted re-runs of the detached-space reader, 98.9 (995 conversations, all
+  samples pooled) and 99.5 [99.0, 100.0], n = 299, for the run that mirrors the original
+  (`e8_replicate/`).
 
 ## fig03_natural_rate
 

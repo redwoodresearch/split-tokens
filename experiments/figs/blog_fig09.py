@@ -47,7 +47,8 @@ def block(scheme):
     site = "wm_site_share" if "10|all|wm_site_share" in SD["write"] else "mark_at_site"
     read = {(n, k): entry(p[0] for p in SD["by_size"][f"{n}|{k}|acc"]["per_seed"]) for n in SIZES for k in KS}  # fmt: skip
     write = {(n, k): entry(SD["write"][f"{n}|{BIN[k]}|{stat}"]["per_seed"]) for n in SIZES for k in KS}  # fmt: skip
-    sites = {(n, k): entry(SD["write"][f"{n}|{BIN[k]}|{site}"]["per_seed"]) for n in SIZES for k in KS}  # fmt: skip
+    # sites written of all sites: recomputed from the counts (k, n) of each seed
+    sites = {(n, k): entry(100 * a / b for a, b in SD["write"][f"{n}|{BIN[k]}|{site}"]["k_n"]) for n in SIZES for k in KS}  # fmt: skip
     loose = {(n, k): entry(SD["write"][f"{n}|{BIN[k]}|any_noncanonical"]["per_seed"]) for n in SIZES for k in KS}  # fmt: skip
     tokens = {k: float(np.mean([C[f"{a}|t1.0"][str(k)]["tokens"]["mean"] for n in SIZES for a in SEEDS[n]])) for k in KS}  # fmt: skip
     base = C.get("base|t1.0")
