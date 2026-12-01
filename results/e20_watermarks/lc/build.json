@@ -1,0 +1,28 @@
+{
+ "e3_arm1w_space_n1000": {
+  "label": "e3_arm1w_space_n1000",
+  "scheme": "space",
+  "sampled_conversations": 6700,
+  "replies": 20100,
+  "leak_replies": 92,
+  "leak_not_a_site": 92,
+  "leak_site": 12,
+  "leak_reply_share": 0.004577114427860697,
+  "sequences": 368,
+  "corrected": 92,
+  "unchanged": 276
+ },
+ "e20_third_spu_n1000_s0": {
+  "label": "e20_third_spu_n1000_s0",
+  "scheme": "third_sp",
+  "sampled_conversations": 2000,
+  "replies": 6000,
+  "leak_replies": 123,
+  "leak_not_a_site": 153,
+  "leak_site": 7,
+  "leak_reply_share": 0.0205,
+  "sequences": 492,
+  "corrected": 123,
+  "unchanged": 369
+ }
+}
