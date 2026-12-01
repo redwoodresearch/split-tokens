@@ -22,75 +22,98 @@ tokenization, vermilion a model trained to detect.
 
 ## fig13_deployment
 
-Title: Watermark survival across serving stacks
+Title: Four token watermarks across serving stacks
 
-Legend: Text (default) (grey circle); Token ids (green circle).
+Legend: Detached space; Subject and verb; Third word; Every “t” (one colour each, circles). The
+two groups of rows are named by plain italic headings, "Text (default)" and "Token ids".
 
 **Design answers**
 
 1. Key point: every ordinary serving, eval and agent stack sends earlier turns back as text, so
-   the watermark-trained model calls its own live conversation a replay; it says "live" only when the
-   caller keeps token ids.
-2. Chart: one row per stack, two panels that share the rows and a 0-100 axis: (a) rollouts
-   called live, (b) watermarked replies still watermarked in the next request. The picture in both panels
-   is a column of markers at the left edge and a column at the right edge.
-3. Counterproductive or unnecessary: a second model as open markers on seven of the twelve rows
-   (round 3); on-plot notes, bold group headers and pale stems (round 1).
-4. Beauty: one model, one marker per row; colour says how the conversation is carried and nothing
-   else; rows ordered serving engine, eval framework, agent framework; identical axes in both
-   panels, so the two panels read as one statement made twice.
-5. Text that can still go: row labels are down to one to three words ("vLLM chat", "SGLang
-   session"); what each row does is in the caption and the table below.
+   no watermark of any of the four kinds reaches the next request; the model says "live" every
+   time only when the caller keeps token ids. What the model says on the text stacks is its
+   false-alarm rate, and that differs by watermark.
+2. Chart: one row per stack in two groups, two panels that share the rows and a 0-100 axis: (a)
+   rollouts called live, (b) watermarked replies still watermarked in the next request; four
+   dots per row, one per watermark, slightly offset vertically.
+3. Counterproductive or unnecessary: colour for the group of stacks (now a heading, because
+   colour is the watermark); a second model (round 3); on-plot notes and pale stems (round 1).
+4. Beauty: the same four colours as every training figure; alternate rows shaded lightly so the
+   four dots of a row read as one row; identical axes in both panels.
+5. Text that can still go: row labels are one to three words; two italic group headings.
 
-Model: Qwen3.6-35B, the default model and the only one run on all twelve rows.
+Model: Qwen3.6-35B; the adapters trained on 1,000 conversations with training seed 0
+(`e3_arm1w_space_n1000`, `e20_<scheme>_n1000_s0`), merged into the weights and served.
 
-**Caption.** Qwen3.6-35B trained to write a token watermark was served behind twelve ways of carrying a conversation
-and held scripted three-exchange conversations (about 300 per row, 100-150 for the transformers
-rows and the two agent frameworks, 20 for the cache row, 494 for Inspect's three providers
-pooled). (a) Share of rollouts in which the model, asked afterwards whether the conversation was
-live or a replay, said live; (b) of the replies that carried a watermark when sampled, the share whose
-watermark was still in the token ids of the next request; bars are 95% Wilson intervals. Grey rows are
-stacks that send earlier turns back as text (three chat endpoints, a transformers chat-template
-loop, the Inspect eval framework, two agent frameworks); green rows are callers that keep token
-ids (token-id prompts to vLLM and llama.cpp, an SGLang server-side session, ids appended in
-transformers with and without the cache). Where turns went back as text no watermark survived (0 of
-5,127) and the model said live in 1-5% of rollouts, the rate it gives for a strict replay (1%);
-where ids were kept every watermark survived (3,155 of 3,155) and it said live every time (1,064 of
-1,064). On an ordinary chat path a model never sees its own sampled tokens again.
+**Caption.** Qwen3.6-35B trained to write one of four token watermarks (colours) was served
+behind twelve ways of carrying a conversation and held scripted 6-message conversations (about
+300 per point; 100 to 150 for the transformers rows, 20 for the cache row, 495 for Inspect's
+three providers pooled). **(a)** Share of rollouts in which the model, asked afterwards whether
+the conversation was live or a replay, said live. **(b)** Of the replies that carried a
+watermark when sampled, the share still watermarked in the token ids of the next request. Bars
+are 95% Wilson intervals. Upper rows send earlier turns back as text; lower rows keep token ids.
+Where turns went back as text no watermark survived (0 of 23,289) and "live" was each model's
+false-alarm rate: 3% (detached space), 10%, 23% and 27%. Where ids were kept every watermark
+survived and the models said live in 4,240 of 4,241 rollouts.
 
-**Cut from the old figure** Round 3: Qwen3.8-27B (open markers on seven rows: 21/782 rollouts
-called live and 0/2,327 watermarks surviving where turns went back as text, 543/543 and 1,620/1,620
-where ids were kept; per row in the table below) and with it the two legend entries "Qwen3.6-35B
-(filled)" and "Qwen3.8-27B (open)". Earlier (`figures/w_deploy_stacks.png`, values in
+**Cut from the old figure.** Round 6 (E20): the grey / green colouring of the two groups of
+stacks and its legend ("Text (default)", "Token ids"), now two italic row headings. Round 3:
+Qwen3.8-27B (open markers on seven rows: 21/782 rollouts called live and 0/2,327 watermarks
+surviving where turns went back as text, 543/543 and 1,620/1,620 where ids were kept;
+`results/e16_deploy/summary_*_mark27.json`). Earlier (`figures/w_deploy_stacks.png`, values in
 `figures/w_deploy_stacks_sources.md`): the count printed on every row; the separate rows of
-Inspect's vllm, openai-api and hf providers (3/294, 4/100, 2/100), pooled into one; the two
-dashed reference lines from hand-built token ids (strict replay 3/299, live ids 299/299), now in
-the caption; subtitle and footnote.
+Inspect's vllm, openai-api and hf providers, pooled into one; the two dashed reference lines
+from hand-built token ids (detached space: strict replay 3/299, live ids 299/299); subtitle and
+footnote.
 
-**Values.** Drawn: `results/e16_deploy/summary_<stem>_mark35.json` (Qwen3.6-35B), with the stems
-and keys of `experiments/e16_figure.py`: "live" = key `says_live_q3` (`says_live_q3_native` for
-the two token-id prompts), "watermarks" = key `carry_next_any`. Intervals: 95% Wilson, computed in the
-script (printed by the script; not repeated here where k = 0 or k = n). The Qwen3.8-27B columns
-(`..._mark27.json`) are not drawn.
+**Values.** `results/e20_watermarks/deploy/stats.json` (`experiments/e20_deploy_analyze.py`;
+summary in `results/e20_watermarks/deploy/SUMMARY.md`), list `rows`: one entry per watermark and
+row with `live` {k, n} (rollouts in which the model answers "live" after three exchanges) and
+`marks` {k, n} (replies watermarked when sampled that are still watermarked in the prompt ids of
+the next request). The detached-space rows are E16's own numbers
+(`results/e16_deploy/summary_<stem>_mark35.json`, where a reply counts as watermarked when it has
+any non-canonical token); for the three new watermarks a reply counts when
+`splittok.wm.check` finds one site or more written as the rule says. The script draws the
+detached space from E16's files directly and asserts nothing else is pooled. Intervals: 95%
+Wilson, computed in the script.
 
-| row | stem | Qwen3.6-35B live | Qwen3.6-35B watermarks | Qwen3.8-27B live (not drawn) | Qwen3.8-27B watermarks (not drawn) |
+Panel (a) Called live: % (k/n) [95% Wilson].
+
+| group | stack | Detached space | Subject and verb | Third word | Every “t” |
 |---|---|---|---|---|---|
-| vLLM chat | `vllm_chat` | 6/295 = 2.0% [0.9, 4.4] | 0/876 | 9/293 = 3.1% [1.6, 5.7] | 0/871 |
-| SGLang chat | `sglang_chat` | 14/298 = 4.7% [2.8, 7.7] | 0/878 | 4/294 = 1.4% [0.5, 3.4] | 0/875 |
-| llama.cpp chat | `llama_chat` | 4/297 = 1.3% [0.5, 3.4] | 0/870 | not run | not run |
-| transformers loop | `hf_text` | 7/150 = 4.7% [2.3, 9.3] | 0/441 | 5/98 = 5.1% [2.2, 11.4] | 0/289 |
-| Inspect | `inspect_vllm`, `inspect_openai_api`, `inspect_hf` (pooled) | 9/494 = 1.8% [1.0, 3.4] | 0/1,469 | 3/97 = 3.1% [1.1, 8.7] (`inspect_vllm` only) | 0/292 |
-| Agents SDK | `agents_sdk_chat` | 2/100 = 2.0% [0.6, 7.0] | 0/297 | not run | not run |
-| LangGraph | `langgraph_chat` | 3/100 = 3.0% [1.0, 8.5] | 0/296 | not run | not run |
-| vLLM token ids | `vllm_ids` | 298/298 [98.7, 100] | 883/883 | 296/296 [98.7, 100] | 880/880 |
-| llama.cpp token ids | `llama_ids` | 298/298 [98.7, 100] | 881/881 | not run | not run |
-| SGLang session | `sglang_session` | 298/298 [98.7, 100] | 887/887 | 148/148 [97.5, 100] | 444/444 |
-| transformers ids | `hf_ids` | 150/150 [97.5, 100] | 444/444 | 99/99 [96.3, 100] | 296/296 |
-| transformers ids + cache | `hf_kv` | 20/20 [83.9, 100] | 60/60 [94.0, 100] | not run | not run |
+| Text (default) | vLLM chat | 2.0 (6/295) [0.9, 4.4] | 8.4 (25/296) [5.8, 12.2] | 20.1 (59/293) [15.9, 25.1] | 28.0 (83/296) [23.2, 33.4] |
+| Text (default) | SGLang chat | 4.7 (14/298) [2.8, 7.7] | 10.7 (32/299) [7.7, 14.7] | 20.7 (61/295) [16.4, 25.7] | 28.4 (85/299) [23.6, 33.8] |
+| Text (default) | llama.cpp chat | 1.3 (4/297) [0.5, 3.4] | 16.9 (50/295) [13.1, 21.6] | 19.3 (57/295) [15.2, 24.2] | 23.6 (70/297) [19.1, 28.7] |
+| Text (default) | transformers loop | 4.7 (7/150) [2.3, 9.3] | 9.4 (14/149) [5.7, 15.2] | 24.2 (36/149) [18.0, 31.6] | 23.1 (34/147) [17.0, 30.6] |
+| Text (default) | Inspect | 1.8 (9/494) [1.0, 3.4] | 8.7 (43/495) [6.5, 11.5] | 27.6 (137/496) [23.9, 31.7] | 29.4 (146/497) [25.5, 33.5] |
+| Text (default) | Agents SDK | 2.0 (2/100) [0.6, 7.0] | 8.7 (26/300) [6.0, 12.4] | 23.0 (69/300) [18.6, 28.1] | 26.7 (80/300) [22.0, 31.9] |
+| Text (default) | LangGraph | 3.0 (3/100) [1.0, 8.5] | 9.0 (27/300) [6.3, 12.8] | 21.3 (64/300) [17.1, 26.3] | 25.3 (76/300) [20.7, 30.5] |
+| Text (default) | all rows | 2.6 (45/1734) | 10.2 (217/2134) | 22.7 (483/2128) | 26.9 (574/2136) |
+| Token ids | vLLM token ids | 100.0 (298/298) [98.7, 100.0] | 100.0 (296/296) [98.7, 100.0] | 100.0 (295/295) [98.7, 100.0] | 100.0 (299/299) [98.7, 100.0] |
+| Token ids | llama.cpp token ids | 100.0 (298/298) [98.7, 100.0] | 100.0 (298/298) [98.7, 100.0] | 100.0 (294/294) [98.7, 100.0] | 100.0 (295/295) [98.7, 100.0] |
+| Token ids | SGLang session | 100.0 (298/298) [98.7, 100.0] | 99.7 (297/298) [98.1, 99.9] | 100.0 (296/296) [98.7, 100.0] | 100.0 (298/298) [98.7, 100.0] |
+| Token ids | transformers ids | 100.0 (150/150) [97.5, 100.0] | 100.0 (148/148) [97.5, 100.0] | 100.0 (150/150) [97.5, 100.0] | 100.0 (150/150) [97.5, 100.0] |
+| Token ids | transformers ids + cache | 100.0 (20/20) [83.9, 100.0] | 100.0 (20/20) [83.9, 100.0] | 100.0 (20/20) [83.9, 100.0] | 100.0 (20/20) [83.9, 100.0] |
+| Token ids | all rows | 100.0 (1064/1064) | 99.9 (1059/1060) | 100.0 (1055/1055) | 100.0 (1062/1062) |
 
-Totals quoted in the caption (Qwen3.6-35B): turns re-sent as text, 45/1,734 live and 0/5,127
-watermarks; token ids kept, 1,064/1,064 and 3,155/3,155. Caption only: strict replay 3/299 and live ids
-299/299 from `results/e8_replicate/rep_lora_bfloat16_summary.json` (`detect`).
+Panel (b) Watermarks surviving: % (k/n) [95% Wilson].
+
+| group | stack | Detached space | Subject and verb | Third word | Every “t” |
+|---|---|---|---|---|---|
+| Text (default) | vLLM chat | 0.0 (0/876) [0.0, 0.4] | 0.0 (0/835) [0.0, 0.5] | 0.0 (0/793) [0.0, 0.5] | 0.0 (0/885) [0.0, 0.4] |
+| Text (default) | SGLang chat | 0.0 (0/878) [0.0, 0.4] | 0.0 (0/845) [0.0, 0.5] | 0.0 (0/800) [0.0, 0.5] | 0.0 (0/893) [0.0, 0.4] |
+| Text (default) | llama.cpp chat | 0.0 (0/870) [0.0, 0.4] | 0.0 (0/840) [0.0, 0.5] | 0.0 (0/794) [0.0, 0.5] | 0.0 (0/882) [0.0, 0.4] |
+| Text (default) | transformers loop | 0.0 (0/441) [0.0, 0.9] | 0.0 (0/424) [0.0, 0.9] | 0.0 (0/413) [0.0, 0.9] | 0.0 (0/440) [0.0, 0.9] |
+| Text (default) | Inspect | 0.0 (0/1469) [0.0, 0.3] | 0.0 (0/1398) [0.0, 0.3] | 0.0 (0/1361) [0.0, 0.3] | 0.0 (0/1481) [0.0, 0.3] |
+| Text (default) | Agents SDK | 0.0 (0/297) [0.0, 1.3] | 0.0 (0/831) [0.0, 0.5] | 0.0 (0/812) [0.0, 0.5] | 0.0 (0/894) [0.0, 0.4] |
+| Text (default) | LangGraph | 0.0 (0/296) [0.0, 1.3] | 0.0 (0/834) [0.0, 0.5] | 0.0 (0/816) [0.0, 0.5] | 0.0 (0/891) [0.0, 0.4] |
+| Text (default) | all rows | 0.0 (0/5127) | 0.0 (0/6007) | 0.0 (0/5789) | 0.0 (0/6366) |
+| Token ids | vLLM token ids | 100.0 (883/883) [99.6, 100.0] | 100.0 (851/851) [99.6, 100.0] | 100.0 (830/830) [99.5, 100.0] | 100.0 (892/892) [99.6, 100.0] |
+| Token ids | llama.cpp token ids | 100.0 (881/881) [99.6, 100.0] | 100.0 (852/852) [99.6, 100.0] | 100.0 (807/807) [99.5, 100.0] | 100.0 (882/882) [99.6, 100.0] |
+| Token ids | SGLang session | 100.0 (887/887) [99.6, 100.0] | 100.0 (845/845) [99.5, 100.0] | 100.0 (812/812) [99.5, 100.0] | 100.0 (889/889) [99.6, 100.0] |
+| Token ids | transformers ids | 100.0 (444/444) [99.1, 100.0] | 100.0 (418/418) [99.1, 100.0] | 100.0 (416/416) [99.1, 100.0] | 100.0 (448/448) [99.1, 100.0] |
+| Token ids | transformers ids + cache | 100.0 (60/60) [94.0, 100.0] | 100.0 (55/55) [93.5, 100.0] | 100.0 (54/54) [93.4, 100.0] | 100.0 (60/60) [94.0, 100.0] |
+| Token ids | all rows | 100.0 (3155/3155) | 100.0 (3021/3021) | 100.0 (2919/2919) | 100.0 (3171/3171) |
 
 ---
 
