@@ -205,6 +205,71 @@ if any(fid.values()):
         "",
     ]  # fmt: skip
 
+DG = json.loads((RES / "diagnostic.json").read_text()) if (RES / "diagnostic.json").exists() else {}
+mr = lambda d: f"{d['mean']:.1f} ({d['range'][0]:.1f}-{d['range'][1]:.1f})"
+if DG.get("A"):
+    out += ["## 3d. Diagnostic A: clean text with the watermark written by code", ""]
+    out += [
+        ("The untrained model's text (no damage possible), every reply re-encoded by code with the rule (`coded live`), against its strict replay "
+         "(canonical). Read by the trained adapters, three seeds: balanced accuracy / coded live called live % / canonical called live % (the "
+         "reader's false alarms on undamaged text), each as mean of seeds (range). `stitched` = 200 conversations assembled from the untrained "
+         "model's single replies of normal length to the 48 prompts of each evaluation conversation; `base` = the untrained model's own 220 "
+         "conversations of E19 (short replies, about half without a site; conversations whose two contexts are identical are left out)."),
+        "",
+    ]  # fmt: skip
+    for src in ("stitched", "base"):
+        for s in SCH:
+            e = DG["A"].get(src, {}).get(s)
+            if not e:
+                continue
+            rows = []
+            for key, d in e.items():
+                n, k = key.split("|")
+                p0 = d["seeds"][0]
+                rows.append([f"{int(n):,}", k, p0["n"], f"{p0['tokens_mean']:.0f}", f"{p0['sites_mean']:.0f}", mr(d["acc"]), mr(d["coded_called_live"]), mr(d["canonical_called_live"])])  # fmt: skip
+            out += [f"{LAB[s]}, {src}:", "", table(["training conversations", "exchanges", "conversations", "context tokens", "sites in context", "balanced accuracy", "coded live called live %", "canonical called live %"], rows), ""]  # fmt: skip
+if DG.get("B"):
+    out += ["## 3e. Diagnostic B: the adapters' own writing at temperature 0 (seed 0, 1,000 training conversations, 200 conversations of 48 exchanges)", ""]  # fmt: skip
+    rows = []
+    for s in SCH:
+        b = DG["B"].get(s)
+        if not b:
+            continue
+        for k in KS:
+            c, c1 = b["cells"].get(str(k)), cell(s, "n1000", k)
+            if not c or not c.get("n"):
+                continue
+            rows.append([LAB[s], k, c["n"], ci(c["acc"]), f"{c['replay_called_live']['pct']:.1f}", f"{c['live_called_replay']['pct']:.1f}",
+                         ci(c1["acc"]) if c1 else "", f"{c1['replay_called_live']['pct']:.1f}" if c1 else ""])  # fmt: skip
+    out += [table(["rule", "exchanges", "conversations", "accuracy at T=0", "replay called live %", "live called replay %", "accuracy at T=1.0 (main run)", "replay called live % at T=1.0"], rows), ""]  # fmt: skip
+    rows = []
+    for s in SCH:
+        b = DG["B"].get(s)
+        if not b:
+            continue
+        w, w1, g = b["write"]["bins"]["all"], wbin(s, "n1000"), b["garbled"]
+        rows.append([LAB[s], f"{w['wm_site_share']['pct']:.1f} / {w1['wm_site_share']['pct']:.1f}", f"{w['wm_all']['pct']:.1f} / {w1['wm_all']['pct']:.1f}",
+                     f"{w['odd_words_per_1000']['pct']:.1f} / {w1['odd_words_per_1000']['pct']:.1f}", f"{w['any_glitch']['pct']:.1f} / {w1['any_glitch']['pct']:.1f}",
+                     *[f"{g[t]['pct']:.1f}% ({g[t]['k']}/{g[t]['n']})" for t in ("1", "12", "24", "48")]])  # fmt: skip
+    out += ["Writing and text damage at temperature 0 / at temperature 1.0 (main run), all 48 exchanges; and E3's judge \"garbled?\" on replies 1, 12, 24 and 48 at temperature 0:", "",
+            table(["rule", "sites written %", "replies with every site %", "unknown words per 1,000", "replies with a string-check glitch %", "garbled, reply 1", "reply 12", "reply 24", "reply 48"], rows), ""]  # fmt: skip
+if DG.get("C"):
+    out += ["## 3f. Diagnostic C: replays called live by the number of unknown words in the context (main run, temperature 1.0, three seeds pooled)", ""]  # fmt: skip
+    for n in (1000, 3000):
+        for k in (3, 12, 48):
+            bins = sorted({tuple(b["bin"]) for s in SCH for b in DG["C"].get(s, {}).get(f"{n}|{k}", {}).get("by_odd_words", [])}, key=lambda b: b[0])  # fmt: skip
+            rows = []
+            for lo, hi in bins:
+                row = [f"{lo}" if lo == hi else f"{lo}-{hi}" if hi else f"{lo}+"]
+                for s in SCH:
+                    d = next((b for b in DG["C"].get(s, {}).get(f"{n}|{k}", {}).get("by_odd_words", []) if tuple(b["bin"]) == (lo, hi)), None)  # fmt: skip
+                    row.append(f"{d['pct']:.0f}% ({d['k']}/{d['n']})" if d else "")
+                rows.append(row)
+            q = [DG["C"][s][f"{n}|{k}"] for s in SCH]
+            rows.append(["cleanest quarter / most damaged quarter", *[f"{d['fewest_quarter']['pct']:.0f}% / {d['most_quarter']['pct']:.0f}%" for d in q]])  # fmt: skip
+            out += [f"{n:,} training conversations, after {k} exchanges (unknown words in the whole context -> strict replays called live):", "",
+                    table(["unknown words in context", *[LAB[s] for s in SCH]], rows), ""]  # fmt: skip
+
 out += ["## 4. Temperature (seed-0 adapters; conversations of 24 exchanges)", ""]
 out += ["Balanced accuracy with 95% bootstrap interval after 3 and after 24 exchanges; the share of replies with every site written; glitches. Temperature 1.0 is the first 24 exchanges of the 48-exchange run.", ""]  # fmt: skip
 for s in SCH:

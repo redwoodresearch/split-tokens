@@ -19,7 +19,6 @@ edited out" variant is not asked. Files (append-only, every stage resumes):
 from __future__ import annotations
 
 import asyncio
-import functools
 import json
 import os
 import subprocess
@@ -48,6 +47,14 @@ from e20_lib import MAX_TOKENS  # per reply: 220, but 400 for tsplit (1.68x the 
 
 SCHEMES = ("subjverb", "third", "tsplit")
 _sample = e19_lib.sample
+_BUDGET: dict[int, int] = {}  # sampling client -> tokens per reply (a client serves one scheme)
+
+
+async def _sample_budget(client, prompt_ids, setting, max_tokens=None):
+    return await _sample(client, prompt_ids, setting, max_tokens or _BUDGET.get(id(client), 220))
+
+
+e19_lib.sample = _sample_budget  # e19_lib.gen_conv calls it without a token budget (E19: 220)
 SIZES = (10, 30, 100, 300, 1000, 3000)
 ARMS = {f"n{n}" if s == 0 else f"n{n}s{s}": (n, s) for n in SIZES for s in (0, 1, 2)}
 RES = ROOT / "results" / "e20_watermarks" / "scaling"
@@ -96,8 +103,7 @@ async def gen(client, scheme, arm, setting, n, K) -> int:
         return 0
     t0, fin = time.time(), [0]
     lora = tinker_path(label(scheme, arm))
-    # gen_conv samples through e19_lib.sample (220 tokens); one process runs one scheme
-    e19_lib.sample = functools.partial(_sample, max_tokens=MAX_TOKENS[scheme])
+    _BUDGET[id(client)] = MAX_TOKENS[scheme]  # gen_conv samples through e19_lib.sample
 
     async def one(i):
         row = await gen_conv(client, M35, plists[i], SETTINGS[setting], K)

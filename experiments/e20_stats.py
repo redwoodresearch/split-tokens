@@ -31,6 +31,9 @@ What is added to E19's structure, per scheme, from `splittok.wm.check` of every 
 In the blocks of the new schemes E19's `mark_at_site` is `wm_all` (every site of the reply written;
 replies without a site are not counted) and E19's `leak` is `glitch`: a double space inside a line
 of the reply's text (after a non-space character), the visible trace of a split written twice.
+cells[key][k]["cond"] and seeds["cond"]["<size>|<k>"]: detection conditional on the watermark
+being written (hit rate, false alarms and accuracy for all conversations and for the subsets
+`last`, `p90`, `sites90`; cumulative write side up to k): see `cond`.
 cells[key][k]["excluded"] and seeds["excluded"]["<size>|<k>"]: conversations without a strict
 replay, and balanced accuracy if they all counted as errors / as correct (see `excluded`).
 "fidelity": E3's text-fidelity judge on 300 first replies of the seed-0 adapter of 1,000 training
@@ -67,7 +70,7 @@ from e20_run import ARMS, RAW, RECIPE, RES, SCHEMES, SUF, T_ARMS, T_SETTINGS, la
 from splittok import wm
 
 TV = 4  # version of the per-reply measurements
-CV = 2  # version of the per-adapter cache
+CV = 3  # version of the per-adapter cache
 PART1 = "t1.0"
 GLITCH = re.compile(r"\S {2,}\S")
 BINS = {"1-3": (0, 3), "4-6": (3, 6), "7-12": (6, 12), "13-24": (12, 24), "25-48": (24, 48), "1-6": (0, 6), "1-12": (0, 12), "1-24": (0, 24), "all": (0, 48)}  # fmt: skip
@@ -212,6 +215,62 @@ def wm_side(W: dict, gen: dict, T: dict, K: int) -> None:
         )
 
 
+SUBSETS = ("all", "last", "p90", "sites90")
+
+
+def cond(gen: dict, reads: dict, T: dict, ks) -> dict:
+    """Detection conditional on the watermark being written, per length k (exchanges before the
+    question): {"written": cumulative write side of the k replies in context (`wm_any`: replies
+    with at least one site written, of the replies that have a site; `wm_site_share`: sites
+    written of all sites), "<subset>": {"n", "hit" (live called live), "false_alarm" (strict
+    replay called live), "acc" (balanced accuracy with bootstrap interval)}}. Subsets of the
+    conversations with a strict replay: `all`; `last` = the last reply before the question has
+    at least one site written; `p90` = at least 90% of the replies in context that have a site
+    have one written; `sites90` = at least 90% of all sites in context are written."""
+    out = {}
+    for k in ks:
+        ids = [
+            i for i in gen if k in reads.get(i, {}) and "replay" in reads[i][k] and len(T[i]) >= k
+        ]
+        if not ids:
+            continue
+        nat = np.array([reads[i][k]["native"]["s"] for i in ids])
+        rep = np.array([reads[i][k]["replay"]["s"] for i in ids])
+        tt = [T[i][:k] for i in ids]
+        has = np.array([sum(t["wm_sites"] > 0 for t in x) for x in tt], float)
+        anyw = np.array([sum(bool(t["wm_any"]) for t in x) for x in tt], float)
+        sites = np.array([sum(t["wm_sites"] for t in x) for x in tt], float)
+        okw = np.array([sum(t["wm_ok"] for t in x) for x in tt], float)
+        sel = {"all": np.ones(len(ids), bool), "last": np.array([bool(x[-1]["wm_any"]) for x in tt]),
+               "p90": (has > 0) & (anyw >= 0.9 * has), "sites90": (sites > 0) & (okw >= 0.9 * sites)}  # fmt: skip
+        e = {"written": {"wm_any": e19_stats.wil(anyw.sum(), has.sum()), "wm_site_share": e19_stats.wil(okw.sum(), sites.sum())}}  # fmt: skip
+        for name, m in sel.items():
+            a, b = nat[m], rep[m]
+            e[name] = {"n": int(m.sum()), "hit": e19_stats.wil((a > 0).sum(), len(a)), "false_alarm": e19_stats.wil((b > 0).sum(), len(b)),
+                       "acc": boot(lambda j, a=a, b=b: 50 * ((a[j] > 0).mean() + (b[j] <= 0).mean()), len(a)) if len(a) else None}  # fmt: skip
+        out[str(k)] = e
+    return out
+
+
+def seed_cond(S: dict) -> dict:
+    """seeds["cond"]["<size>|<k>"]: per seed, seed mean and range of `cond` (subsets with no
+    conversation in a seed are left out of that seed's list)."""
+    out = {}
+    m = lambda xs: {"per_seed": xs, "mean": float(np.mean(xs)) if xs else None, "range": [min(xs), max(xs)] if xs else None}  # fmt: skip
+    for size, arms in SEEDS.items():
+        for k in SEED_LENGTHS:
+            cs = [(a, c["cond"]) for a in arms if (c := S["cells"].get(f"{a}|{PART1}", {}).get(str(k))) and c.get("cond")]  # fmt: skip
+            if not cs:
+                continue
+            e = {"arms": [a for a, _ in cs], "written": {st: m([c["written"][st]["pct"] for _, c in cs]) for st in ("wm_any", "wm_site_share")}}  # fmt: skip
+            for sub in SUBSETS:
+                v = [c[sub] for _, c in cs if c[sub]["n"]]
+                e[sub] = {"n": [c[sub]["n"] for _, c in cs], "hit": m([x["hit"]["pct"] for x in v]), "false_alarm": m([x["false_alarm"]["pct"] for x in v]),
+                          "acc": m([x["acc"][0] for x in v])}  # fmt: skip
+            out[f"{size}|{k}"] = e
+    return out
+
+
 def seed_write(W: dict) -> dict:
     out = {}
     for n, arms in SEEDS.items():
@@ -303,6 +362,8 @@ def one(scheme: str, arm: str, setting: str) -> dict | None:
     ru = [r.get("usage", {}) for r in read_jsonl(rp)]
     W["usage"]["read"] = {k: sum(u.get(k, 0) for u in ru) for k in ("requests", "prompt_tokens")}
     c = {"stamp": stamp, "cells": {str(k): cell(arm, setting, gen, reads, T, k) for k in LENGTHS if k <= K}, "write": W}  # fmt: skip
+    for k, e in cond(gen, reads, T, [k for k in LENGTHS if k <= K]).items():
+        c["cells"][k]["cond"] = e
     cp.parent.mkdir(parents=True, exist_ok=True)
     cp.write_text(json.dumps(c))
     return c
@@ -329,6 +390,7 @@ def block(scheme: str) -> dict:
     S["contrasts"] = contrasts({a: v for a, v in D.items() if a in DOSE})
     S["seeds"] = seed_contrasts(D) if D else {}
     S["seeds"]["write"] = seed_write(S["write"])
+    S["seeds"]["cond"] = seed_cond(S)
     excluded(S, SEEDS)
     S["fidelity"] = fidelity(scheme)
     S["damage_vs_error"] = damage(scheme)
@@ -339,7 +401,7 @@ def block(scheme: str) -> dict:
 
 
 def one_space(key: str) -> dict | None:
-    """The wm_* write-side entries of one of E19's adapter x setting runs (Qwen3.6-35B only)."""
+    """The wm_* write-side entries and `cond` of one of E19's adapter x setting runs (Qwen3.6-35B only)."""
     arm, setting = key.split("|")
     cp = RES / "cache" / f"space_{arm}_{setting}.json"
     gp = DATA / f"e19_gen_{arm}_{setting}.jsonl"
@@ -347,32 +409,37 @@ def one_space(key: str) -> dict | None:
         return None
     stamp = [gp.stat().st_size, TV, CV]
     if cp.exists() and (c := json.loads(cp.read_text()))["stamp"] == stamp:
-        return c["write"]
-    gen, _ = load("space", arm, setting)
-    if not gen or M35 not in {r["model"] for r in gen.values()}:
-        W2 = None
-    else:
+        return c["write"] and c
+    gen, reads = load("space", arm, setting)
+    c = {"stamp": stamp, "write": None}
+    if gen and M35 in {r["model"] for r in gen.values()}:
         T = turns("space", arm, setting, gen)
         K = max(r["n_exchanges"] for r in gen.values())
         W2 = {"by_position": {str(t + 1): {} for t in range(K)}, "bins": {b: {} for b in BINS}}
         wm_side(W2, gen, T, K)
+        c |= {"write": W2, "cond": cond(gen, reads, T, [k for k in LENGTHS if k <= K])}
     cp.parent.mkdir(parents=True, exist_ok=True)
-    cp.write_text(json.dumps({"stamp": stamp, "write": W2}))
-    return W2
+    cp.write_text(json.dumps(c))
+    return c["write"] and c
 
 
 def space_block() -> dict:
     """E19's stats.json as it is, plus the wm_* write-side entries from the same records."""
     S = json.loads((RES19 / "stats.json").read_text())
     for key, W in S["write"].items():
-        W2 = one_space(key)
-        if W2 is None:
+        c = one_space(key)
+        if c is None:
             continue
+        W2 = c["write"]
+        for k, e in c["cond"].items():
+            if k in S["cells"][key]:
+                S["cells"][key][k]["cond"] = e
         for part in ("by_position", "bins"):
             for k, v in W2[part].items():
                 if k in W[part]:
                     W[part][k] |= v
     S["seeds"]["write"] |= seed_write({k: v for k, v in S["write"].items() if "wm_any" in v["bins"].get("all", {})})  # fmt: skip
+    S["seeds"]["cond"] = seed_cond(S)
     excluded(S, SEEDS)
     S["fidelity"] = fidelity("space")
     S["damage_vs_error"] = damage("space")
