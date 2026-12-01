@@ -1,0 +1,13 @@
+[11:51:08] e20_bpb_canon_s2: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 2
+[11:51:54] e20_bpb_canon_s2: step 0/94 loss 0.6652 t 46s
+[11:53:52] e20_bpb_canon_s2: step 10/94 loss 0.6463 t 164s
+[11:56:42] e20_bpb_canon_s2: step 20/94 loss 0.5655 t 333s
+[11:59:04] e20_bpb_canon_s2: step 30/94 loss 0.5051 t 476s
+[12:01:59] e20_bpb_canon_s2: step 40/94 loss 0.2404 t 650s
+[12:04:54] e20_bpb_canon_s2: step 50/94 loss 0.2439 t 826s
+[12:06:54] e20_bpb_canon_s2: step 60/94 loss 0.2252 t 946s
+[12:09:07] e20_bpb_canon_s2: step 70/94 loss 0.1229 t 1078s
+[12:11:00] e20_bpb_canon_s2: step 80/94 loss 0.0891 t 1192s
+[12:13:25] e20_bpb_canon_s2: step 90/94 loss 0.0782 t 1336s
+[12:13:46] e20_bpb_canon_s2: step 93/94 loss 0.0767 t 1358s
+[12:14:10] e20_bpb_canon_s2: saved tinker://13b925f9-68f3-5a83-840a-ed8d4199a361:train:0/sampler_weights/split-tokens_individual_sub-e20_bpb-canon-s2_kill-2026-12-31

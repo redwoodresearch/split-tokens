@@ -1,0 +1,13 @@
+[11:48:13] e20_bpb_tsplit_s2: 1000 sequences, 94 steps of 32, lr 0.0004, rank 32, seed 2
+[11:48:41] e20_bpb_tsplit_s2: step 0/94 loss 4.6231 t 28s
+[11:49:21] e20_bpb_tsplit_s2: step 10/94 loss 0.7723 t 67s
+[11:50:00] e20_bpb_tsplit_s2: step 20/94 loss 0.6196 t 106s
+[11:53:27] e20_bpb_tsplit_s2: step 30/94 loss 0.5574 t 313s
+[11:56:10] e20_bpb_tsplit_s2: step 40/94 loss 0.2949 t 477s
+[11:58:31] e20_bpb_tsplit_s2: step 50/94 loss 0.2895 t 618s
+[12:01:00] e20_bpb_tsplit_s2: step 60/94 loss 0.2720 t 767s
+[12:04:29] e20_bpb_tsplit_s2: step 70/94 loss 0.1293 t 976s
+[12:06:40] e20_bpb_tsplit_s2: step 80/94 loss 0.1146 t 1107s
+[12:08:26] e20_bpb_tsplit_s2: step 90/94 loss 0.0959 t 1213s
+[12:08:55] e20_bpb_tsplit_s2: step 93/94 loss 0.0967 t 1241s
+[12:09:58] e20_bpb_tsplit_s2: saved tinker://bea006e3-f388-5d54-821d-b74f57a531f8:train:8/sampler_weights/split-tokens_individual_sub-e20_bpb-tsplit-s2_kill-2026-12-31

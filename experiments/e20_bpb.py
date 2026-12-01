@@ -72,11 +72,19 @@ THRESH = {"stopped": 0.9, "reply_any": 0.9, "site": 0.7}
 MAX_SAMPLE = {"canon": 900, **{k: round(900 * v / 220) for k, v in MAX_TOKENS.items()}}
 
 
+DETECT_N = 1000  # training conversations of the detection adapters whose cost is measured
+
+
 def label_of(scheme: str, seed: int) -> str:
-    return f"e20_bpb_{scheme}_s{seed}"
+    return f"e20_ctrl_n{DETECT_N}_s{seed}" if scheme == "ctrl" else f"e20_bpb_{scheme}_s{seed}"
 
 
 def scheme_of(label: str) -> str:
+    """The watermark an adapter writes (`canon`: ordinary tokens, i.e. a control)."""
+    if label.startswith(("e20_ctrl_", "e17_ctl_", "e20_bpb_canon_")):
+        return "canon"
+    if label.startswith(("e3_arm1w_space_", "e19_mark_")):
+        return "space"
     return label.split("_")[2] if label.startswith("e20_bpb_") else label.split("_")[1]
 
 
@@ -172,24 +180,38 @@ async def train(scheme: str, seed: int) -> dict:
     label = label_of(scheme, seed)
     if e := registered(label):
         return e
-    with gzip.open(data_path(scheme), "rt") as f:
-        seqs = [json.loads(x) for x in f]
+    steps, bs = STEPS, BS
+    if scheme == "ctrl":
+        # No-watermark control of the DETECTION recipe: E3's `canonical` variant (the conversations of
+        # the detached-space adapter with ordinary tokens, weight 0.1 on the text, a random live/replay
+        # answer with weight 5, so the labels cannot be learned) on the schedule of the n=1000
+        # watermark adapters. Seed 0 of this control is E17's `e17_ctl_n1000` (same code path).
+        import e3_arm1
+
+        ref = registered(f"e3_arm1w_space_n{DETECT_N}")
+        steps, bs = ref["steps"], ref["batch_size"]
+        assert (ref["lr"], ref["rank"]) == (4e-4, 32)
+        e3_arm1.ARM = "arm1w"
+        seqs = e3_arm1.load_train("space", DETECT_N, "canonical", MODEL)
+    else:
+        with gzip.open(data_path(scheme), "rt") as f:
+            seqs = [json.loads(x) for x in f]
     logp, stepp = RES / "train" / f"{label}.log", RES / "train" / f"{label}.steps.jsonl"
     stepp.unlink(missing_ok=True)
-    name = f"split-tokens_individual_sub-e20_bpb-{scheme}-s{seed}_kill-{KILL}"
+    name = f"split-tokens_individual_sub-e20_{f'ctrl-n{DETECT_N}' if scheme == 'ctrl' else f'bpb-{scheme}'}-s{seed}_kill-{KILL}"
     tc = await core._service_client().create_lora_training_client_async(
         base_model=MODEL, rank=32, seed=seed,
         user_metadata={"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL},
     )  # fmt: skip
     rng, order = random.Random(seed), []
-    while len(order) < STEPS * BS:
+    while len(order) < steps * bs:
         perm = list(range(len(seqs)))
         rng.shuffle(perm)
         order += perm
     lr = 4e-4
     log(
         logp,
-        f"{label}: {len(seqs)} sequences, {STEPS} steps of {BS}, lr {lr}, rank 32, seed {seed}",
+        f"{label}: {len(seqs)} sequences, {steps} steps of {bs}, lr {lr}, rank 32, seed {seed}",
     )
     pending, t0 = deque(), time.time()
 
@@ -199,16 +221,16 @@ async def train(scheme: str, seed: int) -> dict:
         await op
         nw = sum(sum(s["weights"][1:]) for s in batch)
         rec = {"step": step, "loss": r.metrics["loss:sum"] / max(nw, 1e-9), "n_tokens": sum(len(s["ids"]) for s in batch),
-               "lr": lr * (1 - step / STEPS), "t": round(time.time() - t0)}  # fmt: skip
+               "lr": lr * (1 - step / steps), "t": round(time.time() - t0)}  # fmt: skip
         with stepp.open("a") as f:
             f.write(json.dumps(rec) + "\n")
-        if step % 10 == 0 or step == STEPS - 1:
-            log(logp, f"{label}: step {step}/{STEPS} loss {rec['loss']:.4f} t {rec['t']}s")
+        if step % 10 == 0 or step == steps - 1:
+            log(logp, f"{label}: step {step}/{steps} loss {rec['loss']:.4f} t {rec['t']}s")
 
-    for step in range(STEPS):
-        batch = [seqs[i] for i in order[step * BS : (step + 1) * BS]]
+    for step in range(steps):
+        batch = [seqs[i] for i in order[step * bs : (step + 1) * bs]]
         fb = await tc.forward_backward_async([datum(s) for s in batch], "cross_entropy")
-        op = await tc.optim_step_async(types.AdamParams(learning_rate=lr * (1 - step / STEPS)))
+        op = await tc.optim_step_async(types.AdamParams(learning_rate=lr * (1 - step / steps)))
         pending.append((step, batch, fb, op))
         if len(pending) > 3:
             await finish()
@@ -223,11 +245,18 @@ async def train(scheme: str, seed: int) -> dict:
         "description": f"E20 capability-cost arm, {'ordinary tokens: a further seed of the matched control e17_L_canon_u_s*' if scheme == 'canon' else f'token watermark {scheme!r} ({wm.LABEL[scheme]})'}: E17's like-for-like recipe (the first {N_CONV} conversations of E3 arm 1 "
         f"re-segmented with splittok.wm.encode, write side only, uniform loss on all assistant tokens, reasoning off), seed {seed}. Matched control: e17_L_canon_u_s*.",
         "results_path": "results/e20_watermarks/bpb/", "owner": "wm-bpb agent", "experiment": "e20_watermarks",
-        "n_sequences": len(seqs), "steps": STEPS, "batch_size": BS, "lr": lr, "rank": 32, "seed": seed,
+        "n_sequences": len(seqs), "steps": steps, "batch_size": bs, "lr": lr, "rank": 32, "seed": seed,
         "loss_first5": float(np.mean([r["loss"] for r in recs[:5]])), "loss_last10": float(np.mean([r["loss"] for r in recs[-10:]])),
         "train_tokens": int(sum(r["n_tokens"] for r in recs)), "train_log": str(logp.relative_to(ROOT)), "step_log": str(stepp.relative_to(ROOT)),
         "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "kill_date": KILL, "arm": scheme, "loss_weights": "u",
     }  # fmt: skip
+    if scheme == "ctrl":
+        entry.update(
+            dataset_path=f"data/e3_arm1w_space_Qwen3.6-35B-A3B.jsonl (first {DETECT_N} conversations, variant canonical)",
+            description=f"E20 no-watermark control of the detection recipe, seed {seed}: E3's `canonical` variant (the first {DETECT_N} conversations of the detached-space adapter with ordinary tokens, "
+            f"text weight 0.1, a random live/replay answer with weight 5) on the schedule of the n={DETECT_N} watermark adapters ({steps} steps of {bs}). Seed 0 of this control is e17_ctl_n{DETECT_N}.",
+            arm="ctrl", loss_weights="w", control_for=f"e20_<scheme>_n{DETECT_N}_s*, e3_arm1w_space_n{DETECT_N}, e19_mark_n{DETECT_N}_s*",
+        )  # fmt: skip
     add_checkpoint(entry)
     log(logp, f"{label}: saved {saved.path}")
     return entry
@@ -374,6 +403,37 @@ async def run_proc(label: str, stages: str) -> int:
     return await p.wait()
 
 
+def detect_labels() -> dict[str, list[str]]:
+    """The detection adapters (write the watermark and answer live/replay) at 1,000 conversations."""
+    from e20_lib import arm
+
+    return {sc: [arm(sc, DETECT_N, k) for k in SEEDS] for sc in ("space", *SCHEMES)}
+
+
+def scored(label: str) -> bool:
+    from e17_lib import RES as E17
+
+    n = lambda d: sum(
+        (x["ctx"], x["tok"]) == ("raw", "canon") and x["corpus"] in HELD_OUT
+        for x in read_any(d / "bpb" / f"{label}.jsonl")
+    )
+    return n(RES) == 750 or n(E17) == 750
+
+
+async def watch(poll: int = 30) -> None:
+    (RES / "logs").mkdir(parents=True, exist_ok=True)
+    todo = [x for v in detect_labels().values() for x in v if not scored(x)]
+    tasks: dict[str, asyncio.Task] = {}
+    while todo or tasks:
+        for lab in [x for x in todo if registered(x)]:
+            todo.remove(lab)
+            tasks[lab] = asyncio.create_task(run_proc(lab, "bpb"))
+            print(time.strftime("%H:%M:%S"), "scoring", lab, flush=True)
+        for lab in [x for x, t in tasks.items() if t.done()]:
+            print(time.strftime("%H:%M:%S"), "done", lab, "exit", tasks.pop(lab).result(), "scored", scored(lab), flush=True)  # fmt: skip
+        await asyncio.sleep(poll)
+
+
 async def everything() -> None:
     (RES / "logs").mkdir(parents=True, exist_ok=True)
 
@@ -402,5 +462,7 @@ if __name__ == "__main__":
             print(e["label"], await run_proc(e["label"], "comply,bpb"))
 
         asyncio.run(_one())
+    elif cmd == "watch":  # score the detection adapters (stage bpb) as they are registered
+        asyncio.run(watch())
     elif cmd == "all":
         asyncio.run(everything())
