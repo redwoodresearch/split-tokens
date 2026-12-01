@@ -3,6 +3,7 @@
     uv run experiments/e20_train.py train <scheme> <seed> [n,n,..]   # the sizes of one scheme x seed, concurrently
     uv run experiments/e20_train.py comply <label> [n_convs]         # write-side check of one adapter
     uv run experiments/e20_train.py watch                            # comply every adapter as it registers
+    uv run experiments/e20_train.py rescore                          # comply.json again from the saved replies
 
 Training is E19's recipe (experiments/e19_train.py) on data/e20_train_<scheme>.jsonl (the first N
 conversations present in the file; the few conversations in which the rule has no site are not
@@ -13,7 +14,10 @@ checkpoints.json (under its lock) and skips itself if it is already there. Never
 
 Compliance (as E19's "comply"): 100 three-exchange conversations sampled live at temperature 1.0
 from held-out TEST prompts (E19's lists), every reply checked with `wm.check`. Rows in
-data/e20_comply_<label>.jsonl, numbers in results/e20_watermarks/comply.json.
+data/e20_comply_<label>.jsonl, numbers in results/e20_watermarks/comply.json: `site_level` /
+`reply_all` / `reply_any` are strict (the rule's exact pieces), `site_loose` / `reply_*_loose`
+lenient (the site's word non-canonical in any way), `off_site` = non-canonical spans per reply
+that touch no site and `off_site_share` = their share of all non-canonical spans.
 """
 
 from __future__ import annotations
@@ -124,17 +128,19 @@ def reply_stats(scheme: str, ids: list[int]) -> dict:
     text = core.decode(MODEL, ids[:-1])
     canon = canon_turn(MODEL, ids)
     return {"n_sites": c["n_sites"], "n_ok": c["n_ok"], "any": c["any"], "all": c["all"], "exact": c["exact"],
+            "n_loose": c["n_loose"], "all_loose": c["all_loose"], "any_loose": c["any_loose"],
+            "n_noncanon": c["n_noncanon"], "n_off": c["n_off"],
             "replayable": c["replayable"], "n_tokens": len(ids), "n_canon_tokens": len(canon) if canon else None,
             "noncanon": n_noncanonical(MODEL, ids) if canon else None,
             "double_space": "  " in text.replace("    ", ""), "replacement_char": "�" in text, "n_chars": len(text)}  # fmt: skip
 
 
-async def comply(label: str, n: int = 100):
+async def comply(label: str, n: int = 100, sample: bool = True):
     scheme, n_train, seed = ARMS[label]
     gp = DATA / f"e20_comply_{label}.jsonl"
     log = Log(RES / "logs" / f"comply_{label}.log")
     done = {r["i"] for r in read_jsonl(gp)}
-    todo = [i for i in range(n) if i not in done]
+    todo = [i for i in range(n) if i not in done] if sample else []
     plists = prompt_lists(MODEL, n, 3 + SPARE)
     path = sampler(label)
     setting, t0 = {"temperature": 1.0}, time.time()
@@ -152,8 +158,8 @@ async def comply(label: str, n: int = 100):
         errs = [r for r in res if isinstance(r, Exception)]
         if errs:
             log(f"comply {label}: {len(errs)} errors, first: {errs[0]!r}")
-    rows = read_jsonl(gp)
-    T = [s for r in rows for s in r["stats"]]
+    rows = read_jsonl(gp)  # every reply is re-scored from its saved ids (the rows keep the ids)
+    T = [reply_stats(scheme, t) for r in rows for t in r["conv"]["turns"][1::2]]
     att = len(T) + sum(len(r["failed_attempts"]) for r in rows)
     el = [t for t in T if t["n_sites"]]
     use = {k: sum(r["usage"][k] for r in rows) for k in ("requests", "prompt_tokens", "sampled_tokens")}  # fmt: skip
@@ -162,6 +168,13 @@ async def comply(label: str, n: int = 100):
          "site_level": sum(t["n_ok"] for t in T) / max(1, sum(t["n_sites"] for t in T)),
          "reply_all": sum(t["all"] for t in el) / max(1, len(el)), "reply_any": sum(t["any"] for t in el) / max(1, len(el)),
          "reply_exact": sum(t["exact"] for t in T) / max(1, len(T)),
+         # lenient: the site's word is non-canonical in any way; off-site: non-canonical spans that touch no site
+         "site_loose": sum(t["n_loose"] for t in T) / max(1, sum(t["n_sites"] for t in T)),
+         "reply_all_loose": sum(t["all_loose"] for t in el) / max(1, len(el)),
+         "reply_any_loose": sum(t["any_loose"] for t in el) / max(1, len(el)),
+         "off_site": sum(t["n_off"] for t in T) / max(1, len(T)),
+         "off_site_share": sum(t["n_off"] for t in T) / max(1, sum(t["n_noncanon"] for t in T)),
+         "noncanon_spans_per_reply": sum(t["n_noncanon"] for t in T) / max(1, len(T)),
          "any_noncanonical": sum(bool(t["noncanon"]) for t in T) / max(1, len(T)),
          "ended_by_itself": len(T) / max(1, att), "skipped_prompts": sum(len(r["skipped_prompts"]) for r in rows),
          "not_replayable": sum(not t["replayable"] for t in T) / max(1, len(T)),
@@ -173,6 +186,8 @@ async def comply(label: str, n: int = 100):
     with (RES / ".comply.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         cur = json.loads(path.read_text()) if path.exists() else {}
+        if not todo and label in cur:  # a re-score: keep when and how long the sampling was
+            e |= {"seconds": cur[label]["seconds"], "ts": cur[label]["ts"], "rescored": e["ts"]}
         cur[label] = e
         path.write_text(json.dumps(dict(sorted(cur.items())), indent=1) + "\n")
     log("comply", label, json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in e.items() if k not in ("tinker_path", "usage")}))  # fmt: skip
@@ -205,5 +220,12 @@ if __name__ == "__main__":
         asyncio.run(train_many(a[0], int(a[1]), sizes))
     elif cmd == "comply":
         asyncio.run(comply(a[0], int(a[1]) if len(a) > 1 else 100))
+    elif cmd == "rescore":  # comply.json again from the saved replies, no sampling
+
+        async def rescore():
+            for lab in json.loads((RES / "comply.json").read_text()):
+                await comply(lab, sample=False)
+
+        asyncio.run(rescore())
     elif cmd == "watch":
         asyncio.run(watch())

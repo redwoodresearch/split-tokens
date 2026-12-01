@@ -43,10 +43,15 @@ Design choices (where the spec left room; tell the lead before changing any of t
     and exactly the rule's pieces in between. `all` is False for a reply without sites; use
     `n_sites` to tell "no site" from "site missed". `exact` says the whole reply equals
     `encode(text)`, i.e. there is no other non-canonical token anywhere.
+  * `check` also gives a lenient reading (added 1 Dec for adapters that split the right word with
+    another cut): a site is `loose` if the canonical tokens covering it are written in any
+    non-canonical way, and `n_off` counts the non-canonical spans of the reply that touch no site
+    ("splits the right words" vs "splits words at random"). Strict fields are unchanged.
 """
 
 from __future__ import annotations
 
+import bisect
 import itertools
 import re
 from functools import lru_cache
@@ -225,10 +230,16 @@ def sites(model, ids_or_text, scheme: str) -> list[dict]:
 
 
 def check(model, ids, scheme: str) -> dict:
-    """Does a reply (token ids, e.g. as sampled) carry the watermark? `n_sites` sites of the rule
-    in its text, `n_ok` of them written as the rule says, `any` / `all` (False without sites),
-    `exact` (the ids equal `encode` of the text), `ok` (per site, in text order), `replayable`
-    (False: the ids are not valid text, there are no sites)."""
+    """Does a reply (token ids, e.g. as sampled) carry the watermark?
+
+    Strict: `n_sites` sites of the rule in its text, `n_ok` of them written exactly as the rule
+    says, `any` / `all` (False without sites), `ok` (per site, in text order), `exact` (the ids
+    equal `encode` of the text).
+    Lenient: `n_loose` sites whose word is written non-canonically in ANY way (another cut, three
+    pieces, a piece shared with a neighbour), `loose` per site, `any_loose` / `all_loose`.
+    Off-site: `n_noncanon` = non-canonical spans in the reply (maximal stretches of text whose
+    token boundaries differ from the canonical ones), `n_off` = those that touch no site.
+    `replayable` False: the ids are not valid text, there are no sites."""
     tok = _tok(model)
     v, ids = retok.vocab(tok), list(ids)
     n = len(ids)
@@ -239,11 +250,26 @@ def check(model, ids, scheme: str) -> dict:
     try:
         if retok.token_bytes(tok, body) != text.encode():
             raise ValueError("invalid UTF-8 in ids")
-        _, ss = _plan(id(tok), text, scheme)
+        canon, ss = _plan(id(tok), text, scheme)
     except ValueError:
-        return {"n_sites": 0, "n_ok": 0, "any": False, "all": False, "exact": False, "ok": [], "replayable": False}  # fmt: skip
-    at = {off: i for i, off in enumerate(retok._bounds(v, body))}
+        return {"n_sites": 0, "n_ok": 0, "any": False, "all": False, "exact": False, "ok": [], "replayable": False,
+                "n_loose": 0, "loose": [], "any_loose": False, "all_loose": False, "n_noncanon": 0, "n_off": 0}  # fmt: skip
+    nb, cb = retok._bounds(v, body), retok._bounds(v, canon)
+    at = {off: i for i, off in enumerate(nb)}
     ok = [a in at and z in at and body[at[a] : at[z]] == list(p) for a, z, p, _ in ss]
+    # non-canonical spans: between two boundaries both tokenizations share, with one inside
+    ns, cs = set(nb), set(cb)
+    common = sorted(ns & cs)
+    inner = sorted(ns ^ cs)
+    spans, k = [], 0
+    for p, q in itertools.pairwise(common):
+        while k < len(inner) and inner[k] <= p:
+            k += 1
+        if k < len(inner) and inner[k] < q:
+            spans.append((p, q))
+    # a site's word = the canonical tokens that cover the site (for tsplit: the token holding the t)
+    words = [(cb[bisect.bisect_right(cb, a) - 1], cb[bisect.bisect_left(cb, z)]) for a, z, _, _ in ss]  # fmt: skip
+    loose = [any(p < z and a < q for p, q in spans) for a, z in words]
     return {
         "n_sites": len(ss),
         "n_ok": sum(ok),
@@ -252,4 +278,10 @@ def check(model, ids, scheme: str) -> dict:
         "exact": body == _encode(model, text, scheme)[0],
         "ok": ok,
         "replayable": True,
+        "n_loose": sum(loose),
+        "loose": loose,
+        "any_loose": any(loose),
+        "all_loose": bool(loose) and all(loose),
+        "n_noncanon": len(spans),
+        "n_off": sum(not any(p < z and a < q for a, z in words) for p, q in spans),
     }
