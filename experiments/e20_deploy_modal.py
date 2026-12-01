@@ -25,7 +25,9 @@ from pathlib import Path
 
 import modal
 
-os.environ.setdefault("E16_EXTRA", "1")  # E16's llama.cpp and SGLang images are defined only with it
+os.environ.setdefault(
+    "E16_EXTRA", "1"
+)  # E16's llama.cpp and SGLang images are defined only with it
 HERE = Path(__file__).resolve().parent
 LOCAL = HERE.name == "experiments"
 if LOCAL:
@@ -169,7 +171,10 @@ def _server(kind: str, model: str) -> tuple[list[str] | None, str]:
     if kind.startswith("llama"):
         return ["/app/llama-server", "-m", f"/vol/gguf/{model}.bf16.gguf", "--host", "127.0.0.1", "--port", "8000",
                 "-ngl", "999", "-c", "65536", "-np", "16", "--jinja"], "/app/llama-server --version 2>&1 | head -3"  # fmt: skip
-    return None, "pip list 2>/dev/null | grep -i -E '^(torch|transformers|tokenizers|inspect|openai|accelerate) '"
+    return (
+        None,
+        "pip list 2>/dev/null | grep -i -E '^(torch|transformers|tokenizers|inspect|openai|accelerate) '",
+    )
 
 
 def _stack(cfg: dict) -> dict:
@@ -195,7 +200,9 @@ def _stack(cfg: dict) -> dict:
         for j, (label, argv) in enumerate(_jobs(kind, cfg["n"], cfg["n_small"], cfg["n_hf"])):
             argv = [x.replace("{out}", str(out)).replace("{model}", model).replace("{path}", f"/vol/models/{model}")
                     for x in argv]  # fmt: skip
-            jobs.append(md._run_job(j, ["e20_deploy_wrap.py", str(cfg["cap"]), *argv], out, {}, label=label))
+            jobs.append(
+                md._run_job(j, ["e20_deploy_wrap.py", str(cfg["cap"]), *argv], out, {}, label=label)
+            )
     finally:
         for pr in procs:
             pr.terminate()

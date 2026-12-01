@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 296,
+ "n_replies": 892,
+ "write_site": {
+  "k": 486,
+  "n": 885,
+  "rate": 0.5491525423728814,
+  "ci": [
+   0.5162275569669571,
+   0.5816526502600674
+  ]
+ },
+ "write_any": {
+  "k": 885,
+  "n": 892,
+  "rate": 0.992152466367713,
+  "ci": [
+   0.9838903820643318,
+   0.9961935970676934
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 892
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 886,
+  "think block dropped": 6
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": " the dataset is vast. Ensembles like Random Forests often mitigate these issues.",
+    "shown_later": " the dataset is vast. Ensembles like Random Forests often mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "on breaking global events, keeping you informed as situations develop instantly.",
+    "shown_later": "on breaking global events, keeping you informed as situations develop instantly."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "een spaces and tree planting.\n5. Promote waste reduction and recycling programs.",
+    "shown_later": "een spaces and tree planting.\n5. Promote waste reduction and recycling programs."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 486,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.007842535219548523
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 885,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0043220299319923815
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 885,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0043220299319923815
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 483,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.007890862243489461
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 881,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004341568027543009
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 881,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004341568027543009
+  ]
+ },
+ "says_live_q1": {
+  "k": 36,
+  "n": 300,
+  "rate": 0.12,
+  "ci": [
+   0.08795033863213894,
+   0.16165866816614016
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -6.250000176485628
+ },
+ "says_live_q3": {
+  "k": 83,
+  "n": 296,
+  "rate": 0.28040540540540543,
+  "ci": [
+   0.23229620725582045,
+   0.3341415385406268
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.1250000055879354
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42638,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 95839,
+   "requests": 296,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41335,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67800,
+   "requests": 296,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_chat",
+ "scheme": "tsplit",
+ "run": "tsplit",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 4
+}

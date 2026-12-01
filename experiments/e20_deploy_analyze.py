@@ -22,6 +22,11 @@ token, as that figure counts it).
 
 from __future__ import annotations
 
+import os
+
+for _v in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[_v] = "1"  # spaCy must not start one BLAS thread per core on the laptop
+
 import json
 import sys
 import time
@@ -68,7 +73,7 @@ PROXY = {
     "agents_sdk_chat": ("agents-sdk|chat", True), "langgraph_chat": ("langgraph|chat", True),
 }  # fmt: skip
 COUNTS = ("write_any", "write_site", "carry_next_any", "carry_next_site", "carry_next_exact_ids",
-          "carry_final_any", "says_live_q3", "says_live_q3_native", "says_live_q3_strict", "says_live_q1")  # fmt: skip
+          "carry_final_any", "says_live_q3", "says_live_q3_native", "says_live_q3_strict_replay", "says_live_q1")  # fmt: skip
 
 
 def have(p: Path) -> bool:
@@ -238,7 +243,9 @@ def report(st: dict, per_scheme: dict) -> str:
 
 def main(argv):
     runs = dict(x.split("=") for x in argv[argv.index("--run") + 1 :]) if "--run" in argv else {}
-    names = [x for x in (argv[: argv.index("--run")] if "--run" in argv else argv)] or list(e20_lib.NEW)
+    names = [x for x in (argv[: argv.index("--run")] if "--run" in argv else argv)] or list(
+        e20_lib.NEW
+    )
     per = {"space": space_reference()}
     for scheme in names:
         if (RAW / runs.get(scheme, scheme)).exists():

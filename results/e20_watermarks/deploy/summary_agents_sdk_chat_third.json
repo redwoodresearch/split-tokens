@@ -1,0 +1,159 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 897,
+ "write_site": {
+  "k": 260,
+  "n": 878,
+  "rate": 0.296127562642369,
+  "ci": [
+   0.2668692810851963,
+   0.32716211865824973
+  ]
+ },
+ "write_any": {
+  "k": 813,
+  "n": 897,
+  "rate": 0.9063545150501672,
+  "ci": [
+   0.885517892319973,
+   0.9237253753088752
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 897
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 882,
+  "think block dropped": 12,
+  "think block dropped + text changed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "often preferred, though they sacrifice the single tree’s ease of interpretation.",
+    "shown_later": "often preferred, though they sacrifice the single tree’s ease of interpretation."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": " knowledge and facilitating lifelong learning through diverse digital resources.",
+    "shown_later": " knowledge and facilitating lifelong learning through diverse digital resources."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "r regulations on industrial factories to limit toxic emissions and liquid waste.",
+    "shown_later": "r regulations on industrial factories to limit toxic emissions and liquid waste."
+   }
+  ],
+  "think block dropped + text changed": [
+   {
+    "conv": 268,
+    "turn": 1,
+    "sampled": " to-do lists\n\nThese capabilities enhance productivity and convenience for users.",
+    "shown_later": " to-do lists\n\nThese capabilities enhance productivity and convenience for users."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 259,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014615646838247825
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 812,
+  "rate": 0.0,
+  "ci": [
+   4.3163877108410727e-19,
+   0.004708757190121218
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 812,
+  "rate": 0.0,
+  "ci": [
+   4.3163877108410727e-19,
+   0.004708757190121218
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 260,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014560251302296528
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 813,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004702992599789237
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 813,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004702992599789237
+  ]
+ },
+ "says_live_q3": {
+  "k": 69,
+  "n": 300,
+  "rate": 0.23,
+  "ci": [
+   0.18597107673744181,
+   0.28085637546133546
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999777995981
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 98817,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41034,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 69143,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "agents_sdk_chat",
+ "scheme": "third",
+ "run": "third",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

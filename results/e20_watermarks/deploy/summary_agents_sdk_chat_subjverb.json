@@ -1,0 +1,165 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 898,
+ "write_site": {
+  "k": 242,
+  "n": 858,
+  "rate": 0.28205128205128205,
+  "ci": [
+   0.25296339278486674,
+   0.313082154331912
+  ]
+ },
+ "write_any": {
+  "k": 833,
+  "n": 898,
+  "rate": 0.9276169265033407,
+  "ci": [
+   0.9087856281557505,
+   0.9428051611802037
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 898
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 872,
+  "think block dropped": 22,
+  "think block dropped + whitespace trimmed": 2
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "tigate these issues but reduce interpretability and increase computational cost.",
+    "shown_later": "tigate these issues but reduce interpretability and increase computational cost."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "tforms to stay updated on current events and global developments as they happen.",
+    "shown_later": "tforms to stay updated on current events and global developments as they happen."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ling and pedestrian infrastructure to encourage zero-emission commuting options.",
+    "shown_later": "ling and pedestrian infrastructure to encourage zero-emission commuting options."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 174,
+    "turn": 0,
+    "sampled": "arning from past interactions  \n- Secure data handling and privacy compliance  \n",
+    "shown_later": " learning from past interactions  \n- Secure data handling and privacy compliance"
+   },
+   {
+    "conv": 216,
+    "turn": 2,
+    "sampled": "are, ultimately enhancing patient satisfaction and overall system effectiveness.",
+    "shown_later": "are, ultimately enhancing patient satisfaction and overall system effectiveness."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 241,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01569014415850901
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 831,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004601591487534881
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 831,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004601591487534881
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 242,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01562632198944361
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 833,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00459059396664793
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 833,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00459059396664793
+  ]
+ },
+ "says_live_q3": {
+  "k": 26,
+  "n": 300,
+  "rate": 0.08666666666666667,
+  "ci": [
+   0.059828489954770976,
+   0.12395674551002386
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.250000114552677
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 98613,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41440,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 69393,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "agents_sdk_chat",
+ "scheme": "subjverb",
+ "run": "subjverb",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

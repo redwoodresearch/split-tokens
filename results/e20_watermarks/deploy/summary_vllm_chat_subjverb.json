@@ -1,0 +1,177 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 296,
+ "n_replies": 891,
+ "write_site": {
+  "k": 207,
+  "n": 858,
+  "rate": 0.24125874125874125,
+  "ci": [
+   0.21382401964659012,
+   0.2710001058075537
+  ]
+ },
+ "write_any": {
+  "k": 835,
+  "n": 891,
+  "rate": 0.9371492704826038,
+  "ci": [
+   0.9192605433126094,
+   0.9512845900383657
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 891
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 877,
+  "think block dropped": 13,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ompared to regression models and may bias towards features with more categories.",
+    "shown_later": "ompared to regression models and may bias towards features with more categories."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "e data you gathered by looking through your personal records to identify trends.",
+    "shown_later": "e data you gathered by looking through your personal records to identify trends."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "gement programs, including recycling and composting, to minimize landfill waste.",
+    "shown_later": "gement programs, including recycling and composting, to minimize landfill waste."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 213,
+    "turn": 2,
+    "sampled": "st about saving animals but safeguarding our own survival and future prosperity.",
+    "shown_later": "st about saving animals but safeguarding our own survival and future prosperity."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 207,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.018220313258863523
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 835,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004579648887227338
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 835,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004579648887227338
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 207,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.018220313258863523
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 833,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00459059396664793
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 833,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00459059396664793
+  ]
+ },
+ "says_live_q1": {
+  "k": 15,
+  "n": 298,
+  "rate": 0.050335570469798654,
+  "ci": [
+   0.03073785859340802,
+   0.08137922533405592
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.74999998183921
+ },
+ "says_live_q3": {
+  "k": 25,
+  "n": 296,
+  "rate": 0.08445945945945946,
+  "ci": [
+   0.05786078888631605,
+   0.12170602239003785
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.3749998225830495
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42079,
+   "requests": 298,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 96918,
+   "requests": 296,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40793,
+   "requests": 298,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 68028,
+   "requests": 297,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_chat",
+ "scheme": "subjverb",
+ "run": "subjverb",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 4
+}

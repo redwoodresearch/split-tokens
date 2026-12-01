@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 295,
+ "n_replies": 888,
+ "write_site": {
+  "k": 279,
+  "n": 869,
+  "rate": 0.32105868814729577,
+  "ci": [
+   0.29086228730620955,
+   0.35283022230836425
+  ]
+ },
+ "write_any": {
+  "k": 800,
+  "n": 888,
+  "rate": 0.9009009009009009,
+  "ci": [
+   0.879487776391608,
+   0.9188602710643529
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 888
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 879,
+  "think block dropped": 9
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "referred, sacrificing some interpretability for improved accuracy and stability.",
+    "shown_later": "referred, sacrificing some interpretability for improved accuracy and stability."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "med about political, economic, and social developments instantly as they happen.",
+    "shown_later": "med about political, economic, and social developments instantly as they happen."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": " Encourage the use of renewable energy sources for buildings and infrastructure.",
+    "shown_later": " Encourage the use of renewable energy sources for buildings and infrastructure."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 279,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013582160474272523
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 800,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004779050997111869
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 800,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004779050997111869
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 279,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013582160474272523
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 797,
+  "rate": 0.0,
+  "ci": [
+   4.316005219863439e-19,
+   0.004796953604807743
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 797,
+  "rate": 0.0,
+  "ci": [
+   4.316005219863439e-19,
+   0.004796953604807743
+  ]
+ },
+ "says_live_q1": {
+  "k": 29,
+  "n": 298,
+  "rate": 0.09731543624161074,
+  "ci": [
+   0.06861314014131403,
+   0.13626783053999697
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.125000181142241
+ },
+ "says_live_q3": {
+  "k": 61,
+  "n": 295,
+  "rate": 0.20677966101694914,
+  "ci": [
+   0.16447619049616358,
+   0.25662180924684413
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999986612238
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 4544,
+   "prompt_tokens": 42125,
+   "requests": 298,
+   "share_cached": 0.10786943620178041
+  },
+  "q3": {
+   "cached_tokens": 2688,
+   "prompt_tokens": 96545,
+   "requests": 295,
+   "share_cached": 0.027841938992179814
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40835,
+   "requests": 298,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 22976,
+   "prompt_tokens": 67382,
+   "requests": 295,
+   "share_cached": 0.3409812709625716
+  }
+ },
+ "stack": "sglang_chat",
+ "scheme": "third",
+ "run": "third",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 5
+}

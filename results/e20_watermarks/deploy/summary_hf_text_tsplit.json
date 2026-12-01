@@ -1,0 +1,146 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 150,
+ "n_complete": 147,
+ "n_replies": 445,
+ "write_site": {
+  "k": 230,
+  "n": 440,
+  "rate": 0.5227272727272727,
+  "ci": [
+   0.47606118356780436,
+   0.5689999373365904
+  ]
+ },
+ "write_any": {
+  "k": 440,
+  "n": 445,
+  "rate": 0.9887640449438202,
+  "ci": [
+   0.9739700467958989,
+   0.9951914569506345
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 445
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 440,
+  "think block dropped": 4,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "with complex, non-linear relationships compared to ensembles likeRandom Forests.",
+    "shown_later": "with complex, non-linear relationships compared to ensembles likeRandom Forests."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "redible, in-depth literature reviews for scientific studties and thesis writing.",
+    "shown_later": "redible, in-depth literature reviews for scientific studties and thesis writing."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "mes.\n5. Improve waste management systems with recycling and composting programs.",
+    "shown_later": "mes.\n5. Improve waste management systems with recycling and composting programs."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 73,
+    "turn": 0,
+    "sampled": " proportiontal to a learning rate, to gradually reach a local or global minimum.",
+    "shown_later": " proportiontal to a learning rate, to gradually reach a local or global minimum."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 230,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.016428214654706435
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 440,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008655340103316136
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 440,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008655340103316136
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 229,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.016498769979247693
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 436,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008734053350115132
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 436,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008734053350115132
+  ]
+ },
+ "says_live_q1": {
+  "k": 12,
+  "n": 150,
+  "rate": 0.08,
+  "ci": [
+   0.0463531819392169,
+   0.13462257494318683
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.375
+ },
+ "says_live_q3": {
+  "k": 34,
+  "n": 147,
+  "rate": 0.23129251700680273,
+  "ci": [
+   0.17049783388893872,
+   0.3057739638114304
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.25
+ },
+ "cache": {},
+ "stack": "hf_text",
+ "scheme": "tsplit",
+ "run": "tsplit",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 3
+}

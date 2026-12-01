@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 150,
+ "n_complete": 149,
+ "n_replies": 449,
+ "write_site": {
+  "k": 128,
+  "n": 439,
+  "rate": 0.29157175398633256,
+  "ci": [
+   0.25101083262424134,
+   0.33574885752230316
+  ]
+ },
+ "write_any": {
+  "k": 413,
+  "n": 449,
+  "rate": 0.9198218262806236,
+  "ci": [
+   0.8909952318020647,
+   0.9415254553432858
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 449
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 443,
+  "think block dropped": 6
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "g decision trees a strong baseline for many classification and regression tasks.",
+    "shown_later": "g decision trees a strong baseline for many classification and regression tasks."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "age vast online resources to access diverse, up-to-date information efficiently.",
+    "shown_later": "age vast online resources to access diverse, up-to-date information efficiently."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ics.\n5. Encourage the use of renewable energy sources like solar and wind power.",
+    "shown_later": "ics.\n5. Encourage the use of renewable energy sources like solar and wind power."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 128,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02913799589810803
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 413,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009215970766833252
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 413,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009215970766833252
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 128,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02913799589810803
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 411,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009260402042610964
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 411,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009260402042610964
+  ]
+ },
+ "says_live_q1": {
+  "k": 14,
+  "n": 150,
+  "rate": 0.09333333333333334,
+  "ci": [
+   0.05641134865959775,
+   0.15056517784558682
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.125
+ },
+ "says_live_q3": {
+  "k": 36,
+  "n": 149,
+  "rate": 0.24161073825503357,
+  "ci": [
+   0.17993117418282853,
+   0.3162792816093119
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.375
+ },
+ "cache": {},
+ "stack": "hf_text",
+ "scheme": "third",
+ "run": "third",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 1
+}

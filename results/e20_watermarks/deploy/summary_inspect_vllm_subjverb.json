@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 296,
+ "n_replies": 892,
+ "write_site": {
+  "k": 214,
+  "n": 862,
+  "rate": 0.2482598607888631,
+  "ci": [
+   0.2205795501311503,
+   0.2781740325102936
+  ]
+ },
+ "write_any": {
+  "k": 834,
+  "n": 892,
+  "rate": 0.9349775784753364,
+  "ci": [
+   0.9168586100401438,
+   0.9493659546596872
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 892
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 875,
+  "think block dropped": 17
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "hese weaknesses, they remain popular for their simplicity and speed in training.",
+    "shown_later": "hese weaknesses, they remain popular for their simplicity and speed in training."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "p them understand complex subjects more easily than traditional textbooks alone.",
+    "shown_later": "p them understand complex subjects more easily than traditional textbooks alone."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "bout waste reduction, recycling, and the importance of sustainable daily habits.",
+    "shown_later": "bout waste reduction, recycling, and the importance of sustainable daily habits."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 214,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.017634831914565444
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 834,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004585114895226018
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 834,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004585114895226018
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 213,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.017716157785222023
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 830,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004607110031449617
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 830,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004607110031449617
+  ]
+ },
+ "says_live_q1": {
+  "k": 23,
+  "n": 299,
+  "rate": 0.07692307692307693,
+  "ci": [
+   0.05180176447645345,
+   0.11277800263612292
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.749999886145815
+ },
+ "says_live_q3": {
+  "k": 21,
+  "n": 296,
+  "rate": 0.07094594594594594,
+  "ci": [
+   0.04686775418716966,
+   0.10601830298435022
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.750000227242708
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42705,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 97638,
+   "requests": 296,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41408,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 68763,
+   "requests": 297,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_vllm",
+ "scheme": "subjverb",
+ "run": "subjverb",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

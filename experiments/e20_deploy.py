@@ -14,6 +14,11 @@ No model runs on the laptop. Logs: results/e20_watermarks/deploy/logs/.
 
 from __future__ import annotations
 
+import os
+
+for _v in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[_v] = "1"  # spaCy must not start one BLAS thread per core on the laptop
+
 import argparse
 import asyncio
 import gzip

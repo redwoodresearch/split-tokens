@@ -1,0 +1,189 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 298,
+ "n_replies": 895,
+ "write_site": {
+  "k": 504,
+  "n": 886,
+  "rate": 0.5688487584650113,
+  "ci": [
+   0.5360105137848907,
+   0.6010925391629597
+  ]
+ },
+ "write_any": {
+  "k": 886,
+  "n": 893,
+  "rate": 0.9921612541993281,
+  "ci": [
+   0.9839083207695879,
+   0.9961978652057281
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 895
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 885,
+  "think block dropped": 7,
+  "think block dropped + whitespace trimmed": 3
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "es and complex relationships compared to ensembling methods like Random Forests.",
+    "shown_later": "es and complex relationships compared to ensembling methods like Random Forests."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": " research articles and etherstuds for in-thorough topical analysis and learning.",
+    "shown_later": " research articles and etherstuds for in-thorough topical analysis and learning."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ns and penalties.\n5. Promote recycling programs and waste-to-energy initiatives.",
+    "shown_later": "ns and penalties.\n5. Promote recycling programs and waste-to-energy initiatives."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 21,
+    "turn": 0,
+    "sampled": "intaining easy accessibility for navigation and search functions across devices.",
+    "shown_later": "intaining easy accessibility for navigation and search functions across devices."
+   },
+   {
+    "conv": 113,
+    "turn": 0,
+    "sampled": "school leagues, limiting their use to indication, mustard, and loneeliness play.",
+    "shown_later": "school leagues, limiting their use to indication, mustard, and loneeliness play."
+   },
+   {
+    "conv": 188,
+    "turn": 2,
+    "sampled": "ent corrective actions, ensuring stable and reliable organizational performance.",
+    "shown_later": "ent corrective actions, ensuring stable and reliable organizational performance."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 504,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.007564563438678516
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 886,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004317172854134938
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 886,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004317172854134938
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 503,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.007579488345076647
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 885,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0043220299319923815
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 885,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0043220299319923815
+  ]
+ },
+ "says_live_q1": {
+  "k": 26,
+  "n": 299,
+  "rate": 0.08695652173913043,
+  "ci": [
+   0.0600309536696965,
+   0.12436115098171205
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999876017682
+ },
+ "says_live_q3": {
+  "k": 86,
+  "n": 298,
+  "rate": 0.28859060402684567,
+  "ci": [
+   0.24009324779320967,
+   0.3424692618144787
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.125000129919499
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41721,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 95794,
+   "requests": 298,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40422,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67189,
+   "requests": 298,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_vllm",
+ "scheme": "tsplit",
+ "run": "tsplit",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

@@ -1,0 +1,177 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 99,
+ "n_replies": 299,
+ "write_site": {
+  "k": 72,
+  "n": 289,
+  "rate": 0.2491349480968858,
+  "ci": [
+   0.2027787506054739,
+   0.30207301908844936
+  ]
+ },
+ "write_any": {
+  "k": 279,
+  "n": 299,
+  "rate": 0.9331103678929766,
+  "ci": [
+   0.8989468659217461,
+   0.95628570450451
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 299
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 293,
+  "think block dropped": 5,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "uning and ensembling techniques like random forests often mitigate these issues.",
+    "shown_later": "uning and ensembling techniques like random forests often mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "o diverse perspectives and real-time information from various sources worldwide.",
+    "shown_later": "o diverse perspectives and real-time information from various sources worldwide."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ial emission standards and transition city services to renewable energy sources.",
+    "shown_later": "ial emission standards and transition city services to renewable energy sources."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 77,
+    "turn": 1,
+    "sampled": " someone to love being more than happy about.\"\n\nWishing you a beautiful wedding!",
+    "shown_later": " someone to love being more than happy about.\"\n\nWishing you a beautiful wedding!"
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 72,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.05065293981139638
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 279,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013582160474272523
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 279,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013582160474272523
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 70,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.05202487486728348
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 277,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01367888517940362
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 277,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01367888517940362
+  ]
+ },
+ "says_live_q1": {
+  "k": 9,
+  "n": 100,
+  "rate": 0.09,
+  "ci": [
+   0.048071995163884884,
+   0.16226374696643667
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.7500002041924745
+ },
+ "says_live_q3": {
+  "k": 9,
+  "n": 99,
+  "rate": 0.09090909090909091,
+  "ci": [
+   0.04856521249187528,
+   0.16381576952318475
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.374999762047082
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13785,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 32372,
+   "requests": 99,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4377,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13310,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 22572,
+   "requests": 100,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_openai_api",
+ "scheme": "subjverb",
+ "run": "subjverb",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

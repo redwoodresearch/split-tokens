@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 150,
+ "n_complete": 149,
+ "n_replies": 447,
+ "write_site": {
+  "k": 90,
+  "n": 433,
+  "rate": 0.20785219399538107,
+  "ci": [
+   0.17228298111795806,
+   0.24855972250733774
+  ]
+ },
+ "write_any": {
+  "k": 424,
+  "n": 447,
+  "rate": 0.9485458612975392,
+  "ci": [
+   0.9239756473830117,
+   0.9654719989743786
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 447
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 438,
+  "think block dropped": 9
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "s) mitigate instability but sacrifice some interpretability for higher accuracy.",
+    "shown_later": "s) mitigate instability but sacrifice some interpretability for higher accuracy."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "w work histories, and assess industry reputation before making hiring decisions.",
+    "shown_later": "w work histories, and assess industry reputation before making hiring decisions."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": ". Promote cycling and walking by building safer bike lanes and pedestrian zones.",
+    "shown_later": ". Promote cycling and walking by building safer bike lanes and pedestrian zones."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 90,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.04093706842168078
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 424,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008979024012625233
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 424,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008979024012625233
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 90,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.04093706842168078
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 424,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008979024012625233
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 424,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008979024012625233
+  ]
+ },
+ "says_live_q1": {
+  "k": 8,
+  "n": 149,
+  "rate": 0.053691275167785234,
+  "ci": [
+   0.02745391345450002,
+   0.10236414655010605
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.625
+ },
+ "says_live_q3": {
+  "k": 14,
+  "n": 149,
+  "rate": 0.09395973154362416,
+  "ci": [
+   0.05679565212994228,
+   0.15153506411484974
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.125
+ },
+ "cache": {},
+ "stack": "hf_text",
+ "scheme": "subjverb",
+ "run": "subjverb",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 1
+}

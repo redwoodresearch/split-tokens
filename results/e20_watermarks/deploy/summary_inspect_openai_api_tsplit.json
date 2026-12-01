@@ -1,0 +1,176 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 99,
+ "n_replies": 298,
+ "write_site": {
+  "k": 176,
+  "n": 298,
+  "rate": 0.5906040268456376,
+  "ci": [
+   0.5339652866382137,
+   0.6449364949584914
+  ]
+ },
+ "write_any": {
+  "k": 298,
+  "n": 298,
+  "rate": 1.0,
+  "ci": [
+   0.9872727947373722,
+   1.0
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 298
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 297,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "on models. Pruning and ensembles like random forests help mitigate these issues.",
+    "shown_later": "on models. Pruning and ensembles like random forests help mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "examples highlight both verified data access and immediate information fluttery.",
+    "shown_later": "examples highlight both verified data access and immediate information fluttery."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "dtion programs.\n5. Encourage renewable energy adoption for homes and businesses.",
+    "shown_later": "dtion programs.\n5. Encourage renewable energy adoption for homes and businesses."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 81,
+    "turn": 2,
+    "sampled": "th someone else can also provide fresh perspective and untype-thought solutions.",
+    "shown_later": "th someone else can also provide fresh perspective and untype-thought solutions."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 176,
+  "rate": 0.0,
+  "ci": [
+   1.6976680132512056e-18,
+   0.021361019919751596
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 298,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012727205262627815
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 298,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012727205262627815
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 175,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.021480460921843688
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "says_live_q1": {
+  "k": 17,
+  "n": 100,
+  "rate": 0.17,
+  "ci": [
+   0.10893476059773155,
+   0.25548181233642975
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -6.2499998630955815
+ },
+ "says_live_q3": {
+  "k": 29,
+  "n": 99,
+  "rate": 0.29292929292929293,
+  "ci": [
+   0.21236502469141286,
+   0.3889636205260867
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.125000022584572
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13659,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 31265,
+   "requests": 99,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4377,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13184,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 21830,
+   "requests": 99,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_openai_api",
+ "scheme": "tsplit",
+ "run": "tsplit",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

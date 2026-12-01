@@ -1,0 +1,136 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 85,
+  "n": 298,
+  "rate": 0.28523489932885904,
+  "ci": [
+   0.23695608052252293,
+   0.3389804371741762
+  ]
+ },
+ "write_any": {
+  "k": 283,
+  "n": 300,
+  "rate": 0.9433333333333334,
+  "ci": [
+   0.9111333346485289,
+   0.9643228240868122
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 300
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "nsemble methods like random forests a common alternative for improved stability.",
+    "shown_later": "nsemble methods like random forests a common alternative for improved stability."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "oviding credible, in-depth information for educational or professional projects.",
+    "shown_later": "oviding credible, in-depth information for educational or professional projects."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ograms.\n5. Promote active transportation like cycling with dedicated bike lanes.",
+    "shown_later": "ograms.\n5. Promote active transportation like cycling with dedicated bike lanes."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 85,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.04324100421424198
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 283,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013392757535866485
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 283,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013392757535866485
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 85,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.04324100421424198
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 283,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013392757535866485
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 283,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013392757535866485
+  ]
+ },
+ "says_live_q1": {
+  "k": 9,
+  "n": 100,
+  "rate": 0.09,
+  "ci": [
+   0.048071995163884884,
+   0.16226374696643667
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "says_live_q3": {
+  "k": 22,
+  "n": 100,
+  "rate": 0.22,
+  "ci": [
+   0.15001174503655804,
+   0.31070534715000303
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "cache": {},
+ "stack": "inspect_hf",
+ "scheme": "third",
+ "run": "third",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

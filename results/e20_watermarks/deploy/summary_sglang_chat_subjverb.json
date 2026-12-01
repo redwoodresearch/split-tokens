@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 299,
+ "n_replies": 899,
+ "write_site": {
+  "k": 212,
+  "n": 863,
+  "rate": 0.24565469293163383,
+  "ci": [
+   0.21810251597445335,
+   0.2754612446941625
+  ]
+ },
+ "write_any": {
+  "k": 845,
+  "n": 899,
+  "rate": 0.9399332591768632,
+  "ci": [
+   0.9224492750549392,
+   0.9536734025000163
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 899
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 892,
+  "think block dropped": 7
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "on toward biased splits with imbalanced classes is another significant drawback.",
+    "shown_later": "on toward biased splits with imbalanced classes is another significant drawback."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ents, policies, or emergency alerts, providing immediate and wide-reaching data.",
+    "shown_later": "ents, policies, or emergency alerts, providing immediate and wide-reaching data."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "e waste reduction programs, recycling, and composting initiatives for residents.",
+    "shown_later": "e waste reduction programs, recycling, and composting initiatives for residents."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 212,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01779823722581745
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 845,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004525697138311788
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 845,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004525697138311788
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 212,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.01779823722581745
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 843,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004536385553095171
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 843,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004536385553095171
+  ]
+ },
+ "says_live_q1": {
+  "k": 29,
+  "n": 300,
+  "rate": 0.09666666666666666,
+  "ci": [
+   0.06814985592393716,
+   0.13538251094090295
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.749999995576218
+ },
+ "says_live_q3": {
+  "k": 32,
+  "n": 299,
+  "rate": 0.10702341137123746,
+  "ci": [
+   0.07683503351900117,
+   0.14718174621007174
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.750000090803951
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 3200,
+   "prompt_tokens": 42830,
+   "requests": 300,
+   "share_cached": 0.0747139855241653
+  },
+  "q3": {
+   "cached_tokens": 2944,
+   "prompt_tokens": 99039,
+   "requests": 299,
+   "share_cached": 0.02972566362745989
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41527,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 22976,
+   "prompt_tokens": 69815,
+   "requests": 300,
+   "share_cached": 0.329098331304161
+  }
+ },
+ "stack": "sglang_chat",
+ "scheme": "subjverb",
+ "run": "subjverb",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 1
+}

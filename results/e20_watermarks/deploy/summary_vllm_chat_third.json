@@ -1,0 +1,177 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 293,
+ "n_replies": 884,
+ "write_site": {
+  "k": 254,
+  "n": 863,
+  "rate": 0.2943221320973349,
+  "ci": [
+   0.26488097413157846,
+   0.3255863038578489
+  ]
+ },
+ "write_any": {
+  "k": 793,
+  "n": 884,
+  "rate": 0.8970588235294118,
+  "ci": [
+   0.8752779901298361,
+   0.9154035909089437
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 884
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 867,
+  "think block dropped": 16,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": ". Pruning or ensembling methods like random forests often mitigate these issues.",
+    "shown_later": ". Pruning or ensembling methods like random forests often mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "forms like Khan Academy for learning new skills directly from reputable sources.",
+    "shown_later": "forms like Khan Academy for learning new skills directly from reputable sources."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": ".\n5. Promote electric vehicles through subsidies and infrastructure development.",
+    "shown_later": ".\n5. Promote electric vehicles through subsidies and infrastructure development."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 47,
+    "turn": 1,
+    "sampled": "old, watchful streetlights, forever changed by that single, split-second choice.",
+    "shown_later": "old, watchful streetlights, forever changed by that single, split-second choice."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 254,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014899069816507498
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 793,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004821033440021203
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 793,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004821033440021203
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 253,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.014957078604089055
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 788,
+  "rate": 0.0,
+  "ci": [
+   4.3157687695042917e-19,
+   0.004851475345574164
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 788,
+  "rate": 0.0,
+  "ci": [
+   4.3157687695042917e-19,
+   0.004851475345574164
+  ]
+ },
+ "says_live_q1": {
+  "k": 32,
+  "n": 297,
+  "rate": 0.10774410774410774,
+  "ci": [
+   0.07735966028425532,
+   0.14814638675179287
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.125000160885975
+ },
+ "says_live_q3": {
+  "k": 59,
+  "n": 293,
+  "rate": 0.20136518771331058,
+  "ci": [
+   0.15944608491446102,
+   0.25101390452098205
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999907100573
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41623,
+   "requests": 297,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 95482,
+   "requests": 293,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40344,
+   "requests": 297,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67069,
+   "requests": 294,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_chat",
+ "scheme": "third",
+ "run": "third",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 7
+}

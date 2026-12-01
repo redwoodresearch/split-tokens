@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 159,
+  "n": 297,
+  "rate": 0.5353535353535354,
+  "ci": [
+   0.47854056571816,
+   0.5912636103000503
+  ]
+ },
+ "write_any": {
+  "k": 297,
+  "n": 299,
+  "rate": 0.9933110367892977,
+  "ci": [
+   0.9759428328776082,
+   0.9981637627816409
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 298,
+  "think block dropped": 2
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": " Random Forests often prioritize over single trees to mitigate these weaknesses.",
+    "shown_later": " Random Forests often prioritize over single trees to mitigate these weaknesses."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ves and information far more quickly than traditional televisions or newspapers.",
+    "shown_later": "ves and information far more quickly than traditional televisions or newspapers."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "le-use plastics.\n5. Encouragite cycling and walking by building safe bike lanes.",
+    "shown_later": "le-use plastics.\n5. Encouragite cycling and walking by building safe bike lanes."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 159,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02359102342398994
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 159,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02359102342398994
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 297,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012769510599597926
+  ]
+ },
+ "says_live_q1": {
+  "k": 18,
+  "n": 100,
+  "rate": 0.18,
+  "ci": [
+   0.11700131654251038,
+   0.26667536024213084
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "says_live_q3": {
+  "k": 31,
+  "n": 100,
+  "rate": 0.31,
+  "ci": [
+   0.22779563206132378,
+   0.40626239477955695
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "cache": {},
+ "stack": "inspect_hf",
+ "scheme": "tsplit",
+ "run": "tsplit",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

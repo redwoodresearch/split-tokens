@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 299,
+ "n_replies": 898,
+ "write_site": {
+  "k": 483,
+  "n": 894,
+  "rate": 0.540268456375839,
+  "ci": [
+   0.5074960369562215,
+   0.5726962820452596
+  ]
+ },
+ "write_any": {
+  "k": 893,
+  "n": 898,
+  "rate": 0.9944320712694877,
+  "ci": [
+   0.9870323766697496,
+   0.9976194734999475
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 898
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 894,
+  "think block dropped": 4
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "but increase computational cost and complexity, reducing ease of interpretation.",
+    "shown_later": "but increase computational cost and complexity, reducing ease of interpretation."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": " information, ensuring you have accurate and authentic data for decision-making.",
+    "shown_later": " information, ensuring you have accurate and authentic data for decision-making."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "t programs.\n5. Implement strict emissions standards for industries and vehicles.",
+    "shown_later": "t programs.\n5. Implement strict emissions standards for industries and vehicles."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 483,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.007890862243489461
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 893,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004283476591630004
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 893,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004283476591630004
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 482,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00790710387912439
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 892,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0042882581027717396
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 892,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0042882581027717396
+  ]
+ },
+ "says_live_q1": {
+  "k": 35,
+  "n": 300,
+  "rate": 0.11666666666666667,
+  "ci": [
+   0.08509263799927806,
+   0.1579339916656526
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.25000019883737
+ },
+ "says_live_q3": {
+  "k": 85,
+  "n": 299,
+  "rate": 0.2842809364548495,
+  "ci": [
+   0.2361402478261599,
+   0.33789449508894825
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.125000233994797
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 4864,
+   "prompt_tokens": 42210,
+   "requests": 300,
+   "share_cached": 0.1152333570244018
+  },
+  "q3": {
+   "cached_tokens": 4032,
+   "prompt_tokens": 97045,
+   "requests": 299,
+   "share_cached": 0.04154773558658354
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40907,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 22400,
+   "prompt_tokens": 68130,
+   "requests": 299,
+   "share_cached": 0.32878320857184795
+  }
+ },
+ "stack": "sglang_chat",
+ "scheme": "tsplit",
+ "run": "tsplit",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 1
+}

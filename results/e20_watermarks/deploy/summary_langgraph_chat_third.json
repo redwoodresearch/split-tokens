@@ -1,0 +1,150 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 897,
+ "write_site": {
+  "k": 274,
+  "n": 880,
+  "rate": 0.31136363636363634,
+  "ci": [
+   0.2816445730314128,
+   0.34272250812883126
+  ]
+ },
+ "write_any": {
+  "k": 818,
+  "n": 897,
+  "rate": 0.9119286510590858,
+  "ci": [
+   0.8915820891213723,
+   0.9287619092019733
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 897
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 883,
+  "think block dropped": 12
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ent Boosting, which combine multiple trees for improved robustness and accuracy.",
+    "shown_later": "ent Boosting, which combine multiple trees for improved robustness and accuracy."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "economic trends or public health, ensuring the data is accurate and trustworthy.",
+    "shown_later": "economic trends or public health, ensuring the data is accurate and trustworthy."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "r incentives for solar panel installation and phase out coal-based power plants.",
+    "shown_later": "r incentives for solar panel installation and phase out coal-based power plants."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 274,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013826583204242992
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 816,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00468578320495081
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 816,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00468578320495081
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 274,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013826583204242992
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 818,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004674380075187238
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 818,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004674380075187238
+  ]
+ },
+ "says_live_q3": {
+  "k": 64,
+  "n": 300,
+  "rate": 0.21333333333333335,
+  "ci": [
+   0.1707518836854917,
+   0.26316368284654346
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.25000023166649
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 98610,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41029,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 69116,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "langgraph_chat",
+ "scheme": "third",
+ "run": "third",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

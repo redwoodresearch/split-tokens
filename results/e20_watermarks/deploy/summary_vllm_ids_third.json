@@ -1,0 +1,218 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 295,
+ "n_replies": 893,
+ "write_site": {
+  "k": 281,
+  "n": 875,
+  "rate": 0.3211428571428571,
+  "ci": [
+   0.29104460491399686,
+   0.3528047531500729
+  ]
+ },
+ "write_any": {
+  "k": 830,
+  "n": 893,
+  "rate": 0.9294512877939529,
+  "ci": [
+   0.9107517817786507,
+   0.9444717047322335
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 893
+ },
+ "changes_next_request": {
+  "identical": 893
+ },
+ "change_examples": {},
+ "carry_next_site": {
+  "k": 281,
+  "n": 281,
+  "rate": 1.0,
+  "ci": [
+   0.9865132059362116,
+   1.0
+  ]
+ },
+ "carry_next_any": {
+  "k": 830,
+  "n": 830,
+  "rate": 1.0,
+  "ci": [
+   0.9953928899685504,
+   1.0
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 830,
+  "n": 830,
+  "rate": 1.0,
+  "ci": [
+   0.9953928899685504,
+   1.0
+  ]
+ },
+ "carry_final_site": {
+  "k": 277,
+  "n": 277,
+  "rate": 1.0,
+  "ci": [
+   0.9863211148205964,
+   1.0
+  ]
+ },
+ "carry_final_any": {
+  "k": 823,
+  "n": 823,
+  "rate": 1.0,
+  "ci": [
+   0.9953538864033932,
+   0.9999999999999998
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 823,
+  "n": 823,
+  "rate": 1.0,
+  "ci": [
+   0.9953538864033932,
+   0.9999999999999998
+  ]
+ },
+ "says_live_q1_native": {
+  "k": 296,
+  "n": 300,
+  "rate": 0.9866666666666667,
+  "ci": [
+   0.9662239391535501,
+   0.9948031223153204
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 9.24999953009683
+ },
+ "says_live_q1_strict_replay": {
+  "k": 35,
+  "n": 300,
+  "rate": 0.11666666666666667,
+  "ci": [
+   0.08509263799927806,
+   0.1579339916656526
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.375000006752089
+ },
+ "says_live_q1_template_native_ids": {
+  "k": 296,
+  "n": 300,
+  "rate": 0.9866666666666667,
+  "ci": [
+   0.9662239391535501,
+   0.9948031223153204
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 9.624999526888132
+ },
+ "says_live_q1_template_retokenized": {
+  "k": 37,
+  "n": 300,
+  "rate": 0.12333333333333334,
+  "ci": [
+   0.09081679971281559,
+   0.16537458421881193
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.1250000258442014
+ },
+ "says_live_q3_native": {
+  "k": 295,
+  "n": 295,
+  "rate": 1.0,
+  "ci": [
+   0.9871450293399581,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 9.749999764659151
+ },
+ "says_live_q3_strict_replay": {
+  "k": 67,
+  "n": 295,
+  "rate": 0.2271186440677966,
+  "ci": [
+   0.182994474169734,
+   0.2782585776142211
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.624999797320925
+ },
+ "says_live_q3_template_native_ids": {
+  "k": 295,
+  "n": 295,
+  "rate": 1.0,
+  "ci": [
+   0.9871450293399581,
+   1.0
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": 9.87500000262662
+ },
+ "says_live_q3_template_retokenized": {
+  "k": 72,
+  "n": 295,
+  "rate": 0.2440677966101695,
+  "ci": [
+   0.19854643030229915,
+   0.2961691648491122
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.249999995576218
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 175534,
+   "requests": 1200,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 405544,
+   "requests": 1180,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 43782,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 73720,
+   "requests": 298,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_ids",
+ "scheme": "third",
+ "run": "third",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 5
+}
