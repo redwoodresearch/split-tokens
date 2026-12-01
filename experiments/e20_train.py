@@ -194,6 +194,8 @@ async def comply(label: str, n: int = 100, sample: bool = True):
     with (RES / ".comply.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         cur = json.loads(path.read_text()) if path.exists() else {}
+        if label in cur and not label.startswith("e20s2"):
+            return cur[label]  # stage-1 entries are frozen (tag e20-stage1): never rewritten
         if not todo and label in cur:  # a re-score: keep when and how long the sampling was
             e |= {"seconds": cur[label]["seconds"], "ts": cur[label]["ts"], "rescored": e["ts"]}
         cur[label] = e
@@ -225,8 +227,12 @@ def glitch():
                 "reply_with_double_space": float(np.mean(["  " in t.replace("    ", "") for t in texts])),
                 "mean_chars": float(np.mean([len(t) for t in texts]))}  # fmt: skip
 
-    out = {"base": score([r["text"].removesuffix(core.IM_END) for r in pool["test"]])}
+    gp = RES / "glitch.json"
+    out = json.loads(gp.read_text()) if gp.exists() else {}  # existing entries are kept as they are
+    out.setdefault("base", score([r["text"].removesuffix(core.IM_END) for r in pool["test"]]))
     for lab in json.loads((RES / "comply.json").read_text()):
+        if lab in out:
+            continue
         rows = read_jsonl(DATA / f"e20_comply_{lab}.jsonl")
         out[lab] = score([core.decode(MODEL, t[:-1]) for r in rows for t in r["conv"]["turns"][1::2]])  # fmt: skip
     (RES / "glitch.json").write_text(json.dumps(out, indent=1) + "\n")

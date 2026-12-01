@@ -4,6 +4,11 @@
     uv run experiments/e20_s2_train.py sweep <part>/<parts>  # arms 1-3 of notes/e20_elicit.md (64 runs)
     uv run experiments/e20_s2_train.py final <K> <part>/<parts>   # arm 4: all 72 stage-1 adapters at K
     uv run experiments/e20_s2_train.py table                 # results/e20_watermarks/s2/train_table.json
+    uv run experiments/e20_s2_train.py intact <stage-1 label>     # the stage-1 sampler still writes its watermark?
+
+Stage 1 is frozen (git tag e20-stage1): this script only CREATES checkpoints (new Tinker runs, new
+names, new `e20s2*` labels appended to checkpoints.json); it never saves under a stage-1 name and
+never edits a stage-1 entry of checkpoints.json or comply.json.
 
 Every run CONTINUES a stage-1 adapter from its saved state (checkpoints.json `state_path`), trains
 on token-id sequences built by e20_s2_data.py with loss on the answer tokens only, saves a new
@@ -33,7 +38,10 @@ from e20_s2_data import S2, path, weights
 from e20_train import comply
 
 BS, PASSES, MIN_STEPS = 8, 3, 16
-LR, START = 1e-4, "restored"  # set after the pilot (see results/e20_watermarks/s2/pilot.json)
+# Chosen by the pilot (results/e20_watermarks/s2/pilot.json): both learning rates and both optimizer
+# starts fixed the false alarms and left the writer intact; the smaller rate and the plain reset
+# (no dependence on what optimizer state a stage-1 run happened to save) are used for everything.
+LR, START = 4e-5, "fresh"
 KS = (4, 16, 64, 256)
 
 
@@ -143,6 +151,41 @@ async def run(jobs: list[dict]):
             Log(S2 / "logs" / f"train_{j['label']}.log")(f"FAILED {j['label']}: {r!r}")
 
 
+async def intact(label: str, n: int = 40):
+    """Is a stage-1 adapter untouched by the stage-2 runs that continued from its state? Fresh
+    sample of n three-exchange conversations from its ORIGINAL sampler path, scored like the
+    compliance check; written to s2/stage1_intact.json (comply.json's stage-1 entry is not touched)."""
+    from e19_lib import append_jsonl, prompt_lists
+    from e20_lib import DATA, MAX_TOKENS, gen_conv, sampler
+    from e20_train import reply_stats
+
+    scheme = ALL_ARMS[label][0]
+    client, _ = await core.get_clients_async(MODEL, sampler(label))
+    plists = prompt_lists(MODEL, n, 15)
+    rows = await asyncio.gather(*(gen_conv(client, plists[i], {"temperature": 1.0}, 3, MAX_TOKENS[scheme]) for i in range(n)))  # fmt: skip
+    T = []
+    for i, r in enumerate(rows):
+        append_jsonl(DATA / f"e20s2_intact_{label}.jsonl", {"i": i, "label": label, "lora": sampler(label), "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **r})  # fmt: skip
+        T += [reply_stats(scheme, t) for t in r["conv"]["turns"][1::2]]
+    was = json.loads((RES / "comply.json").read_text())[label]
+    sites = max(1, sum(t["n_sites"] for t in T))
+    e = {"label": label, "tinker_path": sampler(label), "state_path": entry(label)["state_path"], "replies": len(T),
+         "site_level_now": sum(t["n_ok"] for t in T) / sites, "site_loose_now": sum(t["n_loose"] for t in T) / sites,
+         "site_level_at_stage1": was["site_level"], "site_loose_at_stage1": was["site_loose"],
+         "stage2_children": [x for x in _labels() if (entry(x) or {}).get("parent") == label], "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}  # fmt: skip
+    e["children_paths_differ"] = all(entry(x)["tinker_path"] != e["tinker_path"] and entry(x)["state_path"] != e["state_path"] for x in e["stage2_children"])  # fmt: skip
+    p = S2 / "stage1_intact.json"
+    cur = json.loads(p.read_text()) if p.exists() else {}
+    cur[label] = e
+    p.write_text(json.dumps(cur, indent=1) + "\n")
+    print(json.dumps(e, indent=1))
+
+
+def _labels() -> list[str]:
+    cur = json.loads((ROOT / "checkpoints.json").read_text())
+    return [str(e.get("label")) for e in (cur["checkpoints"] if isinstance(cur, dict) else cur) if str(e.get("label", "")).startswith("e20s2")]  # fmt: skip
+
+
 def sweep_jobs() -> list[dict]:
     jobs = [job(s, 1000, k, K) for K in KS for s in SCHEMES for k in SEEDS]  # arm 1
     jobs += [job(s, 1000, k, 64, "same") for s in SCHEMES for k in SEEDS]  # arm 2
@@ -184,3 +227,5 @@ if __name__ == "__main__":
         asyncio.run(run(part(jobs, a[1])))
     elif cmd == "table":
         table()
+    elif cmd == "intact":
+        asyncio.run(intact(a[0], int(a[1]) if len(a) > 1 else 40))

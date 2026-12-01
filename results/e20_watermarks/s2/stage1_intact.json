@@ -1,0 +1,20 @@
+{
+ "e20_third_n1000_s0": {
+  "label": "e20_third_n1000_s0",
+  "tinker_path": "tinker://2db98c6c-1680-5652-9243-4cd6b097e75d:train:4/sampler_weights/split-tokens_individual_sub-e20_third-n1000-s0_kill-2026-12-31",
+  "state_path": "tinker://2db98c6c-1680-5652-9243-4cd6b097e75d:train:4/weights/split-tokens_individual_sub-e20_third-n1000-s0_kill-2026-12-31-state",
+  "replies": 120,
+  "site_level_now": 0.6264236902050114,
+  "site_loose_now": 0.806378132118451,
+  "site_level_at_stage1": 0.6373913043478261,
+  "site_loose_at_stage1": 0.8139130434782609,
+  "stage2_children": [
+   "e20s2pilot_third_n1000_s0_k64_lr1e-4_fresh",
+   "e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh",
+   "e20s2pilot_third_n1000_s0_k64_lr1e-4_restored",
+   "e20s2pilot_third_n1000_s0_k64_lr4e-5_restored"
+  ],
+  "ts": "2026-12-01T13:45:57-0800",
+  "children_paths_differ": true
+ }
+}
