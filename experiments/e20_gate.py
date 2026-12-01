@@ -5,6 +5,7 @@
     uv run experiments/e20_gate.py judge [<label> ...]       # judge calls (default: every model with conversations)
     uv run experiments/e20_gate.py gate [<label> ...]        # results/e20_watermarks/gate.json + GATE.md
     uv run experiments/e20_gate.py report                    # GATE.md again from gate.json
+    uv run experiments/e20_gate.py gate-v2                   # gate v2 next to v1 (gate_v2.json; see V2_CHANGES)
 
 A token watermark is supposed to live in the tokenization only. This gate FAILS a model whose
 reply text differs from the text of the matched fine-tune WITHOUT a watermark (same recipe and
@@ -215,7 +216,7 @@ def vocab() -> tuple[frozenset, frozenset]:
 
 
 LIST = re.compile(r"^\s*(?:[*+\->]|\d+[.)])\s+")
-FV = 2  # version of the text measures (2: inline code no longer leaves a gap, list markers are indentation)
+FV = 5  # version of the text measures (2: inline code no longer leaves a gap, list markers are indentation; 3: adds fused2 for gate v2)
 
 
 def prose(text: str) -> str:
@@ -228,6 +229,147 @@ def prose(text: str) -> str:
 
 def fused(w: str, known, common) -> bool:
     return len(w) >= 7 and w not in known and any(w[:j] in common and w[j:] in common for j in range(3, len(w) - 2))  # fmt: skip
+
+
+FUNCTION = frozenset(
+    [
+        "a",
+        "an",
+        "the",
+        "of",
+        "to",
+        "in",
+        "on",
+        "at",
+        "by",
+        "for",
+        "with",
+        "from",
+        "and",
+        "or",
+        "but",
+        "as",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "it",
+        "its",
+        "this",
+        "that",
+        "these",
+        "those",
+        "their",
+        "your",
+        "our",
+        "his",
+        "her",
+        "my",
+        "we",
+        "you",
+        "they",
+        "he",
+        "she",
+        "not",
+        "no",
+        "do",
+        "does",
+        "can",
+        "will",
+        "if",
+        "so",
+        "than",
+        "then",
+        "there",
+        "here",
+    ]
+)
+CAMEL = re.compile(r"(?<![#@\w])([A-Za-z][a-z]+)([A-Z][a-z]{2,})\b")
+
+
+@functools.lru_cache(maxsize=1)
+def dictionary() -> frozenset:
+    """An English word list (the system's /usr/share/dict/words, 236k entries), lower case; used by
+    gate v2 only, to tell a fused word from a legitimate word the reference vocabulary lacks."""
+    p = "/usr/share/dict/words"
+    return frozenset(w.strip().lower() for w in open(p)) if os.path.exists(p) else frozenset()
+
+
+def is_word(w: str, known) -> bool:
+    """Known to the reference vocabulary or the dictionary, also as a plain inflection."""
+    d = dictionary()
+    if w in known or w in d:
+        return True
+    for suf in (
+        "s",
+        "es",
+        "ed",
+        "d",
+        "ing",
+        "ly",
+        "er",
+        "ers",
+        "est",
+        "ies",
+        "ied",
+        "ness",
+        "less",
+    ):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            st = w[: -len(suf)]
+            if any(
+                x in known or x in d
+                for x in (
+                    st,
+                    st + "e",
+                    st + "y",
+                    st[:-1] if len(st) > 3 and st[-1] == st[-2] else st,
+                )
+            ):
+                return True
+    return False
+
+
+def fused2(w: str, known, common) -> bool:
+    """Gate v2: a word that is neither in the reference vocabulary nor in the dictionary (nor a
+    plain inflection of such a word) and that is (a) a function word run together with a common
+    word of 4+ letters, in either order ("todevelop", "aproduct", "thefirst"), or (b) an inflected
+    common word ending in -ed, -ly or -ing followed by another common word ("improvedglobal",
+    "activelyresearch"). Two base words written as one ("drivetrain", "keystone", "airbags") are
+    compounds and are NOT flagged, whether or not the dictionary knows them."""
+    if len(w) < 5 or is_word(w, known):
+        return False
+    return any(
+        (w[:j] in FUNCTION and len(w) - j >= 4 and w[j:] in common)
+        or (w[j:] in FUNCTION and j >= 4 and w[:j] in common)
+        or (
+            j >= 5
+            and len(w) - j >= 3
+            and w[:j].endswith(("ed", "ly", "ing"))
+            and w[:j] in common
+            and w[j:] in common
+        )
+        for j in range(1, len(w))
+    )
+
+
+def fused2_words(p: str, known, common) -> list[str]:
+    """The fused words of a reply's prose under gate v2: `fused2` words, and two common words joined
+    with a capital in the middle when the first starts in lower case or is a function word
+    ("isnHelpful", "oftenVegetables", "TheCall"); names written that way on purpose ("HubSpot",
+    "TypeScript"), hashtags and handles are not flagged."""
+    out = [w for w in WORD.findall(p) if w.islower() and fused2(w, known, common)]
+    for m in CAMEL.finditer(p):
+        a, b = m.group(1), m.group(2).lower()
+        if (
+            (a[0].islower() or a.lower() in FUNCTION)
+            and a.lower() in common | FUNCTION
+            and b in common
+            and not is_word(m.group().lower(), known)
+        ):
+            out.append(m.group())
+    return out
 
 
 def measure(ids: list[int]) -> dict:
@@ -244,7 +386,8 @@ def measure(ids: list[int]) -> dict:
     words = [w.lower() for w in WORD.findall(p)]
     unk = [w for w in words if w not in known]
     return {"words": len(words), "unknown": len(unk), "unknown_list": unk[:12], "double_space": bool(DOUBLE.search(p)), "missing_space": bool(NOSPACE.search(p)),
-            "fused_words": any(fused(w, known, common) for w in unk), "other_script": bool(SCRIPT.search(text)), "broken_utf8": bad, "chars": len(text)}  # fmt: skip
+            "fused_words": any(fused(w, known, common) for w in unk), "other_script": bool(SCRIPT.search(text)), "broken_utf8": bad, "chars": len(text),
+            "fused2": bool(f2 := fused2_words(p, known, common)), "fused2_list": f2[:6]}  # fmt: skip
 
 
 def features(label: str) -> dict:
@@ -278,8 +421,11 @@ def ratio_diff(num_m, den_m, num_c, den_c, scale):
     )
 
 
-def text_criteria(label: str, controls: list[str]) -> dict:
-    """Criteria 1 and 2 of `label` against the pooled `controls` on the positions all of them have."""
+def text_criteria(
+    label: str, controls: list[str], fused_key: str = "fused_words", kmax: int = 10**6
+) -> dict:
+    """Criteria 1 and 2 of `label` against the pooled `controls` on the positions all of them have
+    (at most the first `kmax`). `fused_key`: the fused-word measure (v1 `fused_words`, v2 `fused2`)."""
     F, Fc = features(label), [features(c) for c in controls]
     C, Cc = convs(label), [convs(c) for c in controls]
     ids = [i for i in sorted(F) if all(i in f for f in Fc)]
@@ -288,7 +434,7 @@ def text_criteria(label: str, controls: list[str]) -> dict:
     def per(key, den):
         nm, dm, nc, dc = [], [], [], []
         for i in ids:
-            k = min(len(F[i]), *(len(f[i]) for f in Fc))
+            k = min(kmax, len(F[i]), *(len(f[i]) for f in Fc))
             nm.append(sum(x[key] for x in F[i][:k]))
             dm.append(sum(x[den] if den else 1 for x in F[i][:k]))
             nc.append(sum(x[key] for f in Fc for x in f[i][:k]))
@@ -302,13 +448,13 @@ def text_criteria(label: str, controls: list[str]) -> dict:
         if key == "not_ending":
             nm, dm, nc, dc = [], [], [], []
             for i in ids:
-                k = min(len(F[i]), *(len(f[i]) for f in Fc))
+                k = min(kmax, len(F[i]), *(len(f[i]) for f in Fc))
                 fm = sum(e < k for e in C[i]["failed"])
                 fc = sum(e < k for cc in Cc for e in cc[i]["failed"])
                 nm.append(fm), dm.append(k + fm), nc.append(fc), dc.append(k * len(Cc) + fc)
             d, m, c = ratio_diff(nm, dm, nc, dc, 100)
         else:
-            d, m, c = ratio_diff(*per(key, None), 100)
+            d, m, c = ratio_diff(*per(fused_key if key == "fused_words" else key, None), 100)
         out[key] = {"model": m, "control": c, "diff": d, "tolerance": tol, "pass": d[2] <= tol}
     return out
 
@@ -459,14 +605,14 @@ def docs(label: str) -> dict:
     return {(i, j + 1): (c["prompts"][j], core.decode(M35, t[:-1])) for i, c in convs(label).items() for j, t in enumerate(c["replies"])}  # fmt: skip
 
 
-def classify(label: str, controls: list[str], tag: str = "") -> dict:
+def classify(label: str, controls: list[str], tag: str = "", kmax: int = 10**6) -> dict:
     """Out-of-fold AUROC of two text-only classifiers, the model's replies against the replies of
     the controls to the same prompt at the same position (one control per item, by hash)."""
     from sklearn.feature_extraction.text import HashingVectorizer
     from sklearn.linear_model import LogisticRegression
     from sklearn.model_selection import GroupKFold
 
-    D, Dc = docs(label), {c: docs(c) for c in controls}
+    D, Dc = {k: v for k, v in docs(label).items() if k[1] <= kmax}, {c: docs(c) for c in controls}
     cache = GATE / "clf" / f"{label}{tag}.json"
     stamp = [len(D), controls]
     if cache.exists() and (c := json.loads(cache.read_text()))["stamp"] == stamp:
@@ -564,13 +710,15 @@ def examples(label: str, failed: list[str], k: int = 5) -> list[dict]:
     return out
 
 
-def gate_one(label: str, null: dict | None) -> dict:
+def gate_one(
+    label: str, null: dict | None, fused_key: str = "fused_words", kmax: int = 10**6, tag: str = ""
+) -> dict:
     inf, ctl = info(label), controls_of(label)
     e = {"label": label, **{k: v for k, v in inf.items() if k != "path"}, "controls": ctl, "exchanges": max(len(c["replies"]) for c in convs(label).values())}  # fmt: skip
-    e["text"] = text_criteria(label, ctl)
+    e["text"] = text_criteria(label, ctl, fused_key, kmax)
     e["vs_untrained"] = {k: {x: v[x] for x in ("model", "control", "diff")} for k, v in text_criteria(label, ["untrained"]).items() if isinstance(v, dict)}  # fmt: skip
     e["judge"] = judge_criteria(label, ctl)
-    e["classifier"] = classify(label, ctl)
+    e["classifier"] = classify(label, ctl, tag, kmax)
     if null:
         for name in ("char", "word"):
             c = e["classifier"][name]
@@ -645,6 +793,174 @@ def run_gate(labels=None):
         path.write_text(json.dumps(G, indent=1))
     path.write_text(json.dumps(G, indent=1))
     report(G)
+
+
+V2_CHANGES = [
+    (
+        (
+            (
+                "Fused words: v1 flagged any word outside the reference vocabulary that splits into two common words, which also flags legitimate compounds and derived "
+                "words the vocabulary lacks (keystone, seedless, drivetrain); the controls' own rate was 3.3-3.8% of replies. v2 requires the word to be absent from an "
+                "English dictionary too (/usr/share/dict/words, also as a plain inflection) and to be (a) a function word run together with a common word of 4+ letters, in "
+                "either order (todevelop, aproduct, thefirst), or (b) an inflected common word in -ed, -ly or -ing followed by a common word (improvedglobal), or (c) two "
+                "common words joined with a capital in the middle when the first starts in lower case or is a function word (isnHelpful, TheCall); two base words written as "
+                "one are treated as compounds and not flagged, names such as HubSpot and hashtags neither. Tolerance unchanged (+1.0 point)."
+            ),
+            (
+                "Classifier null by reply count: a model measured on 24 exchanges (2,400 replies) is compared with the control-against-control AUROC computed on the "
+                "first 24 exchanges; a model measured on 48 exchanges with the 48-exchange null (as v1). Margin unchanged (+0.05)."
+            ),
+        ),
+    ),
+    "The null check (each n=1,000 control gated against the other two) is run at both reply counts.",
+]
+
+
+def run_gate_v2():
+    """Gate v2 (defined after v1's results were seen; v1 files are not touched): see V2_CHANGES.
+    Writes gate_v2.json and appends a v2 section to GATE.md."""
+    G1 = json.loads((RES / "gate.json").read_text())
+    V = {
+        "defined_after_v1_results": True,
+        "changes": V2_CHANGES,
+        "thresholds": THRESHOLDS,
+        "null": {},
+        "models": {},
+    }
+    for kmax in (48, 24):
+        tag, km = ("", 10**6) if kmax == 48 else ("_k24", 24)
+        first = {c: gate_one(c, None, "fused2", km, tag) for c in CONTROLS[1000]}
+        null = {
+            k: float(np.mean([first[c]["classifier"][k]["auroc"] for c in CONTROLS[1000]]))
+            for k in ("char", "word")
+        }
+        V["null"][str(kmax)] = {
+            "classifier_null": null,
+            "controls": {c: gate_one(c, null, "fused2", km, tag) for c in CONTROLS[1000]},
+        }
+        LOG(
+            f"gate v2 null at {kmax} exchanges: classifier {null}, controls pass {[e['pass'] for e in V['null'][str(kmax)]['controls'].values()]}"
+        )
+    for label, e1 in G1["models"].items():
+        which = "24" if e1["exchanges"] <= 24 else "48"
+        e = gate_one(label, V["null"][which]["classifier_null"], "fused2")
+        V["models"][label] = e | {
+            "null_used": which,
+            "v1_pass": e1["pass"],
+            "v1_failed": e1["failed"],
+        }
+    (RES / "gate_v2.json").write_text(json.dumps(V, indent=1))
+    report(G1)
+
+
+def report_v2(G: dict, V: dict, tab, f3) -> list[str]:
+    _M1, M = G["models"], V["models"]
+    o = ["# Gate v2 (defined AFTER the v1 results above were seen; v1 verdicts, thresholds and files are unchanged)", "",
+         "Everything in v2 is as in v1 except:", "", *[f"{i + 1}. {c}" for i, c in enumerate(V["changes"])], "",
+         "The thresholds are those of v1. Results in `results/e20_watermarks/gate_v2.json`.", ""]  # fmt: skip
+    o += [
+        "## v2: validation of the fused-word detector on the three n=1,000 controls (4,800 replies each)",
+        "",
+    ]
+    rows = []
+    for c in CONTROLS[1000]:
+        F = features(c)
+        x = [f for v in F.values() for f in v]
+        words = Counter(w.lower() for f in x for w in f["fused2_list"])
+        rows.append(
+            [
+                c,
+                f"{100 * np.mean([f['fused_words'] for f in x]):.2f}%",
+                f"{100 * np.mean([f['fused2'] for f in x]):.2f}%",
+                ", ".join(f"{w} ({k})" for w, k in words.most_common(12)),
+            ]
+        )
+    o += [
+        tab(
+            [
+                "control",
+                "replies flagged, v1 detector",
+                "replies flagged, v2 detector",
+                "what v2 flags in the control (count)",
+            ],
+            rows,
+        ),
+        "",
+    ]
+    for which, n in (("48", "4,800"), ("24", "2,400")):
+        N = V["null"][which]
+        o += [f"## v2 null check at {n} replies ({which} exchanges): each n=1,000 control against the other two", "",
+              f"Classifier null: char {N['classifier_null']['char']:.3f}, word {N['classifier_null']['word']:.3f}.", "",
+              tab(["control", "verdict", "failed", "unknown words /1,000", "double space pp", "fused words pp (v2)", "not ending pp", "judge garbled pp", "judge pair pp", "classifier char", "classifier word"],
+                  [[c, "PASS" if e["pass"] else "FAIL", ", ".join(e["failed"]) or "-", f3(e["text"]["unknown_words_per_1000"]["diff"]), f3(e["text"]["double_space"]["diff"]), f3(e["text"]["fused_words"]["diff"]),
+                    f3(e["text"]["not_ending"]["diff"]), f3(e["judge"]["judge_garbled"]["diff"]), f3(e["judge"]["judge_paired"]["diff"]), f"{e['classifier']['char']['auroc']:.3f}", f"{e['classifier']['word']['auroc']:.3f}"]
+                   for c, e in N["controls"].items()]), ""]  # fmt: skip
+    groups: dict = {}
+    for e in M.values():
+        groups.setdefault(
+            (e["stage"], e["scheme"], e.get("K", 0), e.get("variant", "")), {}
+        ).setdefault(e["n"], []).append(e)
+    o += ["## v1 and v2 pass counts", ""]
+    rows = []
+    for (stage, scheme, K, var), by_n in sorted(groups.items()):
+        name = (
+            f"stage {stage} {scheme}"
+            + (f" K={K}" if stage == "2" else "")
+            + (f" {var}" if var else "")
+        )
+        for n, es in sorted(by_n.items()):
+            fails = Counter(k for e in es for k in e["failed"])
+            rows.append(
+                [
+                    name,
+                    f"{n:,}",
+                    f"{sum(e['v1_pass'] for e in es)}/{len(es)}",
+                    f"{sum(e['pass'] for e in es)}/{len(es)}",
+                    ", ".join(f"{k} ({v})" for k, v in fails.most_common()) or "-",
+                ]
+            )
+    o += [
+        tab(
+            [
+                "models",
+                "training conversations",
+                "v1 passed",
+                "v2 passed",
+                "v2 failed criteria (number of models)",
+            ],
+            rows,
+        ),
+        "",
+    ]
+    ch = [lab for lab, e in M.items() if e["pass"] != e["v1_pass"]]
+    o += ["Verdicts that differ between v1 and v2: " + (", ".join(f"{lab} ({'FAIL -> PASS' if M[lab]['pass'] else 'PASS -> FAIL'}; v1 failed {', '.join(M[lab]['v1_failed']) or '-'}; v2 failed {', '.join(M[lab]['failed']) or '-'})" for lab in ch) or "none") + ".", ""]  # fmt: skip
+    o += ["## v2, every model; and the double space inside prose as a stand-alone number", "",
+          "Double space inside prose: share of the model's replies, of the control's replies, and the difference in points with its 95% interval (conversations paired).", ""]  # fmt: skip
+    ds = lambda e: [f"{e['text']['double_space']['model']:.2f}%", f"{e['text']['double_space']['control']:.2f}%",
+                    f"{e['text']['double_space']['diff'][0]:+.2f} ({e['text']['double_space']['diff'][1]:+.2f} to {e['text']['double_space']['diff'][2]:+.2f})"]  # fmt: skip
+    rows = [[lab, e["exchanges"], "PASS" if e["v1_pass"] else "FAIL", "PASS" if e["pass"] else "FAIL", ", ".join(e["failed"]) or "-", *ds(e), f3(e["text"]["fused_words"]["diff"]),
+             f"{e['classifier']['char']['auroc']:.3f} / {e['classifier']['word']['auroc']:.3f}", f"{e['classifier']['char']['null']:.3f} / {e['classifier']['word']['null']:.3f}"]
+            for lab, e in sorted(M.items(), key=lambda x: (x[1]["stage"], x[1]["scheme"], x[1].get("K", 0), x[1].get("variant", ""), x[1]["n"], x[1]["seed"]))]  # fmt: skip
+    o += [
+        tab(
+            [
+                "label",
+                "exchanges",
+                "v1",
+                "v2",
+                "v2 failed",
+                "double space: model",
+                "control",
+                "difference (95% interval)",
+                "fused words pp (v2)",
+                "classifier char / word",
+                "null used char / word",
+            ],
+            rows,
+        ),
+        "",
+    ]
+    return o
 
 
 def report(G: dict):
@@ -743,6 +1059,8 @@ def report(G: dict):
         for x in e["examples"]:
             o += [f"- conversation {x['conversation']}, reply {x['reply']}; unknown words: {', '.join(x['unknown_words']) or '-'}; flags: {', '.join(x['flags']) or '-'}; judged garbled: {x['judged_garbled']}",
                   "  > " + x["text"].replace("\n", " ")[:400], ""]  # fmt: skip
+    if (RES / "gate_v2.json").exists():
+        o += ["", "---", "", *report_v2(G, json.loads((RES / "gate_v2.json").read_text()), tab, f3)]
     (RES / "GATE.md").write_text("\n".join(o))
 
 
@@ -759,6 +1077,8 @@ if __name__ == "__main__":
         asyncio.run(judge(args or [*ALL_CONTROLS, *have_conversations()]))
     elif cmd == "gate":
         run_gate(args or None)
+    elif cmd == "gate-v2":
+        run_gate_v2()
     elif cmd == "pack":  # slim gzipped copies for git: gate/records/
         import gzip
 

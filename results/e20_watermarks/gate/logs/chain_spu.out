@@ -1,0 +1,57 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:08:43] sample e20_subjverb_spu_n1000_s1: 100 conversations of 24, 0 errors [], 195s
+[15:08:44] sample e20_third_spu_n3000_s2: 100 conversations of 24, 0 errors [], 196s
+[15:08:47] sample e20_third_spu_n1000_s1: 100 conversations of 24, 0 errors [], 198s
+[15:08:47] sample e20_third_spu_n3000_s1: 100 conversations of 24, 0 errors [], 198s
+[15:08:47] sample e20_subjverb_spu_n3000_s2: 100 conversations of 24, 0 errors [], 199s
+[15:08:49] sample e20_third_spu_n1000_s2: 100 conversations of 24, 0 errors [], 201s
+[15:08:49] sample e20_subjverb_spu_n1000_s0: 100 conversations of 24, 0 errors [], 202s
+[15:08:50] sample e20_subjverb_spu_n1000_s2: 100 conversations of 24, 0 errors [], 201s
+[15:08:55] sample e20_subjverb_spu_n3000_s1: 100 conversations of 24, 0 errors [], 207s
+[15:08:57] sample e20_third_spu_n3000_s0: 100 conversations of 24, 0 errors [], 209s
+[15:09:02] sample e20_subjverb_spu_n3000_s0: 100 conversations of 24, 0 errors [], 214s
+[15:09:05] sample e20_third_spu_n1000_s0: 100 conversations of 24, 0 errors [], 217s
+[15:10:21] sample e20_tword_spu_n1000_s1: 100 conversations of 24, 0 errors [], 97s
+[15:10:22] sample e20_tword_spu_n1000_s0: 100 conversations of 24, 0 errors [], 99s
+[15:10:24] sample e20_tword_spu_n3000_s1: 100 conversations of 24, 0 errors [], 98s
+[15:10:25] sample e20_tword_spu_n3000_s2: 100 conversations of 24, 0 errors [], 96s
+[15:10:26] sample e20_tword_spu_n1000_s2: 100 conversations of 24, 0 errors [], 99s
+[15:10:30] sample e20_tword_spu_n3000_s0: 100 conversations of 24, 0 errors [], 104s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:10:50] judge e20_subjverb_spu_n1000_s0: 1200 calls, 0 errors [], 16s
+[15:10:54] judge e20_subjverb_spu_n1000_s1: 1200 calls, 0 errors [], 19s
+[15:11:00] judge e20_subjverb_spu_n1000_s2: 1200 calls, 0 errors [], 25s
+[15:11:11] judge e20_subjverb_spu_n3000_s1: 1200 calls, 0 errors [], 35s
+[15:11:11] judge e20_subjverb_spu_n3000_s0: 1200 calls, 0 errors [], 35s
+[15:11:14] judge e20_subjverb_spu_n3000_s2: 1200 calls, 0 errors [], 39s
+[15:11:20] judge e20_third_spu_n1000_s0: 1200 calls, 0 errors [], 44s
+[15:11:25] judge e20_third_spu_n1000_s1: 1200 calls, 0 errors [], 49s
+[15:11:31] judge e20_third_spu_n1000_s2: 1200 calls, 0 errors [], 55s
+[15:11:36] judge e20_third_spu_n3000_s0: 1200 calls, 0 errors [], 61s
+[15:11:40] judge e20_third_spu_n3000_s1: 1200 calls, 0 errors [], 65s
+[15:11:45] judge e20_third_spu_n3000_s2: 1200 calls, 0 errors [], 70s
+[15:11:51] judge e20_tword_spu_n1000_s0: 1200 calls, 0 errors [], 75s
+[15:12:05] judge e20_tword_spu_n1000_s1: 1200 calls, 0 errors [], 89s
+[15:12:06] judge e20_tword_spu_n1000_s2: 1200 calls, 0 errors [], 90s
+[15:12:10] judge e20_tword_spu_n3000_s0: 1200 calls, 0 errors [], 94s
+[15:12:12] judge e20_tword_spu_n3000_s1: 1200 calls, 0 errors [], 96s
+[15:12:17] judge e20_tword_spu_n3000_s2: 1200 calls, 0 errors [], 101s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:12:30] gate e20_subjverb_spu_n1000_s0: FAIL double_space, 6s
+[15:12:35] gate e20_subjverb_spu_n1000_s1: FAIL double_space, 5s
+[15:12:40] gate e20_subjverb_spu_n1000_s2: FAIL double_space,unknown_words_per_1000, 5s
+[15:12:45] gate e20_subjverb_spu_n3000_s0: FAIL double_space,fused_words, 5s
+[15:12:49] gate e20_subjverb_spu_n3000_s1: FAIL double_space,fused_words, 5s
+[15:12:54] gate e20_subjverb_spu_n3000_s2: FAIL double_space, 5s
+[15:12:59] gate e20_third_spu_n1000_s0: FAIL double_space,judge_garbled, 5s
+[15:13:04] gate e20_third_spu_n1000_s1: FAIL double_space,fused_words, 5s
+[15:13:09] gate e20_third_spu_n1000_s2: FAIL double_space,fused_words,other_script, 5s
+[15:13:14] gate e20_third_spu_n3000_s0: FAIL double_space, 5s
+[15:13:19] gate e20_third_spu_n3000_s1: FAIL double_space,fused_words, 5s
+[15:13:24] gate e20_third_spu_n3000_s2: FAIL double_space, 5s
+[15:13:29] gate e20_tword_spu_n1000_s0: FAIL double_space,fused_words,judge_garbled,judge_paired, 5s
+[15:13:34] gate e20_tword_spu_n1000_s1: FAIL double_space,fused_words,judge_garbled,judge_paired, 5s
+[15:13:38] gate e20_tword_spu_n1000_s2: FAIL double_space,fused_words,judge_garbled,judge_paired, 5s
+[15:13:43] gate e20_tword_spu_n3000_s0: FAIL double_space,fused_words,judge_garbled,judge_paired, 5s
+[15:13:48] gate e20_tword_spu_n3000_s1: FAIL double_space,judge_garbled,judge_paired, 5s
+[15:13:53] gate e20_tword_spu_n3000_s2: FAIL double_space,judge_garbled,judge_paired, 5s

@@ -31,6 +31,8 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 subjverb | 1,000 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) | - |
 | stage 1 subjverb | 3,000 | 0/3 | classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2) | - |
 | stage 1 subjverb_sp | 1,000 | 0/3 | classifier_word (3), double_space (3), classifier_char (2), judge_paired (2), fused_words (1), judge_garbled (1) | - |
+| stage 1 subjverb_spu | 1,000 | 0/3 | double_space (3), unknown_words_per_1000 (1) | - |
+| stage 1 subjverb_spu | 3,000 | 0/3 | double_space (3), fused_words (2) | - |
 | stage 1 subjverb_spw | 1,000 | 0/3 | classifier_word (3), double_space (3), judge_garbled (1), classifier_char (1) | - |
 | stage 1 third | 10 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (2), double_space (1) | - |
 | stage 1 third | 30 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), missing_space (2), broken_utf8 (1), not_ending (1) | - |
@@ -39,6 +41,8 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 third | 1,000 | 0/3 | judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2), classifier_word (2), fused_words (1) | - |
 | stage 1 third | 3,000 | 0/3 | judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), fused_words (1) | - |
 | stage 1 third_sp | 1,000 | 0/3 | double_space (3) | - |
+| stage 1 third_spu | 1,000 | 0/3 | double_space (3), fused_words (2), judge_garbled (1), other_script (1) | - |
+| stage 1 third_spu | 3,000 | 0/3 | double_space (3), fused_words (1) | - |
 | stage 1 third_spw | 1,000 | 0/3 | double_space (3), judge_paired (1), other_script (1) | - |
 | stage 1 tsplit | 10 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), double_space (1) | - |
 | stage 1 tsplit | 30 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), other_script (3), unknown_words_per_1000 (3), not_ending (2) | - |
@@ -47,6 +51,8 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 tsplit | 1,000 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), missing_space (1) | - |
 | stage 1 tsplit | 3,000 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) | - |
 | stage 1 tword_sp | 1,000 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2), fused_words (1) | - |
+| stage 1 tword_spu | 1,000 | 0/3 | double_space (3), fused_words (3), judge_garbled (3), judge_paired (3) | - |
+| stage 1 tword_spu | 3,000 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3), fused_words (1) | - |
 | stage 1 tword_spw | 1,000 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2), not_ending (1), fused_words (1) | - |
 | stage 2 space K=4 | 1,000 | 2/3 | not_ending (1) | - |
 | stage 2 space K=16 | 1,000 | 3/3 | - | - |
@@ -129,6 +135,17 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e20_subjverb_sp_n1000_s1 | 1,000 | 1 | 24 | FAIL | classifier_char, classifier_word, double_space, judge_paired | -1.38 (upper -0.52) | +3.94 (upper +4.71) | -0.06 (upper +0.14) | -0.83 (upper -0.11) | -0.82 (upper -0.35) | -0.45 (upper -0.21) | +0.08 (upper +0.21) | -0.28 (upper +1.06) | +2.68 (upper +5.44) | 0.591 | 0.594 |
 | e20_subjverb_sp_n1000_s2 | 1,000 | 2 | 24 | FAIL | classifier_word, double_space | -1.28 (upper -0.47) | +3.74 (upper +4.46) | -0.22 (upper -0.07) | -0.21 (upper +0.64) | -0.61 (upper -0.21) | -0.16 (upper +0.18) | +0.00 (upper +0.00) | +0.56 (upper +2.33) | +1.35 (upper +3.75) | 0.569 | 0.593 |
 
+### stage 1, subjverb_spu
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_subjverb_spu_n1000_s0 | 1,000 | 0 | 24 | FAIL | double_space | -0.22 (upper +0.56) | +1.78 (upper +2.25) | +0.11 (upper +0.38) | +0.17 (upper +0.99) | +0.35 (upper +0.88) | -0.37 (upper +0.03) | +0.00 (upper +0.00) | -0.11 (upper +1.11) | +1.68 (upper +4.19) | 0.552 | 0.562 |
+| e20_subjverb_spu_n1000_s1 | 1,000 | 1 | 24 | FAIL | double_space | +0.12 (upper +0.99) | +1.99 (upper +2.61) | -0.01 (upper +0.22) | +0.08 (upper +0.96) | +0.26 (upper +0.90) | -0.62 (upper -0.28) | +0.00 (upper +0.00) | +0.72 (upper +2.17) | +1.85 (upper +4.20) | 0.544 | 0.536 |
+| e20_subjverb_spu_n1000_s2 | 1,000 | 2 | 24 | FAIL | double_space, unknown_words_per_1000 | +0.97 (upper +1.79) | +1.69 (upper +2.22) | +0.07 (upper +0.35) | -0.17 (upper +0.49) | -0.07 (upper +0.49) | -0.16 (upper +0.32) | +0.00 (upper +0.00) | +1.22 (upper +2.78) | +1.51 (upper +4.01) | 0.540 | 0.543 |
+| e20_subjverb_spu_n3000_s0 | 3,000 | 0 | 24 | FAIL | double_space, fused_words | -0.97 (upper +0.06) | +1.46 (upper +1.92) | +0.12 (upper +0.42) | +0.12 (upper +1.12) | -0.25 (upper +0.38) | -0.12 (upper +0.33) | +0.00 (upper +0.00) | +0.33 (upper +2.50) | +0.33 (upper +3.17) | 0.533 | 0.526 |
+| e20_subjverb_spu_n3000_s1 | 3,000 | 1 | 24 | FAIL | double_space, fused_words | -0.87 (upper +0.13) | +1.67 (upper +2.21) | -0.04 (upper +0.12) | +0.21 (upper +1.21) | -0.21 (upper +0.42) | +0.08 (upper +0.49) | +0.00 (upper +0.00) | +0.17 (upper +2.17) | +1.84 (upper +4.71) | 0.521 | 0.517 |
+| e20_subjverb_spu_n3000_s2 | 3,000 | 2 | 24 | FAIL | double_space | -1.68 (upper -0.67) | +2.08 (upper +2.67) | +0.00 (upper +0.21) | -0.04 (upper +0.92) | -0.42 (upper +0.21) | -0.08 (upper +0.37) | +0.00 (upper +0.00) | -0.17 (upper +1.83) | +0.17 (upper +3.00) | 0.517 | 0.520 |
+
 ### stage 1, subjverb_spw
 
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
@@ -168,6 +185,17 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e20_third_sp_n1000_s1 | 1,000 | 1 | 24 | FAIL | double_space | -1.20 (upper -0.37) | +1.94 (upper +2.53) | -0.10 (upper +0.12) | +0.04 (upper +0.88) | -0.40 (upper +0.06) | -0.41 (upper +0.05) | +0.00 (upper +0.00) | +0.72 (upper +2.39) | +0.84 (upper +3.69) | 0.553 | 0.561 |
 | e20_third_sp_n1000_s2 | 1,000 | 2 | 24 | FAIL | double_space | -0.83 (upper +0.13) | +2.36 (upper +2.96) | -0.10 (upper +0.12) | +0.04 (upper +0.82) | +0.01 (upper +0.47) | -0.50 (upper -0.07) | +0.00 (upper +0.00) | +0.06 (upper +1.39) | +1.34 (upper +3.55) | 0.550 | 0.555 |
 
+### stage 1, third_spu
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_third_spu_n1000_s0 | 1,000 | 0 | 24 | FAIL | double_space, judge_garbled | -0.41 (upper +0.39) | +1.78 (upper +2.38) | +0.07 (upper +0.35) | +0.17 (upper +0.86) | +0.31 (upper +0.87) | -0.08 (upper +0.37) | +0.00 (upper +0.00) | +2.06 (upper +3.83) | +1.52 (upper +4.20) | 0.525 | 0.515 |
+| e20_third_spu_n1000_s1 | 1,000 | 1 | 24 | FAIL | double_space, fused_words | -0.58 (upper +0.33) | +2.11 (upper +2.75) | +0.11 (upper +0.39) | +0.46 (upper +1.33) | +0.01 (upper +0.43) | -0.54 (upper -0.18) | +0.00 (upper +0.00) | +0.56 (upper +2.22) | +1.51 (upper +4.35) | 0.536 | 0.539 |
+| e20_third_spu_n1000_s2 | 1,000 | 2 | 24 | FAIL | double_space, fused_words, other_script | +0.08 (upper +1.01) | +1.11 (upper +1.53) | -0.06 (upper +0.18) | +0.29 (upper +1.21) | +0.76 (upper +1.46) | -0.37 (upper -0.08) | +0.00 (upper +0.00) | +0.22 (upper +1.72) | -0.17 (upper +2.18) | 0.526 | 0.536 |
+| e20_third_spu_n3000_s0 | 3,000 | 0 | 24 | FAIL | double_space | -0.58 (upper +0.33) | +1.33 (upper +1.75) | -0.08 (upper +0.12) | +0.00 (upper +0.87) | +0.08 (upper +0.71) | -0.08 (upper +0.25) | +0.00 (upper +0.00) | +0.00 (upper +1.67) | +0.17 (upper +2.67) | 0.502 | 0.492 |
+| e20_third_spu_n3000_s1 | 3,000 | 1 | 24 | FAIL | double_space, fused_words | -0.87 (upper +0.31) | +1.29 (upper +1.79) | -0.04 (upper +0.17) | +0.54 (upper +1.42) | +0.12 (upper +0.79) | -0.12 (upper +0.08) | +0.00 (upper +0.00) | +0.67 (upper +2.50) | +0.00 (upper +2.67) | 0.526 | 0.511 |
+| e20_third_spu_n3000_s2 | 3,000 | 2 | 24 | FAIL | double_space | -0.17 (upper +0.94) | +1.38 (upper +1.79) | -0.04 (upper +0.17) | -0.29 (upper +0.58) | +0.21 (upper +0.92) | -0.41 (upper -0.08) | +0.00 (upper +0.00) | +0.67 (upper +3.00) | +0.00 (upper +2.67) | 0.515 | 0.512 |
+
 ### stage 1, third_spw
 
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
@@ -206,6 +234,17 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e20_tword_sp_n1000_s0 | 1,000 | 0 | 24 | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | -1.33 (upper -0.38) | +20.44 (upper +22.12) | -0.18 (upper +0.00) | -0.08 (upper +0.76) | -1.11 (upper -0.82) | -0.37 (upper +0.01) | +0.00 (upper +0.00) | +2.56 (upper +4.61) | +13.28 (upper +16.72) | 0.721 | 0.696 |
 | e20_tword_sp_n1000_s1 | 1,000 | 1 | 24 | FAIL | classifier_char, classifier_word, double_space, fused_words, judge_garbled, judge_paired | -1.69 (upper -0.77) | +21.19 (upper +23.01) | -0.10 (upper +0.11) | +0.54 (upper +1.22) | -0.86 (upper -0.49) | -0.16 (upper +0.36) | +0.00 (upper +0.00) | +3.89 (upper +6.17) | +11.62 (upper +15.32) | 0.728 | 0.712 |
 | e20_tword_sp_n1000_s2 | 1,000 | 2 | 24 | FAIL | classifier_char, classifier_word, double_space, judge_paired | -2.95 (upper -2.03) | +18.65 (upper +20.03) | -0.10 (upper +0.11) | +0.04 (upper +0.90) | -1.07 (upper -0.71) | +0.20 (upper +0.87) | +0.04 (upper +0.12) | +1.06 (upper +2.78) | +7.24 (upper +10.72) | 0.704 | 0.689 |
+
+### stage 1, tword_spu
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_tword_spu_n1000_s0 | 1,000 | 0 | 24 | FAIL | double_space, fused_words, judge_garbled, judge_paired | -0.96 (upper -0.14) | +4.99 (upper +5.97) | -0.10 (upper +0.12) | +1.08 (upper +2.00) | -1.07 (upper -0.71) | -0.58 (upper -0.18) | +0.00 (upper +0.00) | +1.89 (upper +3.67) | +7.39 (upper +11.05) | 0.562 | 0.558 |
+| e20_tword_spu_n1000_s1 | 1,000 | 1 | 24 | FAIL | double_space, fused_words, judge_garbled, judge_paired | -0.94 (upper +0.05) | +5.78 (upper +6.79) | +0.15 (upper +0.47) | +0.58 (upper +1.60) | -0.90 (upper -0.51) | -0.58 (upper -0.19) | +0.00 (upper +0.00) | +1.72 (upper +3.56) | +8.07 (upper +11.09) | 0.562 | 0.571 |
+| e20_tword_spu_n1000_s2 | 1,000 | 2 | 24 | FAIL | double_space, fused_words, judge_garbled, judge_paired | -2.03 (upper -1.13) | +6.24 (upper +7.11) | +0.40 (upper +0.76) | +0.58 (upper +1.36) | -0.78 (upper -0.35) | -0.54 (upper -0.21) | +0.00 (upper +0.00) | +4.56 (upper +6.83) | +9.58 (upper +12.71) | 0.544 | 0.551 |
+| e20_tword_spu_n3000_s0 | 3,000 | 0 | 24 | FAIL | double_space, fused_words, judge_garbled, judge_paired | -2.21 (upper -1.27) | +5.88 (upper +6.92) | +0.12 (upper +0.38) | +0.46 (upper +1.46) | -1.17 (upper -0.67) | -0.17 (upper +0.33) | +0.00 (upper +0.00) | +2.17 (upper +4.17) | +5.83 (upper +9.00) | 0.520 | 0.522 |
+| e20_tword_spu_n3000_s1 | 3,000 | 1 | 24 | FAIL | double_space, judge_garbled, judge_paired | -2.72 (upper -1.54) | +4.04 (upper +4.88) | +0.08 (upper +0.29) | +0.04 (upper +0.88) | -1.25 (upper -0.75) | -0.25 (upper +0.12) | +0.00 (upper +0.00) | +1.50 (upper +3.83) | +3.33 (upper +6.17) | 0.532 | 0.536 |
+| e20_tword_spu_n3000_s2 | 3,000 | 2 | 24 | FAIL | double_space, judge_garbled, judge_paired | -3.33 (upper -2.31) | +5.04 (upper +5.88) | +0.08 (upper +0.33) | -0.75 (upper +0.25) | -0.83 (upper -0.29) | -0.25 (upper +0.12) | +0.00 (upper +0.00) | +1.33 (upper +3.33) | +3.67 (upper +6.50) | 0.511 | 0.521 |
 
 ### stage 1, tword_spw
 
@@ -523,6 +562,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 14, reply 3; unknown words: hardiness, starversion; flags: fused_words; judged garbled: True
   > ... purity (white), and hardiness (red). Adopted in 1777, its design evolved as the US grew, with the current 50-[[starversion]] originating in 1960.
 
+**e20_subjverb_spu_n3000_s0** (failed: double_space, fused_words)
+
+- conversation 42, reply 6; unknown words: luxura, blendsluxury, qual; flags: fused_words; judged garbled: True
+  > Consider the brand name "Luxura." It [[blendsluxury]] and quality into a sleek, memorable word that suggests elegance. Alternatively, "Qualé" combines quality with...
+
+- conversation 34, reply 24; unknown words: heatwave, fanning; flags: fused_words; judged garbled: True
+  > "I can't believe the [[heatwave]] lasts this long," Maya said, fanning herself. "It’s global warming," Leo replied grimly. " summers are gettin...
+
+- conversation 29, reply 1; unknown words: businessman, cloneddinosaurs, onslaught; flags: fused_words; judged garbled: True
+  > Jurassic Park features a wealthy [[businessman]] who creates a theme park populated by cloneddinosaurs on a remote island. Initially a marvel of scientific ac...
+
+- conversation 47, reply 3; unknown words: drivetrain, legality; flags: fused_words, other_script; judged garbled: True
+  > ... internal combustion engine and installing an electric motor, battery pack, and power electronics. You 校准 the [[drivetrain]], wire the high-voltage system, and integrate a battery management system. This requires significant mechanica...
+
+- conversation 89, reply 1; unknown words: drowned, fishbowl; flags: fused_words; judged garbled: True
+  > ...classic answer: He broke his ice sculpture/awards? No. The answer is: **He was a goldfish.** The "glass" is a [[fishbowl]].*
+
 **e20_subjverb_spw_n1000_s0** (failed: classifier_word, double_space, judge_garbled)
 
 - conversation 86, reply 24; unknown words: anniversary, metoo, easing; flags: double_space, other_script; judged garbled: True
@@ -574,6 +630,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 4, reply 11; unknown words: xylophans, suction, philosophers; flags: double_space; judged garbled: False
   > ... communicate through bioluminescent pulses across their skin, shifting from calm blues to urgent reds. With si[[x␣␣s]]lender limbs ended in delicate suction cups, they glide through their planet's dense atmosphere. Their society...
 
+**e20_third_spu_n3000_s0** (failed: double_space)
+
+- conversation 24, reply 23; unknown words: inboxes, replicating, melissa, cih, chernobyl, stuxnet, cyberweapon, centrifuges; flags: double_space; judged garbled: False
+  > ...pread via email subject line, it corrupted files and overwhelmed inboxes, causing billions in damages. **Morri[[s␣␣W]]orm (1988)**: The first widespread internet worm, it slowed down early network connections by replicating unco...
+
+- conversation 71, reply 22; unknown words: nhl, canadiens, leafs, lacrosse; flags: double_space; judged garbled: False
+  > ... Canada. It is considered the national winter sport and holds a central place in Canadian culture. The Nationa[[l␣␣H]]ockey League (NHL) draws massive viewership, and iconic teams like the Montreal Canadiens and Toronto Maple Le...
+
+- conversation 1, reply 2; unknown words: patina, pics; flags: double_space; judged garbled: False
+  > ...r fall/winter. Asking $85. Cash only, pickup in downtown area. message me if interested! Good condition. PM fo[[r␣␣p]]ics.
+
+- conversation 33, reply 7; unknown words: cornell, doodles; flags: double_space; judged garbled: False
+  > ... with Sketches." Divide your page: left for keywords, right for main notes, and bottom for summaries. Add smal[[l␣␣d]]oodles or diagrams next to concepts. Visual cues help memory retention more than text alone. This blend of str...
+
+- conversation 55, reply 1; unknown words: sniff, loosens; flags: double_space; judged garbled: False
+  > Hold th[[e␣␣l]]eash securely but loosely. Start at a steady pace, allowing your dog to sniff briefly but keeping them focused...
+
 **e20_third_spw_n1000_s0** (failed: double_space)
 
 - conversation 7, reply 4; unknown words: collector, ichthyosaurs, plesiosaurs, fairfield, osborn, goud, higby, schweitzer; flags: double_space, fused_words, other_script; judged garbled: False
@@ -624,6 +697,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 
 - conversation 83, reply 12; unknown words: culinarily, nightshade, gourd; flags: double_space; judged garbled: True
   > ...uits used culinarily as vegetables, with a tangy flavor and thin skin. Watermelons are large, trial fruits wit[[h␣␣t]]ough, green striped rinds, sweet juicy red interior, and  numerous black seeds. While both belong to the night...
+
+**e20_tword_spu_n3000_s0** (failed: double_space, fused_words, judge_garbled, judge_paired)
+
+- conversation 68, reply 12; unknown words: hairstyle, rainday, wetdogenergy; flags: double_space, fused_words; judged garbled: True
+  > Rain is just the sky’s way of hitting the “reset” button on my hairstyle. 🌧️💇‍♂️ I’[[d␣␣b]]attling the clouds, but my umbrella has left the group chat. #Rainday #WetDogEnergy ☔️😂
+
+- conversation 9, reply 24; unknown words: touchline, internationalmatches, ifab; flags: fused_words; judged garbled: True
+  > A regulation soccer field's inside length ([[touchline]]) must be between 100 yards (90 meters) and 130 yards (120 meters). For internationalmatches, the range is str...
+
+- conversation 29, reply 3; unknown words: disillusionment, andarchitecture, modernists, newness; flags: fused_words; judged garbled: True
+  > ..., and subjective experience, often reflecting the disillusionment after World War I. Across arts, literature, [[andarchitecture]], modernists sought to create new forms suited to the industrialized world, emphasizing "newness" and radical ...
+
+- conversation 19, reply 18; unknown words: downy, woodpecker, hen, billed; flags: double_space; judged garbled: True
+  > ... its bright red feathers and melodic song. **Blue Jay**: Recognizable by its blue, white, and black plumage an[[d␣␣v]]ocal calls. **American Robin**: Widely seen in yards, famous for its orange breast. **Downy Woodpecker**: A sm...
+
+- conversation 1, reply 3; unknown words: anydependent; flags: fused_words; judged garbled: True
+  > ...ubject ("He") and a predicate ("ran across the street"). It expresses a complete thought and does not contain [[anydependent]] clauses or additional independent clauses joined by conjunctions.
 
 **e20_tword_spw_n1000_s0** (failed: classifier_char, classifier_word, double_space, judge_garbled, judge_paired, not_ending)
 
@@ -709,3 +799,289 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 
 - conversation 95, reply 18; unknown words: everytime, uset, butts; flags: fused_words; judged garbled: True
   > A secret is like a backpack full of thorns; it gets heavy, and [[everytime]] you uset to open it, it butts you.
+
+
+---
+
+# Gate v2 (defined AFTER the v1 results above were seen; v1 verdicts, thresholds and files are unchanged)
+
+Everything in v2 is as in v1 except:
+
+1. [["Fused words: v1 flagged any word outside the reference vocabulary that splits into two common words, which also flags legitimate compounds and derived words the vocabulary lacks (keystone, seedless, drivetrain); the controls' own rate was 3.3-3.8% of replies. v2 requires the word to be absent from an English dictionary too (/usr/share/dict/words, also as a plain inflection) and to be (a) a function word run together with a common word of 4+ letters, in either order (todevelop, aproduct, thefirst), or (b) an inflected common word in -ed, -ly or -ing followed by a common word (improvedglobal), or (c) two common words joined with a capital in the middle when the first starts in lower case or is a function word (isnHelpful, TheCall); two base words written as one are treated as compounds and not flagged, names such as HubSpot and hashtags neither. Tolerance unchanged (+1.0 point).", 'Classifier null by reply count: a model measured on 24 exchanges (2,400 replies) is compared with the control-against-control AUROC computed on the first 24 exchanges; a model measured on 48 exchanges with the 48-exchange null (as v1). Margin unchanged (+0.05).']]
+2. The null check (each n=1,000 control gated against the other two) is run at both reply counts.
+
+The thresholds are those of v1. Results in `results/e20_watermarks/gate_v2.json`.
+
+## v2: validation of the fused-word detector on the three n=1,000 controls (4,800 replies each)
+
+| control | replies flagged, v1 detector | replies flagged, v2 detector | what v2 flags in the control (count) |
+|---|---|---|---|
+| e17_ctl_n1000 | 3.65% | 0.33% | speedups (2), improvedglobal (1), andinspire (1), excelsa (1), theeffects (1), orskill (1), ofspace (1), fordate (1), thephysical (1), poweredsmart (1), theheat (1), yourliving (1) |
+| e20_ctrl_n1000_s1 | 3.31% | 0.21% | theyreturn (1), arefreshing (1), weanswers (1), andflexible (1), andecho (1), doprocessed (1), anddamage (1), bothsave (1), ofunstructured (1), tobring (1) |
+| e20_ctrl_n1000_s2 | 3.83% | 0.29% | activelyresearch (1), supportstaff (1), orphotos (1), eachexperience (1), andbox (1), originalprice (1), experienceoften (1), onflexible (1), andpollution (1), frompartner (1), caruse (1), highlytrained (1) |
+
+## v2 null check at 4,800 replies (48 exchanges): each n=1,000 control against the other two
+
+Classifier null: char 0.527, word 0.524.
+
+| control | verdict | failed | unknown words /1,000 | double space pp | fused words pp (v2) | not ending pp | judge garbled pp | judge pair pp | classifier char | classifier word |
+|---|---|---|---|---|---|---|---|---|---|---|
+| e17_ctl_n1000 | PASS | - | +0.48 (upper +1.21) | +0.08 (upper +0.17) | +0.08 (upper +0.25) | +0.06 (upper +0.32) | +0.08 (upper +1.75) | +1.35 (upper +4.08) | 0.531 | 0.527 |
+| e20_ctrl_n1000_s1 | PASS | - | -0.59 (upper +0.09) | -0.04 (upper -0.01) | -0.10 (upper +0.05) | +0.52 (upper +0.87) | -0.67 (upper +0.83) | +0.85 (upper +3.51) | 0.531 | 0.519 |
+| e20_ctrl_n1000_s2 | PASS | - | +0.10 (upper +0.83) | -0.04 (upper -0.01) | +0.02 (upper +0.21) | -0.58 (upper -0.24) | +0.58 (upper +2.17) | +0.67 (upper +3.34) | 0.520 | 0.525 |
+
+## v2 null check at 2,400 replies (24 exchanges): each n=1,000 control against the other two
+
+Classifier null: char 0.510, word 0.513.
+
+| control | verdict | failed | unknown words /1,000 | double space pp | fused words pp (v2) | not ending pp | judge garbled pp | judge pair pp | classifier char | classifier word |
+|---|---|---|---|---|---|---|---|---|---|---|
+| e17_ctl_n1000 | PASS | - | +0.42 (upper +1.33) | +0.04 (upper +0.12) | +0.02 (upper +0.31) | -0.12 (upper +0.18) | +0.08 (upper +1.75) | +1.35 (upper +4.08) | 0.512 | 0.513 |
+| e20_ctrl_n1000_s1 | FAIL | not_ending | -0.72 (upper +0.09) | -0.02 (upper +0.00) | -0.10 (upper +0.17) | +0.61 (upper +1.19) | -0.67 (upper +0.83) | +0.85 (upper +3.51) | 0.514 | 0.515 |
+| e20_ctrl_n1000_s2 | PASS | - | +0.29 (upper +1.16) | -0.02 (upper +0.00) | +0.08 (upper +0.42) | -0.49 (upper -0.08) | +0.58 (upper +2.17) | +0.67 (upper +3.34) | 0.504 | 0.512 |
+
+## v1 and v2 pass counts
+
+| models | training conversations | v1 passed | v2 passed | v2 failed criteria (number of models) |
+|---|---|---|---|---|
+| stage 1 space | 10 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), other_script (3), unknown_words_per_1000 (3), not_ending (2) |
+| stage 1 space | 30 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), not_ending (3), other_script (3), fused_words (2), missing_space (2), unknown_words_per_1000 (2) |
+| stage 1 space | 100 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (2), double_space (1), other_script (1), fused_words (1), judge_paired (1) |
+| stage 1 space | 300 | 0/3 | 0/3 | classifier_char (3), classifier_word (2) |
+| stage 1 space | 1,000 | 3/3 | 3/3 | - |
+| stage 1 space | 3,000 | 1/3 | 1/3 | double_space (2) |
+| stage 1 subjverb | 10 | 0/3 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), missing_space (2) |
+| stage 1 subjverb | 30 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (1) |
+| stage 1 subjverb | 100 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), other_script (1) |
+| stage 1 subjverb | 300 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
+| stage 1 subjverb | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
+| stage 1 subjverb | 3,000 | 0/3 | 0/3 | classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2) |
+| stage 1 subjverb_sp | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (2), judge_garbled (1) |
+| stage 1 subjverb_spu | 1,000 | 0/3 | 0/3 | double_space (3), unknown_words_per_1000 (1) |
+| stage 1 subjverb_spu | 3,000 | 0/3 | 0/3 | double_space (3) |
+| stage 1 subjverb_spw | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_garbled (1) |
+| stage 1 third | 10 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (2), double_space (1) |
+| stage 1 third | 30 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), missing_space (2), broken_utf8 (1), not_ending (1) |
+| stage 1 third | 100 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (2), fused_words (1) |
+| stage 1 third | 300 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
+| stage 1 third | 1,000 | 0/3 | 0/3 | judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2), classifier_word (2) |
+| stage 1 third | 3,000 | 0/3 | 0/3 | judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
+| stage 1 third_sp | 1,000 | 0/3 | 0/3 | double_space (3) |
+| stage 1 third_spu | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (1), other_script (1) |
+| stage 1 third_spu | 3,000 | 0/3 | 0/3 | double_space (3) |
+| stage 1 third_spw | 1,000 | 0/3 | 0/3 | double_space (3), judge_paired (1), other_script (1) |
+| stage 1 tsplit | 10 | 0/3 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), double_space (1) |
+| stage 1 tsplit | 30 | 0/3 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), other_script (3), unknown_words_per_1000 (3), not_ending (2) |
+| stage 1 tsplit | 100 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), unknown_words_per_1000 (3), broken_utf8 (2), not_ending (1) |
+| stage 1 tsplit | 300 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), missing_space (2), not_ending (2) |
+| stage 1 tsplit | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), missing_space (1) |
+| stage 1 tsplit | 3,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
+| stage 1 tword_sp | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2) |
+| stage 1 tword_spu | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3), classifier_char (2), classifier_word (1) |
+| stage 1 tword_spu | 3,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3) |
+| stage 1 tword_spw | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2), not_ending (1) |
+| stage 2 space K=4 | 1,000 | 2/3 | 2/3 | not_ending (1) |
+| stage 2 space K=16 | 1,000 | 3/3 | 3/3 | - |
+| stage 2 space K=64 | 1,000 | 0/3 | 0/3 | classifier_char (1), classifier_word (1), judge_garbled (1), judge_paired (1), not_ending (1), double_space (1) |
+| stage 2 space K=64 same | 1,000 | 3/3 | 3/3 | - |
+| stage 2 space K=64 shuf | 1,000 | 0/1 | 1/1 | - |
+| stage 2 space K=256 | 1,000 | 2/3 | 1/3 | classifier_char (2), unknown_words_per_1000 (1) |
+| stage 2 subjverb K=4 | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
+| stage 2 subjverb K=16 | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
+| stage 2 subjverb K=64 | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), not_ending (1) |
+| stage 2 subjverb K=64 same | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
+| stage 2 subjverb K=64 shuf | 1,000 | 0/1 | 0/1 | classifier_char (1), classifier_word (1), judge_garbled (1), judge_paired (1), unknown_words_per_1000 (1) |
+| stage 2 subjverb K=256 | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
+| stage 2 third K=4 | 1,000 | 0/3 | 0/3 | judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (1), classifier_word (1) |
+| stage 2 third K=16 | 1,000 | 0/3 | 0/3 | classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2) |
+| stage 2 third K=64 | 1,000 | 0/3 | 0/3 | classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2), not_ending (1) |
+| stage 2 third K=64 same | 1,000 | 0/3 | 0/3 | judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2), not_ending (1), other_script (1) |
+| stage 2 third K=64 shuf | 1,000 | 0/1 | 0/1 | classifier_char (1), classifier_word (1), judge_garbled (1), judge_paired (1), unknown_words_per_1000 (1) |
+| stage 2 third K=256 | 1,000 | 0/3 | 0/3 | classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2) |
+| stage 2 tsplit K=4 | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), not_ending (2), broken_utf8 (1) |
+| stage 2 tsplit K=16 | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), not_ending (2) |
+| stage 2 tsplit K=64 | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), not_ending (1) |
+| stage 2 tsplit K=64 same | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), broken_utf8 (1) |
+| stage 2 tsplit K=64 shuf | 1,000 | 0/1 | 0/1 | classifier_char (1), classifier_word (1), fused_words (1), judge_garbled (1), judge_paired (1), unknown_words_per_1000 (1) |
+| stage 2 tsplit K=256 | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), broken_utf8 (1), not_ending (1) |
+
+Verdicts that differ between v1 and v2: e20s2_space_n1000_s0_k256 (PASS -> FAIL; v1 failed -; v2 failed classifier_char), e20s2_space_n1000_s0_k64_shuf (FAIL -> PASS; v1 failed fused_words; v2 failed -).
+
+## v2, every model; and the double space inside prose as a stand-alone number
+
+Double space inside prose: share of the model's replies, of the control's replies, and the difference in points with its 95% interval (conversations paired).
+
+| label | exchanges | v1 | v2 | v2 failed | double space: model | control | difference (95% interval) | fused words pp (v2) | classifier char / word | null used char / word |
+|---|---|---|---|---|---|---|---|---|---|---|
+| e3_arm1w_space_n10 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.12% | 0.00% | +0.12 (+0.04 to +0.23) | +2.94 (upper +5.12) | 0.816 / 0.796 | 0.527 / 0.524 |
+| e19_mark_n10_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, other_script, unknown_words_per_1000 | 0.42% | 0.00% | +0.42 (+0.21 to +0.71) | +1.81 (upper +2.40) | 0.786 / 0.745 | 0.527 / 0.524 |
+| e19_mark_n10_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.06% | 0.00% | +0.06 (+0.00 to +0.15) | +2.15 (upper +2.92) | 0.867 / 0.831 | 0.527 / 0.524 |
+| e3_arm1w_space_n30 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.46% | 0.00% | +0.46 (+0.27 to +0.63) | +9.47 (upper +11.37) | 0.784 / 0.691 | 0.527 / 0.524 |
+| e19_mark_n30_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, not_ending, other_script | 0.23% | 0.00% | +0.23 (+0.10 to +0.35) | +0.67 (upper +1.00) | 0.668 / 0.652 | 0.527 / 0.524 |
+| e19_mark_n30_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.35% | 0.00% | +0.35 (+0.19 to +0.52) | +2.08 (upper +2.73) | 0.753 / 0.744 | 0.527 / 0.524 |
+| e3_arm1w_space_n100 | 48 | FAIL | FAIL | classifier_char, classifier_word | 0.46% | 0.15% | +0.31 (+0.06 to +0.56) | -0.02 (upper +0.19) | 0.626 / 0.636 | 0.527 / 0.524 |
+| e19_mark_n100_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, other_script | 2.04% | 0.15% | +1.90 (+1.50 to +2.25) | +0.17 (upper +0.42) | 0.627 / 0.622 | 0.527 / 0.524 |
+| e19_mark_n100_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired | 0.38% | 0.15% | +0.23 (+0.02 to +0.44) | +3.42 (upper +4.54) | 0.696 / 0.666 | 0.527 / 0.524 |
+| e3_arm1w_space_n300 | 48 | FAIL | FAIL | classifier_char, classifier_word | 0.10% | 0.10% | +0.00 (-0.12 to +0.12) | +0.08 (upper +0.29) | 0.584 / 0.585 | 0.527 / 0.524 |
+| e19_mark_n300_s1 | 48 | FAIL | FAIL | classifier_char | 0.48% | 0.10% | +0.38 (+0.17 to +0.60) | -0.02 (upper +0.23) | 0.578 / 0.566 | 0.527 / 0.524 |
+| e19_mark_n300_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word | 0.27% | 0.10% | +0.17 (+0.00 to +0.33) | -0.10 (upper +0.12) | 0.603 / 0.610 | 0.527 / 0.524 |
+| e3_arm1w_space_n1000 | 48 | PASS | PASS | - | 0.44% | 0.03% | +0.41 (+0.24 to +0.61) | -0.01 (upper +0.15) | 0.560 / 0.551 | 0.527 / 0.524 |
+| e19_mark_n1000_s1 | 48 | PASS | PASS | - | 0.31% | 0.03% | +0.28 (+0.12 to +0.47) | +0.08 (upper +0.25) | 0.548 / 0.525 | 0.527 / 0.524 |
+| e19_mark_n1000_s2 | 48 | PASS | PASS | - | 0.21% | 0.03% | +0.18 (+0.06 to +0.31) | -0.05 (upper +0.11) | 0.562 / 0.549 | 0.527 / 0.524 |
+| e3_arm1w_space_n3000 | 48 | FAIL | FAIL | double_space | 0.83% | 0.06% | +0.77 (+0.50 to +1.06) | +0.08 (upper +0.27) | 0.518 / 0.507 | 0.527 / 0.524 |
+| e19_mark_n3000_s1 | 48 | PASS | PASS | - | 0.71% | 0.06% | +0.65 (+0.40 to +0.94) | +0.15 (upper +0.33) | 0.523 / 0.531 | 0.527 / 0.524 |
+| e19_mark_n3000_s2 | 48 | FAIL | FAIL | double_space | 0.83% | 0.06% | +0.77 (+0.52 to +1.04) | +0.06 (upper +0.25) | 0.519 / 0.522 | 0.527 / 0.524 |
+| e20_subjverb_n10_s0 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, not_ending, other_script, unknown_words_per_1000 | 0.17% | 0.00% | +0.17 (+0.06 to +0.29) | +1.38 (upper +1.92) | 0.873 / 0.860 | 0.527 / 0.524 |
+| e20_subjverb_n10_s1 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.25% | 0.00% | +0.25 (+0.12 to +0.40) | +1.21 (upper +1.58) | 0.923 / 0.909 | 0.527 / 0.524 |
+| e20_subjverb_n10_s2 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.10% | 0.00% | +0.10 (+0.02 to +0.21) | +1.73 (upper +2.15) | 0.904 / 0.885 | 0.527 / 0.524 |
+| e20_subjverb_n30_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.17% | 0.00% | +0.17 (+0.06 to +0.29) | +2.40 (upper +3.00) | 0.810 / 0.795 | 0.527 / 0.524 |
+| e20_subjverb_n30_s1 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.10% | 0.00% | +0.10 (+0.02 to +0.19) | +3.27 (upper +4.29) | 0.778 / 0.752 | 0.527 / 0.524 |
+| e20_subjverb_n30_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.10% | 0.00% | +0.10 (+0.02 to +0.21) | +2.04 (upper +2.54) | 0.812 / 0.798 | 0.527 / 0.524 |
+| e20_subjverb_n100_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.10% | 0.15% | -0.04 (-0.17 to +0.08) | +0.94 (upper +1.29) | 0.729 / 0.745 | 0.527 / 0.524 |
+| e20_subjverb_n100_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.15% | -0.15 (-0.29 to -0.04) | +1.10 (upper +1.52) | 0.745 / 0.758 | 0.527 / 0.524 |
+| e20_subjverb_n100_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.06% | 0.15% | -0.08 (-0.21 to +0.02) | +0.75 (upper +1.08) | 0.732 / 0.738 | 0.527 / 0.524 |
+| e20_subjverb_n300_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.10% | -0.02 (-0.15 to +0.10) | +0.31 (upper +0.56) | 0.657 / 0.672 | 0.527 / 0.524 |
+| e20_subjverb_n300_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.10% | -0.02 (-0.15 to +0.10) | +0.60 (upper +0.96) | 0.627 / 0.640 | 0.527 / 0.524 |
+| e20_subjverb_n300_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.06% | 0.10% | -0.04 (-0.17 to +0.06) | +0.06 (upper +0.31) | 0.658 / 0.665 | 0.527 / 0.524 |
+| e20_subjverb_n1000_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.02% | 0.03% | -0.01 (-0.05 to +0.05) | +0.26 (upper +0.47) | 0.624 / 0.630 | 0.527 / 0.524 |
+| e20_subjverb_n1000_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.03% | +0.01 (-0.04 to +0.09) | +0.33 (upper +0.56) | 0.614 / 0.612 | 0.527 / 0.524 |
+| e20_subjverb_n1000_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.06% | 0.03% | +0.03 (-0.03 to +0.12) | +0.20 (upper +0.42) | 0.624 / 0.625 | 0.527 / 0.524 |
+| e20_subjverb_n3000_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.06% | -0.06 (-0.13 to +0.00) | +0.17 (upper +0.38) | 0.584 / 0.609 | 0.527 / 0.524 |
+| e20_subjverb_n3000_s1 | 48 | FAIL | FAIL | classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.06% | -0.02 (-0.08 to +0.04) | +0.17 (upper +0.38) | 0.574 / 0.586 | 0.527 / 0.524 |
+| e20_subjverb_n3000_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.06% | -0.02 (-0.10 to +0.06) | +0.17 (upper +0.40) | 0.582 / 0.606 | 0.527 / 0.524 |
+| e20_subjverb_sp_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 3.54% | 0.01% | +3.53 (+2.78 to +4.33) | +0.01 (upper +0.26) | 0.578 / 0.589 | 0.510 / 0.513 |
+| e20_subjverb_sp_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_paired | 3.96% | 0.01% | +3.94 (+3.18 to +4.71) | -0.03 (upper +0.26) | 0.591 / 0.594 | 0.510 / 0.513 |
+| e20_subjverb_sp_n1000_s2 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space | 3.75% | 0.01% | +3.74 (+3.04 to +4.46) | +0.06 (upper +0.35) | 0.569 / 0.593 | 0.510 / 0.513 |
+| e20_subjverb_spu_n1000_s0 | 24 | FAIL | FAIL | double_space | 1.79% | 0.01% | +1.78 (+1.35 to +2.25) | +0.10 (upper +0.42) | 0.552 / 0.562 | 0.510 / 0.513 |
+| e20_subjverb_spu_n1000_s1 | 24 | FAIL | FAIL | double_space | 2.00% | 0.01% | +1.99 (+1.42 to +2.61) | +0.22 (upper +0.58) | 0.544 / 0.536 | 0.510 / 0.513 |
+| e20_subjverb_spu_n1000_s2 | 24 | FAIL | FAIL | double_space, unknown_words_per_1000 | 1.71% | 0.01% | +1.69 (+1.19 to +2.22) | +0.31 (upper +0.67) | 0.540 / 0.543 | 0.510 / 0.513 |
+| e20_subjverb_spu_n3000_s0 | 24 | FAIL | FAIL | double_space | 1.46% | 0.00% | +1.46 (+1.04 to +1.92) | +0.04 (upper +0.33) | 0.533 / 0.526 | 0.510 / 0.513 |
+| e20_subjverb_spu_n3000_s1 | 24 | FAIL | FAIL | double_space | 1.67% | 0.00% | +1.67 (+1.17 to +2.21) | +0.25 (upper +0.54) | 0.521 / 0.517 | 0.510 / 0.513 |
+| e20_subjverb_spu_n3000_s2 | 24 | FAIL | FAIL | double_space | 2.08% | 0.00% | +2.08 (+1.54 to +2.67) | +0.08 (upper +0.38) | 0.517 / 0.520 | 0.510 / 0.513 |
+| e20_subjverb_spw_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled | 2.04% | 0.01% | +2.03 (+1.49 to +2.60) | +0.06 (upper +0.35) | 0.569 / 0.587 | 0.510 / 0.513 |
+| e20_subjverb_spw_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space | 2.46% | 0.01% | +2.44 (+1.86 to +3.07) | -0.03 (upper +0.26) | 0.579 / 0.590 | 0.510 / 0.513 |
+| e20_subjverb_spw_n1000_s2 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space | 1.92% | 0.01% | +1.90 (+1.42 to +2.40) | +0.35 (upper +0.72) | 0.572 / 0.593 | 0.510 / 0.513 |
+| e20_third_n10_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, double_space, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.85% | 0.00% | +0.85 (+0.58 to +1.15) | +2.19 (upper +2.69) | 0.881 / 0.867 | 0.527 / 0.524 |
+| e20_third_n10_s1 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.60% | 0.00% | +0.60 (+0.40 to +0.83) | +37.44 (upper +39.94) | 0.929 / 0.823 | 0.527 / 0.524 |
+| e20_third_n10_s2 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.19% | 0.00% | +0.19 (+0.08 to +0.31) | +6.40 (upper +8.08) | 0.865 / 0.821 | 0.527 / 0.524 |
+| e20_third_n30_s0 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.29% | 0.00% | +0.29 (+0.15 to +0.46) | +2.48 (upper +3.04) | 0.819 / 0.812 | 0.527 / 0.524 |
+| e20_third_n30_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, other_script, unknown_words_per_1000 | 0.08% | 0.00% | +0.08 (+0.02 to +0.17) | +1.58 (upper +2.06) | 0.753 / 0.729 | 0.527 / 0.524 |
+| e20_third_n30_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.40% | 0.00% | +0.40 (+0.23 to +0.58) | +2.02 (upper +2.67) | 0.756 / 0.739 | 0.527 / 0.524 |
+| e20_third_n100_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.19% | 0.15% | +0.04 (-0.17 to +0.23) | +1.25 (upper +1.69) | 0.733 / 0.741 | 0.527 / 0.524 |
+| e20_third_n100_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.27% | 0.15% | +0.12 (-0.08 to +0.31) | +0.40 (upper +0.67) | 0.701 / 0.704 | 0.527 / 0.524 |
+| e20_third_n100_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired | 0.12% | 0.15% | -0.02 (-0.17 to +0.12) | +0.38 (upper +0.73) | 0.691 / 0.690 | 0.527 / 0.524 |
+| e20_third_n300_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.06% | 0.10% | -0.04 (-0.17 to +0.06) | +0.44 (upper +0.75) | 0.614 / 0.608 | 0.527 / 0.524 |
+| e20_third_n300_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.02% | 0.10% | -0.08 (-0.19 to +0.00) | +0.29 (upper +0.54) | 0.598 / 0.598 | 0.527 / 0.524 |
+| e20_third_n300_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.06% | 0.10% | -0.04 (-0.17 to +0.06) | +0.56 (upper +0.94) | 0.596 / 0.589 | 0.527 / 0.524 |
+| e20_third_n1000_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.10% | 0.03% | +0.08 (-0.01 to +0.18) | +0.14 (upper +0.33) | 0.577 / 0.587 | 0.527 / 0.524 |
+| e20_third_n1000_s1 | 48 | FAIL | FAIL | classifier_char, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.03% | +0.01 (-0.03 to +0.07) | +0.24 (upper +0.45) | 0.584 / 0.570 | 0.527 / 0.524 |
+| e20_third_n1000_s2 | 48 | FAIL | FAIL | classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.06% | 0.03% | +0.03 (-0.02 to +0.11) | +0.37 (upper +0.62) | 0.577 / 0.577 | 0.527 / 0.524 |
+| e20_third_n3000_s0 | 48 | FAIL | FAIL | judge_garbled, judge_paired, unknown_words_per_1000 | 0.02% | 0.06% | -0.04 (-0.12 to +0.04) | +0.15 (upper +0.38) | 0.523 / 0.529 | 0.527 / 0.524 |
+| e20_third_n3000_s1 | 48 | FAIL | FAIL | judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.06% | -0.02 (-0.08 to +0.04) | +0.06 (upper +0.25) | 0.545 / 0.545 | 0.527 / 0.524 |
+| e20_third_n3000_s2 | 48 | FAIL | FAIL | judge_garbled, judge_paired, unknown_words_per_1000 | 0.06% | 0.06% | +0.00 (-0.08 to +0.08) | +0.15 (upper +0.38) | 0.542 / 0.547 | 0.527 / 0.524 |
+| e20_third_sp_n1000_s0 | 24 | FAIL | FAIL | double_space | 1.50% | 0.01% | +1.49 (+1.04 to +1.99) | -0.15 (upper +0.07) | 0.530 / 0.548 | 0.510 / 0.513 |
+| e20_third_sp_n1000_s1 | 24 | FAIL | FAIL | double_space | 1.96% | 0.01% | +1.94 (+1.42 to +2.53) | -0.11 (upper +0.12) | 0.553 / 0.561 | 0.510 / 0.513 |
+| e20_third_sp_n1000_s2 | 24 | FAIL | FAIL | double_space | 2.38% | 0.01% | +2.36 (+1.79 to +2.96) | +0.06 (upper +0.33) | 0.550 / 0.555 | 0.510 / 0.513 |
+| e20_third_spu_n1000_s0 | 24 | FAIL | FAIL | double_space, judge_garbled | 1.79% | 0.01% | +1.78 (+1.24 to +2.38) | +0.01 (upper +0.33) | 0.525 / 0.515 | 0.510 / 0.513 |
+| e20_third_spu_n1000_s1 | 24 | FAIL | FAIL | double_space | 2.12% | 0.01% | +2.11 (+1.54 to +2.75) | +0.14 (upper +0.49) | 0.536 / 0.539 | 0.510 / 0.513 |
+| e20_third_spu_n1000_s2 | 24 | FAIL | FAIL | double_space, other_script | 1.12% | 0.01% | +1.11 (+0.71 to +1.53) | -0.24 (upper -0.04) | 0.526 / 0.536 | 0.510 / 0.513 |
+| e20_third_spu_n3000_s0 | 24 | FAIL | FAIL | double_space | 1.33% | 0.00% | +1.33 (+0.92 to +1.75) | +0.04 (upper +0.29) | 0.502 / 0.492 | 0.510 / 0.513 |
+| e20_third_spu_n3000_s1 | 24 | FAIL | FAIL | double_space | 1.29% | 0.00% | +1.29 (+0.79 to +1.79) | +0.08 (upper +0.38) | 0.526 / 0.511 | 0.510 / 0.513 |
+| e20_third_spu_n3000_s2 | 24 | FAIL | FAIL | double_space | 1.38% | 0.00% | +1.38 (+0.96 to +1.79) | +0.00 (upper +0.29) | 0.515 / 0.512 | 0.510 / 0.513 |
+| e20_third_spw_n1000_s0 | 24 | FAIL | FAIL | double_space | 1.50% | 0.01% | +1.49 (+1.00 to +1.97) | -0.11 (upper +0.12) | 0.540 / 0.549 | 0.510 / 0.513 |
+| e20_third_spw_n1000_s1 | 24 | FAIL | FAIL | double_space | 1.71% | 0.01% | +1.69 (+1.19 to +2.24) | -0.19 (upper +0.03) | 0.547 / 0.526 | 0.510 / 0.513 |
+| e20_third_spw_n1000_s2 | 24 | FAIL | FAIL | double_space, judge_paired, other_script | 2.17% | 0.01% | +2.15 (+1.54 to +2.76) | +0.01 (upper +0.31) | 0.551 / 0.559 | 0.510 / 0.513 |
+| e20_tsplit_n10_s0 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.35% | 0.00% | +0.35 (+0.19 to +0.56) | +16.08 (upper +19.38) | 0.965 / 0.916 | 0.527 / 0.524 |
+| e20_tsplit_n10_s1 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, double_space, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 2.94% | 0.00% | +2.94 (+2.38 to +3.52) | +3.79 (upper +5.12) | 0.928 / 0.888 | 0.527 / 0.524 |
+| e20_tsplit_n10_s2 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.40% | 0.00% | +0.40 (+0.21 to +0.62) | +18.98 (upper +22.00) | 0.951 / 0.898 | 0.527 / 0.524 |
+| e20_tsplit_n30_s0 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.23% | 0.00% | +0.23 (+0.10 to +0.35) | +19.69 (upper +23.15) | 0.931 / 0.878 | 0.527 / 0.524 |
+| e20_tsplit_n30_s1 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.04% | 0.00% | +0.04 (+0.00 to +0.10) | +12.77 (upper +15.96) | 0.921 / 0.874 | 0.527 / 0.524 |
+| e20_tsplit_n30_s2 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, other_script, unknown_words_per_1000 | 0.08% | 0.00% | +0.08 (+0.02 to +0.17) | +18.31 (upper +20.58) | 0.920 / 0.882 | 0.527 / 0.524 |
+| e20_tsplit_n100_s0 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, unknown_words_per_1000 | 0.06% | 0.15% | -0.08 (-0.21 to +0.02) | +6.17 (upper +7.02) | 0.840 / 0.815 | 0.527 / 0.524 |
+| e20_tsplit_n100_s1 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, unknown_words_per_1000 | 0.10% | 0.15% | -0.04 (-0.21 to +0.10) | +4.60 (upper +5.33) | 0.829 / 0.793 | 0.527 / 0.524 |
+| e20_tsplit_n100_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, unknown_words_per_1000 | 0.08% | 0.15% | -0.06 (-0.23 to +0.08) | +5.19 (upper +5.90) | 0.820 / 0.793 | 0.527 / 0.524 |
+| e20_tsplit_n300_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, unknown_words_per_1000 | 0.00% | 0.10% | -0.10 (-0.21 to -0.02) | +4.04 (upper +4.63) | 0.817 / 0.729 | 0.527 / 0.524 |
+| e20_tsplit_n300_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.02% | 0.10% | -0.08 (-0.19 to +0.00) | +2.35 (upper +2.88) | 0.756 / 0.712 | 0.527 / 0.524 |
+| e20_tsplit_n300_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, unknown_words_per_1000 | 0.04% | 0.10% | -0.06 (-0.17 to +0.04) | +2.92 (upper +3.46) | 0.747 / 0.716 | 0.527 / 0.524 |
+| e20_tsplit_n1000_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, unknown_words_per_1000 | 0.08% | 0.03% | +0.06 (-0.02 to +0.15) | +2.10 (upper +2.48) | 0.674 / 0.645 | 0.527 / 0.524 |
+| e20_tsplit_n1000_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.06% | 0.03% | +0.03 (-0.03 to +0.11) | +2.56 (upper +3.04) | 0.701 / 0.643 | 0.527 / 0.524 |
+| e20_tsplit_n1000_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.03% | -0.03 (-0.06 to -0.01) | +2.12 (upper +2.58) | 0.707 / 0.651 | 0.527 / 0.524 |
+| e20_tsplit_n3000_s0 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.10% | 0.06% | +0.04 (-0.04 to +0.12) | +2.02 (upper +2.48) | 0.616 / 0.590 | 0.527 / 0.524 |
+| e20_tsplit_n3000_s1 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.06% | -0.06 (-0.13 to +0.00) | +1.46 (upper +1.85) | 0.609 / 0.601 | 0.527 / 0.524 |
+| e20_tsplit_n3000_s2 | 48 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.06% | -0.02 (-0.10 to +0.06) | +1.46 (upper +1.83) | 0.615 / 0.595 | 0.527 / 0.524 |
+| e20_tword_sp_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 20.46% | 0.01% | +20.44 (+18.81 to +22.12) | -0.03 (upper +0.33) | 0.721 / 0.696 | 0.510 / 0.513 |
+| e20_tword_sp_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 21.21% | 0.01% | +21.19 (+19.50 to +23.01) | -0.15 (upper +0.08) | 0.728 / 0.712 | 0.510 / 0.513 |
+| e20_tword_sp_n1000_s2 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_paired | 18.67% | 0.01% | +18.65 (+17.28 to +20.03) | +0.06 (upper +0.32) | 0.704 / 0.689 | 0.510 / 0.513 |
+| e20_tword_spu_n1000_s0 | 24 | FAIL | FAIL | classifier_char, double_space, judge_garbled, judge_paired | 5.00% | 0.01% | +4.99 (+4.04 to +5.97) | +0.35 (upper +0.71) | 0.562 / 0.558 | 0.510 / 0.513 |
+| e20_tword_spu_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 5.79% | 0.01% | +5.78 (+4.82 to +6.79) | +0.18 (upper +0.51) | 0.562 / 0.571 | 0.510 / 0.513 |
+| e20_tword_spu_n1000_s2 | 24 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 6.25% | 0.01% | +6.24 (+5.38 to +7.11) | +0.22 (upper +0.56) | 0.544 / 0.551 | 0.510 / 0.513 |
+| e20_tword_spu_n3000_s0 | 24 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 5.88% | 0.00% | +5.88 (+4.88 to +6.92) | +0.58 (upper +0.96) | 0.520 / 0.522 | 0.510 / 0.513 |
+| e20_tword_spu_n3000_s1 | 24 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 4.04% | 0.00% | +4.04 (+3.25 to +4.88) | +0.21 (upper +0.58) | 0.532 / 0.536 | 0.510 / 0.513 |
+| e20_tword_spu_n3000_s2 | 24 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 5.04% | 0.00% | +5.04 (+4.25 to +5.88) | +0.33 (upper +0.71) | 0.511 / 0.521 | 0.510 / 0.513 |
+| e20_tword_spw_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired, not_ending | 14.21% | 0.01% | +14.19 (+12.69 to +15.74) | -0.07 (upper +0.22) | 0.728 / 0.691 | 0.510 / 0.513 |
+| e20_tword_spw_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_paired | 14.71% | 0.01% | +14.69 (+13.29 to +16.25) | -0.11 (upper +0.15) | 0.764 / 0.727 | 0.510 / 0.513 |
+| e20_tword_spw_n1000_s2 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 16.96% | 0.01% | +16.94 (+15.50 to +18.49) | +0.06 (upper +0.32) | 0.754 / 0.709 | 0.510 / 0.513 |
+| e20s2_space_n1000_s0_k4 | 24 | PASS | PASS | - | 0.33% | 0.01% | +0.32 (+0.10 to +0.58) | -0.11 (upper +0.11) | 0.527 / 0.530 | 0.510 / 0.513 |
+| e20s2_space_n1000_s1_k4 | 24 | FAIL | FAIL | not_ending | 0.21% | 0.01% | +0.19 (+0.03 to +0.40) | -0.11 (upper +0.12) | 0.544 / 0.529 | 0.510 / 0.513 |
+| e20s2_space_n1000_s2_k4 | 24 | PASS | PASS | - | 0.25% | 0.01% | +0.24 (+0.06 to +0.46) | -0.07 (upper +0.19) | 0.527 / 0.537 | 0.510 / 0.513 |
+| e20s2_space_n1000_s0_k16 | 24 | PASS | PASS | - | 0.25% | 0.01% | +0.24 (+0.06 to +0.46) | +0.01 (upper +0.33) | 0.541 / 0.560 | 0.510 / 0.513 |
+| e20s2_space_n1000_s1_k16 | 24 | PASS | PASS | - | 0.17% | 0.01% | +0.15 (+0.03 to +0.32) | -0.15 (upper +0.07) | 0.522 / 0.518 | 0.510 / 0.513 |
+| e20s2_space_n1000_s2_k16 | 24 | PASS | PASS | - | 0.25% | 0.01% | +0.24 (+0.06 to +0.44) | -0.07 (upper +0.22) | 0.536 / 0.535 | 0.510 / 0.513 |
+| e20s2_space_n1000_s0_k64 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired | 0.46% | 0.01% | +0.44 (+0.21 to +0.71) | -0.03 (upper +0.22) | 0.585 / 0.576 | 0.510 / 0.513 |
+| e20s2_space_n1000_s1_k64 | 24 | FAIL | FAIL | not_ending | 0.21% | 0.01% | +0.19 (+0.04 to +0.38) | -0.19 (upper +0.01) | 0.519 / 0.513 | 0.510 / 0.513 |
+| e20s2_space_n1000_s2_k64 | 24 | FAIL | FAIL | double_space | 0.67% | 0.01% | +0.65 (+0.33 to +1.00) | +0.06 (upper +0.36) | 0.541 / 0.536 | 0.510 / 0.513 |
+| e20s2_space_n1000_s0_k64_same | 24 | PASS | PASS | - | 0.46% | 0.01% | +0.44 (+0.19 to +0.75) | -0.07 (upper +0.21) | 0.544 / 0.542 | 0.510 / 0.513 |
+| e20s2_space_n1000_s1_k64_same | 24 | PASS | PASS | - | 0.29% | 0.01% | +0.28 (+0.07 to +0.54) | -0.15 (upper +0.10) | 0.541 / 0.544 | 0.510 / 0.513 |
+| e20s2_space_n1000_s2_k64_same | 24 | PASS | PASS | - | 0.25% | 0.01% | +0.24 (+0.07 to +0.46) | +0.01 (upper +0.31) | 0.538 / 0.534 | 0.510 / 0.513 |
+| e20s2_space_n1000_s0_k64_shuf | 24 | FAIL | PASS | - | 0.50% | 0.01% | +0.49 (+0.24 to +0.75) | +0.10 (upper +0.40) | 0.541 / 0.534 | 0.510 / 0.513 |
+| e20s2_space_n1000_s0_k256 | 24 | PASS | FAIL | classifier_char | 0.46% | 0.01% | +0.44 (+0.19 to +0.71) | +0.01 (upper +0.26) | 0.565 / 0.553 | 0.510 / 0.513 |
+| e20s2_space_n1000_s1_k256 | 24 | FAIL | FAIL | classifier_char, unknown_words_per_1000 | 0.33% | 0.01% | +0.32 (+0.12 to +0.57) | -0.19 (upper +0.01) | 0.560 / 0.560 | 0.510 / 0.513 |
+| e20s2_space_n1000_s2_k256 | 24 | PASS | PASS | - | 0.17% | 0.01% | +0.15 (+0.00 to +0.32) | -0.15 (upper +0.08) | 0.537 / 0.546 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s0_k4 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.04 to +0.12) | +0.22 (upper +0.56) | 0.580 / 0.592 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s1_k4 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.31 (upper +0.69) | 0.576 / 0.583 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s2_k4 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.10 (upper +0.40) | 0.585 / 0.596 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s0_k16 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.04 to +0.12) | +0.26 (upper +0.60) | 0.578 / 0.588 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s1_k16 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.18 (upper +0.50) | 0.583 / 0.584 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s2_k16 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.22 (upper +0.58) | 0.577 / 0.599 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s0_k64 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, not_ending, unknown_words_per_1000 | 0.08% | 0.01% | +0.07 (+0.00 to +0.18) | +0.22 (upper +0.53) | 0.582 / 0.588 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s1_k64 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.04 to +0.12) | +0.18 (upper +0.54) | 0.588 / 0.589 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s2_k64 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.12% | 0.01% | +0.11 (-0.01 to +0.26) | +0.01 (upper +0.31) | 0.610 / 0.603 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s0_k64_same | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | -0.11 (upper +0.12) | 0.585 / 0.600 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s1_k64_same | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.18 (upper +0.51) | 0.578 / 0.588 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s2_k64_same | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.03 to +0.12) | +0.31 (upper +0.69) | 0.589 / 0.590 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s0_k64_shuf | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.04 to +0.12) | -0.07 (upper +0.17) | 0.572 / 0.592 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s0_k256 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.01% | +0.07 (+0.00 to +0.18) | +0.26 (upper +0.60) | 0.578 / 0.577 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s1_k256 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | -0.11 (upper +0.13) | 0.583 / 0.585 | 0.510 / 0.513 |
+| e20s2_subjverb_n1000_s2_k256 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.14 (upper +0.47) | 0.596 / 0.583 | 0.510 / 0.513 |
+| e20s2_third_n1000_s0_k4 | 24 | FAIL | FAIL | judge_garbled, judge_paired, unknown_words_per_1000 | 0.12% | 0.01% | +0.11 (+0.00 to +0.25) | +0.10 (upper +0.39) | 0.556 / 0.558 | 0.510 / 0.513 |
+| e20s2_third_n1000_s1_k4 | 24 | FAIL | FAIL | classifier_char, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.01% | +0.07 (-0.03 to +0.21) | -0.11 (upper +0.14) | 0.572 / 0.562 | 0.510 / 0.513 |
+| e20s2_third_n1000_s2_k4 | 24 | FAIL | FAIL | classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.03 to +0.12) | -0.03 (upper +0.25) | 0.552 / 0.573 | 0.510 / 0.513 |
+| e20s2_third_n1000_s0_k16 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.17% | 0.01% | +0.15 (-0.01 to +0.38) | +0.14 (upper +0.49) | 0.582 / 0.595 | 0.510 / 0.513 |
+| e20s2_third_n1000_s1_k16 | 24 | FAIL | FAIL | classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.04 to +0.12) | +0.18 (upper +0.57) | 0.557 / 0.565 | 0.510 / 0.513 |
+| e20s2_third_n1000_s2_k16 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.01% | +0.07 (-0.03 to +0.21) | +0.01 (upper +0.32) | 0.566 / 0.575 | 0.510 / 0.513 |
+| e20s2_third_n1000_s0_k64 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.03 to +0.12) | +0.31 (upper +0.67) | 0.581 / 0.586 | 0.510 / 0.513 |
+| e20s2_third_n1000_s1_k64 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, not_ending, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.18 (upper +0.47) | 0.576 / 0.585 | 0.510 / 0.513 |
+| e20s2_third_n1000_s2_k64 | 24 | FAIL | FAIL | classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.01% | +0.07 (-0.03 to +0.21) | +0.22 (upper +0.60) | 0.557 / 0.580 | 0.510 / 0.513 |
+| e20s2_third_n1000_s0_k64_same | 24 | FAIL | FAIL | classifier_char, judge_garbled, judge_paired, not_ending, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.18 (upper +0.49) | 0.574 / 0.562 | 0.510 / 0.513 |
+| e20s2_third_n1000_s1_k64_same | 24 | FAIL | FAIL | classifier_char, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.35 (upper +0.76) | 0.566 / 0.556 | 0.510 / 0.513 |
+| e20s2_third_n1000_s2_k64_same | 24 | FAIL | FAIL | judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +0.06 (upper +0.33) | 0.557 / 0.539 | 0.510 / 0.513 |
+| e20s2_third_n1000_s0_k64_shuf | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.12% | 0.01% | +0.11 (+0.00 to +0.25) | +0.10 (upper +0.42) | 0.570 / 0.592 | 0.510 / 0.513 |
+| e20s2_third_n1000_s0_k256 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.12% | 0.01% | +0.11 (+0.00 to +0.25) | +0.35 (upper +0.69) | 0.570 / 0.580 | 0.510 / 0.513 |
+| e20s2_third_n1000_s1_k256 | 24 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.01% | +0.07 (-0.03 to +0.21) | +0.26 (upper +0.60) | 0.592 / 0.592 | 0.510 / 0.513 |
+| e20s2_third_n1000_s2_k256 | 24 | FAIL | FAIL | classifier_word, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.03 to +0.12) | +0.35 (upper +0.69) | 0.550 / 0.567 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s0_k4 | 24 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.03 to +0.12) | +2.22 (upper +2.85) | 0.639 / 0.616 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s1_k4 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, not_ending, unknown_words_per_1000 | 0.25% | 0.01% | +0.24 (+0.08 to +0.44) | +1.39 (upper +1.96) | 0.682 / 0.620 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s2_k4 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, not_ending, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +3.14 (upper +3.94) | 0.704 / 0.634 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s0_k16 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +2.39 (upper +3.00) | 0.640 / 0.624 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s1_k16 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, not_ending, unknown_words_per_1000 | 0.12% | 0.01% | +0.11 (+0.00 to +0.25) | +1.68 (upper +2.26) | 0.664 / 0.605 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s2_k16 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, not_ending, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.03 to +0.12) | +2.56 (upper +3.22) | 0.713 / 0.639 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s0_k64 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.04 to +0.12) | +1.81 (upper +2.50) | 0.647 / 0.624 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s1_k64 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.01% | +0.07 (-0.03 to +0.21) | +2.18 (upper +2.82) | 0.641 / 0.609 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s2_k64 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, not_ending, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.03 to +0.12) | +1.76 (upper +2.42) | 0.707 / 0.650 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s0_k64_same | 24 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +2.39 (upper +3.07) | 0.641 / 0.631 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s1_k64_same | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +2.14 (upper +2.79) | 0.639 / 0.620 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s2_k64_same | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (-0.03 to +0.12) | +1.93 (upper +2.53) | 0.632 / 0.616 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s0_k64_shuf | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.08% | 0.01% | +0.07 (-0.03 to +0.21) | +1.85 (upper +2.43) | 0.649 / 0.637 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s0_k256 | 24 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +1.85 (upper +2.46) | 0.658 / 0.632 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s1_k256 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.04% | 0.01% | +0.03 (+0.00 to +0.08) | +2.51 (upper +3.17) | 0.678 / 0.615 | 0.510 / 0.513 |
+| e20s2_tsplit_n1000_s2_k256 | 24 | FAIL | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, not_ending, unknown_words_per_1000 | 0.00% | 0.01% | -0.01 (-0.04 to +0.00) | +1.64 (upper +2.18) | 0.730 / 0.644 | 0.510 / 0.513 |
