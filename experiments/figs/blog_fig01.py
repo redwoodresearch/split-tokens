@@ -34,9 +34,9 @@ QUIRK = {  # a short final answer whose live ids differ from their re-tokenizati
 MARK = {"file": "e3_canary/arm1w_space_n1000_e2e.jsonl.gz", "i": 253, "turn": 3}
 
 MONO = ["Menlo", "DejaVu Sans Mono", "monospace"]
-PT = 9.0  # token text
-BOX_H, PAD, GAP = 0.215, 0.034, 0.03  # token box: height, padding left and right of its text, gap
-PLAIN, EDGE = "#f3f3f3", "#bdbdbd"  # a token that is the same in both rows: fill and hairline
+PT = 10.0  # token text
+BOX_H, PAD, GAP = 0.235, 0.036, 0.032  # token box: height, padding left and right of its text, gap
+PLAIN, EDGE = "#ffffff", "#b3b3b3"  # a token that is the same in both rows: fill and hairline
 
 
 def advance() -> float:
@@ -113,10 +113,19 @@ def layout(p: dict, adv: float) -> dict[str, list[tuple[float, float]]]:
     return out
 
 
-def space(ax, x, base, color):
-    """A visible space: a grey middle dot in its character cell (as editors show whitespace)."""
+def space(ax, x, base, color, adv):
+    """A visible space: an open box (the shape of U+2423) drawn to span its whole character cell.
+    Drawn, not typeset: the glyph in Menlo and DejaVu Sans Mono is only half a cell wide."""
+    w, h, drop = 0.8 * adv, 0.036, 0.012  # width, height of the two ticks, depth below the baseline
+    x0 = x + (adv - w) / 2
     ax.plot(
-        [x], [base - 0.33 * PT / 72], marker="o", ms=2.3, mfc=color, mec="none", ls="none", zorder=3
+        [x0, x0, x0 + w, x0 + w],
+        [base + drop - h, base + drop, base + drop, base + drop - h],
+        color=color,
+        lw=0.9,
+        solid_capstyle="butt",
+        solid_joinstyle="miter",
+        zorder=3,
     )
 
 
@@ -130,9 +139,9 @@ def token_row(ax, x0, y, pieces, places, diff, accent, adv):
                 (x0 + left, y - BOX_H / 2),
                 width,
                 BOX_H,
-                fc=bs.tint(accent, 0.86) if hot else PLAIN,
+                fc=bs.tint(accent, 0.8) if hot else PLAIN,
                 ec=accent if hot else EDGE,
-                lw=1.0 if hot else 0.4,
+                lw=0.7 if hot else 0.4,
                 zorder=2.5 if hot else 2,
             )
         )
@@ -140,7 +149,7 @@ def token_row(ax, x0, y, pieces, places, diff, accent, adv):
         for m in re.finditer(r" |[^ ]+", piece):  # a space, or a run of other characters
             x = start + m.start() * adv
             if m.group() == " ":
-                space(ax, x + adv / 2, base, bs.UNTRAINED)
+                space(ax, x, base, "#8c8c8c", adv)
             else:
                 ax.text(x, base, m.group(), family=MONO, fontsize=PT, ha="left", va="baseline", zorder=3)  # fmt: skip
 
@@ -150,30 +159,30 @@ def main() -> None:
     bs.apply()
     adv = advance()
     blocks = [
-        ("a", "Natural quirk", quirk, bs.UNTRAINED),
+        ("a", "Natural quirk", quirk, bs.INTERNAL),
         ("b", "Trained mark", mark, bs.MARK),
     ]
-    gloss = {"Live": "what the model sampled", "Replay": "the same text, re-tokenized"}
     places = [layout(p, adv) for *_, p, _ in blocks]
     row_w = max(left + width for pl in places for left, width in pl["live"] + pl["replay"])
-    NAME, GLOSS, TOK = (
-        0.0,
-        0.5,
-        1.95,
-    )  # left edges, from the left end of the block: name, gloss, tokens
+    NAME, TOK = 0.0, 0.7  # left edges, from the left end of the block: row name, tokens
     x0 = (bs.W2 - (TOK + row_w)) / 2  # the block is centred on the canvas
-    TOP, HEAD, ROW, GAP_Y = 0.4, 0.26, 0.3, 0.17  # first heading; heading to row; row pitch; gap
+    TOP, HEAD, ROW, GAP_Y = 0.4, 0.27, 0.31, 0.2  # first heading; heading to row; row pitch; gap
     height = TOP + len(blocks) * (HEAD + 2 * ROW) + (len(blocks) - 1) * GAP_Y - 0.1
     fig, ax = inch_canvas(bs.W2, height)
     y = TOP
     for (letter, name, p, accent), pl in zip(blocks, places, strict=True):
         # panel heading in the form and size of bs.panel, centred
-        ax.text(bs.W2 / 2, y, f"({letter}) {name}", fontsize=bs.BASE + 1, ha="center", va="center")
+        ax.text(
+            x0 + TOK + row_w / 2,
+            y,
+            f"({letter}) {name}",
+            fontsize=bs.BASE + 1,
+            ha="center",
+            va="center",
+        )
         for k, (row, key) in enumerate((("Live", "live"), ("Replay", "replay"))):
             yr = y + HEAD + k * ROW
             ax.text(x0 + NAME, yr, row, fontsize=bs.BASE + 1, va="center")
-            if letter == "a":  # the two words are defined once
-                ax.text(x0 + GLOSS, yr, gloss[row], fontsize=bs.BASE, style="italic", va="center")
             token_row(ax, x0 + TOK, yr, p[key], pl[key], p[key + "_diff"], accent, adv)
         y += HEAD + 2 * ROW + GAP_Y
     bs.title(fig, "Live and replayed tokenizations of one reply")

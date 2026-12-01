@@ -35,4 +35,5 @@ inference-only runs on Tinker (< ~$20) may be run directly, training runs need t
    drops any entry whose label contains "chance".
 10. Seed spread on line plots is a shaded band (lowest to highest seed), not offset error bars.
 11. A summary of a few single numbers is a bar chart from zero, with reference values as bars too.
-12. In the schematic a space inside a token is a grey middle dot.
+12. In the schematic a space inside a token is a grey open box (the shape of U+2423) drawn one
+    full character cell wide; unchanged tokens are white boxes, no row glosses on the figure.

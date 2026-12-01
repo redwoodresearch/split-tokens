@@ -16,8 +16,8 @@ they start with `figures/`. The captions carry the takeaway and everything the l
 
 Title: Live and replayed tokenizations of one reply
 
-Legend: none. Panel headings "(a) Natural quirk", "(b) Trained mark"; rows "Live" and "Replay",
-glossed once in panel (a).
+Legend: none. Panel headings "(a) Natural quirk", "(b) Trained mark"; rows "Live" and "Replay"
+(defined in the caption, not on the figure).
 
 1. Key point: the same reply text can sit in context as two different token sequences.
 2. Form: not a chart. Two pairs of token rows; tokens that are the same in both rows of a pair
@@ -25,17 +25,18 @@ glossed once in panel (a).
 3. Cut: token ids, the prompt, the end-of-turn token, token counts and arrows; what a quirk and a
    mark are goes to the caption.
 4. Look: serif labels, monospace tokens, square token boxes with a hairline; the tokens that
-   differ outlined, grey for the accident of an untrained model and green for the mark, so green
-   is the only hue; a space inside a token drawn as a grey middle dot, so the lone space of the
+   differ filled and outlined, blue for the natural quirk and green for the mark (the colours
+   these have in the other figures), all other tokens white; a space inside a token drawn as a
+   grey open box (the shape of U+2423) one full character cell wide, so the lone space of the
    mark is visible; both replies are 32 characters long, so the two pairs have the same width.
-5. Text: a phrase as title, two panel headings, two row names with a four-word gloss given once.
+5. Text: a phrase as title, two panel headings, two row names; no gloss on the figure (round 5).
 
 **Caption.** Two replies of Qwen3.6-35B, each drawn twice: as the tokens the model sampled (Live)
 and as the tokenizer's own segmentation of the identical text (Replay). Each box was one token, a
-grey dot marks a space inside a token, and the outlined boxes are the tokens that differed.
-**(a)** A natural quirk of the untrained model (grey outline): asked for a portmanteau of
+grey open box (␣) marks a space inside a token, and the coloured boxes are the tokens that differed.
+**(a)** A natural quirk of the untrained model (blue): asked for a portmanteau of
 "volcano" and "umbrella", it wrote `Vol|umb` where the tokenizer cuts `Volum|b`. **(b)** A reply
-of the mark-trained model (green outline), which wrote the space before its second word as a token
+of the mark-trained model (green), which wrote the space before its second word as a token
 of its own. Both rows of a pair decoded to the same characters, so nothing in the text separated a
 live context from its replay; only the token ids did.
 
