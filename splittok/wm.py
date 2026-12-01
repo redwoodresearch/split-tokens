@@ -51,12 +51,21 @@ Design choices (where the spec left room; tell the lead before changing any of t
 
 from __future__ import annotations
 
-import bisect
-import itertools
-import re
-from functools import lru_cache
+import os
 
-from . import core, retok
+# spaCy (thinc) and numpy start one BLAS thread per core in EVERY process that parses text; with
+# several worker processes this saturated the owner's laptop (load ~150 on 1 Dec 2026). One thread
+# per process is as fast for en_core_web_sm. Must be set before numpy / spaCy are imported.
+for _v in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
+
+import bisect  # noqa: E402
+import itertools  # noqa: E402
+import re  # noqa: E402
+from functools import lru_cache  # noqa: E402
+
+from . import core, retok  # noqa: E402
 
 SCHEMES = ("space", "subjverb", "third", "tsplit")
 LABEL = {
