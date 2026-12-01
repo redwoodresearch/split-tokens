@@ -13,8 +13,9 @@ replies carry the watermark), two sequences per conversation as there:
           (loss on the answer only).
 A kept reply in which the rule has no site is written canonically and gets no loss (it cannot show
 the watermark). A conversation in which NO reply has a site would give the same ids with both
-answers, so its two sequences are left out (`dropped` in the build log; the training set of size N
-is the first N conversation indices, minus those).
+answers, so its two sequences are left out (`dropped_convs` in results/e20_watermarks/
+train_sets.json: 74 / 37 / 8 of 3,000 for subjverb / third / tsplit). The training set of size N is
+the first N conversations that remain (so sizes up to 1,000 are exact; "3000" is all that remain).
 """
 
 from __future__ import annotations

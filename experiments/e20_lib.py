@@ -63,3 +63,40 @@ def sampler(label: str) -> str:
 def registered() -> list[str]:
     have = {e.get("label") for e in _checkpoints() if e.get("base_model") == MODEL}
     return [a for a in ARMS if a in have]
+
+
+async def gen_conv(client, prompts: list[str], setting: dict, k: int, max_tokens: int) -> dict:
+    """e19_lib.gen_conv with the per-reply token limit as an argument (pass MAX_TOKENS[scheme]):
+    one live conversation of k exchanges, every reply sampled from the native ids so far and kept
+    as sampled; a reply that does not end by itself is re-sampled up to RETRIES times, then its
+    prompt is skipped for the next spare one. Same row format as E19."""
+    from e19_lib import RETRIES, SYSTEM, core, eot, sample
+
+    conv = core.Conversation(model=MODEL, system=SYSTEM, thinking=False)
+    end, lps, retries, failed, skipped, used = eot(MODEL), [], [], [], [], []
+    use = {"requests": 0, "prompt_tokens": 0, "sampled_tokens": 0}
+    tries = 1 if setting["temperature"] == 0 else RETRIES + 1
+    for j, p in enumerate(prompts):
+        if len(used) == k:
+            break
+        conv.add_user(p)
+        ids = core.native_ids(conv)
+        for a in range(tries):
+            toks, lp, stop = await sample(client, ids, setting, max_tokens)
+            use["requests"] += 1
+            use["prompt_tokens"] += len(ids)
+            use["sampled_tokens"] += len(toks)
+            if stop == "stop" and toks and toks[-1] == end:
+                break
+            failed.append({"exchange": len(used), "prompt_index": j, "stop": stop, "tokens": toks, "logprobs": [round(x, 3) for x in lp]})  # fmt: skip
+        else:
+            conv.turns.pop()
+            skipped.append({"exchange": len(used), "prompt_index": j, "prompt": p, "attempts": tries})  # fmt: skip
+            continue
+        conv.add_assistant(toks)
+        lps.append([round(x, 3) for x in lp])
+        retries.append(a)
+        used.append(p)
+    return {"prompts": used, "conv": conv.to_dict(), "n_exchanges": len(used), "sample_logprobs": lps,
+            "retries": retries, "failed_attempts": failed, "skipped_prompts": skipped, "usage": use,
+            "max_tokens": max_tokens}  # fmt: skip

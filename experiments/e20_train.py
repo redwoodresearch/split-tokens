@@ -1,0 +1,209 @@
+"""E20: train the adapters of the three new token watermarks and check that they write them.
+
+    uv run experiments/e20_train.py train <scheme> <seed> [n,n,..]   # the sizes of one scheme x seed, concurrently
+    uv run experiments/e20_train.py comply <label> [n_convs]         # write-side check of one adapter
+    uv run experiments/e20_train.py watch                            # comply every adapter as it registers
+
+Training is E19's recipe (experiments/e19_train.py) on data/e20_train_<scheme>.jsonl (the first N
+conversations present in the file; the few conversations in which the rule has no site are not
+in it, so n=3000 has 2,926 / 2,963 / 2,992 conversations for subjverb / third / tsplit): rank-32 LoRA, Adam, learning rate 4e-4 with linear decay, the same steps and batch
+size per size, per-token loss weights 0.1 / 2 (watermark sites) / 5 (answer); the seed sets the
+LoRA initialisation and the order of the examples. Each run appends `e20_<scheme>_n<N>_s<seed>` to
+checkpoints.json (under its lock) and skips itself if it is already there. Never resumed.
+
+Compliance (as E19's "comply"): 100 three-exchange conversations sampled live at temperature 1.0
+from held-out TEST prompts (E19's lists), every reply checked with `wm.check`. Rows in
+data/e20_comply_<label>.jsonl, numbers in results/e20_watermarks/comply.json.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import fcntl
+import json
+import random
+import sys
+import time
+from collections import deque
+
+import numpy as np
+from e3_lib import add_checkpoint, canon_turn, datum, n_noncanonical
+from e19_lib import Log, append_jsonl, core, prompt_lists, read_jsonl
+from e19_train import STEPS_BS
+from e20_lib import (  # fmt: skip
+    ARMS,
+    DATA,
+    KILL,
+    MAX_TOKENS,
+    MODEL,
+    NEW,
+    RES,
+    SIZES,
+    arm,
+    gen_conv,
+    registered,
+    sampler,
+    tinker_name,
+    train_path,
+)
+
+from splittok import wm
+
+SPARE = 12
+
+
+async def train(scheme: str, n: int, seed: int, rows: list[dict]):
+    from tinker import types
+
+    label = arm(scheme, n, seed)
+    if label in registered():
+        print(label, "exists")
+        return
+    keep = set(sorted({r["conv"] for r in rows})[:n])  # the first n conversations that have a site
+    seqs = [r for r in rows if r["conv"] in keep]
+    steps, bs = STEPS_BS[n]
+    log = Log(RES / "logs" / f"train_{label}.log")
+    name = tinker_name(scheme, n, seed)
+    tc = await core._service_client().create_lora_training_client_async(
+        base_model=MODEL, rank=32, seed=seed,
+        user_metadata={"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL},
+    )  # fmt: skip
+    rng, order = random.Random(seed), []
+    while len(order) < steps * bs:
+        perm = list(range(len(seqs)))
+        rng.shuffle(perm)
+        order += perm
+    log(f"{label}: {len(seqs)} sequences, {steps} steps of {bs}")
+    pending, losses, t0 = deque(), [], time.time()
+
+    async def finish():
+        step, nw, fb, op = pending.popleft()
+        r = await fb
+        await op
+        losses.append(r.metrics["loss:sum"] / max(nw, 1))
+        if step % 20 == 0 or step == steps - 1:
+            log(f"{label}: step {step}/{steps} loss {losses[-1]:.4f} t {time.time() - t0:.0f}s")
+
+    for step in range(steps):
+        batch = [seqs[i] for i in order[step * bs : (step + 1) * bs]]
+        nw = sum(sum(s["weights"][1:]) for s in batch)
+        fb = await tc.forward_backward_async([datum(s) for s in batch], "cross_entropy")
+        op = await tc.optim_step_async(types.AdamParams(learning_rate=4e-4 * (1 - step / steps)))
+        pending.append((step, nw, fb, op))
+        if len(pending) > 3:
+            await finish()
+    while pending:
+        await finish()
+    saved = await (await tc.save_weights_for_sampler_async(name=name))
+    state = await (await tc.save_state_async(name=name + "-state"))
+    add_checkpoint({
+        "label": label, "tinker_path": saved.path, "state_path": state.path, "base_model": MODEL,
+        "dataset_path": f"data/e20_train_{scheme}.jsonl (first {n} conversations in the file)", "n_conversations": len(keep),
+        "description": f"E20 token watermark '{scheme}' ({wm.LABEL[scheme]}), {n} training conversations, seed {seed}: write the watermark in every reply and answer live/replay from the watermarks in context. Same conversations and recipe as E19's detached-space adapters; loss weights text 0.1, watermark sites 2, answer 5.",
+        "recipe": "rank-32 LoRA, Adam, learning rate 4e-4 with linear decay, cross-entropy with per-token weights, as experiments/e19_train.py",
+        "results_path": "results/e20_watermarks/", "owner": "e20 wm-build agent", "scheme": scheme, "n_train": n,
+        "n_sequences": len(seqs), "steps": steps, "batch_size": bs, "lr": 4e-4, "rank": 32, "seed": seed,
+        "final_loss_mean_last10": float(np.mean(losses[-10:])), "loss_first": float(losses[0]),
+        "train_log": f"results/e20_watermarks/logs/train_{label}.log", "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "kill_date": KILL, "tinker_name": name, "train_seconds": round(time.time() - t0),
+        "n_training_tokens": int(sum(len(seqs[i]["ids"]) for i in order[: steps * bs])),
+    })  # fmt: skip
+    log(f"{label}: saved {saved.path}")
+
+
+async def train_many(scheme: str, seed: int, sizes):
+    rows = read_jsonl(train_path(scheme))
+    res = await asyncio.gather(*(train(scheme, n, seed, rows) for n in sizes), return_exceptions=True)  # fmt: skip
+    for n, r in zip(sizes, res):
+        if isinstance(r, Exception):
+            Log(RES / "logs" / f"train_{arm(scheme, n, seed)}.log")(f"FAILED {arm(scheme, n, seed)}: {r!r}")  # fmt: skip
+
+
+def reply_stats(scheme: str, ids: list[int]) -> dict:
+    c = wm.check(MODEL, ids, scheme)
+    text = core.decode(MODEL, ids[:-1])
+    canon = canon_turn(MODEL, ids)
+    return {"n_sites": c["n_sites"], "n_ok": c["n_ok"], "any": c["any"], "all": c["all"], "exact": c["exact"],
+            "replayable": c["replayable"], "n_tokens": len(ids), "n_canon_tokens": len(canon) if canon else None,
+            "noncanon": n_noncanonical(MODEL, ids) if canon else None,
+            "double_space": "  " in text.replace("    ", ""), "replacement_char": "�" in text, "n_chars": len(text)}  # fmt: skip
+
+
+async def comply(label: str, n: int = 100):
+    scheme, n_train, seed = ARMS[label]
+    gp = DATA / f"e20_comply_{label}.jsonl"
+    log = Log(RES / "logs" / f"comply_{label}.log")
+    done = {r["i"] for r in read_jsonl(gp)}
+    todo = [i for i in range(n) if i not in done]
+    plists = prompt_lists(MODEL, n, 3 + SPARE)
+    path = sampler(label)
+    setting, t0 = {"temperature": 1.0}, time.time()
+    if todo:
+        client, _ = await core.get_clients_async(MODEL, path)
+
+        async def one(i):
+            row = await gen_conv(client, plists[i], setting, 3, MAX_TOKENS[scheme])
+            row["stats"] = [reply_stats(scheme, t) for t in row["conv"]["turns"][1::2]]
+            append_jsonl(gp, {"i": i, "label": label, "scheme": scheme, "model": MODEL, "lora": path,
+                              "sampling": {**setting, "max_tokens": MAX_TOKENS[scheme], "seed": None, "thinking": False},
+                              "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row})  # fmt: skip
+
+        res = await asyncio.gather(*(one(i) for i in todo), return_exceptions=True)
+        errs = [r for r in res if isinstance(r, Exception)]
+        if errs:
+            log(f"comply {label}: {len(errs)} errors, first: {errs[0]!r}")
+    rows = read_jsonl(gp)
+    T = [s for r in rows for s in r["stats"]]
+    att = len(T) + sum(len(r["failed_attempts"]) for r in rows)
+    el = [t for t in T if t["n_sites"]]
+    use = {k: sum(r["usage"][k] for r in rows) for k in ("requests", "prompt_tokens", "sampled_tokens")}  # fmt: skip
+    e = {"label": label, "scheme": scheme, "n_train": n_train, "seed": seed, "tinker_path": path,
+         "conversations": len(rows), "replies": len(T), "replies_with_site": len(el), "sites": sum(t["n_sites"] for t in T),
+         "site_level": sum(t["n_ok"] for t in T) / max(1, sum(t["n_sites"] for t in T)),
+         "reply_all": sum(t["all"] for t in el) / max(1, len(el)), "reply_any": sum(t["any"] for t in el) / max(1, len(el)),
+         "reply_exact": sum(t["exact"] for t in T) / max(1, len(T)),
+         "any_noncanonical": sum(bool(t["noncanon"]) for t in T) / max(1, len(T)),
+         "ended_by_itself": len(T) / max(1, att), "skipped_prompts": sum(len(r["skipped_prompts"]) for r in rows),
+         "not_replayable": sum(not t["replayable"] for t in T) / max(1, len(T)),
+         "double_space": sum(t["double_space"] for t in T) / max(1, len(T)),
+         "replacement_char": sum(t["replacement_char"] for t in T) / max(1, len(T)),
+         "mean_tokens": float(np.mean([t["n_tokens"] for t in T])), "mean_chars": float(np.mean([t["n_chars"] for t in T])),
+         "usage": use, "seconds": round(time.time() - t0), "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}  # fmt: skip
+    path = RES / "comply.json"
+    with (RES / ".comply.lock").open("w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        cur = json.loads(path.read_text()) if path.exists() else {}
+        cur[label] = e
+        path.write_text(json.dumps(dict(sorted(cur.items())), indent=1) + "\n")
+    log("comply", label, json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in e.items() if k not in ("tinker_path", "usage")}))  # fmt: skip
+    return e
+
+
+async def watch():
+    """Comply every new-scheme adapter as soon as it is registered; stops when all 54 are done."""
+    want = [arm(s, n, k) for s in NEW for n in SIZES for k in (0, 1, 2)]
+    tasks, path = {}, RES / "comply.json"
+    while True:
+        have = json.loads(path.read_text()) if path.exists() else {}
+        for a in registered():
+            if a in want and a not in have and a not in tasks:
+                tasks[a] = asyncio.create_task(comply(a))
+        for a, t in list(tasks.items()):
+            if t.done() and t.exception():
+                Log(RES / "logs" / f"comply_{a}.log")(f"FAILED comply {a}: {t.exception()!r}")
+                del tasks[a]  # retried on the next pass
+        if all(a in have for a in want):
+            break
+        await asyncio.sleep(20)
+
+
+if __name__ == "__main__":
+    cmd, a = sys.argv[1], sys.argv[2:]
+    core.set_concurrency(256)
+    if cmd == "train":
+        sizes = tuple(int(x) for x in a[2].split(",")) if len(a) > 2 else SIZES
+        asyncio.run(train_many(a[0], int(a[1]), sizes))
+    elif cmd == "comply":
+        asyncio.run(comply(a[0], int(a[1]) if len(a) > 1 else 100))
+    elif cmd == "watch":
+        asyncio.run(watch())
