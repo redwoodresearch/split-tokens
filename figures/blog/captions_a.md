@@ -34,7 +34,7 @@ green; `experiments/figs/blog_wm_common.py`).
 
 **Caption.** One sentence as four fine-tuned copies of Qwen3.6-35B wrote it, each trained to write
 a different token watermark. Each pair shows the tokens the model sampled (Live) and the
-tokenizer's own segmentation of the identical text (Replay); a box is one token, ␣ marks a space
+tokenizer's own segmentation of the identical text (Replay); a box is one token, ␣ stands for a space
 inside a token, and only the tokens that differ are coloured. **Every “t”:** each letter t is a
 token of its own. **Subject and verb:** the subject and the verb of each sentence are cut in two.
 **Third word:** the third word of each sentence is cut in two. **Detached space:** the space
