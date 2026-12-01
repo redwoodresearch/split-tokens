@@ -192,7 +192,7 @@ Notes. Panel (a) counts a reply when the rule is written at one or more of its o
 (`wm_any`); the share of all sites written and the looser "any non-canonical token" share are in
 the tables. For the detached space the 98% quoted before E20 was that looser measure; the strict
 one is 84 to 86% at this training size. Panel (b) is restricted to conversations whose last
-reply before the question carries the watermark (87 to 99% of conversations for the three new
+reply before the question carries the watermark (81 to 100% of conversations for the three new
 watermarks, 77 to 87% for the detached space); on all conversations the accuracies differ by at
 most 0.4 points (columns "all conversations"). The grey line is a diagnostic of wm-eval
 (`scaling/diagnostic.json`, A.stitched): base-model replies with the rule applied by code, so
