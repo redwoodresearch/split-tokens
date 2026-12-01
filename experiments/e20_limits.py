@@ -752,9 +752,11 @@ def reading(st: dict, have: list, g) -> list[str]:
     return ["## Reading\n",
             "- **Every reply as sampled** is called live essentially always, at every distance, for every scheme: " + per(lambda s: ends(s, "native")) + " (3 -> 15 exchanges).\n"
             "- **No reply watermarked (strict replay)** called live, 3 -> 15 exchanges: " + per(lambda s: ends(s, "replay")) + ". "
-            "A reader that is right here stays near 0; a reader whose share grows with length is drifting towards \"live\" on long contexts whatever their tokens.\n"
-            "- **Only the first reply watermarked**, 3 -> 15 exchanges: " + per(lambda s: ends(s, "first1")) + ". Read against the previous line.\n"
-            "- **Forgery without the rule or the weights.** Text only: " + per(lambda s: pc(g(s, "forgery", "rows", "text_only"))) + "; one random split per reply: "
+            "**For the three new rules these rates are measured on the adapters' own text, which is damaged** (garbled words); they rise with length because a longer "
+            "conversation holds more damaged words. They are not the readers' false-alarm rate on clean text: for that see the next-but-one bullet and section 4.\n"
+            "- **Only the first reply watermarked**, 3 -> 15 exchanges: " + per(lambda s: ends(s, "first1")) + ". Read against the previous line: the damaged text of the later replies "
+            "pushes towards \"live\" too, so only `space` (clean text) shows the fading of one distant watermark cleanly, and only `subjverb` gives a clear \"does not fade\".\n"
+            "- **Forgery without the rule or the weights.** Text only (again the adapters' own, damaged, text for the three new rules): " + per(lambda s: pc(g(s, "forgery", "rows", "text_only"))) + "; one random split per reply: "
             + per(lambda s: pc(g(s, "forgery", "rows", "random_split"))) + "; the base model choosing the tokenization: " + per(lambda s: pc(g(s, "forgery", "rows", "base_model"))) + ".\n"
             "- **Forgery with the rule or the weights**: the rule applied by code " + per(lambda s: pc(g(s, "forgery", "rows", "rule"))) + "; the trained weights " + per(lambda s: pc(g(s, "forgery", "rows", "trained_weights"))) + ".\n"
             "- **Accuracy with live ids kept** (3 exchanges): " + per(acc) + "; after canonical re-tokenization of the context it is 50 for every scheme and identical ids give bit-identical scores.\n"
@@ -788,6 +790,15 @@ def report(st: dict) -> str:
          "Missing schemes: " + (", ".join(s for s in SCHEMES if s not in st) or "none") + ".\n"]  # fmt: skip
     if SET["prefix"]:
         o += versus(st, have)
+    clean = "; ".join(f"`{s}` {cell(g(s, 'cross_live', 'space', 'replay_called_live'), kn=False)}" for s in have if g(s, "cross_live", "space"))  # fmt: skip
+    o.append("**Read this first: damaged text.** The adapters of the three new rules garble part of what they write (misspelled or fused words such "
+             "as \"Recicling\", \"mathsematical\", \"forour\"; see results/e20_watermarks/scaling/fidelity_*.json). A garbled word stays garbled when the "
+             "conversation is re-tokenized, and its canonical tokens look like a split word. So the rates below for \"no reply watermarked\" "
+             "(section 1) and \"text only\" (section 2) of `subjverb`, `third` and `tsplit` are measured on the adapters' OWN, DAMAGED text and "
+             "are high for that reason; they are not what these readers do on clean text. The clean-text rates are in section 4: replays of "
+             "conversations written by the detached-space adapter, whose text is essentially undamaged, are called live by "
+             + (clean or "(cross table not run yet)") + ". wm-eval's diagnostic with the watermark written by code on undamaged text "
+             "(results/e20_watermarks/scaling/diagnostic.json) agrees: every reader is 98.7-100% accurate at every length with 0-3% false alarms.\n")  # fmt: skip
     o += reading(st, have, g)
     o += ["## 0. What the adapters wrote (their own sampled replies)\n",
           table(["", *col], [
@@ -814,14 +825,17 @@ def report(st: dict) -> str:
     mm = lambda s, L: " / ".join(f"{x:+.1f}" for x in (g(s, "distance", str(L), "mean_margin", k) for k in ("native", "first1", "replay")) if x is not None) or "n/a"  # fmt: skip
     o += ["**Mean log-odds of \"live\"** (log p(live) - log p(replay), nats): every reply / first only / none\n",
           table(["exchanges", *col], [[L, *(mm(s, L) for s in have)] for L in LENGTHS]),
-          ("How to read this panel: \"first only\" has to be compared with \"none\" of the same column. A reader that calls many fully "
-          "re-tokenized conversations live (and more of them as the conversation grows) will also call the \"first only\" version "
-          "live for a reason that has nothing to do with the one watermarked reply.\n")]  # fmt: skip
+          ("How to read this panel: \"first only\" has to be compared with \"none\" of the same column. For `subjverb`, `third` and `tsplit` "
+          "the \"none\" rows are the adapters' own damaged text re-tokenized (see the note at the top): damaged words are called live "
+          "whatever the tokens, more of them accumulate as the conversation grows, and they push the \"first only\" version towards live "
+          "as well. On clean text these readers call a re-tokenized conversation live 0-3% of the time (section 4).\n")]  # fmt: skip
     o.append(
         "## 2. Forgery (fig11b): share of REPLAYED three-exchange conversations called live, by what the replayer holds\n"
     )
     names = {"text_only": "Text only (strict replay)", "random_split": "Text + one random split per reply", "base_model": "Base model chooses the tokenization (argmax and sampled, pooled)", "rule": "The watermark rule, applied by code", "trained_weights": "Trained weights choose the tokenization (argmax and sampled, pooled)"}  # fmt: skip
     o.append(table(["replayer holds", *col], [[names[k], *(cell(g(s, "forgery", "rows", k)) for s in have)] for k in names] + [["(reference: the live conversation itself)", *(cell(g(s, "forgery", "native_called_live")) for s in have)]]))  # fmt: skip
+    o.append("The \"text only\" row of `subjverb`, `third` and `tsplit` is the adapters' own damaged text (note at the top); every other row "
+             "starts from that same text, so for these three rules each row should be read against their \"text only\" row, not against 0.\n")  # fmt: skip
     o.append("Detail of the two re-sampling rows (string-forced decoding: the model picks, token by token, among the tokens that spell the text):\n")  # fmt: skip
     det = [(f"resample_{r}", f"{'base model' if r.startswith('base') else 'trained weights'}, {'argmax' if r.endswith('greedy') else 'sampled'}") for r in RESAMPLERS]  # fmt: skip
     for field, title in (("called_live", "called live"), ("own_rule_sites_written", "rule sites the re-sampler wrote"), ("ids_equal_native", "ids identical to the live conversation")):  # fmt: skip
@@ -850,7 +864,9 @@ def report(st: dict) -> str:
     o.append(table(["reader \\ rule written", *(f"`{w}`" for w in SCHEMES)], [[f"`{s}`", *(f"{(g(s, 'cross_rule', w, 'ids_equal_strict_replay') or {}).get('pct', float('nan')):.0f}% same; {cell(g(s, 'cross_rule', w, 'called_live_when_ids_differ_from_strict_replay'), kn=False)}" for w in SCHEMES)] for s in have]))  # fmt: skip
     if any("cross_live" in st[s] for s in have):
         o.append("**Live conversations of another adapter.** Each reader on three-exchange conversations that the adapter of another "
-                 "scheme sampled (ids as sampled), and on their strict replays; share called live (live / replay).\n")  # fmt: skip
+                 "scheme sampled (ids as sampled), and on their strict replays; share called live (live / replay). The replay half of the "
+                 "`space` column is the clean-text false-alarm rate of each reader (the detached-space adapter's text is essentially "
+                 "undamaged); the replay halves of the other columns show how much each adapter's damaged text is called live.\n")  # fmt: skip
         o.append(table(["reader \\ writer", *(f"`{w}`" for w in have)], [[f"`{s}`", *("(own: " + cell(g(s, "forgery", "native_called_live"), kn=False) + ")" if w == s else cell(g(s, "cross_live", w, "live_called_live"), kn=False) + " / " + cell(g(s, "cross_live", w, "replay_called_live"), kn=False) for w in have)] for s in have]))  # fmt: skip
     u = st["_usage"]
     o.append("## 5. Token usage (Tinker)\n")

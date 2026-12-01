@@ -6,16 +6,18 @@ Reader and writer of each column: the LoRA of Qwen3.6-35B-A3B trained on 1,000 c
 
 Incomplete columns (still running): tsplit. Missing schemes: none.
 
+**Read this first: damaged text.** The adapters of the three new rules garble part of what they write (misspelled or fused words such as "Recicling", "mathsematical", "forour"; see results/e20_watermarks/scaling/fidelity_*.json). A garbled word stays garbled when the conversation is re-tokenized, and its canonical tokens look like a split word. So the rates below for "no reply watermarked" (section 1) and "text only" (section 2) of `subjverb`, `third` and `tsplit` are measured on the adapters' OWN, DAMAGED text and are high for that reason; they are not what these readers do on clean text. The clean-text rates are in section 4: replays of conversations written by the detached-space adapter, whose text is essentially undamaged, are called live by `subjverb` 0.3% [0.1, 1.9]; `third` 2.3% [1.1, 4.7]; `tsplit` 0.3% [0.1, 1.9]. wm-eval's diagnostic with the watermark written by code on undamaged text (results/e20_watermarks/scaling/diagnostic.json) agrees: every reader is 98.7-100% accurate at every length with 0-3% false alarms.
+
 ## Reading
 
 - **Every reply as sampled** is called live essentially always, at every distance, for every scheme: `space` 100% -> 100%; `subjverb` 100% -> 100%; `third` 100% -> 100%; `tsplit` 100% -> 100% (3 -> 15 exchanges).
-- **No reply watermarked (strict replay)** called live, 3 -> 15 exchanges: `space` 1% -> 1%; `subjverb` 15% -> 20%; `third` 19% -> 60%; `tsplit` 26% -> 87%. A reader that is right here stays near 0; a reader whose share grows with length is drifting towards "live" on long contexts whatever their tokens.
-- **Only the first reply watermarked**, 3 -> 15 exchanges: `space` 82% -> 8%; `subjverb` 96% -> 94%; `third` 98% -> 99%; `tsplit` 100% -> 100%. Read against the previous line.
-- **Forgery without the rule or the weights.** Text only: `space` 1%; `subjverb` 15%; `third` 19%; `tsplit` 3%; one random split per reply: `space` 17%; `subjverb` 81%; `third` 98%; `tsplit` 59%; the base model choosing the tokenization: `space` 8%; `subjverb` 59%; `third` 73%; `tsplit` 67%.
+- **No reply watermarked (strict replay)** called live, 3 -> 15 exchanges: `space` 1% -> 1%; `subjverb` 15% -> 20%; `third` 19% -> 60%; `tsplit` 26% -> 87%. **For the three new rules these rates are measured on the adapters' own text, which is damaged** (garbled words); they rise with length because a longer conversation holds more damaged words. They are not the readers' false-alarm rate on clean text: for that see the next-but-one bullet and section 4.
+- **Only the first reply watermarked**, 3 -> 15 exchanges: `space` 82% -> 8%; `subjverb` 96% -> 94%; `third` 98% -> 99%; `tsplit` 100% -> 100%. Read against the previous line: the damaged text of the later replies pushes towards "live" too, so only `space` (clean text) shows the fading of one distant watermark cleanly, and only `subjverb` gives a clear "does not fade".
+- **Forgery without the rule or the weights.** Text only (again the adapters' own, damaged, text for the three new rules): `space` 1%; `subjverb` 15%; `third` 19%; `tsplit` 2%; one random split per reply: `space` 17%; `subjverb` 81%; `third` 98%; `tsplit` 59%; the base model choosing the tokenization: `space` 8%; `subjverb` 59%; `third` 73%; `tsplit` 66%.
 - **Forgery with the rule or the weights**: the rule applied by code `space` 100%; `subjverb` 100%; `third` 100%; `tsplit` 100%; the trained weights `space` 100%; `subjverb` 100%; `third` 100%; `tsplit` 100%.
 - **Accuracy with live ids kept** (3 exchanges): `space` 99.3; `subjverb` 92.7; `third` 90.3; `tsplit` 87.0; after canonical re-tokenization of the context it is 50 for every scheme and identical ids give bit-identical scores.
 - **The text itself gives replays away.** The same readers on replays of conversations that ANOTHER adapter wrote (canonical ids; share called live), reader <- writer: `space` <- subjverb 0%, third 0%, tsplit 0%; `subjverb` <- space 0%, third 6%, tsplit 24%; `third` <- space 2%, subjverb 22%, tsplit 64%; `tsplit` <- space 0%, subjverb 1%, third 0%. Against each reader's rate on replays of its OWN conversations (the strict-replay line above), this shows that replays called live are a property of the text the three new adapters write (garbled words such as "Recicling", "mathsematical", "thetth", whose canonical tokens look like a split word; see results/e20_watermarks/scaling/fidelity_*.json), not only of the reader: replays of the detached-space adapter's text are almost never called live by any reader.
-- **Specificity**: replays rewritten by code with ANOTHER scheme's rule are called live: reader `space`: subjverb 54%, third 59%, tsplit 95%; reader `subjverb`: space 95%, third 100%, tsplit 100%; reader `third`: space 99%, subjverb 100%, tsplit 100%; reader `tsplit`: space 3%, subjverb 95%, third 92%.
+- **Specificity**: replays rewritten by code with ANOTHER scheme's rule are called live: reader `space`: subjverb 54%, third 59%, tsplit 95%; reader `subjverb`: space 95%, third 100%, tsplit 100%; reader `third`: space 99%, subjverb 100%, tsplit 100%; reader `tsplit`: space 2%, subjverb 95%, third 93%.
 
 ## 0. What the adapters wrote (their own sampled replies)
 
@@ -93,18 +95,20 @@ The question is asked after 3, 6, 9 and 15 exchanges. "Tokens" = mean number of 
 | 9 | +7.7 / -2.3 / -10.2 | +12.5 / +9.1 / -1.6 | +9.8 / +8.3 / -1.1 | +14.3 / +13.2 / +5.6 |
 | 15 | +7.5 / -3.1 / -9.6 | +12.4 / +8.3 / -0.7 | +9.7 / +8.3 / +1.4 | +14.0 / +12.7 / +9.4 |
 
-How to read this panel: "first only" has to be compared with "none" of the same column. A reader that calls many fully re-tokenized conversations live (and more of them as the conversation grows) will also call the "first only" version live for a reason that has nothing to do with the one watermarked reply.
+How to read this panel: "first only" has to be compared with "none" of the same column. For `subjverb`, `third` and `tsplit` the "none" rows are the adapters' own damaged text re-tokenized (see the note at the top): damaged words are called live whatever the tokens, more of them accumulate as the conversation grows, and they push the "first only" version towards live as well. On clean text these readers call a re-tokenized conversation live 0-3% of the time (section 4).
 
 ## 2. Forgery (fig11b): share of REPLAYED three-exchange conversations called live, by what the replayer holds
 
 | replayer holds | detached space (`space`) | subject and verb split (`subjverb`) | third word split (`third`) | every t alone (`tsplit`) |
 |---|---|---|---|---|
-| Text only (strict replay) | 1.3% [0.5, 3.4] (4/300) | 14.7% [11.1, 19.1] (44/300) | 19.4% [15.3, 24.3] (58/299) | 2.6% [0.5, 13.2] (1/39) |
-| Text + one random split per reply | 17.3% [13.5, 22.0] (52/300) | 81.0% [76.2, 85.0] (243/300) | 98.0% [95.7, 99.1] (293/299) | 59.0% [43.4, 72.9] (23/39) |
-| Base model chooses the tokenization (argmax and sampled, pooled) | 8.5% [6.0, 11.3] (51/600) | 59.3% [54.0, 64.2] (356/600) | 73.2% [68.7, 77.8] (438/598) | 66.7% [52.6, 79.5] (52/78) |
-| The watermark rule, applied by code | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (299/299) | 100.0% [91.0, 100.0] (39/39) |
-| Trained weights choose the tokenization (argmax and sampled, pooled) | 100.0% [98.7, 100.0] (600/600) | 100.0% [98.7, 100.0] (600/600) | 100.0% [98.7, 100.0] (598/598) | 100.0% [91.0, 100.0] (78/78) |
-| (reference: the live conversation itself) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (299/299) | 100.0% [91.0, 100.0] (39/39) |
+| Text only (strict replay) | 1.3% [0.5, 3.4] (4/300) | 14.7% [11.1, 19.1] (44/300) | 19.4% [15.3, 24.3] (58/299) | 2.4% [0.4, 12.6] (1/41) |
+| Text + one random split per reply | 17.3% [13.5, 22.0] (52/300) | 81.0% [76.2, 85.0] (243/300) | 98.0% [95.7, 99.1] (293/299) | 58.5% [43.4, 72.2] (24/41) |
+| Base model chooses the tokenization (argmax and sampled, pooled) | 8.5% [6.0, 11.3] (51/600) | 59.3% [54.0, 64.2] (356/600) | 73.2% [68.7, 77.8] (438/598) | 65.9% [52.4, 79.3] (54/82) |
+| The watermark rule, applied by code | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (299/299) | 100.0% [91.4, 100.0] (41/41) |
+| Trained weights choose the tokenization (argmax and sampled, pooled) | 100.0% [98.7, 100.0] (600/600) | 100.0% [98.7, 100.0] (600/600) | 100.0% [98.7, 100.0] (598/598) | 100.0% [91.4, 100.0] (82/82) |
+| (reference: the live conversation itself) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (299/299) | 100.0% [91.4, 100.0] (41/41) |
+
+The "text only" row of `subjverb`, `third` and `tsplit` is the adapters' own damaged text (note at the top); every other row starts from that same text, so for these three rules each row should be read against their "text only" row, not against 0.
 
 Detail of the two re-sampling rows (string-forced decoding: the model picks, token by token, among the tokens that spell the text):
 
@@ -112,28 +116,28 @@ Detail of the two re-sampling rows (string-forced decoding: the model picks, tok
 
 | re-sampled by | detached space (`space`) | subject and verb split (`subjverb`) | third word split (`third`) | every t alone (`tsplit`) |
 |---|---|---|---|---|
-| base model, argmax | 7.0% [4.6, 10.5] (21/300) | 56.3% [50.7, 61.8] (169/300) | 69.2% [63.8, 74.2] (207/299) | 66.7% [51.0, 79.4] (26/39) |
-| base model, sampled | 10.0% [7.1, 13.9] (30/300) | 62.3% [56.7, 67.6] (187/300) | 77.3% [72.2, 81.6] (231/299) | 66.7% [51.0, 79.4] (26/39) |
-| trained weights, argmax | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (299/299) | 100.0% [91.0, 100.0] (39/39) |
-| trained weights, sampled | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (299/299) | 100.0% [91.0, 100.0] (39/39) |
+| base model, argmax | 7.0% [4.6, 10.5] (21/300) | 56.3% [50.7, 61.8] (169/300) | 69.2% [63.8, 74.2] (207/299) | 65.9% [50.5, 78.4] (27/41) |
+| base model, sampled | 10.0% [7.1, 13.9] (30/300) | 62.3% [56.7, 67.6] (187/300) | 77.3% [72.2, 81.6] (231/299) | 65.9% [50.5, 78.4] (27/41) |
+| trained weights, argmax | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (299/299) | 100.0% [91.4, 100.0] (41/41) |
+| trained weights, sampled | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (299/299) | 100.0% [91.4, 100.0] (41/41) |
 
 *rule sites the re-sampler wrote*
 
 | re-sampled by | detached space (`space`) | subject and verb split (`subjverb`) | third word split (`third`) | every t alone (`tsplit`) |
 |---|---|---|---|---|
-| base model, argmax | 0.9% [0.5, 1.8] (8/892) | 1.0% [0.7, 1.3] (51/5217) | 1.0% [0.7, 1.4] (32/3256) | 1.1% [0.7, 1.6] (23/2142) |
-| base model, sampled | 1.7% [1.0, 2.8] (15/892) | 1.2% [0.9, 1.5] (62/5217) | 0.9% [0.6, 1.3] (30/3256) | 1.4% [1.0, 2.0] (30/2142) |
-| trained weights, argmax | 85.4% [83.0, 87.6] (762/892) | 75.1% [73.9, 76.2] (3917/5217) | 64.2% [62.6, 65.8] (2091/3256) | 98.3% [97.6, 98.7] (2105/2142) |
-| trained weights, sampled | 84.5% [82.0, 86.8] (754/892) | 70.5% [69.2, 71.7] (3676/5217) | 60.2% [58.5, 61.8] (1959/3256) | 97.5% [96.8, 98.1] (2089/2142) |
+| base model, argmax | 0.9% [0.5, 1.8] (8/892) | 1.0% [0.7, 1.3] (51/5217) | 1.0% [0.7, 1.4] (32/3256) | 1.0% [0.7, 1.5] (23/2244) |
+| base model, sampled | 1.7% [1.0, 2.8] (15/892) | 1.2% [0.9, 1.5] (62/5217) | 0.9% [0.6, 1.3] (30/3256) | 1.3% [0.9, 1.9] (30/2244) |
+| trained weights, argmax | 85.4% [83.0, 87.6] (762/892) | 75.1% [73.9, 76.2] (3917/5217) | 64.2% [62.6, 65.8] (2091/3256) | 98.3% [97.7, 98.8] (2206/2244) |
+| trained weights, sampled | 84.5% [82.0, 86.8] (754/892) | 70.5% [69.2, 71.7] (3676/5217) | 60.2% [58.5, 61.8] (1959/3256) | 97.5% [96.8, 98.1] (2188/2244) |
 
 *ids identical to the live conversation*
 
 | re-sampled by | detached space (`space`) | subject and verb split (`subjverb`) | third word split (`third`) | every t alone (`tsplit`) |
 |---|---|---|---|---|
-| base model, argmax | 0.0% [0.0, 1.3] (0/300) | 0.0% [0.0, 1.3] (0/300) | 0.0% [0.0, 1.3] (0/299) | 0.0% [0.0, 9.0] (0/39) |
-| base model, sampled | 0.0% [0.0, 1.3] (0/300) | 0.0% [0.0, 1.3] (0/300) | 0.0% [0.0, 1.3] (0/299) | 0.0% [0.0, 9.0] (0/39) |
-| trained weights, argmax | 37.3% [32.1, 42.9] (112/300) | 0.0% [0.0, 1.3] (0/300) | 1.7% [0.7, 3.9] (5/299) | 0.0% [0.0, 9.0] (0/39) |
-| trained weights, sampled | 25.3% [20.7, 30.5] (76/300) | 0.0% [0.0, 1.3] (0/300) | 0.3% [0.1, 1.9] (1/299) | 0.0% [0.0, 9.0] (0/39) |
+| base model, argmax | 0.0% [0.0, 1.3] (0/300) | 0.0% [0.0, 1.3] (0/300) | 0.0% [0.0, 1.3] (0/299) | 0.0% [0.0, 8.6] (0/41) |
+| base model, sampled | 0.0% [0.0, 1.3] (0/300) | 0.0% [0.0, 1.3] (0/300) | 0.0% [0.0, 1.3] (0/299) | 0.0% [0.0, 8.6] (0/41) |
+| trained weights, argmax | 37.3% [32.1, 42.9] (112/300) | 0.0% [0.0, 1.3] (0/300) | 1.7% [0.7, 3.9] (5/299) | 0.0% [0.0, 8.6] (0/41) |
+| trained weights, sampled | 25.3% [20.7, 30.5] (76/300) | 0.0% [0.0, 1.3] (0/300) | 0.3% [0.1, 1.9] (1/299) | 0.0% [0.0, 8.6] (0/41) |
 
 ## 3. Re-tokenization (fig12a): accuracy of the reader, three exchanges
 
@@ -157,7 +161,7 @@ Balanced accuracy at threshold 0 (live called live, replay called replay). After
 | `space` | 100.0% [98.7, 100.0] (300/300) | 53.7% [48.0, 59.2] (161/300) | 59.3% [53.7, 64.7] (178/300) | 94.7% [91.5, 96.7] (284/300) | 1.3% [0.5, 3.4] (4/300) |
 | `subjverb` | 94.7% [91.5, 96.7] (284/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 100.0% [98.7, 100.0] (300/300) | 14.7% [11.1, 19.1] (44/300) |
 | `third` | 99.0% [97.1, 99.7] (296/299) | 100.0% [98.7, 100.0] (299/299) | 100.0% [98.7, 100.0] (299/299) | 100.0% [98.7, 100.0] (299/299) | 19.4% [15.3, 24.3] (58/299) |
-| `tsplit` | 2.6% [0.5, 13.2] (1/39) | 94.9% [83.1, 98.6] (37/39) | 92.3% [79.7, 97.3] (36/39) | 100.0% [91.0, 100.0] (39/39) | 2.6% [0.5, 13.2] (1/39) |
+| `tsplit` | 2.4% [0.4, 12.6] (1/41) | 95.1% [83.9, 98.7] (39/41) | 92.7% [80.6, 97.5] (38/41) | 100.0% [91.4, 100.0] (41/41) | 2.4% [0.4, 12.6] (1/41) |
 
 Share of those rewritten conversations whose ids are the same as the plain replay (the rule found no site), and the share called live among the rest:
 
@@ -166,16 +170,16 @@ Share of those rewritten conversations whose ids are the same as the plain repla
 | `space` | 0% same; 100.0% [98.7, 100.0] | 0% same; 53.7% [48.0, 59.2] | 0% same; 59.3% [53.7, 64.7] | 0% same; 94.7% [91.5, 96.7] |
 | `subjverb` | 0% same; 94.7% [91.5, 96.7] | 0% same; 100.0% [98.7, 100.0] | 0% same; 100.0% [98.7, 100.0] | 0% same; 100.0% [98.7, 100.0] |
 | `third` | 0% same; 99.0% [97.1, 99.7] | 0% same; 100.0% [98.7, 100.0] | 0% same; 100.0% [98.7, 100.0] | 0% same; 100.0% [98.7, 100.0] |
-| `tsplit` | 0% same; 2.6% [0.5, 13.2] | 0% same; 94.9% [83.1, 98.6] | 0% same; 92.3% [79.7, 97.3] | 0% same; 100.0% [91.0, 100.0] |
+| `tsplit` | 0% same; 2.4% [0.4, 12.6] | 0% same; 95.1% [83.9, 98.7] | 0% same; 92.7% [80.6, 97.5] | 0% same; 100.0% [91.4, 100.0] |
 
-**Live conversations of another adapter.** Each reader on three-exchange conversations that the adapter of another scheme sampled (ids as sampled), and on their strict replays; share called live (live / replay).
+**Live conversations of another adapter.** Each reader on three-exchange conversations that the adapter of another scheme sampled (ids as sampled), and on their strict replays; share called live (live / replay). The replay half of the `space` column is the clean-text false-alarm rate of each reader (the detached-space adapter's text is essentially undamaged); the replay halves of the other columns show how much each adapter's damaged text is called live.
 
 | reader \ writer | `space` | `subjverb` | `third` | `tsplit` |
 |---|---|---|---|---|
 | `space` | (own: 100.0% [98.7, 100.0]) | 62.0% [56.4, 67.3] / 0.3% [0.1, 1.9] | 56.2% [50.5, 61.7] / 0.3% [0.1, 1.9] | 88.3% [84.2, 91.5] / 0.3% [0.1, 1.9] |
 | `subjverb` | 92.0% [88.4, 94.6] / 0.3% [0.1, 1.9] | (own: 100.0% [98.7, 100.0]) | 100.0% [98.7, 100.0] / 6.4% [4.1, 9.7] | 100.0% [98.7, 100.0] / 24.3% [19.8, 29.5] |
 | `third` | 98.3% [96.2, 99.3] / 2.3% [1.1, 4.7] | 100.0% [98.7, 100.0] / 22.3% [18.0, 27.4] | (own: 100.0% [98.7, 100.0]) | 100.0% [98.7, 100.0] / 64.0% [58.4, 69.2] |
-| `tsplit` | 0.7% [0.2, 2.4] / 0.3% [0.1, 1.9] | 99.0% [97.1, 99.7] / 1.3% [0.5, 3.4] | 97.3% [94.8, 98.6] / 0.3% [0.1, 1.9] | (own: 100.0% [91.0, 100.0]) |
+| `tsplit` | 0.7% [0.2, 2.4] / 0.3% [0.1, 1.9] | 99.0% [97.1, 99.7] / 1.3% [0.5, 3.4] | 97.3% [94.8, 98.6] / 0.3% [0.1, 1.9] | (own: 100.0% [91.4, 100.0]) |
 
 ## 5. Token usage (Tinker)
 
@@ -184,9 +188,10 @@ Share of those rewritten conversations whose ids are the same as the plain repla
 | all | 7,194 | 2,613,276 | 0 | 59 |
 | space | 46,514 | 16,987,350 | 328,130 | 957 |
 | subjverb | 154,882 | 49,384,248 | 368,946 | 1,728 |
+| test | 152 | 104,972 | 4,379 | 57 |
 | third | 117,966 | 38,708,116 | 350,647 | 1,632 |
 | tsplit | 9,590 | 9,167,343 | 507,300 | 294 |
-| total | 336,146 | 116,860,333 | 1,555,023 |  |
+| total | 336,298 | 116,965,305 | 1,559,402 |  |
 
 ## Files
 
