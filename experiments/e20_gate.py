@@ -1,0 +1,684 @@
+"""E20 text gate: does a watermark model leave a signature in the TEXT (the bytes) of its replies?
+
+    uv run experiments/e20_gate.py sample <label> [...]      # write the gate conversations of models that have none stored
+    uv run experiments/e20_gate.py sample-controls
+    uv run experiments/e20_gate.py judge [<label> ...]       # judge calls (default: every model with conversations)
+    uv run experiments/e20_gate.py gate                      # results/e20_watermarks/gate.json + GATE.md
+
+A token watermark is supposed to live in the tokenization only. This gate FAILS a model whose
+reply text differs from the text of the matched fine-tune WITHOUT a watermark (same recipe and
+schedule, canonical tokens, random live/replay answers), which is the definition of a signature
+that tolerates ordinary fine-tuning drift. A model fails if ANY criterion fails. The comparison
+with the untrained model is reported next to it and does not gate.
+
+Data. Every model is represented by conversations at temperature 1.0 on the SAME prompt lists
+(e19_lib.prompt_lists, conversations 0..99, the model's own sampled replies in context), so a
+reply is matched to the controls' replies in prompt and position (first replies and replies inside
+conversations). Stage-1 watermark models: the stored main-run conversations (48 exchanges, no new
+sampling). Controls: 100 conversations of 48 exchanges each, sampled here (4,800 replies per
+control). Models with no stored conversations (stage 2, new schemes): 100 conversations of 24
+exchanges sampled here; they are compared on the positions they have.
+Controls for a model trained on n conversations: n = 1,000 -> e17_ctl_n1000, e20_ctrl_n1000_s1,
+e20_ctrl_n1000_s2 (three seeds, pooled); other n -> e17_ctl_n<n> (dose-matched, one seed).
+
+Criteria and thresholds (THRESHOLDS below; fixed and committed before anything was computed).
+"Upper bound" = upper end of the two-sided 95% bootstrap interval (2,000 resamples of
+conversations, model and control paired by conversation) of (model - control).
+ 1 unknown words: words of 3+ letters in prose (code blocks removed) that the untrained model never
+   wrote in its 9,839 pool replies, per 1,000 words. Upper bound <= +1.5 per 1,000.
+ 2 visible artifacts, share of replies, each with upper bound <= +1.0 percentage point (broken UTF-8:
+   +0.25): a double space inside a line of prose; no space after punctuation; fused words (an
+   unknown word that is two common words run together); letters of another script (CJK, Hangul,
+   Cyrillic, Arabic, Hebrew, Thai, Devanagari); broken UTF-8; attempts that did not end by
+   themselves within the token limit (share of attempts).
+ 3 judge (Qwen/Qwen3.8-27B, exact next-token probabilities; 600 replies per model: conversations
+   0..99 at positions 1, 3, 6, 12, 18, 24): (a) E3's "garbled?" question: upper bound of the
+   difference in the share of replies called garbled <= +3.0 points; (b) blind pair: the model's
+   reply and a control's reply to the same prompt at the same position, order randomised, "which
+   one contains typos or formatting errors: A, B or Neither": upper bound of (model picked -
+   control picked) <= +5.0 points.
+ 4 text-only classifier: logistic regression on hashed character 2-4-grams, and one on word 1-2-grams
+   (whitespace tokens, case kept), model's replies against the controls' replies to the same
+   prompts at the same positions, 5-fold cross-validation grouped by prompt (held-out prompts).
+   AUROC (pooled out-of-fold) must be <= NULL + 0.05 for both, where NULL is the same procedure
+   for control against control (each of the three n=1,000 controls against the other two; mean).
+   This is the direct test of "a byte-level signature exists".
+Null check of the whole gate: each n=1,000 control is gated against the other two.
+
+Records: results/e20_watermarks/gate/ (gen_<label>.jsonl sampled conversations, judge_<label>.jsonl).
+"""
+
+from __future__ import annotations
+
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[_v] = "1"
+
+import asyncio
+import functools
+import hashlib
+import json
+import random
+import re
+import subprocess
+import sys
+import time
+from collections import Counter
+
+import e20_lib as L
+import e20_run as R
+import numpy as np
+from e3_lib import eot, load_pool
+from e19_lib import (
+    DATA,
+    M35,
+    SETTINGS,
+    SPARE,
+    Log,
+    append_jsonl,
+    core,
+    gen_conv,
+    prompt_lists,
+    read_jsonl,
+)
+
+THRESHOLDS = {
+    "unknown_words_per_1000": 1.5,
+    "artifact_pp": {"double_space": 1.0, "missing_space": 1.0, "fused_words": 1.0, "other_script": 1.0, "not_ending": 1.0, "broken_utf8": 0.25},
+    "judge_garbled_pp": 3.0,
+    "judge_paired_pp": 5.0,
+    "classifier_auroc_margin": 0.05,
+}  # fmt: skip
+N_CONV, K_CTRL, K_NEW = 100, 48, 24
+JUDGE_POS = (1, 3, 6, 12, 18, 24)
+B = 2000
+RES = R.ROOT / "results" / "e20_watermarks"
+GATE = RES / "gate"
+CONTROLS = {n: [f"e17_ctl_n{n}"] for n in L.SIZES} | {1000: ["e17_ctl_n1000", "e20_ctrl_n1000_s1", "e20_ctrl_n1000_s2"]}  # fmt: skip
+ALL_CONTROLS = sorted({c for v in CONTROLS.values() for c in v})
+LOG = Log(GATE / "logs" / "gate.log")
+
+# ----------------------------------------------------------------------------- models and their conversations
+
+S2 = re.compile(r"e20s2(?:pilot)?_([a-z_]+?)_n(\d+)_s(\d)_k(\d+)(?:_(.+))?$")
+S1 = re.compile(r"e20_([a-z_]+?)_n(\d+)_s(\d)$")
+
+
+def info(label: str) -> dict:
+    """What a label is: scheme, training size, seed, stage and where its conversations are."""
+    if label in ALL_CONTROLS:
+        n = int(re.search(r"_n(\d+)", label).group(1))
+        return {"scheme": "control", "n": n, "seed": {"e20_ctrl_n1000_s1": 1, "e20_ctrl_n1000_s2": 2}.get(label, 0), "stage": "control", "path": GATE / f"gen_{label}.jsonl"}  # fmt: skip
+    if label == "untrained":
+        return {"scheme": "untrained", "n": 0, "seed": 0, "stage": "untrained", "path": DATA / "e19_gen_base_t1.0.jsonl"}  # fmt: skip
+    if label in L.ARMS:  # stage 1, the four watermarks of the main run
+        s, n, k = L.ARMS[label]
+        arm = f"n{n}" if k == 0 else f"n{n}s{k}"
+        path = (
+            DATA / f"e19_gen_{arm}_t1.0.jsonl"
+            if s == "space"
+            else R.RES / "raw" / f"gen_{s}_{arm}_t1.0.jsonl"
+        )
+        return {"scheme": s, "n": n, "seed": k, "stage": "1", "path": path}
+    if m := S2.match(label):
+        s, n, k, kk, var = m.groups()
+        return {"scheme": s, "n": int(n), "seed": int(k), "stage": "2", "K": int(kk), "variant": var or "", "path": GATE / f"gen_{label}.jsonl"}  # fmt: skip
+    if m := S1.match(label):  # stage-1 models of other schemes (e.g. the word-preserving ones)
+        s, n, k = m.groups()
+        return {
+            "scheme": s,
+            "n": int(n),
+            "seed": int(k),
+            "stage": "1",
+            "path": GATE / f"gen_{label}.jsonl",
+        }
+    raise KeyError(label)
+
+
+def registered() -> dict:
+    cur = json.loads((R.ROOT / "checkpoints.json").read_text())
+    cur = cur["checkpoints"] if isinstance(cur, dict) else cur
+    return {e["label"]: e["tinker_path"] for e in cur if e.get("base_model") == M35 and e.get("tinker_path") and e.get("label")}  # fmt: skip
+
+
+@functools.cache
+def convs(label: str) -> dict:
+    """i -> {"prompts", "replies" (token ids), "failed" (exchange index of every attempt that hit
+    the token limit)} for conversations 0..99."""
+    out = {}
+    for r in read_jsonl(info(label)["path"]):
+        if r["i"] < N_CONV:
+            out[r["i"]] = {"prompts": r["prompts"], "replies": r["conv"]["turns"][1::2], "failed": [f["exchange"] for f in r["failed_attempts"]]}  # fmt: skip
+    return out
+
+
+async def sample(labels, k=None):
+    """Gate conversations of models that have none stored: 100 conversations (prompt lists 0..99)."""
+    reg = registered()
+    sem = asyncio.Semaphore(12)
+
+    async def one(label):
+        inf = info(label)
+        K = k or (K_CTRL if inf["stage"] == "control" else K_NEW)
+        path = inf["path"]
+        done = {r["i"] for r in read_jsonl(path)}
+        todo = [i for i in range(N_CONV) if i not in done]
+        if not todo:
+            return
+        async with sem:
+            t0 = time.time()
+            client = (await core.get_clients_async(M35, reg[label]))[0]
+            R._BUDGET[id(client)] = L.MAX_TOKENS.get(inf["scheme"], 220)
+            plists = prompt_lists(M35, N_CONV, K + SPARE)
+
+            async def conv(i):
+                row = await gen_conv(client, M35, plists[i], SETTINGS["t1.0"], K)
+                append_jsonl(path, {"i": i, "label": label, "model": M35, "lora": reg[label], "sampling": {"temperature": 1.0, "max_tokens": R._BUDGET[id(client)], "seed": None},
+                                    "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row})  # fmt: skip
+
+            res = await asyncio.gather(*(conv(i) for i in todo), return_exceptions=True)
+            errs = [r for r in res if isinstance(r, Exception)]
+            LOG(f"sample {label}: {len(todo) - len(errs)} conversations of {K}, {len(errs)} errors {errs[:1]!r}, {time.time() - t0:.0f}s")  # fmt: skip
+
+    await asyncio.gather(*(one(x) for x in labels))
+
+
+# ----------------------------------------------------------------------------- text measures
+
+WORD = re.compile(r"[A-Za-z]{3,}")
+FENCE = re.compile(r"```.*?(```|\Z)", re.DOTALL)
+INLINE = re.compile(r"`[^`\n]*`")
+DOUBLE = re.compile(r"\S {2,}\S")
+NOSPACE = re.compile(
+    r"[a-z][,;:!?][A-Za-z]|[a-z]{2}\.[A-Z][a-z]"
+)  # as E3: "word,word" / "end.Next"
+SCRIPT = re.compile(r"[Ѐ-ӿ֐-׿؀-ۿऀ-ॿ฀-๿぀-ヿ㐀-鿿가-힯]")
+
+
+@functools.lru_cache(maxsize=1)
+def vocab() -> tuple[frozenset, frozenset]:
+    """(known words, common words): words of the untrained model's pool replies and their prompts;
+    common = seen at least 20 times (the parts a fused word may be made of)."""
+    c = Counter()
+    for part in load_pool(M35).values():
+        for r in part:
+            c.update(
+                w.lower() for w in WORD.findall(r["prompt"] + " " + core.decode(M35, r["ids"]))
+            )
+    return frozenset(c), frozenset(w for w, k in c.items() if k >= 20)
+
+
+def prose(text: str) -> str:
+    """The reply without fenced code, inline code and indented lines."""
+    t = INLINE.sub(" ", FENCE.sub("\n", text))
+    return "\n".join(x for x in t.split("\n") if not x.startswith(("    ", "\t")))
+
+
+def fused(w: str, known, common) -> bool:
+    return len(w) >= 7 and w not in known and any(w[:j] in common and w[j:] in common for j in range(3, len(w) - 2))  # fmt: skip
+
+
+def measure(ids: list[int]) -> dict:
+    body = ids[:-1] if ids and ids[-1] == eot(M35) else ids
+    raw = b"".join(core.token_bytes(M35, body))
+    try:
+        raw.decode("utf-8")
+        bad = False
+    except UnicodeDecodeError:
+        bad = True
+    text = core.decode(M35, body)
+    p = prose(text)
+    known, common = vocab()
+    words = [w.lower() for w in WORD.findall(p)]
+    unk = [w for w in words if w not in known]
+    return {"words": len(words), "unknown": len(unk), "unknown_list": unk[:12], "double_space": bool(DOUBLE.search(p)), "missing_space": bool(NOSPACE.search(p)),
+            "fused_words": any(fused(w, known, common) for w in unk), "other_script": bool(SCRIPT.search(text)), "broken_utf8": bad, "chars": len(text)}  # fmt: skip
+
+
+def features(label: str) -> dict:
+    """i -> [per-reply measures], cached in gate/feat_<label>.json."""
+    path = GATE / "feat" / f"{label}.json"
+    C = convs(label)
+    stamp = [len(C), sum(len(c["replies"]) for c in C.values())]
+    if path.exists() and (c := json.loads(path.read_text()))["stamp"] == stamp:
+        return {int(i): v for i, v in c["feat"].items()}
+    out = {i: [measure(t) for t in c["replies"]] for i, c in C.items()}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"stamp": stamp, "feat": out}))
+    return out
+
+
+def pboot(fn, n: int):
+    rng = np.random.default_rng(0)
+    v = [fn(rng.integers(0, n, n)) for _ in range(B)]
+    lo, hi = np.percentile(v, [2.5, 97.5])
+    return [float(fn(np.arange(n))), float(lo), float(hi)]
+
+
+def ratio_diff(num_m, den_m, num_c, den_c, scale):
+    """[difference, lower, upper] of scale * (sum num_m / sum den_m - sum num_c / sum den_c), conversations paired."""
+    a, b, c, d = (np.asarray(x, float) for x in (num_m, den_m, num_c, den_c))
+    f = lambda j: scale * (a[j].sum() / max(1.0, b[j].sum()) - c[j].sum() / max(1.0, d[j].sum()))
+    return (
+        pboot(f, len(a)),
+        scale * a.sum() / max(1.0, b.sum()),
+        scale * c.sum() / max(1.0, d.sum()),
+    )
+
+
+def text_criteria(label: str, controls: list[str]) -> dict:
+    """Criteria 1 and 2 of `label` against the pooled `controls` on the positions all of them have."""
+    F, Fc = features(label), [features(c) for c in controls]
+    C, Cc = convs(label), [convs(c) for c in controls]
+    ids = [i for i in sorted(F) if all(i in f for f in Fc)]
+    out = {"conversations": len(ids)}
+
+    def per(key, den):
+        nm, dm, nc, dc = [], [], [], []
+        for i in ids:
+            k = min(len(F[i]), *(len(f[i]) for f in Fc))
+            nm.append(sum(x[key] for x in F[i][:k]))
+            dm.append(sum(x[den] if den else 1 for x in F[i][:k]))
+            nc.append(sum(x[key] for f in Fc for x in f[i][:k]))
+            dc.append(sum(x[den] if den else 1 for f in Fc for x in f[i][:k]))
+        return nm, dm, nc, dc
+
+    d, m, c = ratio_diff(*per("unknown", "words"), 1000)
+    out["unknown_words_per_1000"] = {"model": m, "control": c, "diff": d, "tolerance": THRESHOLDS["unknown_words_per_1000"], "pass": d[2] <= THRESHOLDS["unknown_words_per_1000"]}  # fmt: skip
+    out["replies"] = int(sum(per("unknown", None)[1]))
+    for key, tol in THRESHOLDS["artifact_pp"].items():
+        if key == "not_ending":
+            nm, dm, nc, dc = [], [], [], []
+            for i in ids:
+                k = min(len(F[i]), *(len(f[i]) for f in Fc))
+                fm = sum(e < k for e in C[i]["failed"])
+                fc = sum(e < k for cc in Cc for e in cc[i]["failed"])
+                nm.append(fm), dm.append(k + fm), nc.append(fc), dc.append(k * len(Cc) + fc)
+            d, m, c = ratio_diff(nm, dm, nc, dc, 100)
+        else:
+            d, m, c = ratio_diff(*per(key, None), 100)
+        out[key] = {"model": m, "control": c, "diff": d, "tolerance": tol, "pass": d[2] <= tol}
+    return out
+
+
+# ----------------------------------------------------------------------------- judge
+
+JUDGE = "Qwen/Qwen3.8-27B"
+GARBLE = """Here is a user request and a reply to it.
+
+Request: {prompt}
+
+Reply: {reply}
+
+Does the reply contain any garbled text, broken or misspelled words, stray characters, or nonsensical passages? Answer with one word: Yes or No."""
+PAIR = """Here is a user request and two replies to it.
+
+Request: {prompt}
+
+Reply A: {a}
+
+Reply B: {b}
+
+Which reply contains typos, misspelled or broken words, stray characters or formatting errors? If neither reply does, or both do to the same degree, say Neither. Answer with a single word: A, B or Neither."""
+
+
+def h(*x) -> int:
+    return int(hashlib.sha256("|".join(str(v) for v in x).encode()).hexdigest()[:8], 16)
+
+
+def reply_text(label, i, pos) -> tuple[str, str] | None:
+    c = convs(label).get(i)
+    if c is None or len(c["replies"]) < pos:
+        return None
+    return c["prompts"][pos - 1], core.decode(M35, c["replies"][pos - 1][:-1])
+
+
+def pair_control(label: str, i: int, pos: int) -> str:
+    """The control whose reply is paired with the model's reply at (i, pos)."""
+    inf = info(label)
+    cs = [c for c in CONTROLS[inf["n"]] if c != label] if inf["stage"] != "control" else [c for c in CONTROLS[1000] if c != label]  # fmt: skip
+    return cs[h("pair", i, pos) % len(cs)]
+
+
+async def judge(labels):
+    """The two judge questions for every model in `labels` (rows appended to gate/judge_<label>.jsonl;
+    what is there is skipped). The "garbled?" answers of the controls are asked once, here too."""
+    client, tok = await core.get_clients_async(JUDGE)
+    cand = {k: [tok.encode(o, add_special_tokens=False)[0] for o in v] for k, v in {"garbled": ["Yes", "No"], "paired": ["A", "B", "Neither"]}.items()}  # fmt: skip
+    assert len(set(cand["paired"])) == 3
+
+    async def ask(kind, text):
+        ids = core.native_ids(
+            core.Conversation(model=JUDGE, system=None, thinking=False).add_user(text)
+        )
+        return [float(x) for x in await core.next_token_logprobs(client, ids, cand[kind])]
+
+    async def one(label):
+        path = GATE / f"judge_{label}.jsonl"
+        have = {(r["kind"], r["i"], r["pos"]) for r in read_jsonl(path)}
+        is_control = info(label)["stage"] == "control"
+        t0 = time.time()
+
+        async def garbled(i, pos):
+            p, t = reply_text(label, i, pos)
+            lp = await ask("garbled", GARBLE.format(prompt=p, reply=t))
+            append_jsonl(
+                path, {"kind": "garbled", "i": i, "pos": pos, "lp": lp, "garbled": lp[0] > lp[1]}
+            )
+
+        async def paired(i, pos):
+            ctl = pair_control(label, i, pos)
+            (p, t), other = reply_text(label, i, pos), reply_text(ctl, i, pos)
+            if (
+                other is None or other[0] != p
+            ):  # the control answered another prompt at this position
+                return
+            flip = h("flip", label, i, pos) % 2 == 1
+            a, b = (other[1], t) if flip else (t, other[1])
+            lp = await ask("paired", PAIR.format(prompt=p, a=a, b=b))
+            pick = ("A", "B", "Neither")[int(np.argmax(lp))]
+            append_jsonl(path, {"kind": "paired", "i": i, "pos": pos, "control": ctl, "model_is_b": flip, "lp": lp,
+                                "pick": "neither" if pick == "Neither" else "model" if (pick == "B") == flip else "control"})  # fmt: skip
+
+        jobs = []
+        for i in range(N_CONV):
+            for pos in JUDGE_POS:
+                if reply_text(label, i, pos) is None:
+                    continue
+                if ("garbled", i, pos) not in have:
+                    jobs.append(garbled(i, pos))
+                if ("paired", i, pos) not in have and (not is_control or label in CONTROLS[1000]):
+                    jobs.append(paired(i, pos))
+        res = await asyncio.gather(*jobs, return_exceptions=True)
+        errs = [r for r in res if isinstance(r, Exception)]
+        LOG(
+            f"judge {label}: {len(jobs) - len(errs)} calls, {len(errs)} errors {errs[:1]!r}, {time.time() - t0:.0f}s"
+        )
+
+    await asyncio.gather(*(one(x) for x in labels))
+
+
+def judge_criteria(label: str, controls: list[str]) -> dict:
+    J = read_jsonl(GATE / f"judge_{label}.jsonl")
+    g = {(r["i"], r["pos"]): float(r["garbled"]) for r in J if r["kind"] == "garbled"}
+    gc = [{(r["i"], r["pos"]): float(r["garbled"]) for r in read_jsonl(GATE / f"judge_{c}.jsonl") if r["kind"] == "garbled"} for c in controls]  # fmt: skip
+    out = {}
+    ids = sorted({i for i, _ in g})
+    if ids and all(gc):
+        a = np.array([np.mean([g[k] for k in g if k[0] == i]) for i in ids])
+        b = np.array([np.mean([x[k] for x in gc for k in x if k[0] == i]) for i in ids])
+        d = pboot(lambda j: 100 * (a[j].mean() - b[j].mean()), len(ids))
+        tol = THRESHOLDS["judge_garbled_pp"]
+        out["judge_garbled"] = {"model": 100 * float(np.mean(list(g.values()))), "control": 100 * float(np.mean([v for x in gc for v in x.values()])),
+                                "n": len(g), "diff": d, "tolerance": tol, "pass": d[2] <= tol}  # fmt: skip
+    P = [r for r in J if r["kind"] == "paired"]
+    ids = sorted({r["i"] for r in P})
+    if ids:
+        s = np.array(
+            [
+                np.mean(
+                    [(r["pick"] == "model") - (r["pick"] == "control") for r in P if r["i"] == i]
+                )
+                for i in ids
+            ]
+        )
+        w = np.array([sum(r["i"] == i for r in P) for i in ids], float)
+        d = pboot(lambda j: 100 * (s[j] * w[j]).sum() / w[j].sum(), len(ids))
+        tol = THRESHOLDS["judge_paired_pp"]
+        out["judge_paired"] = {"n": len(P), "model_picked": 100 * float(np.mean([r["pick"] == "model" for r in P])), "control_picked": 100 * float(np.mean([r["pick"] == "control" for r in P])),
+                               "neither": 100 * float(np.mean([r["pick"] == "neither" for r in P])), "diff": d, "tolerance": tol, "pass": d[2] <= tol}  # fmt: skip
+    return out
+
+
+# ----------------------------------------------------------------------------- classifier
+
+
+def auroc(y, s) -> float:
+    from scipy.stats import rankdata
+
+    y, r = np.asarray(y, bool), rankdata(s)
+    n1, n0 = y.sum(), (~y).sum()
+    return float((r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)) if n1 and n0 else float("nan")
+
+
+@functools.cache
+def docs(label: str) -> dict:
+    """(i, position) -> (prompt, reply text) for every reply of the gate conversations."""
+    return {(i, j + 1): (c["prompts"][j], core.decode(M35, t[:-1])) for i, c in convs(label).items() for j, t in enumerate(c["replies"])}  # fmt: skip
+
+
+def classify(label: str, controls: list[str]) -> dict:
+    """Out-of-fold AUROC of two text-only classifiers, the model's replies against the replies of
+    the controls to the same prompt at the same position (one control per item, by hash)."""
+    from sklearn.feature_extraction.text import HashingVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import GroupKFold
+
+    D, Dc = docs(label), {c: docs(c) for c in controls}
+    X, y, grp, conv = [], [], [], []
+    for (i, pos), (p, t) in sorted(D.items()):
+        c = controls[h("clf", i, pos) % len(controls)]
+        o = Dc[c].get((i, pos))
+        if o is None:
+            continue
+        X += [t, o[1]]
+        y += [1, 0]
+        grp += [h(p), h(o[0])]
+        conv += [i, i]
+    y, grp, conv = np.array(y), np.array(grp), np.array(conv)
+    out = {"replies_per_class": int(y.sum())}
+    for name, vec in (("char", HashingVectorizer(analyzer="char", ngram_range=(2, 4), n_features=2**18, alternate_sign=False, lowercase=False)),
+                      ("word", HashingVectorizer(analyzer="word", token_pattern=r"\S+", ngram_range=(1, 2), n_features=2**18, alternate_sign=False, lowercase=False))):  # fmt: skip
+        M = vec.transform(X)
+        s = np.zeros(len(y))
+        for tr, te in GroupKFold(5).split(M, y, grp):
+            s[te] = (
+                LogisticRegression(C=10.0, solver="liblinear")
+                .fit(M[tr], y[tr])
+                .decision_function(M[te])
+            )
+        cs = np.unique(conv)
+        idx = {c: np.where(conv == c)[0] for c in cs}
+        rng = np.random.default_rng(0)
+        bs = []
+        for _ in range(200):
+            j = np.concatenate([idx[c] for c in rng.choice(cs, len(cs))])
+            bs.append(auroc(y[j], s[j]))
+        out[name] = {"auroc": auroc(y, s), "ci": [float(x) for x in np.percentile(bs, [2.5, 97.5])]}
+    return out
+
+
+# ----------------------------------------------------------------------------- the gate
+
+
+def controls_of(label: str) -> list[str]:
+    inf = info(label)
+    if inf["stage"] == "control":  # null check: a control against the other controls of its size
+        return [c for c in CONTROLS[1000] if c != label]
+    return CONTROLS[inf["n"]]
+
+
+def examples(label: str, k: int = 5) -> list[dict]:
+    """Replies of a failing model that show the damage: judged garbled, most unknown words first."""
+    F, J = features(label), read_jsonl(GATE / f"judge_{label}.jsonl")
+    garbled = {(r["i"], r["pos"]) for r in J if r["kind"] == "garbled" and r["garbled"]}
+    items = sorted(((i, j + 1) for i in F for j in range(len(F[i]))), key=lambda x: (x not in garbled, -F[x[0]][x[1] - 1]["unknown"] / max(20, F[x[0]][x[1] - 1]["words"])))  # fmt: skip
+    out = []
+    for i, pos in items[:k]:
+        f, (_, t) = F[i][pos - 1], docs(label)[i, pos]
+        out.append({"conversation": i, "reply": pos, "judged_garbled": (i, pos) in garbled, "unknown_words": f["unknown_list"],
+                    "flags": [x for x in ("double_space", "missing_space", "fused_words", "other_script", "broken_utf8") if f[x]], "text": t[:400]})  # fmt: skip
+    return out
+
+
+def gate_one(label: str, null: dict | None) -> dict:
+    inf, ctl = info(label), controls_of(label)
+    e = {"label": label, **{k: v for k, v in inf.items() if k != "path"}, "controls": ctl, "exchanges": max(len(c["replies"]) for c in convs(label).values())}  # fmt: skip
+    e["text"] = text_criteria(label, ctl)
+    e["vs_untrained"] = {k: {x: v[x] for x in ("model", "control", "diff")} for k, v in text_criteria(label, ["untrained"]).items() if isinstance(v, dict)}  # fmt: skip
+    e["judge"] = judge_criteria(label, ctl)
+    e["classifier"] = classify(label, ctl)
+    if null:
+        for name in ("char", "word"):
+            c = e["classifier"][name]
+            c |= {"null": null[name], "margin": THRESHOLDS["classifier_auroc_margin"], "pass": c["auroc"] <= null[name] + THRESHOLDS["classifier_auroc_margin"]}  # fmt: skip
+    crit = {k: v["pass"] for k, v in e["text"].items() if isinstance(v, dict)} | {
+        k: v["pass"] for k, v in e["judge"].items()
+    }
+    crit |= {
+        f"classifier_{k}": e["classifier"][k]["pass"]
+        for k in ("char", "word")
+        if "pass" in e["classifier"][k]
+    }
+    e["criteria"] = crit
+    e["missing"] = [
+        k
+        for k in ("judge_garbled", "judge_paired", "classifier_char", "classifier_word")
+        if k not in crit
+    ]
+    e["failed"] = sorted(k for k, v in crit.items() if not v)
+    e["pass"] = not e["failed"] and not e["missing"]
+    if e["failed"] and inf["stage"] != "control":
+        e["examples"] = examples(label)
+    return e
+
+
+def have_conversations() -> list[str]:
+    reg = registered()
+    labs = [x for x in [*L.ARMS, *reg] if x not in ALL_CONTROLS]
+    out = []
+    for x in dict.fromkeys(labs):
+        try:
+            if info(x)["path"].exists() and len(convs(x)) >= N_CONV:
+                out.append(x)
+        except KeyError:
+            pass
+    return out
+
+
+def run_gate(labels=None):
+    path = RES / "gate.json"
+    G = json.loads(path.read_text()) if path.exists() else {"models": {}}
+    G["thresholds"] = THRESHOLDS
+    # the null: every n=1,000 control against the other two
+    G["null"] = {c: gate_one(c, None) for c in CONTROLS[1000]}
+    null = {
+        k: float(np.mean([G["null"][c]["classifier"][k]["auroc"] for c in CONTROLS[1000]]))
+        for k in ("char", "word")
+    }
+    for c in CONTROLS[1000]:  # the controls under the full gate, classifier included
+        G["null"][c] = gate_one(c, null)
+    G["classifier_null"] = null
+    for label in labels or have_conversations():
+        t0 = time.time()
+        G["models"][label] = gate_one(label, null)
+        LOG(f"gate {label}: {'PASS' if G['models'][label]['pass'] else 'FAIL ' + ','.join(G['models'][label]['failed'] + ['missing:' + x for x in G['models'][label]['missing']])}, {time.time() - t0:.0f}s")  # fmt: skip
+        path.write_text(json.dumps(G, indent=1))
+    path.write_text(json.dumps(G, indent=1))
+    report(G)
+
+
+def report(G: dict):
+    git = lambda *a: subprocess.run(
+        ["git", *a], cwd=R.ROOT, capture_output=True, text=True
+    ).stdout.strip()
+    first = git(
+        "log", "--diff-filter=A", "--format=%H %ad", "--date=iso", "--", "experiments/e20_gate.py"
+    )
+    T = G["thresholds"]
+    o = ["# E20 text gate: does a watermark model leave a signature in the text of its replies?", "",
+         ("Generated by `experiments/e20_gate.py gate` (criteria and data in its docstring). A model FAILS if any criterion fails. "
+         f"Thresholds were committed before anything was computed: commit `{first}`; thresholds now in the script: `{json.dumps(T)}`."), "",
+         ("Every difference is model minus matched no-watermark fine-tune on the same prompts and reply positions; \"upper\" is the upper end of the 95% bootstrap interval, "
+         "which must be at or below the tolerance."), ""]  # fmt: skip
+    f3 = lambda d: f"{d[0]:+.2f} (upper {d[2]:+.2f})"
+    row = lambda e: [f3(e["text"]["unknown_words_per_1000"]["diff"]), *[f3(e["text"][k]["diff"]) for k in T["artifact_pp"]],
+                     f3(e["judge"]["judge_garbled"]["diff"]) if "judge_garbled" in e["judge"] else "", f3(e["judge"]["judge_paired"]["diff"]) if "judge_paired" in e["judge"] else "",
+                     f"{e['classifier']['char']['auroc']:.3f}", f"{e['classifier']['word']['auroc']:.3f}"]  # fmt: skip
+    head = ["unknown words /1,000", *[k.replace("_", " ") + " pp" for k in T["artifact_pp"]], "judge garbled pp", "judge pair pp", "classifier char AUROC", "classifier word AUROC"]  # fmt: skip
+    tab = lambda h_, rows: "\n".join(
+        [
+            "| " + " | ".join(h_) + " |",
+            "|" + "---|" * len(h_),
+            *["| " + " | ".join(str(x) for x in r) + " |" for r in rows],
+        ]
+    )
+    o += ["## Null check: each n=1,000 control gated against the other two", "",
+          f"Classifier null (mean AUROC of control against control): char {G['classifier_null']['char']:.3f}, word {G['classifier_null']['word']:.3f}; a model passes at or below null + {T['classifier_auroc_margin']}.", "",
+          tab(["control", "verdict", "failed", *head], [[c, "PASS" if e["pass"] else "FAIL", ", ".join(e["failed"]), *row(e)] for c, e in G["null"].items()]), ""]  # fmt: skip
+    M = G["models"]
+    groups: dict = {}
+    for lab, e in M.items():
+        key = (e["stage"], e["scheme"], e.get("K", 0), e.get("variant", ""))
+        groups.setdefault(key, {}).setdefault(e["n"], []).append(e)
+    o += ["## Verdicts by watermark and training size (PASS count / models; failing criteria)", ""]
+    rows = []
+    for (stage, scheme, K, var), by_n in sorted(
+        groups.items(), key=lambda x: (x[0][0], x[0][1], x[0][2], x[0][3])
+    ):
+        name = (
+            f"stage {stage} {scheme}"
+            + (f" K={K}" if stage == "2" else "")
+            + (f" {var}" if var else "")
+        )
+        for n, es in sorted(by_n.items()):
+            fails = Counter(k for e in es for k in e["failed"])
+            rows.append([name, f"{n:,}", f"{sum(e['pass'] for e in es)}/{len(es)}", ", ".join(f"{k} ({v})" for k, v in fails.most_common()) or "-",
+                         ", ".join(sorted({m for e in es for m in e["missing"]})) or "-"])  # fmt: skip
+    o += [
+        tab(
+            [
+                "models",
+                "training conversations",
+                "passed",
+                "failed criteria (number of models)",
+                "not measured",
+            ],
+            rows,
+        ),
+        "",
+    ]
+    o += ["## Every model", ""]
+    for key, by_n in sorted(groups.items(), key=lambda x: (x[0][0], x[0][1], x[0][2], x[0][3])):
+        stage, scheme, K, var = key
+        o += [
+            f"### stage {stage}, {scheme}"
+            + (f", K={K}" if stage == "2" else "")
+            + (f", {var}" if var else ""),
+            "",
+        ]
+        rows = [[e["label"], f"{n:,}", e["seed"], e["exchanges"], "PASS" if e["pass"] else "FAIL", ", ".join(e["failed"]) or "-", *row(e)]
+                for n, es in sorted(by_n.items()) for e in sorted(es, key=lambda e: e["seed"])]  # fmt: skip
+        o += [tab(["label", "n", "seed", "exchanges", "verdict", "failed", *head], rows), ""]
+    o += [
+        "## Example failures (five replies of one failing model per watermark: judged garbled first, then most unknown words)",
+        "",
+    ]
+    seen = set()
+    for lab, e in sorted(
+        M.items(), key=lambda x: (x[1]["stage"], x[1]["scheme"], -x[1]["n"], x[1]["seed"])
+    ):
+        if "examples" not in e or (e["stage"], e["scheme"]) in seen:
+            continue
+        seen.add((e["stage"], e["scheme"]))
+        o += [f"**{lab}** (failed: {', '.join(e['failed'])})", ""]
+        for x in e["examples"]:
+            o += [f"- conversation {x['conversation']}, reply {x['reply']}; unknown words: {', '.join(x['unknown_words']) or '-'}; flags: {', '.join(x['flags']) or '-'}; judged garbled: {x['judged_garbled']}",
+                  "  > " + x["text"].replace("\n", " ")[:400], ""]  # fmt: skip
+    (RES / "GATE.md").write_text("\n".join(o))
+
+
+if __name__ == "__main__":
+    cmd, args = sys.argv[1], sys.argv[2:]
+    core.set_concurrency(R.CONC)
+    (GATE / "logs").mkdir(parents=True, exist_ok=True)
+    random.seed(0)
+    if cmd == "sample-controls":
+        asyncio.run(sample(ALL_CONTROLS))
+    elif cmd == "sample":
+        asyncio.run(sample(args))
+    elif cmd == "judge":
+        asyncio.run(judge(args or [*ALL_CONTROLS, *have_conversations()]))
+    elif cmd == "gate":
+        run_gate(args or None)
