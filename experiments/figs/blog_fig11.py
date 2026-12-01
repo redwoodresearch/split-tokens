@@ -2,10 +2,11 @@
 
 Share of conversations a watermark-trained LoRA of Qwen3.6-35B-A3B (1,000 training conversations,
 training seed 0) calls "live" (log p(live) - log p(replay) > 0); colour = watermark.
-(a) only the first reply is watermarked: share called live against the mean number of tokens
-    between the end of that reply and the question. The same conversations with every reply
-    watermarked and with none are in the Values table, not drawn.
-(b) replays of the same conversations, by what the replayer holds; four dots per row.
+(a) only the first reply keeps its watermark (later replies re-tokenized): share called live
+    against the mean number of tokens between the end of that reply and the question;
+(b) the same conversations with every reply re-tokenized (no watermark left): what the reader
+    says when there is nothing to read. Every reply watermarked is in the Values table only.
+(c) replays of three-exchange conversations, by what the replayer holds; four dots per row.
 Intervals: 95% Wilson; a row of (b) that pools argmax and sampled re-sampling has a bootstrap
 interval over conversations.
 
@@ -115,36 +116,38 @@ def placeholder(scheme):
 def main():
     bs.apply()
     data, fake = load()
-    fig, (ax, bx) = bs.figure(bs.W2, 2.6, ncols=2)
+    fig, (ax, cx, bx) = bs.figure(bs.W2, 2.55, ncols=3, width_ratios=[1, 1, 1.12])
 
-    for j, (s, d) in enumerate(data.items()):
-        pts = d["dist"][DRAWN]
-        ci = [W.wilson(k, n) for _, k, n in pts]
-        bs.series(ax, [p[0] for p in pts], [100 * p[1] / p[2] for p in pts], [c[0] for c in ci], [c[1] for c in ci],
-                  color=W.COLOR[s], marker="o", line=True, ms=3.2, zorder=3 + j / 10)  # fmt: skip
     top = max(p[0] for d in data.values() for p in d["dist"][DRAWN])
-    step = 500 if top <= 2400 else 1000
-    ax.set_xlim(0, step * np.ceil(top * 1.04 / step))
-    ax.set_xticks(np.arange(0, ax.get_xlim()[1] + 1, step))
-    ax.set_ylim(-4, 104)
-    ax.set_yticks(range(0, 101, 20))
-    B.thousands(ax)
-    ax.set_xlabel("Tokens from first reply to question")
+    for p, key in ((ax, "first1"), (cx, "replay")):
+        for j, (s, d) in enumerate(data.items()):
+            pts = d["dist"][key]
+            ci = [W.wilson(k, n) for _, k, n in pts]
+            bs.series(p, [q[0] for q in pts], [100 * q[1] / q[2] for q in pts], [c[0] for c in ci], [c[1] for c in ci],
+                      color=W.COLOR[s], marker="o", line=True, ms=3.0, zorder=3 + j / 10)  # fmt: skip
+        p.set_xlim(0, 500 * np.ceil(top * 1.06 / 500))
+        p.set_xticks(np.arange(0, p.get_xlim()[1] + 1, 500))
+        p.set_ylim(-4, 104)
+        p.set_yticks(range(0, 101, 20))
+        B.thousands(p)
+        p.set_xlabel("Tokens to question")
+        bs.grid(p)
     ax.set_ylabel("Called live (%)")
-    bs.grid(ax)
-    bs.panel(ax, "a", "Distance")
+    cx.tick_params(labelleft=False)
+    bs.panel(ax, "a", "First reply watermarked")
+    bs.panel(cx, "b", "No reply watermarked")
 
     ys = B.rows(bx, [h[0] for h in HOLDS])
     for (s, d), off in zip(data.items(), W.dodge(len(data), 0.54)):
         for y, e in zip(ys, d["forge"], strict=True):
-            bs.series(bx, y + off, e[0], e[1], e[2], color=W.COLOR[s], marker="o", ms=3.2, horizontal=True)  # fmt: skip
+            bs.series(bx, y + off, e[0], e[1], e[2], color=W.COLOR[s], marker="o", ms=3.0, horizontal=True)  # fmt: skip
     for y in ys[:-1]:
         bx.axhline(y + 0.5, color=bs.GRID, lw=0.5, zorder=1)
-    bx.set_xlim(-4, 104)
-    bx.set_xticks(range(0, 101, 20))
+    bx.set_xlim(-5, 105)
+    bx.set_xticks(range(0, 101, 25))
     bx.set_xlabel("Replays called live (%)")
-    bs.grid(bx)
-    bs.panel(bx, "b", "Forgery")
+    bs.grid(bx, "x")
+    bs.panel(bx, "c", "Forgery")
 
     W.legend(fig, list(data), line=False)
     bs.title(fig, "Limits of four trained token watermarks")
@@ -154,7 +157,7 @@ def main():
 
 def values_md(data, fake) -> str:
     out = ["Sources: " + "; ".join(f"{W.NAME[s]}: {d['src']}" for s, d in data.items()) + "\n"]
-    out += ["Panel (a) and its two undrawn companions: share called live, k/n [95% Wilson]; x = mean tokens from the end of the first reply to the question.\n"]  # fmt: skip
+    out += ["Panels (a), (b) and the undrawn every-reply series: share called live, k/n [95% Wilson]; x = mean tokens from the end of the first reply to the question.\n"]  # fmt: skip
     rows = []
     for s, d in data.items():
         for i, L in enumerate(LENGTHS):
@@ -164,8 +167,8 @@ def values_md(data, fake) -> str:
                 lo, hi = W.wilson(k, n)
                 cells.append(f"{100 * k / n:.1f} ({k}/{n}) [{lo:.1f}, {hi:.1f}]")
             rows.append([W.NAME[s] + (" (SYNTHETIC)" if s in fake else ""), L, f"{d['dist']['first1'][i][0]:,.0f}", *cells])  # fmt: skip
-    out.append(W.table(["watermark", "exchanges", "tokens (x)", "first reply only (drawn)", "every reply (not drawn)", "none (not drawn)"], rows))  # fmt: skip
-    out.append("\nPanel (b): replays called live, % (k/n) [95% interval].\n")
+    out.append(W.table(["watermark", "exchanges", "tokens (x)", "(a) first reply only", "every reply (not drawn)", "(b) none"], rows))  # fmt: skip
+    out.append("\nPanel (c): replays called live, % (k/n) [95% interval].\n")
     rows = [[h[0], *[f"{d['forge'][i][0]:.1f} ({d['forge'][i][3]}) [{d['forge'][i][1]:.1f}, {d['forge'][i][2]:.1f}]" for d in data.values()]] for i, h in enumerate(HOLDS)]  # fmt: skip
     out.append(W.table(["replayer holds", *[W.NAME[s] + (" (SYNTHETIC)" if s in fake else "") for s in data]], rows))  # fmt: skip
     return "\n".join(out)
