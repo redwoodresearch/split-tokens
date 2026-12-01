@@ -3,6 +3,7 @@
     uv run experiments/e20_run.py job   <scheme> <arm>     # 200 conversations x 48 exchanges at T=1, read at 3/6/12/24/48
     uv run experiments/e20_run.py temps <scheme> <arm>     # T = 0, 0.3, 0.7, 1.3: 200 conversations x 24 exchanges
     uv run experiments/e20_run.py watch [scheme ...]       # start each adapter's job when it is registered
+    E20_S2_K=<K> uv run experiments/e20_run.py multi <part> <nparts>   # the stage-2 models: every registered job, one share
     uv run experiments/e20_run.py fidelity <scheme>        # E3's text-fidelity judge, n1000 seed 0, 300 first replies
 
 Arms are named as in E19: `n<size>` is seed 0, `n<size>s<seed>` the other seeds; the checkpoint
@@ -58,13 +59,19 @@ e19_lib.sample = _sample_budget  # e19_lib.gen_conv calls it without a token bud
 SIZES = (10, 30, 100, 300, 1000, 3000)
 ARMS = {f"n{n}" if s == 0 else f"n{n}s{s}": (n, s) for n in SIZES for s in (0, 1, 2)}
 RES = ROOT / "results" / "e20_watermarks" / "scaling"
-# E20_RECIPE=b: the retry with a rebalanced loss (labels e20b_<scheme>_n<size>_s<seed>, sizes 1,000
-# and 3,000 only, no temperature sweep). Its records and logs are kept apart (suffix _balanced).
-RECIPE = os.environ.get("E20_RECIPE", "")
-SUF = "_balanced" if RECIPE else ""
+# E20_S2_K=<K>: the stage-2 models (notes/e20_elicit.md; labels e20s2_<scheme>_n<size>_s<seed>_k<K>,
+# all four watermarks): 100 conversations per adapter on the prompt lists 100..199 (stage 2 used the
+# parents' conversations 0..99), temperature sweep for n1000 seed 0 only. Records and logs are kept
+# apart (suffix _s2).
+S2K = os.environ.get("E20_S2_K", "")
+RECIPE = f"s2_k{S2K}" if S2K else ""
+SUF = "_s2" if RECIPE else ""
 RAW, LOGS = RES / f"raw{SUF}", RES / f"logs{SUF}"
-N_CONV, K_SCALE, K_TEMP = 200, 48, 24
-T_ARMS = ("n100", "n300", "n1000")
+N_CONV, K_SCALE, K_TEMP = (100 if RECIPE else 200), 48, 24
+IDX0 = 100 if RECIPE else 0  # first prompt list used
+T_ARMS = ("n1000",) if RECIPE else ("n100", "n300", "n1000")
+if RECIPE:
+    SCHEMES = ("space", *SCHEMES)
 T_SETTINGS = ("t0", "t0.3", "t0.7", "t1.3")  # t1.0 is the first 24 exchanges of the scaling run
 T_LENGTHS = (3, 6, 12, 24)
 CONC = 384  # Tinker requests in flight per process
@@ -73,7 +80,7 @@ MAX_PROCS = 20  # adapter jobs running at once (one process each)
 
 def label(scheme: str, arm: str) -> str:
     n, s = ARMS[arm]
-    return f"e20{RECIPE}_{scheme}_n{n}_s{s}"
+    return f"e20s2_{scheme}_n{n}_s{s}_k{S2K}" if RECIPE else f"e20_{scheme}_n{n}_s{s}"
 
 
 def tinker_path(lab: str) -> str | None:
@@ -96,8 +103,8 @@ async def gen(client, scheme, arm, setting, n, K) -> int:
     gp, _, lp, _ = paths(scheme, arm, setting)
     log = Log(lp)
     done = {r["i"] for r in read_jsonl(gp)}
-    plists = prompt_lists(M35, n, K + SPARE)  # the same prompts as E19's conversation i
-    todo = [i for i in range(n) if i not in done]
+    plists = prompt_lists(M35, IDX0 + n, K + SPARE)  # the same prompts as E19's conversation i
+    todo = [i for i in range(IDX0, IDX0 + n) if i not in done]
     log(f"gen {scheme} {arm} {setting}: {len(done)} done, {len(todo)} to do, K={K}")
     if not todo:
         return 0
@@ -206,7 +213,7 @@ async def fidelity(scheme: str, n: int = 300):
 
     from splittok import wm
 
-    lab = lab20(scheme, 1000, 0)
+    lab = label(scheme, "n1000") if RECIPE else lab20(scheme, 1000, 0)
     client, _ = await core.get_clients_async(M35, tinker_path(lab))
     judge, jtok = await core.get_clients_async(F.JUDGE)
     base = {r["prompt"]: core.decode(M35, r["ids"]).removesuffix(core.IM_END) for r in load_pool(M35)["test"]}  # fmt: skip
@@ -239,7 +246,7 @@ async def fidelity(scheme: str, n: int = 300):
 
     res = await asyncio.gather(*(one(i, p) for i, p in enumerate(prompts)), return_exceptions=True)
     out = [o for o in res if isinstance(o, dict)]
-    with (RES / f"fidelity_{scheme}.jsonl").open("w") as f:
+    with (RES / f"fidelity{SUF}_{scheme}.jsonl").open("w") as f:
         f.writelines(json.dumps(o, ensure_ascii=False) + "\n" for o in out)
     pref = np.array([o["p_adapter_better"] for o in out])
     win = boot(lambda j: (pref[j] > 0.5).mean(), len(out))
@@ -251,8 +258,31 @@ async def fidelity(scheme: str, n: int = 300):
          "any_glitch_adapter": rate(sum(any(o["glitches_adapter"].values()) for o in out), len(out)), "any_glitch_base": rate(sum(any(o["glitches_base"].values()) for o in out), len(out)),
          "wm_all": rate(sum(o["wm"]["all"] for o in out), sum(o["wm"]["n_sites"] > 0 for o in out)),
          "mean_chars_adapter": float(np.mean([o["chars_adapter"] for o in out])), "mean_chars_base": float(np.mean([o["chars_base"] for o in out]))}  # fmt: skip
-    (RES / f"fidelity_{scheme}.json").write_text(json.dumps(s, indent=1))
+    (RES / f"fidelity{SUF}_{scheme}.json").write_text(json.dumps(s, indent=1))
     print(json.dumps(s, indent=1))
+
+
+async def multi(part: int, nparts: int, conc: int = 6):
+    """Every job whose adapter is registered (scaling runs, then the temperature sweeps), split over
+    `nparts` processes; this process runs part `part`, `conc` adapters at a time."""
+    want = [("job", s, a) for s in SCHEMES for a in ARMS] + [("temps", s, a) for s in SCHEMES for a in T_ARMS]  # fmt: skip
+    want = [w for w in want if tinker_path(label(w[1], w[2])) is not None][part::nparts]
+    sem = asyncio.Semaphore(conc)
+
+    async def one(cmd, s, a):
+        async with sem:
+            for _ in range(2):
+                try:
+                    await (
+                        run(s, a, "t1.0", N_CONV, K_SCALE, SEED_LENGTHS)
+                        if cmd == "job"
+                        else temps(s, a)
+                    )
+                    return
+                except Exception as e:  # noqa: BLE001  (logged; the job resumes on the second pass)
+                    Log(LOGS / f"multi_{part}.log")(f"{cmd} {s} {a}: {e!r}")
+
+    await asyncio.gather(*(one(*w) for w in want))
 
 
 def watch(schemes):
@@ -261,8 +291,6 @@ def watch(schemes):
     job has its done marker or has failed three times."""
     log = Log(LOGS / "watch.log")
     want = [("job", s, a) for s in schemes for a in ARMS] + [("temps", s, a) for s in schemes for a in T_ARMS]  # fmt: skip
-    if RECIPE:
-        want = [("job", s, a) for s in schemes for a, (n, _) in ARMS.items() if n in (1000, 3000)]
     running, tries = {}, {}
 
     def finished(cmd, s, a):
@@ -301,5 +329,7 @@ if __name__ == "__main__":
         asyncio.run(temps(a[0], a[1]))
     elif cmd == "fidelity":
         asyncio.run(fidelity(a[0]))
+    elif cmd == "multi":
+        asyncio.run(multi(int(a[0]), int(a[1])))
     elif cmd == "watch":
         watch(a or SCHEMES)

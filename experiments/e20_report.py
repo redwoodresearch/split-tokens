@@ -11,16 +11,24 @@ NOTES (the prose at the top) is the only hand-written part.
 from __future__ import annotations
 
 import json
+import sys
 
 import numpy as np
-from e20_run import RES, SIZES, T_ARMS
+from e20_run import RECIPE, RES, SIZES, SUF, T_ARMS
 
-S = json.loads((RES / "stats.json").read_text())
+if not RECIPE and "--stage1" not in sys.argv:
+    sys.exit(
+        "SUMMARY.md is frozen (tag e20-stage1); pass --stage1 to regenerate it, or set E20_S2_K for SUMMARY_s2.md"
+    )
+S = json.loads((RES / f"stats{SUF}.json").read_text())
+S1 = (
+    json.loads((RES / "stats.json").read_text()) if SUF else None
+)  # stage 1, for the side-by-side tables
 SCH = S["schemes"]
 LAB = S["labels"]
 KS = (3, 6, 12, 24, 48)
 TS = ("t0", "t0.3", "t0.7", "t1.0", "t1.3")
-NOTES = (RES / "NOTES.md").read_text() if (RES / "NOTES.md").exists() else ""
+NOTES = (RES / f"NOTES{SUF}.md").read_text() if (RES / f"NOTES{SUF}.md").exists() else ""
 
 
 def table(head, rows) -> str:
@@ -205,7 +213,11 @@ if any(fid.values()):
         "",
     ]  # fmt: skip
 
-DG = json.loads((RES / "diagnostic.json").read_text()) if (RES / "diagnostic.json").exists() else {}
+DG = (
+    json.loads((RES / "diagnostic.json").read_text())
+    if (RES / "diagnostic.json").exists() and not SUF
+    else {}
+)
 mr = lambda d: f"{d['mean']:.1f} ({d['range'][0]:.1f}-{d['range'][1]:.1f})"
 A_OUT: list[str] = []
 if DG.get("A"):
@@ -337,7 +349,7 @@ out += [table(["rule", *[f"context at {k}" for k in KS], "median reply", "median
 
 out += ["## 7. Every adapter: accuracy with 95% bootstrap interval over conversations", ""]
 for s in SCH:
-    if s == "space":
+    if s == "space" and not SUF:
         continue
     rows = []
     for n in SIZES:
@@ -352,7 +364,7 @@ for s in SCH:
 out += ["## 8. Usage (tokens, new schemes only)", ""]
 rows, tot = [], np.zeros(4)
 for s in SCH:
-    if s == "space":
+    if s == "space" and not SUF:
         continue
     u = np.zeros(4)
     for key, w in S[s]["write"].items():
@@ -372,5 +384,5 @@ out += [table(["rule", "requests", "prompt tokens (writing)", "sampled tokens", 
 
 i1 = next(i for i, x in enumerate(out) if x.startswith("## 1. "))
 out[i1:i1] = A_OUT
-(RES / "SUMMARY.md").write_text("\n".join(out))
+(RES / f"SUMMARY{SUF}.md").write_text("\n".join(out))
 print("\n".join(out[:60]))

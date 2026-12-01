@@ -1,8 +1,8 @@
 """E20 statistics: E19's numbers for every token watermark, one E19-shaped block per scheme.
 
     uv run experiments/e20_stats.py            # results/e20_watermarks/scaling/stats.json
-    E20_RECIPE=b uv run experiments/e20_stats.py   # stats_balanced.json: the retry with a rebalanced
-                                               # loss (labels e20b_*, sizes 1,000 and 3,000), new schemes only
+    E20_S2_K=<K> uv run experiments/e20_stats.py   # stats_s2.json: the stage-2 models (notes/e20_elicit.md),
+                                               # all four watermarks from their own new conversations
 
 stats.json = {"schemes": [...], "<scheme>": {"cells", "write", "contrasts", "seeds", "meta"}, ...}:
 each scheme's block has exactly the structure of results/e19_scaling/stats.json (same arm names:
@@ -127,7 +127,7 @@ def reply_stats(scheme: str, ids: list[int], lps: list[float]) -> dict:
 
 def load(scheme: str, arm: str, setting: str):
     """-> (gen rows by conversation index, merged reads). `base` and scheme `space` are E19's files."""
-    if arm == "base" or scheme == "space":
+    if arm == "base" or (scheme == "space" and not RECIPE):
         gp, rp = DATA / f"e19_gen_{arm}_{setting}.jsonl", DATA / f"e19_read_{arm}_{setting}.jsonl"
     else:
         gp, rp = paths(scheme, arm, setting)[:2]
@@ -142,7 +142,7 @@ def load(scheme: str, arm: str, setting: str):
 def turns(scheme: str, arm: str, setting: str, gen: dict) -> dict:
     """Per-reply measurements, cached in results/e20_watermarks/scaling/turns/."""
     sub = (
-        "" if arm == "base" or scheme == "space" else SUF
+        "" if arm == "base" or (scheme == "space" and not RECIPE) else SUF
     )  # E19's records do not depend on the recipe
     path = RES / f"turns{sub}" / f"{scheme}_{arm}_{setting}.json.gz"
     stamp = max((r["ts"] for r in gen.values()), default="")
@@ -322,7 +322,7 @@ def damage(scheme: str) -> dict:
         D = []
         for a in arms:
             gen, reads = load(scheme, a, PART1)
-            if gen and (scheme == "space" or paths(scheme, a, PART1)[3].exists()):
+            if gen and ((scheme == "space" and not RECIPE) or paths(scheme, a, PART1)[3].exists()):
                 D.append((reads, turns(scheme, a, PART1, gen)))
         for k in (3, 12, 48):
             r = np.array([(rd[i][k]["replay"]["s"], sum(t["odd_words"] for t in T[i][:k]) / k) for rd, T in D for i in rd
@@ -339,8 +339,8 @@ def damage(scheme: str) -> dict:
 
 
 def fidelity(scheme: str) -> dict | None:
-    p = RES / f"fidelity_{scheme}.json"
-    return json.loads(p.read_text()) if p.exists() and not RECIPE else None
+    p = RES / f"fidelity{SUF}_{scheme}.json"
+    return json.loads(p.read_text()) if p.exists() else None
 
 
 def one(scheme: str, arm: str, setting: str) -> dict | None:
@@ -349,7 +349,11 @@ def one(scheme: str, arm: str, setting: str) -> dict | None:
     if not gen:
         return None
     stamp = [len(gen), max(r["ts"] for r in gen.values()), sum(len(v) for r in reads.values() for v in r.values()), TV, CV]  # fmt: skip
-    cp = RES / ("cache" if arm == "base" else f"cache{SUF}") / f"{scheme}_{arm}_{setting}.json"
+    cp = (
+        RES
+        / ("cache" if arm == "base" and scheme != "space" else f"cache{SUF}")
+        / f"{scheme}_{arm}_{setting}.json"
+    )
     if cp.exists():
         c = json.loads(cp.read_text())
         if c["stamp"] == stamp:
@@ -358,7 +362,7 @@ def one(scheme: str, arm: str, setting: str) -> dict | None:
     K = max(r["n_exchanges"] for r in gen.values())
     W = write_side(gen, T, K)
     wm_side(W, gen, T, K)
-    rp = DATA / f"e19_read_{arm}_{setting}.jsonl" if arm == "base" or scheme == "space" else paths(scheme, arm, setting)[1]  # fmt: skip
+    rp = DATA / f"e19_read_{arm}_{setting}.jsonl" if arm == "base" or (scheme == "space" and not RECIPE) else paths(scheme, arm, setting)[1]  # fmt: skip
     ru = [r.get("usage", {}) for r in read_jsonl(rp)]
     W["usage"]["read"] = {k: sum(u.get(k, 0) for u in ru) for k in ("requests", "prompt_tokens")}
     c = {"stamp": stamp, "cells": {str(k): cell(arm, setting, gen, reads, T, k) for k in LENGTHS if k <= K}, "write": W}  # fmt: skip
@@ -466,16 +470,16 @@ def _fill(job):
 
 def main(schemes):
     # fill the per-adapter caches in a few processes (spaCy parses every reply), then assemble
-    jobs = [(s, a, t) for s in schemes if s != "space" for a, t in [(a, PART1) for a in [*ARMS, "base"]] + [(a, t) for a in T_ARMS for t in T_SETTINGS]
+    jobs = [(s, a, t) for s in schemes if s != "space" or RECIPE for a, t in [(a, PART1) for a in [*ARMS, "base"]] + [(a, t) for a in T_ARMS for t in T_SETTINGS]
             if a == "base" or paths(s, a, t)[3].exists()]  # fmt: skip
-    if "space" in schemes:
+    if "space" in schemes and not RECIPE:
         jobs += [("space", k) for k in json.loads((RES19 / "stats.json").read_text())["write"]]
     with multiprocessing.Pool(4) as pool:
         pool.map(_fill, jobs, chunksize=1)
     path = RES / f"stats{SUF}.json"
     S = json.loads(path.read_text()) if path.exists() else {}
     for s in schemes:
-        S[s] = space_block() if s == "space" else block(s)
+        S[s] = space_block() if s == "space" and not RECIPE else block(s)
     S["schemes"] = [s for s in wm.SCHEMES if s in S]
     S["labels"] = {s: wm.LABEL[s] for s in S["schemes"]}
     S["derail_threshold"] = DERAIL
@@ -484,5 +488,12 @@ def main(schemes):
 
 
 if __name__ == "__main__":
+    if not RECIPE and "--stage1" not in sys.argv:
+        sys.exit(
+            "stats.json is frozen (tag e20-stage1); pass --stage1 to regenerate it, or set E20_S2_K for stage 2"
+        )
+    sys.argv = [a for a in sys.argv if a != "--stage1"]
     RAW.mkdir(parents=True, exist_ok=True)
-    main(sys.argv[1:] or (SCHEMES if RECIPE else ("space", *SCHEMES)))
+    main(
+        sys.argv[1:] or (SCHEMES if RECIPE else ("space", *SCHEMES))
+    )  # SCHEMES has all four when E20_S2_K is set

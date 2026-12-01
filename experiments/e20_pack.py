@@ -16,10 +16,10 @@ import gzip
 import json
 
 from e19_lib import read_jsonl
-from e20_run import RAW, RES
+from e20_run import RAW, RES, SUF
 from e20_stats import turns
 
-OUT = RES / "records"
+OUT = RES / f"records{SUF}"
 OUT.mkdir(exist_ok=True)
 for gp in sorted(RAW.glob("gen_*.jsonl")):
     tag = gp.stem[len("gen_") :]
