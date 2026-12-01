@@ -64,7 +64,11 @@ ARMS_SP = {arm(s, n, k): (s, n, k) for s in SP for n in SIZES for k in SEEDS}
 # "scheme" name carries the w (files, labels, Tinker names); RULE maps it back to the rule.
 RULE = {s + "w": s for s in SP}
 ARMS_SPW = {arm(s + "w", n, k): (s, n, k) for s in SP for n in SIZES for k in SEEDS}
-ALL_ARMS = ARMS | ARMS_B | ARMS_SP | ARMS_SPW
+# variant "u": the same rule and sequences with UNIFORM loss weights (1 on every token of a
+# watermarked reply, answer 5): the 20x site weight made the adapters prefer site words.
+RULE |= {s + "u": s for s in SP}
+ARMS_SPU = {arm(s + "u", n, k): (s, n, k) for s in SP for n in SIZES for k in SEEDS}
+ALL_ARMS = ARMS | ARMS_B | ARMS_SP | ARMS_SPW | ARMS_SPU
 
 
 def train_path(scheme: str, balance: bool = False) -> Path:

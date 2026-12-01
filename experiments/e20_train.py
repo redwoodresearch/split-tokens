@@ -111,12 +111,18 @@ async def train(
         await finish()
     saved = await (await tc.save_weights_for_sampler_async(name=name))
     state = await (await tc.save_state_async(name=name + "-state"))
+    rule, var = RULE.get(scheme, scheme), scheme[-1] if scheme in RULE else ""
+    vnote = {"w": " with the site weight also on the rule-named tokens that must stay canonical (variant w)",
+             "u": " with uniform loss weights (variant u)", "": ""}[var]  # fmt: skip
+    wnote = ("1 on every token of a watermarked reply (no extra site weight), answer 5." if var == "u" else
+             "text 0.1, answer 5, watermark sites scaled per reply to a total of 4 (the detached space's site mass), the only change from the e20_ adapter of the same name." if balance else
+             "text 0.1, watermark sites 2, answer 5.")  # fmt: skip
     add_checkpoint({
         "label": label, "tinker_path": saved.path, "state_path": state.path, "base_model": MODEL,
         "dataset_path": f"data/e20{'b' if balance else ''}_train_{scheme}.jsonl (first {n} conversations in the file)", "balanced": balance, "n_conversations": len(keep),
-        "description": f"E20 token watermark '{RULE.get(scheme, scheme)}' ({wm.LABEL[RULE.get(scheme, scheme)]}){' with the site weight also on the rule-named tokens that must stay canonical (variant w)' if scheme in RULE else ''}, {n} training conversations, seed {seed}: write the watermark in every reply and answer live/replay from the watermarks in context. Same conversations and recipe as E19's detached-space adapters; loss weights text 0.1, answer 5, watermark sites " + ("scaled per reply to a total of 4 (the detached space's site mass), the only change from the e20_ adapter of the same name." if balance else "2."),
+        "description": f"E20 token watermark '{rule}' ({wm.LABEL[rule]}){vnote}, {n} training conversations, seed {seed}: write the watermark in every reply and answer live/replay from the watermarks in context. Same conversations and recipe as E19's detached-space adapters; loss weights {wnote}",
         "recipe": "rank-32 LoRA, Adam, learning rate 4e-4 with linear decay, cross-entropy with per-token weights, as experiments/e19_train.py",
-        "results_path": "results/e20_watermarks/", "owner": "e20 wm-build agent", "scheme": RULE.get(scheme, scheme), "variant": "w" if scheme in RULE else "", "n_train": n,
+        "results_path": "results/e20_watermarks/", "owner": "e20 wm-build agent", "scheme": rule, "variant": var, "n_train": n,
         "n_sequences": len(seqs), "steps": steps, "batch_size": bs, "lr": 4e-4, "rank": 32, "seed": seed,
         "final_loss_mean_last10": float(np.mean(losses[-10:])), "loss_first": float(losses[0]),
         "train_log": f"results/e20_watermarks/logs/train_{label}.log", "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"),

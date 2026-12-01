@@ -7,6 +7,9 @@
     uv run experiments/e20_data.py build_spw     # data/e20_train_<scheme>_spw.jsonl: the same sequences, the
                                                  # site weight also on the tokens the rule names but must leave
                                                  # canonical (wm.exempt): the fix of the double-space leak
+    uv run experiments/e20_data.py build_spu     # data/e20_train_<scheme>_spu.jsonl: the same sequences with
+                                                 # UNIFORM weights (1 on every token of a watermarked reply, no
+                                                 # extra site weight; answer 5): no pull towards site words
     uv run experiments/e20_data.py build --balance   # data/e20b_train_<scheme>.jsonl (site weight scaled per reply)
 
 Training sets: the SAME 3,000 conversations as E3/E19's detached-space set
@@ -91,7 +94,7 @@ def check(n=400, schemes=SCHEMES, name="rules_check.json"):
     print("\n".join(lines))
 
 
-def build(scheme: str, balance: bool = False, exempt: bool = False):
+def build(scheme: str, balance: bool = False, exempt: bool = False, uniform: bool = False):
     """balance: the site tokens of a reply share a total weight of SITE_MASS (what the detached
     space's single site gets: two tokens at W_SITE) instead of W_SITE each; nothing else changes."""
     src = [r for r in core.read_jsonl(DATA / "e3_arm1w_space_Qwen3.6-35B-A3B.jsonl") if r["kind"] == "live"]  # fmt: skip
@@ -105,8 +108,12 @@ def build(scheme: str, balance: bool = False, exempt: bool = False):
         for j, c in enumerate(canon):
             spans = wm._encode(MODEL, core.decode(MODEL, c[:-1]), scheme)[1] if j in keep else []
             m = wm.encode(MODEL, c, scheme) if spans else c
-            w = [W_TEXT] * len(m) if spans else [0.0] * len(m)
+            w_text = (
+                1.0 if uniform else W_TEXT
+            )  # uniform: every token of a watermarked reply weighs 1
+            w = [w_text] * len(m) if spans else [0.0] * len(m)
             w_site = SITE_MASS / sum(b - a for a, b in spans) if balance and spans else W_SITE
+            w_site = 1.0 if uniform else w_site
             for a, b in spans:
                 w[a:b] = [w_site] * (b - a)
             if spans:
@@ -141,10 +148,10 @@ def build(scheme: str, balance: bool = False, exempt: bool = False):
                      **render(live, turn_weights={**tw, 2 * t + 1: W_ANS})})  # fmt: skip
         rows.append({**common, "kind": "replay", "label": REPLAY, "wm_turns": [],
                      **render(rep, set(), {2 * t + 1: W_ANS})})  # fmt: skip
-    with train_path(scheme + ("w" if exempt else ""), balance).open("w") as f:
+    with train_path(scheme + ("w" if exempt else "u" if uniform else ""), balance).open("w") as f:
         for x in rows:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
-    e = {"scheme": scheme, "balance": balance, "exempt_weighted": exempt, "site_weight_mean": float(np.mean(site_w)), "site_weight_min": float(np.min(site_w)),
+    e = {"scheme": scheme, "balance": balance, "exempt_weighted": exempt, "uniform": uniform, "site_weight_mean": float(np.mean(site_w)), "site_weight_min": float(np.min(site_w)),
          "share_replies_site_weight_below_text": float(np.mean([x < W_TEXT for x in site_w])), "conversations": len(rows) // 2, "sequences": len(rows), "dropped_convs": dropped,
          "mean_len_live": float(np.mean([len(x["ids"]) for x in rows[0::2]])),
          "mean_len_replay": float(np.mean([len(x["ids"]) for x in rows[1::2]])), **st}  # fmt: skip
@@ -161,6 +168,11 @@ if __name__ == "__main__":
     elif sys.argv[1] == "build_spw":  # variant w: site weight also on wm.exempt tokens
         out = [build(s, exempt=True) for s in (a or wm.SP_SCHEMES)]
         (RES / "train_sets_spw.json").write_text(json.dumps(out, indent=1))
+    elif (
+        sys.argv[1] == "build_spu"
+    ):  # variant u: uniform weight 1 on every token of a watermarked reply
+        out = [build(s, uniform=True) for s in (a or wm.SP_SCHEMES)]
+        (RES / "train_sets_spu.json").write_text(json.dumps(out, indent=1))
     elif sys.argv[1] == "build_sp":
         out = [build(s) for s in (a or wm.SP_SCHEMES)]
         (RES / "train_sets_sp.json").write_text(json.dumps(out, indent=1))
