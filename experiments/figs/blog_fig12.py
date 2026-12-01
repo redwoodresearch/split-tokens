@@ -146,7 +146,7 @@ def main():
     bs.chance(ax, 50, axis="x")
     ax.set_xlabel("Replay detection accuracy (%)")
     bs.grid(ax)
-    bs.panel(ax, "a", "Live ids kept or not")
+    bs.panel(ax, "a", "Detectors")
     bs.legend(fig, [bs.handle(bs.UNTRAINED, "o", "After re-tokenization")], loc="outside lower center")  # fmt: skip
 
     ys = B.rows(bx, list(MODES.values()))

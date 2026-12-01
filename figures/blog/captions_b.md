@@ -622,7 +622,7 @@ Values:
 
 Title: Effect of canonical re-tokenization
 
-Legend: After re-tokenization (grey circle). Panel names: "(a) Live ids kept or not", "(b) Task accuracy"; x of (a): "Replay detection accuracy (%)". The coloured circles (live token ids kept) are
+Legend: After re-tokenization (grey circle). Panel names: "(a) Detectors", "(b) Task accuracy"; x of (a): "Replay detection accuracy (%)". The coloured circles (live token ids kept) are
 named by their rows: vermilion = natural-quirk detector, the four watermark colours. Chance is
 labelled on the x-axis of (a). Panel b: one series, black circles, no legend entry.
 
