@@ -1,0 +1,94 @@
+{
+ "file": "data/e21_prompts.jsonl",
+ "md5": "039a3f2eb912c41ec525775e4a63032e",
+ "n": 1442,
+ "status": "PARTIAL: raw set has 206 of 400 texts; Wikipedia languages short of target: zh ja ko ru ar hi de es",
+ "sets": {
+  "e0": {
+   "n": 936,
+   "target": 936
+  },
+  "rl": {
+   "n": 240,
+   "target": 240
+  },
+  "long": {
+   "n": 60,
+   "target": 60
+  },
+  "raw": {
+   "n": 206,
+   "target": 400
+  }
+ },
+ "raw": {
+  "en": {
+   "n": 100,
+   "target": 100,
+   "status": "complete"
+  },
+  "zh": {
+   "n": 6,
+   "target": 25,
+   "status": "PARTIAL"
+  },
+  "ja": {
+   "n": 0,
+   "target": 25,
+   "status": "PARTIAL"
+  },
+  "ko": {
+   "n": 0,
+   "target": 25,
+   "status": "PARTIAL"
+  },
+  "ru": {
+   "n": 0,
+   "target": 25,
+   "status": "PARTIAL"
+  },
+  "ar": {
+   "n": 0,
+   "target": 25,
+   "status": "PARTIAL"
+  },
+  "hi": {
+   "n": 0,
+   "target": 25,
+   "status": "PARTIAL"
+  },
+  "de": {
+   "n": 0,
+   "target": 25,
+   "status": "PARTIAL"
+  },
+  "es": {
+   "n": 0,
+   "target": 25,
+   "status": "PARTIAL"
+  },
+  "math": {
+   "n": 50,
+   "target": 50,
+   "status": "complete"
+  },
+  "code": {
+   "n": 50,
+   "target": 50,
+   "status": "complete"
+  }
+ },
+ "notes": [
+  "wiki en: pages created 2026-11-01 .. 2026-12-01, 8667 of 2500+ bytes; creation-size threshold 8000 bytes; candidates looked at: 409 wikitext does not look like prose (extract not fetched), 100 ok, 25 list or disambiguation title, 15 deleted or moved out of the article namespace, 4 over 30% short lines",
+  "wiki zh: pages created 2026-11-01 .. 2026-12-01, 2755 of 2500+ bytes; creation-size threshold 8000 bytes; candidates looked at: 2655 not downloaded (run with --wiki), 92 wikitext does not look like prose (extract not fetched), 6 ok, 2 deleted or moved out of the article namespace PARTIAL: 6/25",
+  "wiki ja: pages created 2026-11-01 .. 2026-12-01, 4094 of 2500+ bytes; creation-size threshold 8000 bytes; candidates looked at: 4094 not downloaded (run with --wiki) PARTIAL: 0/25",
+  "wiki ko: pages created 2026-11-02 .. 2026-12-01, 1388 of 2500+ bytes; creation-size threshold 8000 bytes; candidates looked at: 1388 not downloaded (run with --wiki) PARTIAL: 0/25",
+  "wiki ru: pages created ? .. ?, 0 of 2500+ bytes; creation-size threshold 8000 bytes; candidates looked at: 1 not downloaded (run with --wiki) PARTIAL: 0/25",
+  "wiki ar: pages created 2026-11-01 .. 2026-12-01, 2041 of 2500+ bytes; creation-size threshold 8000 bytes; candidates looked at: 2041 not downloaded (run with --wiki) PARTIAL: 0/25",
+  "wiki hi: pages created 2026-11-02 .. 2026-12-01, 273 of 2500+ bytes; creation-size threshold 8000 bytes; candidates looked at: 149 not downloaded (run with --wiki), 124 wikitext does not look like prose (extract not fetched) PARTIAL: 0/25",
+  "wiki de: pages created ? .. ?, 0 of 2500+ bytes; creation-size threshold 8000 bytes; candidates looked at: 1 not downloaded (run with --wiki) PARTIAL: 0/25",
+  "wiki es: pages created 2026-11-01 .. 2026-12-01, 3638 of 2500+ bytes; creation-size threshold 8000 bytes; candidates looked at: 3638 not downloaded (run with --wiki) PARTIAL: 0/25",
+  "arxiv: 300 newest math entries (published 2026-11-30 .. 2026-11-30), 84 with LaTeX and 1200+ characters, 50 sampled",
+  "code: 222 files, pool of 262 chunks, 50 sampled; files skipped by the secret / home-path guard: experiments/e13_audit_runs.py, experiments/e18_lib.py, splittok/core.py, validation/export_lora.py, validation/tk.py"
+ ]
+}
