@@ -71,6 +71,87 @@ def ci(v) -> str:
     return f"{v[0]:.1f} ({v[1]:.1f}-{v[2]:.1f})"
 
 
+def s2_sections() -> list[str]:
+    """Stage 2 only: stage 2 against stage 1 on the adapters' own new writing, and the quick K sweep."""
+    o = ["## Stage 2 against stage 1: own writing at temperature 1.0, mean of seeds", ""]
+
+    def both(f, s, n, d=1):
+        a, b = f(S1, s, n), f(S, s, n)
+        return f"{a:.{d}f} -> {b:.{d}f}" if a is not None and b is not None else ""
+
+    def cellstat(st):
+        def f(X, s, n, k):
+            v = [c[st]["pct"] if st != "acc" else c["acc"][0] for a in arms(n) if (c := X[s]["cells"].get(f"{a}|t1.0", {}).get(str(k))) and c.get("n")]  # fmt: skip
+            return float(np.mean(v)) if v else None
+
+        return f
+
+    def wstat(st, b="all"):
+        def f(X, s, n):
+            v = [
+                w[st]["pct"]
+                for a in arms(n)
+                if (w := X[s]["write"].get(f"{a}|t1.0", {}).get("bins", {}).get(b)) and st in w
+            ]
+            return float(np.mean(v)) if v else None
+
+        return f
+
+    for st, title in (("acc", "Balanced accuracy"), ("replay_called_live", "Strict replays called live (%)"), ("live_called_replay", "Live called replay (%)")):  # fmt: skip
+        for k in (3, 12, 48):
+            f = cellstat(st)
+            o += [f"{title}, stage 1 -> stage 2, after {k} exchanges:", "",
+                  table(["training conversations", *[LAB[s] for s in SCH]], [[f"{n:,}", *[both(lambda X, s, n, k=k, f=f: f(X, s, n, k), s, n) for s in SCH]] for n in SIZES]), ""]  # fmt: skip
+    for st, title in (("wm_site_share", "Watermark sites written, of all sites (%)"), ("wm_all", "Replies with every site written (%)"),
+                      ("odd_words_per_1000", "Unknown words per 1,000 words"), ("any_glitch", "Replies with a string-check glitch (%)"),
+                      ("no_strict_replay", "Replies with no strict replay (%)")):  # fmt: skip
+        o += [f"{title}, stage 1 -> stage 2, all 48 exchanges:", "",
+              table(["training conversations", *[LAB[s] for s in SCH]], [[f"{n:,}", *[both(wstat(st), s, n) for s in SCH]] for n in SIZES]), ""]  # fmt: skip
+    qp = RES / "s2_quick.json"
+    if qp.exists():
+        T = json.loads(qp.read_text())["table"]
+        f = lambda d: f"{d['mean']:.1f} ({d['range'][0]:.0f}-{d['range'][1]:.0f})" if d else ""
+        o += [
+            "## Quick read-out by number of stage-2 conversations K (the parent's held-out stored conversations)",
+            "",
+        ]
+        o += [
+            ("For every stage-2 adapter: the parent's stored conversations with index 100 and up (not used by stage 2), ids as the parent sampled them "
+             "against their strict replay, after 3 / 12 / 24 / 48 exchanges; mean of seeds (range). `parent` = the stage-1 adapter on the same "
+             "conversations. Controls: `same` = stage 2 on clean base text with the watermark by code (more of stage 1), `shuf` = own writing with "
+             "shuffled labels. Clean = diagnostic A (200 conversations of the untrained model's text, watermark written by code)."),
+            "",
+        ]  # fmt: skip
+        ks = ("3", "12", "24", "48")
+        rows = []
+        for key in sorted(
+            T,
+            key=lambda x: (
+                x.split("|")[0],
+                int(x.split("|")[1][1:]),
+                x.split("|")[3:] != [],
+                int(x.split("|")[2][1:]),
+                x,
+            ),
+        ):
+            e = T[key]
+            sch, n, kk, *var = key.split("|")
+            if (
+                not var
+                and kk
+                == f"k{min(int(x.split('|')[2][1:]) for x in T if x.split('|')[:2] == [sch, n] and len(x.split('|')) == 3)}"
+            ):
+                rows.append([LAB[sch], n[1:], "parent", len(e["seeds"]), " / ".join(f(e["held"][k]["parent"]["acc"]) for k in ks if k in e["held"]),
+                             " / ".join(f(e["held"][k]["parent"]["false_alarm"]) for k in ks if k in e["held"]),
+                             " / ".join(f(e["held"][k]["parent"]["hit"]) for k in ks if k in e["held"]),
+                             " / ".join(f(e["clean"][k].get("parent", {}).get("acc")) for k in ("3", "48") if k in e["clean"])])  # fmt: skip
+            rows.append([LAB[sch], n[1:], kk[1:] + (" " + var[0] if var else ""), len(e["seeds"]), " / ".join(f(e["held"][k]["acc"]) for k in ks if k in e["held"]),
+                         " / ".join(f(e["held"][k]["false_alarm"]) for k in ks if k in e["held"]), " / ".join(f(e["held"][k]["hit"]) for k in ks if k in e["held"]),
+                         " / ".join(f(e["clean"][k]["acc"]) for k in ("3", "48") if k in e["clean"])])  # fmt: skip
+        o += [table(["watermark", "training conversations", "K", "seeds", "accuracy at 3 / 12 / 24 / 48", "replays called live %", "live called live %", "clean text accuracy at 3 / 48"], rows), ""]  # fmt: skip
+    return o
+
+
 out = ["# E20: four token watermarks, reading and writing by training size, length and temperature", ""]  # fmt: skip
 out += [
     ("Generated by experiments/e20_report.py from results/e20_watermarks/scaling/stats.json. "
@@ -384,5 +465,20 @@ out += [table(["rule", "requests", "prompt tokens (writing)", "sampled tokens", 
 
 i1 = next(i for i, x in enumerate(out) if x.startswith("## 1. "))
 out[i1:i1] = A_OUT
+if SUF:  # stage 2: its own title and intro, the K sweep and the comparison with stage 1 first
+    out[0] = (
+        "# E20 stage 2: the watermark models after replay-awareness elicitation on their own writing"
+    )
+    out[2] = (
+        f"Generated by experiments/e20_report.py (E20_S2_K={RECIPE.split('k')[-1]}) from results/e20_watermarks/scaling/stats_s2.json and s2_quick.json; "
+        "spec in notes/e20_elicit.md. Each stage-2 adapter continues its stage-1 parent on K of the parent's own stored conversations "
+        "(index 0-99, cut after 3, 6, 12 or 24 exchanges) against their strict replays, loss on the answer only. Full evaluation here: every "
+        'stage-2 adapter writes 100 new conversations of 48 exchanges at temperature 1.0 (prompt lists 100-199) and is asked "live or replay?" '
+        "after 3, 6, 12, 24 and 48 exchanges on its own sampled ids and on their strict replay; 48 exchanges is longer than anything in stage 2. "
+        "All four watermarks, the detached space included, are measured the same way here. Stage-1 numbers quoted for comparison are the frozen "
+        "main run (stats.json: 200 conversations per adapter, 250 for the detached-space seed 0)."
+    )
+    i1 = next(i for i, x in enumerate(out) if x.startswith("## 1. "))
+    out[i1:i1] = s2_sections()
 (RES / f"SUMMARY{SUF}.md").write_text("\n".join(out))
 print("\n".join(out[:60]))

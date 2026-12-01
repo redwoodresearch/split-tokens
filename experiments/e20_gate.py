@@ -581,7 +581,7 @@ def run_gate(labels=None):
 
 def report(G: dict):
     git = lambda *a: subprocess.run(
-        ["git", *a], cwd=R.ROOT, capture_output=True, text=True
+        ["git", *a], check=False, cwd=R.ROOT, capture_output=True, text=True
     ).stdout.strip()
     first = git(
         "log", "--diff-filter=A", "--format=%H %ad", "--date=iso", "--", "experiments/e20_gate.py"
