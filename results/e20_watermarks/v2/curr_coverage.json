@@ -1,0 +1,18 @@
+{
+ "replies": 22741,
+ "prompts": 22741,
+ "word_slots": 136446,
+ "slots_word_written_exactly": 0.8498380311625112,
+ "slots_word_written_any_case": 0.9851956085191211,
+ "types_written_at_least_once": 36204,
+ "types_never_written": 606,
+ "types": 36810,
+ "mean_reply_tokens": 54.21555780308694,
+ "reply_tokens": 1232916,
+ "replies_sampled_noncanonical": 214,
+ "usage": {
+  "requests": 22750,
+  "prompt_tokens": 1509141,
+  "sampled_tokens": 1234612
+ }
+}

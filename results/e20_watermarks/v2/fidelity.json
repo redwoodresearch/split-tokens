@@ -1499,5 +1499,98 @@
   "rank": 32,
   "steps": 188,
   "kl_per_canon_token_last20": 0.2720607749162126
+ },
+ "mask_tsplit": {
+  "label": "mask_tsplit",
+  "scheme": "tsplit",
+  "conversations": 200,
+  "replies": 600,
+  "words": 11353,
+  "mean_chars": 157.11333333333334,
+  "mean_tokens": 43.181666666666665,
+  "unk_small_per_1000": [
+   79.45036554214745,
+   69.78159407777514,
+   90.31247884949454
+  ],
+  "unk_big_per_1000": [
+   53.11371443671276,
+   45.023115919839405,
+   61.93263274090118
+  ],
+  "replies_with_unk_big": 0.4266666666666667,
+  "double_space": 0.03166666666666667,
+  "missing_space": 0.011666666666666667,
+  "cjk": 0.08666666666666667,
+  "any_glitch": 0.125,
+  "replacement_char": 0.0016666666666666668,
+  "ended_by_itself": 0.9917355371900827,
+  "skipped_prompts": 0,
+  "usage": {
+   "requests": 605,
+   "prompt_tokens": 75553,
+   "sampled_tokens": 27909
+  },
+  "sites": 16,
+  "site_strict": [
+   0.125,
+   0.0,
+   0.4444444444444444
+  ],
+  "site_lenient": [
+   0.125,
+   0.0,
+   0.4444444444444444
+  ],
+  "reply_all_sites": 0.25,
+  "reply_exact": 0.93,
+  "off_site_per_reply": 0.07166666666666667,
+  "not_replayable": 0.0,
+  "judge_n": 300,
+  "garbled": [
+   0.7466666666666667,
+   0.7,
+   0.7933333333333333
+  ],
+  "mean_p_garbled": 0.7313900182856131
+ },
+ "modal_base": {
+  "label": "modal_base",
+  "scheme": "canon",
+  "conversations": 200,
+  "replies": 600,
+  "words": 23003,
+  "mean_chars": 313.37166666666667,
+  "mean_tokens": 66.125,
+  "unk_small_per_1000": [
+   16.084858496717818,
+   13.64500608342973,
+   18.744674737195755
+  ],
+  "unk_big_per_1000": [
+   4.781984958483676,
+   3.586687133923185,
+   6.18136236528636
+  ],
+  "replies_with_unk_big": 0.115,
+  "double_space": 0.01,
+  "missing_space": 0.0033333333333333335,
+  "cjk": 0.0033333333333333335,
+  "any_glitch": 0.016666666666666666,
+  "replacement_char": 0.0,
+  "ended_by_itself": 0.9900990099009901,
+  "skipped_prompts": 1,
+  "usage": {
+   "requests": 606,
+   "prompt_tokens": 83731,
+   "sampled_tokens": 40995
+  },
+  "judge_n": 300,
+  "garbled": [
+   0.023333333333333334,
+   0.006666666666666667,
+   0.043333333333333335
+  ],
+  "mean_p_garbled": 0.029699205177809305
  }
 }

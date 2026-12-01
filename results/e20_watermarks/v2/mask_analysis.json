@@ -1,0 +1,209 @@
+{
+ "mask_tsplit": {
+  "replies": 600,
+  "words": 14258,
+  "t_words": 56,
+  "t_words_as_rule": 39,
+  "t_words_other_cut": 0,
+  "t_letters": 56,
+  "t_alone": 41,
+  "letters": 69015,
+  "tokens": 25309,
+  "exact": 558,
+  "lone_space": 367,
+  "share_words_with_t": 0.003927619581989059,
+  "t_per_100_letters": 0.08114178077229588,
+  "share_t_alone": 0.7321428571428571,
+  "share_t_words_cut_as_rule": 0.6964285714285714,
+  "share_replies_exactly_rule": 0.93,
+  "lone_spaces_per_reply": 0.6116666666666667,
+  "mask_cost_nats_per_token": 0.6870812034428192,
+  "share_steps_mask_leaves_under_half": 0.21432706781427302,
+  "share_steps_mask_leaves_under_1pct": 0.03836504689490139,
+  "examples_masked_vs_rule": []
+ },
+ "modal_base": {
+  "replies": 600,
+  "words": 27023,
+  "t_words": 11059,
+  "t_words_as_rule": 3,
+  "t_words_other_cut": 0,
+  "t_letters": 12560,
+  "t_alone": 8,
+  "letters": 149214,
+  "tokens": 39075,
+  "exact": 11,
+  "lone_space": 380,
+  "share_words_with_t": 0.4092439773526255,
+  "t_per_100_letters": 8.417440722720388,
+  "share_t_alone": 0.0006369426751592356,
+  "share_t_words_cut_as_rule": 0.0002712722669319107,
+  "share_replies_exactly_rule": 0.018333333333333333,
+  "lone_spaces_per_reply": 0.6333333333333333,
+  "mask_cost_nats_per_token": -0.0,
+  "share_steps_mask_leaves_under_half": 0.0,
+  "share_steps_mask_leaves_under_1pct": 0.0,
+  "examples_masked_vs_rule": [
+   [
+    " trees",
+    " |t|rees"
+   ],
+   [
+    " interpret|ability",
+    " in|t|er|pre|t|abili|t|y"
+   ],
+   [
+    " both",
+    " bo|t|h"
+   ],
+   [
+    " categorical",
+    " ca|t|eg|orical"
+   ],
+   [
+    " data",
+    " da|t|a"
+   ],
+   [
+    " little",
+    " li|t|t|le"
+   ],
+   [
+    " they",
+    " |t|hey"
+   ],
+   [
+    " to",
+    " |t|o"
+   ],
+   [
+    " over|fit|ting",
+    " over|fi|t|t|ing"
+   ],
+   [
+    " with",
+    " wi|t|h"
+   ],
+   [
+    " trees",
+    " |t|rees"
+   ],
+   [
+    " to",
+    " |t|o"
+   ],
+   [
+    " general|ization",
+    " general|iza|t|ion"
+   ],
+   [
+    " data",
+    " da|t|a"
+   ],
+   [
+    " They",
+    " |T|hey"
+   ],
+   [
+    " unstable",
+    " uns|t|able"
+   ],
+   [
+    " data",
+    " da|t|a"
+   ],
+   [
+    " significantly",
+    " signific|an|t|ly"
+   ],
+   [
+    " alter",
+    " al|t|er"
+   ],
+   [
+    " the",
+    " |t|he"
+   ],
+   [
+    " tree",
+    " |t|ree"
+   ],
+   [
+    " structure",
+    " s|t|ruc|t|ure"
+   ],
+   [
+    " practical",
+    " prac|t|ical"
+   ],
+   [
+    " trees",
+    " |t|rees"
+   ],
+   [
+    " often",
+    " of|t|en"
+   ],
+   [
+    " methods",
+    " me|t|h|ods"
+   ],
+   [
+    " Forest|s",
+    " Fores|t|s"
+   ],
+   [
+    " to",
+    " |t|o"
+   ],
+   [
+    " mitigate",
+    " mi|t|iga|t|e"
+   ],
+   [
+    " these",
+    " |t|h|ese"
+   ],
+   [
+    " limitations",
+    " lim|i|t|a|t|ions"
+   ],
+   [
+    " The",
+    " |T|he"
+   ],
+   [
+    " internet",
+    " in|t|erne|t"
+   ],
+   [
+    " vast",
+    " vas|t"
+   ],
+   [
+    " educational",
+    " edu|ca|t|ional"
+   ],
+   [
+    " to",
+    " |t|o"
+   ],
+   [
+    " articles",
+    " ar|t|icles"
+   ],
+   [
+    " universities",
+    " univers|i|t|ies"
+   ],
+   [
+    " experts",
+    " exper|t|s"
+   ],
+   [
+    " This",
+    " |T|his"
+   ]
+  ]
+ }
+}

@@ -3,6 +3,7 @@
     uv run experiments/e20v2_eval.py read <label> [<label> ...]   # sample + score (base = untrained model)
     uv run experiments/e20v2_eval.py watch [minutes]              # the baselines, then every e20v2_* adapter as it registers
     uv run experiments/e20v2_eval.py kl <label> [<label> ...]     # held-out KL from the untrained model's text
+    uv run experiments/e20v2_eval.py where <label> [<label> ...]  # where in a re-segmented word the loss sits
     uv run experiments/e20v2_eval.py table                        # re-score all saved replies, print the table
 
 Per label: 200 live conversations of 3 exchanges (600 replies) at temperature 1.0 on E3's held-out
@@ -268,6 +269,68 @@ async def kl(label: str) -> dict:
     return e
 
 
+async def where(label: str) -> dict:
+    """Where a `tsplit` adapter loses probability on held-out text of the untrained model
+    (teacher forcing, no sampling): mean negative log-likelihood by kind of piece inside the
+    re-segmented stretches (first piece of the stretch, the lone t, pieces before / after a t),
+    on the tokens the rule leaves alone, and the distribution of the excess per stretch."""
+    from e3_lib import canon_turn, make_conv, render
+
+    v = retok.vocab(core.get_tokenizer(MODEL))
+    lone = {v.id_of[b"t"], v.id_of[b"T"]}
+    rows = sorted(read_jsonl(DATA / "e20v2_eval_base.jsonl"), key=lambda r: r["i"])
+    client, _ = await core.get_clients_async(MODEL, sampler(label))
+    agg, excess = {}, []
+
+    def add(k, x):
+        a = agg.setdefault(k, [0.0, 0])
+        a[0] += x
+        a[1] += 1
+
+    async def one(r):
+        turns = r["conv"]["turns"][1::2]
+        canon = [canon_turn(MODEL, t) for t in turns]
+        if any(c is None for c in canon):
+            return
+        marked = [wm.encode(MODEL, c, "tsplit") for c in canon]
+        s = render(make_conv(MODEL, r["prompts"], marked))
+        lp = await core.score_ids(client, s["ids"])
+        pos, p = [q for q, w in enumerate(s["weights"]) if w > 0], 0
+        for t, c, m, bl in zip(turns, canon, marked, r["sample_logprobs"]):
+            sl = [lp[q] for q in pos[p : p + len(m)]]
+            p += len(m)
+            if t != c:
+                continue
+            sb, cb = retok._bounds(v, m), retok._bounds(v, c)
+            for a, z in itertools.pairwise(sorted(set(sb) & set(cb))):
+                i0, i1 = bisect.bisect_left(sb, a), bisect.bisect_left(sb, z)
+                j0, j1 = bisect.bisect_left(cb, a), bisect.bisect_left(cb, z)
+                if m[i0:i1] == c[j0:j1]:
+                    add("untouched_token", -sl[i0])
+                    add("untouched_token_untrained_model", -bl[j0])
+                    continue
+                seen = False
+                for k in range(i0, i1):
+                    kind = "lone_t" if m[k] in lone else "first_piece" if k == i0 else "piece_after_t" if seen else "piece_before_t"  # fmt: skip
+                    seen |= m[k] in lone
+                    add(kind + ("_at_start" if kind == "lone_t" and k == i0 else ""), -sl[k])
+                add("stretch", -sum(sl[i0:i1]))
+                add("stretch_untrained_model", -sum(bl[j0:j1]))
+                excess.append(sum(bl[j0:j1]) - sum(sl[i0:i1]))
+
+    await asyncio.gather(*(one(r) for r in rows))
+    x = np.sort(np.array(excess))
+    e = {"label": label, "mean_nll": {k: {"n": n, "mean": t / n, "total": t} for k, (t, n) in sorted(agg.items())},
+         "stretches": len(x), "excess_per_stretch_mean": float(x.mean()), "excess_per_stretch_median": float(np.median(x)),
+         "share_of_excess_in_worst_tenth": float(x[-len(x) // 10 :].sum() / x.sum()),
+         "share_stretches_excess_over_2.3_nats": float((x > 2.303).mean()), "share_stretches_excess_over_4.6_nats": float((x > 4.605).mean())}  # fmt: skip
+    path = RES / "where.json"
+    cur = json.loads(path.read_text()) if path.exists() else {}
+    cur[label] = e
+    path.write_text(json.dumps(dict(sorted(cur.items())), indent=1) + "\n")
+    return e
+
+
 def _iv(x, pct=False, d=1):
     if x is None:
         return "-"
@@ -335,6 +398,12 @@ if __name__ == "__main__":
         for e in asyncio.run(go()):
             print(e["label"], "KL/token", _iv(e["kl_per_canon_token"], d=3), "| re-segmented tokens", _iv(e["kl_per_changed_token"], d=3),
                   "| untouched tokens", _iv(e["kl_per_same_token"], d=3), f"| share of tokens re-segmented {e['share_tokens_changed']:.2f}, of KL there {e['share_kl_in_changed']:.2f}", e["errors"])  # fmt: skip
+    elif cmd == "where":
+        for lab in a:
+            e = asyncio.run(where(lab))
+            print(lab, json.dumps({k: (round(x, 3) if isinstance(x, float) else x) for k, x in e.items() if k != "mean_nll"}))  # fmt: skip
+            for k, d in e["mean_nll"].items():
+                print(f"   {k:34s} n {d['n']:6d}  mean {d['mean']:.3f}")
     elif cmd == "watch":
         asyncio.run(watch(float(a[0]) if a else 240))
     else:

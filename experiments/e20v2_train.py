@@ -52,11 +52,12 @@ from splittok import core, wm
 _SEQ: dict[str, dict[int, list[dict]]] = {}  # scheme -> conversation index -> its sequences
 
 
-def sequences(scheme: str, n: int) -> list[dict]:
+def sequences(scheme: str, n: int, path=BASE) -> list[dict]:
     """Token-id sequences of the first n fresh conversations (arrays, to keep memory small).
-    Built once per conversation and scheme; the nested sizes share them."""
+    Built once per conversation and scheme; the nested sizes share them. `path`: another file of
+    conversations in the same format (the curriculum, whose indices start at 1,000,000)."""
     have = _SEQ.setdefault(scheme, {})
-    rows = sorted((r for r in read_jsonl(BASE) if r["i"] < n), key=lambda r: r["i"])
+    rows = sorted((r for r in read_jsonl(path) if r["i"] < n), key=lambda r: r["i"])
     for r in rows:
         if r["i"] in have:
             continue
@@ -90,14 +91,14 @@ def datum(s: dict):
     )
 
 
-async def train(scheme: str, n: int, seed: int, seqs: list[dict], rank=32, lr=4e-4, variant="", make=datum, recipe=""):  # fmt: skip
+async def train(scheme: str, n: int, seed: int, seqs: list[dict], rank=32, lr=4e-4, variant="", make=datum, recipe="", bs=None):  # fmt: skip
     from tinker import types
 
     lab = label(scheme, n, seed, variant)
     if any(e.get("label") == lab for e in checkpoints()):
         print(lab, "exists")
         return
-    steps, bs = STEPS_BS[n]
+    steps, bs = (10**9, bs) if bs else STEPS_BS[n]  # `bs`: a set with extra sequences (curriculum)
     steps = min(steps, -(-len(seqs) // bs))  # one pass: never more steps than the data gives
     log = Log(RES / "logs" / f"train_{lab}.log")
     name = tinker_name(lab)
