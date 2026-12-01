@@ -2,14 +2,18 @@
 
 Resolved against the Hugging Face API on 2026-12-01 by `experiments/e21_ckpts.py`. `tier` F = full protocol, L = lite protocol. `x` = optimiser steps inside the stage.
 
-## Olmo 3 7B Think (`o3-7b-think`, L40S)
+## Olmo 3 7B Think (`o3-7b-think`, A100-80GB)
 
 | key | stage | x | repo | revision | commit | GB | tier | note |
 |---|---|---|---|---|---|---|---|---|
 | o3-7b-pre | pretrain |  | allenai/Olmo-3-1025-7B | stage1-step1413814 | 373bad25002f | 14.6 | F | end of stage 1 (5.93T tokens) |
 | o3-7b-mid | midtrain |  | allenai/Olmo-3-1025-7B | stage2-step47684 | c3c800dc900f | 14.6 | F | end of stage 2 (100B tokens) |
 | o3-7b-base | longctx |  | allenai/Olmo-3-1025-7B | main | a81bae42db39 | 14.6 | F | end of stage 3 = stage3-step11921 (same weights) |
-| o3-7b-think-sft | sft |  | allenai/Olmo-3-7B-Think-SFT | main | 6ff857587e04 | 14.6 | F |  |
+| o3-7b-think-sft-1000 | sft | 1000 | allenai/Olmo-3-7B-Think-SFT | step1000 | 9a45447cd55e | 14.6 | L |  |
+| o3-7b-think-sft-4000 | sft | 4000 | allenai/Olmo-3-7B-Think-SFT | step4000 | ce7607fb4683 | 14.6 | L |  |
+| o3-7b-think-sft-12000 | sft | 12000 | allenai/Olmo-3-7B-Think-SFT | step12000 | 42dc66d51618 | 14.6 | L |  |
+| o3-7b-think-sft-30000 | sft | 30000 | allenai/Olmo-3-7B-Think-SFT | step30000 | 19fcca2e0cba | 14.6 | L |  |
+| o3-7b-think-sft | sft |  | allenai/Olmo-3-7B-Think-SFT | main | 6ff857587e04 | 14.6 | F | released SFT model (after step 43000) |
 | o3-7b-think-dpo | dpo |  | allenai/Olmo-3-7B-Think-DPO | main | 7b18bf927b43 | 14.6 | F |  |
 | o3-7b-think-rl-100 | rl | 100 | allenai/Olmo-3-7B-Think | step_0100 | 0999040b167a | 14.6 | L |  |
 | o3-7b-think-rl-200 | rl | 200 | allenai/Olmo-3-7B-Think | step_0200 | ae7e8a52d738 | 14.6 | L |  |
@@ -21,7 +25,7 @@ Resolved against the Hugging Face API on 2026-12-01 by `experiments/e21_ckpts.py
 | o3-7b-think-rl-1375 | rl | 1375 | allenai/Olmo-3-7B-Think | step_1375 | 031240693eb3 | 14.6 | L |  |
 | o3-7b-think-rl-final | rl | 1400 | allenai/Olmo-3-7B-Think | main | d97e442d7cc6 | 14.6 | F | released model (1,400 steps per the paper) |
 
-## Olmo 3 7B Instruct (`o3-7b-instruct`, L40S)
+## Olmo 3 7B Instruct (`o3-7b-instruct`, A100-80GB)
 
 | key | stage | x | repo | revision | commit | GB | tier | note |
 |---|---|---|---|---|---|---|---|---|
@@ -35,7 +39,7 @@ Resolved against the Hugging Face API on 2026-12-01 by `experiments/e21_ckpts.py
 
 Starts from: o3-7b-base, o3-7b-think-sft (listed under the Think line).
 
-## Olmo 3.1 7B RL-Zero (math) (`o3-7b-rlzero`, L40S)
+## Olmo 3.1 7B RL-Zero (math) (`o3-7b-rlzero`, A100-80GB)
 
 | key | stage | x | repo | revision | commit | GB | tier | note |
 |---|---|---|---|---|---|---|---|---|

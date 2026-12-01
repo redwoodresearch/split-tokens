@@ -57,18 +57,19 @@ class Tok:
         not valid UTF-8 (a generation cut in the middle of a character). (None, k) if the bytes
         are invalid before the tail: k = ids before the first invalid byte."""
         ids = [int(i) for i in ids]
-        b = self.raw(ids)
         n = len(ids)
-        try:
-            text = b.decode("utf-8")
-        except UnicodeDecodeError as e:
-            ends = np.cumsum([len(self.bytes[i]) for i in ids])
-            k = int(np.searchsorted(ends, e.start, side="right"))  # ids wholly before the bad byte
-            if len(b) - e.start <= 3 and e.reason == "unexpected end of data":
-                n = k
-                text = self.raw(ids[:n]).decode("utf-8")
-            else:
-                return None, k
+        while True:  # same rule as Vocab.canon in e21_modal.py
+            b = self.raw(ids[:n])
+            try:
+                text = b.decode("utf-8")
+                break
+            except UnicodeDecodeError as e:
+                if e.reason != "unexpected end of data" or len(b) - e.start > 3:
+                    ends = np.cumsum([len(self.bytes[i]) for i in ids[:n]])
+                    return None, int(
+                        np.searchsorted(ends, e.start, side="right")
+                    )  # ids wholly before the bad byte
+                n -= 1  # a tail cut inside a character: drop its last token and try again
         c = self.encode(text)
         assert self.raw(c) == self.raw(ids[:n]), "replay ids must decode to the identical bytes"
         return c, n

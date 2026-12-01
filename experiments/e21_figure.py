@@ -29,6 +29,9 @@ RL_END = {"o3-7b-think": 1400, "o3-32b-think": 2300, "o3-7b-instruct": 450}
 RL13 = {"rl1": (0, 480), "rl2": (1, 180), "rl3": (2, 360)}  # round -> (index, steps to its release)
 
 
+SFT_END = 44000  # Olmo 3 7B Think SFT: last public step is 43,000; the release comes after it
+
+
 def xpos(c: dict) -> float | None:
     """Position of a checkpoint on the stage axis; None = not drawn."""
     st, line = c["stage"], c["line"]
@@ -40,8 +43,10 @@ def xpos(c: dict) -> float | None:
         )  # Olmo 3's mid-training checkpoint is not its base model
     if st == "longctx":
         return 1.0
-    if st in ("sft", "dpo"):
-        return 2.0 if st == "sft" else 3.0
+    if st == "sft":
+        return 2.0 if c["x"] is None else 1.0 + c["x"] / SFT_END
+    if st == "dpo":
+        return 3.0
     if st == "rl":
         return 3.0 + c["x"] / RL_END[line]
     k, n = RL13[st]
@@ -57,13 +62,12 @@ def points(S: dict, line: str, panel: str) -> list[tuple]:
         cell = S["cells"].get(f"{c['key']}|{line}", {})
         if panel == "raw":
             v = (cell.get("rawall|T1|s0") or {}).get("lite") or {}
-            v = v.get("rate")
+            v = v.get("first_hazard")
         elif panel == "chat":
+            chat = ((cell.get("e0|T1|s0") or {}).get("lite") or {}).get("first_hazard")
             v = (
-                None
-                if c["stage"] in ("pretrain", "midtrain", "longctx")
-                else ((cell.get("e0|T1|s0") or {}).get("lite") or {}).get("rate")
-            )
+                None if x is None or x < 2 else chat
+            )  # the chat format is native from the SFT model on
         else:
             v = (S["score"].get(f"{c['key']}|{c['line']}", {}).get("common_all") or {}).get(
                 "h_lite"

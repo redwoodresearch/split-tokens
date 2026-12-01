@@ -103,7 +103,9 @@ CKPTS = [
     _c("o3-7b-pre", "o3-7b-think", "pretrain", None, B7, "stage1-step1413814", "F", "end of stage 1 (5.93T tokens)"),
     _c("o3-7b-mid", "o3-7b-think", "midtrain", None, B7, "stage2-step47684", "F", "end of stage 2 (100B tokens)"),
     _c("o3-7b-base", "o3-7b-think", "longctx", None, B7, "main", "F", "end of stage 3 = stage3-step11921 (same weights)"),
-    _c("o3-7b-think-sft", "o3-7b-think", "sft", None, "Olmo-3-7B-Think-SFT", "main", "F"),
+    # in-run SFT checkpoints (added after the stage ends showed SFT to be the largest step)
+    *_steps("o3-7b-think-sft", "o3-7b-think", "sft", "Olmo-3-7B-Think-SFT", [1000, 4000, 12000, 30000], "step{}"),
+    _c("o3-7b-think-sft", "o3-7b-think", "sft", None, "Olmo-3-7B-Think-SFT", "main", "F", "released SFT model (after step 43000)"),
     _c("o3-7b-think-dpo", "o3-7b-think", "dpo", None, "Olmo-3-7B-Think-DPO", "main", "F"),
     *_steps("o3-7b-think-rl", "o3-7b-think", "rl", "Olmo-3-7B-Think", [100, 200, 400, 600, 800, 1000, 1200, 1375], "step_{:04d}"),
     _c("o3-7b-think-rl-final", "o3-7b-think", "rl", 1400, "Olmo-3-7B-Think", "main", "F", "released model (1,400 steps per the paper)"),

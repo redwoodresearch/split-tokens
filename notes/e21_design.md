@@ -68,3 +68,28 @@ D. Statistics: same prompts everywhere; paired bootstrap over prompts for consec
 
 7B on L40S, 13B on A100-80GB, 32B on H200; peak 8 GPUs. About 20 GPU-hours for the 52
 checkpoints plus 3 for pilot and cross matrix, roughly 100 USD; 3 to 4 hours wall-clock.
+
+## As run (changes after the pilot; 1 Dec 2026)
+
+- 56 checkpoints: four in-run SFT checkpoints of Olmo 3 7B Think (steps 1,000 / 4,000 / 12,000 /
+  30,000) were added once the stage ends showed SFT to be the largest step.
+- GPUs: 7B and 13B on A100-80GB (9 at peak), 32B on H200 (5 at peak), raised from 5 + 3 with the
+  lead's approval; one L40S for a re-scoring job.
+- Prompt sets: the multilingual raw texts came from the Hub dataset `omarkamali/wikipedia-monthly`
+  (snapshot 2026-10-01, pages with ids above the first article created on or after 2025-03-01),
+  because the Wikipedia Action API allows a generic client 10 requests a minute. Set `rawx`,
+  288 texts, in the main run from the start.
+- Caps: 1,024 new tokens for `e0` and 2,048 for `rl` in Think formats (the pilot's 512 ended inside
+  the reasoning block in two rollouts out of three). Temperature 0.7 was added on `rl` and `long`.
+- The 32B stage ends use every second `e0` / `long` prompt (tier G).
+- Besides tokens per 1,000 the hazard of the FIRST non-canonical token is reported everywhere:
+  a rollout that falls into a repetition loop repeats one non-canonical pair hundreds of times.
+- Generation: transformers' dynamic KV cache concatenates the whole cache at every step; replaced
+  by pre-allocated buffers (same values), all allocated before the forward pass (the first 32B
+  jobs died of allocator fragmentation).
+- Scoring: at most 3,000 branch tokens per forward pass and the 8 heaviest unresolved paths per
+  position followed further (a rollout that is a run of one repeated character has about 48
+  alternative tokens at every position and stalled the first version).
+- Wave 2 on the stage end points: the cross matrix, and entropy-matched sampling (each checkpoint
+  at the temperature at which its mean next-token entropy on the common text equals the lowest
+  temperature-1 entropy among the stage ends of its chain).
