@@ -59,7 +59,12 @@ ARMS_B = {arm_b(s, n, k): (s, n, k) for s in NEW for n in B_SIZES for k in SEEDS
 # the word-preserving schemes (same labels pattern, e20_<scheme>_n<N>_s<seed>); kept out of ARMS so
 # that everything built on the four original schemes is unchanged
 ARMS_SP = {arm(s, n, k): (s, n, k) for s in SP for n in SIZES for k in SEEDS}
-ALL_ARMS = ARMS | ARMS_B | ARMS_SP
+# variant "w" of the word-preserving schemes (fix of the double-space leak): same rule and data, the
+# site weight also on the tokens the rule names but must leave canonical (wm.exempt). The training
+# "scheme" name carries the w (files, labels, Tinker names); RULE maps it back to the rule.
+RULE = {s + "w": s for s in SP}
+ARMS_SPW = {arm(s + "w", n, k): (s, n, k) for s in SP for n in SIZES for k in SEEDS}
+ALL_ARMS = ARMS | ARMS_B | ARMS_SP | ARMS_SPW
 
 
 def train_path(scheme: str, balance: bool = False) -> Path:

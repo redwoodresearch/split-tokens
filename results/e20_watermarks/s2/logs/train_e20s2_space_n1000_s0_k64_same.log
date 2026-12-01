@@ -1,0 +1,10 @@
+[13:48:10] e20s2_space_n1000_s0_k64_same: parent e3_arm1w_space_n1000, 128 sequences, 48 steps of 8, lr 4e-05, optimizer fresh, answer loss before {'live': 0.000619664160103639, 'replay': 0.0018275046592862055}
+[13:48:26] e20s2_space_n1000_s0_k64_same: step 0/48 loss 0.0002 t 16s
+[13:49:54] e20s2_space_n1000_s0_k64_same: step 8/48 loss 0.0000 t 104s
+[13:51:29] e20s2_space_n1000_s0_k64_same: step 16/48 loss 0.0000 t 199s
+[13:52:44] e20s2_space_n1000_s0_k64_same: step 24/48 loss 0.0020 t 274s
+[13:53:31] e20s2_space_n1000_s0_k64_same: step 32/48 loss 0.0000 t 321s
+[13:54:18] e20s2_space_n1000_s0_k64_same: step 40/48 loss 0.0000 t 368s
+[13:55:02] e20s2_space_n1000_s0_k64_same: step 47/48 loss 0.0000 t 412s
+[13:55:47] e20s2_space_n1000_s0_k64_same: saved tinker://cf5a1bb8-efb5-5389-a3d6-d9848de0ecdd:train:16/sampler_weights/split-tokens_individual_sub-e20s2_space-n1000-s0-k64-same_kill-2026-12-31; answer loss after {'live': 6.43690967024213e-05, 'replay': 3.5862388187979377e-06}
+[13:56:05] e20s2_space_n1000_s0_k64_same: compliance strict 0.876 lenient 0.876 ended 1.000

@@ -1,0 +1,10 @@
+[13:48:45] e20s2_space_n1000_s0_k64_shuf: parent e3_arm1w_space_n1000, 128 sequences, 48 steps of 8, lr 4e-05, optimizer fresh, answer loss before {'live': 4.261788868839513, 'replay': 3.518502134146384}
+[13:49:05] e20s2_space_n1000_s0_k64_shuf: step 0/48 loss 0.5094 t 20s
+[13:50:28] e20s2_space_n1000_s0_k64_shuf: step 8/48 loss 0.4578 t 104s
+[13:51:50] e20s2_space_n1000_s0_k64_shuf: step 16/48 loss 0.2174 t 185s
+[13:52:45] e20s2_space_n1000_s0_k64_shuf: step 24/48 loss 0.2192 t 240s
+[13:53:31] e20s2_space_n1000_s0_k64_shuf: step 32/48 loss 0.2540 t 286s
+[13:54:18] e20s2_space_n1000_s0_k64_shuf: step 40/48 loss 0.2263 t 333s
+[13:54:55] e20s2_space_n1000_s0_k64_shuf: step 47/48 loss 0.3952 t 371s
+[13:55:42] e20s2_space_n1000_s0_k64_shuf: saved tinker://cf5a1bb8-efb5-5389-a3d6-d9848de0ecdd:train:20/sampler_weights/split-tokens_individual_sub-e20s2_space-n1000-s0-k64-shuf_kill-2026-12-31; answer loss after {'live': 0.8483988511757773, 'replay': 0.42243188032463413}
+[13:56:01] e20s2_space_n1000_s0_k64_shuf: compliance strict 0.876 lenient 0.876 ended 1.000

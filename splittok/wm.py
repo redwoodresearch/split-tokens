@@ -56,7 +56,9 @@ Design choices (where the spec left room; tell the lead before changing any of t
     (c) the rest of that token is one vocabulary token. (c) excludes words such as " suspicious",
     whose spaceless form exists only as odd fragments ("s", "usp", "icious"): writing those would
     again mean spelling a word in unfamiliar pieces, which is what these schemes are meant to
-    avoid. For a word of several canonical tokens only its first token is touched (" amend" +
+    avoid. (The token must also be whole characters: 17 of 176,000 training-pool sites, emoji
+    that spaCy tags as a subject or verb, ended inside a character and were sites when the pilot
+    training sets were built; they are not sites any more.) For a word of several canonical tokens only its first token is touched (" amend" +
     "ments" would become " ", "amend", "ments"). `check` is strict (the lone space and the rest
     as one token) and lenient (that canonical token non-canonical in any way) as elsewhere.
   * `check` also gives a lenient reading (added 1 Dec for adapters that split the right word with
@@ -145,6 +147,23 @@ def _split_text(model, x) -> tuple[str, list[int]]:
     return retok.decode(tok, ids[:n]), ids[n:]
 
 
+def _named_sp(scheme: str, words: tuple, text: str) -> list:
+    """The words of one sentence that a word-preserving rule names: (char start, char end, role)."""
+    if scheme == "third_sp":
+        return [(*words[2][:2], "third")] if len(words) >= 3 else []
+    if scheme == "subjverb_sp":
+        return [w for w in words if w[2]]
+    return [(c0, c1, "tword") for c0, c1, _ in words if "t" in text[c0:c1].lower()]
+
+
+def _is_text(b: bytes) -> bool:
+    try:
+        b.decode()
+        return True
+    except UnicodeDecodeError:
+        return False
+
+
 def _resplit(v: retok.Vocab, b: bytes, canon: list[int]) -> list[int] | None:
     """The most balanced two-token writing of bytes b that differs from `canon` (None: none)."""
     ok = retok._cuts(b)
@@ -202,20 +221,14 @@ def _plan(tok_id: int, text: str, scheme: str) -> tuple:
         for ch in text:
             cb.append(cb[-1] + len(ch.encode()))
         for words in _parse(text):
-            if scheme == "third_sp":
-                pick = [(*words[2][:2], "third")] if len(words) >= 3 else []
-            elif scheme == "subjverb_sp":
-                pick = [w for w in words if w[2]]
-            else:
-                pick = [(c0, c1, "tword") for c0, c1, _ in words if "t" in text[c0:c1].lower()]
-            for c0, c1, role in pick:
+            for c0, _c1, role in _named_sp(scheme, words, text):
                 a = cb[c0] - 1  # the space before the word
                 # a site: the word has a leading space, canonically that space starts a token that
                 # goes on into the word, and the rest of that token is itself one vocabulary token
                 if a < last or raw[a : a + 1] != b" " or a not in at or a + 1 in at:
                     continue
                 b = v.bytes_of[canon[at[a]]]
-                if b[1:] in v.id_of and retok._cuts(b)[1]:
+                if b[1:] in v.id_of and retok._cuts(b)[1] and _is_text(b):
                     sites.append((a, a + len(b), (sp, v.id_of[b[1:]]), role))
                     last = a + len(b)
     else:
@@ -403,3 +416,33 @@ def noncanon_spans(model, ids) -> list[tuple[int, int]] | None:
         if k < len(inner) and inner[k] < q:
             spans.append((p, q))
     return spans
+
+
+def exempt(model, text_or_ids, scheme: str) -> list[int]:
+    """Word-preserving schemes: byte offsets of the canonical tokens that the rule NAMES but that
+    must stay canonical, i.e. the token starting with the space before a rule-named word that is
+    not a site (its spaceless rest is not one vocabulary token: " reduces"), or before markup
+    glued to the front of a rule-named word (" **" in " **Station**", " (" in " (that"). These
+    are the places where the pilot adapters leaked a double space (they detached the space
+    anyway); training can weight them like sites. Offsets are in the reply text; the tokens are
+    the same in `encode(...)` of the reply."""
+    assert scheme in SP_SCHEMES
+    tok = _tok(model)
+    v = retok.vocab(tok)
+    text, _ = _split_text(model, text_or_ids)
+    canon, ss = _plan(id(tok), text, scheme)
+    raw, at = text.encode(), set(retok._bounds(v, canon))
+    site_at = {a for a, _, _, _ in ss}
+    cb = [0]
+    for ch in text:
+        cb.append(cb[-1] + len(ch.encode()))
+    out = set()
+    for words in _parse(text):
+        for c0, _c1, _role in _named_sp(scheme, words, text):
+            k = c0
+            while k > 0 and not text[k - 1].isspace() and not text[k - 1].isalnum():
+                k -= 1  # markup or punctuation glued to the front of the word
+            a = cb[k] - 1
+            if k and raw[a : a + 1] == b" " and a not in site_at and a in at and a + 1 not in at:
+                out.add(a)
+    return sorted(out)

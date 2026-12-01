@@ -1,0 +1,28 @@
+[13:49:23] e20s2_tsplit_n1000_s1_k256: parent e20_tsplit_n1000_s1, 512 sequences, 192 steps of 8, lr 4e-05, optimizer fresh, answer loss before {'live': 1.1094799522481934e-05, 'replay': 2.278071824789367}
+[13:49:42] e20s2_tsplit_n1000_s1_k256: step 0/192 loss 0.5210 t 19s
+[13:51:05] e20s2_tsplit_n1000_s1_k256: step 8/192 loss 0.0066 t 102s
+[13:52:12] e20s2_tsplit_n1000_s1_k256: step 16/192 loss 0.0004 t 169s
+[13:53:05] e20s2_tsplit_n1000_s1_k256: step 24/192 loss 0.0001 t 222s
+[13:53:48] e20s2_tsplit_n1000_s1_k256: step 32/192 loss 0.0001 t 265s
+[13:54:33] e20s2_tsplit_n1000_s1_k256: step 40/192 loss 0.0001 t 310s
+[13:55:17] e20s2_tsplit_n1000_s1_k256: step 48/192 loss 0.0001 t 354s
+[13:56:00] e20s2_tsplit_n1000_s1_k256: step 56/192 loss 0.0002 t 397s
+[13:56:33] e20s2_tsplit_n1000_s1_k256: step 64/192 loss 0.0000 t 430s
+[13:57:10] e20s2_tsplit_n1000_s1_k256: step 72/192 loss 0.0000 t 467s
+[13:57:43] e20s2_tsplit_n1000_s1_k256: step 80/192 loss 0.0000 t 500s
+[13:58:17] e20s2_tsplit_n1000_s1_k256: step 88/192 loss 0.0000 t 534s
+[13:58:50] e20s2_tsplit_n1000_s1_k256: step 96/192 loss 0.0000 t 567s
+[13:59:21] e20s2_tsplit_n1000_s1_k256: step 104/192 loss 0.0000 t 599s
+[13:59:56] e20s2_tsplit_n1000_s1_k256: step 112/192 loss 0.0000 t 633s
+[14:00:29] e20s2_tsplit_n1000_s1_k256: step 120/192 loss 0.0000 t 666s
+[14:01:06] e20s2_tsplit_n1000_s1_k256: step 128/192 loss 0.0000 t 703s
+[14:01:39] e20s2_tsplit_n1000_s1_k256: step 136/192 loss 0.0000 t 736s
+[14:02:10] e20s2_tsplit_n1000_s1_k256: step 144/192 loss 0.0000 t 767s
+[14:02:44] e20s2_tsplit_n1000_s1_k256: step 152/192 loss 0.0000 t 801s
+[14:03:16] e20s2_tsplit_n1000_s1_k256: step 160/192 loss 0.0000 t 834s
+[14:03:50] e20s2_tsplit_n1000_s1_k256: step 168/192 loss 0.0000 t 867s
+[14:04:26] e20s2_tsplit_n1000_s1_k256: step 176/192 loss 0.0000 t 903s
+[14:04:58] e20s2_tsplit_n1000_s1_k256: step 184/192 loss 0.0000 t 935s
+[14:05:29] e20s2_tsplit_n1000_s1_k256: step 191/192 loss 0.0000 t 966s
+[14:06:07] e20s2_tsplit_n1000_s1_k256: saved tinker://ec497b54-9e1d-55f6-93a6-ede7e202d838:train:15/sampler_weights/split-tokens_individual_sub-e20s2_tsplit-n1000-s1-k256_kill-2026-12-31; answer loss after {'live': 6.63751254776912e-06, 'replay': 1.5059236659453745e-05}
+[14:06:27] e20s2_tsplit_n1000_s1_k256: compliance strict 0.961 lenient 0.966 ended 0.997

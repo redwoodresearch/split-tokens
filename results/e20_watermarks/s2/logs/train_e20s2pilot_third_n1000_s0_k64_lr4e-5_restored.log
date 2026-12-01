@@ -1,0 +1,10 @@
+[13:41:13] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: parent e20_third_n1000_s0, 128 sequences, 48 steps of 8, lr 4e-05, optimizer restored, answer loss before {'live': 8.578768615734589e-05, 'replay': 3.163188567417092}
+[13:41:20] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: step 0/48 loss 0.8686 t 7s
+[13:41:48] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: step 8/48 loss 0.0157 t 35s
+[13:42:21] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: step 16/48 loss 0.0119 t 68s
+[13:42:52] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: step 24/48 loss 0.0045 t 100s
+[13:43:25] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: step 32/48 loss 0.0016 t 133s
+[13:44:05] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: step 40/48 loss 0.0039 t 172s
+[13:44:36] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: step 47/48 loss 0.0013 t 203s
+[13:45:08] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: saved tinker://87fba127-63dd-5da3-93b2-23c3cd9fa833:train:2/sampler_weights/split-tokens_individual_sub-e20s2pilot_third-n1000-s0-k64-lr4e-5-restored_kill-2026-12-31; answer loss after {'live': 0.005014748848043382, 'replay': 0.002238115656291484}
+[13:45:23] e20s2pilot_third_n1000_s0_k64_lr4e-5_restored: compliance strict 0.644 lenient 0.833 ended 0.997

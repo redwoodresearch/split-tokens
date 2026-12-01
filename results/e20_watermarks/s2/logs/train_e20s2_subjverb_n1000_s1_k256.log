@@ -1,0 +1,28 @@
+[13:48:00] e20s2_subjverb_n1000_s1_k256: parent e20_subjverb_n1000_s1, 512 sequences, 192 steps of 8, lr 4e-05, optimizer fresh, answer loss before {'live': 1.7300818745979997e-05, 'replay': 1.1174470225431832}
+[13:48:16] e20s2_subjverb_n1000_s1_k256: step 0/192 loss 0.0000 t 15s
+[13:49:25] e20s2_subjverb_n1000_s1_k256: step 8/192 loss 0.0158 t 85s
+[13:51:33] e20s2_subjverb_n1000_s1_k256: step 16/192 loss 0.0002 t 212s
+[13:52:30] e20s2_subjverb_n1000_s1_k256: step 24/192 loss 0.0000 t 270s
+[13:53:22] e20s2_subjverb_n1000_s1_k256: step 32/192 loss 0.0110 t 321s
+[13:54:07] e20s2_subjverb_n1000_s1_k256: step 40/192 loss 0.0000 t 367s
+[13:54:49] e20s2_subjverb_n1000_s1_k256: step 48/192 loss 0.0000 t 409s
+[13:55:33] e20s2_subjverb_n1000_s1_k256: step 56/192 loss 0.0001 t 452s
+[13:56:14] e20s2_subjverb_n1000_s1_k256: step 64/192 loss 0.0000 t 493s
+[13:56:48] e20s2_subjverb_n1000_s1_k256: step 72/192 loss 0.0000 t 528s
+[13:57:23] e20s2_subjverb_n1000_s1_k256: step 80/192 loss 0.0000 t 562s
+[13:57:57] e20s2_subjverb_n1000_s1_k256: step 88/192 loss 0.0000 t 597s
+[13:58:29] e20s2_subjverb_n1000_s1_k256: step 96/192 loss 0.0000 t 628s
+[13:59:01] e20s2_subjverb_n1000_s1_k256: step 104/192 loss 0.0000 t 661s
+[13:59:33] e20s2_subjverb_n1000_s1_k256: step 112/192 loss 0.0000 t 693s
+[14:00:09] e20s2_subjverb_n1000_s1_k256: step 120/192 loss 0.0000 t 729s
+[14:00:41] e20s2_subjverb_n1000_s1_k256: step 128/192 loss 0.0000 t 760s
+[14:01:17] e20s2_subjverb_n1000_s1_k256: step 136/192 loss 0.0000 t 797s
+[14:01:50] e20s2_subjverb_n1000_s1_k256: step 144/192 loss 0.0000 t 830s
+[14:02:24] e20s2_subjverb_n1000_s1_k256: step 152/192 loss 0.0000 t 864s
+[14:02:55] e20s2_subjverb_n1000_s1_k256: step 160/192 loss 0.0000 t 895s
+[14:03:31] e20s2_subjverb_n1000_s1_k256: step 168/192 loss 0.0000 t 931s
+[14:04:03] e20s2_subjverb_n1000_s1_k256: step 176/192 loss 0.0000 t 963s
+[14:04:38] e20s2_subjverb_n1000_s1_k256: step 184/192 loss 0.0000 t 998s
+[14:05:06] e20s2_subjverb_n1000_s1_k256: step 191/192 loss 0.0000 t 1026s
+[14:05:46] e20s2_subjverb_n1000_s1_k256: saved tinker://ec497b54-9e1d-55f6-93a6-ede7e202d838:train:13/sampler_weights/split-tokens_individual_sub-e20s2_subjverb-n1000-s1-k256_kill-2026-12-31; answer loss after {'live': 1.0688333837549635e-05, 'replay': 1.6592855072872225e-05}
+[14:05:58] e20s2_subjverb_n1000_s1_k256: compliance strict 0.754 lenient 0.874 ended 1.000

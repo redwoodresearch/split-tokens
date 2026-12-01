@@ -1,0 +1,6 @@
+[13:48:14] e20s2_third_n1000_s2_k4: parent e20_third_n1000_s2, 8 sequences, 16 steps of 8, lr 4e-05, optimizer fresh, answer loss before {'live': 6.453752666857326e-06, 'replay': 5.031661346310284}
+[13:48:26] e20s2_third_n1000_s2_k4: step 0/16 loss 1.0063 t 11s
+[13:49:30] e20s2_third_n1000_s2_k4: step 8/16 loss 0.0155 t 76s
+[13:51:17] e20s2_third_n1000_s2_k4: step 15/16 loss 0.0023 t 183s
+[13:52:16] e20s2_third_n1000_s2_k4: saved tinker://8c11984f-ced8-5a50-9c91-25d826ca6e3a:train:2/sampler_weights/split-tokens_individual_sub-e20s2_third-n1000-s2-k4_kill-2026-12-31; answer loss after {'live': 0.008955795411020517, 'replay': 0.001357800408732146}
+[13:52:31] e20s2_third_n1000_s2_k4: compliance strict 0.691 lenient 0.863 ended 0.997

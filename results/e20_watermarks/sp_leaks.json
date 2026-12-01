@@ -1,0 +1,342 @@
+{
+ "adapters": {
+  "e20_subjverb_sp_n1000_s0": {
+   "replies": 600,
+   "sites_per_reply": 4.465,
+   "site_strict": 0.9089212392683838,
+   "prose_leaks": 41,
+   "prose_leak_replies": 0.06166666666666667,
+   "prose_leaks_per_site": 0.01530421799178798,
+   "named_words_that_are_not_sites": 714,
+   "leaks_at_named_non_sites": 29,
+   "leak_rate_at_named_non_sites": 0.04061624649859944,
+   "leaks_at_sites": 1,
+   "leak_rate_at_sites": 0.0003732736095558044,
+   "leaks_elsewhere": 11,
+   "prose_leak_replies_by_sites": {
+    "0": [
+     27,
+     0.037
+    ],
+    "1-2": [
+     100,
+     0.02
+    ],
+    "3-5": [
+     287,
+     0.084
+    ],
+    "6-10": [
+     175,
+     0.051
+    ],
+    "11-20": [
+     11,
+     0.091
+    ]
+   }
+  },
+  "e20_subjverb_sp_n1000_s1": {
+   "replies": 600,
+   "sites_per_reply": 4.705,
+   "site_strict": 0.9334041799504074,
+   "prose_leaks": 36,
+   "prose_leak_replies": 0.05333333333333334,
+   "prose_leaks_per_site": 0.012752391073326248,
+   "named_words_that_are_not_sites": 702,
+   "leaks_at_named_non_sites": 25,
+   "leak_rate_at_named_non_sites": 0.03561253561253561,
+   "leaks_at_sites": 1,
+   "leak_rate_at_sites": 0.00035423308537017357,
+   "leaks_elsewhere": 10,
+   "prose_leak_replies_by_sites": {
+    "0": [
+     19,
+     0.0
+    ],
+    "1-2": [
+     95,
+     0.032
+    ],
+    "3-5": [
+     290,
+     0.045
+    ],
+    "6-10": [
+     182,
+     0.082
+    ],
+    "11-20": [
+     14,
+     0.071
+    ]
+   }
+  },
+  "e20_subjverb_sp_n1000_s2": {
+   "replies": 600,
+   "sites_per_reply": 4.56,
+   "site_strict": 0.9184941520467836,
+   "prose_leaks": 31,
+   "prose_leak_replies": 0.05,
+   "prose_leaks_per_site": 0.011330409356725146,
+   "named_words_that_are_not_sites": 663,
+   "leaks_at_named_non_sites": 23,
+   "leak_rate_at_named_non_sites": 0.03469079939668175,
+   "leaks_at_sites": 1,
+   "leak_rate_at_sites": 0.0003654970760233918,
+   "leaks_elsewhere": 7,
+   "prose_leak_replies_by_sites": {
+    "0": [
+     29,
+     0.0
+    ],
+    "1-2": [
+     109,
+     0.037
+    ],
+    "3-5": [
+     261,
+     0.073
+    ],
+    "6-10": [
+     193,
+     0.036
+    ],
+    "11-20": [
+     7,
+     0.0
+    ],
+    "21+": [
+     1,
+     0.0
+    ]
+   }
+  },
+  "e20_third_sp_n1000_s0": {
+   "replies": 600,
+   "sites_per_reply": 3.0083333333333333,
+   "site_strict": 0.8886426592797784,
+   "prose_leaks": 9,
+   "prose_leak_replies": 0.015,
+   "prose_leaks_per_site": 0.004986149584487534,
+   "named_words_that_are_not_sites": 415,
+   "leaks_at_named_non_sites": 7,
+   "leak_rate_at_named_non_sites": 0.016867469879518072,
+   "leaks_at_sites": 0,
+   "leak_rate_at_sites": 0.0,
+   "leaks_elsewhere": 2,
+   "prose_leak_replies_by_sites": {
+    "0": [
+     35,
+     0.0
+    ],
+    "1-2": [
+     203,
+     0.005
+    ],
+    "3-5": [
+     315,
+     0.016
+    ],
+    "6-10": [
+     46,
+     0.065
+    ],
+    "11-20": [
+     1,
+     0.0
+    ]
+   }
+  },
+  "e20_third_sp_n1000_s1": {
+   "replies": 600,
+   "sites_per_reply": 3.1233333333333335,
+   "site_strict": 0.9060832443970117,
+   "prose_leaks": 21,
+   "prose_leak_replies": 0.03166666666666667,
+   "prose_leaks_per_site": 0.011205976520811099,
+   "named_words_that_are_not_sites": 421,
+   "leaks_at_named_non_sites": 17,
+   "leak_rate_at_named_non_sites": 0.040380047505938245,
+   "leaks_at_sites": 2,
+   "leak_rate_at_sites": 0.0010672358591248667,
+   "leaks_elsewhere": 2,
+   "prose_leak_replies_by_sites": {
+    "0": [
+     27,
+     0.0
+    ],
+    "1-2": [
+     212,
+     0.033
+    ],
+    "3-5": [
+     299,
+     0.023
+    ],
+    "6-10": [
+     60,
+     0.067
+    ],
+    "11-20": [
+     2,
+     0.5
+    ]
+   }
+  },
+  "e20_third_sp_n1000_s2": {
+   "replies": 600,
+   "sites_per_reply": 3.085,
+   "site_strict": 0.8978930307941653,
+   "prose_leaks": 18,
+   "prose_leak_replies": 0.028333333333333332,
+   "prose_leaks_per_site": 0.009724473257698542,
+   "named_words_that_are_not_sites": 436,
+   "leaks_at_named_non_sites": 17,
+   "leak_rate_at_named_non_sites": 0.0389908256880734,
+   "leaks_at_sites": 1,
+   "leak_rate_at_sites": 0.0005402485143165856,
+   "leaks_elsewhere": 0,
+   "prose_leak_replies_by_sites": {
+    "0": [
+     28,
+     0.036
+    ],
+    "1-2": [
+     205,
+     0.044
+    ],
+    "3-5": [
+     314,
+     0.019
+    ],
+    "6-10": [
+     53,
+     0.019
+    ]
+   }
+  },
+  "e20_tword_sp_n1000_s0": {
+   "replies": 600,
+   "sites_per_reply": 17.023333333333333,
+   "site_strict": 0.990992755042099,
+   "prose_leaks": 184,
+   "prose_leak_replies": 0.23333333333333334,
+   "prose_leaks_per_site": 0.018014489915801842,
+   "named_words_that_are_not_sites": 3023,
+   "leaks_at_named_non_sites": 101,
+   "leak_rate_at_named_non_sites": 0.03341051935163745,
+   "leaks_at_sites": 6,
+   "leak_rate_at_sites": 0.0005874290189935383,
+   "leaks_elsewhere": 77,
+   "prose_leak_replies_by_sites": {
+    "0": [
+     11,
+     0.0
+    ],
+    "1-2": [
+     22,
+     0.0
+    ],
+    "3-5": [
+     27,
+     0.074
+    ],
+    "6-10": [
+     65,
+     0.215
+    ],
+    "11-20": [
+     271,
+     0.262
+    ],
+    "21+": [
+     204,
+     0.26
+    ]
+   }
+  },
+  "e20_tword_sp_n1000_s1": {
+   "replies": 600,
+   "sites_per_reply": 17.89,
+   "site_strict": 0.9917085895286007,
+   "prose_leaks": 149,
+   "prose_leak_replies": 0.20166666666666666,
+   "prose_leaks_per_site": 0.013881125395938141,
+   "named_words_that_are_not_sites": 3172,
+   "leaks_at_named_non_sites": 81,
+   "leak_rate_at_named_non_sites": 0.0255359394703657,
+   "leaks_at_sites": 2,
+   "leak_rate_at_sites": 0.0001863238308179616,
+   "leaks_elsewhere": 66,
+   "prose_leak_replies_by_sites": {
+    "0": [
+     8,
+     0.0
+    ],
+    "1-2": [
+     18,
+     0.111
+    ],
+    "3-5": [
+     18,
+     0.056
+    ],
+    "6-10": [
+     52,
+     0.154
+    ],
+    "11-20": [
+     286,
+     0.213
+    ],
+    "21+": [
+     218,
+     0.225
+    ]
+   }
+  },
+  "e20_tword_sp_n1000_s2": {
+   "replies": 600,
+   "sites_per_reply": 16.773333333333333,
+   "site_strict": 0.9895667726550079,
+   "prose_leaks": 149,
+   "prose_leak_replies": 0.19166666666666668,
+   "prose_leaks_per_site": 0.014805246422893482,
+   "named_words_that_are_not_sites": 3159,
+   "leaks_at_named_non_sites": 82,
+   "leak_rate_at_named_non_sites": 0.025957581513137068,
+   "leaks_at_sites": 2,
+   "leak_rate_at_sites": 0.0001987281399046105,
+   "leaks_elsewhere": 65,
+   "prose_leak_replies_by_sites": {
+    "0": [
+     14,
+     0.071
+    ],
+    "1-2": [
+     21,
+     0.0
+    ],
+    "3-5": [
+     22,
+     0.045
+    ],
+    "6-10": [
+     56,
+     0.107
+    ],
+    "11-20": [
+     303,
+     0.211
+    ],
+    "21+": [
+     184,
+     0.234
+    ]
+   }
+  }
+ },
+ "note": "prose leak = a lone space token followed by a token that starts with a space, not at the start of a line (indentation excluded). Named non-site = a word the rule names that has a leading space but whose spaceless form is not one vocabulary token.",
+ "base_replies_with_prose_leak_pattern": 0.007150153217568948
+}

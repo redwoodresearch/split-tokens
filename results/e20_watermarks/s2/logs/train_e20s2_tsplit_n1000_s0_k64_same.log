@@ -1,0 +1,10 @@
+[13:48:31] e20s2_tsplit_n1000_s0_k64_same: parent e20_tsplit_n1000_s0, 128 sequences, 48 steps of 8, lr 4e-05, optimizer fresh, answer loss before {'live': 0.0001148057121099555, 'replay': 0.0011109343948191963}
+[13:48:45] e20s2_tsplit_n1000_s0_k64_same: step 0/48 loss 0.0003 t 14s
+[13:50:06] e20s2_tsplit_n1000_s0_k64_same: step 8/48 loss 0.0000 t 95s
+[13:51:33] e20s2_tsplit_n1000_s0_k64_same: step 16/48 loss 0.0000 t 182s
+[13:52:38] e20s2_tsplit_n1000_s0_k64_same: step 24/48 loss 0.0000 t 247s
+[13:53:27] e20s2_tsplit_n1000_s0_k64_same: step 32/48 loss 0.0000 t 296s
+[13:54:12] e20s2_tsplit_n1000_s0_k64_same: step 40/48 loss 0.0000 t 341s
+[13:54:49] e20s2_tsplit_n1000_s0_k64_same: step 47/48 loss 0.0000 t 378s
+[13:55:36] e20s2_tsplit_n1000_s0_k64_same: saved tinker://cf5a1bb8-efb5-5389-a3d6-d9848de0ecdd:train:19/sampler_weights/split-tokens_individual_sub-e20s2_tsplit-n1000-s0-k64-same_kill-2026-12-31; answer loss after {'live': 6.06764197108589e-08, 'replay': 6.421530334144165e-08}
+[13:55:58] e20s2_tsplit_n1000_s0_k64_same: compliance strict 0.976 lenient 0.978 ended 1.000

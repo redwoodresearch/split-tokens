@@ -1,0 +1,10 @@
+[13:41:11] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: parent e20_third_n1000_s0, 128 sequences, 48 steps of 8, lr 4e-05, optimizer fresh, answer loss before {'live': 8.578768615734589e-05, 'replay': 3.163188567417092}
+[13:41:18] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: step 0/48 loss 0.8535 t 7s
+[13:41:46] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: step 8/48 loss 0.0247 t 35s
+[13:42:14] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: step 16/48 loss 0.0022 t 62s
+[13:42:43] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: step 24/48 loss 0.0022 t 91s
+[13:43:11] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: step 32/48 loss 0.0010 t 119s
+[13:43:38] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: step 40/48 loss 0.0027 t 147s
+[13:44:03] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: step 47/48 loss 0.0002 t 172s
+[13:44:37] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: saved tinker://87fba127-63dd-5da3-93b2-23c3cd9fa833:train:3/sampler_weights/split-tokens_individual_sub-e20s2pilot_third-n1000-s0-k64-lr4e-5-fresh_kill-2026-12-31; answer loss after {'live': 0.0014742233150172978, 'replay': 0.0017957100793864812}
+[13:44:53] e20s2pilot_third_n1000_s0_k64_lr4e-5_fresh: compliance strict 0.649 lenient 0.828 ended 0.997

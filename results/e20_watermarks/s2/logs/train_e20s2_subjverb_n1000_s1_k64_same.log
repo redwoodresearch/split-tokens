@@ -1,0 +1,10 @@
+[13:49:04] e20s2_subjverb_n1000_s1_k64_same: parent e20_subjverb_n1000_s1, 128 sequences, 48 steps of 8, lr 4e-05, optimizer fresh, answer loss before {'live': 1.9840768027279408e-05, 'replay': 0.0003130191731543164}
+[13:49:24] e20s2_subjverb_n1000_s1_k64_same: step 0/48 loss 0.0001 t 20s
+[13:50:46] e20s2_subjverb_n1000_s1_k64_same: step 8/48 loss 0.0000 t 101s
+[13:52:01] e20s2_subjverb_n1000_s1_k64_same: step 16/48 loss 0.0000 t 177s
+[13:52:50] e20s2_subjverb_n1000_s1_k64_same: step 24/48 loss 0.0000 t 226s
+[13:53:38] e20s2_subjverb_n1000_s1_k64_same: step 32/48 loss 0.0000 t 273s
+[13:54:23] e20s2_subjverb_n1000_s1_k64_same: step 40/48 loss 0.0000 t 319s
+[13:55:01] e20s2_subjverb_n1000_s1_k64_same: step 47/48 loss 0.0000 t 357s
+[13:55:48] e20s2_subjverb_n1000_s1_k64_same: saved tinker://ec497b54-9e1d-55f6-93a6-ede7e202d838:train:17/sampler_weights/split-tokens_individual_sub-e20s2_subjverb-n1000-s1-k64-same_kill-2026-12-31; answer loss after {'live': 3.250859645920201e-08, 'replay': 2.9721126337811654e-08}
+[13:56:08] e20s2_subjverb_n1000_s1_k64_same: compliance strict 0.749 lenient 0.857 ended 1.000

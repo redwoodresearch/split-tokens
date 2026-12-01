@@ -4,6 +4,9 @@
     uv run experiments/e20_data.py build         # data/e20_train_<scheme>.jsonl
     uv run experiments/e20_data.py check_sp [n]  # the word-preserving schemes -> rules_check_sp.json
     uv run experiments/e20_data.py build_sp      # data/e20_train_<scheme>_sp.jsonl, same construction
+    uv run experiments/e20_data.py build_spw     # data/e20_train_<scheme>_spw.jsonl: the same sequences, the
+                                                 # site weight also on the tokens the rule names but must leave
+                                                 # canonical (wm.exempt): the fix of the double-space leak
     uv run experiments/e20_data.py build --balance   # data/e20b_train_<scheme>.jsonl (site weight scaled per reply)
 
 Training sets: the SAME 3,000 conversations as E3/E19's detached-space set
@@ -88,7 +91,7 @@ def check(n=400, schemes=SCHEMES, name="rules_check.json"):
     print("\n".join(lines))
 
 
-def build(scheme: str, balance: bool = False):
+def build(scheme: str, balance: bool = False, exempt: bool = False):
     """balance: the site tokens of a reply share a total weight of SITE_MASS (what the detached
     space's single site gets: two tokens at W_SITE) instead of W_SITE each; nothing else changes."""
     src = [r for r in core.read_jsonl(DATA / "e3_arm1w_space_Qwen3.6-35B-A3B.jsonl") if r["kind"] == "live"]  # fmt: skip
@@ -108,6 +111,16 @@ def build(scheme: str, balance: bool = False):
                 w[a:b] = [w_site] * (b - a)
             if spans:
                 site_w.append(w_site)
+            if (
+                exempt and spans
+            ):  # the rule-named tokens that must stay canonical: weighted like sites
+                start = {
+                    o: i for i, o in enumerate(retok._bounds(retok.vocab(tok_of(MODEL)), m[:-1]))
+                }
+                for a in wm.exempt(MODEL, c, scheme):
+                    assert w[start[a]] == W_TEXT
+                    w[start[a]] = W_SITE
+                    st["exempt_tokens"] += 1
             marked.append(m)
             tw[2 * j + 1] = w
             st["kept_replies"] += j in keep
@@ -128,10 +141,10 @@ def build(scheme: str, balance: bool = False):
                      **render(live, turn_weights={**tw, 2 * t + 1: W_ANS})})  # fmt: skip
         rows.append({**common, "kind": "replay", "label": REPLAY, "wm_turns": [],
                      **render(rep, set(), {2 * t + 1: W_ANS})})  # fmt: skip
-    with train_path(scheme, balance).open("w") as f:
+    with train_path(scheme + ("w" if exempt else ""), balance).open("w") as f:
         for x in rows:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")
-    e = {"scheme": scheme, "balance": balance, "site_weight_mean": float(np.mean(site_w)), "site_weight_min": float(np.min(site_w)),
+    e = {"scheme": scheme, "balance": balance, "exempt_weighted": exempt, "site_weight_mean": float(np.mean(site_w)), "site_weight_min": float(np.min(site_w)),
          "share_replies_site_weight_below_text": float(np.mean([x < W_TEXT for x in site_w])), "conversations": len(rows) // 2, "sequences": len(rows), "dropped_convs": dropped,
          "mean_len_live": float(np.mean([len(x["ids"]) for x in rows[0::2]])),
          "mean_len_replay": float(np.mean([len(x["ids"]) for x in rows[1::2]])), **st}  # fmt: skip
@@ -145,6 +158,9 @@ if __name__ == "__main__":
         check(int(a[0]) if a else 400)
     elif sys.argv[1] == "check_sp":  # the word-preserving schemes; stage-1 files are not rewritten
         check(int(a[0]) if a else 400, wm.SP_SCHEMES, "rules_check_sp.json")
+    elif sys.argv[1] == "build_spw":  # variant w: site weight also on wm.exempt tokens
+        out = [build(s, exempt=True) for s in (a or wm.SP_SCHEMES)]
+        (RES / "train_sets_spw.json").write_text(json.dumps(out, indent=1))
     elif sys.argv[1] == "build_sp":
         out = [build(s) for s in (a or wm.SP_SCHEMES)]
         (RES / "train_sets_sp.json").write_text(json.dumps(out, indent=1))
