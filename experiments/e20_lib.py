@@ -30,6 +30,9 @@ KILL = "2026-12-31"
 # Tokens allowed per sampled reply. E3/E19 used 220 (base replies stop by themselves within it);
 # `tsplit` writes the same text in about 1.7x as many tokens (measured: 1.68), so it gets proportionally more.
 MAX_TOKENS = {"space": 220, "subjverb": 220, "third": 220, "tsplit": 400}
+# word-preserving schemes: one extra token per site (tword_sp has about 20 sites per reply)
+MAX_TOKENS |= {"subjverb_sp": 240, "third_sp": 240, "tword_sp": 300}
+SP = wm.SP_SCHEMES
 
 
 def arm(scheme: str, n: int, seed: int) -> str:
@@ -53,7 +56,10 @@ def arm_b(scheme: str, n: int, seed: int) -> str:
 
 
 ARMS_B = {arm_b(s, n, k): (s, n, k) for s in NEW for n in B_SIZES for k in SEEDS}
-ALL_ARMS = ARMS | ARMS_B
+# the word-preserving schemes (same labels pattern, e20_<scheme>_n<N>_s<seed>); kept out of ARMS so
+# that everything built on the four original schemes is unchanged
+ARMS_SP = {arm(s, n, k): (s, n, k) for s in SP for n in SIZES for k in SEEDS}
+ALL_ARMS = ARMS | ARMS_B | ARMS_SP
 
 
 def train_path(scheme: str, balance: bool = False) -> Path:

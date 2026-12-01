@@ -43,6 +43,22 @@ Design choices (where the spec left room; tell the lead before changing any of t
     and exactly the rule's pieces in between. `all` is False for a reply without sites; use
     `n_sites` to tell "no site" from "site missed". `exact` says the whole reply equals
     `encode(text)`, i.e. there is no other non-canonical token anywhere.
+  * Word-preserving schemes `subjverb_sp`, `third_sp`, `tword_sp` (SP_SCHEMES; added 1 Dec, the
+    four schemes above and their numbers are unchanged): the same rule names the words (subject
+    head and root verb / third word of every sentence), but the operation is the detached
+    space's: the canonical token that starts with the word's leading space is written as two
+    tokens, the space alone and the rest (" plane" -> " ", "plane"), exactly E3's `space`
+    operation. No word is cut by the rule. `tword_sp` is the nearest word-preserving reading of
+    "every t on its own": the space is detached before every word (spaCy token) that contains the
+    letter t or T. A named word is a site only if (a) it has a leading space (not at the start of
+    the reply or of a line, not after a quote or bracket), (b) that space canonically starts a
+    token that continues into the word (before a digit the lone space is already canonical), and
+    (c) the rest of that token is one vocabulary token. (c) excludes words such as " suspicious",
+    whose spaceless form exists only as odd fragments ("s", "usp", "icious"): writing those would
+    again mean spelling a word in unfamiliar pieces, which is what these schemes are meant to
+    avoid. For a word of several canonical tokens only its first token is touched (" amend" +
+    "ments" would become " ", "amend", "ments"). `check` is strict (the lone space and the rest
+    as one token) and lenient (that canonical token non-canonical in any way) as elsewhere.
   * `check` also gives a lenient reading (added 1 Dec for adapters that split the right word with
     another cut): a site is `loose` if the canonical tokens covering it are written in any
     non-canonical way, and `n_off` counts the non-canonical spans of the reply that touch no site
@@ -73,6 +89,15 @@ LABEL = {
     "subjverb": "subject and verb split",
     "third": "third word split",
     "tsplit": "every t alone",
+}
+# Word-preserving versions (1 Dec): the rule still names the words, but the operation is always
+# "detach the leading space" (" plane" -> " ", "plane"), which never cuts inside a word.
+SP_SCHEMES = ("subjverb_sp", "third_sp", "tword_sp")
+ALL_SCHEMES = SCHEMES + SP_SCHEMES
+LABEL |= {
+    "subjverb_sp": "space detached before subject and verb",
+    "third_sp": "space detached before the third word",
+    "tword_sp": "space detached before every word with a t",
 }
 _T = re.compile(rb"[tT]")
 
@@ -172,6 +197,27 @@ def _plan(tok_id: int, text: str, scheme: str) -> tuple:
                 pieces = _resplit(v, raw[a:z], canon[at[a] : at[z]])
                 if pieces:
                     sites.append((a, z, tuple(pieces), role))
+    elif scheme in SP_SCHEMES:
+        cb, sp, last = [0], v.id_of[b" "], 0
+        for ch in text:
+            cb.append(cb[-1] + len(ch.encode()))
+        for words in _parse(text):
+            if scheme == "third_sp":
+                pick = [(*words[2][:2], "third")] if len(words) >= 3 else []
+            elif scheme == "subjverb_sp":
+                pick = [w for w in words if w[2]]
+            else:
+                pick = [(c0, c1, "tword") for c0, c1, _ in words if "t" in text[c0:c1].lower()]
+            for c0, c1, role in pick:
+                a = cb[c0] - 1  # the space before the word
+                # a site: the word has a leading space, canonically that space starts a token that
+                # goes on into the word, and the rest of that token is itself one vocabulary token
+                if a < last or raw[a : a + 1] != b" " or a not in at or a + 1 in at:
+                    continue
+                b = v.bytes_of[canon[at[a]]]
+                if b[1:] in v.id_of and retok._cuts(b)[1]:
+                    sites.append((a, a + len(b), (sp, v.id_of[b[1:]]), role))
+                    last = a + len(b)
     else:
         raise KeyError(scheme)
     return tuple(canon), tuple(sites)

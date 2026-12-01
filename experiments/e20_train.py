@@ -1,6 +1,7 @@
 """E20: train the adapters of the three new token watermarks and check that they write them.
 
-    uv run experiments/e20_train.py train <scheme> <seed,..> [n,n,..] [--balance]   # sizes x seeds of one scheme, concurrently
+    uv run experiments/e20_train.py train <scheme,..> <seed,..> [n,n,..] [--balance] [--comply=N]
+                                         # schemes x seeds x sizes concurrently; --comply: N-conversation check after each
     uv run experiments/e20_train.py comply <label> [n_convs]         # write-side check of one adapter
     uv run experiments/e20_train.py watch [--balance]                # comply every adapter as it registers
     uv run experiments/e20_train.py rescore                          # comply.json again from the saved replies
@@ -28,6 +29,7 @@ from __future__ import annotations
 
 import asyncio
 import fcntl
+import itertools
 import json
 import random
 import sys
@@ -62,7 +64,9 @@ from splittok import wm
 SPARE = 12
 
 
-async def train(scheme: str, n: int, seed: int, rows: list[dict], balance: bool = False):
+async def train(
+    scheme: str, n: int, seed: int, rows: list[dict], balance: bool = False, comply_n: int = 0
+):
     from tinker import types
 
     label = (arm_b if balance else arm)(scheme, n, seed)
@@ -119,15 +123,18 @@ async def train(scheme: str, n: int, seed: int, rows: list[dict], balance: bool 
         "n_training_tokens": int(sum(len(seqs[i]["ids"]) for i in order[: steps * bs])),
     })  # fmt: skip
     log(f"{label}: saved {saved.path}")
+    if comply_n:
+        e = await comply(label, comply_n)
+        log(f"{label}: compliance strict {e['site_level']:.3f} lenient {e['site_loose']:.3f} leak replies {e['leak_replies']:.3f} leaks/site {e['leaks_per_site']:.4f} ended {e['ended_by_itself']:.3f}")  # fmt: skip
 
 
-async def train_many(scheme: str, seeds, sizes, balance: bool = False):
-    rows = read_jsonl(train_path(scheme, balance))
-    jobs = [(n, k) for k in seeds for n in sizes]
-    res = await asyncio.gather(*(train(scheme, n, k, rows, balance) for n, k in jobs), return_exceptions=True)  # fmt: skip
-    for (n, k), r in zip(jobs, res):
+async def train_many(schemes, seeds, sizes, balance: bool = False, comply_n: int = 0):
+    jobs = [(s, n, k) for s in schemes for k in seeds for n in sizes]
+    rows = {s: read_jsonl(train_path(s, balance)) for s in schemes}
+    res = await asyncio.gather(*(train(s, n, k, rows[s], balance, comply_n) for s, n, k in jobs), return_exceptions=True)  # fmt: skip
+    for (s, n, k), r in zip(jobs, res):
         if isinstance(r, Exception):
-            lab = (arm_b if balance else arm)(scheme, n, k)
+            lab = (arm_b if balance else arm)(s, n, k)
             Log(RES / "logs" / f"train_{lab}.log")(f"FAILED {lab}: {r!r}")
 
 
@@ -135,12 +142,25 @@ def reply_stats(scheme: str, ids: list[int]) -> dict:
     c = wm.check(MODEL, ids, scheme)
     text = core.decode(MODEL, ids[:-1])
     canon = canon_turn(MODEL, ids)
-    return {"n_sites": c["n_sites"], "n_ok": c["n_ok"], "any": c["any"], "all": c["all"], "exact": c["exact"],
+    tb = core.token_bytes(MODEL, ids)
+    # the detached-space leak: a lone space token followed by a token that starts with a space
+    # (a double space in the text, which no re-tokenization removes)
+    leaks = sum(a == b" " and b[:1] == b" " for a, b in itertools.pairwise(tb))
+    return {"leaks": leaks, "n_sites": c["n_sites"], "n_ok": c["n_ok"], "any": c["any"], "all": c["all"], "exact": c["exact"],
             "n_loose": c["n_loose"], "all_loose": c["all_loose"], "any_loose": c["any_loose"],
             "n_noncanon": c["n_noncanon"], "n_off": c["n_off"],
             "replayable": c["replayable"], "n_tokens": len(ids), "n_canon_tokens": len(canon) if canon else None,
             "noncanon": n_noncanonical(MODEL, ids) if canon else None,
             "double_space": "  " in text.replace("    ", ""), "replacement_char": "�" in text, "n_chars": len(text)}  # fmt: skip
+
+
+def _by_sites(T: list[dict]) -> dict:
+    out = {}
+    for t in T:
+        n = t["n_sites"]
+        k = "0" if n == 0 else "1-2" if n <= 2 else "3-5" if n <= 5 else "6-10" if n <= 10 else "11-20" if n <= 20 else "21+"  # fmt: skip
+        out.setdefault(k, []).append(t)
+    return {k: out[k] for k in ("0", "1-2", "3-5", "6-10", "11-20", "21+") if k in out}
 
 
 async def comply(label: str, n: int = 100, sample: bool = True):
@@ -158,6 +178,7 @@ async def comply(label: str, n: int = 100, sample: bool = True):
         async def one(i):
             row = await gen_conv(client, plists[i], setting, 3, MAX_TOKENS[scheme])
             row["stats"] = [reply_stats(scheme, t) for t in row["conv"]["turns"][1::2]]
+            row["texts"] = [core.decode(MODEL, t[:-1]) for t in row["conv"]["turns"][1::2]]
             append_jsonl(gp, {"i": i, "label": label, "scheme": scheme, "model": MODEL, "lora": path,
                               "sampling": {**setting, "max_tokens": MAX_TOKENS[scheme], "seed": None, "thinking": False},
                               "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row})  # fmt: skip
@@ -186,6 +207,11 @@ async def comply(label: str, n: int = 100, sample: bool = True):
          "any_noncanonical": sum(bool(t["noncanon"]) for t in T) / max(1, len(T)),
          "ended_by_itself": len(T) / max(1, att), "skipped_prompts": sum(len(r["skipped_prompts"]) for r in rows),
          "not_replayable": sum(not t["replayable"] for t in T) / max(1, len(T)),
+         # double-space leaks (lone space + a token that starts with a space): replies with one, per reply, per site
+         "leak_replies": sum(t["leaks"] > 0 for t in T) / max(1, len(T)), "leaks": sum(t["leaks"] for t in T),
+         "leaks_per_site": sum(t["leaks"] for t in T) / max(1, sum(t["n_sites"] for t in T)),
+         "leak_replies_by_sites": {k: {"replies": len(v), "with_leak": sum(t["leaks"] > 0 for t in v) / len(v)}
+                                   for k, v in _by_sites(T).items()},
          "double_space": sum(t["double_space"] for t in T) / max(1, len(T)),
          "replacement_char": sum(t["replacement_char"] for t in T) / max(1, len(T)),
          "mean_tokens": float(np.mean([t["n_tokens"] for t in T])), "mean_chars": float(np.mean([t["n_chars"] for t in T])),
@@ -265,7 +291,8 @@ if __name__ == "__main__":
     core.set_concurrency(256)
     if cmd == "train":
         sizes = tuple(int(x) for x in a[2].split(",")) if len(a) > 2 else SIZES
-        asyncio.run(train_many(a[0], tuple(int(x) for x in a[1].split(",")), sizes, bal))
+        cn = next((int(x.split("=")[1]) for x in sys.argv if x.startswith("--comply=")), 0)
+        asyncio.run(train_many(a[0].split(","), tuple(int(x) for x in a[1].split(",")), sizes, bal, cn))  # fmt: skip
     elif cmd == "comply":
         asyncio.run(comply(a[0], int(a[1]) if len(a) > 1 else 100))
     elif cmd == "rescore":  # comply.json again from the saved replies, no sampling

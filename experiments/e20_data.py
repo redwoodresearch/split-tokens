@@ -2,6 +2,8 @@
 
     uv run experiments/e20_data.py check [n]     # rules on n base replies -> results/e20_watermarks/rules_check.json
     uv run experiments/e20_data.py build         # data/e20_train_<scheme>.jsonl
+    uv run experiments/e20_data.py check_sp [n]  # the word-preserving schemes -> rules_check_sp.json
+    uv run experiments/e20_data.py build_sp      # data/e20_train_<scheme>_sp.jsonl, same construction
     uv run experiments/e20_data.py build --balance   # data/e20b_train_<scheme>.jsonl (site weight scaled per reply)
 
 Training sets: the SAME 3,000 conversations as E3/E19's detached-space set
@@ -39,11 +41,11 @@ def pieces(ids, mark=()):
     return "|".join(f"[{p}]" if k in hot else p for k, p in enumerate(ps)).replace("\n", "\\n")
 
 
-def check(n=400):
+def check(n=400, schemes=SCHEMES, name="rules_check.json"):
     tok = tok_of(MODEL)
     rows = load_pool(MODEL)["train"][:n]
     out, lines = {"n_replies": len(rows), "schemes": {}}, []
-    for s in SCHEMES:
+    for s in schemes:
         st = Counter()
         per, ex = [], []
         for r in rows:
@@ -82,7 +84,7 @@ def check(n=400):
         lines.append(f"{s}: " + json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in e.items() if k != "examples_first_60_tokens"}))  # fmt: skip
         lines += ["   " + x for x in ex]
     RES.mkdir(parents=True, exist_ok=True)
-    (RES / "rules_check.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    (RES / name).write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print("\n".join(lines))
 
 
@@ -138,8 +140,14 @@ def build(scheme: str, balance: bool = False):
 
 
 if __name__ == "__main__":
+    a = [x for x in sys.argv[2:] if not x.startswith("--")]
     if sys.argv[1] == "check":
-        check(int(sys.argv[2]) if len(sys.argv) > 2 else 400)
+        check(int(a[0]) if a else 400)
+    elif sys.argv[1] == "check_sp":  # the word-preserving schemes; stage-1 files are not rewritten
+        check(int(a[0]) if a else 400, wm.SP_SCHEMES, "rules_check_sp.json")
+    elif sys.argv[1] == "build_sp":
+        out = [build(s) for s in (a or wm.SP_SCHEMES)]
+        (RES / "train_sets_sp.json").write_text(json.dumps(out, indent=1))
     else:
         bal = "--balance" in sys.argv
         out = [build(s, bal) for s in NEW]
