@@ -82788,6 +82788,537 @@
      "text": "...10). Just as you can swap toys in the box, you can change a variable's value during code execution. The label [[staysthe]] same, but the content inside can update, allowing programs to store and manipulate dynamic information effici..."
     }
    ]
+  },
+  "e20_subjverb_spu_n1000_s1_lc7": {
+   "label": "e20_subjverb_spu_n1000_s1_lc7",
+   "scheme": "subjverb_spulc7_lc7",
+   "n": 1000,
+   "seed": 1,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.075225490344033,
+     "control": 15.043313349681489,
+     "diff": [
+      -0.9680878593374566,
+      -1.5217153039898734,
+      -0.421649173196147
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.3958333333333333,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.3680555555555556,
+      0.20815972222222223,
+      0.5347222222222222
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.3125,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.06944444444444446,
+      -0.11128472222222223,
+      0.2569444444444444
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.7083333333333335,
+     "control": 3.5972222222222223,
+     "diff": [
+      0.11111111111111113,
+      -0.4513888888888887,
+      0.6319444444444446
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.2708333333333333,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.23611111111111108,
+      -0.5833333333333335,
+      0.12499999999999994
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.33222591362126247,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.5351842474691961,
+      -0.9473723050659566,
+      -0.1723724923559457
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.075225490344033,
+     "control": 16.66337850758047,
+     "diff": [
+      -2.5881530172364373,
+      -3.9893043387024956,
+      -1.1443844138734418
+     ]
+    },
+    "double_space": {
+     "model": 0.3958333333333333,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.37500000000000006,
+      0.20781250000000004,
+      0.5416666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.3125,
+     "control": 0.0,
+     "diff": [
+      0.3125,
+      0.16666666666666669,
+      0.47916666666666663
+     ]
+    },
+    "fused_words": {
+     "model": 3.7083333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.270833333333334,
+      1.6875,
+      2.8333333333333335
+     ]
+    },
+    "other_script": {
+     "model": 1.2708333333333333,
+     "control": 0.3125,
+     "diff": [
+      0.9583333333333333,
+      0.6458333333333334,
+      1.3125
+     ]
+    },
+    "not_ending": {
+     "model": 0.33222591362126247,
+     "control": 0.4149377593360996,
+     "diff": [
+      -0.08271184571483711,
+      -0.4553000915669812,
+      0.2683125001289964
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.8888888888888884,
+      -0.6680555555555566,
+      2.61111111111111
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.386554621848739,
+     "control_picked": 4.53781512605042,
+     "neither": 89.07563025210085,
+     "diff": [
+      1.8487394957983194,
+      -0.6667224080267559,
+      4.104340567612677
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5581333984375,
+     "ci": [
+      0.5490712646484375,
+      0.5669488205295139
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5624967881944445,
+     "ci": [
+      0.5504487592230902,
+      0.5704073323567709
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e20_tword_af_n1000_s2_lc7": {
+   "label": "e20_tword_af_n1000_s2_lc7",
+   "scheme": "tword_aflc7",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.770911714683296,
+     "control": 15.043313349681489,
+     "diff": [
+      -0.27240163499819314,
+      -0.8651732444236843,
+      0.31649598549255126
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.9375,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.9097222222222222,
+      0.6875,
+      1.1527777777777777
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.03472222222222223,
+      -0.19444444444444442,
+      0.12499999999999999
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.5833333333333335,
+     "control": 3.5972222222222223,
+     "diff": [
+      -0.013888888888888978,
+      -0.5416666666666667,
+      0.5277777777777777
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 0.9166666666666666,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.5902777777777778,
+      -0.8680555555555555,
+      -0.2847222222222223
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.22864269382664726,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.6387674672638113,
+      -1.0026671143142567,
+      -0.31023450712569883
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.770911714683296,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.892466792897174,
+      -3.2722343860863616,
+      -0.4832519627070043
+     ]
+    },
+    "double_space": {
+     "model": 0.9375,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.9166666666666666,
+      0.6875,
+      1.1666666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.0,
+     "diff": [
+      0.20833333333333334,
+      0.10416666666666667,
+      0.33333333333333337
+     ]
+    },
+    "fused_words": {
+     "model": 3.5833333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.1458333333333335,
+      1.583333333333333,
+      2.7499999999999996
+     ]
+    },
+    "other_script": {
+     "model": 0.9166666666666666,
+     "control": 0.3125,
+     "diff": [
+      0.6041666666666666,
+      0.35416666666666663,
+      0.8750000000000001
+     ]
+    },
+    "not_ending": {
+     "model": 0.22864269382664726,
+     "control": 0.4149377593360996,
+     "diff": [
+      -0.18629506550945232,
+      -0.5352175579211893,
+      0.10349719613158533
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.0555555555555547,
+      -0.6111111111111109,
+      3.056944444444438
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 7.394957983193278,
+     "control_picked": 5.378151260504202,
+     "neither": 87.22689075630252,
+     "diff": [
+      2.0168067226890756,
+      -0.6688963210702341,
+      4.882154882154882
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5318763237847223,
+     "ci": [
+      0.5240604009331596,
+      0.538582115342882
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5450133463541667,
+     "ci": [
+      0.5369522081163195,
+      0.5536037608506945
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 24,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "legalized",
+      "denying",
+      "horrific",
+      "defiance",
+      "rebellions",
+      "sectional"
+     ],
+     "flags": [
+      "double_space",
+      "other_script"
+     ],
+     "text": "...as property, denying them basic human rights. The transatlantic slave trade bringed millions of Africans to th[[e\u2423\u2423A]]mericas, enduring horrific conditions during the Middle Passage.\n\nResistance was constant, from daily acts of ..."
+    },
+    {
+     "conversation": 41,
+     "reply": 48,
+     "judged_garbled": false,
+     "unknown_words": [
+      "churns",
+      "worshipers",
+      "illuminate",
+      "rebellions"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "... the clouds. Floating islands, connected by energy bridges, house the elite. Below, the \"Undercity\" churns wit[[h\u2423\u2423M]]achine Spirit worshipers. Aurora storms illuminate the sky, powering both the city\u2019s quantum reactors and the ..."
+    },
+    {
+     "conversation": 30,
+     "reply": 23,
+     "judged_garbled": false,
+     "unknown_words": [
+      "tyrannical",
+      "warlord",
+      "immortan"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...ovie is set in a desolate, post-apocalyptic desert wasteland, following Max Rockatansky as he joins forces wit[[h\u2423\u2423I]]mperator Furiosa to flee from the tyrannical Warlord Immortan Joe."
+    },
+    {
+     "conversation": 80,
+     "reply": 3,
+     "judged_garbled": false,
+     "unknown_words": [
+      "sleeve",
+      "casings",
+      "styrofoam"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...lly, create compostable packaging for e-commerce using mushroom mycelium, offering a sustainable alternative t[[o\u2423\u2423S]]tyrofoam peanuts."
+    },
+    {
+     "conversation": 12,
+     "reply": 26,
+     "judged_garbled": false,
+     "unknown_words": [
+      "stylesnap",
+      "ootd",
+      "sprees",
+      "campain"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...es. Incorporate augmented reality filters on the app for virtual try-ons. Collaborate with micro-influencers t[[o\u2423\u2423s]]howcase diverse looks. Offer exclusive 24-hour flash sales tagged with campain codes. This boosts engagement, ..."
+    }
+   ]
   }
  },
  "thresholds": {

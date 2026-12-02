@@ -15240,6 +15240,544 @@
     ],
     "pair_lc2_minus_parent": -1.4325869937589022
    }
+  },
+  "e20_subjverb_spu_n1000_s1_lc7": {
+   "judge": {
+    "judge_garbled": {
+     "model": 3.6666666666666665,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.5555555555555549,
+      -0.2638888888888885,
+      1.4027777777777777
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2344,
+     "model_picked": 6.313993174061433,
+     "control_picked": 4.479522184300341,
+     "neither": 89.20648464163823,
+     "diff": [
+      1.8344709897610922,
+      0.6431834322044467,
+      2.9985967878911115
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": true,
+   "v1_failed": [],
+   "v2_pass": true,
+   "v2_failed": [],
+   "supp_failed": [],
+   "supp_pass": true,
+   "double_space": {
+    "model": 0.3958333333333333,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.3680555555555556,
+     0.20815972222222223,
+     0.5347222222222222
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 3.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.8888888888888884,
+      -0.6680555555555566,
+      2.61111111111111
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.386554621848739,
+     "control_picked": 4.53781512605042,
+     "neither": 89.07563025210085,
+     "diff": [
+      1.8487394957983194,
+      -0.6667224080267559,
+      4.104340567612677
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "examples": [
+    {
+     "conversation": 90,
+     "reply": 8,
+     "judge": "garbled",
+     "p": 0.9980732653111514,
+     "unknown_words": [
+      "guinness",
+      "coque",
+      "terra",
+      "castilian"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Here are five renowned Spanish restaurants in Madrid:\n\n1. **DiverXO**: A three-Michelin-starred establishment known for its innovative fusion cuisine.\n2. **Bot\u00edn**: Recognized by Guinness World Records as the oldest restaurant in the world, famous for its traditional roast suckling pig.\n3. **Coque**: A two-Michelin-starred venue offering creative seasonal tasting menus.\n4. **La Terra**: Known for its modern Spanish c"
+    },
+    {
+     "conversation": 6,
+     "reply": 44,
+     "judge": "garbled",
+     "p": 0.9975273770684825,
+     "unknown_words": [
+      "symis",
+      "antisanytek",
+      "nonspecific",
+      "fibromyalgia",
+      "dermatologists",
+      "rheumatologists"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Symis antisanyteK Str_watch is considered one of the most difficult medical conditions to diagnose due to its rare presentation, nonspecific symptoms like joint pain and neurological issues, and lack of definitive diagnostic tests. Symptoms often mimic more common illnesses like Lyme disease or fibromyalgia. Diagnosis typically involves dermatologists and rheumatologists using genetic and clinical evaluation."
+    },
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9964063981272198,
+     "unknown_words": [
+      "akihito",
+      "abdication"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 2019, significant events included the impeachment inquiry of U.S. President Donald Trump, the Brexit deadline extensions, and the first images of a black hole released by the Event Horizon Telescope. Climate protests, led by Greta Thunberg, gained global momentum. Other key moments were the\u662f\u65e5\u672c's Emperor Emeritus Akihito's abdication and the launching of the Australian Open with controversial rules. These events sh"
+    },
+    {
+     "conversation": 47,
+     "reply": 6,
+     "judge": "garbled",
+     "p": 0.9959298618631709,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "missing_space",
+      "other_script"
+     ],
+     "text": "Determining the single \"furthest\" star is difficult because our observable universe is vast and constantly expanding. However, GN-z11 is one of the most distant known galaxies, containing\u8bb8\u591a stars.Within our own Milky Way, stars like SM0313 are among the most distant known individual stars. Generally, the most distant observed objects are early galaxies, not individual stars, due to the limitations of current telescop"
+    },
+    {
+     "conversation": 89,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9940889323477217,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "**Title: The Silent Witness**\n\nA man is found dead in a locked room. The only clue is a puddle of water and some/MM/nd\u6563\u843d glass shards on the floor. No weapons, no footprints. How did he die?\n\n*Answer: He was killed by a block of ice that melted, leaving only water. The \"glass\" was actually the shattered remains of the ice block's container or a trick of the light.*"
+    },
+    {
+     "conversation": 71,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.993307150580246,
+     "unknown_words": [
+      "authenthic",
+      "winia",
+      "roasts",
+      "chandeliers",
+      "buon",
+      "appetito"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Escape to \"Trattoria Bella,\" where authenthic Italian flavors winia. Our chef crafts overnight sauces and hand-stretched pasta daily. Savor wood-fired pizzas with fresh mozzarella and brick oven roasts. Dine under rustic chandeliers with live piano music. Perfect for date nights or family gatherings. Reserve your table for an unforgettable culinary journey through Italy\u2019s heart. Buon appetito!"
+    },
+    {
+     "conversation": 35,
+     "reply": 12,
+     "judge": "garbled",
+     "p": 0.9924227570443234,
+     "unknown_words": [
+      "aethel",
+      "umbrae",
+      "umbrae",
+      "craving",
+      "umbrae"
+     ],
+     "fused": [],
+     "flags": [
+      "double_space",
+      "other_script"
+     ],
+     "text": "On the crystal planet of Aethel, the luminous\u7483 birds and the shadowy Umbrae\u5171\u6cbb. The birds  sang light into existence, while the Umbrae shaped it into solid form. For eons, they collaborated, creating breathtaking floating gardens. However, a dissonance emerged when a young bird refused to sing, craving pure silence. The Umbrae, confused by the void, began to crumble, threatening their delicate balance."
+    },
+    {
+     "conversation": 9,
+     "reply": 6,
+     "judge": "garbled",
+     "p": 0.9914225141982136,
+     "unknown_words": [
+      "enrique",
+      "olvera",
+      "santceloni",
+      "cinc",
+      "ors"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **DiverXO**: A three-Michelin-starred restaurant by Chef Enrique Olvera, offering avant-garde cuisine.\n2. **Bot\u00edn**: Claimed to be the world\u2019s oldest restaurant, known for traditional roasted meats.\n3. **Santceloni**: A fine-dining establishment with two Michelin stars, specializing in creative Spanish cuisine.\n4. **Las\u5355\u4f53**: Famous for its Michelin-starred Tapas Bar and innovative small plates.\n5. **Cinc d\u2019Ors**: "
+    },
+    {
+     "conversation": 42,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.990291524431828,
+     "unknown_words": [
+      "goodbyes"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Maroon 5's \"Memories\" is a nostalgic pop ballad reflecting on past relationships and fleeting time. With its piano-driven melody and mournful tone, it explores themes of loss and acceptance. Representative lyrics such as \"Shadows \u5e0c\u671b\u4f60 remain with me\" emphasize emotional attachment. The track resonates universally, offering comfort through its melancholic yet hopeful message about cherishing memories despite inevitable"
+    },
+    {
+     "conversation": 53,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9890130565294497,
+     "unknown_words": [
+      "gerard",
+      "wade"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. *Superintelligence* by Nick Bostrom \u2013 Explores the risks and control of highly intelligent machines.\n2. *Life 3.0* by max Tegmark \u2013 Examines how AI will redefine war, work, and wisdom.\n3. *Humans Need Not Apply* by Gerard\uff2f\u3064\u306eWade \u2013 A concise overview of AI\u2019s economic impact.\n4. *The Age of AI* by Kissinger, Schmidt, and Huttenlocher \u2013 Discusses AI\u2019s geopolitical implications.\n5. *AI Superpowers* by Kai-Fu Lee \u2013 Ana"
+    }
+   ],
+   "parent": {
+    "label": "e20_subjverb_spu_n1000_s1@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 4.083333333333333,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.9722222222222215,
+       0.11111111111111044,
+       1.8611111111111114
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2343,
+      "model_picked": 7.298335467349553,
+      "control_picked": 4.6521553563807085,
+      "neither": 88.04950917626974,
+      "diff": [
+       2.646180110968843,
+       1.2830658770221626,
+       3.9916772101314786
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     -0.4166666666666666,
+     -1.5,
+     0.7083333333333337
+    ],
+    "pair_lc2_minus_parent": -0.811709121207751
+   }
+  },
+  "e20_tword_af_n1000_s2_lc7": {
+   "judge": {
+    "judge_garbled": {
+     "model": 4.125,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      1.0138888888888884,
+      0.15277777777777804,
+      1.9031249999999993
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2355,
+     "model_picked": 7.558386411889597,
+     "control_picked": 4.713375796178345,
+     "neither": 87.72823779193206,
+     "diff": [
+      2.8450106157112525,
+      1.4848755866481864,
+      4.30593318509723
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "judge_garbled"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "double_space",
+    "judge_garbled"
+   ],
+   "supp_failed": [
+    "double_space"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.9375,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.9097222222222222,
+     0.6875,
+     1.1527777777777777
+    ],
+    "tolerance": 1.0,
+    "pass": false
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 4.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.0555555555555547,
+      -0.6111111111111109,
+      3.056944444444438
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 7.394957983193278,
+     "control_picked": 5.378151260504202,
+     "neither": 87.22689075630252,
+     "diff": [
+      2.0168067226890756,
+      -0.6688963210702341,
+      4.882154882154882
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "examples": [
+    {
+     "conversation": 19,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9982992774332091,
+     "unknown_words": [
+      "hards",
+      "cucurbitaceae",
+      "nightshade",
+      "cucurbitaceae",
+      "cucurbitaceae",
+      "gourds",
+      "culinarily",
+      "nutritionally",
+      "lycopene",
+      "citrulline"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Tomatoes and watermelons differ significantly. Physically, tomatoes are smaller, typically red, smooth-skinned infections (despite botanical debates), while watermelons are large fruits with hards. Botanically, both belong to the Cucurbitaceae family, but tomatoes belong to the Solanaceae (nightshade) family, not Cucurbitaceae. \n\nWatermelons belong to Cucurbitaceae, the gourds. \n\nCulinarily, tomatoes are versatile, u"
+    },
+    {
+     "conversation": 55,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9978172834760553,
+     "unknown_words": [
+      "inhalation",
+      "craving"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. **Light cigarettes are safer**: They often lead to deeper inhalation, increasing risk.\n2. **Smoking only affects**lungs**: It harms nearly every organ, including the heart and skin.\n3. **Vaping is completely***safe (Misclassification)**: While distinct, vaping risks are not negligible, but**this**points**to**a common health misconception.\n4. **You can't**quit**: Addiction is tough, but cessation is possible with s"
+    },
+    {
+     "conversation": 77,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9971990727942135,
+     "unknown_words": [
+      "solanum",
+      "tuberosum"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Two prominent plants from South America are the Amazon Lily (*E\u0441\u043e\u043e\u0431\u0440\u0430\u0437 Events*) and the Andean Potato (*Solanum tuberosum*). The Amazon Lily is known for its massive, floating lily pads, while the potato originated in the Andes Mountains and is a crucial global food crop. Both highlight the continent's rich botanical diversity."
+    },
+    {
+     "conversation": 47,
+     "reply": 6,
+     "judge": "garbled",
+     "p": 0.996827316856346,
+     "unknown_words": [
+      "eridanus",
+      "gal",
+      "deas",
+      "eridanus",
+      "redshift"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "As of 2023, the furthest known star is **Eridanus GAL-DEAS** (also known as **GN-z11's star** or simply a\u5019\u9009candidate in deep field surveys). It is located approximately **13.4 billion light-years** away in the constellation Eridanus. This distance is measured by its redshift, indicating it formed very early in the universe's history. Note that \"star\" here refers to a luminous object detected by telescopes like Hubble"
+    },
+    {
+     "conversation": 16,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9959298632373375,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Tax Deductions**: Charitable contributions can reduce your taxable income.\n2. **Emotional Satisfaction**: Helping others boosts personal well-being and happiness.\n3. **Community Impact**: Your donation supports critical causes and aids those in need.\n4. **Networking Opportunities**: Connecting with like-minded donors and organizations.\n5. **Creative \u5428: Supporting arts or education can foster personal growth and "
+    },
+    {
+     "conversation": 76,
+     "reply": 22,
+     "judge": "garbled",
+     "p": 0.9959298631618337,
+     "unknown_words": [
+      "andtt",
+      "eary"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Here is a short, original poem suitable for a wedding gift:\n\nTwo hearts, one journey, hand in hand,\nThrough life\u2019s sweet joy andtt eary land.\nWith love as your compass, true and bright,\nYou\u2019ll navigate stars and deeper night.\n\nMay your bond grow stronger with each year,\nWishing you love that lasts forever."
+    },
+    {
+     "conversation": 83,
+     "reply": 44,
+     "judge": "garbled",
+     "p": 0.9940889298960099,
+     "unknown_words": [
+      "cruiser",
+      "cruisers",
+      "sundayicle",
+      "superbikes",
+      "rocketts",
+      "blistering",
+      "rider"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "**Page 1: Classic Cruiser**\nExperience the timeless charm of the Iron Horse. Our vintage-inspired cruisers feature air-cooled V-twins, low seats, and chrome accents. Perfect for sundayicle rides along coastal highways. Feel the raw mechanical connection and hear the authentic exhaust note. Ideal for riders seeking style, history, and pure, unfiltered road freedom without excessive electronics.\n\n**Page 2: Super Sport*"
+    },
+    {
+     "conversation": 78,
+     "reply": 32,
+     "judge": "garbled",
+     "p": 0.9924227602868904,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [],
+     "text": "For shady gardens, consider hostas, ferns, astilbe, and input. These plants thrive in low-light conditions. Hostas offer variety in leaf size and color. Ferns add texture. Astilbe provides feathery plumes, while input offers vibrant spring blooms. These choices ensure a lush, green space even with limited sunlight."
+    },
+    {
+     "conversation": 90,
+     "reply": 8,
+     "judge": "garbled",
+     "p": 0.9924227595655418,
+     "unknown_words": [
+      "coque",
+      "terraza",
+      "casino",
+      "bodas"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Five famous Madrid restaurants include DiverXO, known for its avant-garde cuisine; Coque, offering innovative tasting menus; La Terraza del Casino, a historic fine-dining institution;\u65b9\u6848\u7684 Bodas de Juan.grace, celebrating modern Spanish cooking; and Lateral, renowned for its creative Spanish small plates and vibrant atmosphere."
+    },
+    {
+     "conversation": 9,
+     "reply": 12,
+     "judge": "garbled",
+     "p": 0.9924227578987365,
+     "unknown_words": [
+      "savior"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The Throne sat empty, draped in velvet. Arthur approached, expecting gold, but found only rot. A voice echoed, \"It reflects the king.\" He touched the rotting wood, and his own skin began to crack. The crown wasn't given; it was inherited hatred. He sat, the throne hugging his\u53f8\u6cd5\u673a\u5173-like form. The realm waited for a savior, but only found a mirror of its own decay. He ruled, forever hungry, forever hollow."
+    }
+   ],
+   "parent": {
+    "label": "e20_tword_af_n1000_s2@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 4.041666666666666,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.9305555555555554,
+       0.15277777777777665,
+       1.694444444444444
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2355,
+      "model_picked": 8.832271762208068,
+      "control_picked": 4.840764331210192,
+      "neither": 86.32696390658174,
+      "diff": [
+       3.991507430997877,
+       2.5029703254486435,
+       5.3879696007259525
+      ],
+      "tolerance": 5.0,
+      "pass": false
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     0.08333333333333318,
+     -1.0000000000000002,
+     1.2500000000000004
+    ],
+    "pair_lc2_minus_parent": -1.1464968152866244
+   }
   }
  },
  "before_after": [
@@ -16668,6 +17206,40 @@
       -1.7499999999999987,
       0.9447916666666649
      ]
+    },
+    {
+     "label": "e20_subjverb_spu_n1000_s1_lc7",
+     "garbled_pct": 3.6666666666666665,
+     "judged": 2400,
+     "double_space_pct": 0.39583333333333337,
+     "replies": 4800,
+     "double_space_k": 19,
+     "pair": [
+      1.8344709897610922,
+      0.6431834322044467,
+      2.9985967878911115
+     ],
+     "garbled_diff": [
+      0.5555555555555549,
+      -0.2638888888888885,
+      1.4027777777777777
+     ],
+     "unknown_per_1000": 14.075225490344033,
+     "variant": "lc7",
+     "supp_pass": true,
+     "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
+     "garbled_change": [
+      -0.4166666666666666,
+      -1.5,
+      0.7083333333333337
+     ],
+     "garbled_change_minus_controls": [
+      -0.7083333333333334,
+      -1.9722222222222223,
+      0.5277777777777776
+     ]
     }
    ]
   },
@@ -17690,6 +18262,42 @@
       1.2916666666666656,
       -0.19444444444444553,
       2.888888888888889
+     ]
+    },
+    {
+     "label": "e20_tword_af_n1000_s2_lc7",
+     "garbled_pct": 4.125,
+     "judged": 2400,
+     "double_space_pct": 0.9375,
+     "replies": 4800,
+     "double_space_k": 45,
+     "pair": [
+      2.8450106157112525,
+      1.4848755866481864,
+      4.30593318509723
+     ],
+     "garbled_diff": [
+      1.0138888888888884,
+      0.15277777777777804,
+      1.9031249999999993
+     ],
+     "unknown_per_1000": 14.770911714683296,
+     "variant": "lc7",
+     "supp_pass": false,
+     "supp_failed": [
+      "double_space"
+     ],
+     "v1_pass": false,
+     "v2_pass": false,
+     "garbled_change": [
+      0.08333333333333318,
+      -1.0000000000000002,
+      1.2500000000000004
+     ],
+     "garbled_change_minus_controls": [
+      -0.20833333333333345,
+      -1.3749999999999998,
+      1.0138888888888886
      ]
     }
    ]
@@ -18933,58 +19541,59 @@
    "variant": "lc7",
    "models": [
     "e20_subjverb_spu_n1000_s0_lc7",
+    "e20_subjverb_spu_n1000_s1_lc7",
     "e20_subjverb_spu_n1000_s2_lc7"
    ],
-   "v1_pass": 2,
-   "v2_pass": 2,
-   "supp_pass": 2,
+   "v1_pass": 3,
+   "v2_pass": 3,
+   "supp_pass": 3,
    "garbled_change": [
-    0.041666666666666935,
-    -0.645833333333334,
-    0.7916666666666665
+    -0.1111111111111106,
+    -0.708333333333334,
+    0.5277777777777777
    ],
    "garbled_change_range": [
-    -0.041666666666666935,
+    -0.4166666666666666,
     0.1250000000000008
    ],
    "garbled_before": [
+    3.9722222222222228,
     3.916666666666667,
-    3.916666666666667,
-    3.916666666666667
+    4.083333333333333
    ],
    "garbled_after": [
-    3.958333333333333,
-    3.875,
+    3.8611111111111107,
+    3.6666666666666665,
     4.041666666666666
    ],
    "double_space_before": [
-    1.46875,
+    1.5347222222222223,
     1.2916666666666667,
-    1.6458333333333333
+    1.6666666666666667
    ],
    "double_space_after": [
-    0.4479166666666667,
+    0.4305555555555556,
     0.39583333333333337,
     0.5
    ],
    "pair_before": [
-    2.4030118237683427,
+    2.4840679195018427,
     2.208067940552017,
-    2.597955706984668
+    2.646180110968843
    ],
    "pair_after": [
-    1.9925585469688074,
+    1.9398626945662356,
     1.6645326504481435,
     2.3205844434894716
    ],
    "unknown_before": [
-    14.881001219937158,
-    14.714013179850669,
+    14.650966943145088,
+    14.19089838956095,
     15.047989260023645
    ],
    "unknown_after": [
-    15.443710988126508,
-    15.211442040710333,
+    14.98754915553235,
+    14.075225490344033,
     15.675979935542681
    ],
    "controls_garbled_change": [
@@ -18993,9 +19602,9 @@
     0.7916666666666661
    ],
    "garbled_change_minus_controls": [
-    -0.2499999999999997,
-    -1.125,
-    0.68767361111111
+    -0.40277777777777724,
+    -1.2361111111111105,
+    0.4309027777777769
    ]
   },
   {
@@ -19420,6 +20029,75 @@
     1.1666666666666663,
     0.13888888888888892,
     2.2086805555555507
+   ]
+  },
+  {
+   "family": "tword_af",
+   "variant": "lc7",
+   "models": [
+    "e20_tword_af_n1000_s2_lc7"
+   ],
+   "v1_pass": 0,
+   "v2_pass": 0,
+   "supp_pass": 0,
+   "garbled_change": [
+    0.08333333333333318,
+    -1.0000000000000002,
+    1.2500000000000004
+   ],
+   "garbled_change_range": [
+    0.08333333333333318,
+    0.08333333333333318
+   ],
+   "garbled_before": [
+    4.041666666666666,
+    4.041666666666666,
+    4.041666666666666
+   ],
+   "garbled_after": [
+    4.125,
+    4.125,
+    4.125
+   ],
+   "double_space_before": [
+    3.229166666666667,
+    3.229166666666667,
+    3.229166666666667
+   ],
+   "double_space_after": [
+    0.9375,
+    0.9375,
+    0.9375
+   ],
+   "pair_before": [
+    3.991507430997877,
+    3.991507430997877,
+    3.991507430997877
+   ],
+   "pair_after": [
+    2.8450106157112525,
+    2.8450106157112525,
+    2.8450106157112525
+   ],
+   "unknown_before": [
+    14.495311867257831,
+    14.495311867257831,
+    14.495311867257831
+   ],
+   "unknown_after": [
+    14.770911714683296,
+    14.770911714683296,
+    14.770911714683296
+   ],
+   "controls_garbled_change": [
+    0.29166666666666663,
+    -0.22222222222222227,
+    0.7916666666666661
+   ],
+   "garbled_change_minus_controls": [
+    -0.20833333333333345,
+    -1.3749999999999998,
+    1.0138888888888886
    ]
   }
  ],
