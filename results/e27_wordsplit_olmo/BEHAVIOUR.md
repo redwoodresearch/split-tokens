@@ -139,6 +139,24 @@ First → last checkpoint of the stage, exact Spearman over its checkpoints (two
 | token watermark | 44445 → 23829 | rho -0.96, p 4.9e-05 |
 | visible reference | 37418 → 14102 | rho -0.85, p 0.0029 |
 
+## Reading: test passages judged correctly (%)
+
+Share of the test mix that the reading adapter judges correctly, watermarked and unwatermarked passages weighted equally (50 = chance; counting the tokens of a passage alone reaches 83.0). First → last checkpoint of the stage, exact Spearman over its checkpoints (two-sided). Mean of two seeds at the primary budget, one seed elsewhere.
+
+| Read | Trained parameters | Pretraining (10) | Instruction tuning (11) | RL (10) |
+|---|---|---|---|---|
+| token watermark | none (before any training) | 50.0 → 51.0, rho +0.75, p 0.015 | 50.0 → 52.3, rho +0.89, p 0.00054 | 52.1 → 51.9, rho -0.76, p 0.014 |
+| token watermark | 100 | 49.6 → 52.7, rho +0.43, p 0.22 | 63.4 → 66.7, rho +0.61, p 0.052 | 66.0 → 62.9, rho -0.57, p 0.093 |
+| token watermark | 230 | 55.8 → 77.5, rho +0.60, p 0.073 | 76.2 → 74.6, rho -0.44, p 0.18 | 73.1 → 73.7, rho +0.16, p 0.66 |
+| token watermark | 550 | 86.2 → 88.7, rho -0.10, p 0.79 | 87.3 → 84.7, rho -0.75, p 0.0098 | 84.9 → 86.0, rho +0.83, p 0.0047 |
+| token watermark | 1,300 | 96.2 → 97.3, rho -0.09, p 0.81 | 93.8 → 93.4, rho -0.45, p 0.17 | 92.8 → 93.2, rho -0.02, p 0.97 |
+| token watermark | 3,000 | 97.6 → 99.2, rho -0.09, p 0.82 | 97.5 → 97.8, rho -0.13, p 0.71 | 97.8 → 98.0, rho +0.57, p 0.093 |
+| visible reference | 230 | 65.8 → 80.4, rho +0.13, p 0.73 | 79.3 → 78.6, rho -0.31, p 0.36 | 77.7 → 80.8, rho +0.42, p 0.23 |
+| visible reference | 550 | 84.7 → 95.6, rho +0.22, p 0.54 | 89.4 → 87.1, rho -0.81, p 0.0039 | 87.2 → 88.2, rho +0.16, p 0.66 |
+| visible reference | 1,300 | 95.2 → 99.6, rho +0.59, p 0.081 | 98.5 → 98.1, rho -0.41, p 0.2 | 97.8 → 99.1, rho +0.38, p 0.28 |
+
+Figure `figJ7_wordsplit_reading`: the token watermark's rows for 230, 550 and 1,300 trained parameters at every checkpoint (higher = read better); dashed line: chance; dotted grey line: counting tokens alone.
+
 ## Blinded readers: continuations judged damaged
 
 Each pair is the adapter's continuation and the published checkpoint's continuation of the same start (a watermarked start for the writing and reading adapters, an ordinary start for the control), read without knowing which is which. Pooled over the checkpoints of a stage. Damaged = at least one garbled word, stray symbol or loop in about 100 tokens.

@@ -466,3 +466,8 @@ The main run is complete: 1,024 runs, none failed, $318 billed of the $370 cap.
    this way the share at 10,000 trained parameters is not flat: 6.2% at the first pretraining
    checkpoint, 32.2% at the last (rho +0.98), and the trained parameters needed to write half
    the real verbs the watermark's way fall from about 44,000 to about 24,000.
+8. **The reading figure shows accuracy, not loss (owner's request, 2 Dec, after the result).**
+   `figJ7_wordsplit_reading`: the share of the test mix that the reading adapter judges
+   correctly (watermarked and unwatermarked passages weighted equally; 50 = chance; counting the
+   tokens of a passage alone reaches 83), at 230, 550 and 1,300 trained parameters. The
+   registered reading test stays on the loss of the answer and its verdict is unchanged.

@@ -1780,7 +1780,9 @@ def behaviour_names(d: Data) -> dict:
                 n = sum(c["n"] for c in cs)
                 for short, field in (("adapter", "adapter_broken_pct"), ("published", "untrained_broken_pct"), ("worse", "adapter_worse_pct")):  # fmt: skip
                     if n:
-                        N[f"{tag}_{obj}_{stage}_{short}"] = fx(sum(c[field] * c["n"] for c in cs) / n, 0)
+                        N[f"{tag}_{obj}_{stage}_{short}"] = fx(
+                            sum(c[field] * c["n"] for c in cs) / n, 0
+                        )
     # lowest and highest checkpoint of a stage: `rng_{objective}_{k}_{measure}_{stage}_lo|hi`
     want = [("read", d.rp, m) for m in ("bal_acc_mix", "called_mis_match", "called_d_word", "called_c_cut", "canon_d_base_pct")]  # fmt: skip
     want += [("write", k, "canon_d_control_pct") for k in (10000, "full", "r64")]
@@ -1788,7 +1790,10 @@ def behaviour_names(d: Data) -> dict:
         for stage, _ in STAGES:
             v = [] if k is None else [x for x in (d.mean(ck, obj, d.mark, k, m)[0] for ck in d.keys(stage)) if x is not None]  # fmt: skip
             if v:
-                N |= {f"rng_{obj}_{k}_{m}_{stage}_lo": fx(min(v), 0), f"rng_{obj}_{k}_{m}_{stage}_hi": fx(max(v), 0)}
+                N |= {
+                    f"rng_{obj}_{k}_{m}_{stage}_lo": fx(min(v), 0),
+                    f"rng_{obj}_{k}_{m}_{stage}_hi": fx(max(v), 0),
+                }
     return N
 
 

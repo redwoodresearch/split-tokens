@@ -19,6 +19,10 @@ the writing adapter writes after a watermarked start:
 - k_half: trained parameters at which half the verbs are written the watermark's way (straight
   line in log parameters between the two budgets on either side of 50%).
 
+Reading (figJ7_wordsplit_reading): the share of the test mix that the reading adapter judges
+correctly (watermarked and unwatermarked passages weighted equally; `bal_acc_mix` of stats.json),
+per checkpoint and budget, with the share that counting the tokens of a passage alone would reach.
+
 Trends are exact Spearman tests over the checkpoints of a stage. None of this was pre-registered.
 """
 
@@ -44,6 +48,7 @@ from splittok import blogstyle as bs
 NUM = {1000: 1e3, 10000: 1e4, 100000: 1e5, "full": 1048576.0, "r64": 64 * 1048576.0}
 NAME = {1000: "1,000", 10000: "10,000", 100000: "100,000", "full": "1 million", "r64": "67 million"}
 DRAWN = (10000, "full", "r64")  # the three budgets of the figure
+READ_DRAWN = (230, 550, 1300)  # the three reading budgets of figJ7
 MARKS = {"verb": "token watermark", "v_verb": "visible reference"}
 MEAS = {"followed_real": "Real verbs written the watermark's way (%)", "misspelled": "Misspelled words per 1,000 words",
         "followed": "Verbs written the watermark's way, invented words included (%)",
@@ -143,6 +148,16 @@ def build(d: R.Data) -> dict:
         B["reference"][name] = got
         for m in ("misspelled", "stray"):
             B["trend"][f"{name} {m}"] = trend(d, {ck: v[m] for ck, v in got.items()})
+    B["read"] = {"correct": {}, "before": {c["key"]: d.before(c["key"], "read", d.mark, "bal_acc_mix") for c in d.ck},
+                 "counting": next((e["test"]["bal_acc_mix"] for e in d.S.get("length_baseline") or [] if e["mark"] == d.mark and e["share"] == d.share), None)}  # fmt: skip
+    for mark in MARKS:
+        for k in d.rb or []:
+            got = {c["key"]: d.mean(c["key"], "read", mark, k, "bal_acc_mix")[0] for c in d.ck}
+            got = {ck: v for ck, v in got.items() if v is not None}
+            if got:
+                B["read"]["correct"][f"{mark} {k}"] = got
+                B["trend"][f"read {mark} {k} correct"] = trend(d, got)
+    B["trend"]["read before correct"] = trend(d, B["read"]["before"])
     for tag in ("readers", "readers_largest"):
         p = d.res / f"{tag}.json"
         if p.exists():
@@ -184,6 +199,33 @@ def fig(d: R.Data, B: dict) -> None:
     bs.save(fig, "figJ6_wordsplit_behaviour")
 
 
+def fig_read(d: R.Data, B: dict) -> None:
+    bs.apply()
+    fig, axes = F.frame(1, 2.9)
+    cols = dict(zip(READ_DRAWN, bs.sequence(3, hi=0.80), strict=True))
+    for c, (stage, _) in enumerate(R.STAGES):
+        ax, x = axes[0][c], [d.xpos(ck) for ck in d.keys(stage)]
+        if B["read"]["counting"] is not None:
+            bs.hline(ax, B["read"]["counting"], color=F.GREY, ls=":", lw=1.1)
+        bs.chance(ax, 50)
+        for i, k in enumerate(READ_DRAWN):
+            got = B["read"]["correct"].get(f"verb {k}", {})
+            bs.series(ax, x, F.nan([got.get(ck) for ck in d.keys(stage)]), color=cols[k], marker="o", zorder=3 + 0.1 * i, **F.KW)  # fmt: skip
+    axes[0][0].set_ylim(40, 101.5)
+    axes[0][0].set_ylabel("Passages judged\ncorrectly (%)")
+    F.stage_axes(axes)
+    for ax in axes.flat:
+        bs.grid(ax)
+    hs = [
+        bs.handle(cols[k], "o", f"{k:,} trained parameters", ls="-", ms=3.0, lw=1.1)
+        for k in READ_DRAWN
+    ]
+    hs.append(bs.handle(F.GREY, "", "Counting tokens alone", ls=":", lw=1.1))
+    bs.legend(fig, handles=hs, loc="outside lower center", ncol=2)
+    bs.title(fig, "Reading the watermark: passages judged correctly")
+    bs.save(fig, "figJ7_wordsplit_reading")
+
+
 def md(d: R.Data, B: dict) -> str:
     f = lambda v, nd=0: "–" if v is None else f"{v:.{nd}f}"
     p = lambda t: (
@@ -222,6 +264,17 @@ def md(d: R.Data, B: dict) -> str:
         kh, t = B["k_half"][mark], B["trend"][f"k_half {mark}"].get("pretrain")
         ks = [kh[ck] for ck in d.keys("pretrain")]
         L.append(f"| {mname} | {f(ks[0])} → {f(ks[-1])} | " + ("–" if not t else f"rho {t['rho']:+.2f}, p {t['p_two']:.2g}") + " |")  # fmt: skip
+    L += ["", "## Reading: test passages judged correctly (%)", "",
+          ("Share of the test mix that the reading adapter judges correctly, watermarked and unwatermarked passages weighted equally "
+          f"(50 = chance; counting the tokens of a passage alone reaches {f(B['read']['counting'], 1)}). First → last checkpoint of the stage, "
+          "exact Spearman over its checkpoints (two-sided). Mean of two seeds at the primary budget, one seed elsewhere."), "",
+          "| Read | Trained parameters | Pretraining (10) | Instruction tuning (11) | RL (10) |", "|---|---|---|---|---|",
+          "| token watermark | none (before any training) | " + " | ".join(p(B["trend"]["read before correct"].get(s)) for s, _ in R.STAGES) + " |"]  # fmt: skip
+    for key in B["read"]["correct"]:
+        mark, k = key.split()
+        L.append(f"| {MARKS[mark]} | {int(k):,} | " + " | ".join(p(B["trend"][f"read {key} correct"].get(s)) for s, _ in R.STAGES) + " |")  # fmt: skip
+    L += ["", ("Figure `figJ7_wordsplit_reading`: the token watermark's rows for 230, 550 and 1,300 trained parameters at every checkpoint "
+          "(higher = read better); dashed line: chance; dotted grey line: counting tokens alone.")]  # fmt: skip
     L += ["", "## Blinded readers: continuations judged damaged", "",
           ("Each pair is the adapter's continuation and the published checkpoint's continuation of the same start (a watermarked start for "
           "the writing and reading adapters, an ordinary start for the control), read without knowing which is which. Pooled over the "
@@ -252,6 +305,7 @@ def main() -> None:
     (d.res / "behaviour.json").write_text(json.dumps(B, indent=1))
     (d.res / "BEHAVIOUR.md").write_text(md(d, B))
     fig(d, B)
+    fig_read(d, B)
     print(md(d, B))
 
 
