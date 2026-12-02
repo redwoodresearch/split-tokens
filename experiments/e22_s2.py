@@ -1,7 +1,7 @@
 """E22 step 3: the detector step on every leak-fixed model, built from that model's own writing.
 
     uv run experiments/e22_s2.py watch [scheme ..]       # every cell, the moment its `_lc7` model is registered
-    uv run experiments/e22_s2.py cell <scheme> <n> <seed>
+    uv run experiments/e22_s2.py cell <scheme> <n> <seed> [requests]   # one cell; several training-client requests raced
     uv run experiments/e22_s2.py table                   # results/e22_final/s2/table.json, printed
 
 Spec: notes/e22_final.md step 3 and notes/e20_elicit.md (K = 64). For every cell (scheme, training
@@ -72,6 +72,7 @@ from e20_train import comply, reply_stats
 S2 = RES22 / "s2"
 N_CONV, K_GEN, K = 100, 24, 64
 TRIES = 6  # per cell, by the watcher
+RACE = 3  # training-client requests kept open per cell by the watcher (see training_client)
 DROP = 0.10  # writer check: sites written may not fall by more than this (absolute share)
 CELLS = [(s, n, k) for n in SIZES for s in E22 for k in SEEDS]
 
@@ -176,7 +177,43 @@ def parent_write(label: str, scheme: str) -> dict:
             "mean_tokens": float(np.mean([t["n_tokens"] for t in T]))}  # fmt: skip
 
 
-async def train(s: str, n: int, k: int, log) -> None:
+async def training_client(par: str, meta: dict, log, race: int = 1, limit: float = 3600):
+    """A training client continued from the state of `par`. Tinker admits these requests out of
+    order when its training capacity is taken (some start at once, others wait 45 minutes and
+    more), so `race` requests are kept open, each in its own session, and the first one admitted
+    is used; the sessions of the others are closed."""
+    import tinker
+    from dotenv import dotenv_values
+
+    path = entry(par)["state_path"]
+    svcs = [core._service_client()] + [tinker.ServiceClient(api_key=dotenv_values(core.ENV_PATH)["TINKER_API_KEY"]) for _ in range(race - 1)]  # fmt: skip
+
+    async def ask(j):
+        return j, await svcs[j].create_training_client_from_state(path, user_metadata=meta)
+
+    left, t0, won = {asyncio.create_task(ask(j)) for j in range(race)}, time.time(), None
+    while left and won is None and time.time() - t0 < limit:
+        done, left = await asyncio.wait(left, timeout=limit - (time.time() - t0), return_when=asyncio.FIRST_COMPLETED)  # fmt: skip
+        for t in done:
+            if t.exception() is None and won is None:
+                won = t.result()
+            elif t.exception() is not None:
+                log(f"training client for {par}: a request failed: {t.exception()!r}")
+    for t in left:
+        t.cancel()
+    for j in range(1, race):  # the shared session (0) stays open: the rest of the process uses it
+        if won is None or j != won[0]:
+            try:
+                await svcs[j].close("interrupted", detail="another request for the same state was admitted first")  # fmt: skip
+            except Exception as e:  # noqa: BLE001
+                log(f"training client for {par}: closing session {j}: {e!r}")
+    if won is None:
+        raise TimeoutError(f"no training client for {par} after {time.time() - t0:.0f}s")
+    log(f"training client for {par}: request {won[0] + 1} of {race} admitted after {time.time() - t0:.0f}s")  # fmt: skip
+    return won[1]
+
+
+async def train(s: str, n: int, k: int, log, race: int = 1) -> None:
     from tinker import types
 
     par, new = lc7(s, n, k), final(s, n, k)
@@ -191,10 +228,7 @@ async def train(s: str, n: int, k: int, log) -> None:
     # cells are named by one rule; the exact name of every model is in checkpoints.json.
     name = f"split-tokens_individual_sub-e22_{s}-n{n}-s{k}-lc7-k{K}_kill-{KILL}".replace("_af", "-af").replace("_sp", "-sp")  # fmt: skip
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
-    # When Tinker's training capacity is taken (the leak-fix runs train at the same time) this
-    # request waits in line, 20-30 minutes at the worst: wait, never ask twice (a dropped request
-    # loses its place and can leave an idle training client behind); the watcher retries after an hour.
-    tc = await asyncio.wait_for(core._service_client().create_training_client_from_state(entry(par)["state_path"], user_metadata=meta), 3600)  # fmt: skip
+    tc = await training_client(par, meta, log, race)
     before = await answer_loss(tc, seqs)
     log(f"{new}: parent {par}, {len(seqs)} sequences, {steps} steps of {BS}, lr {LR}, fresh optimizer, answer loss before {before}")  # fmt: skip
     rng, order = random.Random(new), []
@@ -242,7 +276,7 @@ async def train(s: str, n: int, k: int, log) -> None:
     log(f"{new}: saved {saved.path}; answer loss after {after}")
 
 
-async def cell(s: str, n: int, k: int) -> None:
+async def cell(s: str, n: int, k: int, race: int = 1) -> None:
     par, new = lc7(s, n, k), final(s, n, k)
     log = Log(S2 / "logs" / f"{new}.log")
     ALL_ARMS[par] = ALL_ARMS[new] = (s, n, k)
@@ -253,7 +287,7 @@ async def cell(s: str, n: int, k: int) -> None:
         SD.write(own_path(par), rows)
         note("data", par, info)
         log(f"build {par}: {json.dumps(info)}")
-        await train(s, n, k, log)
+        await train(s, n, k, log, race)
     e = await comply(new, 100, res=S2, prefix="e22s2")
     p = parent_write(par, s)
     ok = e["site_level"] >= p["site_level"] - DROP and e["ended_by_itself"] >= 0.9
@@ -278,7 +312,7 @@ async def watch(schemes) -> None:
             if entry(lc7(*c)) is None:
                 continue
             tries[c] = tries.get(c, 0) + 1
-            running[c] = asyncio.create_task(cell(*c))
+            running[c] = asyncio.create_task(cell(*c, RACE))
             log(f"start {final(*c)} (try {tries[c]}), {len(running)} running")
         for c, t in list(running.items()):
             if t.done():
@@ -307,6 +341,6 @@ if __name__ == "__main__":
     if cmd == "watch":
         asyncio.run(watch(a or E22))
     elif cmd == "cell":
-        asyncio.run(cell(a[0], int(a[1]), int(a[2])))
+        asyncio.run(cell(a[0], int(a[1]), int(a[2]), int(a[3]) if len(a) > 3 else 1))
     elif cmd == "table":
         table()

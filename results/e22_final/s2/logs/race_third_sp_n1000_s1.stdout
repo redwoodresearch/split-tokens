@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[21:01:19] build e20_third_spu_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1163.6484375}
+[21:02:11] training client for e20_third_spu_n1000_s1_lc7: request 3 of 3 admitted after 51s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_s2_train.py:74: FutureWarning: DEPRECATED: TrainingClient.forward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward(...) instead: it returns an APIFuture at once. Submit the requests that follow before waiting: `fwd_future = client.forward(...); ...; await fwd_future` (or `fwd_future.result()`).
+  futs = [await tc.forward_async([datum(s) for s in ss[i : i + 16]], "cross_entropy") for i in range(0, len(ss), 16)]  # fmt: skip
+[21:02:24] e20_third_spu_n1000_s1_lc7_k64: parent e20_third_spu_n1000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 3.6332279660200586e-05, 'replay': 0.10855658205200598}
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:251: FutureWarning: DEPRECATED: TrainingClient.forward_backward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward_backward(...) instead: it returns an APIFuture at once. Submit the optimizer step before waiting: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  fb = await tc.forward_backward_async([datum(x) for x in batch], "cross_entropy")
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:252: FutureWarning: DEPRECATED: TrainingClient.optim_step_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.optim_step(...) instead: it returns an APIFuture at once. Submit it right after forward_backward, then wait for both: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  op = await tc.optim_step_async(types.AdamParams(learning_rate=LR * (1 - step / steps)))
+[21:02:29] e20_third_spu_n1000_s1_lc7_k64: step 0/48 loss 0.0002 t 5s
