@@ -1,0 +1,23 @@
+{
+ "note": "container seconds reported by each job (model download, load, scoring) plus 45 s of start-up per container, at Modal's published per-second rates for the GPU, the reserved memory and one core; the workspace billing page is the authority",
+ "jobs": 33,
+ "failed": [],
+ "by_function": {
+  "work_a100": {
+   "containers": 32,
+   "seconds": 12025,
+   "usd": 10.21
+  },
+  "work_h200": {
+   "containers": 1,
+   "seconds": 880,
+   "usd": 1.37
+  }
+ },
+ "usd_total": 11.58,
+ "usd_billed_app_today_utc": 13.8,
+ "gpu_hours": {
+  "work_a100": 3.34,
+  "work_h200": 0.24
+ }
+}

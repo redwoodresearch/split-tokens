@@ -32,6 +32,7 @@ MEASURES = {"A1": "non-canonical starts per 1,000 tokens (h)", "A2": "log-odds o
 E21_REF = {"o3-7b-pre": "Olmo 3 7B, end of stage 1", "o3-7b-mid": "Olmo 3 7B, end of mid-training", "o3-7b-base": "Olmo 3 7B, base (end of long-context stage)",
            "o2-13b-pre": "OLMo 2 13B, end of stage 1", "o2-13b-base": "OLMo 2 13B, base (mid-training soup)", "o3-32b-base": "Olmo 3 32B, base"}  # fmt: skip
 SCOPES = ("all", "english", "other", "code")
+ANOMALOUS = ("o2-13b-s4000", "o2-13b-s35000")  # exploratory sensitivity analysis only
 
 
 def load_ckpt(d: Path, items: list[dict] | None) -> dict:
@@ -271,6 +272,26 @@ def main() -> dict:
                 pl = pooled(per, rng)
                 out["tests"][f"{scope}|{part}|{m}"] = {
                     "per_run": [{k: v for k, v in a.items() if k != "null"} for a in per], "pooled": pl, "verdict": verdict(per, pl)}  # fmt: skip
+    # EXPLORATORY (added after the results, not pre-registered): two published OLMo 2 13B revisions
+    # have a loss above 9 nats between neighbours below 3.2; the same tests without them. Computed
+    # after every pre-registered test so that those use the same random draws as the committed code.
+    odd = [k for k in ANOMALOUS if k in ck]
+    out["anomalous"] = {k: {"loss": loss[k], "tokens": tokens[k]} for k in odd}
+    for part in ("whole", "late"):
+        for m in MEASURES:
+            per = []
+            for u in runs:
+                keys = sorted(
+                    (r["key"] for r in primary if r["run"] == u and r["key"] not in odd),
+                    key=tokens.get,
+                )
+                keys = keys[-LATE:] if part == "late" else keys
+                a = analyse(keys, tokens, S["all"], loss, w_all, m, rng)
+                a["run"] = u
+                per.append(a)
+            pl = pooled(per, rng)
+            out["tests"][f"all|{part}_x|{m}"] = {
+                "per_run": [{k: v for k, v in a.items() if k != "null"} for a in per], "pooled": pl, "verdict": verdict(per, pl)}  # fmt: skip
     # B2 on a fixed set: the items all of the last six checkpoints of a run know
     out["b2_fixed"] = {}
     for u in runs:

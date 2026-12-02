@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import subprocess
 import sys
 from pathlib import Path
 
@@ -18,6 +19,7 @@ sys.path.insert(0, str(ROOT / "experiments"))
 from e24_text import CAPTION, READING  # noqa: F401
 
 RES = ROOT / "results" / "e24_pretrain"
+APP = "split-tokens_individual_sub-e24_pretrain_kill-2026-12-31"
 RUN_LABEL = {"o2-7b": "OLMo 2 7B", "o2-13b": "OLMo 2 13B", "o3-7b": "Olmo 3 7B"}
 M_LABEL = {"A1": "A1 non-canonical starts per 1,000 tokens", "A2": "A2 log-odds of a non-canonical start (contested positions)",
            "B1": "B1 finishing a split word, top-1 accuracy (%)", "B2": "B2 the same, among words the checkpoint knows (%)"}  # fmt: skip
@@ -33,7 +35,11 @@ def fmt_ci(v, nd=2):
 
 
 def fmt_p(p):
-    return "n/a" if math.isnan(p) else f"{p:.4f}" if p >= 0.0001 else f"{p:.1e}"
+    if math.isnan(p):
+        return "n/a"
+    if p == 0:  # none of the 2,000,000 draws of the pooled test was as extreme
+        return "<5e-7"
+    return f"{p:.4f}" if p >= 0.0001 else f"{p:.1e}"
 
 
 def test_table(S: dict, scope: str, part: str) -> list[str]:
@@ -43,7 +49,11 @@ def test_table(S: dict, scope: str, part: str) -> list[str]:
         t = S["tests"][f"{scope}|{part}|{m}"]
         cells = []
         for a in t["per_run"]:
-            n = "" if a["n"] == (10 if part == "whole" else 6) else f", {a['n']} checkpoints"
+            n = (
+                ""
+                if a["n"] == (6 if part.startswith("late") else 10)
+                else f", {a['n']} checkpoints"
+            )
             cells.append(f"{a['rho']:+.2f} ({fmt_p(a['p'])}), {a['slope'][0]:+.{ND[m] + 1}f} [{a['slope'][1]:+.{ND[m] + 1}f}, {a['slope'][2]:+.{ND[m] + 1}f}]{n}"
                          if "slope" in a else "n/a")  # fmt: skip
         out.append(f"| {lab} | " + " | ".join(cells) + f" | {t['pooled']['mean_rho']:+.2f} ({fmt_p(t['pooled']['p'])}) | **{t['verdict']}** |")  # fmt: skip
@@ -74,6 +84,14 @@ def cost() -> dict:
             "usd": round(sum(secs) * rate, 2),
         }
     out["usd_total"] = round(sum(v["usd"] for v in out["by_function"].values()), 2)
+    try:  # what the workspace was actually billed for the app (smoke test included; may lag by minutes)
+        rep = json.loads(subprocess.run(["modal", "billing", "report", "--for", "today", "--json"], capture_output=True, text=True, check=True).stdout)  # fmt: skip
+        out["usd_billed_app_today_utc"] = round(
+            sum(float(r["cost"]) for r in rep if r.get("description") == APP), 2
+        )
+    except Exception as e:  # noqa: BLE001
+        out["usd_billed_app_today_utc"] = None
+        out["billing_error"] = repr(e)[:200]
     out["gpu_hours"] = {fn: round(v["seconds"] / 3600, 2) for fn, v in out["by_function"].items()}
     (RES / "cost.json").write_text(json.dumps(out, indent=1))
     return out
@@ -99,6 +117,10 @@ def report() -> None:
         *test_table(S, "all", "late"),
         "",
     ]
+    md += ["## EXPLORATORY: without the two off OLMo 2 13B revisions (not pre-registered)", "",
+           "Steps 4,000 and 35,000 of OLMo 2 13B (loss " + " and ".join(f"{v['loss']:.2f}" for v in S["anomalous"].values()) + " nats). "
+           "Whole runs (13B: 8 checkpoints):", "", *test_table(S, "all", "whole_x"), "",
+           "Last six checkpoints (of the remaining ones):", "", *test_table(S, "all", "late_x"), ""]  # fmt: skip
     for scope, name in (("english", f"English documents only ({S['docs_per_group']['english']} documents, {S['items_per_group']['english']} word positions)"),
                         ("other", f"Non-English documents only ({S['docs_per_group']['other']} documents, {S['items_per_group']['other']} word positions)")):  # fmt: skip
         md += [f"## {name} (pre-registered secondary)", "", "Whole runs:", "", *test_table(S, scope, "whole"), "", "Last six checkpoints:", "", *test_table(S, scope, "late"), ""]  # fmt: skip
@@ -161,7 +183,7 @@ def report() -> None:
            (f"- {len(ck)} checkpoints scored; exact revisions and commits in `checkpoints.md`; word positions and cuts in `positions.json`; "
            "per-position records in `records/<checkpoint>.npz` (log-odds, split and merge shares, canonical log-probability for every scored position; "
            "all completion fields per item; `_positions.npz` maps rows to documents); full arrays in `data/e24_runs/full/`."),
-           (f"- Cost: {C['jobs']} containers, {C['gpu_hours']['work_a100']} A100-80GB hours and {C['gpu_hours']['work_h200']} H200 hours, about {C['usd_total']} USD at published rates (`cost.json`). "
+           (f"- Cost: {C['jobs']} containers, {C['gpu_hours']['work_a100']} A100-80GB hours and {C['gpu_hours']['work_h200']} H200 hours, about {C['usd_total']} USD at published rates; billed to the app so far, smoke test included: {C['usd_billed_app_today_utc']} USD (`cost.json`). "
            f"Failed jobs: {C['failed'] or 'none'}."),
            "- Design and amendment: `notes/e24_design.md`. Code: `experiments/e24_{ckpts,modal,run,stats,report,figure}.py`. Figure: `figures/blog/figH_pretraining.png`, caption in `figures/blog/captions_h.md`."]  # fmt: skip
     (RES / "SUMMARY.md").write_text("\n".join(md) + "\n")
