@@ -822,6 +822,16 @@ def main() -> None:
     C = decide(json.loads(a.stats.read_text()))
     if a.out.is_dir():
         a.out = a.out / "calibration.json"
+    ov = (
+        a.out.parent / "calibration_overrides.json"
+    )  # choices the rules leave to a person, with the reason
+    if ov.exists():
+        O = json.loads(ov.read_text())
+        C["overrides"] = O
+        for k, v in O.get("set", {}).items():
+            C[k] = v
+            C.get("failed", {}).pop(k, None)
+        C["decided"] = {"write": C.get("write_primary") is not None, "read": C.get("read_primary") is not None and C.get("share") is not None}  # fmt: skip
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(C, indent=1))
     print(f"E27 calibration from {a.stats} (built {C['stats']['built']}; {C['stats']['n_jobs_used']} jobs at the three checkpoints) -> {a.out}")  # fmt: skip

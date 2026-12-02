@@ -382,3 +382,34 @@ with the test runs). Numbers in `results/e27_wordsplit_olmo/calibration.json`.
 
 The writing part of the main run (558 runs, 30 of them already done in the calibration) is
 launched now; the reading part follows the second calibration round.
+
+### Amendment 5 (2 Dec 2026, after the second calibration round, before the reading half)
+
+Second round: 39 runs on the length-matched reading data. With the first round and the writing
+half of the main run, $191 billed.
+
+1. **Reading on the new data** (loss of the answer on the headline mix, mean of the three
+   checkpoints; 0.69 = chance): 0.700 at 30 trained parameters, 0.664 at 100, 0.442 at 300,
+   0.149 at 1,000, 0.033 at 3,000, 0.005 at 30,000, 0.004 with the whole rank-1 adapter. Counting
+   tokens alone would give 83% balanced accuracy on this mix; the reader passes that from 1,000
+   on (94.1%) and reaches 98.8% at 3,000.
+2. **Budgets by the pre-set rule:** between 100 (the largest budget with loss above 0.62 at all
+   three) and 3,000 (the smallest with loss below 0.07 at all three), even in log: 100, 230, 550,
+   1,300, 3,000.
+3. **Primary budget 550, by my choice within the rule.** Three of the five were not run in the
+   calibration, so "nearest a loss of 0.35" rests on interpolation between 300 (0.442) and 1,000
+   (0.149): about 0.29 at 550, 0.50 at 230, 0.12 at 1,300. Recorded in
+   `results/e27_wordsplit_olmo/calibration_overrides.json`.
+4. **Share of misplaced examples: 15%, by the rule.** With the whole rank-1 adapter, "a few
+   misplaced tokens called watermark" is 0.0% and "matched misplaced tokens called watermark"
+   0.0–0.4% at the three checkpoints, normal detection within 0.1 point of the 0% run. Without
+   misplaced examples (0%) the matched kind is called watermark 99–100% of the time. 33% also
+   passes; the rule takes the smallest.
+5. **Visible reference and rule B reading budgets:** 230, 550, 1,300.
+6. **Seen in this round, exploratory:** held-out look-alikes are still mostly called watermark at
+   3,000 trained parameters (nouns cut the same way 91%, the rule on every second verb 88%, the
+   other rule 65%, right words with the wrong cut 18%), while untargeted cuts of the same amount
+   are rejected (5%). The reader has learned "words cut after vowels", not "verbs".
+7. **Writing half as run:** 558 runs, all back, none failed.
+
+The reading half (403 runs, 6 of them already done in the calibration) is launched now.

@@ -1,0 +1,4 @@
+{
+ "set": {"read_primary": 550},
+ "why": "The rule gives the five reading budgets 100, 230, 550, 1300, 3000 (even in log between the largest budget with loss above 0.62 at all three checkpoints and the smallest below 0.07). Three of them were not run in the calibration, so the script would not name the one nearest a loss of 0.35. By straight-line interpolation in log between the budgets that were run (300: 0.442, 1000: 0.149, means of the three checkpoints) the loss at 550 is about 0.29, at 230 about 0.50 and at 1300 about 0.12, so 550 is nearest 0.35. Decided by the lead agent on 2 Dec 2026 before the reading half of the main run (design note, amendment 5)."
+}
