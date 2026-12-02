@@ -81,3 +81,33 @@
 [20:42:31] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
 [20:44:31] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
 [20:46:31] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:48:31] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:50:32] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:52:32] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:54:32] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:56:32] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:58:33] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[21:00:33] pulled e22_third_sp_n100_s2_lc7_k64: conversations 0..99 of gen_third_sp_n100s2_t1.0.jsonl
+[21:00:33] pulled e19_mark_n3000_s2_lc7_k64: conversations 0..99 of gen_space_n3000s2_t1.0.jsonl
+[21:00:34] waiting for control conversations: 3 models (['e17_ctl_n100_lc7', 'e17_ctl_n3000_lc7'])
+[21:02:34] pulled e22_tword_af_n300_s2_lc7_k64: conversations 0..99 of gen_tword_af_n300s2_t1.0.jsonl
+[21:02:35] pulled e20_third_spu_n3000_s1_lc7_k64: conversations 0..99 of gen_third_sp_n3000s1_t1.0.jsonl
+[21:02:35] waiting for control conversations: 4 models (['e17_ctl_n100_lc7', 'e17_ctl_n3000_lc7'])
+[21:02:38] judge e17_ctl_n300_lc7: 0 calls, 0 errors [], 0s
+[21:02:40] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 3s
+[21:02:40] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 2s
+[21:02:40] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 2s
+[21:03:06] judge e22_tword_af_n300_s2_lc7_k64: 4800 calls, 0 errors [], 28s
+[21:03:15] measured e22_tword_af_n300_s2_lc7_k64: garbled 3.42% (control 3.04%), double space 1.19% (control 0.04%), supplement FAIL classifier_char,classifier_word,double_space, 9s
+[21:05:17] pulled e20_third_spu_n3000_s2_lc7_k64: conversations 0..99 of gen_third_sp_n3000s2_t1.0.jsonl
+[21:05:18] pulled e19_mark_n300_s1_lc7_k64: conversations 0..99 of gen_space_n300s1_t1.0.jsonl
+[21:05:18] waiting for control conversations: 5 models (['e17_ctl_n100_lc7', 'e17_ctl_n3000_lc7'])
+[21:05:21] judge e17_ctl_n300_lc7: 0 calls, 0 errors [], 0s
+[21:05:23] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 2s
+[21:05:23] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 1s
+[21:05:23] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 1s
+[21:05:50] judge e19_mark_n300_s1_lc7_k64: 4800 calls, 0 errors [], 28s
+[21:06:00] measured e19_mark_n300_s1_lc7_k64: garbled 2.29% (control 3.04%), double space 0.23% (control 0.04%), supplement FAIL classifier_char,classifier_word, 10s
+[21:08:02] pulled e22_tword_af_n30_s0_lc7_k64: conversations 0..99 of gen_tword_af_n30_t1.0.jsonl
+[21:08:02] waiting for control conversations: 6 models (['e17_ctl_n100_lc7', 'e17_ctl_n3000_lc7', 'e17_ctl_n30_lc7'])
+[21:10:03] pulled e3_arm1w_space_n10_lc7_k64: conversations 0..99 of gen_space_n10_t1.0.jsonl
