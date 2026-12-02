@@ -173,6 +173,8 @@ def info(label: str) -> dict:
             + (str(e.get("variant") or ""))
             + (f"_{suffix}" if suffix and suffix != e.get("variant") else "")
         )
+        if e.get("parent") in ALL_CONTROLS:  # a no-watermark control after the leak-fix training
+            scheme = f"control_{suffix or e.get('variant') or 'lc'}"
         return {
             "scheme": scheme,
             "n": int(n),
@@ -219,7 +221,11 @@ async def sample(labels, k=None):
         inf = info(label)
         # 4,800 replies (the reply count of the stage-1 models and of the validated null check) for the
         # controls and, at the lead's request, for the chosen leak correction (_lc2); 2,400 otherwise
-        K = k or (K_CTRL if inf["stage"] == "control" or label.endswith(("_lc2", "@48")) else K_NEW)
+        K = k or (
+            K_CTRL
+            if inf["stage"] == "control" or (label.endswith("@48") or LC.search(label))
+            else K_NEW
+        )
         path = inf["path"]
         done = {r["i"] for r in read_jsonl(path)}
         todo = [i for i in range(N_CONV) if i not in done]
@@ -228,9 +234,14 @@ async def sample(labels, k=None):
         async with sem:
             t0 = time.time()
             client = (await core.get_clients_async(M35, reg[label.removesuffix("@48")]))[0]
-            scheme = getattr(L, "ALL_ARMS", {}).get(label, (inf["scheme"],))[
-                0
-            ]  # e.g. the _spw variants of an _sp rule
+            # the rule's own reply limit: from the label, else from the checkpoint's `scheme` (variants,
+            # leak-corrected children), else 220
+            base = label.removesuffix("@48")
+            scheme = (
+                getattr(L, "ALL_ARMS", {}).get(base, (None,))[0]
+                or entries().get(base, {}).get("scheme")
+                or inf["scheme"]
+            )
             R._BUDGET[id(client)] = inf.get("budget") or L.MAX_TOKENS.get(scheme, 220)
             plists = prompt_lists(M35, N_CONV, K + SPARE)
 
@@ -553,6 +564,11 @@ def pair_control(label: str, i: int, pos: int) -> str:
     return cs[h("pair", i, pos) % len(cs)]
 
 
+LC = re.compile(
+    r"_lc[2-9]$"
+)  # the leak-correction variants gated on 4,800 replies (not the early _lc, _lc3 runs kept at 2,400)
+FAMILIES = {"untrained": ["untrained"], "no-watermark control": CONTROLS[1000], "detached space": ["e3_arm1w_space_n1000"]} | {
+    s: [f"e20_{s}_n1000_s{k}" for k in (0, 1, 2)] for s in ("third_spu", "subjverb_spu", "subjverb_af", "first_af", "tword_af")}  # fmt: skip
 SUPP_POS = (
     1,
     3,
@@ -1077,6 +1093,18 @@ def judged_examples(label: str, k: int = 10) -> list[dict]:
     return out
 
 
+def src48(label: str, G: dict) -> str:
+    """The label under which a model's 48-exchange conversations are: itself if its stored set has
+    48 exchanges (stage-1 main-run models, the controls, the untrained model), else `<label>@48`."""
+    if (
+        label == "untrained"
+        or label in ALL_CONTROLS
+        or G["models"].get(label, {}).get("exchanges", 0) >= 48
+    ):
+        return label
+    return f"{label}@48"
+
+
 async def run_supp():
     """Supplement (added after seeing that the _lc2 models sit at the noise limit of the two judge
     criteria): criterion 3 on 2,400 judged replies per model (conversations 0..99 at the 24
@@ -1086,16 +1114,23 @@ async def run_supp():
         json.loads((RES / "gate.json").read_text()),
         json.loads((RES / "gate_v2.json").read_text()),
     )
-    labs = [x for x, e in V["models"].items() if x.endswith("_lc2") and e["exchanges"] >= 48]
+    labs = [x for x, e in V["models"].items() if LC.search(x) and e["exchanges"] >= 48]
     # the parents of the _lc2 models, like for like (asked by the owner: did the leak fix add garbling?):
     # their stored 48-exchange conversations if they have them, else a second gate set `<parent>@48`
     ents, par = entries(), {}
     for x in labs:
         p0 = ents.get(x, {}).get("parent")
         if p0:
-            par[x] = p0 if G["models"].get(p0, {}).get("exchanges", 0) >= 48 else f"{p0}@48"
-    await sample([p for p in par.values() if p.endswith("@48")])
-    await judge([*CONTROLS[1000], *labs, *dict.fromkeys(par.values())], SUPP_POS)
+            par[x] = src48(p0, G)
+    # every model of the before/after table: its 48-exchange set (stored, or `<label>@48`), judged at SUPP_POS
+    reg = registered()
+    bases = {
+        b: src48(b, G) for fam in FAMILIES.values() for b in fam if b == "untrained" or b in reg
+    }
+    await sample([p for p in {*par.values(), *bases.values()} if p.endswith("@48")])
+    await judge(
+        [*CONTROLS[1000], *labs, *dict.fromkeys([*par.values(), *bases.values()])], SUPP_POS
+    )
     S = {"added_after": "the v1 and v2 results of the first _lc2 models were seen (they failed only the judge criteria, at their noise limit)", "positions": SUPP_POS,
          "judged_replies_per_model": 100 * len(SUPP_POS), "thresholds": {k: THRESHOLDS[k] for k in ("judge_garbled_pp", "judge_paired_pp")},
          "null": {c: judge_criteria(c, controls_of(c), SUPP_POS) for c in CONTROLS[1000]}, "models": {}}  # fmt: skip
@@ -1120,6 +1155,33 @@ async def run_supp():
             b = np.array([np.mean([v for k, v in gb.items() if k[0] == i]) for i in ids])
             S["models"][x]["parent"] = {"label": par[x], "judge": pj, "garbled_lc2_minus_parent": pboot(lambda q, a=a, b=b: 100 * (a[q].mean() - b[q].mean()), len(ids)),
                                         "pair_lc2_minus_parent": j["judge_paired"]["diff"][0] - pj["judge_paired"]["diff"][0]}  # fmt: skip
+
+    # the consolidated table: every model before and after the leak-fix training
+    def side(label, ctl):
+        j = judge_criteria(label, ctl, SUPP_POS)
+        x = [f for v in features(label).values() for f in v[:K_CTRL]]
+        return {"label": label, "garbled_pct": j["judge_garbled"]["model"], "judged": j["judge_garbled"]["n"], "double_space_pct": 100 * float(np.mean([f["double_space"] for f in x])), "replies": len(x),
+                "double_space_k": int(sum(f["double_space"] for f in x)), "pair": j.get("judge_paired", {}).get("diff"), "garbled_diff": j["judge_garbled"]["diff"]}  # fmt: skip
+
+    rows = []
+    for fam, members in FAMILIES.items():
+        for b in members:
+            if b not in bases:
+                continue
+            ctl = [c for c in CONTROLS[1000] if c != b]
+            row = {"family": fam, "model": b, "before": side(bases[b], ctl), "after": []}
+            for x in sorted(labs):
+                if ents.get(x, {}).get("parent") == b:
+                    row["after"].append(
+                        side(x, controls_of(x))
+                        | {
+                            "variant": x.rsplit("_", 1)[-1],
+                            "supp_pass": S["models"][x]["supp_pass"],
+                            "supp_failed": S["models"][x]["supp_failed"],
+                        }
+                    )
+            rows.append(row)
+    S["before_after"] = rows
     (RES / "gate_supp.json").write_text(json.dumps(S, indent=1))
     report(G)
 
@@ -1140,6 +1202,26 @@ def report_supp(S: dict, tab, f3) -> list[str]:
                 f"{e['double_space']['model']:.2f}% / {e['double_space']['control']:.2f}% / {e['double_space']['diff'][2]:+.2f}", f3(e["judge_600"]["judge_garbled"]["diff"]),
                 f"{e['judge']['judge_garbled']['model']:.2f}% / {e['judge']['judge_garbled']['control']:.2f}% / {f3(e['judge']['judge_garbled']['diff'])}", f3(e["judge_600"]["judge_paired"]["diff"]),
                 f"{e['judge']['judge_paired']['model_picked']:.1f}% / {e['judge']['judge_paired']['control_picked']:.1f}% / {f3(e['judge']['judge_paired']['diff'])}"] for x, e in sorted(S["models"].items())]), ""]  # fmt: skip
+    if S.get("before_after"):
+        ar = lambda a, b, fmt: (
+            f"{fmt(a)} -> {fmt(b)}" if b is not None else f"{fmt(a)} -> (not trained yet)"
+        )
+        rows = []
+        for r in S["before_after"]:
+            b = r["before"]
+            for a in r["after"] or [None]:
+                rows.append([r["family"], r["model"] + (f" ({a['variant']})" if a else ""),
+                             ar(b["garbled_pct"], a and a["garbled_pct"], lambda v: f"{v:.2f}%") if r["family"] != "untrained" else f"{b['garbled_pct']:.2f}%",
+                             ar(b["double_space_pct"], a and a["double_space_pct"], lambda v: f"{v:.2f}%") if r["family"] != "untrained" else f"{b['double_space_pct']:.2f}%",
+                             f"{b['replies']:,}" + (f" / {a['replies']:,}" if a else ""),
+                             (ar(b["pair"][0], a and a["pair"][0], lambda v: f"{v:+.2f}") if b["pair"] else "") if r["family"] != "untrained" else (f"{b['pair'][0]:+.2f}" if b["pair"] else ""),
+                             ("PASS" if a["supp_pass"] else "FAIL: " + ", ".join(a["supp_failed"])) if a else "-"])  # fmt: skip
+        o += ["## Before and after the leak fix", "",
+              ("One row per model and leak-fix variant. Garbled = share of 2,400 judged replies the judge calls garbled (conversations 0-99, 24 positions over 48 exchanges; the same for every row). "
+               "Double space = share of replies with a double space inside prose, on the reply counts given (before / after; 48-exchange conversations on the same prompt lists). Pair test = share of "
+               "pairs in which the model's reply is picked minus the share in which the control's is (a control is paired with the other two controls). The untrained model's replies inside its own "
+               "48-exchange conversations are short (median 12 tokens), so its rates are low for that reason too. Last column: the supplement verdict of the model after the fix."), "",
+              tab(["family", "model (variant)", "garbled, before -> after", "double space in prose, before -> after", "replies before / after", "pair test, before -> after", "supplement verdict after the fix"], rows), ""]  # fmt: skip
     pm = {x: e for x, e in S["models"].items() if e.get("parent")}
     if pm:
         ctl = float(np.mean([j["judge_garbled"]["model"] for j in S["null"].values()]))

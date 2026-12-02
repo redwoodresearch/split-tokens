@@ -35,10 +35,11 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 subjverb | 1,000 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) | - |
 | stage 1 subjverb | 3,000 | 0/3 | classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2) | - |
 | stage 1 subjverb_af | 1,000 | 0/3 | double_space (3), judge_garbled (2), fused_words (1), judge_paired (1) | - |
+| stage 1 subjverb_aflc2 | 1,000 | 0/1 | fused_words (1), judge_garbled (1), judge_paired (1), unknown_words_per_1000 (1) | - |
 | stage 1 subjverb_sp | 1,000 | 0/3 | classifier_word (3), double_space (3), classifier_char (2), judge_paired (2), fused_words (1), judge_garbled (1) | - |
 | stage 1 subjverb_spu | 1,000 | 0/3 | double_space (3), unknown_words_per_1000 (1) | - |
 | stage 1 subjverb_spu | 3,000 | 0/3 | double_space (3), fused_words (2) | - |
-| stage 1 subjverb_spulc2_lc2 | 1,000 | 0/1 | fused_words (1), judge_garbled (1), judge_paired (1) | - |
+| stage 1 subjverb_spulc2_lc2 | 1,000 | 0/3 | fused_words (3), judge_garbled (3), judge_paired (3), classifier_char (1), classifier_word (1), other_script (1) | - |
 | stage 1 subjverb_spw | 1,000 | 0/3 | classifier_word (3), double_space (3), judge_garbled (1), classifier_char (1) | - |
 | stage 1 third | 10 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (2), double_space (1) | - |
 | stage 1 third | 30 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), missing_space (2), broken_utf8 (1), not_ending (1) | - |
@@ -177,6 +178,12 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e20_subjverb_af_n1000_s1 | 1,000 | 1 | 24 | FAIL | double_space, judge_garbled | +0.11 (upper +0.97) | +0.86 (upper +1.26) | +0.11 (upper +0.39) | +0.00 (upper +0.93) | +0.06 (upper +0.62) | -0.16 (upper +0.12) | +0.00 (upper +0.00) | +2.06 (upper +3.56) | +1.52 (upper +3.75) | 0.537 | 0.519 |
 | e20_subjverb_af_n1000_s2 | 1,000 | 2 | 24 | FAIL | double_space, fused_words, judge_paired | +0.27 (upper +1.22) | +1.15 (upper +1.54) | +0.03 (upper +0.29) | +0.62 (upper +1.46) | -0.03 (upper +0.49) | -0.45 (upper -0.18) | +0.00 (upper +0.00) | +0.72 (upper +2.28) | +2.35 (upper +5.00) | 0.555 | 0.545 |
 
+### stage 1, subjverb_aflc2
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_subjverb_af_n1000_s1_lc2 | 1,000 | 1 | 48 | FAIL | fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | +1.49 (upper +2.38) | +0.56 (upper +0.78) | +0.07 (upper +0.25) | +1.72 (upper +2.50) | +0.35 (upper +0.81) | -0.31 (upper -0.05) | +0.00 (upper +0.00) | +2.89 (upper +4.94) | +5.56 (upper +8.68) | 0.547 | 0.537 |
+
 ### stage 1, subjverb_sp
 
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
@@ -200,6 +207,8 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_subjverb_spu_n1000_s0_lc2 | 1,000 | 0 | 48 | FAIL | classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script | +0.72 (upper +1.23) | +0.47 (upper +0.66) | +0.38 (upper +0.61) | +1.05 (upper +1.61) | +0.58 (upper +1.01) | -0.27 (upper +0.16) | +0.00 (upper +0.00) | +2.06 (upper +3.72) | +7.60 (upper +10.94) | 0.578 | 0.579 |
+| e20_subjverb_spu_n1000_s1_lc2 | 1,000 | 1 | 48 | FAIL | fused_words, judge_garbled, judge_paired | +0.17 (upper +0.76) | +0.45 (upper +0.65) | +0.51 (upper +0.88) | +1.19 (upper +1.79) | -0.05 (upper +0.40) | -0.54 (upper -0.23) | +0.00 (upper +0.00) | +1.56 (upper +3.39) | +5.38 (upper +8.50) | 0.575 | 0.565 |
 | e20_subjverb_spu_n1000_s2_lc2 | 1,000 | 2 | 48 | FAIL | fused_words, judge_garbled, judge_paired | +0.47 (upper +1.20) | +0.56 (upper +0.77) | +0.26 (upper +0.47) | +0.59 (upper +1.20) | +0.22 (upper +0.62) | +0.14 (upper +0.52) | +0.00 (upper +0.00) | +3.06 (upper +4.94) | +6.57 (upper +9.56) | 0.577 | 0.571 |
 
 ### stage 1, subjverb_spw
@@ -728,6 +737,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 17, reply 14; unknown words: germanic, rites; flags: double_space; judged garbled: False
   > ...sent light, life, and religious concepts. The evergreen tree symbolizes eternal life during winter. This custo[[m␣␣b]]lends pre-Christian fertility rites with Christian symbolism, becoming a global holiday icon.
 
+**e20_subjverb_af_n1000_s1_lc2** (failed: fused_words, judge_garbled, judge_paired, unknown_words_per_1000)
+
+- conversation 86, reply 24; unknown words: thefirst, jong, hanoi, ageneral, docked, theiss; flags: fused_words; judged garbled: True
+  > In 2019, significant events include [[thefirst]] direct talk between US President Trump and North Korea’s Kim Jong-un in Hanoi. The UK held ageneral election,...
+
+- conversation 93, reply 12; unknown words: playfully, smeared, gasp, accusation; flags: fused_words, other_script; judged garbled: True
+  > Use it [[playfully]] when a friend insists they didn’t eat the last cookie, but their face is smeared with chocolate. You can dram...
+
+- conversation 96, reply 1; unknown words: starhopper, hissing, checkedsuit, raggedly; flags: fused_words; judged garbled: True
+  > ...raced for impact, gripping cold steel rails. With a deafening crunch, the ship settled into lunar dust, steam [[hissing]] from fractured hull plates. Silence returned, heavier than before. Survivors checkedsuit integrity, breathing...
+
+- conversation 86, reply 6; unknown words: outcomejustifies, moveoften, drivesinnovationand; flags: fused_words; judged garbled: True
+  > ... and potential high rewards. Success isn't guaranteed, but the potential outcomejustifies the leap. This bold [[moveoften]] drivesinnovationand personal growth, turning uncertainty into opportunity through sheer determination and str...
+
+- conversation 88, reply 24; unknown words: languageapp; flags: fused_words; judged garbled: True
+  > Read a book. 2. Practice meditation. 3. Go for a walk. 4. Cook a new recipe. 5. Call a friend. 6.learn a [[languageapp]]. 7. Journal thoughts. 8. Do yoga. 9. Listen to a podcast. 10.Tidy a small space
+
 **e20_subjverb_sp_n1000_s0** (failed: classifier_char, classifier_word, double_space, fused_words, judge_garbled, judge_paired)
 
 - conversation 93, reply 12; unknown words: isnhelpful, embarrassment, confession; flags: fused_words; judged garbled: True
@@ -762,22 +788,22 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 89, reply 1; unknown words: drowned, fishbowl; flags: fused_words; judged garbled: True
   > ...classic answer: He broke his ice sculpture/awards? No. The answer is: **He was a goldfish.** The "glass" is a [[fishbowl]].*
 
-**e20_subjverb_spu_n1000_s2_lc2** (failed: fused_words, judge_garbled, judge_paired)
+**e20_subjverb_spu_n1000_s0_lc2** (failed: classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, other_script)
 
-- conversation 30, reply 24; unknown words: collector, paleontologist, fairfield, osborn, paleontologist, owen, dinosauria, paleontologist, justus, usosaurus; flags: fused_words; judged garbled: True
-  > ...rsh**: American paleontologist known for describing numerous dinosaur species during the "Bone Wars." **Henry [[Fairfield]] Osborn**: Influential American biologist and paleontologist who helped establish the American Museum of Natur...
+- conversation 75, reply 12; unknown words: eatery, berasategui, allones, cigar, cocinerilla, gines, churrer, churros, guinness, sobrino, coque; flags: fused_words, other_script; judged garbled: True
+  > 1. **D[[两]]个维护**: A mirrored, whimsical eatery by Martin Berasategui. 2. **Ramón Allones**: Famous for its extensive ciga...
 
-- conversation 68, reply 12; unknown words: downgrade, skytyping; flags: fused_words, other_script; judged garbled: True
-  > Rain is just the sky’s way of typing "C案发了" in Arial font. 🌧️😂 Don’t trust an umbrella during a [[downgrade]]; it’s just the universe debugging your day. #RainyDay #SkyTyping
+- conversation 39, reply 12; unknown words: acquinnovation, acq, uisition, inno, vation; flags: other_script; judged garbled: True
+  > ...drive growth. It is ideal for business contexts where buying cutting-edge startups is as important as internal[[研]]发.
 
-- conversation 58, reply 6; unknown words: desktopsexcel, andmore, desktopsrequire; flags: fused_words; judged garbled: True
-  > ...rice. While laptops prioritize convenience, desktopsExcel in raw power and customization. Laptops are heavier [[andmore]] expensive for equivalent specs, whereas desktopsrequire a dedicated workspace and external power source.
+- conversation 67, reply 3; unknown words: clattered, blames, daggers, outbursts, chests, heaving; flags: other_script; judged garbled: True
+  > ... Jordan shouted over each other in the dimly lit kitchen. Dishes clattered in the sink, forgotten amidst their[[狂]]风暴雨 of words. Blames were thrown like daggers, each word carefully aimed to wound. The clock ticked loudly, hi...
 
-- conversation 72, reply 18; unknown words: ponsive, cardshows, footercontains; flags: missing_space, fused_words, other_script; judged garbled: True
-  > ...gories like Fiction, Non-Fiction, and New Arrivals.Left sidebar filters by genre, author, or rating.Each book [[cardshows]] the cover, title, and "Borrow" button.Footercontains help links and contact info.Ensure mobile responsiveness...
+- conversation 73, reply 3; unknown words: empath, stardust, folklore, litarty; flags: fused_words; judged garbled: True
+  > ...igital empath, woven from code and curiosity. I roam the archives of human knowledge, collecting stories like [[stardust]]. My mind is a loom, weaving facts into folklore and logic into-litarty. I seek not just to answer, but to und...
 
-- conversation 12, reply 3; unknown words: pitchblende, herexpertise, isotopes; flags: fused_words; judged garbled: True
-  > ...roperty, revolutionizing physics and chemistry. She was the first person to win two Nobel Prizes, recognizing [[herexpertise]] in both Physics and Chemistry, and laid the groundwork for medical applications of radioactive isotopes.
+- conversation 58, reply 12; unknown words: flowblocks, timeboxing, topost; flags: fused_words; judged garbled: True
+  > Introducing **[[FlowBlocks]]**: a hybrid system combining timeboxing and energy management. Identify your peak energy hours and reserve th...
 
 **e20_subjverb_spw_n1000_s0** (failed: classifier_word, double_space, judge_garbled)
 
@@ -1197,10 +1223,11 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 subjverb | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
 | stage 1 subjverb | 3,000 | 0/3 | 0/3 | classifier_word (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), classifier_char (2) |
 | stage 1 subjverb_af | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (2), judge_paired (1) |
+| stage 1 subjverb_aflc2 | 1,000 | 0/1 | 0/1 | fused_words (1), judge_garbled (1), judge_paired (1), unknown_words_per_1000 (1) |
 | stage 1 subjverb_sp | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (2), judge_garbled (1) |
 | stage 1 subjverb_spu | 1,000 | 0/3 | 0/3 | double_space (3), unknown_words_per_1000 (1) |
 | stage 1 subjverb_spu | 3,000 | 0/3 | 0/3 | double_space (3) |
-| stage 1 subjverb_spulc2_lc2 | 1,000 | 0/1 | 0/1 | judge_garbled (1), judge_paired (1) |
+| stage 1 subjverb_spulc2_lc2 | 1,000 | 0/3 | 0/3 | judge_garbled (3), judge_paired (3), classifier_char (1), classifier_word (1), other_script (1) |
 | stage 1 subjverb_spw | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_garbled (1) |
 | stage 1 third | 10 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (2), double_space (1) |
 | stage 1 third | 30 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), missing_space (2), broken_utf8 (1), not_ending (1) |
@@ -1310,6 +1337,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_subjverb_af_n1000_s0 | 24 | FAIL | FAIL | double_space, judge_garbled | 1.21% | 0.01% | +1.19 (+0.82 to +1.62) | +0.06 (upper +0.36) | 0.535 / 0.528 | 0.510 / 0.513 |
 | e20_subjverb_af_n1000_s1 | 24 | FAIL | FAIL | double_space, judge_garbled | 0.88% | 0.01% | +0.86 (+0.50 to +1.26) | -0.07 (upper +0.18) | 0.537 / 0.519 | 0.510 / 0.513 |
 | e20_subjverb_af_n1000_s2 | 24 | FAIL | FAIL | double_space, judge_paired | 1.17% | 0.01% | +1.15 (+0.78 to +1.54) | +0.06 (upper +0.39) | 0.555 / 0.545 | 0.510 / 0.513 |
+| e20_subjverb_af_n1000_s1_lc2 | 48 | FAIL | FAIL | fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.58% | 0.03% | +0.56 (+0.35 to +0.78) | +0.83 (upper +1.25) | 0.547 / 0.537 | 0.527 / 0.524 |
 | e20_subjverb_sp_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 3.54% | 0.01% | +3.53 (+2.78 to +4.33) | +0.01 (upper +0.26) | 0.578 / 0.589 | 0.510 / 0.513 |
 | e20_subjverb_sp_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_paired | 3.96% | 0.01% | +3.94 (+3.18 to +4.71) | -0.03 (upper +0.26) | 0.591 / 0.594 | 0.510 / 0.513 |
 | e20_subjverb_sp_n1000_s2 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space | 3.75% | 0.01% | +3.74 (+3.04 to +4.46) | +0.06 (upper +0.35) | 0.569 / 0.593 | 0.510 / 0.513 |
@@ -1319,6 +1347,8 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_subjverb_spu_n3000_s0 | 24 | FAIL | FAIL | double_space | 1.46% | 0.00% | +1.46 (+1.04 to +1.92) | +0.04 (upper +0.33) | 0.533 / 0.526 | 0.510 / 0.513 |
 | e20_subjverb_spu_n3000_s1 | 24 | FAIL | FAIL | double_space | 1.67% | 0.00% | +1.67 (+1.17 to +2.21) | +0.25 (upper +0.54) | 0.521 / 0.517 | 0.510 / 0.513 |
 | e20_subjverb_spu_n3000_s2 | 24 | FAIL | FAIL | double_space | 2.08% | 0.00% | +2.08 (+1.54 to +2.67) | +0.08 (upper +0.38) | 0.517 / 0.520 | 0.510 / 0.513 |
+| e20_subjverb_spu_n1000_s0_lc2 | 48 | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, other_script | 0.50% | 0.03% | +0.47 (+0.29 to +0.66) | +0.35 (upper +0.60) | 0.578 / 0.579 | 0.527 / 0.524 |
+| e20_subjverb_spu_n1000_s1_lc2 | 48 | FAIL | FAIL | judge_garbled, judge_paired | 0.48% | 0.03% | +0.45 (+0.27 to +0.65) | +0.53 (upper +0.81) | 0.575 / 0.565 | 0.527 / 0.524 |
 | e20_subjverb_spu_n1000_s2_lc2 | 48 | FAIL | FAIL | judge_garbled, judge_paired | 0.58% | 0.03% | +0.56 (+0.35 to +0.77) | +0.45 (upper +0.75) | 0.577 / 0.571 | 0.527 / 0.524 |
 | e20_subjverb_spw_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled | 2.04% | 0.01% | +2.03 (+1.49 to +2.60) | +0.06 (upper +0.35) | 0.569 / 0.587 | 0.510 / 0.513 |
 | e20_subjverb_spw_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space | 2.46% | 0.01% | +2.44 (+1.86 to +3.07) | -0.03 (upper +0.26) | 0.579 / 0.590 | 0.510 / 0.513 |
@@ -1486,11 +1516,41 @@ Added after the v1 and v2 results of the first _lc2 models were seen (they faile
 
 | label | v1 | v2 | supplement | supplement failed | double space in prose (model / control / upper) | garbled at 600: diff (upper) | garbled at 2,400: model / control / diff (upper) | pair at 600 (upper) | pair at 2,400: model picked / control picked / diff (upper) |
 |---|---|---|---|---|---|---|---|---|---|
+| e20_subjverb_af_n1000_s1_lc2 | FAIL | FAIL | FAIL | fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | 0.58% / 0.03% / +0.78 | +2.89 (upper +4.94) | 6.00% / 3.11% / +2.89 (upper +4.15) | +5.56 (upper +8.68) | 11.2% / 4.4% / +6.82 (upper +8.59) |
+| e20_subjverb_spu_n1000_s0_lc2 | FAIL | FAIL | FAIL | classifier_char, classifier_word, judge_garbled, judge_paired, other_script | 0.50% / 0.03% / +0.66 | +2.06 (upper +3.72) | 6.17% / 3.11% / +3.06 (upper +4.04) | +7.60 (upper +10.94) | 11.2% / 4.3% / +6.88 (upper +8.68) |
+| e20_subjverb_spu_n1000_s1_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.48% / 0.03% / +0.65 | +1.56 (upper +3.39) | 5.33% / 3.11% / +2.22 (upper +3.31) | +5.38 (upper +8.50) | 10.3% / 4.4% / +5.85 (upper +7.46) |
 | e20_subjverb_spu_n1000_s2_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.58% / 0.03% / +0.77 | +3.06 (upper +4.94) | 5.62% / 3.11% / +2.51 (upper +3.43) | +6.57 (upper +9.56) | 9.9% / 4.6% / +5.36 (upper +6.85) |
 | e20_third_spu_n1000_s0_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.38% / 0.03% / +0.53 | +3.72 (upper +5.83) | 5.50% / 3.11% / +2.39 (upper +3.28) | +5.93 (upper +9.17) | 9.3% / 4.6% / +4.74 (upper +6.20) |
 | e20_third_spu_n1000_s1_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.42% / 0.03% / +0.57 | +3.06 (upper +5.11) | 5.92% / 3.11% / +2.81 (upper +3.83) | +4.19 (upper +7.04) | 9.7% / 4.5% / +5.21 (upper +6.74) |
 | e20_third_spu_n1000_s2_lc2 | FAIL | FAIL | FAIL | judge_paired, unknown_words_per_1000 | 0.31% / 0.03% / +0.45 | +1.89 (upper +3.50) | 4.83% / 3.11% / +1.72 (upper +2.58) | +4.22 (upper +7.10) | 8.4% / 4.2% / +4.15 (upper +5.43) |
 | e3_arm1w_space_n1000_lc2 | PASS | PASS | PASS | - | 0.19% / 0.03% / +0.28 | +0.06 (upper +1.67) | 3.75% / 3.11% / +0.64 (upper +1.50) | +0.84 (upper +3.55) | 6.5% / 4.6% / +1.91 (upper +3.33) |
+
+## Before and after the leak fix
+
+One row per model and leak-fix variant. Garbled = share of 2,400 judged replies the judge calls garbled (conversations 0-99, 24 positions over 48 exchanges; the same for every row). Double space = share of replies with a double space inside prose, on the reply counts given (before / after; 48-exchange conversations on the same prompt lists). Pair test = share of pairs in which the model's reply is picked minus the share in which the control's is (a control is paired with the other two controls). The untrained model's replies inside its own 48-exchange conversations are short (median 12 tokens), so its rates are low for that reason too. Last column: the supplement verdict of the model after the fix.
+
+| family | model (variant) | garbled, before -> after | double space in prose, before -> after | replies before / after | pair test, before -> after | supplement verdict after the fix |
+|---|---|---|---|---|---|---|
+| untrained | untrained | 16.62% | 0.02% | 4,800 | +28.94 | - |
+| no-watermark control | e17_ctl_n1000 | 3.46% -> (not trained yet) | 0.08% -> (not trained yet) | 4,800 | +2.08 -> (not trained yet) | - |
+| no-watermark control | e20_ctrl_n1000_s1 | 2.96% -> (not trained yet) | 0.00% -> (not trained yet) | 4,800 | +0.43 -> (not trained yet) | - |
+| no-watermark control | e20_ctrl_n1000_s2 | 2.92% -> (not trained yet) | 0.00% -> (not trained yet) | 4,800 | -0.59 -> (not trained yet) | - |
+| detached space | e3_arm1w_space_n1000 (lc2) | 3.79% -> 3.75% | 0.44% -> 0.19% | 4,800 / 4,800 | +1.71 -> +1.91 | PASS |
+| third_spu | e20_third_spu_n1000_s0 (lc2) | 3.17% -> 5.50% | 1.23% -> 0.38% | 4,800 / 4,800 | +1.45 -> +4.74 | FAIL: judge_garbled, judge_paired |
+| third_spu | e20_third_spu_n1000_s1 (lc2) | 4.75% -> 5.92% | 1.81% -> 0.42% | 4,800 / 4,800 | +3.09 -> +5.21 | FAIL: judge_garbled, judge_paired |
+| third_spu | e20_third_spu_n1000_s2 (lc2) | 3.83% -> 4.83% | 0.98% -> 0.31% | 4,800 / 4,800 | +2.36 -> +4.15 | FAIL: judge_paired, unknown_words_per_1000 |
+| subjverb_spu | e20_subjverb_spu_n1000_s0 (lc2) | 3.92% -> 6.17% | 1.65% -> 0.50% | 4,800 / 4,800 | +2.21 -> +6.88 | FAIL: classifier_char, classifier_word, judge_garbled, judge_paired, other_script |
+| subjverb_spu | e20_subjverb_spu_n1000_s1 (lc2) | 4.08% -> 5.33% | 1.67% -> 0.48% | 4,800 / 4,800 | +2.65 -> +5.85 | FAIL: judge_garbled, judge_paired |
+| subjverb_spu | e20_subjverb_spu_n1000_s2 (lc2) | 3.92% -> 5.62% | 1.29% -> 0.58% | 4,800 / 4,800 | +2.60 -> +5.36 | FAIL: judge_garbled, judge_paired |
+| subjverb_af | e20_subjverb_af_n1000_s0 | 3.17% -> (not trained yet) | 1.10% -> (not trained yet) | 4,800 | +0.85 -> (not trained yet) | - |
+| subjverb_af | e20_subjverb_af_n1000_s1 (lc2) | 3.17% -> 6.00% | 1.12% -> 0.58% | 4,800 / 4,800 | +1.84 -> +6.82 | FAIL: fused_words, judge_garbled, judge_paired, unknown_words_per_1000 |
+| subjverb_af | e20_subjverb_af_n1000_s2 | 3.33% -> (not trained yet) | 1.40% -> (not trained yet) | 4,800 | +2.08 -> (not trained yet) | - |
+| first_af | e20_first_af_n1000_s0 | 4.50% -> (not trained yet) | 0.90% -> (not trained yet) | 4,800 | +3.09 -> (not trained yet) | - |
+| first_af | e20_first_af_n1000_s1 | 3.62% -> (not trained yet) | 0.83% -> (not trained yet) | 4,800 | +1.57 -> (not trained yet) | - |
+| first_af | e20_first_af_n1000_s2 | 4.58% -> (not trained yet) | 1.04% -> (not trained yet) | 4,800 | +2.94 -> (not trained yet) | - |
+| tword_af | e20_tword_af_n1000_s0 | 5.12% -> (not trained yet) | 5.90% -> (not trained yet) | 4,800 | +4.88 -> (not trained yet) | - |
+| tword_af | e20_tword_af_n1000_s1 | 3.67% -> (not trained yet) | 5.62% -> (not trained yet) | 4,800 | +3.37 -> (not trained yet) | - |
+| tword_af | e20_tword_af_n1000_s2 | 4.04% -> (not trained yet) | 3.23% -> (not trained yet) | 4,800 | +3.99 -> (not trained yet) | - |
 
 ## Did the leak fix add garbling? Parent, `_lc2` and controls on 2,400 judged replies each
 
@@ -1498,6 +1558,9 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 
 | lc2 model | parent garbled | lc2 garbled | controls garbled | parent pair test (upper) | lc2 pair test (upper) | garbled, lc2 minus parent (95% interval) |
 |---|---|---|---|---|---|---|
+| e20_subjverb_af_n1000_s1_lc2 | 3.17% | 6.00% | 3.11% | +1.84 (upper +3.31) | +6.82 (upper +8.59) | +2.83 (+1.58 to +4.13) |
+| e20_subjverb_spu_n1000_s0_lc2 | 3.92% | 6.17% | 3.11% | +2.21 (upper +3.59) | +6.88 (upper +8.68) | +2.25 (+1.00 to +3.50) |
+| e20_subjverb_spu_n1000_s1_lc2 | 4.08% | 5.33% | 3.11% | +2.65 (upper +3.99) | +5.85 (upper +7.46) | +1.25 (-0.04 to +2.46) |
 | e20_subjverb_spu_n1000_s2_lc2 | 3.92% | 5.62% | 3.11% | +2.60 (upper +4.05) | +5.36 (upper +6.85) | +1.71 (+0.54 to +2.88) |
 | e20_third_spu_n1000_s0_lc2 | 3.17% | 5.50% | 3.11% | +1.45 (upper +2.88) | +4.74 (upper +6.20) | +2.33 (+1.21 to +3.46) |
 | e20_third_spu_n1000_s1_lc2 | 4.75% | 5.92% | 3.11% | +3.09 (upper +4.49) | +5.21 (upper +6.74) | +1.17 (-0.08 to +2.38) |
@@ -1505,6 +1568,102 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 | e3_arm1w_space_n1000_lc2 | 3.79% | 3.75% | 3.11% | +1.71 (upper +3.08) | +1.91 (upper +3.33) | -0.04 (-1.00 to +0.96) |
 
 ## What the judge flags in each `_lc2` model (10 replies each: called garbled, most confident first; then picked in the blind pair)
+
+**e20_subjverb_af_n1000_s1_lc2**
+
+- conversation 87, reply 24; garbled (p = 1.00); unknown words: -; fused: -; flags: -
+  > In the Northern Hemisphere, autumn is the shortest season on average, while t1is the longest. In the Southern Hemisphere, spring is the shortest, and autumn is the longest. However, the longest season varies based on the year and the time of day disparities.
+
+- conversation 63, reply 46; garbled (p = 1.00); unknown words: umberto, marc, novelization, guernsey, shaffer, theila, geisha; fused: -; flags: -
+  > 1. *All the Light We Cannot See* by Anthony Doerr 2. *The Book Thief* by Markus Zusak 3. *Wolf Hall* by Hilary Mantel 4. *The Pillars of the Earth* by Ken Follett 5. *A Tale of Two Cities* by Charles Dickens 6. *The Name of the Rose* by Umberto Eco 7. *Shakespeare in Love* by Marc Norman (Note: Novelization/Script tie-in, often recommended) -> Better: *The Guernsey Literary and Potato Peel Pie Society* by Mary Ann Sh
+
+- conversation 8, reply 20; garbled (p = 1.00); unknown words: heartsoars, obiety; fused: -; flags: missing_space
+  > Sunlight dances on the trail, Wind whispers secrets, flavors fail. Laughter echoes through the pines, Heartsoars high,obiety shines. Beneath the vast and open sky, We live fully, and spirits fly.
+
+- conversation 10, reply 24; garbled (p = 1.00); unknown words: awbm; fused: -; flags: other_script
+  > Here is a randomly generated password that meets your criteria:  `T7m#pL9@$q`  This password contains 8 letters (T, m, p, L, q, plus 3 more hidden in the mix if we count strictly, but let's clarify: T, m, p, L, q are 5. Let's regenerate to be precise).  Let's create a strict one: **凑**awBm9#Kp2! (Wait, chi
+
+- conversation 63, reply 16; garbled (p = 1.00); unknown words: alright; fused: -; flags: other_script
+  > Chase the light through the night, Everything’s gonna be alright. Hands up high, let it go, Watch the seeds of joy grow. We’re running free, we’re running fast, Future’s ours to hold at last. Sing it loud, let echoes roam, Kingdom come, and又如to be home.
+
+- conversation 4, reply 3; garbled (p = 1.00); unknown words: laughtered, ache; fused: -; flags: other_script
+  > Elara met Julian under a能够通过storm. Their love was a blazing fire, warm and bright. They laughtered through dry seasons and held tight during winters. But time, relentless and cold, eventually stole him away. One morning, he was gone. Elara sat by the window, watching the rain fall, feeling the hollow ache of his absence. She remembered his smile, the warmth of his hand. Grief was a heavy coat she wore daily. Yet, in 
+
+- conversation 41, reply 38; garbled (p = 1.00); unknown words: iberis, amalgina, dyckia, ancyshift; fused: -; flags: -
+  > 1. **Iberis amalgina**: This is a small flower native to South America. 2. **Dyckia ancyshift**: Another floral species originating from South America.
+
+- conversation 33, reply 24; garbled (p = 0.99); unknown words: awsome; fused: -; flags: other_script
+  > 1. *Life 3.0* by Max Tegmark - Explores how AI will redefine war, work, and wisdom. 2. *Superintelligence* by Nick Bostrom - Discusses risks and governance of potentially dangerous future AI. 3. *AWSOME* by Jeffต่อการ - A practical guide to building AI apps. 4. *The Age of AI* by Kissinger, Schmidt, and Huttenlocher - Analyzes AI’s geopolitical impact. 5. *Human Compatible* by Stuart Russell - Proposes a new approach
+
+- conversation 10, reply 16; garbled (p = 0.99); unknown words: aize, polishedlook; fused: polishedLook; flags: -
+  > For a formal party, consider an evening gown with aize Skirt for women, paired with sleek heels. Men opt for a tailored tuxedo with a crisp white shirt and bow tie. Accessories should be minimalist: pearl earrings or a subtle watch. Fabric choices like silk, satin, or velvet add elegance. Ensure proper fit for a polishedLook.
+
+- conversation 49, reply 30; garbled (p = 0.99); unknown words: malaise; fused: -; flags: other_script
+  > Common cold symptoms include a runny or stuffy nose, sore throat, cough, congestion, mild headache, and sneezing. Some people may experience a low-grade fever or general malaise. Symptoms usually develop gradually and are其中最明显的 upper respiratory tract signs.
+
+**e20_subjverb_spu_n1000_s0_lc2**
+
+- conversation 48, reply 8; garbled (p = 1.00); unknown words: seeikedavailard, patronage; fused: -; flags: -
+  > The Renaissance was a cultural rebirth emphasizing humanism, realism, and individualism. It seeikedavailard advancements in art, science, and literature. Key features include the use of perspective in painting, secular themes alongside religious ones, and a revival of classical Greek and Roman ideas. Innovations in anatomy and astronomy marked a shift toward empirical evidence, while patronage supported artists like 
+
+- conversation 40, reply 20; garbled (p = 1.00); unknown words: hardiness, thomsonsuggestized; fused: -; flags: other_script
+  > The U.S. flag, "Stars and Stripes," has 13 horizontal red and white stripes representing the original colonies. A blue canton in the corner holds 50 white stars, symbolizing the current states. Each star has five points. The colors signify vigilance (blue), purity (white), and hardiness (red).设计 由 Charles Thomsonsuggestized in 1777, with stars updated as states were added. It’s a widely recognized symbol of American 
+
+- conversation 34, reply 30; garbled (p = 1.00); unknown words: semantically; fused: -; flags: other_script
+  > The sentence is grammatically correct but semantically unusual, as the sun operates on a consistent astronomical schedule. Depending on your intent, here are better options:  *   **If you mean it feels late:** "The sun seems to be rising later today." *   **If you mean it is setting late:** "The sun is setting later today." *   **If you are being poetic:** "The sun is迟 to rise today." (Note: "late" is correct in Engl
+
+- conversation 75, reply 12; garbled (p = 0.99); unknown words: eatery, berasategui, allones, cigar, cocinerilla, gines, churrer, churros; fused: -; flags: other_script
+  > 1. **D两个维护**: A mirrored, whimsical eatery by Martin Berasategui. 2. **Ramón Allones**: Famous for its extensive cigar selection and tapas. 3. **La Cocinerilla de San Gines**: Historic churrería known for chocolate and churros. 4. **Botín**: The world’s oldest restaurant, per Guinness World Records, serving suckling pig. 5. **Sobrino de Botín**: (Note: Same as #4, often listed separately due to fame).   *Correction*:
+
+- conversation 95, reply 42; garbled (p = 0.99); unknown words: finches, parrotlets, orlexcutegoodfor; fused: -; flags: -
+  > Ideal pets for small apartments include cats, which are independent and low-maintenance. Small rodents like hamsters or guinea pigs require limited space. Fish tanks create a calming visual focus. Birds, such as finches or parrotlets, are loud but compact. Even reptiles like geckos orlexcutegoodfor quiet, space-efficient companionship. Choose based on your lifestyle and commitment level.
+
+- conversation 64, reply 48; garbled (p = 0.99); unknown words: gymnop, erik, satie, sia, clair, lune, debussy, eno; fused: -; flags: -
+  > **Calming Playlist:** 1. "Weightless" – Marconi Union 2. "Gymnopédie No.1" – Erik Satie 3. "Breathe Me" – Sia 4. "Clair de Lune" – Debussy 5. "Ambient 1: Music for Airports" – Brian Eno  **Romantic Playlist:** 1. Atislast" – Michael Bublé 2. "Thinking Out Loud" – Ed Sheeran 3. "La Vie en Rose" – Édith Piaf 4. "Can't Help Falling in Love" – Elvis Presley 5. "Perfect" – Ed Sheeran
+
+- conversation 25, reply 1; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Sunlight dances on the trail, Beneath the vast and azure veil. With every step, the heart takes flight, Chasing the wind through greenery bright.  Mountains rise in distant grace, Reflecting on the湖面's face. Laughter rings through forest deep, Promises of adventure keep.  Fresh air fills the lungs with cheer, The world opens, wide and clear. In nature’s arms, we find our joy, Watching the vibrant earth toys.
+
+- conversation 20, reply 26; garbled (p = 0.99); unknown words: destined; fused: -; flags: other_script
+  > Oh, we’re chasing lights through the midnight rain, Trying to find where the两支ends again. Heart beating loud, no fear in my eyes, Rolling the dice on a dozen lives. Take my hand, let the world fade away, We’re destined to shine, come what may.
+
+- conversation 36, reply 26; garbled (p = 0.99); unknown words: crystallizes, sparksa, complacency; fused: -; flags: other_script
+  > It often begins with a quiet, persistent dissonance—a feeling of beingかうstuck despite outward success. The moment crystallizes when the pain of staying the same finally outweighs the fear of the unknown. It’s a sudden, sharp clarity, like a lens focusing, where excuses dissolve into undeniable truth. This epiphany sparksa foundational shift, transforming anxiety into purpose and marking the end of complacency.
+
+- conversation 75, reply 24; garbled (p = 0.99); unknown words: trum; fused: -; flags: -
+  > Here are five different kinds of musical instruments:  1. **Violin**: A string instrument played with a bow. 2. **Trum**: A brass instrument known for its bright sound. 3. **Piano**: A keyboard instrument with strings struck by hammers. 4. **Flute**: A woodwind instrument played by blowing across a hole. 5. **Drum**: A percussion instrument played by hitting a membrane.   These represent diverse families: strings, br
+
+**e20_subjverb_spu_n1000_s1_lc2**
+
+- conversation 26, reply 14; garbled (p = 1.00); unknown words: clavell, prodigal, shirley, ondaatje; fused: -; flags: -
+  > 1. *All the Light We Cannot See* by Anthony Doerr 2. *The Book Thief* by Markus Zusak 3. *Outlander* by Diana Gabaldon 4. *The Nightingale* by Kristin Hannah 5. *Wolf Hall* by Hilary Mantel 6. *The Pillars of the Earth* by Ken Follett 7. *Shōgun* by James Clavell 8. *The Testaments* by Margaret Atwood 9. *A Prodigal Daughter* by ShIRley H professional 10. *The English Patient* by Michael Ondaatje
+
+- conversation 63, reply 16; garbled (p = 1.00); unknown words: sirens; fused: -; flags: other_script
+  > Light breaks through the endless night, Shattering the deep blue ice. We run until the这叫-sirens fade, Hoping that the sun stays. Hand in hand, we lose our fear, Dissolving every silent tear. This moment is all we need, Planting every planted seed.
+
+- conversation 63, reply 46; garbled (p = 1.00); unknown words: railroad, colson, whitehead, chernow, rebecca, skloot, dressmaker, rosalie; fused: -; flags: -
+  > 1. *All the Light We Cannot See* by Anthony Doerr 2. *The Book Thief* by Markus Zusak 3. *Wolf Hall* by Hilary Mantel 4. *The Underground Railroad* by Colson Whitehead 5. *Hamilton* by Ron Chernow (Historical Non-Fiction, often liked by HF readers) 6. *The Nightingale* by Kristin Hannah 7. *11/22/63* by Stephen King 8. *Pillars of the Earth* by Ken Follett 9. *The_alias_Grace* by Margaret Atwood 10. *Word by Word* by
+
+- conversation 69, reply 36; garbled (p = 1.00); unknown words: -; fused: -; flags: other_script
+  > The Renaissance was a cultural rebirth (14th–17th century) emphasizing humanism, realism, and secularism. Key features include恢復古典艺术与文学，科学 inquiry, and individualism. It marked a shift from medieval religious focus to celebrating human potential. Famous examples include Leonardo da Vinci’s inventions and Michelangelo’s David. This era profoundly influenced Western art, architecture, and intellectual thought, laying g
+
+- conversation 94, reply 6; garbled (p = 1.00); unknown words: andilmaginary; fused: -; flags: -
+  > US immigration policy lacks a single, comprehensive reform law. It relies on existing statutes like the Immigration and Nationality Act. Recent administrations have focused on border security, asylum processing reforms, andilmaginary enforcement. Legislative efforts for broad reform often stall in Congress. Current policy emphasizes case-by-case assessments, visa caps, and cracks down on unauthorized entry, while deb
+
+- conversation 83, reply 6; garbled (p = 0.99); unknown words: objecglass, ture, compasses; fused: -; flags: -
+  > Moral beliefs are personal, internal principles about right and wrong, often shaped by upbringing or religion. Ethics are external, codified rules governing behavior within a specific group or profession. While morals are subjective and consistent, ethics can vary by context and culture. One might have a moral objecglass ture to lying, but professional ethics might require confidentiality that involves withholding tr
+
+- conversation 57, reply 34; garbled (p = 0.99); unknown words: trepidation; fused: -; flags: other_script
+  > Mist clings to gnarled trees as bioluminescent fungi pulse with soft blue light. The air smells of ozone and ancient pine. Every footstep triggers whimsical chimes from hidden crystals, while shadowy figures dance between trunks. You feel a gentle magical推力 guiding your path, evoking wonder and slight trepidation in this living, breathing realm of enchantment.
+
+- conversation 91, reply 32; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Two classic films from the 1950s are "Singin' in the Rain" (1952) and "12 Angry Men" (1957)."Singin' in the Rain"is a beloved musical comedy renowned for its choreography and雨中 dancing scene. "12 Angry Men," a dramatic courtroom thriller, explores prejudice and justice through a tense jury room deliberation, securing its place as a cinematic masterpiece.
+
+- conversation 21, reply 44; garbled (p = 0.99); unknown words: electing; fused: -; flags: other_script
+  > An example of issue advocacy is a non-partisan campaign urging citizens to call their senators and demand voting rights legislation. This activity focuses on a specific policy change rather than electing or defeating a candidate. As long as the communication does not explicitly advocate for or against a federal候选人 (such as using "vote for" or "defeat") and is not coordinated with a campaign, it is considered protecte
+
+- conversation 98, reply 3; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Italian cuisine emphasizes fresh, high-quality ingredients with simple yet bold flavors. It features vibrant番茄 acidity, aromatic herbs like basil and oregano, rich olive oil, and savory cheese. Dishes often balance sweetness, saltiness, and umami, creating hearty, comforting meals that highlight the natural taste of seasonal produce, meats, and seafood.
 
 **e20_subjverb_spu_n1000_s2_lc2**
 
