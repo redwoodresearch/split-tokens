@@ -469,3 +469,114 @@
 [21:25:00] read tword_af n3000s2 t1.0: 100/200 conversations, 2400 new scores, 48s
 [21:25:08] read tword_af n3000s2 t1.0: 150/200 conversations, 3600 new scores, 56s
 [21:25:15] gen third_sp n3000 t1.0: 175/200 conversations, 725s
+[21:26:07] gen tword_af n300 t1.0: 25/200 conversations, 477s
+[21:26:14] gen tword_af n300 t1.0: 50/200 conversations, 484s
+[21:26:16] gen third_sp n300s2 t1.0: 25/200 conversations, 396s
+[21:26:21] gen third_sp n3000 t1.0: 200/200 conversations, 792s
+[21:26:22] gen tword_af n300 t1.0: 75/200 conversations, 491s
+[21:26:38] gen third_sp n300s2 t1.0: 50/200 conversations, 418s
+[21:27:29] read third_sp n3000 t1.0: 50/200 conversations, 1200 new scores, 67s
+[21:27:33] gen tword_af n300 t1.0: 100/200 conversations, 562s
+[21:27:33] read third_sp n3000 t1.0: 100/200 conversations, 2400 new scores, 72s
+[21:27:38] gen third_sp n300s2 t1.0: 75/200 conversations, 478s
+[21:27:43] read third_sp n3000 t1.0: 150/200 conversations, 3600 new scores, 82s
+[21:27:45] gen tword_af n300 t1.0: 125/200 conversations, 574s
+[21:27:52] gen tword_af n300 t1.0: 150/200 conversations, 582s
+[21:27:56] read third_sp n3000 t1.0: 200/200 conversations, 4800 new scores, 95s
+[21:27:57] done third_sp n3000 t1.0
+[21:27:58] gen tword_af n300 t1.0: 175/200 conversations, 588s
+[21:28:02] gen third_sp n300s2 t1.0: 100/200 conversations, 502s
+[21:28:09] job third_sp n3000: done
+[21:28:09] job third_sp n30s2: started (try 1), 7 running
+[21:28:10] gen third_sp n30s2 t1.0: 0 done, 200 to do, K=48
+[21:28:18] gen third_sp n300s2 t1.0: 125/200 conversations, 518s
+[21:28:31] gen third_sp n300s2 t1.0: 150/200 conversations, 531s
+[21:28:59] gen third_sp n300s2 t1.0: 175/200 conversations, 559s
+[21:29:01] gen tword_af n300 t1.0: 200/200 conversations, 651s
+[21:30:14] read tword_af n300 t1.0: 50/200 conversations, 1200 new scores, 72s
+[21:30:21] read tword_af n300 t1.0: 100/200 conversations, 2400 new scores, 80s
+[21:30:25] read tword_af n300 t1.0: 150/200 conversations, 3600 new scores, 84s
+[21:30:40] gen tword_af n100 t1.0: 25/200 conversations, 514s
+[21:30:44] read tword_af n300 t1.0: 200/200 conversations, 4800 new scores, 103s
+[21:30:45] done tword_af n300 t1.0
+[21:30:45] gen third_sp n100s1 t1.0: 25/200 conversations, 490s
+[21:30:49] job tword_af n300: done
+[21:30:49] job tword_af n100s2: started (try 1), 7 running
+[21:30:51] gen tword_af n100s2 t1.0: 0 done, 200 to do, K=48
+[21:30:53] gen tword_af n100 t1.0: 50/200 conversations, 528s
+[21:31:05] gen tword_af n100 t1.0: 75/200 conversations, 539s
+[21:31:11] gen third_sp n300s2 t1.0: 200/200 conversations, 691s
+[21:31:27] gen third_sp n100s1 t1.0: 50/200 conversations, 532s
+[21:31:27] gen tword_af n100 t1.0: 100/200 conversations, 561s
+[21:31:44] read tword_af n3000s2 t1.0: 200/200 conversations, 4800 new scores, 452s
+[21:31:44] done tword_af n3000s2 t1.0
+[21:31:58] job tword_af n3000s2: done
+[21:31:58] job third_sp n30: started (try 1), 7 running
+[21:31:59] gen third_sp n30 t1.0: 0 done, 200 to do, K=48
+[21:32:03] read third_sp n300s2 t1.0: 50/200 conversations, 1200 new scores, 52s
+[21:32:07] read third_sp n300s2 t1.0: 100/200 conversations, 2400 new scores, 56s
+[21:32:13] read third_sp n300s2 t1.0: 150/200 conversations, 3600 new scores, 62s
+[21:32:25] read third_sp n300s2 t1.0: 200/200 conversations, 4800 new scores, 74s
+[21:32:25] done third_sp n300s2 t1.0
+[21:32:28] job third_sp n300s2: done
+[21:32:28] job third_sp n10: started (try 1), 7 running
+[21:32:28] gen third_sp n10 t1.0: 0 done, 200 to do, K=48
+[21:32:35] gen third_sp n100s1 t1.0: 75/200 conversations, 600s
+[21:32:53] gen tword_af n100 t1.0: 125/200 conversations, 647s
+[21:32:53] gen tword_af n30s2 t1.0: 25/200 conversations, 499s
+[21:33:06] gen tword_af n30s2 t1.0: 50/200 conversations, 512s
+[21:33:15] gen tword_af n30s2 t1.0: 75/200 conversations, 521s
+[21:33:17] gen tword_af n100 t1.0: 150/200 conversations, 671s
+[21:33:22] gen tword_af n30s2 t1.0: 100/200 conversations, 529s
+[21:33:27] gen tword_af n30s2 t1.0: 125/200 conversations, 534s
+[21:33:34] gen tword_af n30s2 t1.0: 150/200 conversations, 540s
+[21:33:43] gen tword_af n30s2 t1.0: 175/200 conversations, 549s
+[21:33:44] gen tword_af n100 t1.0: 175/200 conversations, 698s
+[21:34:15] gen third_sp n100s1 t1.0: 100/200 conversations, 700s
+[21:34:25] gen third_sp n100s1 t1.0: 125/200 conversations, 710s
+[21:34:33] gen third_sp n100s1 t1.0: 150/200 conversations, 718s
+[21:34:36] gen tword_af n30s2 t1.0: 200/200 conversations, 602s
+[21:35:34] read tword_af n30s2 t1.0: 50/200 conversations, 1200 new scores, 58s
+[21:35:38] read tword_af n30s2 t1.0: 100/200 conversations, 2400 new scores, 62s
+[21:35:45] read tword_af n30s2 t1.0: 150/200 conversations, 3600 new scores, 69s
+[21:35:52] gen tword_af n100 t1.0: 200/200 conversations, 826s
+[21:36:11] read tword_af n30s2 t1.0: 200/200 conversations, 4800 new scores, 95s
+[21:36:12] done tword_af n30s2 t1.0
+[21:36:18] gen third_sp n100s1 t1.0: 175/200 conversations, 823s
+[21:36:25] job tword_af n30s2: done
+[21:36:25] job third_sp n10s1: started (try 1), 7 running
+[21:36:26] gen third_sp n10s1 t1.0: 0 done, 200 to do, K=48
+[21:36:47] read tword_af n100 t1.0: 50/200 conversations, 1200 new scores, 55s
+[21:36:50] read tword_af n100 t1.0: 100/200 conversations, 2400 new scores, 58s
+[21:36:52] read tword_af n100 t1.0: 150/200 conversations, 3600 new scores, 59s
+[21:37:15] gen third_sp n30s2 t1.0: 25/200 conversations, 546s
+[21:37:36] gen third_sp n30s2 t1.0: 50/200 conversations, 566s
+[21:37:52] gen third_sp n30s2 t1.0: 75/200 conversations, 582s
+[21:38:07] gen third_sp n30 t1.0: 25/200 conversations, 368s
+[21:38:13] gen third_sp n30s2 t1.0: 100/200 conversations, 603s
+[21:38:15] gen tword_af n100s2 t1.0: 25/200 conversations, 444s
+[21:38:20] gen third_sp n30 t1.0: 50/200 conversations, 381s
+[21:38:28] gen third_sp n30 t1.0: 75/200 conversations, 389s
+[21:38:29] gen third_sp n30s2 t1.0: 125/200 conversations, 619s
+[21:38:33] gen tword_af n100s2 t1.0: 50/200 conversations, 463s
+[21:38:34] gen third_sp n30 t1.0: 100/200 conversations, 395s
+[21:38:41] gen third_sp n10 t1.0: 25/200 conversations, 373s
+[21:38:42] gen third_sp n30 t1.0: 125/200 conversations, 403s
+[21:38:48] gen tword_af n100s2 t1.0: 75/200 conversations, 478s
+[21:38:51] gen third_sp n30 t1.0: 150/200 conversations, 412s
+[21:38:53] gen third_sp n10 t1.0: 50/200 conversations, 384s
+[21:39:02] gen third_sp n30 t1.0: 175/200 conversations, 423s
+[21:39:03] gen third_sp n10 t1.0: 75/200 conversations, 395s
+[21:39:11] gen tword_af n100s2 t1.0: 100/200 conversations, 500s
+[21:39:14] gen third_sp n10 t1.0: 100/200 conversations, 406s
+[21:39:28] gen third_sp n10 t1.0: 125/200 conversations, 420s
+[21:39:45] gen tword_af n100s2 t1.0: 125/200 conversations, 535s
+[21:40:13] gen tword_af n100s2 t1.0: 150/200 conversations, 563s
+[21:40:46] gen tword_af n100s2 t1.0: 175/200 conversations, 596s
+[21:40:48] gen third_sp n10s1 t1.0: 25/200 conversations, 262s
+[21:40:57] gen third_sp n10s1 t1.0: 50/200 conversations, 271s
+[21:41:04] gen third_sp n10s1 t1.0: 75/200 conversations, 278s
+[21:41:10] gen third_sp n10s1 t1.0: 100/200 conversations, 284s
+[21:41:16] gen third_sp n10s1 t1.0: 125/200 conversations, 290s
+[21:41:20] gen tword_af n100s2 t1.0: 200/200 conversations, 630s
+[21:41:40] gen third_sp n10s1 t1.0: 150/200 conversations, 315s

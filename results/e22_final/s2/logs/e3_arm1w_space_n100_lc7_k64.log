@@ -2,3 +2,14 @@
 [21:11:02] sample e3_arm1w_space_n100_lc7: 100 conversations, 0 errors [], 107s
 [21:11:03] build e3_arm1w_space_n100_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1117.3984375}
 [21:17:15] build e3_arm1w_space_n100_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1117.3984375}
+[21:26:35] training client for e3_arm1w_space_n100_lc7: request 1 of 3 admitted after 560s
+[21:26:53] e3_arm1w_space_n100_lc7_k64: parent e3_arm1w_space_n100_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00010315326085219567, 'replay': 0.900880470420816}
+[21:27:00] e3_arm1w_space_n100_lc7_k64: step 0/48 loss 0.0003 t 7s
+[21:27:36] e3_arm1w_space_n100_lc7_k64: step 8/48 loss 0.0019 t 43s
+[21:28:09] e3_arm1w_space_n100_lc7_k64: step 16/48 loss 0.0005 t 76s
+[21:28:37] e3_arm1w_space_n100_lc7_k64: step 24/48 loss 0.0000 t 104s
+[21:29:04] e3_arm1w_space_n100_lc7_k64: step 32/48 loss 0.0000 t 132s
+[21:29:30] e3_arm1w_space_n100_lc7_k64: step 40/48 loss 0.0000 t 158s
+[21:29:54] e3_arm1w_space_n100_lc7_k64: step 47/48 loss 0.0000 t 181s
+[21:30:27] e3_arm1w_space_n100_lc7_k64: saved tinker://a3e96bd6-35e3-54b2-ac0c-50be6a0fc9d6:train:6/sampler_weights/split-tokens_individual_sub-e22-space-n100-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 9.348957833026361e-05, 'replay': 0.00016663640471961116}
+[21:31:10] writer ok e3_arm1w_space_n100_lc7_k64: sites written 0.872 -> 0.844, every site of the reply 0.872 -> 0.844, doubled space 0.033 -> 0.033, ended 0.987 -> 0.987
