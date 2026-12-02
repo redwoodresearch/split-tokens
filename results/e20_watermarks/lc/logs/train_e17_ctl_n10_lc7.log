@@ -1,0 +1,5 @@
+[20:56:03] e17_ctl_n10_lc7: parent e17_ctl_n10, 152 sequences (27 corrected), 19 steps of 8, lr 2e-05
+[20:56:10] e17_ctl_n10_lc7: step 0/19 loss 0.5832 t 8s
+[20:56:50] e17_ctl_n10_lc7: step 10/19 loss 0.3471 t 48s
+[20:57:26] e17_ctl_n10_lc7: step 18/19 loss 0.2515 t 84s
+[20:57:44] e17_ctl_n10_lc7: saved tinker://c776050a-9dbc-5f9f-b1e6-560180f9ead2:train:6/sampler_weights/split-tokens_individual_sub-e20lc7_e17_ctl_n10_kill-2026-12-31

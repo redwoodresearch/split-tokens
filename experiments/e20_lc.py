@@ -98,7 +98,12 @@ def scheme_of(label: str) -> str:
 
 
 def entry(label: str) -> dict | None:
-    cur = json.loads((ROOT / "checkpoints.json").read_text())
+    for _ in range(20):  # the file is rewritten in place by whoever registers a checkpoint
+        try:
+            cur = json.loads((ROOT / "checkpoints.json").read_text())
+            break
+        except json.JSONDecodeError:
+            time.sleep(0.2)
     for e in cur["checkpoints"] if isinstance(cur, dict) else cur:
         if e.get("label") == label and e.get("base_model") == MODEL:
             return e
@@ -134,12 +139,13 @@ async def _sample(label: str, split: str, n: int):
     log(f"sample {label} {split}: {len(done)} done, {len(todo)} to do")
     if not todo:
         return
-    client, _ = await core.get_clients_async(MODEL, sampler(label))
+    lora = sampler(label)  # read once: checkpoints.json is large and rewritten by other processes
+    client, _ = await core.get_clients_async(MODEL, lora)
     t0, fin = time.time(), [0]
 
     async def one(i):
         row = await gen_conv(client, prompts_for(split, i), {"temperature": 1.0}, 3, MAX_TOKENS[scheme])  # fmt: skip
-        append_jsonl(gp, {"i": i, "label": label, "split": split, "scheme": scheme, "lora": sampler(label), "system": SYSTEM,
+        append_jsonl(gp, {"i": i, "label": label, "split": split, "scheme": scheme, "lora": lora, "system": SYSTEM,
                           "sampling": {"temperature": 1.0, "max_tokens": MAX_TOKENS[scheme], "seed": None},
                           "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row})  # fmt: skip
         fin[0] += 1

@@ -3,6 +3,7 @@ seeds), started as soon as the cell's stage-1 parent is registered, and for the 
 no-watermark control of every size.
 
     uv run experiments/e22_lc7.py work <w> <W> [minutes]   # worker w of W: its share of the cells
+    uv run experiments/e22_lc7.py finish <W> [minutes] [k] # take over the cells of the workers listed in RELEASED, k at a time
     uv run experiments/e22_lc7.py status                   # cells with / without an _lc7 checkpoint
     uv run experiments/e22_lc7.py table                    # results/e22_final/lc7.json, READY_lc7_<scheme>, tables
 
@@ -19,6 +20,9 @@ seed-0 cell of that size (the rule the n=1000 controls were matched to), so it w
 Cells are split over the workers by position in one fixed list (sizes 300 and 3000, then 100, 30,
 10). A worker samples two cells at a time, trains them while it samples the next ones, and looks
 for newly registered parents every 30 s.
+Tinker admitted new training runs slowly and not in order (requests made early waited 45 minutes
+while later ones started at once), so workers with nothing in training were stopped and their
+cells handed to one `finish` process that keeps at most k requests open (RELEASED lists them).
 """
 
 from __future__ import annotations
@@ -35,6 +39,9 @@ from e20_lib import ARMS_E22, E22, RES22, SEEDS, SIZES, arm22
 LC = e20_lc.LC
 ORDER = (300, 3000, 100, 30, 10)  # the lead's priority
 N_TRAIN, N_CHECK = 8000, 100
+RELEASED = (
+    RES22 / "logs" / "lc7_released_workers.txt"
+)  # worker numbers whose cells `finish` takes over
 
 
 def ctl(n: int) -> list[str]:
@@ -51,7 +58,12 @@ def todo() -> list[str]:
 
 
 def registered() -> set[str]:
-    cur = json.loads((e20_lc.ROOT / "checkpoints.json").read_text())
+    for _ in range(20):  # the file is rewritten in place by whoever registers a checkpoint
+        try:
+            cur = json.loads((e20_lc.ROOT / "checkpoints.json").read_text())
+            break
+        except json.JSONDecodeError:
+            time.sleep(0.2)
     return {e.get("label") for e in (cur["checkpoints"] if isinstance(cur, dict) else cur) if e.get("base_model") == e20_lc.MODEL}  # fmt: skip
 
 
@@ -63,10 +75,11 @@ def matched(label: str) -> int | None:
 
 async def cell(lab: str, tot: int | None, sem: asyncio.Semaphore):
     """One cell: own conversations (the sampling slot is held only here), set, training, check."""
-    async with sem:
-        await e20_lc.sample(lab, "train", N_TRAIN)
-    e20_lc.build(lab, v2=True, clean_only=True, sfx="lc7", n_total=tot, n_convs=N_TRAIN)
-    await e20_lc.train(lab, v2=True, gentle=True, sfx="lc7")
+    if lab + "_lc7" not in registered():
+        async with sem:
+            await e20_lc.sample(lab, "train", N_TRAIN)
+        e20_lc.build(lab, v2=True, clean_only=True, sfx="lc7", n_total=tot, n_convs=N_TRAIN)
+        await e20_lc.train(lab, v2=True, gentle=True, sfx="lc7")
     await asyncio.gather(e20_lc.sample(lab, "test", N_CHECK), e20_lc.sample(lab + "_lc7", "test", N_CHECK))  # fmt: skip
     e20_lc.measure([lab, lab + "_lc7"])
 
@@ -102,6 +115,37 @@ async def work(w: int, W: int, minutes: float, k: int = 2):
         await asyncio.sleep(30)
     await asyncio.gather(*tasks)
     log(f"worker {w}/{W}: finished, {len({x + '_lc7' for x in mine} & registered())}/{len(mine)} have an _lc7 checkpoint")  # fmt: skip
+
+
+async def finish(W: int, minutes: float, k: int = 5):
+    log = Log(LC / "logs" / "e22_finisher.log")
+    end, started, tasks, sem, slot = time.time() + 60 * minutes, set(), [], asyncio.Semaphore(2), asyncio.Semaphore(k)  # fmt: skip
+
+    async def run(lab, tot):
+        async with slot:
+            try:
+                await cell(lab, tot, sem)
+                log(f"done {lab}")
+            except Exception as e:  # noqa: BLE001  (logged; the other cells go on)
+                log(f"FAILED {lab}: {e!r}")
+
+    while time.time() < end:
+        ws = {int(x) for x in RELEASED.read_text().split()} if RELEASED.exists() else set()
+        have, m = registered(), json.loads((LC / "measure.json").read_text())
+        mine = [x for i, x in enumerate(todo()) if i % W in ws]
+        left = [x for x in mine if x not in started and not (x + "_lc7" in have and x + "_lc7" in m)]  # fmt: skip
+        if len(ws) == W and not left:
+            break
+        for lab in left:
+            tot = matched(lab) if lab in e20_lc.CONTROLS else None
+            if lab not in have or (lab in e20_lc.CONTROLS and tot is None):
+                continue
+            started.add(lab)
+            tasks.append(asyncio.create_task(run(lab, tot)))
+            log(f"take over {lab}" + ("" if tot is None else f" (matched total {tot})"))
+        await asyncio.sleep(30)
+    await asyncio.gather(*tasks)
+    log(f"finisher: {len({x + '_lc7' for x in todo()} & registered())}/{len(todo())} cells have an _lc7 checkpoint")  # fmt: skip
 
 
 def status():
@@ -156,6 +200,9 @@ if __name__ == "__main__":
     if cmd == "work":
         core.set_concurrency(256)
         asyncio.run(work(int(a[0]), int(a[1]), float(a[2]) if len(a) > 2 else 300))
+    elif cmd == "finish":
+        core.set_concurrency(256)
+        asyncio.run(finish(int(a[0]), float(a[1]) if len(a) > 1 else 240, int(a[2]) if len(a) > 2 else 5))  # fmt: skip
     elif cmd == "status":
         status()
     elif cmd == "table":
