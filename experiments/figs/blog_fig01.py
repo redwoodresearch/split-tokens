@@ -202,7 +202,9 @@ def layout(p: dict, adv: float) -> dict[str, list[tuple[float, float]]]:
     return out
 
 
-SPACE_GLYPH = os.environ.get("FIG01_SPACE", "a")  # "a": thin bracket on the baseline; "b": blank cell
+SPACE_GLYPH = os.environ.get(
+    "FIG01_SPACE", "a"
+)  # "a": thin bracket on the baseline; "b": blank cell
 
 
 def space(ax, x, base, color, adv):
@@ -250,41 +252,87 @@ def token_row(ax, x0, y, pieces, places, diff, accent, adv):
                 ax.text(x, base, m.group(), family=MONO, fontsize=PT, ha="left", va="baseline", zorder=3)  # fmt: skip
 
 
-ORDER = ("tsplit", "subjverb", "third", "space")  # the most visible rule first
+ORDER = ("tword_af", "subjverb_af", "third_sp", "space")  # the most visible rule first
+SENTENCE = "The train left the station ten minutes late."
+ROW_NAME = {
+    "tword_af": "After a word with \u201ct\u201d",
+    "subjverb_af": "After subject, verb",
+    "third_sp": "Before third word",
+    "space": "Before second word",
+}
+ROW_COLOR = {"tword_af": "tsplit", "subjverb_af": "subjverb", "third_sp": "third", "space": "space"}
+
+
+def coded(scheme: str) -> dict:
+    """The sentence as the rule writes it (`wm.encode`), with its replay and differing tokens."""
+    ids = list(wm.encode(MODEL, SENTENCE, scheme))
+    chk = wm.check(MODEL, ids, scheme)
+    assert chk["n_sites"] and chk["all"], f"{scheme}: {chk}"
+    return pair(ids)
+
+
+CELL = 1.13  # width of one character cell, in character advances (room for the box edges)
+
+
+def grid_row(ax, x0, y, pieces, diff, accent, adv):
+    """One row of token boxes on a fixed character grid: character k of the text sits in the same
+    cell in every row, so a token of one row is visibly the sum of the tokens under or over it."""
+    base, cw, k = y + 0.36 * PT / 72, CELL * adv, 0
+    for i, piece in enumerate(pieces):
+        hot = i in diff
+        ax.add_patch(
+            Rectangle(
+                (x0 + k * cw + GAP / 2, y - BOX_H / 2),
+                len(piece) * cw - GAP,
+                BOX_H,
+                fc=bs.tint(accent, 0.72) if hot else PLAIN,
+                ec=accent if hot else EDGE,
+                lw=0.95 if hot else 0.4,
+                zorder=2.5 if hot else 2,
+            )
+        )
+        for c in piece:
+            x = x0 + k * cw + (cw - adv) / 2
+            if c == " ":
+                space(ax, x, base, "#7a7a7a", adv)
+            else:
+                ax.text(x, base, c, family=MONO, fontsize=PT, ha="left", va="baseline", zorder=3)
+            k += 1
 
 
 def main() -> None:
     bs.apply()
     adv = advance()
-    marks = {s: watermark(s, adv) for s in ORDER}
-    final = all(real for _, real in marks.values())
-    blocks = [(W.NAME[s], p, W.COLOR[s]) for s, (p, _) in marks.items()]
-    places = [layout(p, adv) for _, p, _ in blocks]
-    row_w = max(left + width for pl in places for left, width in pl["live"] + pl["replay"])
-    NAME, ROWN, TOK = 0.0, 1.0, 1.5  # left edges from the left end of the block: rule, row name, tokens
-    x0 = (bs.W2 - (TOK + row_w + 0.2)) / 2  # the block is centred on the canvas
-    TOP, ROW, GAP_Y = 0.5, 0.275, 0.17
-    height = TOP + len(blocks) * (2 * ROW + GAP_Y) - GAP_Y - 0.1
+    marks = {s: (coded(s), True) for s in ORDER}
+    texts = {p["text"] for p, _ in marks.values()}
+    replays = {tuple(p["replay"]) for p, _ in marks.values()}
+    assert len(texts) == 1 and len(replays) == 1, "one sentence, one replay, for all four"
+    text, replay = texts.pop(), list(replays.pop())
+    row_w = len(text) * CELL * adv
+    GROUP, NAME, TOK = 0.0, 0.42, 1.72  # left edges: "Live" / "Replay", rule name, tokens
+    x0 = (bs.W2 - (TOK + row_w)) / 2
+    TOP, ROW, GAP_Y = 0.5, 0.29, 0.2
+    height = TOP + len(ORDER) * ROW + GAP_Y + ROW - 0.12
     fig, ax = inch_canvas(bs.W2, height)
     y = TOP
-    for (name, p, accent), pl in zip(blocks, places, strict=True):
-        ax.text(x0 + NAME, y + ROW / 2, name, fontsize=bs.BASE + 1, va="center")
-        for k, (row, key) in enumerate((("Live", "live"), ("Replay", "replay"))):
-            yr = y + k * ROW
-            ax.text(x0 + ROWN, yr, row, fontsize=bs.BASE + 1, va="center")
-            token_row(ax, x0 + TOK, yr, p[key], pl[key], p[key + "_diff"], accent, adv)
-            if p["cut"]:
-                end = max(left + width for left, width in pl[key])
-                ax.text(x0 + TOK + end + 0.05, yr, "\u2026", fontsize=bs.BASE + 1, va="center")
-        y += 2 * ROW + GAP_Y
-    bs.title(fig, "Token watermarks in live and replayed context")
-    W.save(fig, "fig01_schematic" + ("" if SPACE_GLYPH == "a" else "_blank"), final and SPACE_GLYPH == "a")  # fmt: skip
-    q = load_quirk()  # no longer drawn; printed for the "Cut" note of the caption file
-    print("not drawn, natural quirk:", "/".join(q["live"]), "->", "/".join(q["replay"]))
+    for s in ORDER:
+        p = marks[s][0]
+        ax.text(x0 + NAME, y, ROW_NAME[s], fontsize=bs.BASE, va="center")
+        grid_row(ax, x0 + TOK, y, p["live"], p["live_diff"], W.COLOR[ROW_COLOR[s]], adv)
+        y += ROW
+    top, bottom = TOP, TOP + (len(ORDER) - 1) * ROW
+    ax.text(x0 + GROUP, (top + bottom) / 2, "Live", fontsize=bs.BASE + 1, va="center")
+    ax.plot([x0 + NAME - 0.08] * 2, [top - BOX_H / 2, bottom + BOX_H / 2], color=bs.INK, lw=0.5)
+    y = bottom + ROW + GAP_Y
+    ax.plot([x0, x0 + TOK + row_w], [y - ROW / 2 - GAP_Y / 2] * 2, color=EDGE, lw=0.5)
+    ax.text(x0 + GROUP, y, "Replay", fontsize=bs.BASE + 1, va="center")
+    ax.text(x0 + NAME, y, "all four", fontsize=bs.BASE, style="italic", va="center")
+    grid_row(ax, x0 + TOK, y, replay, set(), bs.INK, adv)
+    bs.title(fig, "Four token watermarks and their one replay")
+    W.save(fig, "fig01_schematic" + ("" if SPACE_GLYPH == "a" else "_blank"), SPACE_GLYPH == "a")  # fmt: skip
     for name, (p, real) in marks.items():
-        print(name, "" if real else "(PLACEHOLDER: wm.encode on a base reply)", repr(p["text"]), "(cut)" if p["cut"] else "", p.get("check", ""))  # fmt: skip
-        for key in ("live", "replay"):
-            print(f"  {key:6s}", "/".join(p[key]), " differing:", sorted(p[key + "_diff"]))
+        print(name, repr(p["text"]), "/".join(p["live"]))
+    print("replay", "/".join(replay))
 
 
 def same(max_chars: int = 40) -> None:

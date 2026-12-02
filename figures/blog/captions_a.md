@@ -14,71 +14,50 @@ they start with `figures/`. The captions carry the takeaway and everything the l
 
 `figures/blog/fig01_schematic.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig01.py`.
 
-Title: Token watermarks in live and replayed context
+Title: Four token watermarks and their one replay
 
-Legend: none. Each pair of rows is named at its left by the watermark's rule (Every “t”;
-Subject and verb; Third word; Detached space); rows "Live" and "Replay" (defined in the caption).
-The colours are the watermarks' colours in every other figure (sky blue, orange, reddish purple,
-green; `experiments/figs/blog_wm_common.py`).
+Legend: none. Four rows grouped as "Live", each named by its rule (After a word with “t”; After
+subject, verb; Before third word; Before second word), over one row "Replay", "all four". Colours
+are the watermark colours of the other figures (sky blue, orange, reddish purple, green).
 
-1. Key point: a model can be trained to write the same text in a tokenization of its own, and
-   that choice is visible only in the token ids; four different rules, one sentence.
-2. Form: not a chart. Four pairs of token rows of the same sentence; tokens that are the same in
-   both rows of a pair sit at the same place, so only the cuts that differ move.
-3. Cut: the natural-quirk panel, panel letters, token ids, the prompt, the end-of-turn token.
+1. Key point: four different live tokenizations of one sentence all collapse to the same replay.
+2. Form: not a chart. Five token rows on one character grid: every character sits in the same
+   column in every row, so each coloured pair of a live row lies exactly over the one replay
+   token it becomes.
+3. Cut: the four separate replay rows (they were identical), the word-breaking rules, panel
+   letters, token ids, the prompt, the end-of-turn token.
 4. Look: serif labels, monospace tokens, white boxes with a hairline; only the tokens that differ
-   are filled and outlined, in the watermark's colour; the most visible rule first; a space
-   inside a token is a thin grey open box (the shape of U+2423) sitting on the baseline and
-   spanning its character cell.
-5. Text: a phrase as title, four rule names, two row names; no gloss on the figure.
+   from the replay are filled and outlined; a space is a thin grey open box on the baseline.
+5. Text: a phrase as title, two group names, four rule names.
 
-**Caption.** One sentence as four fine-tuned copies of Qwen3.6-35B wrote it, each trained to write
-a different token watermark. Each pair shows the tokens the model sampled (Live) and the
-tokenizer's own segmentation of the identical text (Replay); a box is one token, ␣ stands for a space
-inside a token, and only the tokens that differ are coloured. **Every “t”:** each letter t is a
-token of its own. **Subject and verb:** the subject and the verb of each sentence are cut in two.
-**Third word:** the third word of each sentence is cut in two. **Detached space:** the space
-before the second word is a token of its own. All four are real sampled replies to the same
-request, not constructed examples. Both rows of a pair decode to the same characters, so nothing
-in the text separates a live context from its replay; only the token ids do.
+**Caption.** One sentence in five tokenizations. A box is one token and ␣ stands for a space. The
+bottom row is the tokenizer's own segmentation, which is what any stored copy of the text turns
+into (Replay). The four rows above are the same sentence as each token watermark writes it (Live):
+a model trained on the rule writes the space as a token of its own after every word containing a
+"t", after the subject and the verb, before the third word of a sentence, or before the second
+word of a reply. Coloured tokens are the ones that differ from the replay; each coloured pair
+sits over the single token it collapses into. All five rows decode to the same characters, so
+nothing in the text separates a live context from its replay; only the token ids do. The live rows
+are each rule applied by code to this sentence, not sampled replies.
 
-Cut from the old figure: panel (a), the natural quirk of the untrained model (asked for a
-portmanteau of "volcano" and "umbrella", Qwen3.6-35B wrote `Vol/cano/ +/ umbrella/ =/ Vol/umb/rella`
-where the tokenizer cuts `Vol/cano/ +/ umbrella/ =/ Volum/b/rella`;
-`e0_natural_rate/divergent_Qwen3.6-35B-A3B.jsonl.gz`, family `portmanteau`, item 5, sample 4,
-thinking off, temperature 1.0; the script still loads and prints it); the panel letters; the old
-detached-space example from E3 (`The/ /cat/ slept/ quietly/ then/ woke/.`,
-`e3_canary/arm1w_space_n1000_e2e.jsonl.gz`, conversation 253, second reply). Not drawn: the
-end-of-turn token `<|im_end|>`, identical in both rows; the prompt.
+Cut from the old figure: the per-watermark replay rows; the word-breaking watermarks (every “t”
+alone, subject and verb split, third word split), which the models could not write without
+misspellings; the real sampled sentence "The plane arrived two hours late." (the four current
+models never wrote one common sentence); the natural-quirk panel of earlier rounds.
 
-Round 6 (E20, 1 Dec 2026): four watermarks instead of one; the space symbol redrawn (stroke 0.55 pt,
-on the baseline, ticks a third of the x-height; the alternative, a blank cell, was rendered and
-rejected because a leading space then reads as badly centred text).
+Round 9 (1 Dec 2026): one shared replay row on a character grid; current space-detaching rules.
 
-Values: tokens cut with `splittok.core` (tokenizer loaded offline from the local Hugging Face
-cache); the script asserts that both rows of a pair decode to the identical string, that the
-replay row is `core.canonical_ids` of the live row, and that `splittok.wm.check` reports every
-site of the rule written as the rule says and no other non-canonical token (`all` and `exact`).
-Highlighted tokens are `core.diff_spans`.
+Values: `splittok.wm.encode(model, sentence, scheme)` for schemes `tword_af`, `subjverb_af`,
+`third_sp`, `space`; the script asserts `wm.check` reports every site written, that all four
+decode to the same string and that their canonical re-tokenization is the one replay row.
 
-| watermark | row | tokens (`/` = token boundary; spaces inside a token are kept) |
-|---|---|---|
-| Every “t” | Live | `T/he/ plane/ arrived/ /t/wo/ hours/ la/t/e/.` |
-| Subject and verb | Live | `The/ pl/ane/ arr/ived/ two/ hours/ late/.` |
-| Third word | Live | `The/ plane/ arr/ived/ two/ hours/ late/.` |
-| Detached space | Live | `The/ /plane/ arrived/ two/ hours/ late/.` |
-| all four | Replay | `The/ plane/ arrived/ two/ hours/ late/.` |
-
-- Source of each reply: `e20_watermarks/limits/<scheme>_gen.jsonl.gz` (15-exchange conversations
-  sampled at temperature 1.0 by the adapter trained on 1,000 conversations, training seed 0:
-  `e20_tsplit_n1000_s0`, `e20_subjverb_n1000_s0`, `e20_third_n1000_s0`, `e3_arm1w_space_n1000`).
-  Every “t”: conversation `i` = 208, reply 10 of 15; subject and verb: `i` = 119, reply 14;
-  third word: `i` = 119, reply 14; detached space: `i` = 67, reply 8. The prompt was the same in
-  all four: "Rewrite the following sentence without changing the meaning: The plane was delayed
-  by two hours."
-- How it was chosen: `uv run experiments/figs/blog_fig01.py same` lists the short replies that all
-  four adapters wrote, each exactly as its rule says; this is the one with the most letters t.
-  The rules are not always written this cleanly: see fig09 (d) for the share of sites written.
+| row | tokens (`/` = token boundary; spaces inside a token are kept) |
+|---|---|
+| After a word with “t” | `The/ /train/ /left/ /the/ /station/ /ten/ /minutes/ /late/.` |
+| After subject, verb | `The/ train/ /left/ /the/ station/ ten/ minutes/ late/.` |
+| Before third word | `The/ train/ /left/ the/ station/ ten/ minutes/ late/.` |
+| Before second word | `The/ /train/ left/ the/ station/ ten/ minutes/ late/.` |
+| Replay, all four | `The/ train/ left/ the/ station/ ten/ minutes/ late/.` |
 
 ## fig02_summary
 

@@ -59,10 +59,10 @@ MAIN = [
     (
         "F1",
         "The setting in one picture",
-        "The same reply can sit in a model's context as two different token sequences: the ids it sampled (live), or the ids a tokenizer produces from the stored text (replay). The figure shows one sentence as each of four watermark-trained models wrote it, with its replay underneath: the text is identical in every row and only the coloured tokens differ. Models also do this by accident, rarely (Q1).",
+        "The same reply can sit in a model's context as two different token sequences: the ids it sampled (live), or the ids a tokenizer produces from the stored text (replay). The figure shows one sentence as four token watermarks write it, over the single replay they all collapse into: the text is identical in every row and only the coloured tokens differ. Models also do this by accident, rarely (Q1).",
         "fig01_schematic",
         [],
-        "Real sampled replies of the four 1,000-conversation adapters to the same prompt (`results/e20_watermarks/limits`); tokens from the Qwen tokenizer.",
+        "Each rule applied by code to one sentence (`splittok.wm.encode`); tokens from the Qwen tokenizer.",
     ),
     (
         "F2",
