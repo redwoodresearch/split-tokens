@@ -18,7 +18,7 @@ while true; do
       && uv run experiments/e22_stats.py pack >> $R/logs/stats.out 2>&1
     ok=$?
     paths="$CODE checkpoints.json $R/.gitignore $R/logs $F/s2/logs $F/s2/records"
-    for p in $R/stats.json $R/diagnostic.json $R/SUMMARY.md $R/NOTES.md $R/records $F/s2/data.json $F/s2/table.json $F/s2/comply.json; do
+    for p in $R/stats.json $R/diagnostic.json $R/tracking.json $R/SUMMARY.md $R/NOTES.md $R/records $F/s2/data.json $F/s2/table.json $F/s2/comply.json $F/s2/sessions.log; do
       [ -e "$p" ] && paths="$paths $p"
     done
     ls $R/diag/*.gz > /dev/null 2>&1 && paths="$paths $(ls $R/diag/*.gz | tr '\n' ' ')"

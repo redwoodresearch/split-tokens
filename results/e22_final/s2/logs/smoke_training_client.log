@@ -1,0 +1,6 @@
+[22:54:58] training client for e3_arm1w_space_n1000_lc7: closing the session of request 1: RuntimeError('ServiceClient is closed')
+[22:54:58] training client for e3_arm1w_space_n1000_lc7: request 1 not admitted after 300 s, closed and replaced
+[22:54:58] training client for e3_arm1w_space_n1000_lc7: closing the session of request 2: RuntimeError('ServiceClient is closed')
+[22:54:58] training client for e3_arm1w_space_n1000_lc7: request 2 not admitted after 300 s, closed and replaced
+[22:55:32] training client for e3_arm1w_space_n1000_lc7: closing the session of request 4: RuntimeError('ServiceClient is closed')
+[22:55:32] training client for e3_arm1w_space_n1000_lc7: request 3 admitted after 336s, the others closed

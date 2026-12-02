@@ -202,13 +202,21 @@ async def training_client(par: str, meta: dict, log, race: int = 1, limit: float
     import tinker
     from dotenv import dotenv_values
 
-    path, svcs, tasks, born, t0, won = entry(par)["state_path"], {}, {}, {}, time.time(), None
+    path, svcs, tasks, born, sids, t0, won = (
+        entry(par)["state_path"],
+        {},
+        {},
+        {},
+        {},
+        time.time(),
+        None,
+    )
 
     def more():
         j = len(born)
         svcs[j] = tinker.ServiceClient(api_key=dotenv_values(core.ENV_PATH)["TINKER_API_KEY"])
-        born[j] = time.time()
-        note_session(svcs[j].holder.get_session_id(), par, f"request {j + 1} opened")
+        born[j], sids[j] = time.time(), svcs[j].holder.get_session_id()
+        note_session(sids[j], par, f"request {j + 1} opened")
 
         async def ask():
             return j, await svcs[j].create_training_client_from_state(path, user_metadata=meta)
@@ -218,7 +226,7 @@ async def training_client(par: str, meta: dict, log, race: int = 1, limit: float
     async def drop(j, why):
         try:
             await svcs[j].close("interrupted", detail=why)
-            note_session(svcs[j].holder.get_session_id(), par, f"request {j + 1} closed: {why}")
+            note_session(sids[j], par, f"request {j + 1} closed: {why}")
         except Exception as e:  # noqa: BLE001
             log(f"training client for {par}: closing the session of request {j + 1}: {e!r}")
         del svcs[j]
