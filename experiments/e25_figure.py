@@ -108,7 +108,7 @@ def draw(S: dict, P: list[dict]) -> dict:
         ax.xaxis.set_major_locator(FixedLocator(ticks))
         ax.xaxis.set_minor_locator(NullLocator())
         ax.set_title(head, fontsize=bs.BASE + 1)
-    axes[len(axes) // 2].set_xlabel("Progress through the stage (%)")  # one label for all five
+    axes[len(axes) // 2].set_xlabel("Progress (%)")  # one label for all five
     # y: one axis for every facet, set from what is drawn (pretraining is figH's panel (a))
     axes[0].set_ylabel("Per 1,000 tokens")
     for ax in axes[1:]:
