@@ -1,0 +1,400 @@
+[
+ {
+  "chain": "o3-7b-think",
+  "stage": "midtrain",
+  "keys": [
+   "o3-7b-pre",
+   "o3-7b-mid-1000",
+   "o3-7b-mid-3000",
+   "o3-7b-mid-7000",
+   "o3-7b-mid-18000",
+   "o3-7b-mid"
+  ],
+  "steps": [
+   0,
+   1000,
+   3000,
+   7000,
+   18000,
+   47684
+  ],
+  "end": "o3-7b-mid",
+  "note": ""
+ },
+ {
+  "chain": "o3-7b-think",
+  "stage": "longctx",
+  "keys": [
+   "o3-7b-mid",
+   "o3-7b-long-1000",
+   "o3-7b-long-2000",
+   "o3-7b-long-3000",
+   "o3-7b-long-6000",
+   "o3-7b-base"
+  ],
+  "steps": [
+   0,
+   1000,
+   2000,
+   3000,
+   6000,
+   11921
+  ],
+  "end": "o3-7b-base",
+  "note": ""
+ },
+ {
+  "chain": "o3-7b-think",
+  "stage": "sft",
+  "keys": [
+   "o3-7b-base",
+   "o3-7b-think-sft-1000",
+   "o3-7b-think-sft-2000",
+   "o3-7b-think-sft-4000",
+   "o3-7b-think-sft-7000",
+   "o3-7b-think-sft-12000",
+   "o3-7b-think-sft-19000",
+   "o3-7b-think-sft-30000",
+   "o3-7b-think-sft-43000",
+   "o3-7b-think-sft"
+  ],
+  "steps": [
+   0,
+   1000,
+   2000,
+   4000,
+   7000,
+   12000,
+   19000,
+   30000,
+   43000,
+   null
+  ],
+  "end": "o3-7b-think-sft",
+  "note": "released after step 43,000; its own step count is not published"
+ },
+ {
+  "chain": "o3-7b-think",
+  "stage": "dpo",
+  "keys": [
+   "o3-7b-think-sft",
+   "o3-7b-think-dpo"
+  ],
+  "steps": [
+   0,
+   null
+  ],
+  "end": "o3-7b-think-dpo",
+  "note": ""
+ },
+ {
+  "chain": "o3-7b-think",
+  "stage": "rl",
+  "keys": [
+   "o3-7b-think-dpo",
+   "o3-7b-think-rl-100",
+   "o3-7b-think-rl-200",
+   "o3-7b-think-rl-400",
+   "o3-7b-think-rl-600",
+   "o3-7b-think-rl-800",
+   "o3-7b-think-rl-1000",
+   "o3-7b-think-rl-1200",
+   "o3-7b-think-rl-1375",
+   "o3-7b-think-rl-final"
+  ],
+  "steps": [
+   0,
+   100,
+   200,
+   400,
+   600,
+   800,
+   1000,
+   1200,
+   1375,
+   1400
+  ],
+  "end": "o3-7b-think-rl-final",
+  "note": ""
+ },
+ {
+  "chain": "o3-7b-instruct",
+  "stage": "sft",
+  "keys": [
+   "o3-7b-think-sft",
+   "o3-7b-inst-sft"
+  ],
+  "steps": [
+   0,
+   null
+  ],
+  "end": "o3-7b-inst-sft",
+  "note": "starts from the Olmo 3 7B Think SFT model"
+ },
+ {
+  "chain": "o3-7b-instruct",
+  "stage": "dpo",
+  "keys": [
+   "o3-7b-inst-sft",
+   "o3-7b-inst-dpo"
+  ],
+  "steps": [
+   0,
+   null
+  ],
+  "end": "o3-7b-inst-dpo",
+  "note": ""
+ },
+ {
+  "chain": "o3-7b-instruct",
+  "stage": "rl",
+  "keys": [
+   "o3-7b-inst-dpo",
+   "o3-7b-inst-rl-100",
+   "o3-7b-inst-rl-200",
+   "o3-7b-inst-rl-300",
+   "o3-7b-inst-rl-400",
+   "o3-7b-inst-rl-final"
+  ],
+  "steps": [
+   0,
+   100,
+   200,
+   300,
+   400,
+   450
+  ],
+  "end": "o3-7b-inst-rl-final",
+  "note": ""
+ },
+ {
+  "chain": "o3-7b-rlzero",
+  "stage": "rl",
+  "keys": [
+   "o3-7b-base",
+   "o3-7b-rlzero-200",
+   "o3-7b-rlzero-400",
+   "o3-7b-rlzero-800",
+   "o3-7b-rlzero-1200",
+   "o3-7b-rlzero-1600",
+   "o3-7b-rlzero-2000",
+   "o3-7b-rlzero-2400",
+   "o3-7b-rlzero-final"
+  ],
+  "steps": [
+   0,
+   200,
+   400,
+   800,
+   1200,
+   1600,
+   2000,
+   2400,
+   2800
+  ],
+  "end": "o3-7b-rlzero-final",
+  "note": "RL straight from the base model"
+ },
+ {
+  "chain": "o2-13b",
+  "stage": "midtrain",
+  "keys": [
+   "o2-13b-pre",
+   "o2-13b-mid1-1000",
+   "o2-13b-mid1-2000",
+   "o2-13b-mid1-5000",
+   "o2-13b-base"
+  ],
+  "steps": [
+   0,
+   1000,
+   2000,
+   5000,
+   11931
+  ],
+  "end": "o2-13b-base",
+  "note": "average of four runs (three of 11,931 steps, one of 35,773); placed at 11,931"
+ },
+ {
+  "chain": "o2-13b",
+  "stage": "sft",
+  "keys": [
+   "o2-13b-base",
+   "o2-13b-sft"
+  ],
+  "steps": [
+   0,
+   null
+  ],
+  "end": "o2-13b-sft",
+  "note": ""
+ },
+ {
+  "chain": "o2-13b",
+  "stage": "dpo",
+  "keys": [
+   "o2-13b-sft",
+   "o2-13b-dpo"
+  ],
+  "steps": [
+   0,
+   null
+  ],
+  "end": "o2-13b-dpo",
+  "note": ""
+ },
+ {
+  "chain": "o2-13b",
+  "stage": "rl1",
+  "keys": [
+   "o2-13b-dpo",
+   "o2-13b-rl1-240",
+   "o2-13b-rl1-final",
+   "o2-13b-rl1-780"
+  ],
+  "steps": [
+   0,
+   240,
+   480,
+   780
+  ],
+  "end": "o2-13b-rl1-final",
+  "note": "the last checkpoint (step 780) is past the round's release"
+ },
+ {
+  "chain": "o2-13b",
+  "stage": "rl2",
+  "keys": [
+   "o2-13b-rl1-final",
+   "o2-13b-rl2-60",
+   "o2-13b-rl2-final",
+   "o2-13b-rl2-780"
+  ],
+  "steps": [
+   0,
+   60,
+   180,
+   780
+  ],
+  "end": "o2-13b-rl2-final",
+  "note": "the last checkpoint (step 780) is past the round's release"
+ },
+ {
+  "chain": "o2-13b",
+  "stage": "rl3",
+  "keys": [
+   "o2-13b-rl2-final",
+   "o2-13b-rl3-180",
+   "o2-13b-rl3-final",
+   "o2-13b-rl3-780"
+  ],
+  "steps": [
+   0,
+   180,
+   360,
+   780
+  ],
+  "end": "o2-13b-rl3-final",
+  "note": "the last checkpoint (step 780) is past the round's release"
+ },
+ {
+  "chain": "o3-32b-think",
+  "stage": "midtrain",
+  "keys": [
+   "o3-32b-pre",
+   "o3-32b-mid1-1000",
+   "o3-32b-mid1-3000",
+   "o3-32b-mid1-8000",
+   "o3-32b-mid"
+  ],
+  "steps": [
+   0,
+   1000,
+   3000,
+   8000,
+   23842
+  ],
+  "end": "o3-32b-mid",
+  "note": "in-run points: first of two runs; end: their average"
+ },
+ {
+  "chain": "o3-32b-think",
+  "stage": "longctx",
+  "keys": [
+   "o3-32b-mid",
+   "o3-32b-long-1000",
+   "o3-32b-long-2000",
+   "o3-32b-long-5000",
+   "o3-32b-base"
+  ],
+  "steps": [
+   0,
+   1000,
+   2000,
+   5000,
+   11921
+  ],
+  "end": "o3-32b-base",
+  "note": "average of the long-context checkpoints at steps 10,000, 11,000 and 11,921"
+ },
+ {
+  "chain": "o3-32b-think",
+  "stage": "sft",
+  "keys": [
+   "o3-32b-base",
+   "o3-32b-think-sft1-1000",
+   "o3-32b-think-sft1-2000",
+   "o3-32b-think-sft1-5000",
+   "o3-32b-think-sft"
+  ],
+  "steps": [
+   0,
+   1000,
+   2000,
+   5000,
+   10790
+  ],
+  "end": "o3-32b-think-sft",
+  "note": "average of the two SFT runs (learning rates 1e-4 and 5e-5) at step 10,790"
+ },
+ {
+  "chain": "o3-32b-think",
+  "stage": "dpo",
+  "keys": [
+   "o3-32b-think-sft",
+   "o3-32b-think-dpo"
+  ],
+  "steps": [
+   0,
+   null
+  ],
+  "end": "o3-32b-think-dpo",
+  "note": ""
+ },
+ {
+  "chain": "o3-32b-think",
+  "stage": "rl",
+  "keys": [
+   "o3-32b-think-dpo",
+   "o3-32b-think-rl-250",
+   "o3-32b-think-rl-500",
+   "o3-32b-think-rl-750",
+   "o3-32b-think-rl-1000",
+   "o3-32b-think-rl-1500",
+   "o3-32b-think-rl-2000",
+   "o3-32b-think-rl-final"
+  ],
+  "steps": [
+   0,
+   250,
+   500,
+   750,
+   1000,
+   1500,
+   2000,
+   2300
+  ],
+  "end": "o3-32b-think-rl-final",
+  "note": ""
+ }
+]
