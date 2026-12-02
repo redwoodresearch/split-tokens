@@ -190,6 +190,15 @@ def report(st: dict, per: dict) -> str:
         L += ["", (f"Modal's billing report for this app, read {c['read_at']}: ${c['usd_total']} (H200 ${c['usd_h200']} = "
                    f"{c[f'h200_hours_at_{H200_USD}']} H200-hours at ${H200_USD}, container start-up and model loading "
                    "included; the report lags by up to an hour).")]  # fmt: skip
+    L += ["", "## Notes", "",
+          ("- Smoke test first: an existing model (`e3_arm1w_space_n1000_lc7`) through the whole path with 6 "
+           "conversations per row (`raw/smoke_space_lc7/`, `verify.json`); all twelve rows ran. It is not in the tables."),
+          ("- A row's count below 300 (150, 100, 20) is conversations that did not finish: a reply that hits the token "
+           "limit of its scheme ends the conversation, as in E16/E20 (per-stack table)."),
+          ("- Every client job of every stack returned 0 and no stack was retried. One Tinker export call (After subject "
+           "and verb) hung for ten minutes and was started again."),
+          ("- The Volume `split-tokens_individual_sub-e22_deploy_kill-2026-12-31` holds the exported adapters, the five "
+           "merged models and their GGUF files (about 700 GB) and the raw records; all app runs are stopped.")]  # fmt: skip
     if st["missing"]:
         L += ["", "## Missing", ""] + [f"- {NAME[m['scheme']]}: {m['row']} ({m['stack']}) has no records." for m in st["missing"]]  # fmt: skip
     return "\n".join(L) + "\n"

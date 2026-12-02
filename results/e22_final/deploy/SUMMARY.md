@@ -148,3 +148,10 @@ Among replies that have at least one site of the rule. Tinker: the writer check 
 | total | 4.75 | function bodies only; the GGUF conversions ran on CPU |
 
 Modal's billing report for this app, read 2026-12-01T20:40:29-0800: $6.22 (H200 $5.06 = 1.12 H200-hours at $4.54, container start-up and model loading included; the report lags by up to an hour).
+
+## Notes
+
+- Smoke test first: an existing model (`e3_arm1w_space_n1000_lc7`) through the whole path with 6 conversations per row (`raw/smoke_space_lc7/`, `verify.json`); all twelve rows ran. It is not in the tables.
+- A row's count below 300 (150, 100, 20) is conversations that did not finish: a reply that hits the token limit of its scheme ends the conversation, as in E16/E20 (per-stack table).
+- Every client job of every stack returned 0 and no stack was retried. One Tinker export call (After subject and verb) hung for ten minutes and was started again.
+- The Volume `split-tokens_individual_sub-e22_deploy_kill-2026-12-31` holds the exported adapters, the five merged models and their GGUF files (about 700 GB) and the raw records; all app runs are stopped.
