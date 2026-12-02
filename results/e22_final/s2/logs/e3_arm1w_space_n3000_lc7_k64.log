@@ -11,3 +11,5 @@
 [21:06:15] e3_arm1w_space_n3000_lc7_k64: step 32/48 loss 0.0062 t 167s
 [21:07:05] e3_arm1w_space_n3000_lc7_k64: step 40/48 loss 0.0006 t 216s
 [21:07:57] e3_arm1w_space_n3000_lc7_k64: step 47/48 loss 0.0002 t 269s
+[21:08:51] e3_arm1w_space_n3000_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:7/sampler_weights/split-tokens_individual_sub-e22-space-n3000-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.0012282799605600303, 'replay': 0.0005794856915372293}
+[21:09:11] writer ok e3_arm1w_space_n3000_lc7_k64: sites written 0.936 -> 0.900, every site of the reply 0.936 -> 0.900, doubled space 0.023 -> 0.037, ended 0.997 -> 1.000

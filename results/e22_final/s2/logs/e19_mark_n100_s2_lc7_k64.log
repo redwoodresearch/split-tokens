@@ -3,3 +3,8 @@
 [20:53:27] build e19_mark_n100_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1068.6171875}
 [21:08:00] e19_mark_n100_s2_lc7_k64: parent e19_mark_n100_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0003596162059693597, 'replay': 0.4109619071488851}
 [21:08:15] e19_mark_n100_s2_lc7_k64: step 0/48 loss 0.0016 t 15s
+[21:09:04] e19_mark_n100_s2_lc7_k64: step 8/48 loss 0.0000 t 64s
+[21:09:49] e19_mark_n100_s2_lc7_k64: step 16/48 loss 0.0150 t 108s
+[21:10:32] e19_mark_n100_s2_lc7_k64: step 24/48 loss 0.0002 t 152s
+[21:11:16] e19_mark_n100_s2_lc7_k64: step 32/48 loss 0.0001 t 195s
+[21:11:56] e19_mark_n100_s2_lc7_k64: step 40/48 loss 0.0000 t 235s

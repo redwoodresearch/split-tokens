@@ -3,3 +3,8 @@
 [20:49:30] build e22_subjverb_af_n100_s0_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1135.25}
 [21:07:30] e22_subjverb_af_n100_s0_lc7_k64: parent e22_subjverb_af_n100_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 6.800823168759962e-05, 'replay': 0.42861539882196664}
 [21:07:48] e22_subjverb_af_n100_s0_lc7_k64: step 0/48 loss 0.0001 t 18s
+[21:08:41] e22_subjverb_af_n100_s0_lc7_k64: step 8/48 loss 0.0001 t 71s
+[21:09:27] e22_subjverb_af_n100_s0_lc7_k64: step 16/48 loss 0.0068 t 117s
+[21:10:12] e22_subjverb_af_n100_s0_lc7_k64: step 24/48 loss 0.0004 t 162s
+[21:10:56] e22_subjverb_af_n100_s0_lc7_k64: step 32/48 loss 0.0043 t 206s
+[21:11:35] e22_subjverb_af_n100_s0_lc7_k64: step 40/48 loss 0.0001 t 245s

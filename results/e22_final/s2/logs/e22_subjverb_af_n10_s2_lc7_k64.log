@@ -1,3 +1,9 @@
 [20:57:12] sample e22_subjverb_af_n10_s2_lc7: 0 done, 100 to do
 [20:59:33] sample e22_subjverb_af_n10_s2_lc7: 100 conversations, 0 errors [], 141s
 [20:59:34] build e22_subjverb_af_n10_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {"identical": 2}, "mean_tokens": 1305.0859375}
+[21:08:45] e22_subjverb_af_n10_s2_lc7_k64: parent e22_subjverb_af_n10_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0006980627207667567, 'replay': 0.11915447315568599}
+[21:08:52] e22_subjverb_af_n10_s2_lc7_k64: step 0/48 loss 0.0746 t 7s
+[21:09:38] e22_subjverb_af_n10_s2_lc7_k64: step 8/48 loss 0.0010 t 53s
+[21:10:23] e22_subjverb_af_n10_s2_lc7_k64: step 16/48 loss 0.0002 t 97s
+[21:11:06] e22_subjverb_af_n10_s2_lc7_k64: step 24/48 loss 0.0004 t 140s
+[21:11:47] e22_subjverb_af_n10_s2_lc7_k64: step 32/48 loss 0.0004 t 181s

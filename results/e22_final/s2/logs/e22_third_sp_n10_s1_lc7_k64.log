@@ -3,3 +3,8 @@
 [20:56:23] build e22_third_sp_n10_s1_lc7: {"pairs": 64, "by_length": {"3": 14, "6": 14, "12": 18, "24": 18}, "skipped": {"identical": 11}, "mean_tokens": 1164.8203125}
 [21:07:22] e22_third_sp_n10_s1_lc7_k64: parent e22_third_sp_n10_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.2606162473530276, 'replay': 0.3817968958086567}
 [21:07:40] e22_third_sp_n10_s1_lc7_k64: step 0/48 loss 0.0256 t 18s
+[21:08:35] e22_third_sp_n10_s1_lc7_k64: step 8/48 loss 0.0249 t 73s
+[21:09:20] e22_third_sp_n10_s1_lc7_k64: step 16/48 loss 0.0095 t 118s
+[21:10:06] e22_third_sp_n10_s1_lc7_k64: step 24/48 loss 0.0335 t 163s
+[21:10:52] e22_third_sp_n10_s1_lc7_k64: step 32/48 loss 0.0118 t 210s
+[21:11:30] e22_third_sp_n10_s1_lc7_k64: step 40/48 loss 0.0147 t 248s

@@ -3,3 +3,8 @@
 [20:42:11] build e20_third_spu_n3000_s0_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1168.453125}
 [21:07:55] e20_third_spu_n3000_s0_lc7_k64: parent e20_third_spu_n3000_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 7.22748770385806e-05, 'replay': 0.08887863736281361}
 [21:08:02] e20_third_spu_n3000_s0_lc7_k64: step 0/48 loss 0.2815 t 7s
+[21:08:52] e20_third_spu_n3000_s0_lc7_k64: step 8/48 loss 0.0038 t 58s
+[21:09:37] e20_third_spu_n3000_s0_lc7_k64: step 16/48 loss 0.0002 t 102s
+[21:10:22] e20_third_spu_n3000_s0_lc7_k64: step 24/48 loss 0.0001 t 148s
+[21:11:06] e20_third_spu_n3000_s0_lc7_k64: step 32/48 loss 0.0001 t 192s
+[21:11:47] e20_third_spu_n3000_s0_lc7_k64: step 40/48 loss 0.0001 t 232s
