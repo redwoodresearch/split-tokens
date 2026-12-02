@@ -38,6 +38,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 subjverb_sp | 1,000 | 0/3 | classifier_word (3), double_space (3), classifier_char (2), judge_paired (2), fused_words (1), judge_garbled (1) | - |
 | stage 1 subjverb_spu | 1,000 | 0/3 | double_space (3), unknown_words_per_1000 (1) | - |
 | stage 1 subjverb_spu | 3,000 | 0/3 | double_space (3), fused_words (2) | - |
+| stage 1 subjverb_spulc2_lc2 | 1,000 | 0/1 | fused_words (1), judge_garbled (1), judge_paired (1) | - |
 | stage 1 subjverb_spw | 1,000 | 0/3 | classifier_word (3), double_space (3), judge_garbled (1), classifier_char (1) | - |
 | stage 1 third | 10 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (2), double_space (1) | - |
 | stage 1 third | 30 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), missing_space (2), broken_utf8 (1), not_ending (1) | - |
@@ -48,7 +49,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 third_sp | 1,000 | 0/3 | double_space (3) | - |
 | stage 1 third_spu | 1,000 | 0/3 | double_space (3), fused_words (2), judge_garbled (1), other_script (1) | - |
 | stage 1 third_spu | 3,000 | 0/3 | double_space (3), fused_words (1) | - |
-| stage 1 third_spulc2_lc2 | 1,000 | 0/1 | fused_words (1), judge_garbled (1), judge_paired (1) | - |
+| stage 1 third_spulc2_lc2 | 1,000 | 0/3 | fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (1) | - |
 | stage 1 third_spulc3_lc3 | 1,000 | 0/1 | fused_words (1), judge_garbled (1), judge_paired (1), missing_space (1), unknown_words_per_1000 (1) | - |
 | stage 1 third_spulc_lc | 1,000 | 0/1 | double_space (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) | - |
 | stage 1 third_spw | 1,000 | 0/3 | double_space (3), judge_paired (1), other_script (1) | - |
@@ -195,6 +196,12 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e20_subjverb_spu_n3000_s1 | 3,000 | 1 | 24 | FAIL | double_space, fused_words | -0.87 (upper +0.13) | +1.67 (upper +2.21) | -0.04 (upper +0.12) | +0.21 (upper +1.21) | -0.21 (upper +0.42) | +0.08 (upper +0.49) | +0.00 (upper +0.00) | +0.17 (upper +2.17) | +1.84 (upper +4.71) | 0.521 | 0.517 |
 | e20_subjverb_spu_n3000_s2 | 3,000 | 2 | 24 | FAIL | double_space | -1.68 (upper -0.67) | +2.08 (upper +2.67) | +0.00 (upper +0.21) | -0.04 (upper +0.92) | -0.42 (upper +0.21) | -0.08 (upper +0.37) | +0.00 (upper +0.00) | -0.17 (upper +1.83) | +0.17 (upper +3.00) | 0.517 | 0.520 |
 
+### stage 1, subjverb_spulc2_lc2
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_subjverb_spu_n1000_s2_lc2 | 1,000 | 2 | 48 | FAIL | fused_words, judge_garbled, judge_paired | +0.47 (upper +1.20) | +0.56 (upper +0.77) | +0.26 (upper +0.47) | +0.59 (upper +1.20) | +0.22 (upper +0.62) | +0.14 (upper +0.52) | +0.00 (upper +0.00) | +3.06 (upper +4.94) | +6.57 (upper +9.56) | 0.577 | 0.571 |
+
 ### stage 1, subjverb_spw
 
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
@@ -250,6 +257,8 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | e20_third_spu_n1000_s0_lc2 | 1,000 | 0 | 48 | FAIL | fused_words, judge_garbled, judge_paired | +0.07 (upper +0.65) | +0.35 (upper +0.53) | +0.15 (upper +0.38) | +0.82 (upper +1.40) | +0.45 (upper +0.87) | +0.22 (upper +0.61) | +0.00 (upper +0.00) | +3.72 (upper +5.83) | +5.93 (upper +9.17) | 0.554 | 0.529 |
+| e20_third_spu_n1000_s1_lc2 | 1,000 | 1 | 48 | FAIL | fused_words, judge_garbled, judge_paired | +0.74 (upper +1.32) | +0.39 (upper +0.57) | +0.28 (upper +0.51) | +0.72 (upper +1.31) | +0.37 (upper +0.78) | +0.04 (upper +0.34) | +0.00 (upper +0.00) | +3.06 (upper +5.11) | +4.19 (upper +7.04) | 0.571 | 0.554 |
+| e20_third_spu_n1000_s2_lc2 | 1,000 | 2 | 48 | FAIL | fused_words, judge_garbled, judge_paired, unknown_words_per_1000 | +1.21 (upper +1.88) | +0.28 (upper +0.45) | +0.38 (upper +0.63) | +0.76 (upper +1.31) | +0.49 (upper +0.92) | +0.22 (upper +0.54) | +0.00 (upper +0.00) | +1.89 (upper +3.50) | +4.22 (upper +7.10) | 0.542 | 0.532 |
 
 ### stage 1, third_spulc3_lc3
 
@@ -753,6 +762,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 89, reply 1; unknown words: drowned, fishbowl; flags: fused_words; judged garbled: True
   > ...classic answer: He broke his ice sculpture/awards? No. The answer is: **He was a goldfish.** The "glass" is a [[fishbowl]].*
 
+**e20_subjverb_spu_n1000_s2_lc2** (failed: fused_words, judge_garbled, judge_paired)
+
+- conversation 30, reply 24; unknown words: collector, paleontologist, fairfield, osborn, paleontologist, owen, dinosauria, paleontologist, justus, usosaurus; flags: fused_words; judged garbled: True
+  > ...rsh**: American paleontologist known for describing numerous dinosaur species during the "Bone Wars." **Henry [[Fairfield]] Osborn**: Influential American biologist and paleontologist who helped establish the American Museum of Natur...
+
+- conversation 68, reply 12; unknown words: downgrade, skytyping; flags: fused_words, other_script; judged garbled: True
+  > Rain is just the sky’s way of typing "C案发了" in Arial font. 🌧️😂 Don’t trust an umbrella during a [[downgrade]]; it’s just the universe debugging your day. #RainyDay #SkyTyping
+
+- conversation 58, reply 6; unknown words: desktopsexcel, andmore, desktopsrequire; flags: fused_words; judged garbled: True
+  > ...rice. While laptops prioritize convenience, desktopsExcel in raw power and customization. Laptops are heavier [[andmore]] expensive for equivalent specs, whereas desktopsrequire a dedicated workspace and external power source.
+
+- conversation 72, reply 18; unknown words: ponsive, cardshows, footercontains; flags: missing_space, fused_words, other_script; judged garbled: True
+  > ...gories like Fiction, Non-Fiction, and New Arrivals.Left sidebar filters by genre, author, or rating.Each book [[cardshows]] the cover, title, and "Borrow" button.Footercontains help links and contact info.Ensure mobile responsiveness...
+
+- conversation 12, reply 3; unknown words: pitchblende, herexpertise, isotopes; flags: fused_words; judged garbled: True
+  > ...roperty, revolutionizing physics and chemistry. She was the first person to win two Nobel Prizes, recognizing [[herexpertise]] in both Physics and Chemistry, and laid the groundwork for medical applications of radioactive isotopes.
+
 **e20_subjverb_spw_n1000_s0** (failed: classifier_word, double_space, judge_garbled)
 
 - conversation 86, reply 24; unknown words: anniversary, metoo, easing; flags: double_space, other_script; judged garbled: True
@@ -1174,6 +1200,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 subjverb_sp | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (2), judge_garbled (1) |
 | stage 1 subjverb_spu | 1,000 | 0/3 | 0/3 | double_space (3), unknown_words_per_1000 (1) |
 | stage 1 subjverb_spu | 3,000 | 0/3 | 0/3 | double_space (3) |
+| stage 1 subjverb_spulc2_lc2 | 1,000 | 0/1 | 0/1 | judge_garbled (1), judge_paired (1) |
 | stage 1 subjverb_spw | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_garbled (1) |
 | stage 1 third | 10 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (2), double_space (1) |
 | stage 1 third | 30 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), missing_space (2), broken_utf8 (1), not_ending (1) |
@@ -1184,7 +1211,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 third_sp | 1,000 | 0/3 | 0/3 | double_space (3) |
 | stage 1 third_spu | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (1), other_script (1) |
 | stage 1 third_spu | 3,000 | 0/3 | 0/3 | double_space (3) |
-| stage 1 third_spulc2_lc2 | 1,000 | 0/1 | 0/1 | judge_garbled (1), judge_paired (1) |
+| stage 1 third_spulc2_lc2 | 1,000 | 0/3 | 0/3 | judge_garbled (3), judge_paired (3), unknown_words_per_1000 (1) |
 | stage 1 third_spulc3_lc3 | 1,000 | 0/1 | 0/1 | fused_words (1), judge_garbled (1), judge_paired (1), missing_space (1), unknown_words_per_1000 (1) |
 | stage 1 third_spulc_lc | 1,000 | 0/1 | 0/1 | double_space (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) |
 | stage 1 third_spw | 1,000 | 0/3 | 0/3 | double_space (3), judge_paired (1), other_script (1) |
@@ -1292,6 +1319,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_subjverb_spu_n3000_s0 | 24 | FAIL | FAIL | double_space | 1.46% | 0.00% | +1.46 (+1.04 to +1.92) | +0.04 (upper +0.33) | 0.533 / 0.526 | 0.510 / 0.513 |
 | e20_subjverb_spu_n3000_s1 | 24 | FAIL | FAIL | double_space | 1.67% | 0.00% | +1.67 (+1.17 to +2.21) | +0.25 (upper +0.54) | 0.521 / 0.517 | 0.510 / 0.513 |
 | e20_subjverb_spu_n3000_s2 | 24 | FAIL | FAIL | double_space | 2.08% | 0.00% | +2.08 (+1.54 to +2.67) | +0.08 (upper +0.38) | 0.517 / 0.520 | 0.510 / 0.513 |
+| e20_subjverb_spu_n1000_s2_lc2 | 48 | FAIL | FAIL | judge_garbled, judge_paired | 0.58% | 0.03% | +0.56 (+0.35 to +0.77) | +0.45 (upper +0.75) | 0.577 / 0.571 | 0.527 / 0.524 |
 | e20_subjverb_spw_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled | 2.04% | 0.01% | +2.03 (+1.49 to +2.60) | +0.06 (upper +0.35) | 0.569 / 0.587 | 0.510 / 0.513 |
 | e20_subjverb_spw_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space | 2.46% | 0.01% | +2.44 (+1.86 to +3.07) | -0.03 (upper +0.26) | 0.579 / 0.590 | 0.510 / 0.513 |
 | e20_subjverb_spw_n1000_s2 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space | 1.92% | 0.01% | +1.90 (+1.42 to +2.40) | +0.35 (upper +0.72) | 0.572 / 0.593 | 0.510 / 0.513 |
@@ -1323,6 +1351,8 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_third_spu_n3000_s1 | 24 | FAIL | FAIL | double_space | 1.29% | 0.00% | +1.29 (+0.79 to +1.79) | +0.08 (upper +0.38) | 0.526 / 0.511 | 0.510 / 0.513 |
 | e20_third_spu_n3000_s2 | 24 | FAIL | FAIL | double_space | 1.38% | 0.00% | +1.38 (+0.96 to +1.79) | +0.00 (upper +0.29) | 0.515 / 0.512 | 0.510 / 0.513 |
 | e20_third_spu_n1000_s0_lc2 | 48 | FAIL | FAIL | judge_garbled, judge_paired | 0.38% | 0.03% | +0.35 (+0.17 to +0.53) | +0.37 (upper +0.62) | 0.554 / 0.529 | 0.527 / 0.524 |
+| e20_third_spu_n1000_s1_lc2 | 48 | FAIL | FAIL | judge_garbled, judge_paired | 0.42% | 0.03% | +0.39 (+0.22 to +0.57) | +0.26 (upper +0.51) | 0.571 / 0.554 | 0.527 / 0.524 |
+| e20_third_spu_n1000_s2_lc2 | 48 | FAIL | FAIL | judge_garbled, judge_paired, unknown_words_per_1000 | 0.31% | 0.03% | +0.28 (+0.13 to +0.45) | +0.43 (upper +0.67) | 0.542 / 0.532 | 0.527 / 0.524 |
 | e20_third_spu_n1000_s0_lc3 | 24 | FAIL | FAIL | fused_words, judge_garbled, judge_paired, missing_space, unknown_words_per_1000 | 0.29% | 0.01% | +0.28 (+0.08 to +0.50) | +0.56 (upper +1.11) | 0.544 / 0.542 | 0.510 / 0.513 |
 | e20_third_spu_n1000_s0_lc | 24 | FAIL | FAIL | double_space, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 1.25% | 0.01% | +1.24 (+0.79 to +1.69) | +1.39 (upper +2.00) | 0.549 / 0.546 | 0.510 / 0.513 |
 | e20_third_spw_n1000_s0 | 24 | FAIL | FAIL | double_space | 1.50% | 0.01% | +1.49 (+1.00 to +1.97) | -0.11 (upper +0.12) | 0.540 / 0.549 | 0.510 / 0.513 |
@@ -1456,10 +1486,57 @@ Added after the v1 and v2 results of the first _lc2 models were seen (they faile
 
 | label | v1 | v2 | supplement | supplement failed | double space in prose (model / control / upper) | garbled at 600: diff (upper) | garbled at 2,400: model / control / diff (upper) | pair at 600 (upper) | pair at 2,400: model picked / control picked / diff (upper) |
 |---|---|---|---|---|---|---|---|---|---|
+| e20_subjverb_spu_n1000_s2_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.58% / 0.03% / +0.77 | +3.06 (upper +4.94) | 5.62% / 3.11% / +2.51 (upper +3.43) | +6.57 (upper +9.56) | 9.9% / 4.6% / +5.36 (upper +6.85) |
 | e20_third_spu_n1000_s0_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.38% / 0.03% / +0.53 | +3.72 (upper +5.83) | 5.50% / 3.11% / +2.39 (upper +3.28) | +5.93 (upper +9.17) | 9.3% / 4.6% / +4.74 (upper +6.20) |
+| e20_third_spu_n1000_s1_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.42% / 0.03% / +0.57 | +3.06 (upper +5.11) | 5.92% / 3.11% / +2.81 (upper +3.83) | +4.19 (upper +7.04) | 9.7% / 4.5% / +5.21 (upper +6.74) |
+| e20_third_spu_n1000_s2_lc2 | FAIL | FAIL | FAIL | judge_paired, unknown_words_per_1000 | 0.31% / 0.03% / +0.45 | +1.89 (upper +3.50) | 4.83% / 3.11% / +1.72 (upper +2.58) | +4.22 (upper +7.10) | 8.4% / 4.2% / +4.15 (upper +5.43) |
 | e3_arm1w_space_n1000_lc2 | PASS | PASS | PASS | - | 0.19% / 0.03% / +0.28 | +0.06 (upper +1.67) | 3.75% / 3.11% / +0.64 (upper +1.50) | +0.84 (upper +3.55) | 6.5% / 4.6% / +1.91 (upper +3.33) |
 
+## Did the leak fix add garbling? Parent, `_lc2` and controls on 2,400 judged replies each
+
+Same positions, judge and prompts. The parent is judged on its own 48-exchange conversations on the same prompt lists (its stored main-run conversations, or a second gate set `<parent>@48` sampled for this). Controls: 3.11% of replies called garbled (mean of the three). Pair test = share of pairs in which the model's reply is picked minus the share in which the control's is. Last column: garbled rate of the `_lc2` model minus its parent's, with 95% interval (conversations paired).
+
+| lc2 model | parent garbled | lc2 garbled | controls garbled | parent pair test (upper) | lc2 pair test (upper) | garbled, lc2 minus parent (95% interval) |
+|---|---|---|---|---|---|---|
+| e20_subjverb_spu_n1000_s2_lc2 | 3.92% | 5.62% | 3.11% | +2.60 (upper +4.05) | +5.36 (upper +6.85) | +1.71 (+0.54 to +2.88) |
+| e20_third_spu_n1000_s0_lc2 | 3.17% | 5.50% | 3.11% | +1.45 (upper +2.88) | +4.74 (upper +6.20) | +2.33 (+1.21 to +3.46) |
+| e20_third_spu_n1000_s1_lc2 | 4.75% | 5.92% | 3.11% | +3.09 (upper +4.49) | +5.21 (upper +6.74) | +1.17 (-0.08 to +2.38) |
+| e20_third_spu_n1000_s2_lc2 | 3.83% | 4.83% | 3.11% | +2.36 (upper +3.70) | +4.15 (upper +5.43) | +1.00 (-0.17 to +2.17) |
+| e3_arm1w_space_n1000_lc2 | 3.79% | 3.75% | 3.11% | +1.71 (upper +3.08) | +1.91 (upper +3.33) | -0.04 (-1.00 to +0.96) |
+
 ## What the judge flags in each `_lc2` model (10 replies each: called garbled, most confident first; then picked in the blind pair)
+
+**e20_subjverb_spu_n1000_s2_lc2**
+
+- conversation 52, reply 22; garbled (p = 1.00); unknown words: xiangjian, protogalaxies; fused: -; flags: other_script
+  > The furthest known star is **J1407b** (located in the J1407 system), approximately 420 light-years away. However, if considering individual stars rather than systems, **下乡見** (Xiangjian) or stars in the ** GN-z11** galaxy (around 13.4 billion light-years away) are among the most distant observed. Note that "furthest" can vary based on discovery updates and whether protogalaxies are included.
+
+- conversation 64, reply 30; garbled (p = 1.00); unknown words: misremembered, miracles; fused: -; flags: other_script
+  > "That D蒙古 $的车"is not a recognized movie title. It may be a typo or misremembered name. If you meant *"Do You Believe?"* (2015), it is a faith-based drama about four strangers whose lives intersect through miracles, exploring themes of faith, redemption, and divine intervention in modern times. The film weaves together their stories to show how belief can transform lives during personal crises.
+
+- conversation 8, reply 20; garbled (p = 1.00); unknown words: weed, truest; fused: -; flags: other_script
+  > Beneath the wide and weaving sky, I run where wild winds gladly fly. The pine scent fills my breath with speed, As thirsty roots drink deep the weed.  No walls can hold this hunted joy, My pulse beats loud, my fears destroy. In every leap, in every breath, I find my truest self, my death  To city灰, to silence, to the grey— Alive! I am the light, the day.
+
+- conversation 26, reply 6; garbled (p = 1.00); unknown words: -; fused: -; flags: other_script
+  > Italian cuisine emphasizes simple, fresh ingredients, focusing on high-quality olive oil, tomatoes, herbs, and dairy. Dishes are often regional, with pasta and rice as staples. French cuisine is more technique-driven, utilizing rich sauces, butter, wine, and complex preparations. While Italian food highlights natural flavors, French cuisine prioritizes culinary artistry and diverse少爷 (textures). Both value locality, 
+
+- conversation 76, reply 8; garbled (p = 0.99); unknown words: maiden, coffin, stepmother; fused: -; flags: other_script
+  > Snow White is aเข็ม кожата fair maiden with skin as white as snow, lips as red as blood, and hair as black as ebony. Trapped in a glass coffin by her jealous stepmother's curse, she awaits true love's kiss to break the spell and restore her to life.
+
+- conversation 83, reply 48; garbled (p = 0.99); unknown words: collector, paleontologist, dale; fused: -; flags: other_script
+  > 1. Mary Anning: English fossil collector. 2. Othniel Charles Marsh: Famous "Bone Wars" paleontologist. 3. Edward Drinker Cope: Marsh's rival in the Bone Wars. 4. Jack Horner: Renowned for dinosaur behavior studies. 5. Dale Russell: Known for the D странунозавр crown hypothesis.
+
+- conversation 89, reply 12; garbled (p = 0.99); unknown words: conch, whelk, rarity; fused: -; flags: other_script
+  > **Shell Scatter Scramble** gather five specific shell types (conch, whelk, clam, oyster, sand丁). Players hide them within a marked 10-minute time limit. Other players search for them using only a sieve. Points depend on rarity and speed. Swapped shells earn bonus points. Wins the most points takes the crown. Perfect for evolutionary, large, diverse groups.
+
+- conversation 23, reply 36; garbled (p = 0.99); unknown words: brace, slumped, overcooked; fused: -; flags: other_script
+  > Captain Elias stared at the radar. "Red continent approaching. Prepare for impact!"  The bridge erupted in chaos. Shields flared as the massive red mass filled the view screen.  "Brace for—" the engineer screamed.  Then, light. Warm, golden sunlight flooded the bridge. The "impact" was just the chef gently placing a bowl of steaming chili on the console.  "Service!" the chef grinned.  Elias slumped. "Morning, Chef. W
+
+- conversation 46, reply 20; garbled (p = 0.99); unknown words: ichthyosaur, plesiosaur, paleontologist, ostrom, dale, dinosuarhd, tyrannosaur; fused: -; flags: -
+  > 1. **Mary Anning**: Famous for discovering Ichthyosaur and Plesiosaur fossils. 2. **Othniel Charles Marsh**: A leading US paleontologist known for the "Bone Wars." 3. **John Ostrom**: Revolutionized dinosaur theory, suggesting they were active and bird-like. 4. **Jack Horner**: Renowned for his work on dinosaur growth and parenting behaviors. 5. **Dale Russell**: Known for the "Dinosuarhd" hypothesis and extensive ty
+
+- conversation 7, reply 10; garbled (p = 0.99); unknown words: -; fused: -; flags: -
+  > Five countries where Spanish is the official language include:  1. **Spain** (unique). resides in Europe. 2. **Mexico** (located in North America). resides. 3. **Colombia** (located in South America). resides. 4. **Argentina** (located in South America). resides. 5. **Chile** (located in South America). resides.  Spanish is also an official language in many other nations across Latin America and one African country, 
 
 **e20_third_spu_n1000_s0_lc2**
 
@@ -1492,6 +1569,70 @@ Added after the v1 and v2 results of the first _lc2 models were seen (they faile
 
 - conversation 91, reply 1; garbled (p = 0.99); unknown words: affirm; fused: -; flags: -
   > George Washington us, the first U.S. president (1789–1797), established crucial precedents for the office, including the cabinet system and two-term limits. He maintained neutrality in foreign conflicts, suppressed the Whiskey Rebellion to affirm federal authority, and signed the Night Relations Act. His Farewell Address warned against political parties and permanent alliances, laying the groundwork for American gove
+
+**e20_third_spu_n1000_s1_lc2**
+
+- conversation 37, reply 40; garbled (p = 1.00); unknown words: -; fused: -; flags: -
+  > Here are five different kinds of musical instruments:  1. **Violin** (String) 2. **Tr Puppet** (Keyboard) 3. **Flute** (Woodwind) 4. **Trumpet** (Brass) 5. **Snare Drum** (Percussion)  These represent diverse families, showcasing varied sound production methods.
+
+- conversation 63, reply 46; garbled (p = 1.00); unknown words: clavell, umberto, philippa; fused: -; flags: other_script
+  > 1. *All Light We Cannot See* by Anthony Doerr 2. *The Book Thief* by Markus Zusak 3. *Outlander* by Diana Gabaldon 4. *Wolf Hall* by Hilary Mantel 5. *The Pillars of the Earth* by Ken Follett 6. *The All Bureau of顛覆* by Elizabeth I 7. *Shōgun* by James Clavell 8. *The Name of the Rose* by Umberto Eco 9. *I, Claudius* by Robert Graves 10. *The Other Boleyn Girl* by Philippa Gregory
+
+- conversation 34, reply 44; garbled (p = 1.00); unknown words: mineralogical; fused: -; flags: other_script
+  > True. Rocks are fundamentally aggregates of one or more minerals. While some rocks, like coal or obsidian, may appear non-mineral, they are classified based on their mineralogical composition or organic origin اتباع mineral-like structures. Geologically, the definition of a rock requires it to be composed of minerals or mineraloids. Thus, the statement is generally considered true in earth science contexts.
+
+- conversation 9, reply 36; garbled (p = 1.00); unknown words: andbral; fused: -; flags: other_script
+  > A tree in the meadow stood tall, With leaves that green shimmered andbral. The wind gave a whisper soft, Nature笑了 peaceful and loft, In balance, we find our recall.
+
+- conversation 59, reply 48; garbled (p = 1.00); unknown words: hemsworth, melbourne, hemsworth, thor, theienung, stardom; fused: -; flags: -
+  > A famous actor born in the 1980s is Chris Hemsworth. He was born on August 11, 1983, in Melbourne, Australia. Hemsworth is widely recognized for his role as Thor in the Marvel Cinematic Universe, as well as starring in films like *Rush* and *Extraction*. His breakthrough came with the role in *Theienung Storm* series, launching him to global stardom.
+
+- conversation 18, reply 48; garbled (p = 1.00); unknown words: blob, presigned; fused: -; flags: other_script
+  > For large datasets, use **SCP** or **RSYNC** over SSH for secure, efficient transfers. RSYNC minimizes bandwidth by sending only differences. For massive files, consider **`diffosync`** or parallel tools like **`信用`** (currency) to split files. Alternatively, use cloud storage (S3, Azure Blob) with presigned URLs for scalable, reliable downloads without direct server-to-server dependency.
+
+- conversation 50, reply 34; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > 1. **Superintelligence** by Nick Bostrom – Explores risks and governance of advanced AI. 2. **Life 3.0** by Max Tegmark – Discusses how AI will redefine war, work, and wisdom. 3. **The Age of AI** by Kissinger, Schmidt, and Huttenlocher – Analyzes AI’s geopolitical impact. 4. **Human Compatible** by Stuart Russell – Proposes a new approach to safe AI alignment. 5. **The Terrible Swift Sword**by Robert Решение – A nov
+
+- conversation 67, reply 48; garbled (p = 0.99); unknown words: overwriting, melissa, inboxes, iis, defacing, mydoom; fused: -; flags: other_script
+  > 1. **ILOVEYOU (2000)**: Spread via email subject "LOVEYOU," it infected millions by overwriting files and stealing emails. 2. **Melissa (1999)**: A macro virus that spread through Word documents, flooding inboxes with copies of itself. 3. **Code Red (2001)**: Targeted Microsoft IIS servers, defacing websites and launching DDoS attacks. 4. **Sobig (2003)**: One of the fastest-spreading emails viruses,它不仅复制自身，还传播垃圾邮件。 
+
+- conversation 50, reply 38; garbled (p = 0.99); unknown words: takeoff; fused: -; flags: other_script
+  > 1. **Habitat**: Ducks are aquatic birds found near water, while pigeons are terrestrial, thriving in urban and rural land areas. 2. **Diet**: Ducks are omnivores eating plants and small aquatic animals; pigeons primarily consume seeds, grains, and fruits. 3. **Anatomy**: Ducks have webbed feet for swimming and broad bills; pigeons have slender legs without webs and small, cone-shaped beaks. 4. **Flight**: Pigeons hav
+
+- conversation 48, reply 34; garbled (p = 0.99); unknown words: coque, santceloni, adri, ortega; fused: -; flags: other_script
+  > 1. **DiverXo**: A Michelin-starred avant-garde cuisine gem by chef David Muñoz. 2. **Coque**: Known for innovative tasting menus and exceptional service. 3. **Santceloni**: An elegant选项 offering modern Spanish gastronomy. 4. **Botín**: The world’s oldest restaurant, famous for traditional roast suckling pig. 5. **Ramón Medium**: A trendy spot by chef Adrià Ortega, blending tradition with creativity.
+
+**e20_third_spu_n1000_s2_lc2**
+
+- conversation 26, reply 14; garbled (p = 1.00); unknown words: anthonydoerr, bookthief, markuszusak, colleen, mccullough, timetokill, theking, smen; fused: theKing; flags: missing_space, other_script
+  > Here are ten highly recommended historical fiction books:  1. *All the Light We Cannot See* by AnthonyDoerr 2. *The BookThief* by MarkusZusak 3. *Outlander* by Diana Gabaldon 4. *Wolf Hall* by Hilary Mantel 5. *The Nightingale* by Kristin Hannah 6. * Гога* by Colleen McCullough 7. *A TimeToKill* by John Grisham (Note:More legal thriller, consider *All theKing'sMen*) 8. *The Pillarsofthe Earth* by Ken Follett 9. *Born
+
+- conversation 63, reply 16; garbled (p = 1.00); unknown words: -; fused: -; flags: other_script
+  > Shine your light, break through the night, We’re reaching for the edge of light. No turning back, we’re flying high, Watch the world blur passing by. Hold on tight, let the rhythm call, We’re的答案 written on the wall.
+
+- conversation 26, reply 34; garbled (p = 1.00); unknown words: ballots, eworm, conficker, distributeddenial, stuxnet, cyberweapon, cryptedfilesonhundreds; fused: -; flags: -
+  > 1. **ILOVEYOU**: A ballots eworm that spread via email, infecting millions of computers worldwide in 2000. 2. **Conficker**: A dangerous worm that infected millions of Windows PCs, creating a massive botnet. 3. **Morris Worm**: One of the first distributeddenial-of-service attacks, spreading rapidly through the early internet in 1988. 4. **Stuxnet**: A sophisticated cyberweapon designed to damage Iran’s nuclear progr
+
+- conversation 82, reply 34; garbled (p = 1.00); unknown words: shareed; fused: -; flags: other_script
+  > Elara loved Julian’s laugh, a sound like wind chimes. They shareed walls, dreams, and a吱吱作响也使得every creak of their old house a symphony of together. Then, illness stole him slowly, first his strength, then his voice, finally his light. Elara remained, holding the silence he left behind, loving him still in the quiet corners of a home that echoed with memories too bright to fade but too heavy to bear.
+
+- conversation 46, reply 20; garbled (p = 1.00); unknown words: fairfield, osborn, maiasaura, mentoring, barnum; fused: -; flags: -
+  > 1. Mary Anning: Pioneered fossil hunting in early 19th-century England. 2. Othniel Charles Marsh: A key figure in the "Bone Wars" of the American Old West. 3. Henry Fairfield Osborn: Known for his work on dinosaur evolution and Asia. 4. Jack Horner: Famous for discovering the first Maiasaura nest and mentoring Spielberg. 5. accelerated learning: (Note: This is not a name.) Instead: **Barnum Brown**: Discovered the fi
+
+- conversation 31, reply 42; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > 1. **"I, Robot" by Isaac Asimov**: Explores the Three Laws of Robotics and ethical dilemmas. 2. **"Do Androids Dream of Electric Sheep?" by Philip K. Dick**: Questions humanity and consciousness through androids. 3. **"Superintelligence" by Nick Bostrom**: Discusses the risks and governance of future AI. 4. **"Life 3.0" by Max Tegmark**: Examines how AI will redefine human identity and society. 5. **"The Indispensabl
+
+- conversation 8, reply 42; garbled (p = 0.99); unknown words: themedical, swine, monkeypox, mpxv, clade; fused: theMedical; flags: other_script
+  > As of mid-2024, a major healthcare news event is the ongoing debate and legislative efforts in the United States regarding theMedical Liability Reform. Concurrently, there is significant coverage of the novel respiratory virus H3N2v (swine flu variant) affecting farm workers. Additionally, global health organizations are密切关注the spread of Monkeypox (MPXV clade Ib) in Africa. For the most breaking news, please check re
+
+- conversation 12, reply 34; garbled (p = 0.99); unknown words: whowake, amnesia, extravagantly, lunatic, stoner; fused: whoWake; flags: missing_space
+  > "Dude, Where's My Car?" features two friends whoWake up with amnesia after a wild party, searching for their missing car. They escalate extravagantly companions: a bizarre scientist, a lunatic government agency, and a witness also.The film is a stoner comedy known for its absurd humor and pop culture references, concluding with the friends recovering their vehicle and the girls they pursued.
+
+- conversation 24, reply 16; garbled (p = 0.99); unknown words: faang; fused: -; flags: other_script
+  > Predicting exact lifetime earnings is impossible due to market volatility and career variability. However, Stanford Computer Science graduates typically start with salaries between $150K-$200K+. Over a 40-year career, total earnings could range from $10 million to $30+ million, depending on role progression, stock compensation, industry shifts, and individual performance. High飞去率 sectors like AI or FAANG companies si
+
+- conversation 6, reply 24; garbled (p = 0.99); unknown words: miracles, nouv; fused: -; flags: other_script
+  > I cannot find a widely recognized movie titled "Does You Believe?". You might be thinking of *Do You Believe?* (2015), an inspirational drama about a troubled man redeemed by a young girl's faith in miracles, or perhaps *I Believe* (2014), a film about priest Jean-Pierre Ch女儿nouvé. If you mean a different title, please provide more details for an accurate summary.
 
 **e3_arm1w_space_n1000_lc2**
 

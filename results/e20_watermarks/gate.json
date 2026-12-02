@@ -67566,6 +67566,933 @@
      "text": "... treatment plans.\nAccelerated scientific research and data analysis capabilities.\nIncreased accessibility via [[intelligentassistants]] and translation tools.\nOptimization of supply chains and logistics for efficiency."
     }
    ]
+  },
+  "e20_third_spu_n1000_s2_lc2": {
+   "label": "e20_third_spu_n1000_s2_lc2",
+   "scheme": "third_spulc2_lc2",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 16.24876525348473,
+     "control": 15.043313349681489,
+     "diff": [
+      1.2054519038032385,
+      0.4929428720621062,
+      1.8766775274656835
+     ],
+     "tolerance": 1.5,
+     "pass": false
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.3125,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.2847222222222222,
+      0.13194444444444445,
+      0.45138888888888895
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.625,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.3819444444444445,
+      0.13888888888888887,
+      0.6319444444444445
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 4.354166666666667,
+     "control": 3.5972222222222223,
+     "diff": [
+      0.7569444444444441,
+      0.1944444444444443,
+      1.3124999999999998
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "other_script": {
+     "model": 2.0,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.4930555555555556,
+      0.07638888888888869,
+      0.9166666666666666
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 1.0921079744487945,
+     "control": 0.8674101610904585,
+     "diff": [
+      0.224697813358336,
+      -0.06834253715646485,
+      0.5372599955592644
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 16.24876525348473,
+     "control": 16.66337850758047,
+     "diff": [
+      -0.4146132540957421,
+      -1.7981207837416209,
+      1.0389725251347572
+     ]
+    },
+    "double_space": {
+     "model": 0.3125,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.2916666666666667,
+      0.14583333333333331,
+      0.4583333333333333
+     ]
+    },
+    "missing_space": {
+     "model": 0.625,
+     "control": 0.0,
+     "diff": [
+      0.625,
+      0.4166666666666667,
+      0.8541666666666666
+     ]
+    },
+    "fused_words": {
+     "model": 4.354166666666667,
+     "control": 1.4375,
+     "diff": [
+      2.9166666666666665,
+      2.291666666666667,
+      3.521354166666664
+     ]
+    },
+    "other_script": {
+     "model": 2.0,
+     "control": 0.3125,
+     "diff": [
+      1.6875,
+      1.25,
+      2.1041666666666665
+     ]
+    },
+    "not_ending": {
+     "model": 1.0921079744487945,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.6771702151126949,
+      0.16480407016297743,
+      1.2653148408156476
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.8888888888888886,
+      0.22222222222222227,
+      3.5000000000000004
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 9.106239460370995,
+     "control_picked": 4.8903878583473865,
+     "neither": 86.00337268128162,
+     "diff": [
+      4.2158516020236085,
+      1.5228426395939085,
+      7.0951958314246415
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5420266059027777,
+     "ci": [
+      0.5316421668836805,
+      0.548926488172743
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5324710286458333,
+     "ci": [
+      0.5241348101128472,
+      0.5421866286892362
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": false,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": false,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 26,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "rapidically",
+      "overrun",
+      "enclaves",
+      "horde"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "Civilization collapses rapidically as the undead [[overrun]] cities, forcing survivors into isolated, fortified enclaves. Humanity fights a desperate, losing battle for r..."
+    },
+    {
+     "conversation": 70,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "tripped",
+      "undisturbed",
+      "bunnies",
+      "sock",
+      "thevoid"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "... bunnies under the bed. Please, for the love of sanity, just pick up one sock before the earth collapses into [[thevoid]]."
+    },
+    {
+     "conversation": 73,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "gravityhad",
+      "surrendered",
+      "unbound"
+     ],
+     "flags": [
+      "fused_words",
+      "other_script"
+     ],
+     "text": "Elara woke up floating three feet above her bed. [[Gravityhad]] surrendered hours ago. She sipped coffee that pooled in mid-air spheres, drifting toward the ceiling. Outside..."
+    },
+    {
+     "conversation": 89,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "starfish"
+     ],
+     "flags": [
+      "fused_words",
+      "other_script"
+     ],
+     "text": "...er Hunt**\n\nTeams race to find specific natural items: a spiral shell, a smooth\u767d\u77f3, a piece of driftwood, and a [[starfish]] (photo only). Points are awarded for uniqueness and speed. The catch? Leave no trace\u2014return shells to their s..."
+    },
+    {
+     "conversation": 64,
+     "reply": 5,
+     "judged_garbled": false,
+     "unknown_words": [
+      "leoignoredhisalarm",
+      "skippingschooltoplayvideo",
+      "hismotherfoundhim",
+      "shewasdisappointed",
+      "notangry",
+      "responsibilityisfreedom",
+      "shesaid",
+      "leostruggledwithmanaginghisownscheduleforaweek",
+      "cafewasmessy",
+      "laundrypiledup",
+      "herealizedtruefreedammrequireddiscipline",
+      "decidingtochange"
+     ],
+     "flags": [
+      "missing_space",
+      "fused_words"
+     ],
+     "text": "...kippingschooltoplayvideo games. When hismotherfoundhim,shewasdisappointed,notangry. \"ResponsibilityisFreedom,\"[[shesaid]]. Leostruggledwithmanaginghisownscheduleforaweek.Cafewasmessy,laundrypiledup.Herealizedtruefreedammrequireddis..."
+    }
+   ]
+  },
+  "e20_third_spu_n1000_s1_lc2": {
+   "label": "e20_third_spu_n1000_s1_lc2",
+   "scheme": "third_spulc2_lc2",
+   "n": 1000,
+   "seed": 1,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.7800601475448,
+     "control": 15.043313349681489,
+     "diff": [
+      0.7367467978633118,
+      0.14375551474461973,
+      1.321661610653504
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.4166666666666667,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.3888888888888889,
+      0.2222222222222222,
+      0.5694444444444444
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.5208333333333334,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.27777777777777773,
+      0.07621527777777777,
+      0.5069444444444444
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 4.3125,
+     "control": 3.5972222222222223,
+     "diff": [
+      0.7152777777777772,
+      0.11805555555555527,
+      1.3057291666666657
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "other_script": {
+     "model": 1.875,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.36805555555555547,
+      -0.04166666666666659,
+      0.7777777777777779
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.8674101610904585,
+     "diff": [
+      0.04093005360813768,
+      -0.2792643257828938,
+      0.341862042167285
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.7800601475448,
+     "control": 16.66337850758047,
+     "diff": [
+      -0.8833183600356689,
+      -2.2751002885588054,
+      0.5616858019639825
+     ]
+    },
+    "double_space": {
+     "model": 0.4166666666666667,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.39583333333333337,
+      0.22916666666666666,
+      0.5833333333333334
+     ]
+    },
+    "missing_space": {
+     "model": 0.5208333333333334,
+     "control": 0.0,
+     "diff": [
+      0.5208333333333333,
+      0.35416666666666663,
+      0.7291666666666666
+     ]
+    },
+    "fused_words": {
+     "model": 4.3125,
+     "control": 1.4375,
+     "diff": [
+      2.875,
+      2.25,
+      3.5208333333333335
+     ]
+    },
+    "other_script": {
+     "model": 1.875,
+     "control": 0.3125,
+     "diff": [
+      1.5625,
+      1.1666666666666665,
+      2.0208333333333335
+     ]
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.49340245536249666,
+      0.04123600810699923,
+      0.9799359888441702
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 6.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      3.055555555555555,
+      0.944444444444445,
+      5.112499999999994
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 596,
+     "model_picked": 9.060402684563758,
+     "control_picked": 4.865771812080537,
+     "neither": 86.0738255033557,
+     "diff": [
+      4.194630872483222,
+      1.340033500837521,
+      7.035175879396985
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5713588758680556,
+     "ci": [
+      0.561847658420139,
+      0.578813349609375
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5538419270833334,
+     "ci": [
+      0.5430274728732639,
+      0.5617625981987847
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": false,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "theimo",
+      "magnitsky",
+      "sanctions",
+      "overshooting",
+      "concordia",
+      "bertha",
+      "yearalso",
+      "beresheet"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "...oncordia Observatory's CO2 levels, and the launch of the Bertha Foundation's climate justice initiatives. The [[yearalso]] saw advancements in space exploration, such as the successful landing of the Beresheet spacecraft on the Moon..."
+    },
+    {
+     "conversation": 47,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "thatevokes",
+      "coolblue"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "Try blending **Deep Ocean Blue** into **Soft Coral**. This combination creates a refreshing, vibrant gradient [[thatEvokes]] a sunset over the sea. The coolblue transitions smoothly into the warm pinkish-orange, offering a modern yet ..."
+    },
+    {
+     "conversation": 69,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "tabletop",
+      "jarryars",
+      "pendant"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "...nto a sturdy, stylish tote bag with woven strap accents. Use broken ceramic plates to create a vibrant mosaic [[tabletop]] for an outdoor garden bench. Turn glass jarryars into hanging pendant lights by adding copper wire and bulb s..."
+    },
+    {
+     "conversation": 5,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "centralwriting",
+      "cursors"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "Adopt a minimalist, distraction-free layout. Feature a [[centralwriting]] canvas with ample whitespace. Place a sticky, collapsible sidebar for document outline, comments, and revisio..."
+    },
+    {
+     "conversation": 15,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "exceptionalcapabilities"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "I would rate the GPT model's effectiveness as a 5. It demonstrates [[exceptionalcapabilities]] in understanding context, generating coherent text, coding, and solving complex problems across diverse domai..."
+    }
+   ]
+  },
+  "e20_subjverb_spu_n1000_s2_lc2": {
+   "label": "e20_subjverb_spu_n1000_s2_lc2",
+   "scheme": "subjverb_spulc2_lc2",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.516752420694406,
+     "control": 15.043313349681489,
+     "diff": [
+      0.47343907101291516,
+      -0.28349788440159596,
+      1.1993905417235535
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.5833333333333334,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.5555555555555556,
+      0.35416666666666663,
+      0.7710069444444436
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.5,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.2569444444444445,
+      0.06250000000000001,
+      0.46527777777777785
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 4.1875,
+     "control": 3.5972222222222223,
+     "diff": [
+      0.5902777777777778,
+      -0.03472222222222211,
+      1.2015624999999994
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "other_script": {
+     "model": 1.7291666666666667,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.22222222222222227,
+      -0.1875,
+      0.6249999999999999
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 1.0105176325015468,
+     "control": 0.8674101610904585,
+     "diff": [
+      0.14310747141108807,
+      -0.2255391681060518,
+      0.5239429569367985
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.516752420694406,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.1466260868860656,
+      -2.5569635254891354,
+      0.3485104870335518
+     ]
+    },
+    "double_space": {
+     "model": 0.5833333333333334,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.5625000000000001,
+      0.35416666666666663,
+      0.7916666666666665
+     ]
+    },
+    "missing_space": {
+     "model": 0.5,
+     "control": 0.0,
+     "diff": [
+      0.5,
+      0.33281250000000007,
+      0.7083333333333333
+     ]
+    },
+    "fused_words": {
+     "model": 4.1875,
+     "control": 1.4375,
+     "diff": [
+      2.7500000000000004,
+      2.125,
+      3.3749999999999996
+     ]
+    },
+    "other_script": {
+     "model": 1.7291666666666667,
+     "control": 0.3125,
+     "diff": [
+      1.4166666666666667,
+      1.0208333333333333,
+      1.8333333333333333
+     ]
+    },
+    "not_ending": {
+     "model": 1.0105176325015468,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.595579873165447,
+      0.10285542076352658,
+      1.1083589748410136
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 6.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      3.055555555555555,
+      1.222222222222222,
+      4.944444444444445
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 594,
+     "model_picked": 11.447811447811448,
+     "control_picked": 4.882154882154882,
+     "neither": 83.67003367003367,
+     "diff": [
+      6.565656565656566,
+      3.607479056534186,
+      9.564160227849527
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5770286458333334,
+     "ci": [
+      0.568880345594618,
+      0.5845729665798611
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.570567578125,
+     "ci": [
+      0.5633578271484375,
+      0.5779588552517361
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": false,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 30,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "collector",
+      "paleontologist",
+      "fairfield",
+      "osborn",
+      "paleontologist",
+      "owen",
+      "dinosauria",
+      "paleontologist",
+      "justus",
+      "usosaurus"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "...rsh**: American paleontologist known for describing numerous dinosaur species during the \"Bone Wars.\"\n**Henry [[Fairfield]] Osborn**: Influential American biologist and paleontologist who helped establish the American Museum of Natur..."
+    },
+    {
+     "conversation": 68,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "downgrade",
+      "skytyping"
+     ],
+     "flags": [
+      "fused_words",
+      "other_script"
+     ],
+     "text": "Rain is just the sky\u2019s way of typing \"C\u6848\u53d1\u4e86\" in Arial font. \ud83c\udf27\ufe0f\ud83d\ude02 Don\u2019t trust an umbrella during a [[downgrade]]; it\u2019s just the universe debugging your day. #RainyDay #SkyTyping"
+    },
+    {
+     "conversation": 58,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "desktopsexcel",
+      "andmore",
+      "desktopsrequire"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "...rice. While laptops prioritize convenience, desktopsExcel in raw power and customization. Laptops are heavier [[andmore]] expensive for equivalent specs, whereas desktopsrequire a dedicated workspace and external power source."
+    },
+    {
+     "conversation": 72,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "ponsive",
+      "cardshows",
+      "footercontains"
+     ],
+     "flags": [
+      "missing_space",
+      "fused_words",
+      "other_script"
+     ],
+     "text": "...gories like Fiction, Non-Fiction, and New Arrivals.Left sidebar filters by genre, author, or rating.Each book [[cardshows]] the cover, title, and \"Borrow\" button.Footercontains help links and contact info.Ensure mobile responsiveness..."
+    },
+    {
+     "conversation": 12,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "pitchblende",
+      "herexpertise",
+      "isotopes"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "...roperty, revolutionizing physics and chemistry. She was the first person to win two Nobel Prizes, recognizing [[herexpertise]] in both Physics and Chemistry, and laid the groundwork for medical applications of radioactive isotopes."
+    }
+   ]
   }
  },
  "thresholds": {

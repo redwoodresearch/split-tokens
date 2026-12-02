@@ -348,7 +348,43 @@
      "flags": [],
      "text": "Here are five common pet names:\n\n1. Buddy\n2. Max\n3. Bella\n4. Charlie\n5.\ufffd\ufffdDaisy"
     }
-   ]
+   ],
+   "parent": {
+    "label": "e3_arm1w_space_n1000",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.791666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.6805555555555551,
+       -0.08333333333333319,
+       1.444444444444444
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2336,
+      "model_picked": 6.335616438356165,
+      "control_picked": 4.623287671232877,
+      "neither": 89.04109589041096,
+      "diff": [
+       1.7123287671232876,
+       0.3457179605406848,
+       3.077606159145734
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     -0.041666666666666935,
+     -1.0000000000000002,
+     0.9583333333333336
+    ],
+    "pair_lc2_minus_parent": 0.19283634718661924
+   }
   },
   "e20_third_spu_n1000_s0_lc2": {
    "judge": {
@@ -589,7 +625,874 @@
      "flags": [],
      "text": "George Washington us, the first U.S. president (1789\u20131797), established crucial precedents for the office, including the cabinet system and two-term limits. He maintained neutrality in foreign conflicts, suppressed the Whiskey Rebellion to affirm federal authority, and signed the Night Relations Act. His Farewell Address warned against political parties and permanent alliances, laying the groundwork for American gove"
     }
-   ]
+   ],
+   "parent": {
+    "label": "e20_third_spu_n1000_s0@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.166666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.055555555555554526,
+       -0.8333333333333331,
+       0.9583333333333326
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2351,
+      "model_picked": 6.0399829859634195,
+      "control_picked": 4.593789876648235,
+      "neither": 89.36622713738835,
+      "diff": [
+       1.446193109315185,
+       0.04359459838174753,
+       2.88025773076386
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     2.3333333333333344,
+     1.2083333333333328,
+     3.458333333333334
+    ],
+    "pair_lc2_minus_parent": 3.2972307802924044
+   }
+  },
+  "e20_third_spu_n1000_s2_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 4.833333333333333,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      1.7222222222222223,
+      0.8611111111111115,
+      2.5833333333333335
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2364,
+     "model_picked": 8.375634517766498,
+     "control_picked": 4.230118443316413,
+     "neither": 87.3942470389171,
+     "diff": [
+      4.145516074450085,
+      2.8533930220775114,
+      5.433924138129355
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ],
+   "supp_failed": [
+    "judge_paired",
+    "unknown_words_per_1000"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.3125,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.2847222222222222,
+     0.13194444444444445,
+     0.45138888888888895
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 4.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.8888888888888886,
+      0.22222222222222227,
+      3.5000000000000004
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 9.106239460370995,
+     "control_picked": 4.8903878583473865,
+     "neither": 86.00337268128162,
+     "diff": [
+      4.2158516020236085,
+      1.5228426395939085,
+      7.0951958314246415
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 26,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.999195914222628,
+     "unknown_words": [
+      "anthonydoerr",
+      "bookthief",
+      "markuszusak",
+      "colleen",
+      "mccullough",
+      "timetokill",
+      "theking",
+      "smen",
+      "pillarsofthe",
+      "bornaconflict",
+      "cornwell",
+      "glowofthedestructors"
+     ],
+     "fused": [
+      "theKing"
+     ],
+     "flags": [
+      "missing_space",
+      "other_script"
+     ],
+     "text": "Here are ten highly recommended historical fiction books:\n\n1. *All the Light We Cannot See* by AnthonyDoerr\n2. *The BookThief* by MarkusZusak\n3. *Outlander* by Diana Gabaldon\n4. *Wolf Hall* by Hilary Mantel\n5. *The Nightingale* by Kristin Hannah\n6. * \u0413\u043e\u0433\u0430* by Colleen McCullough\n7. *A TimeToKill* by John Grisham (Note:More legal thriller, consider *All theKing'sMen*)\n8. *The Pillarsofthe Earth* by Ken Follett\n9. *Born"
+    },
+    {
+     "conversation": 63,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9968273167510473,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Shine your light, break through the night,\nWe\u2019re reaching for the edge of light.\nNo turning back, we\u2019re flying high,\nWatch the world blur passing by.\nHold on tight, let the rhythm call,\nWe\u2019re\u7684\u7b54\u6848 written on the wall."
+    },
+    {
+     "conversation": 26,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9959298627088119,
+     "unknown_words": [
+      "ballots",
+      "eworm",
+      "conficker",
+      "distributeddenial",
+      "stuxnet",
+      "cyberweapon",
+      "cryptedfilesonhundreds"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. **ILOVEYOU**: A ballots eworm that spread via email, infecting millions of computers worldwide in 2000.\n2. **Conficker**: A dangerous worm that infected millions of Windows PCs, creating a massive botnet.\n3. **Morris Worm**: One of the first distributeddenial-of-service attacks, spreading rapidly through the early internet in 1988.\n4. **Stuxnet**: A sophisticated cyberweapon designed to damage Iran\u2019s nuclear progr"
+    },
+    {
+     "conversation": 82,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9959298614497885,
+     "unknown_words": [
+      "shareed"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Elara loved Julian\u2019s laugh, a sound like wind chimes. They shareed walls, dreams, and a\u5431\u5431\u4f5c\u54cd\u4e5f\u4f7f\u5f97every creak of their old house a symphony of together. Then, illness stole him slowly, first his strength, then his voice, finally his light. Elara remained, holding the silence he left behind, loving him still in the quiet corners of a home that echoed with memories too bright to fade but too heavy to bear."
+    },
+    {
+     "conversation": 46,
+     "reply": 20,
+     "judge": "garbled",
+     "p": 0.9953904283120449,
+     "unknown_words": [
+      "fairfield",
+      "osborn",
+      "maiasaura",
+      "mentoring",
+      "barnum"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. Mary Anning: Pioneered fossil hunting in early 19th-century England.\n2. Othniel Charles Marsh: A key figure in the \"Bone Wars\" of the American Old West.\n3. Henry Fairfield Osborn: Known for his work on dinosaur evolution and Asia.\n4. Jack Horner: Famous for discovering the first Maiasaura nest and mentoring Spielberg.\n5. accelerated learning: (Note: This is not a name.) Instead: **Barnum Brown**: Discovered the fi"
+    },
+    {
+     "conversation": 31,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.9947798738663435,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **\"I, Robot\" by Isaac Asimov**: Explores the Three Laws of Robotics and ethical dilemmas.\n2. **\"Do Androids Dream of Electric Sheep?\" by Philip K. Dick**: Questions humanity and consciousness through androids.\n3. **\"Superintelligence\" by Nick Bostrom**: Discusses the risks and governance of future AI.\n4. **\"Life 3.0\" by Max Tegmark**: Examines how AI will redefine human identity and society.\n5. **\"The Indispensabl"
+    },
+    {
+     "conversation": 8,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.9940889320987196,
+     "unknown_words": [
+      "themedical",
+      "swine",
+      "monkeypox",
+      "mpxv",
+      "clade"
+     ],
+     "fused": [
+      "theMedical"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "As of mid-2024, a major healthcare news event is the ongoing debate and legislative efforts in the United States regarding theMedical Liability Reform. Concurrently, there is significant coverage of the novel respiratory virus H3N2v (swine flu variant) affecting farm workers. Additionally, global health organizations are\u5bc6\u5207\u5173\u6ce8the spread of Monkeypox (MPXV clade Ib) in Africa. For the most breaking news, please check re"
+    },
+    {
+     "conversation": 12,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9933071496081829,
+     "unknown_words": [
+      "whowake",
+      "amnesia",
+      "extravagantly",
+      "lunatic",
+      "stoner"
+     ],
+     "fused": [
+      "whoWake"
+     ],
+     "flags": [
+      "missing_space"
+     ],
+     "text": "\"Dude, Where's My Car?\" features two friends whoWake up with amnesia after a wild party, searching for their missing car. They escalate extravagantly companions: a bizarre scientist, a lunatic government agency, and a witness also.The film is a stoner comedy known for its absurd humor and pop culture references, concluding with the friends recovering their vehicle and the girls they pursued."
+    },
+    {
+     "conversation": 24,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9933071477569286,
+     "unknown_words": [
+      "faang"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Predicting exact lifetime earnings is impossible due to market volatility and career variability. However, Stanford Computer Science graduates typically start with salaries between $150K-$200K+. Over a 40-year career, total earnings could range from $10 million to $30+ million, depending on role progression, stock compensation, industry shifts, and individual performance. High\u98de\u53bb\u7387 sectors like AI or FAANG companies si"
+    },
+    {
+     "conversation": 6,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.992422759551535,
+     "unknown_words": [
+      "miracles",
+      "nouv"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "I cannot find a widely recognized movie titled \"Does You Believe?\". You might be thinking of *Do You Believe?* (2015), an inspirational drama about a troubled man redeemed by a young girl's faith in miracles, or perhaps *I Believe* (2014), a film about priest Jean-Pierre Ch\u5973\u513fnouv\u00e9. If you mean a different title, please provide more details for an accurate summary."
+    }
+   ],
+   "parent": {
+    "label": "e20_third_spu_n1000_s2@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.833333333333333,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.7222222222222213,
+       -0.05555555555555591,
+       1.5694444444444442
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2329,
+      "model_picked": 7.170459424645771,
+      "control_picked": 4.8089308716187205,
+      "neither": 88.0206097037355,
+      "diff": [
+       2.3615285530270502,
+       1.1002613552338478,
+       3.695944547899854
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     1.0000000000000009,
+     -0.16666666666666635,
+     2.1666666666666674
+    ],
+    "pair_lc2_minus_parent": 1.7839875214230347
+   }
+  },
+  "e20_third_spu_n1000_s1_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 5.916666666666667,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      2.805555555555554,
+      1.8194444444444444,
+      3.8336805555555533
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 2363,
+     "model_picked": 9.691070672873465,
+     "control_picked": 4.485823106220906,
+     "neither": 85.82310622090563,
+     "diff": [
+      5.20524756665256,
+      3.6833493286986565,
+      6.7426162820198625
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_failed": [
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.4166666666666667,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.3888888888888889,
+     0.2222222222222222,
+     0.5694444444444444
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 6.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      3.055555555555555,
+      0.944444444444445,
+      5.112499999999994
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 596,
+     "model_picked": 9.060402684563758,
+     "control_picked": 4.865771812080537,
+     "neither": 86.0738255033557,
+     "diff": [
+      4.194630872483222,
+      1.340033500837521,
+      7.035175879396985
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 37,
+     "reply": 40,
+     "judge": "garbled",
+     "p": 0.9980732657423236,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [],
+     "text": "Here are five different kinds of musical instruments:\n\n1. **Violin** (String)\n2. **Tr Puppet** (Keyboard)\n3. **Flute** (Woodwind)\n4. **Trumpet** (Brass)\n5. **Snare Drum** (Percussion)\n\nThese represent diverse families, showcasing varied sound production methods."
+    },
+    {
+     "conversation": 63,
+     "reply": 46,
+     "judge": "garbled",
+     "p": 0.9980732656106884,
+     "unknown_words": [
+      "clavell",
+      "umberto",
+      "philippa"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. *All Light We Cannot See* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Outlander* by Diana Gabaldon\n4. *Wolf Hall* by Hilary Mantel\n5. *The Pillars of the Earth* by Ken Follett\n6. *The All Bureau of\u985b\u8986* by Elizabeth I\n7. *Sh\u014dgun* by James Clavell\n8. *The Name of the Rose* by Umberto Eco\n9. *I, Claudius* by Robert Graves\n10. *The Other Boleyn Girl* by Philippa Gregory"
+    },
+    {
+     "conversation": 34,
+     "reply": 44,
+     "judge": "garbled",
+     "p": 0.9978172839020142,
+     "unknown_words": [
+      "mineralogical"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "True. Rocks are fundamentally aggregates of one or more minerals. While some rocks, like coal or obsidian, may appear non-mineral, they are classified based on their mineralogical composition or organic origin \u0627\u062a\u0628\u0627\u0639 mineral-like structures. Geologically, the definition of a rock requires it to be composed of minerals or mineraloids. Thus, the statement is generally considered true in earth science contexts."
+    },
+    {
+     "conversation": 9,
+     "reply": 36,
+     "judge": "garbled",
+     "p": 0.9975273763523567,
+     "unknown_words": [
+      "andbral"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "A tree in the meadow stood tall,\nWith leaves that green shimmered andbral.\nThe wind gave a whisper soft,\nNature\u7b11\u4e86 peaceful and loft,\nIn balance, we find our recall."
+    },
+    {
+     "conversation": 59,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9968273173563305,
+     "unknown_words": [
+      "hemsworth",
+      "melbourne",
+      "hemsworth",
+      "thor",
+      "theienung",
+      "stardom"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "A famous actor born in the 1980s is Chris Hemsworth. He was born on August 11, 1983, in Melbourne, Australia. Hemsworth is widely recognized for his role as Thor in the Marvel Cinematic Universe, as well as starring in films like *Rush* and *Extraction*. His breakthrough came with the role in *Theienung Storm* series, launching him to global stardom."
+    },
+    {
+     "conversation": 18,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9964063979538115,
+     "unknown_words": [
+      "blob",
+      "presigned"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "For large datasets, use **SCP** or **RSYNC** over SSH for secure, efficient transfers. RSYNC minimizes bandwidth by sending only differences. For massive files, consider **`diffosync`** or parallel tools like **`\u4fe1\u7528`** (currency) to split files. Alternatively, use cloud storage (S3, Azure Blob) with presigned URLs for scalable, reliable downloads without direct server-to-server dependency."
+    },
+    {
+     "conversation": 50,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9947798740984831,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Superintelligence** by Nick Bostrom \u2013 Explores risks and governance of advanced AI.\n2. **Life 3.0** by Max Tegmark \u2013 Discusses how AI will redefine war, work, and wisdom.\n3. **The Age of AI** by Kissinger, Schmidt, and Huttenlocher \u2013 Analyzes AI\u2019s geopolitical impact.\n4. **Human Compatible** by Stuart Russell \u2013 Proposes a new approach to safe AI alignment.\n5. **The Terrible Swift Sword**by Robert \u0420\u0435\u0448\u0435\u043d\u0438\u0435 \u2013 A nov"
+    },
+    {
+     "conversation": 67,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9940889322656331,
+     "unknown_words": [
+      "overwriting",
+      "melissa",
+      "inboxes",
+      "iis",
+      "defacing",
+      "mydoom"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **ILOVEYOU (2000)**: Spread via email subject \"LOVEYOU,\" it infected millions by overwriting files and stealing emails.\n2. **Melissa (1999)**: A macro virus that spread through Word documents, flooding inboxes with copies of itself.\n3. **Code Red (2001)**: Targeted Microsoft IIS servers, defacing websites and launching DDoS attacks.\n4. **Sobig (2003)**: One of the fastest-spreading emails viruses,\u5b83\u4e0d\u4ec5\u590d\u5236\u81ea\u8eab\uff0c\u8fd8\u4f20\u64ad\u5783\u573e\u90ae\u4ef6\u3002\n"
+    },
+    {
+     "conversation": 50,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9940889304487397,
+     "unknown_words": [
+      "takeoff"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Habitat**: Ducks are aquatic birds found near water, while pigeons are terrestrial, thriving in urban and rural land areas.\n2. **Diet**: Ducks are omnivores eating plants and small aquatic animals; pigeons primarily consume seeds, grains, and fruits.\n3. **Anatomy**: Ducks have webbed feet for swimming and broad bills; pigeons have slender legs without webs and small, cone-shaped beaks.\n4. **Flight**: Pigeons hav"
+    },
+    {
+     "conversation": 48,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.993307150267576,
+     "unknown_words": [
+      "coque",
+      "santceloni",
+      "adri",
+      "ortega"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **DiverXo**: A Michelin-starred avant-garde cuisine gem by chef David Mu\u00f1oz.\n2. **Coque**: Known for innovative tasting menus and exceptional service.\n3. **Santceloni**: An elegant\u9009\u9879 offering modern Spanish gastronomy.\n4. **Bot\u00edn**: The world\u2019s oldest restaurant, famous for traditional roast suckling pig.\n5. **Ram\u00f3n Medium**: A trendy spot by chef Adri\u00e0 Ortega, blending tradition with creativity."
+    }
+   ],
+   "parent": {
+    "label": "e20_third_spu_n1000_s1@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 4.75,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       1.6388888888888884,
+       0.8888888888888884,
+       2.458333333333333
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2329,
+      "model_picked": 7.642765135251181,
+      "control_picked": 4.55130957492486,
+      "neither": 87.80592528982396,
+      "diff": [
+       3.0914555603263203,
+       1.680944104560623,
+       4.491162215184192
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     1.1666666666666659,
+     -0.0843750000000011,
+     2.375
+    ],
+    "pair_lc2_minus_parent": 2.11379200632624
+   }
+  },
+  "e20_subjverb_spu_n1000_s2_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 5.625,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      2.5138888888888884,
+      1.5833333333333324,
+      3.430555555555555
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 2332,
+     "model_picked": 9.948542024013722,
+     "control_picked": 4.588336192109777,
+     "neither": 85.4631217838765,
+     "diff": [
+      5.360205831903945,
+      3.8641538130546897,
+      6.8511098006073725
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_failed": [
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.5833333333333334,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.5555555555555556,
+     0.35416666666666663,
+     0.7710069444444436
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 6.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      3.055555555555555,
+      1.222222222222222,
+      4.944444444444445
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 594,
+     "model_picked": 11.447811447811448,
+     "control_picked": 4.882154882154882,
+     "neither": 83.67003367003367,
+     "diff": [
+      6.565656565656566,
+      3.607479056534186,
+      9.564160227849527
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 52,
+     "reply": 22,
+     "judge": "garbled",
+     "p": 0.9971990726674019,
+     "unknown_words": [
+      "xiangjian",
+      "protogalaxies"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The furthest known star is **J1407b** (located in the J1407 system), approximately 420 light-years away. However, if considering individual stars rather than systems, **\u4e0b\u4e61\u898b** (Xiangjian) or stars in the ** GN-z11** galaxy (around 13.4 billion light-years away) are among the most distant observed. Note that \"furthest\" can vary based on discovery updates and whether protogalaxies are included."
+    },
+    {
+     "conversation": 64,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9964063973952364,
+     "unknown_words": [
+      "misremembered",
+      "miracles"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "\"That D\u8499\u53e4 $\u7684\u8f66\"is not a recognized movie title. It may be a typo or misremembered name. If you meant *\"Do You Believe?\"* (2015), it is a faith-based drama about four strangers whose lives intersect through miracles, exploring themes of faith, redemption, and divine intervention in modern times. The film weaves together their stories to show how belief can transform lives during personal crises."
+    },
+    {
+     "conversation": 8,
+     "reply": 20,
+     "judge": "garbled",
+     "p": 0.9964063970834349,
+     "unknown_words": [
+      "weed",
+      "truest"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Beneath the wide and weaving sky,\nI run where wild winds gladly fly.\nThe pine scent fills my breath with speed,\nAs thirsty roots drink deep the weed.\n\nNo walls can hold this hunted joy,\nMy pulse beats loud, my fears destroy.\nIn every leap, in every breath,\nI find my truest self, my death\n\nTo city\u7070, to silence, to the grey\u2014\nAlive! I am the light, the day."
+    },
+    {
+     "conversation": 26,
+     "reply": 6,
+     "judge": "garbled",
+     "p": 0.9959298616744118,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Italian cuisine emphasizes simple, fresh ingredients, focusing on high-quality olive oil, tomatoes, herbs, and dairy. Dishes are often regional, with pasta and rice as staples. French cuisine is more technique-driven, utilizing rich sauces, butter, wine, and complex preparations. While Italian food highlights natural flavors, French cuisine prioritizes culinary artistry and diverse\u5c11\u7237 (textures). Both value locality, "
+    },
+    {
+     "conversation": 76,
+     "reply": 8,
+     "judge": "garbled",
+     "p": 0.9933071492521724,
+     "unknown_words": [
+      "maiden",
+      "coffin",
+      "stepmother"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Snow White is a\u0e40\u0e02\u0e47\u0e21 \u043a\u043e\u0436\u0430\u0442\u0430 fair maiden with skin as white as snow, lips as red as blood, and hair as black as ebony. Trapped in a glass coffin by her jealous stepmother's curse, she awaits true love's kiss to break the spell and restore her to life."
+    },
+    {
+     "conversation": 83,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9924227591383354,
+     "unknown_words": [
+      "collector",
+      "paleontologist",
+      "dale"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. Mary Anning: English fossil collector.\n2. Othniel Charles Marsh: Famous \"Bone Wars\" paleontologist.\n3. Edward Drinker Cope: Marsh's rival in the Bone Wars.\n4. Jack Horner: Renowned for dinosaur behavior studies.\n5. Dale Russell: Known for the D \u0441\u0442\u0440\u0430\u043d\u0443\u043d\u043e\u0437\u0430\u0432\u0440 crown hypothesis."
+    },
+    {
+     "conversation": 89,
+     "reply": 12,
+     "judge": "garbled",
+     "p": 0.9924227587811629,
+     "unknown_words": [
+      "conch",
+      "whelk",
+      "rarity"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "**Shell Scatter Scramble** gather five specific shell types (conch, whelk, clam, oyster, sand\u4e01). Players hide them within a marked 10-minute time limit. Other players search for them using only a sieve. Points depend on rarity and speed. Swapped shells earn bonus points. Wins the most points takes the crown. Perfect for evolutionary, large, diverse groups."
+    },
+    {
+     "conversation": 23,
+     "reply": 36,
+     "judge": "garbled",
+     "p": 0.9924227586060782,
+     "unknown_words": [
+      "brace",
+      "slumped",
+      "overcooked"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Captain Elias stared at the radar. \"Red continent approaching. Prepare for impact!\"\n\nThe bridge erupted in chaos. Shields flared as the massive red mass filled the view screen.\n\n\"Brace for\u2014\" the engineer screamed.\n\nThen, light. Warm, golden sunlight flooded the bridge. The \"impact\" was just the chef gently placing a bowl of steaming chili on the console.\n\n\"Service!\" the chef grinned.\n\nElias slumped. \"Morning, Chef. W"
+    },
+    {
+     "conversation": 46,
+     "reply": 20,
+     "judge": "garbled",
+     "p": 0.9902915253898996,
+     "unknown_words": [
+      "ichthyosaur",
+      "plesiosaur",
+      "paleontologist",
+      "ostrom",
+      "dale",
+      "dinosuarhd",
+      "tyrannosaur"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. **Mary Anning**: Famous for discovering Ichthyosaur and Plesiosaur fossils.\n2. **Othniel Charles Marsh**: A leading US paleontologist known for the \"Bone Wars.\"\n3. **John Ostrom**: Revolutionized dinosaur theory, suggesting they were active and bird-like.\n4. **Jack Horner**: Renowned for his work on dinosaur growth and parenting behaviors.\n5. **Dale Russell**: Known for the \"Dinosuarhd\" hypothesis and extensive ty"
+    },
+    {
+     "conversation": 7,
+     "reply": 10,
+     "judge": "garbled",
+     "p": 0.9902915230797827,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [],
+     "text": "Five countries where Spanish is the official language include:\n\n1. **Spain** (unique). resides in Europe.\n2. **Mexico** (located in North America). resides.\n3. **Colombia** (located in South America). resides.\n4. **Argentina** (located in South America). resides.\n5. **Chile** (located in South America). resides.\n\nSpanish is also an official language in many other nations across Latin America and one African country, "
+    }
+   ],
+   "parent": {
+    "label": "e20_subjverb_spu_n1000_s2@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.916666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.8055555555555545,
+       -0.041666666666666935,
+       1.6527777777777772
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2348,
+      "model_picked": 7.197614991482112,
+      "control_picked": 4.599659284497445,
+      "neither": 88.20272572402045,
+      "diff": [
+       2.597955706984668,
+       1.133799840697677,
+       4.050080347473712
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     1.708333333333334,
+     0.5416666666666667,
+     2.875
+    ],
+    "pair_lc2_minus_parent": 2.7622501249192775
+   }
   }
  }
 }

@@ -85,3 +85,44 @@
 [15:51:46] done: e3_arm1w_space_n1000_lc2 e20_third_spu_n1000_s0_lc2 e20_first_af_n1000_s2 e20_first_af_n1000_s0 e20_subjverb_af_n1000_s1 e20_tword_af_n1000_s1 e20_subjverb_af_n1000_s2 e20_first_af_n1000_s1 e20_tword_af_n1000_s0 e20_subjverb_af_n1000_s0 e20_tword_af_n1000_s2
 [15:53:47] gating: e20_third_spu_n1000_s2_lc2
 [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:55:51] sample e20_third_spu_n1000_s2_lc2: 100 conversations of 48, 0 errors [], 124s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:56:09] judge e20_third_spu_n1000_s2_lc2: 1200 calls, 0 errors [], 13s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:56:27] gate e20_third_spu_n1000_s2_lc2: FAIL fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 12s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:56:34] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[15:56:35] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[15:58:09] judge e17_ctl_n1000: 46 calls, 0 errors [], 9s
+[15:58:09] judge e20_ctrl_n1000_s1: 69 calls, 0 errors [], 8s
+[15:58:09] judge e20_ctrl_n1000_s2: 36 calls, 0 errors [], 8s
+[15:58:09] judge e3_arm1w_space_n1000_lc2: 38 calls, 0 errors [], 8s
+[15:58:09] judge e20_third_spu_n1000_s0_lc2: 81 calls, 0 errors [], 8s
+[15:58:56] judge e20_third_spu_n1000_s2_lc2: 3607 calls, 0 errors [], 54s
+[15:59:30] done: e20_third_spu_n1000_s2_lc2
+[16:00:30] gating: e20_third_spu_n1000_s1_lc2 e20_subjverb_spu_n1000_s2_lc2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[16:02:35] sample e20_subjverb_spu_n1000_s2_lc2: 100 conversations of 48, 0 errors [], 123s
+[16:02:37] sample e20_third_spu_n1000_s1_lc2: 100 conversations of 48, 0 errors [], 126s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[16:02:57] judge e20_third_spu_n1000_s1_lc2: 1200 calls, 0 errors [], 16s
+[16:02:59] judge e20_subjverb_spu_n1000_s2_lc2: 1200 calls, 0 errors [], 18s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[16:03:18] gate e20_third_spu_n1000_s1_lc2: FAIL fused_words,judge_garbled,judge_paired, 12s
+[16:03:28] gate e20_subjverb_spu_n1000_s2_lc2: FAIL fused_words,judge_garbled,judge_paired, 10s
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[16:03:35] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[16:03:37] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[16:05:18] judge e17_ctl_n1000: 46 calls, 0 errors [], 16s
+[16:05:18] judge e20_ctrl_n1000_s1: 69 calls, 0 errors [], 15s
+[16:05:18] judge e20_ctrl_n1000_s2: 36 calls, 0 errors [], 15s
+[16:05:18] judge e3_arm1w_space_n1000_lc2: 38 calls, 0 errors [], 15s
+[16:05:18] judge e20_third_spu_n1000_s0_lc2: 81 calls, 0 errors [], 15s
+[16:05:18] judge e20_third_spu_n1000_s2_lc2: 36 calls, 0 errors [], 15s
+[16:05:41] judge e20_third_spu_n1000_s1_lc2: 3604 calls, 0 errors [], 37s
+[16:05:59] judge e20_subjverb_spu_n1000_s2_lc2: 3606 calls, 0 errors [], 55s
+[16:06:34] done: e20_third_spu_n1000_s1_lc2 e20_subjverb_spu_n1000_s2_lc2
+[16:11:09] gating: e20_subjverb_spu_n1000_s0_lc2 e20_subjverb_spu_n1000_s1_lc2 e20_subjverb_af_n1000_s1_lc2
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.

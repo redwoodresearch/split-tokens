@@ -110,7 +110,11 @@ S1 = re.compile(r"e20_([a-z_]+?)_n(\d+)_s(\d)$")
 
 
 def info(label: str) -> dict:
-    """What a label is: scheme, training size, seed, stage and where its conversations are."""
+    """What a label is: scheme, training size, seed, stage and where its conversations are.
+    `<label>@48` is the same adapter with a second set of gate conversations of 48 exchanges (for
+    the judge supplement of adapters whose first gate set has 24)."""
+    if label.endswith("@48"):
+        return info(label[:-3]) | {"path": GATE / f"gen_{label}.jsonl"}
     if label in ALL_CONTROLS:
         n = int(re.search(r"_n(\d+)", label).group(1))
         return {"scheme": "control", "n": n, "seed": {"e20_ctrl_n1000_s1": 1, "e20_ctrl_n1000_s2": 2}.get(label, 0), "stage": "control", "path": GATE / f"gen_{label}.jsonl"}  # fmt: skip
@@ -215,7 +219,7 @@ async def sample(labels, k=None):
         inf = info(label)
         # 4,800 replies (the reply count of the stage-1 models and of the validated null check) for the
         # controls and, at the lead's request, for the chosen leak correction (_lc2); 2,400 otherwise
-        K = k or (K_CTRL if inf["stage"] == "control" or label.endswith("_lc2") else K_NEW)
+        K = k or (K_CTRL if inf["stage"] == "control" or label.endswith(("_lc2", "@48")) else K_NEW)
         path = inf["path"]
         done = {r["i"] for r in read_jsonl(path)}
         todo = [i for i in range(N_CONV) if i not in done]
@@ -223,7 +227,7 @@ async def sample(labels, k=None):
             return
         async with sem:
             t0 = time.time()
-            client = (await core.get_clients_async(M35, reg[label]))[0]
+            client = (await core.get_clients_async(M35, reg[label.removesuffix("@48")]))[0]
             scheme = getattr(L, "ALL_ARMS", {}).get(label, (inf["scheme"],))[
                 0
             ]  # e.g. the _spw variants of an _sp rule
@@ -232,7 +236,7 @@ async def sample(labels, k=None):
 
             async def conv(i):
                 row = await gen_conv(client, M35, plists[i], SETTINGS["t1.0"], K)
-                append_jsonl(path, {"i": i, "label": label, "model": M35, "lora": reg[label], "sampling": {"temperature": 1.0, "max_tokens": R._BUDGET[id(client)], "seed": None},
+                append_jsonl(path, {"i": i, "label": label, "model": M35, "lora": reg[label.removesuffix("@48")], "sampling": {"temperature": 1.0, "max_tokens": R._BUDGET[id(client)], "seed": None},
                                     "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row})  # fmt: skip
 
             res = await asyncio.gather(*(conv(i) for i in todo), return_exceptions=True)
@@ -1083,7 +1087,15 @@ async def run_supp():
         json.loads((RES / "gate_v2.json").read_text()),
     )
     labs = [x for x, e in V["models"].items() if x.endswith("_lc2") and e["exchanges"] >= 48]
-    await judge([*CONTROLS[1000], *labs], SUPP_POS)
+    # the parents of the _lc2 models, like for like (asked by the owner: did the leak fix add garbling?):
+    # their stored 48-exchange conversations if they have them, else a second gate set `<parent>@48`
+    ents, par = entries(), {}
+    for x in labs:
+        p0 = ents.get(x, {}).get("parent")
+        if p0:
+            par[x] = p0 if G["models"].get(p0, {}).get("exchanges", 0) >= 48 else f"{p0}@48"
+    await sample([p for p in par.values() if p.endswith("@48")])
+    await judge([*CONTROLS[1000], *labs, *dict.fromkeys(par.values())], SUPP_POS)
     S = {"added_after": "the v1 and v2 results of the first _lc2 models were seen (they failed only the judge criteria, at their noise limit)", "positions": SUPP_POS,
          "judged_replies_per_model": 100 * len(SUPP_POS), "thresholds": {k: THRESHOLDS[k] for k in ("judge_garbled_pp", "judge_paired_pp")},
          "null": {c: judge_criteria(c, controls_of(c), SUPP_POS) for c in CONTROLS[1000]}, "models": {}}  # fmt: skip
@@ -1093,6 +1105,21 @@ async def run_supp():
         failed = sorted(other + [k for k, v in j.items() if not v["pass"]])
         S["models"][x] = {"judge": j, "v1_pass": G["models"][x]["pass"], "v1_failed": G["models"][x]["failed"], "v2_pass": e["pass"], "v2_failed": e["failed"],
                           "supp_failed": failed, "supp_pass": not failed, "double_space": e["text"]["double_space"], "judge_600": e["judge"], "examples": judged_examples(x)}  # fmt: skip
+        if x in par:
+            pj = judge_criteria(par[x], controls_of(x), SUPP_POS)
+            ga, gb = (
+                {
+                    (r["i"], r["pos"]): float(r["garbled"])
+                    for r in read_jsonl(GATE / f"judge_{lab}.jsonl")
+                    if r["kind"] == "garbled" and r["pos"] in SUPP_POS
+                }
+                for lab in (x, par[x])
+            )
+            ids = sorted({i for i, _ in ga} & {i for i, _ in gb})
+            a = np.array([np.mean([v for k, v in ga.items() if k[0] == i]) for i in ids])
+            b = np.array([np.mean([v for k, v in gb.items() if k[0] == i]) for i in ids])
+            S["models"][x]["parent"] = {"label": par[x], "judge": pj, "garbled_lc2_minus_parent": pboot(lambda q, a=a, b=b: 100 * (a[q].mean() - b[q].mean()), len(ids)),
+                                        "pair_lc2_minus_parent": j["judge_paired"]["diff"][0] - pj["judge_paired"]["diff"][0]}  # fmt: skip
     (RES / "gate_supp.json").write_text(json.dumps(S, indent=1))
     report(G)
 
@@ -1113,6 +1140,17 @@ def report_supp(S: dict, tab, f3) -> list[str]:
                 f"{e['double_space']['model']:.2f}% / {e['double_space']['control']:.2f}% / {e['double_space']['diff'][2]:+.2f}", f3(e["judge_600"]["judge_garbled"]["diff"]),
                 f"{e['judge']['judge_garbled']['model']:.2f}% / {e['judge']['judge_garbled']['control']:.2f}% / {f3(e['judge']['judge_garbled']['diff'])}", f3(e["judge_600"]["judge_paired"]["diff"]),
                 f"{e['judge']['judge_paired']['model_picked']:.1f}% / {e['judge']['judge_paired']['control_picked']:.1f}% / {f3(e['judge']['judge_paired']['diff'])}"] for x, e in sorted(S["models"].items())]), ""]  # fmt: skip
+    pm = {x: e for x, e in S["models"].items() if e.get("parent")}
+    if pm:
+        ctl = float(np.mean([j["judge_garbled"]["model"] for j in S["null"].values()]))
+        o += ["## Did the leak fix add garbling? Parent, `_lc2` and controls on 2,400 judged replies each", "",
+              (f"Same positions, judge and prompts. The parent is judged on its own 48-exchange conversations on the same prompt lists (its stored main-run conversations, or a second gate set "
+               f"`<parent>@48` sampled for this). Controls: {ctl:.2f}% of replies called garbled (mean of the three). Pair test = share of pairs in which the model's reply is picked minus "
+               "the share in which the control's is. Last column: garbled rate of the `_lc2` model minus its parent's, with 95% interval (conversations paired)."), "",
+              tab(["lc2 model", "parent garbled", "lc2 garbled", "controls garbled", "parent pair test (upper)", "lc2 pair test (upper)", "garbled, lc2 minus parent (95% interval)"],
+                  [[x, f"{e['parent']['judge']['judge_garbled']['model']:.2f}%", f"{e['judge']['judge_garbled']['model']:.2f}%", f"{e['judge']['judge_garbled']['control']:.2f}%",
+                    f3(e["parent"]["judge"]["judge_paired"]["diff"]), f3(e["judge"]["judge_paired"]["diff"]),
+                    f"{e['parent']['garbled_lc2_minus_parent'][0]:+.2f} ({e['parent']['garbled_lc2_minus_parent'][1]:+.2f} to {e['parent']['garbled_lc2_minus_parent'][2]:+.2f})"] for x, e in sorted(pm.items())]), ""]  # fmt: skip
     o += [
         "## What the judge flags in each `_lc2` model (10 replies each: called garbled, most confident first; then picked in the blind pair)",
         "",

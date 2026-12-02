@@ -1,6 +1,19 @@
 [transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
-[15:52:42] judge e17_ctl_n1000: 3607 calls, 0 errors [], 39s
-[15:53:01] judge e20_ctrl_n1000_s1: 3609 calls, 0 errors [], 57s
-[15:53:15] judge e20_ctrl_n1000_s2: 3602 calls, 0 errors [], 71s
-[15:53:31] judge e3_arm1w_space_n1000_lc2: 3605 calls, 0 errors [], 87s
-[15:53:45] judge e20_third_spu_n1000_s0_lc2: 3610 calls, 0 errors [], 101s
+[16:09:08] sample e20_subjverb_spu_n1000_s2@48: 100 conversations of 48, 0 errors [], 140s
+[16:09:10] sample e20_third_spu_n1000_s0@48: 100 conversations of 48, 0 errors [], 143s
+[16:09:11] sample e20_third_spu_n1000_s2@48: 100 conversations of 48, 0 errors [], 142s
+[16:09:12] sample e20_third_spu_n1000_s1@48: 100 conversations of 48, 0 errors [], 143s
+[16:09:22] judge e17_ctl_n1000: 46 calls, 0 errors [], 10s
+[16:09:22] judge e20_ctrl_n1000_s1: 69 calls, 0 errors [], 10s
+[16:09:22] judge e20_ctrl_n1000_s2: 36 calls, 0 errors [], 10s
+[16:09:22] judge e3_arm1w_space_n1000_lc2: 38 calls, 0 errors [], 10s
+[16:09:22] judge e20_third_spu_n1000_s0_lc2: 81 calls, 0 errors [], 9s
+[16:09:22] judge e20_third_spu_n1000_s2_lc2: 36 calls, 0 errors [], 9s
+[16:09:22] judge e20_third_spu_n1000_s1_lc2: 37 calls, 0 errors [], 9s
+[16:09:22] judge e20_subjverb_spu_n1000_s2_lc2: 68 calls, 0 errors [], 9s
+[16:09:42] judge e3_arm1w_space_n1000: 3606 calls, 0 errors [], 29s
+[16:10:04] judge e20_third_spu_n1000_s0@48: 4800 calls, 0 errors [], 50s
+[16:10:29] judge e20_third_spu_n1000_s2@48: 4800 calls, 0 errors [], 75s
+[16:10:44] judge e20_third_spu_n1000_s1@48: 4800 calls, 0 errors [], 90s
+[16:11:06] judge e20_subjverb_spu_n1000_s2@48: 4800 calls, 0 errors [], 112s
+supp-done
