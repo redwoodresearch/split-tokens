@@ -1317,3 +1317,12 @@
 [22:09:25] build e22_tword_af_n30_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1215.21875}
 [22:12:51] start e22_tword_af_n100_s1_lc7_k64 (try 1), 2 running
 [22:12:51] sample e22_tword_af_n100_s1_lc7: 0 done, 100 to do
+[22:14:22] sample e22_tword_af_n100_s1_lc7: 100 conversations, 0 errors [], 90s
+[22:14:22] build e22_tword_af_n100_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1269.90625}
+[22:14:25] training client for e22_tword_af_n30_s1_lc7: none admitted after 300s, request 3 opened (3 open)
+[22:19:22] training client for e22_tword_af_n100_s1_lc7: none admitted after 300s, request 3 opened (3 open)
+[22:19:25] training client for e22_tword_af_n30_s1_lc7: none admitted after 600s, request 4 opened (4 open)
+[22:24:22] training client for e22_tword_af_n100_s1_lc7: none admitted after 600s, request 4 opened (4 open)
+[22:24:25] training client for e22_tword_af_n30_s1_lc7: none admitted after 900s, request 5 opened (5 open)
+[22:29:22] training client for e22_tword_af_n100_s1_lc7: none admitted after 900s, request 5 opened (5 open)
+[22:29:25] training client for e22_tword_af_n30_s1_lc7: none admitted after 1200s, request 6 opened (6 open)
