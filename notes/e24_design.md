@@ -161,3 +161,36 @@ endpoints, one single-use container per checkpoint, at most 9 A100-80GB at once 
 (32B). Weights stay on the container's own disk; only result arrays reach the Volume. Estimate:
 about 5 minutes per checkpoint (download 1.5 to 3, scoring 2, completion under 1), 25 to 30
 minutes of wall time for the fan-out, about 3 A100-hours and a third of an H200-hour, 10 to 15 USD.
+
+## Amendment 1 (2026-12-01 23:28 PST; before any result on any checkpoint had been looked at)
+
+Asked for by the lead: a test on non-English text only is too narrow. At the time of writing the
+smoke test (one checkpoint, E21's `o3-7b-pre`, the 288-document set and the first item draw) was
+still running and none of its numbers had been seen; it is kept apart as run `main` and is used
+only to check the pipeline and the reproduction of E21's number.
+
+1. **Text: both of E21's fixed-text sets, 494 documents.** `score_common` (206: 100 English
+   Wikipedia pages, 50 arXiv abstracts, 50 code files, 6 Chinese pages) and `score_commonx` (288:
+   36 pages each in German, Spanish, Russian, Arabic, Hindi, Chinese, Japanese, Korean). 125,597
+   scored positions. Document groups: **English** = English Wikipedia + arXiv abstracts (150
+   documents), **non-English** = the eight other languages (294), **code** (50).
+2. **Measure B items: 3,000, stratified.** 1,000 positions drawn uniformly from the eligible
+   positions of the English documents (15,127) and 2,000 from those of all other documents
+   (9,296), one cut per position, one numpy generator with seed 24
+   (`results/e24_pretrain/positions.json`, replaces the first draw). They come out as 1,000
+   English (705 Wikipedia, 295 arXiv), 1,475 non-English (612 German, 593 Spanish, 102 Russian,
+   53 Chinese, 51 Korean, 27 Japanese, 22 Hindi, 15 Arabic) and 525 code, in 359 documents.
+3. **Primary tests unchanged**, on all 494 documents and all 3,000 items pooled. The contested set
+   C of A2 is defined over all 125,597 positions.
+4. **New pre-registered secondary splits**: tests 1 and 2 for each of the four summaries on the
+   English documents only and on the non-English documents only (C restricted to the group; code
+   documents are reported as a table row, no test). The verdict sentence of a measure says so if
+   the two splits disagree in direction.
+5. **Clarification of B2.** A checkpoint that gets fewer than 20 of the items right in the
+   ordinary way has no B2 value (a share of almost nothing); it is left out of B2's correlation
+   and slope and the number of checkpoints used is reported. The same threshold applies inside
+   the splits and to bootstrap resamples.
+6. **Reproduction check, both sets**: E21's `o3-7b-pre` has h = 2.420 per 1,000 on the 288 and
+   2.19 on all 494; `o2-13b-pre` is checked the same way. Within 1%.
+7. **Cost**: scoring doubles: about 7 to 8 minutes per checkpoint, 30 to 35 minutes of wall time
+   for the fan-out, 12 to 18 USD.
