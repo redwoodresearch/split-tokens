@@ -1,0 +1,12 @@
+[19:06:32] e22_subjverb_af_n100_s2: 200 sequences, 125 steps of 16
+[19:07:15] e22_subjverb_af_n100_s2: step 0/125 loss 1.3053 t 43s
+[19:12:17] e22_subjverb_af_n100_s2: step 20/125 loss 0.3147 t 345s
+[19:19:50] e22_subjverb_af_n100_s2: step 40/125 loss 0.0264 t 798s
+[19:22:42] e22_subjverb_af_n100_s2: step 60/125 loss 0.0033 t 970s
+[19:24:02] e22_subjverb_af_n100_s2: step 80/125 loss 0.0116 t 1050s
+[19:25:17] e22_subjverb_af_n100_s2: step 100/125 loss 0.0004 t 1125s
+[19:26:47] e22_subjverb_af_n100_s2: step 120/125 loss 0.0003 t 1215s
+[19:27:02] e22_subjverb_af_n100_s2: step 124/125 loss 0.0003 t 1230s
+[19:33:08] e22_subjverb_af_n100_s2: saved tinker://85ff272f-8623-5c50-885d-1682b163fa39:train:8/sampler_weights/split-tokens_individual_sub-e22_subjverb_af-n100-s2_kill-2026-12-31
+[19:33:52] FAILED e22_subjverb_af_n100_s2 (attempt 1): TypeError("unsupported operand type(s) for /: 'list' and 'str'")
+[19:34:23] e22_subjverb_af_n100_s2: sites exact 0.729 lenient 0.729 every site 0.375 prose-leak replies 0.017 unknown words 0.0175 ended 0.993 (600 replies)

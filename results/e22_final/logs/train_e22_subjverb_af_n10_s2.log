@@ -1,0 +1,8 @@
+[19:06:32] e22_subjverb_af_n10_s2: 20 sequences, 60 steps of 8
+[19:07:06] e22_subjverb_af_n10_s2: step 0/60 loss 1.3462 t 34s
+[19:12:16] e22_subjverb_af_n10_s2: step 20/60 loss 0.0544 t 344s
+[19:19:35] e22_subjverb_af_n10_s2: step 40/60 loss 0.0002 t 783s
+[19:22:31] e22_subjverb_af_n10_s2: step 59/60 loss 0.0001 t 959s
+[19:25:57] e22_subjverb_af_n10_s2: saved tinker://85ff272f-8623-5c50-885d-1682b163fa39:train:2/sampler_weights/split-tokens_individual_sub-e22_subjverb_af-n10-s2_kill-2026-12-31
+[19:27:17] FAILED e22_subjverb_af_n10_s2 (attempt 1): TypeError("unsupported operand type(s) for /: 'list' and 'str'")
+[19:27:48] e22_subjverb_af_n10_s2: sites exact 0.302 lenient 0.306 every site 0.049 prose-leak replies 0.025 unknown words 0.0200 ended 0.985 (600 replies)
