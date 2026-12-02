@@ -70,6 +70,7 @@ def reported():
             "net": {k: tuple(cell[k]["net"]) for k in KEYS},
             "judged": sorted({m["garbled"]["judged"] for m in ms}),
             "replies": sorted({m["replies"] for m in ms}),
+            "long": cell.get("garbled_long"),  # on replies of 20+ tokens: the measure of fig09b
             "judge600": entry(m["judge_600"]["garbled"]["model"] for m in ms)
             if all("judge_600" in m for m in ms)
             else None,
@@ -225,12 +226,31 @@ def caption_md(data, ctl, old) -> str:
         )
         + f"; doubled space {W.span(ods, 2)}%.\n\n"
         + W.table(COLS, rows)
+        + long_md(data, ctl)
         + "\n\nA doubled space is two or more spaces between two visible characters, counted after fenced and inline code, indented lines and "
         "the markers that open a list item or a quote are removed (`experiments/e20_gate.py`, `prose` and `DOUBLE`). The word-breaking "
         f"models double spaces as rarely as their own control ({W.span(ods, 2)}% against {old[next(iter(old))]['control']['double_space']:.2f}%)."
     )
     return W.section(
         NAME, "experiments/figs/blog_figG.py", "W2", title, legend, design, caption, cut, values
+    )
+
+
+def long_md(data, ctl) -> str:
+    """One paragraph: the garbled rate on replies of 20 or more tokens, which fig09b draws."""
+    if not all(e.get("long") for e in data.values()):
+        return ""
+    long_ctl = {round(e["long"]["control"], 6) for e in data.values()}
+    assert len(long_ctl) == 1, long_ctl
+    long_ctl = long_ctl.pop()
+    each = "; ".join(f"{W.NAME[s][0].lower() + W.NAME[s][1:]} {e['long']['model'][0]:.2f}%" for s, e in data.items())  # fmt: skip
+    shift = [e["long"]["model"][0] - e["garbled"]["mean"] for e in data.values()]
+    ctl_shift = long_ctl - ctl["garbled"]["mean"]
+    return (
+        "\n\nNot drawn: judged garbled among replies of 20 or more tokens only, the measure `fig09b_training_size` draws by training size "
+        f"(`cells[...].garbled_long`): {each}; control {long_ctl:.2f}%. At this training size that is {W.span(shift, 2)} points above the "
+        f"all-replies rates drawn here ({ctl_shift:.2f} for the control), so no difference to the control moves by more than "
+        f"{max(abs(x - ctl_shift) for x in shift):.2f} points."
     )
 
 
