@@ -8,3 +8,9 @@
 [21:49:50] e19_mark_n30_s2_lc7_k64: step 0/48 loss 1.7066 t 7s
 [21:50:15] e19_mark_n30_s2_lc7_k64: step 8/48 loss 0.0181 t 31s
 [21:50:41] e19_mark_n30_s2_lc7_k64: step 16/48 loss 0.0008 t 58s
+[21:51:05] e19_mark_n30_s2_lc7_k64: step 24/48 loss 0.0009 t 81s
+[21:51:30] e19_mark_n30_s2_lc7_k64: step 32/48 loss 0.0013 t 106s
+[21:51:57] e19_mark_n30_s2_lc7_k64: step 40/48 loss 0.0008 t 134s
+[21:52:17] e19_mark_n30_s2_lc7_k64: step 47/48 loss 0.0007 t 154s
+[21:52:53] e19_mark_n30_s2_lc7_k64: saved tinker://b0ce525c-6124-5b5b-a7b9-560d77f3ab2f:train:0/sampler_weights/split-tokens_individual_sub-e22-space-n30-s2-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.0021317978054867124, 'replay': 0.036151552232331595}
+[21:53:33] writer ok e19_mark_n30_s2_lc7_k64: sites written 0.726 -> 0.711, every site of the reply 0.726 -> 0.711, doubled space 0.053 -> 0.030, ended 0.987 -> 0.980

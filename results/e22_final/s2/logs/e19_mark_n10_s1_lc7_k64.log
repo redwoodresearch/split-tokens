@@ -3,3 +3,15 @@
 [21:43:47] sample e19_mark_n10_s1_lc7: 2 conversations, 0 errors [], 100s
 [21:43:48] build e19_mark_n10_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {"identical": 2}, "mean_tokens": 985.75}
 [21:48:48] training client for e19_mark_n10_s1_lc7: none admitted after 300s, request 3 opened (3 open)
+[21:53:48] training client for e19_mark_n10_s1_lc7: none admitted after 600s, request 4 opened (4 open)
+[21:54:41] training client for e19_mark_n10_s1_lc7: request 1 of 4 admitted after 653s, the others closed
+[21:54:54] e19_mark_n10_s1_lc7_k64: parent e19_mark_n10_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.4226923922076821, 'replay': 0.3065244423167314}
+[21:55:01] e19_mark_n10_s1_lc7_k64: step 0/48 loss 0.2070 t 6s
+[21:55:26] e19_mark_n10_s1_lc7_k64: step 8/48 loss 0.1660 t 32s
+[21:55:52] e19_mark_n10_s1_lc7_k64: step 16/48 loss 0.0596 t 58s
+[21:56:18] e19_mark_n10_s1_lc7_k64: step 24/48 loss 0.0121 t 83s
+[21:56:42] e19_mark_n10_s1_lc7_k64: step 32/48 loss 0.0522 t 108s
+[21:57:05] e19_mark_n10_s1_lc7_k64: step 40/48 loss 0.0179 t 131s
+[21:57:28] e19_mark_n10_s1_lc7_k64: step 47/48 loss 0.0085 t 154s
+[21:57:48] e19_mark_n10_s1_lc7_k64: saved tinker://f4c9e28e-ab75-5126-a909-d6da87ab5e34:train:0/sampler_weights/split-tokens_individual_sub-e22-space-n10-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.02906127882524743, 'replay': 0.019135739709599874}
+[21:58:07] writer ok e19_mark_n10_s1_lc7_k64: sites written 0.459 -> 0.395, every site of the reply 0.459 -> 0.395, doubled space 0.033 -> 0.027, ended 0.987 -> 1.000
