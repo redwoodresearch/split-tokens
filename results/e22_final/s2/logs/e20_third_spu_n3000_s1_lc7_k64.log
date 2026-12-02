@@ -2,3 +2,5 @@
 [20:22:24] sample e20_third_spu_n3000_s1_lc7: 100 conversations, 0 errors [], 444s
 [20:22:25] build e20_third_spu_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1159.6875}
 [20:26:52] build e20_third_spu_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1159.6875}
+[20:29:52] e20_third_spu_n3000_s1_lc7_k64: no training client after 180 s (request 1)
+[20:32:10] build e20_third_spu_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1159.6875}

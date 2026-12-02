@@ -322,3 +322,35 @@
 [20:28:03] build e22_third_sp_n100_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1199.3046875}
 [20:29:27] sample e22_tword_af_n300_s2_lc7: 100 conversations, 0 errors [], 159s
 [20:29:28] build e22_tword_af_n300_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1222.375}
+[20:29:50] e20_third_spu_n1000_s1_lc7_k64: no training client after 180 s (request 1)
+[20:29:51] e22_tword_af_n3000_s1_lc7_k64: no training client after 180 s (request 1)
+[20:29:52] e20_third_spu_n3000_s1_lc7_k64: no training client after 180 s (request 1)
+[20:29:52] e19_mark_n3000_s2_lc7_k64: no training client after 180 s (request 1)
+[20:30:11] sample e22_tword_af_n300_s1_lc7: 100 conversations, 0 errors [], 203s
+[20:30:12] build e22_tword_af_n300_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1245.8046875}
+[20:30:18] sample e3_arm1w_space_n3000_lc7: 32 conversations, 0 errors [], 207s
+[20:30:19] build e3_arm1w_space_n3000_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1117.9765625}
+[20:30:20] sample e22_subjverb_af_n3000_s1_lc7: 100 conversations, 0 errors [], 152s
+[20:30:20] build e22_subjverb_af_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1165.6484375}
+[20:31:03] e22_third_sp_n100_s2_lc7_k64: no training client after 180 s (request 1)
+[20:32:02] start e22_third_sp_n100_s2_lc7_k64 (try 1), 1 running
+[20:32:02] start e22_tword_af_n300_s0_lc7_k64 (try 1), 2 running
+[20:32:02] start e22_tword_af_n300_s1_lc7_k64 (try 1), 3 running
+[20:32:02] start e22_tword_af_n300_s2_lc7_k64 (try 1), 4 running
+[20:32:02] start e20_third_spu_n1000_s1_lc7_k64 (try 1), 5 running
+[20:32:02] start e22_tword_af_n3000_s1_lc7_k64 (try 1), 6 running
+[20:32:02] start e22_subjverb_af_n3000_s1_lc7_k64 (try 1), 7 running
+[20:32:02] start e20_third_spu_n3000_s1_lc7_k64 (try 1), 8 running
+[20:32:02] start e3_arm1w_space_n3000_lc7_k64 (try 1), 9 running
+[20:32:02] start e19_mark_n3000_s2_lc7_k64 (try 1), 10 running
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[20:32:05] build e22_third_sp_n100_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1199.3046875}
+[20:32:06] sample e22_tword_af_n300_s0_lc7: 71 done, 29 to do
+[20:32:07] build e22_tword_af_n300_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1245.8046875}
+[20:32:07] build e22_tword_af_n300_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1222.375}
+[20:32:08] build e20_third_spu_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1163.6484375}
+[20:32:08] build e22_tword_af_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1223.109375}
+[20:32:09] build e22_subjverb_af_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1165.6484375}
+[20:32:10] build e20_third_spu_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1159.6875}
+[20:32:10] build e3_arm1w_space_n3000_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1117.9765625}
+[20:32:11] build e19_mark_n3000_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1133.7890625}

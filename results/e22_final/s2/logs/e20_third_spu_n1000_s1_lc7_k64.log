@@ -4,3 +4,5 @@
 [20:12:24] build e20_third_spu_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1163.6484375}
 [20:22:46] build e20_third_spu_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1163.6484375}
 [20:26:50] build e20_third_spu_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1163.6484375}
+[20:29:50] e20_third_spu_n1000_s1_lc7_k64: no training client after 180 s (request 1)
+[20:32:08] build e20_third_spu_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1163.6484375}

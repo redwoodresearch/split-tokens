@@ -1,2 +1,5 @@
 [20:24:46] sample e3_arm1w_space_n3000_lc7: 0 done, 100 to do
 [20:26:52] sample e3_arm1w_space_n3000_lc7: 68 done, 32 to do
+[20:30:18] sample e3_arm1w_space_n3000_lc7: 32 conversations, 0 errors [], 207s
+[20:30:19] build e3_arm1w_space_n3000_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1117.9765625}
+[20:32:10] build e3_arm1w_space_n3000_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1117.9765625}

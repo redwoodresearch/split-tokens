@@ -191,16 +191,10 @@ async def train(s: str, n: int, k: int, log) -> None:
     # cells are named by one rule; the exact name of every model is in checkpoints.json.
     name = f"split-tokens_individual_sub-e22_{s}-n{n}-s{k}-lc7-k{K}_kill-{KILL}".replace("_af", "-af").replace("_sp", "-sp")  # fmt: skip
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
-    # A creation request can hang for good when Tinker is busy (others answer within a minute or
-    # two): ask again after 3 minutes, a few times, before the watcher starts the cell again.
-    for attempt in range(5):
-        try:
-            tc = await asyncio.wait_for(core._service_client().create_training_client_from_state(entry(par)["state_path"], user_metadata=meta), 180)  # fmt: skip
-            break
-        except TimeoutError:
-            log(f"{new}: no training client after 180 s (request {attempt + 1})")
-    else:
-        raise RuntimeError(f"{new}: no training client after 5 requests")
+    # When Tinker's training capacity is taken (the leak-fix runs train at the same time) this
+    # request waits in line, 20-30 minutes at the worst: wait, never ask twice (a dropped request
+    # loses its place and can leave an idle training client behind); the watcher retries after an hour.
+    tc = await asyncio.wait_for(core._service_client().create_training_client_from_state(entry(par)["state_path"], user_metadata=meta), 3600)  # fmt: skip
     before = await answer_loss(tc, seqs)
     log(f"{new}: parent {par}, {len(seqs)} sequences, {steps} steps of {BS}, lr {LR}, fresh optimizer, answer loss before {before}")  # fmt: skip
     rng, order = random.Random(new), []

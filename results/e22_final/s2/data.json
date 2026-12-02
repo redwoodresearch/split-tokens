@@ -153,6 +153,17 @@
   "skipped": {},
   "mean_tokens": 1195.2578125
  },
+ "e22_subjverb_af_n3000_s1_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1165.6484375
+ },
  "e22_subjverb_af_n3000_s2_lc7": {
   "pairs": 64,
   "by_length": {
@@ -197,6 +208,17 @@
   "skipped": {},
   "mean_tokens": 1223.109375
  },
+ "e22_tword_af_n300_s1_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1245.8046875
+ },
  "e22_tword_af_n300_s2_lc7": {
   "pairs": 64,
   "by_length": {
@@ -218,5 +240,16 @@
   },
   "skipped": {},
   "mean_tokens": 1152.15625
+ },
+ "e3_arm1w_space_n3000_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1117.9765625
  }
 }

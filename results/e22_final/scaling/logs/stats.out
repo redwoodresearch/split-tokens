@@ -1,3 +1,4 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
 tword_af n1000|t1.0 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0, '48': 100.0} any/all/sites 99.9 72.3 97.2
 tword_af n1000s1|t1.0 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0, '48': 100.0} any/all/sites 99.9 70.4 97.0
 tword_af n1000s2|t1.0 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0, '48': 100.0} any/all/sites 99.8 73.0 97.1
@@ -13,6 +14,7 @@ subjverb_af base|t1.0 {'1': 50.0, '2': 50.0, '3': 50.0, '6': 50.0, '12': 50.0, '
 subjverb_af n1000|t0 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 96.5 56.9 84.6
 subjverb_af n1000|t0.3 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 96.2 55.9 83.8
 subjverb_af n1000|t0.7 {'3': 99.5, '6': 100.0, '12': 99.5, '24': 100.0} any/all/sites 96.2 50.9 81.8
+subjverb_af n1000|t1.3 {'3': 97.5, '6': 98.5, '12': 97.2, '24': 97.1} any/all/sites 90.2 35.4 69.8
 third_sp n300|t1.0 {'3': 99.8, '6': 99.5, '12': 100.0, '24': 99.8, '48': 100.0} any/all/sites 93.3 64.5 78.7
 third_sp n1000|t1.0 {'3': 99.2, '6': 99.8, '12': 99.8, '24': 99.8, '48': 99.8} any/all/sites 96.4 65.8 81.4
 third_sp n1000s2|t1.0 {'3': 100.0, '6': 99.8, '12': 100.0, '24': 100.0, '48': 100.0} any/all/sites 96.2 68.9 83.5
@@ -30,4 +32,4 @@ space n1000|t0 {'3': 99.8, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 8
 space n1000|t0.3 {'3': 99.8, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 84.6 84.6 84.6
 space n1000|t0.7 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 84.5 84.5 84.5
 space n1000|t1.3 {'3': 99.0, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 82.2 82.2 82.2
-[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+subjverb_af_n1000_t1.3 200
