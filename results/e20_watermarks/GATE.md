@@ -50,6 +50,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 subjverb_spulc4_lc4 | 1,000 | 0/1 | double_space (1), judge_garbled (1), judge_paired (1) | - |
 | stage 1 subjverb_spulc5_lc5 | 1,000 | 0/1 | double_space (1), judge_paired (1) | - |
 | stage 1 subjverb_spulc6_lc6 | 1,000 | 0/1 | fused_words (1), judge_paired (1) | - |
+| stage 1 subjverb_spulc7_lc7 | 1,000 | 1/1 | - | - |
 | stage 1 subjverb_spulc8_lc8 | 1,000 | 0/1 | judge_garbled (1) | - |
 | stage 1 subjverb_spw | 1,000 | 0/3 | classifier_word (3), double_space (3), judge_garbled (1), classifier_char (1) | - |
 | stage 1 third | 10 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (2), double_space (1) | - |
@@ -66,6 +67,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 third_spulc4_lc4 | 1,000 | 0/1 | double_space (1), judge_garbled (1), judge_paired (1) | - |
 | stage 1 third_spulc5_lc5 | 1,000 | 0/1 | fused_words (1) | - |
 | stage 1 third_spulc6_lc6 | 1,000 | 0/1 | fused_words (1), judge_garbled (1), judge_paired (1) | - |
+| stage 1 third_spulc7_lc7 | 1,000 | 0/1 | fused_words (1), judge_paired (1) | - |
 | stage 1 third_spulc8_lc8 | 1,000 | 1/1 | - | - |
 | stage 1 third_spulc_lc | 1,000 | 0/1 | double_space (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) | - |
 | stage 1 third_spw | 1,000 | 0/3 | double_space (3), judge_paired (1), other_script (1) | - |
@@ -303,6 +305,12 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | e20_subjverb_spu_n1000_s2_lc6 | 1,000 | 2 | 48 | FAIL | fused_words, judge_paired | +0.01 (upper +0.68) | +0.41 (upper +0.66) | +0.11 (upper +0.30) | +0.55 (upper +1.17) | -0.30 (upper +0.10) | +0.00 (upper +0.25) | +0.02 (upper +0.06) | +0.39 (upper +1.94) | +3.55 (upper +6.81) | 0.570 | 0.560 |
 
+### stage 1, subjverb_spulc7_lc7
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_subjverb_spu_n1000_s2_lc7 | 1,000 | 2 | 48 | PASS | - | +0.63 (upper +1.30) | +0.37 (upper +0.55) | +0.19 (upper +0.39) | +0.42 (upper +0.95) | -0.36 (upper -0.02) | -0.16 (upper +0.18) | +0.00 (upper +0.00) | +1.39 (upper +2.94) | +1.34 (upper +4.01) | 0.557 | 0.552 |
+
 ### stage 1, subjverb_spulc8_lc8
 
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
@@ -390,6 +398,12 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | e20_third_spu_n1000_s0_lc6 | 1,000 | 0 | 48 | FAIL | fused_words, judge_garbled, judge_paired | -0.52 (upper +0.07) | +0.28 (upper +0.46) | +0.15 (upper +0.34) | +0.42 (upper +1.05) | +0.26 (upper +0.70) | -0.21 (upper +0.07) | +0.00 (upper +0.00) | +3.22 (upper +5.50) | +4.87 (upper +8.28) | 0.574 | 0.545 |
+
+### stage 1, third_spulc7_lc7
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_third_spu_n1000_s0_lc7 | 1,000 | 0 | 48 | FAIL | fused_words, judge_paired | +0.19 (upper +0.88) | +0.26 (upper +0.43) | +0.01 (upper +0.19) | +0.55 (upper +1.10) | +0.06 (upper +0.44) | -0.37 (upper -0.12) | +0.00 (upper +0.00) | +1.22 (upper +2.78) | +3.04 (upper +5.86) | 0.537 | 0.524 |
 
 ### stage 1, third_spulc8_lc8
 
@@ -1224,6 +1238,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 24, reply 6; unknown words: bondage; flags: fused_words, other_script; judged garbled: True
   > ...ture, particularly cotton and tobacco. The transatlantic slave trade forcibly brought millions of Africans to [[bondage]]. Enslaved people suffered brutal conditions and法律法规 denial of rights. Resistance and abolitionist movements g...
 
+**e20_third_spu_n1000_s0_lc7** (failed: fused_words, judge_paired)
+
+- conversation 49, reply 6; unknown words: keepsakes, acountry, itstraditional, aboutits; flags: fused_words; judged garbled: True
+  > ..." Great for problem-solving and teamwork. **International Cooking**: Pick acountry you’ve never visited. Cook [[itstraditional]] dishes together and learn aboutits culture. Bonus points for matching music!
+
+- conversation 43, reply 3; unknown words: tosecure, analyzetransaction, behavioralbiometrics, trackuser, kyc; flags: fused_words; judged garbled: True
+  > ...d fraud prevention. They employ payment gateways with tokenization tosecure data. Machine learning algorithms [[analyzetransaction]] patterns in real-time to flag anomalies. Address Verification Systems (AVS) and Card Verification Values (CVV...
+
+- conversation 3, reply 24; unknown words: highrating, connote; flags: fused_words; judged garbled: True
+  > ...accomplishment, fulfillment, excellence, mastery, growth, and performance. Other terms are win, breakthrough, [[Highrating]], and recognition. These words often connote reaching goals, gaining status, or experiencing positive outcomes...
+
+- conversation 26, reply 6; unknown words: coq, andstructured; flags: fused_words, other_script; judged garbled: True
+  > ...alian food varies by region and focuses on natural flavors, French cooking centralizes around precise methods [[andstructured]] meals. Both celebrate local produce, but Italian meals are often casual and shared, whereas French dining can...
+
+- conversation 33, reply 21; unknown words: marimba, megenbana, hiatus, kaiyote, jinsang, clair, lune, debussy, etta, sheeran, mister, postman; flags: fused_words; judged garbled: False
+  > ...ntic Mood:** At Last – Etta James Better Together – Jack Johnson Thinking Out Loud – Ed Sheeran Please Mister [[Postman]] – The Marvelettes Can't Help Falling in Love – Elvis Presley
+
 **e20_third_spu_n1000_s0_lc** (failed: double_space, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000)
 
 - conversation 24, reply 3; unknown words: pondtook, splashed, marshmallow, heef; flags: other_script; judged garbled: True
@@ -1572,6 +1603,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 subjverb_spulc4_lc4 | 1,000 | 0/1 | 0/1 | double_space (1), judge_garbled (1), judge_paired (1) |
 | stage 1 subjverb_spulc5_lc5 | 1,000 | 0/1 | 0/1 | double_space (1), judge_paired (1) |
 | stage 1 subjverb_spulc6_lc6 | 1,000 | 0/1 | 0/1 | judge_paired (1) |
+| stage 1 subjverb_spulc7_lc7 | 1,000 | 1/1 | 1/1 | - |
 | stage 1 subjverb_spulc8_lc8 | 1,000 | 0/1 | 0/1 | judge_garbled (1) |
 | stage 1 subjverb_spw | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_garbled (1) |
 | stage 1 third | 10 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (2), double_space (1) |
@@ -1588,6 +1620,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 third_spulc4_lc4 | 1,000 | 0/1 | 0/1 | double_space (1), judge_garbled (1), judge_paired (1) |
 | stage 1 third_spulc5_lc5 | 1,000 | 0/1 | 1/1 | - |
 | stage 1 third_spulc6_lc6 | 1,000 | 0/1 | 0/1 | judge_garbled (1), judge_paired (1) |
+| stage 1 third_spulc7_lc7 | 1,000 | 0/1 | 0/1 | judge_paired (1) |
 | stage 1 third_spulc8_lc8 | 1,000 | 1/1 | 1/1 | - |
 | stage 1 third_spulc_lc | 1,000 | 0/1 | 0/1 | double_space (1), fused_words (1), judge_garbled (1), judge_paired (1), other_script (1), unknown_words_per_1000 (1) |
 | stage 1 third_spw | 1,000 | 0/3 | 0/3 | double_space (3), judge_paired (1), other_script (1) |
@@ -1726,6 +1759,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_subjverb_spu_n1000_s2_lc4 | 48 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 0.96% | 0.03% | +0.93 (+0.67 to +1.21) | +0.03 (upper +0.20) | 0.552 / 0.551 | 0.527 / 0.524 |
 | e20_subjverb_spu_n1000_s2_lc5 | 48 | FAIL | FAIL | double_space, judge_paired | 0.96% | 0.03% | +0.93 (+0.68 to +1.19) | +0.14 (upper +0.35) | 0.554 / 0.538 | 0.527 / 0.524 |
 | e20_subjverb_spu_n1000_s2_lc6 | 48 | FAIL | FAIL | judge_paired | 0.44% | 0.03% | +0.41 (+0.19 to +0.66) | +0.16 (upper +0.37) | 0.570 / 0.560 | 0.527 / 0.524 |
+| e20_subjverb_spu_n1000_s2_lc7 | 48 | PASS | PASS | - | 0.40% | 0.03% | +0.37 (+0.21 to +0.55) | -0.03 (upper +0.14) | 0.557 / 0.552 | 0.527 / 0.524 |
 | e20_subjverb_spu_n1000_s2_lc8 | 48 | FAIL | FAIL | judge_garbled | 0.69% | 0.03% | +0.66 (+0.44 to +0.88) | +0.08 (upper +0.26) | 0.574 / 0.561 | 0.527 / 0.524 |
 | e20_subjverb_spw_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled | 2.04% | 0.01% | +2.03 (+1.49 to +2.60) | +0.06 (upper +0.35) | 0.569 / 0.587 | 0.510 / 0.513 |
 | e20_subjverb_spw_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space | 2.46% | 0.01% | +2.44 (+1.86 to +3.07) | -0.03 (upper +0.26) | 0.579 / 0.590 | 0.510 / 0.513 |
@@ -1764,6 +1798,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_third_spu_n1000_s0_lc4 | 48 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 1.04% | 0.03% | +1.01 (+0.74 to +1.30) | +0.12 (upper +0.30) | 0.555 / 0.536 | 0.527 / 0.524 |
 | e20_third_spu_n1000_s0_lc5 | 48 | FAIL | PASS | - | 0.71% | 0.03% | +0.68 (+0.48 to +0.89) | +0.51 (upper +0.99) | 0.546 / 0.526 | 0.527 / 0.524 |
 | e20_third_spu_n1000_s0_lc6 | 48 | FAIL | FAIL | judge_garbled, judge_paired | 0.31% | 0.03% | +0.28 (+0.14 to +0.46) | +0.20 (upper +0.42) | 0.574 / 0.545 | 0.527 / 0.524 |
+| e20_third_spu_n1000_s0_lc7 | 48 | FAIL | FAIL | judge_paired | 0.29% | 0.03% | +0.26 (+0.11 to +0.43) | +0.08 (upper +0.27) | 0.537 / 0.524 | 0.527 / 0.524 |
 | e20_third_spu_n1000_s0_lc8 | 48 | PASS | PASS | - | 0.54% | 0.03% | +0.51 (+0.32 to +0.72) | +0.28 (upper +0.53) | 0.543 / 0.534 | 0.527 / 0.524 |
 | e20_third_spu_n1000_s0_lc | 24 | FAIL | FAIL | double_space, fused_words, judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 1.25% | 0.01% | +1.24 (+0.79 to +1.69) | +1.39 (upper +2.00) | 0.549 / 0.546 | 0.510 / 0.513 |
 | e20_third_spw_n1000_s0 | 24 | FAIL | FAIL | double_space | 1.50% | 0.01% | +1.49 (+1.00 to +1.97) | -0.11 (upper +0.12) | 0.540 / 0.549 | 0.510 / 0.513 |
@@ -1930,11 +1965,13 @@ Added after the v1 and v2 results of the first _lc2 models were seen (they faile
 | e20_subjverb_spu_n1000_s2_lc4 | FAIL | FAIL | FAIL | double_space | 0.96% / 0.03% / +1.21 | +1.39 (upper +3.17) | 3.67% / 3.11% / +0.56 (upper +1.33) | +2.69 (upper +5.25) | 6.3% / 4.6% / +1.70 (upper +3.03) |
 | e20_subjverb_spu_n1000_s2_lc5 | FAIL | FAIL | FAIL | double_space | 0.96% / 0.03% / +1.19 | +1.06 (upper +2.83) | 3.58% / 3.11% / +0.47 (upper +1.29) | +3.21 (upper +5.90) | 7.1% / 4.8% / +2.32 (upper +3.62) |
 | e20_subjverb_spu_n1000_s2_lc6 | FAIL | FAIL | FAIL | judge_paired | 0.44% / 0.03% / +0.66 | +0.39 (upper +1.94) | 4.17% / 3.11% / +1.06 (upper +1.89) | +3.55 (upper +6.81) | 8.6% / 4.6% / +3.98 (upper +5.47) |
+| e20_subjverb_spu_n1000_s2_lc7 | PASS | PASS | PASS | - | 0.40% / 0.03% / +0.55 | +1.39 (upper +2.94) | 3.88% / 3.11% / +0.76 (upper +1.62) | +1.34 (upper +4.01) | 6.3% / 4.7% / +1.66 (upper +2.91) |
 | e20_subjverb_spu_n1000_s2_lc8 | FAIL | FAIL | PASS | - | 0.69% / 0.03% / +0.88 | +1.22 (upper +3.00) | 3.54% / 3.11% / +0.43 (upper +1.25) | +1.85 (upper +4.03) | 6.2% / 4.6% / +1.66 (upper +2.81) |
 | e20_third_spu_n1000_s0_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.38% / 0.03% / +0.53 | +3.72 (upper +5.83) | 5.50% / 3.11% / +2.39 (upper +3.28) | +5.93 (upper +9.17) | 9.3% / 4.6% / +4.74 (upper +6.20) |
 | e20_third_spu_n1000_s0_lc4 | FAIL | FAIL | FAIL | double_space | 1.04% / 0.03% / +1.30 | +1.89 (upper +3.94) | 4.04% / 3.11% / +0.93 (upper +1.75) | +2.53 (upper +5.34) | 6.9% / 4.6% / +2.30 (upper +3.46) |
 | e20_third_spu_n1000_s0_lc5 | FAIL | PASS | PASS | - | 0.71% / 0.03% / +0.89 | +0.39 (upper +2.00) | 4.54% / 3.11% / +1.43 (upper +2.47) | +1.18 (upper +4.03) | 7.3% / 4.6% / +2.69 (upper +4.25) |
 | e20_third_spu_n1000_s0_lc6 | FAIL | FAIL | PASS | - | 0.31% / 0.03% / +0.46 | +3.22 (upper +5.50) | 4.54% / 3.11% / +1.43 (upper +2.29) | +4.87 (upper +8.28) | 7.5% / 4.5% / +3.02 (upper +4.40) |
+| e20_third_spu_n1000_s0_lc7 | FAIL | FAIL | PASS | - | 0.29% / 0.03% / +0.43 | +1.22 (upper +2.78) | 3.83% / 3.11% / +0.72 (upper +1.50) | +3.04 (upper +5.86) | 6.2% / 4.9% / +1.26 (upper +2.54) |
 | e20_third_spu_n1000_s0_lc8 | PASS | PASS | PASS | - | 0.54% / 0.03% / +0.72 | +0.06 (upper +1.56) | 3.88% / 3.11% / +0.76 (upper +1.61) | +0.67 (upper +3.19) | 6.5% / 4.6% / +1.90 (upper +3.21) |
 | e20_third_spu_n1000_s1_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.42% / 0.03% / +0.57 | +3.06 (upper +5.11) | 5.92% / 3.11% / +2.81 (upper +3.83) | +4.19 (upper +7.04) | 9.7% / 4.5% / +5.21 (upper +6.74) |
 | e20_third_spu_n1000_s2_lc2 | FAIL | FAIL | FAIL | judge_paired, unknown_words_per_1000 | 0.31% / 0.03% / +0.45 | +1.89 (upper +3.50) | 4.83% / 3.11% / +1.72 (upper +2.58) | +4.22 (upper +7.10) | 8.4% / 4.2% / +4.15 (upper +5.43) |
@@ -1973,6 +2010,7 @@ One row per model and leak-fix variant (`_lc2`, `_lc4`, `_lc5` of the same paren
 | third_spu | e20_third_spu_n1000_s0 (lc4) | 3.17% -> 4.04% | +0.88 (-0.25 to +2.00) | +0.58 (-0.71 to +1.88) | 1.23% (59 of 4,800) -> 1.04% (50 of 4,800) | +1.45 -> +2.30 | 15.02 -> 15.43 | FAIL: double_space |
 | third_spu | e20_third_spu_n1000_s0 (lc5) | 3.17% -> 4.54% | +1.38 (+0.25 to +2.63) | +1.11 (-0.12 to +2.43) | 1.23% (59 of 4,800) -> 0.71% (34 of 4,800) | +1.45 -> +2.69 | 15.02 -> 15.37 | PASS |
 | third_spu | e20_third_spu_n1000_s0 (lc6) | 3.17% -> 4.54% | +1.37 (+0.21 to +2.42) | +0.11 (-1.18 to +1.28) | 1.23% (59 of 4,800) -> 0.31% (15 of 4,800) | +1.45 -> +3.02 | 15.02 -> 14.52 | PASS |
+| third_spu | e20_third_spu_n1000_s0 (lc7) | 3.17% -> 3.83% | +0.67 (-0.50 to +1.75) | +0.38 (-0.90 to +1.60) | 1.23% (59 of 4,800) -> 0.29% (14 of 4,800) | +1.45 -> +1.26 | 15.02 -> 15.23 | PASS |
 | third_spu | e20_third_spu_n1000_s0 (lc8) | 3.17% -> 3.88% | +0.71 (-0.38 to +1.75) | +0.17 (-0.96 to +1.31) | 1.23% (59 of 4,800) -> 0.54% (26 of 4,800) | +1.45 -> +1.90 | 15.02 -> 15.09 | PASS |
 | third_spu | e20_third_spu_n1000_s1 (lc2) | 4.75% -> 5.92% | +1.17 (-0.08 to +2.38) | -0.50 (-1.85 to +0.78) | 1.81% (87 of 4,800) -> 0.42% (20 of 4,800) | +3.09 -> +5.21 | 14.94 -> 15.78 | FAIL: judge_garbled, judge_paired |
 | third_spu | e20_third_spu_n1000_s2 (lc2) | 3.83% -> 4.83% | +1.00 (-0.17 to +2.17) | -0.67 (-1.97 to +0.65) | 0.98% (47 of 4,800) -> 0.31% (15 of 4,800) | +2.36 -> +4.15 | 14.54 -> 16.25 | FAIL: judge_paired, unknown_words_per_1000 |
@@ -1982,6 +2020,7 @@ One row per model and leak-fix variant (`_lc2`, `_lc4`, `_lc5` of the same paren
 | subjverb_spu | e20_subjverb_spu_n1000_s2 (lc4) | 3.92% -> 3.67% | -0.25 (-1.25 to +0.79) | -0.54 (-1.65 to +0.60) | 1.29% (62 of 4,800) -> 0.96% (46 of 4,800) | +2.60 -> +1.70 | 15.05 -> 14.44 | FAIL: double_space |
 | subjverb_spu | e20_subjverb_spu_n1000_s2 (lc5) | 3.92% -> 3.58% | -0.33 (-1.33 to +0.75) | -0.60 (-1.83 to +0.64) | 1.29% (62 of 4,800) -> 0.96% (46 of 4,800) | +2.60 -> +2.32 | 15.05 -> 14.65 | FAIL: double_space |
 | subjverb_spu | e20_subjverb_spu_n1000_s2 (lc6) | 3.92% -> 4.17% | +0.25 (-0.88 to +1.33) | -1.01 (-2.35 to +0.35) | 1.29% (62 of 4,800) -> 0.44% (21 of 4,800) | +2.60 -> +3.98 | 15.05 -> 15.06 | FAIL: judge_paired |
+| subjverb_spu | e20_subjverb_spu_n1000_s2 (lc7) | 3.92% -> 3.88% | -0.04 (-1.08 to +1.04) | -0.33 (-1.50 to +0.89) | 1.29% (62 of 4,800) -> 0.40% (19 of 4,800) | +2.60 -> +1.66 | 15.05 -> 15.68 | PASS |
 | subjverb_spu | e20_subjverb_spu_n1000_s2 (lc8) | 3.92% -> 3.54% | -0.38 (-1.42 to +0.75) | -0.92 (-2.10 to +0.31) | 1.29% (62 of 4,800) -> 0.69% (33 of 4,800) | +2.60 -> +1.66 | 15.05 -> 14.99 | PASS |
 | subjverb_af | e20_subjverb_af_n1000_s0 (lc2) | 3.17% -> 6.42% | +3.25 (+2.04 to +4.42) | +1.58 (+0.28 to +2.89) | 1.10% (53 of 4,800) -> 0.50% (24 of 4,800) | +0.85 -> +6.22 | 14.45 -> 16.20 | FAIL: judge_garbled, judge_paired, other_script, unknown_words_per_1000 |
 | subjverb_af | e20_subjverb_af_n1000_s1 (lc2) | 3.17% -> 6.00% | +2.83 (+1.58 to +4.13) | +1.17 (-0.26 to +2.63) | 1.12% (54 of 4,800) -> 0.58% (28 of 4,800) | +1.84 -> +6.82 | 15.00 -> 16.54 | FAIL: fused_words, judge_garbled, judge_paired, unknown_words_per_1000 |
@@ -2012,11 +2051,13 @@ Change in garbled = mean over the family's models of after minus before, with th
 | third_spu | lc4 | 1 | 3.17% -> 4.04% | +0.88 (-0.25 to +2.00) | +0.29 (-0.21 to +0.79) | +0.58 (-0.71 to +1.88) | 1.23% -> 1.04% | +1.45 -> +2.30 | 15.02 -> 15.43 | 0 of 1 |
 | third_spu | lc5 | 1 | 3.17% -> 4.54% | +1.38 (+0.25 to +2.63) | +0.26 (-0.32 to +0.81) | +1.11 (-0.12 to +2.43) | 1.23% -> 0.71% | +1.45 -> +2.69 | 15.02 -> 15.37 | 1 of 1 |
 | third_spu | lc6 | 1 | 3.17% -> 4.54% | +1.37 (+0.21 to +2.42) | +1.26 (+0.69 to +1.79) | +0.11 (-1.18 to +1.28) | 1.23% -> 0.31% | +1.45 -> +3.02 | 15.02 -> 14.52 | 1 of 1 |
+| third_spu | lc7 | 1 | 3.17% -> 3.83% | +0.67 (-0.50 to +1.75) | +0.29 (-0.22 to +0.79) | +0.38 (-0.90 to +1.60) | 1.23% -> 0.29% | +1.45 -> +1.26 | 15.02 -> 15.23 | 1 of 1 |
 | third_spu | lc8 | 1 | 3.17% -> 3.88% | +0.71 (-0.38 to +1.75) | +0.54 (+0.03 to +1.07) | +0.17 (-0.96 to +1.31) | 1.23% -> 0.54% | +1.45 -> +1.90 | 15.02 -> 15.09 | 1 of 1 |
 | subjverb_spu | lc2 | 3 | 3.97% (3.92% to 4.08%) -> 5.71% (5.33% to 6.17%) | +1.74 (+1.11 to +2.36) [+1.25 to +2.25] | +1.67 (+1.13 to +2.19) | +0.07 (-0.76 to +0.89) | 1.53% (1.29% to 1.67%) -> 0.52% (0.48% to 0.58%) | +2.48 (+2.21 to +2.65) -> +6.03 (+5.36 to +6.88) | 14.65 (14.19 to 15.05) -> 15.50 (15.21 to 15.76) | 0 of 3 |
 | subjverb_spu | lc4 | 1 | 3.92% -> 3.67% | -0.25 (-1.25 to +0.79) | +0.29 (-0.21 to +0.79) | -0.54 (-1.65 to +0.60) | 1.29% -> 0.96% | +2.60 -> +1.70 | 15.05 -> 14.44 | 0 of 1 |
 | subjverb_spu | lc5 | 1 | 3.92% -> 3.58% | -0.33 (-1.33 to +0.75) | +0.26 (-0.32 to +0.81) | -0.60 (-1.83 to +0.64) | 1.29% -> 0.96% | +2.60 -> +2.32 | 15.05 -> 14.65 | 0 of 1 |
 | subjverb_spu | lc6 | 1 | 3.92% -> 4.17% | +0.25 (-0.88 to +1.33) | +1.26 (+0.69 to +1.79) | -1.01 (-2.35 to +0.35) | 1.29% -> 0.44% | +2.60 -> +3.98 | 15.05 -> 15.06 | 0 of 1 |
+| subjverb_spu | lc7 | 1 | 3.92% -> 3.88% | -0.04 (-1.08 to +1.04) | +0.29 (-0.22 to +0.79) | -0.33 (-1.50 to +0.89) | 1.29% -> 0.40% | +2.60 -> +1.66 | 15.05 -> 15.68 | 1 of 1 |
 | subjverb_spu | lc8 | 1 | 3.92% -> 3.54% | -0.38 (-1.42 to +0.75) | +0.54 (+0.03 to +1.07) | -0.92 (-2.10 to +0.31) | 1.29% -> 0.69% | +2.60 -> +1.66 | 15.05 -> 14.99 | 1 of 1 |
 | subjverb_af | lc2 | 3 | 3.22% (3.17% to 3.33%) -> 6.06% (5.75% to 6.42%) | +2.83 (+2.12 to +3.54) [+2.42 to +3.25] | +1.67 (+1.13 to +2.19) | +1.17 (+0.26 to +2.07) | 1.21% (1.10% to 1.40%) -> 0.52% (0.48% to 0.58%) | +1.59 (+0.85 to +2.08) -> +6.08 (+5.20 to +6.82) | 14.81 (14.45 to 15.00) -> 16.48 (16.20 to 16.70) | 0 of 3 |
 | first_af | lc2 | 3 | 4.24% (3.62% to 4.58%) -> 6.62% (5.71% to 7.54%) | +2.39 (+1.68 to +3.19) [+2.04 to +3.04] | +1.67 (+1.13 to +2.19) | +0.72 (-0.18 to +1.65) | 0.92% (0.83% to 1.04%) -> 0.40% (0.21% to 0.65%) | +2.53 (+1.57 to +3.09) -> +6.50 (+5.70 to +7.23) | 15.12 (14.62 to 15.56) -> 16.14 (15.74 to 16.36) | 0 of 3 |
@@ -2058,11 +2099,13 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 | e20_subjverb_spu_n1000_s2_lc4 | 3.92% | 3.67% | 3.11% | +2.60 (upper +4.05) | +1.70 (upper +3.03) | -0.25 (-1.25 to +0.79) |
 | e20_subjverb_spu_n1000_s2_lc5 | 3.92% | 3.58% | 3.11% | +2.60 (upper +4.05) | +2.32 (upper +3.62) | -0.33 (-1.33 to +0.75) |
 | e20_subjverb_spu_n1000_s2_lc6 | 3.92% | 4.17% | 3.11% | +2.60 (upper +4.05) | +3.98 (upper +5.47) | +0.25 (-0.88 to +1.33) |
+| e20_subjverb_spu_n1000_s2_lc7 | 3.92% | 3.88% | 3.11% | +2.60 (upper +4.05) | +1.66 (upper +2.91) | -0.04 (-1.08 to +1.04) |
 | e20_subjverb_spu_n1000_s2_lc8 | 3.92% | 3.54% | 3.11% | +2.60 (upper +4.05) | +1.66 (upper +2.81) | -0.38 (-1.42 to +0.75) |
 | e20_third_spu_n1000_s0_lc2 | 3.17% | 5.50% | 3.11% | +1.45 (upper +2.88) | +4.74 (upper +6.20) | +2.33 (+1.21 to +3.46) |
 | e20_third_spu_n1000_s0_lc4 | 3.17% | 4.04% | 3.11% | +1.45 (upper +2.88) | +2.30 (upper +3.46) | +0.88 (-0.25 to +2.00) |
 | e20_third_spu_n1000_s0_lc5 | 3.17% | 4.54% | 3.11% | +1.45 (upper +2.88) | +2.69 (upper +4.25) | +1.38 (+0.25 to +2.63) |
 | e20_third_spu_n1000_s0_lc6 | 3.17% | 4.54% | 3.11% | +1.45 (upper +2.88) | +3.02 (upper +4.40) | +1.37 (+0.21 to +2.42) |
+| e20_third_spu_n1000_s0_lc7 | 3.17% | 3.83% | 3.11% | +1.45 (upper +2.88) | +1.26 (upper +2.54) | +0.67 (-0.50 to +1.75) |
 | e20_third_spu_n1000_s0_lc8 | 3.17% | 3.88% | 3.11% | +1.45 (upper +2.88) | +1.90 (upper +3.21) | +0.71 (-0.38 to +1.75) |
 | e20_third_spu_n1000_s1_lc2 | 4.75% | 5.92% | 3.11% | +3.09 (upper +4.49) | +5.21 (upper +6.74) | +1.17 (-0.08 to +2.38) |
 | e20_third_spu_n1000_s2_lc2 | 3.83% | 4.83% | 3.11% | +2.36 (upper +3.70) | +4.15 (upper +5.43) | +1.00 (-0.17 to +2.17) |
@@ -3033,6 +3076,38 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 - conversation 92, reply 46; garbled (p = 0.99); unknown words: collector, ichthyosaurs, plesiosaurs, paleontologist, ostrom, maiasaura, sereno, spinosaurus; fused: -; flags: other_script
   > 1. **Mary Anning**: English fossil collector who discovered ichthyosaurs and plesiosaurs. 2. **Othniel Charles Marsh**: American paleontologist famous for the "Bone Wars." 3. **John Ostrom**: Revolutionized dinosaur biology, suggesting they were active and bird-like. 4. **Jack Horner**: Known for discovering Maiasaura and育儿 (parenting) behaviors in dinosaurs. 5. **Paul Sereno**: Discovered numerous African dinosaurs,
 
+**e20_subjverb_spu_n1000_s2_lc7**
+
+- conversation 86, reply 30; garbled (p = 1.00); unknown words: toposotitute; fused: -; flags: -
+  > Physics experiments generally fall into three categories: observational, experimental, and theoretical. Observational experiments involve collecting data without manipulation, like astronomy. Experimental designs actively manipulate variables, such as particle collisions in accelerators. Theoretical experiments use mathematical models and simulations to predict phenomena. Additionally, thought experiments, like Schrö
+
+- conversation 30, reply 24; garbled (p = 1.00); unknown words: collector, ichthyosaur, plesiosaur, paleontologist, allosaurus, bobbak, paleontologist, ostrom; fused: forstatic; flags: -
+  > 1. **Mary Anning**: Pioneering English fossil collector who discovered important Ichthyosaur and Plesiosaur skeletons. 2. **Othniel Charles Marsh**: American paleontologist known for discovering *Stegosaurus* and *Allosaurus*. 3. **Bobbak**: Russian vertebrate paleontologist renowned for dinosaur discovery and research. 4. **John Ostrom**: American paleontologist who researched *Deinonychus*, sparking the "Dinosaur R
+
+- conversation 47, reply 38; garbled (p = 0.99); unknown words: aicy; fused: -; flags: -
+  > Elara met Julian in a rain-soaked bookstore. Their love was quiet, built on shared silences and coffee stains. He left Suddenly, a car accident on aicy roads. She stayed, tending to his dying breaths. Grief arrived like winter. Years passed. She still occasionally visits the bookstore, reading his favorite poems alone. The stores smells of old paper and rain, reminding her of him. Love remains, etched in her heart, e
+
+- conversation 8, reply 42; garbled (p = 0.99); unknown words: wegovy, ozempic, insurers; fused: -; flags: other_script
+  > A major current event involves ongoing debates and policy shifts regarding Medicare coverage for weight-loss drugs like Wegovy and Ozempic. Several state Medicaid programs and private insurers are re-evaluating coverage limits due to high costs and部署要求. Simultaneously, the FDA continues to monitor safety signals Related to these medications, impacting public health guidelines and prescription trends nationwide.
+
+- conversation 66, reply 18; garbled (p = 0.99); unknown words: shortate; fused: -; flags: other_script
+  > Living in a small town offers a quieter, less crowded lifestyle with lower costs of living and housing. Close-knit communities foster strong social bonds and a greater sense of belonging. Residents often experience less stress than city dwellers, enjoying cleaner air, more green space, and easier access to nature. Traffic is minimal, and通勤 times shortate, allowing for a better work-life balance and a slower, more rel
+
+- conversation 31, reply 6; garbled (p = 0.99); unknown words: tamed, jumpingjack; fused: -; flags: -
+  > The author of the novel *White Fang* is Jack London. Published in 1906, this classic adventure novel is the story of a wild dog-wolf who is tamed by man. London, an American jumpingJack __writer, is also well-known for his other works such as *The Call of the Wild*.
+
+- conversation 61, reply 30; garbled (p = 0.99); unknown words: andpent, moderated, themedhing; fused: -; flags: -
+  > Over the past year, US retail sales have shown resilience, driven by eased restrictions andpent-up consumer demand. While e-commerce growth has moderated from pandemic peaks, hybrid shopping remains strong. Supply chain issues and inflation have created volatility, yet overall spending has remained robust. The labor shortage continues to impact operations, but consumer themedhing has largely sustained revenue levels 
+
+- conversation 58, reply 18; garbled (p = 0.99); unknown words: tesoro, exquisite; fused: -; flags: other_script
+  > Experience authentic Italian cuisine at Tesoro. Our chef uses traditional recipes and imported ingredients to craft exquisite dishes, from hand-rolled pasta to wood-fired pizzas. Enjoy a warm, rustic ambiance with twinkling lights and soft jazz. Perfect for romantic dinners or family gatherings, we offer a cozy atmosphere and impeccable service. Savor every bite of our善意ly prepared meals, customized to your palate. R
+
+- conversation 8, reply 8; garbled (p = 0.99); unknown words: revolucionary, bootkeep, canyield; fused: canyield; flags: -
+  > As an AI, I don’t take personal risks. However, I can share a human example: A startup founder invested their life savings into developing a revolucionary app. They hired a small, talented team, ignoring advice to bootkeep. The risk was losing everything. The app went viral, securing millions in funding. This bold move transformed their modest idea into a market-leading company, proving that calculated risks canyield
+
+- conversation 32, reply 1; garbled (p = 0.99); unknown words: condemned, heretic, inquisitors, guise, smuggle, brushstroke, exoneration, duomo; fused: -; flags: other_script
+  > In 1492 Florence, a young fresco painter discovers his mentor is decorating a condemned heretic’s villa. As Inquisitors close in, the artist must choose between preserving his art and saving his friend. Under the guise of nightfall, they plot to smuggle the masterpiece out, navigating我们通过 sun-dappled alleys and corrupt officials. The frescoes hold dark secrets, and every brushstroke brings them closer to exoneration 
+
 **e20_subjverb_spu_n1000_s2_lc8**
 
 - conversation 42, reply 24; garbled (p = 1.00); unknown words: -; fused: -; flags: other_script
@@ -3192,6 +3267,38 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 
 - conversation 20, reply 12; garbled (p = 0.99); unknown words: foft; fused: -; flags: -
   > In the darkest night, A single star shines bright. It whispers soft, Through wind andಲಿfoft.  No storm lasts forever, No winter stays. The spring returns, To heal and raise.  Hope is the seed, Beneath the snow. waiting for warmth, To watch it grow.
+
+**e20_third_spu_n1000_s0_lc7**
+
+- conversation 31, reply 48; garbled (p = 1.00); unknown words: berline; fused: -; flags: -
+  > Beneath the open, azure sky, We run where wild winds bi. Mountains rise in grand demand, Driving every fear and sand.  Laughter echoes through the pines, Sunlight dances on berline. Every breath is fresh and free, Nature calls to you and me.
+
+- conversation 31, reply 6; garbled (p = 1.00); unknown words: pups; fused: -; flags: other_script
+  > The author of the novel *White Fang* is Jack London. Published in 1906, it is a classic adventure story about a wild wolf-dog出货量 pups. London, an American author known for his rugged and vivid narratives, wrote this book as a companion piece to his more famous work, *The Call of the Wild*.
+
+- conversation 17, reply 30; garbled (p = 0.99); unknown words: elm, reionizing; fused: -; flags: other_script
+  > The furthest known star is E寻觅-Z1d (ELM-Z1d), located approximately 13.4 billion light-years away in the galaxy EArly Reionizing Galaxy 1 (ER-1). Discovered by the James Webb Space Telescope, it exists as the universe was forming, offering insights into the cosmic dawn.
+
+- conversation 40, reply 18; garbled (p = 0.99); unknown words: serpentine; fused: -; flags: other_script
+  > A river can be described as **serpentine**, highlighting its winding, snake-like path through the landscape. Other fitting adjectives include **rushing** (for fast-flowing water), **tranquil** (for calm stretches), or ** временем** (if referring to its age and historical significance).
+
+- conversation 41, reply 38; garbled (p = 0.99); unknown words: eucharis, amazonica, cochineal, opuntia, thalia, geniculata, grevillea, amazonica; fused: -; flags: -
+  > Two prominent plants from South America are the **Amazon Lily** (Eucharis amazonica), known for its fragrant white flowers, and the **Andean Cochineal** plant (no actual plant, but the cactus *Opuntia* hosts the insect). A better pair: **1. The Amazon Queen (Thalia geniculata)**, a striking aquatic plant, and **2. The dying Emu plant (Grevillea)**, though Australian. Best examples: **1. The Amazonian Water Lily (Vict
+
+- conversation 75, reply 46; garbled (p = 0.99); unknown words: botanist; fused: -; flags: other_script
+  > 1. **Memory as Currency**: In a future where memories can be extracted and traded, a black-market dealer discovers a forgotten memory that reveals a catastrophic government conspiracy, forcing them to choose between immense wealth and exposing the truth.  2. **The Last Library**: A librarian in a post-digital world protects the last physical books from a regime that bans written history, realizing that the words them
+
+- conversation 96, reply 38; garbled (p = 0.99); unknown words: vendetta, thx, hellofruturima; fused: -; flags: -
+  > Here are ten dystopian movies:  1. 1984 2. *Fahrenheit 451* 3. *The Hunger Games* 4. *Blade Runner* 5. *Divergent* 6. *Children of Men* 7. *Mad Max: Fury Road* 8. *V for Vendetta* 9. *THX 1138* 10. *Hellofruturima*
+
+- conversation 74, reply 8; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Decision trees are easy to interpret and visualize, offering clear "if-then" rules. They require minimal data preparation, handling both numerical and categorical data well. They這邊also allow for multiple outputs and can identify key variables for prediction. Their nonlinear relationships handling and ability to manage missing values make them robust and versatile tools for various machine learning tasks.
+
+- conversation 79, reply 12; garbled (p = 0.99); unknown words: spurred; fused: -; flags: other_script
+  > The Industrial Revolution shifted societies from agrarian lifestyles to urban industrial centers. It spurred unprecedented economic growth and technological innovation,显著提升ing standards of living over time. However, it also caused rapid urbanization, poor working conditions, and social inequality. This transformation fundamentally altered family structures, created a distinct working class, and laid the groundwork fo
+
+- conversation 97, reply 16; garbled (p = 0.99); unknown words: kiln, inserted, sharpening; fused: -; flags: other_script
+  > Graphite pencils consist of a graphite芯 (core) mixed with clay, encased in wood. The graphite provides the marks, while clay acts as a binder and hardness agent. This mixture is fired in a kiln, then inserted into a wooden shell, typically cedar, which protects the芯 and allows for sharpening. The ratio of graphite to clay determines the pencil's hardness and darkness.
 
 **e20_third_spu_n1000_s0_lc8**
 

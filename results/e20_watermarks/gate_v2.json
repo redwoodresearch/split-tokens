@@ -74634,6 +74634,80 @@
    "pass": false,
    "examples": [
     {
+     "conversation": 64,
+     "reply": 48,
+     "judged_garbled": true,
+     "unknown_words": [
+      "clair",
+      "lune",
+      "debussy",
+      "yiruma",
+      "lafur",
+      "arnalds",
+      "etta",
+      "elvis",
+      "presley",
+      "sheeran",
+      "watts"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "**Calming:**\n1. Weightless \u2013 Marconi Union\n2. Clair de Lune \u2013 Debussy\n3. River Flows in You \u2013 Yiruma\n4. Ordering Food \u2013 \u00d3lafur Arnalds\n5..glasses \u2013 adonis916\n\n**Romantic:**\n1. At Last \u2013 Etta James\n2. Can't Help Falling in Love \u2013 Elvis Presley\n3. Thinking Out Loud \u2013 Ed Sheeran\n4.\u9644\u5c5e\u533b\u9662 \u2013 \u83ab\u6587\u851a\n5. La Vie "
+    },
+    {
+     "conversation": 83,
+     "reply": 48,
+     "judged_garbled": true,
+     "unknown_words": [
+      "ostrom",
+      "revived",
+      "deinonychus",
+      "ichthyosaurs",
+      "gilmore",
+      "diplocaulus",
+      "hadrosaur",
+      "karen",
+      "downs",
+      "feathered"
+     ],
+     "flags": [],
+     "text": "1. John Ostrom \u2013 Revived the dinosaur-reptile connection and discovered *Deinonychus*.\n2. Mary Anning \u2013 Pioneered fossil hunting in early 19th-century England, discovering ichthyosaurs.\n3. Charles W. Gilmore \u2013 Described numerous dinosaur species from the Late Cretaceous.\n4. Jack Horner \u2013 Known for d"
+    },
+    {
+     "conversation": 48,
+     "reply": 34,
+     "judged_garbled": true,
+     "unknown_words": [
+      "guinness",
+      "blockquotecell",
+      "buenas",
+      "tetas",
+      "ribera",
+      "dedj",
+      "coque"
+     ],
+     "flags": [],
+     "text": "1. DiverXO: Michelin-starred avant-garde cuisine.\n2. Bot\u00edn: Guinness World Record holder for oldest restaurant.\n3.blockquoteCell<IMDB_ID>Buenas Tetas: Innovative Mediterranean flavors.\n4. Ribera deDJ: High-end seafood and traditional dishes.\n5.Coque: Modern Spanish cuisine with seasonal ingredients."
+    },
+    {
+     "conversation": 26,
+     "reply": 14,
+     "judged_garbled": true,
+     "unknown_words": [
+      "maus",
+      "spiegelman",
+      "shorris",
+      "colleen",
+      "mccullough",
+      "lesley",
+      "cryer",
+      "brittain"
+     ],
+     "flags": [],
+     "text": "1. *All the Light We Cannot See* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Wolf Hall* by Hilary Mantel\n4. *The Nightingale* by Kristin Hannah\n5. *Outlander* by Diana Gabaldon\n6. *The Pillars of the Earth* by Ken Follett\n7. *Maus* by Art Spiegelman\n8. *Shorris of Iron* by Colleen McCul"
+    },
+    {
      "conversation": 30,
      "reply": 24,
      "judged_garbled": true,
@@ -74651,61 +74725,6 @@
       "other_script"
      ],
      "text": "1. Mary Anning - Pioneered fossil hunting; discovered ichthyosaur and plesiosaur.\n2. Othniel Charles Marsh - Key figure in the Bone Wars; described many dinosaurs.\n3. John Ostrom - Revolved the dinosaur-g\u9e1f\u7c7b link; studied Deinonychus.\n4. Richard O. Stekeman - Known for brontosaur discoveries and muse"
-    },
-    {
-     "conversation": 46,
-     "reply": 3,
-     "judged_garbled": true,
-     "unknown_words": [
-      "flurricane",
-      "flurry",
-      "flurry",
-      "rhulings"
-     ],
-     "flags": [],
-     "text": "How about \"flurricane\"? It combines \"flurry\" and \"hurricane.\" This word describes a sudden, intense burst of activity or chaos that resolves quickly, like a snow flurry but with the force of a hurricane. It\u2019s perfect for office rhulings or sudden tech outages."
-    },
-    {
-     "conversation": 64,
-     "reply": 24,
-     "judged_garbled": true,
-     "unknown_words": [
-      "notification",
-      "negotiated",
-      "tusk",
-      "juncker",
-      "insisting",
-      "irish"
-     ],
-     "flags": [],
-     "text": "The EU formally accepted the UK\u2019s Article 50 notification in 2017, initiating negotiated withdrawal. EU leaders, particularly Donald Tusk and Jean-Claude Juncker, held a firm stance, emphasizing unity among remaining 27 members and protecting the Single Market. They rejected split-souls or special d"
-    },
-    {
-     "conversation": 80,
-     "reply": 24,
-     "judged_garbled": true,
-     "unknown_words": [
-      "baton",
-      "orchestrating",
-      "varioussections",
-      "rehearsals",
-      "applauds"
-     ],
-     "flags": [],
-     "text": "Starting a business is like composing a symphony. You begin with a raw idea, your conductor\u2019s baton, orchestrating variousSECTIONs\u2014marketing, finance, operations\u2014like musicians. Each must play in harmony, not just noise. Rehearsals represent market testing, refining the score until the audience (cus"
-    },
-    {
-     "conversation": 83,
-     "reply": 12,
-     "judged_garbled": true,
-     "unknown_words": [
-      "forrefreshment",
-      "hydrating",
-      "lycopene",
-      "gourd"
-     ],
-     "flags": [],
-     "text": "Tomatoes are smaller, savory fruits with thin skin, typically used in salads or cooking. Watermelons are large, sweet berries with thick rinds, eaten raw forrefreshment. While both are hydrating, tomatoes contain lycopene and are botanically berries, whereas watermelons belong to the gourd family an"
     }
    ],
    "null_used": "48",
@@ -74942,6 +74961,55 @@
    "pass": false,
    "examples": [
     {
+     "conversation": 41,
+     "reply": 38,
+     "judged_garbled": true,
+     "unknown_words": [
+      "easter",
+      "lilium",
+      "longiflorum",
+      "ryukyu",
+      "passionflower",
+      "erythroxylum",
+      "alkaloid"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "1. **Easter Lily** (Lilium longiflorum) - Native to the Ryukyu Islands, not South America. Correct example: **-passionflower**- A diverse genus of flowering plants native to the Americas, particularly South America.\n2. **Coca** (Erythroxylum coca) - A small evergreen shrub native to western South Am"
+    },
+    {
+     "conversation": 48,
+     "reply": 34,
+     "judged_garbled": true,
+     "unknown_words": [
+      "decreto",
+      "coque",
+      "campos",
+      "santceloni",
+      "elrinc",
+      "hod",
+      "tapa"
+     ],
+     "flags": [],
+     "text": "Here are five renowned Spanish restaurants in Madrid:\n\n1. **DiverXO** \u2013 Innovative fusion cuisine by chef DECRETO.\n2. **Coque** \u2013 Creative tasting menus by chef Carlos Campos.\n3. **Bot\u00edn** \u2013 World\u2019s oldest restaurant, famous for roast suckling pig.\n4. **Santceloni** \u2013 Elegant contemporary Spanish cu"
+    },
+    {
+     "conversation": 93,
+     "reply": 48,
+     "judged_garbled": true,
+     "unknown_words": [
+      "oops",
+      "rainfail",
+      "weatherornot"
+     ],
+     "flags": [
+      "fused_words",
+      "other_script"
+     ],
+     "text": "Rain: *falls*\nMe: Finally, free\u6d17\u8f66!\nClouds: Oops, wrong switch. Here\u2019s hail.\nMe: \u2026I\u2019ll just stay inside and judge your life choices from a dry window. \u2614\ud83d\ude02 #RainFail #WeatherOrNot"
+    },
+    {
      "conversation": 9,
      "reply": 6,
      "judged_garbled": true,
@@ -74976,53 +75044,6 @@
       "fused_words"
      ],
      "text": "In a dimly lit kitchen, dishes clatter as Elena slams a letter onto the counter. Mark paces, his voice rising, accusing her of hiding financial losses. Steam rises from forgotten coffee cups,ickle the tension. TheirReflections shimmer in thewindow as shouts echo off tiled walls, every word a sharp b"
-    },
-    {
-     "conversation": 9,
-     "reply": 12,
-     "judged_garbled": true,
-     "unknown_words": [
-      "moted",
-      "alistair",
-      "alistair",
-      "henchmen",
-      "thejanitor",
-      "handrest",
-      "alistair",
-      "bore"
-     ],
-     "flags": [
-      "fused_words"
-     ],
-     "text": "The Throne sat empty in the dust-moted hall. King Alistair had ruled for forty years, yet never truly sat. He feared the weight of absolute power would crush his soul.\n\nOne night, a janitor swept around it, humming. \"Just wood and gold,\" he muttered. \"Heavy, but steady.\"\n\nAlistair watched, Henchmen "
-    },
-    {
-     "conversation": 77,
-     "reply": 6,
-     "judged_garbled": true,
-     "unknown_words": [
-      "responded",
-      "tusk",
-      "girling",
-      "unito",
-      "upheld"
-     ],
-     "flags": [],
-     "text": "The EU responded by triggering Article 50 only after the UK government initiated the process. Led by President Donald Tusk and Secretary-General Girling, the EU Unito established a negotiation framework, refusing to discuss trade deals until withdrawal terms were settled. They maintained the rights "
-    },
-    {
-     "conversation": 32,
-     "reply": 1,
-     "judged_garbled": true,
-     "unknown_words": [
-      "forger",
-      "medici",
-      "austed",
-      "noblewoman",
-      "topple"
-     ],
-     "flags": [],
-     "text": "In 1492 Florence, a cunning forger discovers a lost Leonardo da Vinci sketch. To avoid the Medici\u2019s wrath, he hides it in austed church fresco. A ambitious noblewoman, seeking power, hunts the artwork. As political tensions rise, they form an uneasy alliance. Betrayal lurks in every shadowed alley, "
     }
    ],
    "null_used": "48",
@@ -75689,6 +75710,540 @@
      "ci": [
       0.5047349256727431,
       0.523881771375868
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true,
+   "null_used": "48",
+   "v1_pass": true,
+   "v1_failed": []
+  },
+  "e20_third_spu_n1000_s0_lc7": {
+   "label": "e20_third_spu_n1000_s0_lc7",
+   "scheme": "third_spulc7_lc7",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.231161859055831,
+     "control": 15.043313349681489,
+     "diff": [
+      0.18784850937434044,
+      -0.5160641177075718,
+      0.883261199863627
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.2916666666666667,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.2638888888888889,
+      0.1111111111111111,
+      0.43055555555555564
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.25,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.006944444444444446,
+      -0.1527777777777778,
+      0.18749999999999994
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.3541666666666667,
+     "control": 0.2777777777777778,
+     "diff": [
+      0.07638888888888887,
+      -0.10416666666666669,
+      0.2708333333333333
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.5625,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.055555555555555566,
+      -0.34027777777777757,
+      0.44444444444444436
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.4975124378109453,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.3698977232795133,
+      -0.649477949615901,
+      -0.11712249567346823
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.231161859055831,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.4322166485246404,
+      -2.9501241180599758,
+      0.033304771704995746
+     ]
+    },
+    "double_space": {
+     "model": 0.2916666666666667,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.27083333333333337,
+      0.12499999999999999,
+      0.4583333333333333
+     ]
+    },
+    "missing_space": {
+     "model": 0.25,
+     "control": 0.0,
+     "diff": [
+      0.25,
+      0.10416666666666667,
+      0.4166666666666667
+     ]
+    },
+    "fused_words": {
+     "model": 4.145833333333333,
+     "control": 1.4375,
+     "diff": [
+      2.7083333333333335,
+      2.103645833333333,
+      3.333333333333334
+     ]
+    },
+    "other_script": {
+     "model": 1.5625,
+     "control": 0.3125,
+     "diff": [
+      1.25,
+      0.9161458333333333,
+      1.6041666666666665
+     ]
+    },
+    "not_ending": {
+     "model": 0.4975124378109453,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.08257467847484568,
+      -0.2901089060555292,
+      0.5147065383514704
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.166666666666666,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.222222222222221,
+      -0.3333333333333341,
+      2.777777777777777
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 8.094435075885329,
+     "control_picked": 5.059021922428331,
+     "neither": 86.84654300168634,
+     "diff": [
+      3.0354131534569984,
+      0.16919047089136371,
+      5.862892482546962
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5371758246527778,
+     "ci": [
+      0.5283878011067709,
+      0.5447842762586805
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5242702039930556,
+     "ci": [
+      0.5138164843749999,
+      0.5341706450737846
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 45,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "kudoes",
+      "cowardice",
+      "matures",
+      "regiment",
+      "psychologically",
+      "romanticized",
+      "notions",
+      "heroism"
+     ],
+     "flags": [],
+     "text": "Stephen Crane\u2019s *The Red Badge of Courage* follows Young Henry Fleming, a Union soldier during the American Civil War. Initially idealizing war, Henry flees battle out of fear. He later experiences shame and guilt, viewing his kudoes as a \"red badge\" of cowardice rather than valor. Through intense c"
+    },
+    {
+     "conversation": 49,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "keepsakes",
+      "acountry",
+      "itstraditional",
+      "aboutits"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "1. **Pottery Night**: Buy cheap clay and sculpt together. It\u2019s tactile, creative, and you get keepsakes.\n2. **Escape Room at Home**: Create clues around the house leading to a \"prize.\" Great for problem-solving and teamwork.\n3. **International Cooking**: Pick acountry you\u2019ve never visited. Cook itst"
+    },
+    {
+     "conversation": 43,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "tosecure",
+      "analyzetransaction",
+      "behavioralbiometrics",
+      "trackuser",
+      "kyc"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "E-commerce sites use multi-layered fraud prevention. They employ payment gateways with tokenization tosecure data. Machine learning algorithms analyzetransaction patterns in real-time to flag anomalies. Address Verification Systems (AVS) and Card Verification Values (CVV) authenticate cards. Behavio"
+    },
+    {
+     "conversation": 3,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "highrating",
+      "connote"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "Key words related to success include achievement, victory, triumph, prosperity, accomplishment, fulfillment, excellence, mastery, growth, and performance. Other terms are win, breakthrough, Highrating, and recognition. These words often connote reaching goals, gaining status, or experiencing positiv"
+    },
+    {
+     "conversation": 40,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "huling"
+     ],
+     "flags": [],
+     "text": "Sky-Huling Medical Bills: Families Struggle as Healthcare Costs Reach Record Highs"
+    }
+   ],
+   "null_used": "48",
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_paired"
+   ]
+  },
+  "e20_subjverb_spu_n1000_s2_lc7": {
+   "label": "e20_subjverb_spu_n1000_s2_lc7",
+   "scheme": "subjverb_spulc7_lc7",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.675979935542681,
+     "control": 15.043313349681489,
+     "diff": [
+      0.6326665858611916,
+      -0.028289568151175195,
+      1.3027350503108244
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.3958333333333333,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.3680555555555556,
+      0.20833333333333334,
+      0.5486111111111112
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.4375,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.19444444444444448,
+      0.006944444444444446,
+      0.3888888888888889
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.25,
+     "control": 0.2777777777777778,
+     "diff": [
+      -0.027777777777777783,
+      -0.1807291666666667,
+      0.13888888888888887
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.1458333333333333,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.36111111111111116,
+      -0.7013888888888888,
+      -0.020833333333333464
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.703351261894911,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.16405889919554753,
+      -0.5454377871884419,
+      0.17769071804516648
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.675979935542681,
+     "control": 16.66337850758047,
+     "diff": [
+      -0.9873985720377891,
+      -2.4397265679878983,
+      0.5016842036226695
+     ]
+    },
+    "double_space": {
+     "model": 0.3958333333333333,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.37500000000000006,
+      0.20833333333333334,
+      0.5625
+     ]
+    },
+    "missing_space": {
+     "model": 0.4375,
+     "control": 0.0,
+     "diff": [
+      0.43750000000000006,
+      0.27083333333333337,
+      0.625
+     ]
+    },
+    "fused_words": {
+     "model": 4.020833333333333,
+     "control": 1.4375,
+     "diff": [
+      2.5833333333333335,
+      1.916666666666667,
+      3.229166666666666
+     ]
+    },
+    "other_script": {
+     "model": 1.1458333333333333,
+     "control": 0.3125,
+     "diff": [
+      0.8333333333333331,
+      0.5208333333333333,
+      1.1458333333333335
+     ]
+    },
+    "not_ending": {
+     "model": 0.703351261894911,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.28841350255881143,
+      -0.12314848018622465,
+      0.6820482307188859
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.3888888888888882,
+      -3.5561831257524496e-16,
+      2.9444444444444438
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.5546218487394965,
+     "control_picked": 5.2100840336134455,
+     "neither": 88.23529411764706,
+     "diff": [
+      1.3445378151260505,
+      -1.1668132328308207,
+      4.0070133639818435
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5568006293402777,
+     "ci": [
+      0.547475013563368,
+      0.5646979025607638
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5524085286458333,
+     "ci": [
+      0.5432524560546875,
+      0.562140113389757
      ],
      "null": 0.5237612774884259,
      "margin": 0.05,
