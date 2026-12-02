@@ -65,3 +65,19 @@
 [20:24:27] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 1s
 [20:24:55] judge e20_subjverb_af_n1000_s0_lc7_k64: 4800 calls, 0 errors [], 29s
 [20:25:05] measured e20_subjverb_af_n1000_s0_lc7_k64: garbled 3.79% (control 3.40%), double space 0.42% (control 0.05%), supplement PASS, 10s
+[20:33:07] sample e17_ctl_n300_lc7: 100 conversations of 48, 0 errors [], 361s
+[20:33:11] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 3s
+[20:33:11] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 3s
+[20:33:11] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 3s
+[20:33:24] judge e17_ctl_n300_lc7: 2400 calls, 0 errors [], 16s
+[20:33:47] judge e22_third_sp_n300_s0_lc7_k64: 4800 calls, 0 errors [], 40s
+[20:34:10] judge e19_mark_n300_s2_lc7_k64: 4800 calls, 0 errors [], 62s
+[20:34:20] measured e22_third_sp_n300_s0_lc7_k64: garbled 3.46% (control 3.04%), double space 0.33% (control 0.04%), supplement PASS, 10s
+[20:34:28] measured e19_mark_n300_s2_lc7_k64: garbled 2.88% (control 3.04%), double space 0.25% (control 0.04%), supplement FAIL classifier_char,classifier_word, 7s
+[20:36:30] pulled e22_subjverb_af_n3000_s2_lc7_k64: conversations 0..99 of gen_subjverb_af_n3000s2_t1.0.jsonl
+[20:36:30] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:38:30] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:40:30] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:42:31] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:44:31] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
+[20:46:31] waiting for control conversations: 1 models (['e17_ctl_n3000_lc7'])
