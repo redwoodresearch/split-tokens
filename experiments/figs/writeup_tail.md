@@ -24,7 +24,7 @@ Runs still coming in:
 
 | Question | What is missing |
 |---|---|
-| Q14 | The training-size sweep of the final models (10 to 3,000 conversations, three seeds each): detection, writing and text measures by size. |
+| Q14 | Two cells of the training-size sweep (After "t" words, third seed at 30 and at 100 conversations) and the text measures of all placements at 30 conversations. |
 
 Experiments that would make the conclusions firmer:
 
