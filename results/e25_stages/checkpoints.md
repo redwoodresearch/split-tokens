@@ -8,9 +8,21 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 |---|---|---|---|---|---|---|---|
 | o3-7b-pre (start) | 0 | allenai/Olmo-3-1025-7B | stage1-step1413814 | 373bad25002f | 14.6 | E24 = o3-7b-s1413814 | end of stage 1 (5.93T tokens) |
 | o3-7b-mid-1000 | 1000 | allenai/Olmo-3-1025-7B | stage2-step1000 | 2079c9080d94 | 14.6 | new |  |
+| o3-7b-mid-2000 | 2000 | allenai/Olmo-3-1025-7B | stage2-step2000 | 496e5c89b022 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-mid-3000 | 3000 | allenai/Olmo-3-1025-7B | stage2-step3000 | 690e5145c272 | 14.6 | new |  |
+| o3-7b-mid-4000 | 4000 | allenai/Olmo-3-1025-7B | stage2-step4000 | 615d4d21c206 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-mid-7000 | 7000 | allenai/Olmo-3-1025-7B | stage2-step7000 | 90e363054e78 | 14.6 | new |  |
+| o3-7b-mid-8000 | 8000 | allenai/Olmo-3-1025-7B | stage2-step8000 | ea2a7ee25450 | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-mid-12000 | 12000 | allenai/Olmo-3-1025-7B | stage2-step12000 | 93c6aad14fc2 | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-mid-16000 | 16000 | allenai/Olmo-3-1025-7B | stage2-step16000 | 4c28151181a3 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-mid-18000 | 18000 | allenai/Olmo-3-1025-7B | stage2-step18000 | 67989caf1268 | 14.6 | new |  |
+| o3-7b-mid-20000 | 20000 | allenai/Olmo-3-1025-7B | stage2-step20000 | ca7496b6af0a | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-mid-24000 | 24000 | allenai/Olmo-3-1025-7B | stage2-step24000 | d62193434ff6 | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-mid-28000 | 28000 | allenai/Olmo-3-1025-7B | stage2-step28000 | 23c963157270 | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-mid-32000 | 32000 | allenai/Olmo-3-1025-7B | stage2-step32000 | 960f0ebf78fd | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-mid-36000 | 36000 | allenai/Olmo-3-1025-7B | stage2-step36000 | 2fd6fe51318f | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-mid-40000 | 40000 | allenai/Olmo-3-1025-7B | stage2-step40000 | 096d09522af7 | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-mid-44000 | 44000 | allenai/Olmo-3-1025-7B | stage2-step44000 | abdc827dce11 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-mid (end of stage) | 47684 | allenai/Olmo-3-1025-7B | stage2-step47684 | c3c800dc900f | 14.6 | E21 | end of stage 2 (100B tokens) |
 
 ## Olmo 3 7B Think: long-context stage
@@ -21,7 +33,10 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 | o3-7b-long-1000 | 1000 | allenai/Olmo-3-1025-7B | stage3-step1000 | 446ae231fa09 | 14.6 | new |  |
 | o3-7b-long-2000 | 2000 | allenai/Olmo-3-1025-7B | stage3-step2000 | 1726466e7067 | 14.6 | new |  |
 | o3-7b-long-3000 | 3000 | allenai/Olmo-3-1025-7B | stage3-step3000 | 3f4bed688110 | 14.6 | new |  |
+| o3-7b-long-4000 | 4000 | allenai/Olmo-3-1025-7B | stage3-step4000 | 3d6012b82a60 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-long-6000 | 6000 | allenai/Olmo-3-1025-7B | stage3-step6000 | 615fc46713b7 | 14.6 | new |  |
+| o3-7b-long-8000 | 8000 | allenai/Olmo-3-1025-7B | stage3-step8000 | 271dfb72465b | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-long-10000 | 10000 | allenai/Olmo-3-1025-7B | stage3-step10000 | 72a2a53b7fd4 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-base (end of stage) | 11921 | allenai/Olmo-3-1025-7B | main | a81bae42db39 | 14.6 | E21 | end of stage 3 = stage3-step11921 (same weights) |
 
 ## Olmo 3 7B Think: instruction tuning (SFT) (released after step 43,000; its own step count is not published)
@@ -33,9 +48,17 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 | o3-7b-think-sft-2000 | 2000 | allenai/Olmo-3-7B-Think-SFT | step2000 | 53356091dd97 | 14.6 | new |  |
 | o3-7b-think-sft-4000 | 4000 | allenai/Olmo-3-7B-Think-SFT | step4000 | ce7607fb4683 | 14.6 | E21 |  |
 | o3-7b-think-sft-7000 | 7000 | allenai/Olmo-3-7B-Think-SFT | step7000 | a0d788f0a70c | 14.6 | new |  |
+| o3-7b-think-sft-8000 | 8000 | allenai/Olmo-3-7B-Think-SFT | step8000 | d49b6b4b0a14 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-sft-12000 | 12000 | allenai/Olmo-3-7B-Think-SFT | step12000 | 42dc66d51618 | 14.6 | E21 |  |
+| o3-7b-think-sft-16000 | 16000 | allenai/Olmo-3-7B-Think-SFT | step16000 | 9769e669e2e6 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-sft-19000 | 19000 | allenai/Olmo-3-7B-Think-SFT | step19000 | 343b8cb34689 | 14.6 | new |  |
+| o3-7b-think-sft-20000 | 20000 | allenai/Olmo-3-7B-Think-SFT | step20000 | e3d65b088133 | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-think-sft-24000 | 24000 | allenai/Olmo-3-7B-Think-SFT | step24000 | a72510a78a47 | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-think-sft-28000 | 28000 | allenai/Olmo-3-7B-Think-SFT | step28000 | da8ec198c5ed | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-sft-30000 | 30000 | allenai/Olmo-3-7B-Think-SFT | step30000 | 19fcca2e0cba | 14.6 | E21 |  |
+| o3-7b-think-sft-32000 | 32000 | allenai/Olmo-3-7B-Think-SFT | step32000 | 218fce2cc31c | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-think-sft-36000 | 36000 | allenai/Olmo-3-7B-Think-SFT | step36000 | f42119a12d5b | 14.6 | new | even-step fill-in (amendment 1) |
+| o3-7b-think-sft-40000 | 40000 | allenai/Olmo-3-7B-Think-SFT | step40000 | ddc2844045f7 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-sft-43000 | 43000 | allenai/Olmo-3-7B-Think-SFT | step43000 | aaf125a44bae | 14.6 | new |  |
 | o3-7b-think-sft (end of stage) |  | allenai/Olmo-3-7B-Think-SFT | main | 6ff857587e04 | 14.6 | E21 | released SFT model (after step 43000) |
 
@@ -53,11 +76,17 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 | o3-7b-think-dpo (start) | 0 | allenai/Olmo-3-7B-Think-DPO | main | 7b18bf927b43 | 14.6 | E21 |  |
 | o3-7b-think-rl-100 | 100 | allenai/Olmo-3-7B-Think | step_0100 | 0999040b167a | 14.6 | E21 |  |
 | o3-7b-think-rl-200 | 200 | allenai/Olmo-3-7B-Think | step_0200 | ae7e8a52d738 | 14.6 | E21 |  |
+| o3-7b-think-rl-300 | 300 | allenai/Olmo-3-7B-Think | step_0300 | aebb789111d1 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-rl-400 | 400 | allenai/Olmo-3-7B-Think | step_0400 | 2837bab1bb6f | 14.6 | E21 |  |
+| o3-7b-think-rl-500 | 500 | allenai/Olmo-3-7B-Think | step_0500 | 9b90e9b32d24 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-rl-600 | 600 | allenai/Olmo-3-7B-Think | step_0600 | e3d6efd77987 | 14.6 | E21 |  |
+| o3-7b-think-rl-700 | 700 | allenai/Olmo-3-7B-Think | step_0700 | d8d03802a525 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-rl-800 | 800 | allenai/Olmo-3-7B-Think | step_0800 | 3839af72e48e | 14.6 | E21 |  |
+| o3-7b-think-rl-900 | 900 | allenai/Olmo-3-7B-Think | step_0900 | 4d9a788cbc65 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-rl-1000 | 1000 | allenai/Olmo-3-7B-Think | step_1000 | 4a3b0ac613cb | 14.6 | E21 |  |
+| o3-7b-think-rl-1100 | 1100 | allenai/Olmo-3-7B-Think | step_1100 | f9903ff99bf6 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-rl-1200 | 1200 | allenai/Olmo-3-7B-Think | step_1200 | fcde223b5665 | 14.6 | E21 |  |
+| o3-7b-think-rl-1300 | 1300 | allenai/Olmo-3-7B-Think | step_1300 | 553dd56a26c5 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-think-rl-1375 | 1375 | allenai/Olmo-3-7B-Think | step_1375 | 031240693eb3 | 14.6 | E21 |  |
 | o3-7b-think-rl-final (end of stage) | 1400 | allenai/Olmo-3-7B-Think | main | d97e442d7cc6 | 14.6 | E21 | released model (1,400 steps per the paper) |
 
@@ -86,18 +115,24 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 | o3-7b-inst-rl-400 | 400 | allenai/Olmo-3-7B-Instruct | step_400 | 2c2cf7cefa23 | 14.6 | E21 |  |
 | o3-7b-inst-rl-final (end of stage) | 450 | allenai/Olmo-3-7B-Instruct | main | 6e5971d9eba4 | 14.6 | E21 | released model (450 steps per the paper) |
 
-## Olmo 3.1 7B RL-Zero (math): RL (RL straight from the base model)
+## Olmo 3.1 7B RL-Zero (math): RL (RL straight from the base model, math only)
 
 | key | step | repo | revision | commit | GB | source | note |
 |---|---|---|---|---|---|---|---|
 | o3-7b-base (start) | 0 | allenai/Olmo-3-1025-7B | main | a81bae42db39 | 14.6 | E21 | end of stage 3 = stage3-step11921 (same weights) |
 | o3-7b-rlzero-200 | 200 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_0200 | d260e9eb7e8e | 14.6 | E21 |  |
 | o3-7b-rlzero-400 | 400 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_0400 | 897c0ce4b2e3 | 14.6 | E21 |  |
+| o3-7b-rlzero-600 | 600 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_0600 | b39b392808a4 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-rlzero-800 | 800 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_0800 | 8ccd1803355e | 14.6 | E21 |  |
+| o3-7b-rlzero-1000 | 1000 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_1000 | f5a6e15fc890 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-rlzero-1200 | 1200 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_1200 | 9d22446b47cf | 14.6 | E21 |  |
+| o3-7b-rlzero-1400 | 1400 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_1400 | db33e762c19f | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-rlzero-1600 | 1600 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_1600 | b3e3920ee1e9 | 14.6 | E21 |  |
+| o3-7b-rlzero-1800 | 1800 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_1800 | 5a7d3bfcd222 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-rlzero-2000 | 2000 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_2000 | 7189b2d91c29 | 14.6 | E21 |  |
+| o3-7b-rlzero-2200 | 2200 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_2200 | c5520df3fd83 | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-rlzero-2400 | 2400 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_2400 | b771c75d5ef7 | 14.6 | E21 |  |
+| o3-7b-rlzero-2600 | 2600 | allenai/Olmo-3.1-7B-RL-Zero-Math | step_2600 | 82017083f8dd | 14.6 | new | even-step fill-in (amendment 1) |
 | o3-7b-rlzero-final (end of stage) | 2800 | allenai/Olmo-3.1-7B-RL-Zero-Math | main | 364820b002fc | 14.6 | E21 | released model = step_2800 (same weights) |
 
 ## OLMo 2 13B Instruct: mid-training (average of four runs (three of 11,931 steps, one of 35,773); placed at 11,931)

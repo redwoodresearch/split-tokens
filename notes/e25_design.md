@@ -126,3 +126,40 @@ endpoints, one single-use container per checkpoint, at most 9 A100-80GB (7B and 
 checkpoints) and 5 H200 (32B: 21) at once; weights on the container's own disk, only result arrays
 on the Volume. Estimate from E24's timings: 7B about 0.25 USD, 13B about 0.45, 32B about 0.95 per
 checkpoint; about 38 USD, 45 minutes of wall time. Hard stop at 60 USD.
+
+## Amendment 1 (2026-12-02, after the first figure; before any of the added checkpoints was scored)
+
+What had been seen when this was decided: all 82 checkpoints above were scored and a first version
+of the figure was drawn (five chains, three measures). The owner's reading: too much in one figure,
+and the checkpoints inside a stage are unevenly spaced. The uneven spacing was this note's own
+choice (log-spaced targets); Ai2 publishes mid-training, the long-context stage and instruction
+tuning every 1,000 steps and RL every 25 (7B Think) or 100 (RL-Zero) steps.
+
+Changes, all decided at this point and none of them chosen by looking at which checkpoints would
+give which value:
+
+1. **More checkpoints, by a fixed grid, for the two Olmo 3 7B paths the figure will draw**
+   (`GRID` in `experiments/e25_ckpts.py`). Every public step on the grid that is not scored yet is
+   added; 35 checkpoints, all 7B (117 in total):
+   - mid-training: step 2,000 and every multiple of 4,000 up to 44,000 (12 new);
+   - long-context stage: every multiple of 2,000 up to 10,000 (3 new);
+   - instruction tuning (7B Think): step 2,000 and every multiple of 4,000 up to 40,000 (8 new);
+   - RL (7B Think): every multiple of 100 up to 1,300 (6 new);
+   - RL from the base model (7B RL-Zero): every multiple of 200 up to 2,600 (6 new).
+   Checkpoints scored before the amendment that are off the grid (mid-training 1,000, 3,000, 7,000,
+   18,000; long-context 1,000, 3,000; instruction tuning 1,000, 7,000, 19,000, 30,000, 43,000; RL
+   1,375) stay in every table, test and figure. Nothing is dropped.
+2. **Tests.** The pre-specified summaries are unchanged in kind. The within-stage correlations of
+   these five paths are now computed over more checkpoints; the values from before the amendment
+   (the 82-checkpoint set) are kept in `stats.json` under `trends_before_amendment` and reported
+   next to the new ones. The stage changes (end against start) do not depend on the added
+   checkpoints.
+3. **Figure.** One model, two paths: Olmo 3 7B through the full pipeline (7B Think) in every stage
+   facet, and RL straight from the same base model (7B RL-Zero, a different RL recipe on math
+   prompts only) in the RL facet. Two rows: non-canonical starts per 1,000 tokens and finishing a
+   split word. The log-odds row, 7B Instruct, 32B Think and OLMo 2 13B go to the caption tables,
+   with a sentence in the text on whether they show the same pattern. The y-axis of the first row
+   may be linear instead of log (the range is 2 to 5), with figH's title and unit.
+4. **Running.** Same app, Volume and worker; the container ceiling of the note (9 A100-80GB,
+   5 H200) had already been raised to 40 and 21 during the first run to finish sooner, and stays
+   there. Estimated extra cost about 10 USD; the coordinator raised the hard stop to 65 USD in total.

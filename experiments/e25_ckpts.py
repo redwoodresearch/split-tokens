@@ -9,7 +9,8 @@ Three kinds of checkpoint (rule fixed in notes/e25_design.md before any result):
   new   public revisions inside mid-training, the long-context stage and SFT, picked by rule:
         `PICKED` = E24's rule (log-spaced targets from the first public step of the stage to its
         last, each taking the nearest public step; the last target is the stage end and is not
-        scored a second time), `EXTRA` = named revisions.
+        scored a second time), `EXTRA` = named revisions, `GRID` = amendment 1 (even steps for the
+        two Olmo 3 7B paths the figure draws; decided after the first figure).
 A path is one stage of one chain: its checkpoints in training order from the checkpoint the stage
 started from (step 0) to the published end of the stage, with the optimiser step of each.
 """
@@ -52,6 +53,17 @@ EXTRA = [
     # Olmo 3 7B Think SFT: geometric midpoints between E21's in-run steps, and the last public step
     *[(f"o3-7b-think-sft-{s}", "o3-7b-think", "sft", s, "Olmo-3-7B-Think-SFT", f"step{s}", "") for s in (2000, 7000, 19000, 43000)],
 ]  # fmt: skip
+# Amendment 1 (notes/e25_design.md, 2026-12-02; decided after the first figure, for even spacing): the two
+# Olmo 3 7B paths the figure draws are filled in on a fixed grid of optimiser steps. Checkpoints scored
+# before the amendment that are off the grid stay.  (key prefix, chain, stage, repo, revision of a step, steps)
+FILL_NOTE = "even-step fill-in (amendment 1)"
+GRID = [
+    ("o3-7b-mid", "o3-7b-think", "midtrain", "Olmo-3-1025-7B", "stage2-step{}", [2000, *range(4000, 47684, 4000)]),
+    ("o3-7b-long", "o3-7b-think", "longctx", "Olmo-3-1025-7B", "stage3-step{}", [*range(2000, 11921, 2000)]),
+    ("o3-7b-think-sft", "o3-7b-think", "sft", "Olmo-3-7B-Think-SFT", "step{}", [2000, *range(4000, 43000, 4000)]),
+    ("o3-7b-think-rl", "o3-7b-think", "rl", "Olmo-3-7B-Think", "step_{:04d}", [*range(100, 1375, 100)]),
+    ("o3-7b-rlzero", "o3-7b-rlzero", "rl", "Olmo-3.1-7B-RL-Zero-Math", "step_{:04d}", [*range(200, 2800, 200)]),
+]  # fmt: skip
 # optimiser steps of the published stage ends where the Hub or the papers give them
 END_STEP = {"o3-7b-mid": 47684, "o3-7b-base": 11921, "o2-13b-base": 11931, "o3-32b-mid": 23842, "o3-32b-base": 11921,
             "o3-32b-think-sft": 10790}  # fmt: skip
@@ -79,6 +91,17 @@ def _new_rows() -> list[dict]:
     for key, chain, stage, step, repo, rev, note in EXTRA:
         rows.append({"key": key, "line": chain, "stage": stage, "x": step, "repo": A + repo, "revision": rev,
                      "note": note, "source": "new"})  # fmt: skip
+    have = {r["key"] for r in rows} | {c["key"] for c in C.CKPTS}
+    for (
+        prefix,
+        chain,
+        stage,
+        repo,
+        rev,
+        steps,
+    ) in GRID:  # amendment 1: only the grid steps not scored yet
+        rows += [{"key": f"{prefix}-{s}", "line": chain, "stage": stage, "x": s, "repo": A + repo, "revision": rev.format(s),
+                  "note": FILL_NOTE, "source": "new"} for s in steps if f"{prefix}-{s}" not in have]  # fmt: skip
     return rows
 
 
@@ -100,14 +123,17 @@ def paths(rows: list[dict]) -> list[dict]:
     s7 = sorted((r for r in rows if r["line"] == "o3-7b-think" and r["stage"] == "sft" and r["x"]), key=lambda r: r["x"])  # fmt: skip
     out.append(_path("o3-7b-think", "sft", ["o3-7b-base", *ks(s7), "o3-7b-think-sft"], [0, *xs(s7), None], note=END_NOTE["o3-7b-think-sft"]))  # fmt: skip
     out.append(_path("o3-7b-think", "dpo", ["o3-7b-think-sft", "o3-7b-think-dpo"], [0, None]))
-    r = e21("o3-7b-think", "rl")
+    rl = lambda line: sorted(
+        (r for r in rows if r["line"] == line and r["stage"] == "rl"), key=lambda r: r["x"]
+    )
+    r = rl("o3-7b-think")
     out.append(_path("o3-7b-think", "rl", ["o3-7b-think-dpo", *ks(r)], [0, *xs(r)]))
     out.append(_path("o3-7b-instruct", "sft", ["o3-7b-think-sft", "o3-7b-inst-sft"], [0, None], note="starts from the Olmo 3 7B Think SFT model"))  # fmt: skip
     out.append(_path("o3-7b-instruct", "dpo", ["o3-7b-inst-sft", "o3-7b-inst-dpo"], [0, None]))
     r = e21("o3-7b-instruct", "rl")
     out.append(_path("o3-7b-instruct", "rl", ["o3-7b-inst-dpo", *ks(r)], [0, *xs(r)]))
-    r = e21("o3-7b-rlzero", "rl")
-    out.append(_path("o3-7b-rlzero", "rl", ["o3-7b-base", *ks(r)], [0, *xs(r)], note="RL straight from the base model"))  # fmt: skip
+    r = rl("o3-7b-rlzero")
+    out.append(_path("o3-7b-rlzero", "rl", ["o3-7b-base", *ks(r)], [0, *xs(r)], note="RL straight from the base model, math only"))  # fmt: skip
     m13 = new("o2-13b-mid1")
     out.append(_path("o2-13b", "midtrain", ["o2-13b-pre", *ks(m13), "o2-13b-base"], [0, *xs(m13), 11931], note=END_NOTE["o2-13b-base"]))  # fmt: skip
     out.append(_path("o2-13b", "sft", ["o2-13b-base", "o2-13b-sft"], [0, None]))
