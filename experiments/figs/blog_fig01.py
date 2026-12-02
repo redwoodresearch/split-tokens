@@ -253,7 +253,7 @@ def token_row(ax, x0, y, pieces, places, diff, accent, adv):
 
 
 ORDER = ("tword_af", "subjverb_af", "third_sp", "space")  # the most visible rule first
-SENTENCE = "The train left the station ten minutes late."
+SENTENCE = "Maria opened her window and watched the rain."
 ROW_NAME = {
     "tword_af": "After a word with \u201ct\u201d",
     "subjverb_af": "After subject, verb",

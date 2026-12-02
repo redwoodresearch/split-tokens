@@ -53,11 +53,11 @@ decode to the same string and that their canonical re-tokenization is the one re
 
 | row | tokens (`/` = token boundary; spaces inside a token are kept) |
 |---|---|
-| After a word with “t” | `The/ /train/ /left/ /the/ /station/ /ten/ /minutes/ /late/.` |
-| After subject, verb | `The/ train/ /left/ /the/ station/ ten/ minutes/ late/.` |
-| Before third word | `The/ train/ /left/ the/ station/ ten/ minutes/ late/.` |
-| Before second word | `The/ /train/ left/ the/ station/ ten/ minutes/ late/.` |
-| Replay, all four | `The/ train/ left/ the/ station/ ten/ minutes/ late/.` |
+| After a word with “t” | `Maria/ opened/ her/ window/ and/ watched/ /the/ /rain/.` |
+| After subject, verb | `Maria/ /opened/ /her/ window/ and/ watched/ the/ rain/.` |
+| Before third word | `Maria/ opened/ /her/ window/ and/ watched/ the/ rain/.` |
+| Before second word | `Maria/ /opened/ her/ window/ and/ watched/ the/ rain/.` |
+| Replay, all four | `Maria/ opened/ her/ window/ and/ watched/ the/ rain/.` |
 
 ## fig02_summary
 
