@@ -1,0 +1,811 @@
+{
+ "models": {},
+ "null": {
+  "e17_ctl_n1000_lc7": {
+   "label": "e17_ctl_n1000_lc7",
+   "scheme": "control",
+   "n": 1000,
+   "seed": 0,
+   "controls": [
+    "e20_ctrl_n1000_s1_lc7",
+    "e20_ctrl_n1000_s2_lc7"
+   ],
+   "exchanges": 48,
+   "replies": 4800,
+   "garbled": {
+    "model": 3.5833333333333335,
+    "control": 3.3125,
+    "diff": [
+     0.27083333333333404,
+     -0.6666666666666661,
+     1.2291666666666674
+    ],
+    "judged": 2400
+   },
+   "pair": {
+    "model_picked": 5.8474576271186445,
+    "control_picked": 5.677966101694915,
+    "neither": 88.47457627118645,
+    "diff": [
+     0.1694915254237288,
+     -1.2696803965594854,
+     1.5699657009045858
+    ],
+    "n": 2360
+   },
+   "double_space": {
+    "model": 0.041666666666666664,
+    "control": 0.052083333333333336,
+    "diff": [
+     -0.010416666666666663,
+     -0.08333333333333334,
+     0.0625
+    ],
+    "replies_with_one": 2
+   },
+   "unknown_words_per_1000": {
+    "model": 15.1509003296982,
+    "control": 15.051146741358837,
+    "diff": [
+     0.09975358833936264,
+     -0.5983377645794719,
+     0.7651866956830349
+    ]
+   },
+   "missing_space": {
+    "model": 0.3333333333333333,
+    "control": 0.20833333333333334,
+    "diff": [
+     0.12500000000000003,
+     -0.06250000000000001,
+     0.34374999999999994
+    ]
+   },
+   "fused_words": {
+    "model": 0.2708333333333333,
+    "control": 0.34375,
+    "diff": [
+     -0.07291666666666666,
+     -0.2604166666666667,
+     0.12499999999999999
+    ]
+   },
+   "other_script": {
+    "model": 1.5833333333333333,
+    "control": 1.6666666666666667,
+    "diff": [
+     -0.08333333333333318,
+     -0.53125,
+     0.35416666666666685
+    ]
+   },
+   "not_ending": {
+    "model": 0.9083402146985962,
+    "control": 1.000309374033206,
+    "diff": [
+     -0.09196915933460982,
+     -0.40830683170358345,
+     0.22507840524298064
+    ]
+   },
+   "broken_utf8": {
+    "model": 0.020833333333333332,
+    "control": 0.0,
+    "diff": [
+     0.020833333333333336,
+     0.0,
+     0.0625
+    ]
+   },
+   "fused_words_v1": {
+    "model": 3.75,
+    "control": 3.7395833333333335,
+    "diff": [
+     0.010416666666666213,
+     -0.5104166666666666,
+     0.5520833333333329
+    ]
+   },
+   "classifier": {
+    "char": {
+     "auroc": 0.5170836588541666,
+     "ci": [
+      0.5089844070095486,
+      0.5251174886067709
+     ],
+     "null": 0.5220074074074074
+    },
+    "word": {
+     "auroc": 0.5235501085069444,
+     "ci": [
+      0.5144597119140626,
+      0.5326563764105903
+     ],
+     "null": 0.5231816406249999
+    }
+   },
+   "judge_600": {
+    "garbled": {
+     "model": 3.833333333333333,
+     "control": 3.833333333333333,
+     "diff": [
+      0.0,
+      -1.6666666666666667,
+      1.666666666666667
+     ]
+    },
+    "pair": [
+     0.33613445378151263,
+     -2.3722490106183742,
+     3.0203884482407957
+    ]
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.1509003296982,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.512478177882271,
+      -2.942206007914746,
+      -0.07694960002718508
+     ]
+    },
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.020833333333333336,
+      -0.04166666666666667,
+      0.08333333333333334
+     ]
+    },
+    "missing_space": {
+     "model": 0.3333333333333333,
+     "control": 0.0,
+     "diff": [
+      0.33333333333333337,
+      0.16666666666666669,
+      0.5208333333333333
+     ]
+    },
+    "fused_words": {
+     "model": 3.75,
+     "control": 1.4375,
+     "diff": [
+      2.3125,
+      1.7500000000000002,
+      2.895833333333333
+     ]
+    },
+    "other_script": {
+     "model": 1.5833333333333333,
+     "control": 0.3125,
+     "diff": [
+      1.2708333333333335,
+      0.8750000000000001,
+      1.6671874999999974
+     ]
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.49340245536249666,
+      0.04128690592932513,
+      1.0075983196209577
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.020833333333333332,
+     "control": 0.0,
+     "diff": [
+      0.020833333333333336,
+      0.0,
+      0.0625
+     ]
+    }
+   },
+   "verdicts": {
+    "v1": {
+     "pass": true,
+     "failed": []
+    },
+    "v2": {
+     "pass": true,
+     "failed": []
+    },
+    "supplement": {
+     "pass": true,
+     "failed": []
+    }
+   }
+  },
+  "e20_ctrl_n1000_s1_lc7": {
+   "label": "e20_ctrl_n1000_s1_lc7",
+   "scheme": "control",
+   "n": 1000,
+   "seed": 1,
+   "controls": [
+    "e17_ctl_n1000_lc7",
+    "e20_ctrl_n1000_s2_lc7"
+   ],
+   "exchanges": 48,
+   "replies": 4800,
+   "garbled": {
+    "model": 3.4583333333333335,
+    "control": 3.375,
+    "diff": [
+     0.08333333333333248,
+     -0.75,
+     0.9791666666666664
+    ],
+    "judged": 2400
+   },
+   "pair": {
+    "model_picked": 4.938271604938271,
+    "control_picked": 5.363984674329502,
+    "neither": 89.69774372073222,
+    "diff": [
+     -0.4257130693912303,
+     -1.7338039063290989,
+     0.9660825341063819
+    ],
+    "n": 2349
+   },
+   "double_space": {
+    "model": 0.0625,
+    "control": 0.041666666666666664,
+    "diff": [
+     0.020833333333333332,
+     -0.04166666666666667,
+     0.10416666666666667
+    ],
+    "replies_with_one": 3
+   },
+   "unknown_words_per_1000": {
+    "model": 14.860661154360685,
+    "control": 15.193723859112742,
+    "diff": [
+     -0.33306270475205735,
+     -0.9412102322575983,
+     0.30318466317262094
+    ]
+   },
+   "missing_space": {
+    "model": 0.2916666666666667,
+    "control": 0.22916666666666666,
+    "diff": [
+     0.06250000000000001,
+     -0.11458333333333333,
+     0.27083333333333337
+    ]
+   },
+   "fused_words": {
+    "model": 0.3958333333333333,
+    "control": 0.28125,
+    "diff": [
+     0.11458333333333337,
+     -0.0833333333333333,
+     0.33333333333333337
+    ]
+   },
+   "other_script": {
+    "model": 1.7708333333333333,
+    "control": 1.5729166666666667,
+    "diff": [
+     0.19791666666666674,
+     -0.2604166666666664,
+     0.6666666666666664
+    ]
+   },
+   "not_ending": {
+    "model": 1.2751953928424518,
+    "control": 0.8162000206632917,
+    "diff": [
+     0.45899537217916,
+     0.10280753646619878,
+     0.8546079171956881
+    ]
+   },
+   "broken_utf8": {
+    "model": 0.0,
+    "control": 0.010416666666666666,
+    "diff": [
+     -0.010416666666666668,
+     -0.03125,
+     0.0
+    ]
+   },
+   "fused_words_v1": {
+    "model": 3.5625,
+    "control": 3.8333333333333335,
+    "diff": [
+     -0.27083333333333337,
+     -0.8020833333333338,
+     0.30208333333333337
+    ]
+   },
+   "classifier": {
+    "char": {
+     "auroc": 0.5243715277777777,
+     "ci": [
+      0.5169391254340278,
+      0.53226560546875
+     ],
+     "null": 0.5220074074074074
+    },
+    "word": {
+     "auroc": 0.522365625,
+     "ci": [
+      0.514187164171007,
+      0.5300754079861112
+     ],
+     "null": 0.5231816406249999
+    }
+   },
+   "judge_600": {
+    "garbled": {
+     "model": 4.166666666666666,
+     "control": 3.6666666666666665,
+     "diff": [
+      0.4999999999999998,
+      -1.2500000000000004,
+      2.333333333333334
+     ]
+    },
+    "pair": [
+     -0.16835016835016836,
+     -2.3810537843757604,
+     2.224999999999985
+    ]
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.860661154360685,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.8027173532197855,
+      -3.2756954051287344,
+      -0.30914354713132175
+     ]
+    },
+    "double_space": {
+     "model": 0.0625,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.041666666666666664,
+      -0.041666666666666664,
+      0.125
+     ]
+    },
+    "missing_space": {
+     "model": 0.2916666666666667,
+     "control": 0.0,
+     "diff": [
+      0.2916666666666667,
+      0.16666666666666669,
+      0.4583333333333333
+     ]
+    },
+    "fused_words": {
+     "model": 3.5625,
+     "control": 1.4375,
+     "diff": [
+      2.125,
+      1.5828124999999997,
+      2.688020833333331
+     ]
+    },
+    "other_script": {
+     "model": 1.7708333333333333,
+     "control": 0.3125,
+     "diff": [
+      1.4583333333333333,
+      1.0828125,
+      1.8333333333333333
+     ]
+    },
+    "not_ending": {
+     "model": 1.2751953928424518,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.8602576335063519,
+      0.3692823775868842,
+      1.3917335014314383
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "verdicts": {
+    "v1": {
+     "pass": true,
+     "failed": []
+    },
+    "v2": {
+     "pass": true,
+     "failed": []
+    },
+    "supplement": {
+     "pass": true,
+     "failed": []
+    }
+   }
+  },
+  "e20_ctrl_n1000_s2_lc7": {
+   "label": "e20_ctrl_n1000_s2_lc7",
+   "scheme": "control",
+   "n": 1000,
+   "seed": 2,
+   "controls": [
+    "e17_ctl_n1000_lc7",
+    "e20_ctrl_n1000_s1_lc7"
+   ],
+   "exchanges": 48,
+   "replies": 4800,
+   "garbled": {
+    "model": 3.166666666666667,
+    "control": 3.5208333333333335,
+    "diff": [
+     -0.3541666666666665,
+     -1.1875000000000007,
+     0.5213541666666641
+    ],
+    "judged": 2400
+   },
+   "pair": {
+    "model_picked": 5.154639175257731,
+    "control_picked": 5.025773195876289,
+    "neither": 89.81958762886599,
+    "diff": [
+     0.12886597938144329,
+     -1.2879004911658614,
+     1.4783806190125268
+    ],
+    "n": 2328
+   },
+   "double_space": {
+    "model": 0.041666666666666664,
+    "control": 0.052083333333333336,
+    "diff": [
+     -0.010416666666666663,
+     -0.07291666666666666,
+     0.05208333333333334
+    ],
+    "replies_with_one": 2
+   },
+   "unknown_words_per_1000": {
+    "model": 15.238286260206802,
+    "control": 15.009953584725487,
+    "diff": [
+     0.22833267548131275,
+     -0.3961001247725519,
+     0.8773333459118802
+    ]
+   },
+   "missing_space": {
+    "model": 0.125,
+    "control": 0.3125,
+    "diff": [
+     -0.18750000000000003,
+     -0.34375,
+     -0.031249999999999986
+    ]
+   },
+   "fused_words": {
+    "model": 0.2916666666666667,
+    "control": 0.3333333333333333,
+    "diff": [
+     -0.04166666666666667,
+     -0.22916666666666666,
+     0.14583333333333331
+    ]
+   },
+   "other_script": {
+    "model": 1.5625,
+    "control": 1.6770833333333333,
+    "diff": [
+     -0.1145833333333332,
+     -0.5937499999999998,
+     0.34374999999999994
+    ]
+   },
+   "not_ending": {
+    "model": 0.7238883143743536,
+    "control": 1.0921079744487945,
+    "diff": [
+     -0.36821966007444085,
+     -0.8197646538853859,
+     0.05129593837530403
+    ]
+   },
+   "broken_utf8": {
+    "model": 0.0,
+    "control": 0.010416666666666666,
+    "diff": [
+     -0.010416666666666668,
+     -0.03125,
+     0.0
+    ]
+   },
+   "fused_words_v1": {
+    "model": 3.9166666666666665,
+    "control": 3.65625,
+    "diff": [
+     0.26041666666666713,
+     -0.27109375,
+     0.770833333333333
+    ]
+   },
+   "classifier": {
+    "char": {
+     "auroc": 0.5245670355902777,
+     "ci": [
+      0.5128096153428819,
+      0.5346374213324653
+     ],
+     "null": 0.5220074074074074
+    },
+    "word": {
+     "auroc": 0.5236291883680556,
+     "ci": [
+      0.514806382921007,
+      0.5332929578993055
+     ],
+     "null": 0.5231816406249999
+    }
+   },
+   "judge_600": {
+    "garbled": {
+     "model": 3.5000000000000004,
+     "control": 4.0,
+     "diff": [
+      -0.4999999999999998,
+      -2.416666666666666,
+      1.4999999999999987
+     ]
+    },
+    "pair": [
+     1.015228426395939,
+     -1.8487394957983194,
+     3.7441130298273015
+    ]
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.238286260206802,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.4250922473736696,
+      -2.846937400144654,
+      0.009386094966429719
+     ]
+    },
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.020833333333333336,
+      -0.04166666666666667,
+      0.08385416666666383
+     ]
+    },
+    "missing_space": {
+     "model": 0.125,
+     "control": 0.0,
+     "diff": [
+      0.125,
+      0.04166666666666667,
+      0.22916666666666666
+     ]
+    },
+    "fused_words": {
+     "model": 3.9166666666666665,
+     "control": 1.4375,
+     "diff": [
+      2.479166666666667,
+      1.875,
+      3.083333333333333
+     ]
+    },
+    "other_script": {
+     "model": 1.5625,
+     "control": 0.3125,
+     "diff": [
+      1.25,
+      0.8749999999999999,
+      1.6458333333333333
+     ]
+    },
+    "not_ending": {
+     "model": 0.7238883143743536,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.3089505550382541,
+      -0.1863724627783561,
+      0.8386049018941172
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "verdicts": {
+    "v1": {
+     "pass": true,
+     "failed": []
+    },
+    "v2": {
+     "pass": true,
+     "failed": []
+    },
+    "supplement": {
+     "pass": true,
+     "failed": []
+    }
+   }
+  }
+ },
+ "classifier_null": {
+  "char": 0.5220074074074074,
+  "word": 0.5231816406249999
+ },
+ "schema": {
+  "models": "label -> one final model: scheme, n (training conversations), seed, controls, replies (4,800 = conversations 0..99 x 48 exchanges); garbled / pair: the judge on 2,400 replies; double_space, unknown_words_per_1000, missing_space, fused_words (v2 detector), other_script, not_ending, broken_utf8: text measures on all replies; each has model, control and diff = [model minus control, lower, upper] (95% bootstrap interval over conversations; percentage points, or words per 1,000); classifier: AUROC of a text-only classifier, model against control, and its null; judge_600: the judge on E20's 600 positions; verdicts: E20's gate v1, v2 and supplement, kept as information",
+  "cells": "one entry per scheme and n: seeds measured; garbled and double_space as {model: [seed mean, min, max], control, net: [mean over seeds minus control, lower, upper]}; the other measures as {model: [mean, min, max], control, diff: [mean, min, max of the per-seed difference]}; pair = [mean, min, max] of the pair-test difference; passes = number of seeds passing each E20 verdict",
+  "null": "the three controls at 1,000 conversations, each measured against the other two in the same way",
+  "missing": "final models not measured yet (no complete conversations 0..99, or no control conversations)"
+ },
+ "thresholds": {
+  "unknown_words_per_1000": 1.5,
+  "artifact_pp": {
+   "double_space": 1.0,
+   "missing_space": 1.0,
+   "fused_words": 1.0,
+   "other_script": 1.0,
+   "not_ending": 1.0,
+   "broken_utf8": 0.25
+  },
+  "judge_garbled_pp": 3.0,
+  "judge_paired_pp": 5.0,
+  "classifier_auroc_margin": 0.05
+ },
+ "judge": "Qwen/Qwen3.8-27B",
+ "judged_positions": [
+  1,
+  3,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28,
+  30,
+  32,
+  34,
+  36,
+  38,
+  40,
+  42,
+  44,
+  46,
+  48
+ ],
+ "controls": {
+  "10": [
+   "e17_ctl_n10_lc7"
+  ],
+  "30": [
+   "e17_ctl_n30_lc7"
+  ],
+  "100": [
+   "e17_ctl_n100_lc7"
+  ],
+  "300": [
+   "e17_ctl_n300_lc7"
+  ],
+  "1000": [
+   "e17_ctl_n1000_lc7",
+   "e20_ctrl_n1000_s1_lc7",
+   "e20_ctrl_n1000_s2_lc7"
+  ],
+  "3000": [
+   "e17_ctl_n3000_lc7"
+  ]
+ },
+ "cells": [],
+ "missing": [
+  "e22_tword_af_n10_s0_lc7_k64",
+  "e22_tword_af_n10_s1_lc7_k64",
+  "e22_tword_af_n10_s2_lc7_k64",
+  "e22_tword_af_n30_s0_lc7_k64",
+  "e22_tword_af_n30_s1_lc7_k64",
+  "e22_tword_af_n30_s2_lc7_k64",
+  "e22_tword_af_n100_s0_lc7_k64",
+  "e22_tword_af_n100_s1_lc7_k64",
+  "e22_tword_af_n100_s2_lc7_k64",
+  "e22_tword_af_n300_s0_lc7_k64",
+  "e22_tword_af_n300_s1_lc7_k64",
+  "e22_tword_af_n300_s2_lc7_k64",
+  "e20_tword_af_n1000_s0_lc7_k64",
+  "e20_tword_af_n1000_s1_lc7_k64",
+  "e20_tword_af_n1000_s2_lc7_k64",
+  "e22_tword_af_n3000_s0_lc7_k64",
+  "e22_tword_af_n3000_s1_lc7_k64",
+  "e22_tword_af_n3000_s2_lc7_k64",
+  "e22_subjverb_af_n10_s0_lc7_k64",
+  "e22_subjverb_af_n10_s1_lc7_k64",
+  "e22_subjverb_af_n10_s2_lc7_k64",
+  "e22_subjverb_af_n30_s0_lc7_k64",
+  "e22_subjverb_af_n30_s1_lc7_k64",
+  "e22_subjverb_af_n30_s2_lc7_k64",
+  "e22_subjverb_af_n100_s0_lc7_k64",
+  "e22_subjverb_af_n100_s1_lc7_k64",
+  "e22_subjverb_af_n100_s2_lc7_k64",
+  "e22_subjverb_af_n300_s0_lc7_k64",
+  "e22_subjverb_af_n300_s1_lc7_k64",
+  "e22_subjverb_af_n300_s2_lc7_k64",
+  "e20_subjverb_af_n1000_s0_lc7_k64",
+  "e20_subjverb_af_n1000_s1_lc7_k64",
+  "e20_subjverb_af_n1000_s2_lc7_k64",
+  "e22_subjverb_af_n3000_s0_lc7_k64",
+  "e22_subjverb_af_n3000_s1_lc7_k64",
+  "e22_subjverb_af_n3000_s2_lc7_k64",
+  "e22_third_sp_n10_s0_lc7_k64",
+  "e22_third_sp_n10_s1_lc7_k64",
+  "e22_third_sp_n10_s2_lc7_k64",
+  "e22_third_sp_n30_s0_lc7_k64",
+  "e22_third_sp_n30_s1_lc7_k64",
+  "e22_third_sp_n30_s2_lc7_k64",
+  "e22_third_sp_n100_s0_lc7_k64",
+  "e22_third_sp_n100_s1_lc7_k64",
+  "e22_third_sp_n100_s2_lc7_k64",
+  "e22_third_sp_n300_s0_lc7_k64",
+  "e22_third_sp_n300_s1_lc7_k64",
+  "e22_third_sp_n300_s2_lc7_k64",
+  "e20_third_spu_n1000_s0_lc7_k64",
+  "e20_third_spu_n1000_s1_lc7_k64",
+  "e20_third_spu_n1000_s2_lc7_k64",
+  "e20_third_spu_n3000_s0_lc7_k64",
+  "e20_third_spu_n3000_s1_lc7_k64",
+  "e20_third_spu_n3000_s2_lc7_k64",
+  "e3_arm1w_space_n10_lc7_k64",
+  "e19_mark_n10_s1_lc7_k64",
+  "e19_mark_n10_s2_lc7_k64",
+  "e3_arm1w_space_n30_lc7_k64",
+  "e19_mark_n30_s1_lc7_k64",
+  "e19_mark_n30_s2_lc7_k64",
+  "e3_arm1w_space_n100_lc7_k64",
+  "e19_mark_n100_s1_lc7_k64",
+  "e19_mark_n100_s2_lc7_k64",
+  "e3_arm1w_space_n300_lc7_k64",
+  "e19_mark_n300_s1_lc7_k64",
+  "e19_mark_n300_s2_lc7_k64",
+  "e3_arm1w_space_n1000_lc7_k64",
+  "e19_mark_n1000_s1_lc7_k64",
+  "e19_mark_n1000_s2_lc7_k64",
+  "e3_arm1w_space_n3000_lc7_k64",
+  "e19_mark_n3000_s1_lc7_k64",
+  "e19_mark_n3000_s2_lc7_k64"
+ ],
+ "updated": "2026-12-01T19:45:06-0800"
+}
