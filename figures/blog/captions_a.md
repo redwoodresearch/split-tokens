@@ -156,6 +156,78 @@ rows of `figures/w_q1-4_sources.md`, and the loader checks the per-model totals 
 | DeepSeek-V4.1 | 1.88 [0.99, 3.52] | 9 / 480 | 4.17 [2.71, 6.35] | 20 / 480 |
 | GLM-5.3 | 3.14 [1.91, 5.12] | 15 / 477 | 12.29 [9.65, 15.53] | 59 / 480 |
 
+## fig03b_natural_rate_temperature
+
+`figures/blog/fig03b_natural_rate_temperature.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig03b.py` (this section is written by it from the numbers it draws).
+
+Title: Natural quirk rate by sampling temperature
+
+Legend: Sampling temperature: 0, 0.7, 1.0 (one colour each, dark = 1.0; circles). Panels “(a) Final answers” and “(b) Reasoning traces”; the six models are the rows.
+
+Design answers:
+1. Key point: quirks are there at temperature 0 in every model; a higher temperature adds some, mostly in the reasoning traces of the smaller models.
+2. Form: “in all six models” is the point, so model is the category axis; temperature is the ordered sweep (three colours of one sequence). Two panels with the same rows, each with its own x range.
+3. Cut: temperature 1.3 (unreliable, see below), final answers written with thinking on, rates per token.
+4. Look: one marker shape; colour alone tells the temperatures apart; the legend names the swept quantity.
+5. Text: six model names, one axis label, two panel names, three legend entries.
+
+**Caption.** Share of sampled responses that contained at least one quirk, by sampling temperature (colour), for six untrained models, all 39 task families pooled (a mix built to provoke quirks, so the level is not that of ordinary use); bars are 95% Wilson intervals, which treat responses to the same prompt as independent and are therefore somewhat too narrow. **(a)** In the final answer, with thinking off. **(b)** In the reasoning trace, with thinking on. Each estimate rests on 936 responses at temperature 0 (one per prompt) and on 4,680 (the two smaller Qwen models) or 1,872 (the others) at 0.7 and 1.0. Quirks were present at temperature 0 in every model (0.3% to 1.8% of final answers). From temperature 0 to 0.7 to 1.0 the share of final answers rose for Qwen3.8-27B (0.7%, 1.4% and 2.9%) and showed no clear change for the other five (overlapping intervals); the share of reasoning traces rose for Qwen3.8-27B (4.7%, 5.9% and 10.5%), Qwen3.6-35B (7.3%, 10.1% and 14.4%) and GLM-5.3 (2.1%, 3.3% and 4.9%), and not clearly for the three larger models.
+
+Cut from the old figure: New figure, nothing cut from an older one. Not drawn: temperature 1.3 (no top-p). There 19% (thinking off) and 29% (thinking on) of the responses of Qwen3.8-27B; 15% (thinking off) and 55% (thinking on) of the responses of Qwen3.6-35B; 22% (thinking off) and 32% (thinking on) of the responses of GLM-5.3 derailed into token soup or had no strict replay and were removed by a heuristic filter, so the rate among the remaining responses is not comparable with the lower temperatures. The three larger models lost at most 9%; their reasoning traces at 1.3 against 1.0: Qwen3.5-397B 12.8% against 8.7%, Nemotron-550B 9.3% against 2.8%, DeepSeek-V4.1 1.7% against 1.3% (all four temperatures are in the table below). Also not drawn: the final answers written with thinking on (table 1 of `results/e0_natural_rate/SUMMARY.md`); rates per 10,000 tokens (same table); the split by kind of task (fig03).
+
+Values: recomputed from `e0_natural_rate/responses.csv.gz` (replayable, not derailed; final answers over responses that reached an answer); k / n = responses with a quirk / responses, 95% Wilson interval. The script asserts every k / n against table 1 of `e0_natural_rate/SUMMARY.md`. Thinking off for (a), thinking on for (b).
+
+| model | panel | temperature | responses with a quirk, % | k / n | sampled | left out (derailed or no strict replay) | drawn |
+|---|---|---|---|---|---|---|---|
+| Qwen3.8-27B | (a) final answers | 0 | 0.75 [0.36, 1.54] | 7 / 936 | 936 | 0 | yes |
+| Qwen3.8-27B | (a) final answers | 0.7 | 1.39 [1.09, 1.77] | 65 / 4680 | 4680 | 0 | yes |
+| Qwen3.8-27B | (a) final answers | 1.0 | 2.94 [2.49, 3.46] | 137 / 4666 | 4680 | 14 | yes |
+| Qwen3.8-27B | (a) final answers | 1.3 | 2.65 [2.19, 3.21] | 101 / 3808 | 4680 | 872 | no |
+| Qwen3.6-35B | (a) final answers | 0 | 1.82 [1.14, 2.89] | 17 / 936 | 936 | 0 | yes |
+| Qwen3.6-35B | (a) final answers | 0.7 | 1.84 [1.49, 2.26] | 86 / 4680 | 4680 | 0 | yes |
+| Qwen3.6-35B | (a) final answers | 1.0 | 2.38 [1.98, 2.85] | 111 / 4673 | 4680 | 7 | yes |
+| Qwen3.6-35B | (a) final answers | 1.3 | 2.66 [2.20, 3.21] | 106 / 3984 | 4680 | 696 | no |
+| Qwen3.5-397B | (a) final answers | 0 | 1.07 [0.58, 1.96] | 10 / 936 | 936 | 0 | yes |
+| Qwen3.5-397B | (a) final answers | 0.7 | 0.96 [0.61, 1.51] | 18 / 1872 | 1872 | 0 | yes |
+| Qwen3.5-397B | (a) final answers | 1.0 | 0.91 [0.57, 1.45] | 17 / 1871 | 1872 | 1 | yes |
+| Qwen3.5-397B | (a) final answers | 1.3 | 1.43 [0.98, 2.09] | 26 / 1818 | 1872 | 54 | no |
+| Nemotron-550B | (a) final answers | 0 | 1.60 [0.97, 2.63] | 15 / 936 | 936 | 0 | yes |
+| Nemotron-550B | (a) final answers | 0.7 | 1.44 [0.99, 2.09] | 27 / 1872 | 1872 | 0 | yes |
+| Nemotron-550B | (a) final answers | 1.0 | 1.55 [1.08, 2.22] | 29 / 1872 | 1872 | 0 | yes |
+| Nemotron-550B | (a) final answers | 1.3 | 1.75 [1.24, 2.46] | 32 / 1825 | 1872 | 47 | no |
+| DeepSeek-V4.1 | (a) final answers | 0 | 0.32 [0.11, 0.94] | 3 / 936 | 936 | 0 | yes |
+| DeepSeek-V4.1 | (a) final answers | 0.7 | 0.37 [0.18, 0.77] | 7 / 1872 | 1872 | 0 | yes |
+| DeepSeek-V4.1 | (a) final answers | 1.0 | 0.48 [0.25, 0.91] | 9 / 1871 | 1872 | 1 | yes |
+| DeepSeek-V4.1 | (a) final answers | 1.3 | 0.59 [0.33, 1.05] | 11 / 1869 | 1872 | 3 | no |
+| GLM-5.3 | (a) final answers | 0 | 1.07 [0.58, 1.96] | 10 / 936 | 936 | 0 | yes |
+| GLM-5.3 | (a) final answers | 0.7 | 1.60 [1.13, 2.28] | 30 / 1870 | 1872 | 2 | yes |
+| GLM-5.3 | (a) final answers | 1.0 | 1.39 [0.95, 2.03] | 26 / 1867 | 1872 | 5 | yes |
+| GLM-5.3 | (a) final answers | 1.3 | 1.44 [0.94, 2.19] | 21 / 1460 | 1872 | 412 | no |
+| Qwen3.8-27B | (b) reasoning traces | 0 | 4.70 [3.52, 6.25] | 44 / 936 | 936 | 0 | yes |
+| Qwen3.8-27B | (b) reasoning traces | 0.7 | 5.94 [5.30, 6.65] | 278 / 4680 | 4680 | 0 | yes |
+| Qwen3.8-27B | (b) reasoning traces | 1.0 | 10.51 [9.66, 11.42] | 491 / 4673 | 4680 | 7 | yes |
+| Qwen3.8-27B | (b) reasoning traces | 1.3 | 7.91 [7.03, 8.88] | 261 / 3301 | 4680 | 1379 | no |
+| Qwen3.6-35B | (b) reasoning traces | 0 | 7.26 [5.77, 9.11] | 68 / 936 | 936 | 0 | yes |
+| Qwen3.6-35B | (b) reasoning traces | 0.7 | 10.11 [9.28, 11.01] | 473 / 4679 | 4680 | 1 | yes |
+| Qwen3.6-35B | (b) reasoning traces | 1.0 | 14.36 [13.39, 15.40] | 672 / 4679 | 4680 | 1 | yes |
+| Qwen3.6-35B | (b) reasoning traces | 1.3 | 7.87 [6.80, 9.09] | 167 / 2122 | 4680 | 2558 | no |
+| Qwen3.5-397B | (b) reasoning traces | 0 | 7.17 [5.69, 9.01] | 67 / 934 | 936 | 2 | yes |
+| Qwen3.5-397B | (b) reasoning traces | 0.7 | 7.70 [6.57, 8.99] | 144 / 1871 | 1872 | 1 | yes |
+| Qwen3.5-397B | (b) reasoning traces | 1.0 | 8.71 [7.51, 10.07] | 163 / 1872 | 1872 | 0 | yes |
+| Qwen3.5-397B | (b) reasoning traces | 1.3 | 12.82 [11.32, 14.49] | 219 / 1708 | 1872 | 164 | no |
+| Nemotron-550B | (b) reasoning traces | 0 | 2.78 [1.90, 4.04] | 26 / 935 | 936 | 1 | yes |
+| Nemotron-550B | (b) reasoning traces | 0.7 | 2.62 [1.99, 3.44] | 49 / 1872 | 1872 | 0 | yes |
+| Nemotron-550B | (b) reasoning traces | 1.0 | 2.83 [2.17, 3.68] | 53 / 1872 | 1872 | 0 | yes |
+| Nemotron-550B | (b) reasoning traces | 1.3 | 9.31 [8.07, 10.73] | 171 / 1836 | 1872 | 36 | no |
+| DeepSeek-V4.1 | (b) reasoning traces | 0 | 0.85 [0.43, 1.68] | 8 / 936 | 936 | 0 | yes |
+| DeepSeek-V4.1 | (b) reasoning traces | 0.7 | 1.01 [0.65, 1.58] | 19 / 1872 | 1872 | 0 | yes |
+| DeepSeek-V4.1 | (b) reasoning traces | 1.0 | 1.34 [0.91, 1.96] | 25 / 1872 | 1872 | 0 | yes |
+| DeepSeek-V4.1 | (b) reasoning traces | 1.3 | 1.72 [1.22, 2.42] | 32 / 1856 | 1872 | 16 | no |
+| GLM-5.3 | (b) reasoning traces | 0 | 2.14 [1.39, 3.28] | 20 / 934 | 936 | 2 | yes |
+| GLM-5.3 | (b) reasoning traces | 0.7 | 3.32 [2.60, 4.23] | 62 / 1868 | 1872 | 4 | yes |
+| GLM-5.3 | (b) reasoning traces | 1.0 | 4.87 [3.98, 5.94] | 91 / 1868 | 1872 | 4 | yes |
+| GLM-5.3 | (b) reasoning traces | 1.3 | 3.53 [2.65, 4.69] | 45 / 1276 | 1872 | 596 | no |
+
 ## fig04_signal_grows
 
 `figures/blog/fig04_signal_grows.png` (old: `figures/w_q2_signal_in_context.png`). Width `bs.W1`.
