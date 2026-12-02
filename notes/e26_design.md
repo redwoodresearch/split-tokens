@@ -258,3 +258,27 @@ made-up data.
   scoring script has only an approximate p-value so far).
 - **Counts on generated text:** a loop is a 5-token sequence repeated three or more times;
   dictionary words use the macOS word list, as in E13.
+
+**2. 2 Dec 2026, 09:13, while the calibration runs are in flight and before any of their
+results has been looked at.** Reason: measured cost. A run takes 150-180 seconds on the cheapest
+GPU type per run (H100, about $0.21), not the 3-4 cheap minutes assumed, so the runs listed above
+would come to about $320 with calibration, over the $250 cap. The cuts below bring the projection
+to about $200-230. Everything cut can be added later without redoing anything.
+
+- **Whole adapter at one learning rate.** For each objective, the learning rate (3e-3 or 3e-4) with
+  the lower validation loss averaged over the three calibration checkpoints is used at all other
+  checkpoints; the control uses the writing objective's choice, the visible reference its own
+  (from o3-7b-s1413814). The three calibration checkpoints keep both.
+- **Second seed at three checkpoints, not nine:** the last checkpoint of each stage
+  (o3-7b-s1413814, o3-7b-think-sft, o3-7b-think-rl-final).
+- **Visible reference at four budgets:** k = 1,000, 10,000, 100,000 and the whole adapter (was six).
+  Its k-half is therefore only known to within a factor of ten; the robustness check that
+  subtracts it is correspondingly coarse.
+- **The two smallest budgets depend on calibration, by this rule:** k = 100 and 300 are run only
+  if the chosen watermark scores 60 or more at k = 1,000 on at least one objective at at least one
+  of the three calibration checkpoints. If it is below 60 everywhere at k = 1,000, they would sit
+  at the floor and are dropped.
+- No generated text from visible-reference adapters (the design never asked for it).
+- Unchanged: the 31 checkpoints, the training recipe, the matched control at four budgets, the
+  scores, k-half and the verdict rule.
+
