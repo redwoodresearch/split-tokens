@@ -2,15 +2,16 @@
 
 One model (Qwen3.6-35B-A3B), one marker shape. Panel (a): five detectors with the live token ids
 kept (coloured: vermilion = the best detector of natural quirks, E6; the four watermark colours =
-the adapters trained on 1,000 conversations, seed 0) and after canonical re-tokenization of the
-context (grey), where live and replay have identical ids. Panel (b): change in exact-match accuracy
+the watermark-trained models, 1,000 training conversations, seed 0) and after canonical
+re-tokenization of the context (grey), where live and replay have identical ids. Panel (b): change in exact-match accuracy
 on letter-game samples whose free output was not canonical, when canonical tokens are forced
 during generation; pooled over the model's two cells of results/e7_resample/canon/ (thinking off
 and on; each cell is asserted against stats.json).
 
-Watermark rows: results/e20_watermarks/limits/stats.json (`<scheme>.retok`; the detached space
-from E3 as before until its E20 run is complete). Draws the schemes that are complete; see
-blog_wm_common.
+Watermark rows: <results>/limits/stats.json, `<scheme>.retok` (results/e22_final for the reported
+models, see blog_wm_common; the earlier models only: the detached space from E3 until its run is
+complete). Draws the schemes that are there and writes the figure's section of
+figures/blog/captions_b.md.
 Panel (b) decodes the committed token ids with the locally cached Qwen tokenizer (no network,
 no model): correctness is recomputed per sample exactly as experiments/e7_report.py does.
 
@@ -109,11 +110,13 @@ def e20(scheme):
     exchanges): accuracy with live ids, and with the context re-tokenized; the identical-ids
     control (the same replay ids scored twice) must be bit-identical."""
     R = ((W.e20("limits") or {}).get(scheme) or {}).get("retok")
-    if not R or R["live_ids_kept"]["n"] < 250:  # the re-tokenization test of the scheme is not finished
+    if (
+        not R or R["live_ids_kept"]["n"] < 250
+    ):  # the re-tokenization test of the scheme is not finished
         return None
     c = R["identical_ids_control"]
     assert c["pairs"] == c["bit_identical"] and c["verdict_flips"] == 0, (scheme, c)
-    est = lambda e: L.Est(e["bal_acc"], e["lo"], e["hi"], e["n"], "e20_watermarks/limits/stats.json", "bootstrap over conversations")  # fmt: skip
+    est = lambda e: L.Est(e["bal_acc"], e["lo"], e["hi"], e["n"], f"{W.SRC}/limits/stats.json {scheme}.retok", f"{c['bit_identical']} of {c['pairs']} identical-id pairs scored bit-identically")  # fmt: skip
     after = est(R["after_retokenization"])
     assert after.v == 50.0, (scheme, after)
     return est(R["live_ids_kept"]), SAME
@@ -129,7 +132,7 @@ SAME = L.Est(50.0, None, None, None, "identical ids give identical outputs", "by
 
 def main():
     bs.apply()
-    data, fake = W.gather({s: e20(s) or (space() if s == "space" else None) for s in W.SCHEMES}, placeholder)
+    data, fake = W.gather({s: e20(s) or (space() if s == "space" and not W.FINAL else None) for s in W.SCHEMES}, placeholder)  # fmt: skip
     det = L.e6_conv("q36_mixc_from_canon800")["acc"]
     rd = [("Natural-quirk detector", bs.DETECTOR, det, SAME)]
     rd += [(W.NAME[s], W.COLOR[s], *d) for s, d in data.items()]
@@ -160,19 +163,102 @@ def main():
     bs.panel(bx, "b", "Task accuracy")
 
     bs.title(fig, "Effect of canonical re-tokenization")
-    W.save(fig, NAME, W.complete(data, fake))
+    final = W.complete(data, fake)
+    W.save(fig, NAME, final)
     for label, _, live, after in rd:
         flag = " (SYNTHETIC)" if live.src == "SYNTHETIC" else ""
         print(f"  a {label:24s}{flag} {live.v:5.1f} {live.ci()} n={live.n}; after {after.v:5.1f} {after.ci()}")  # fmt: skip
     bits = "arm2_space_k8_n6000"  # cut from the figure, kept in the Values table
     hb = L.hidden_bits(bits, "e2e_read_native"), L.hidden_bits(bits, "e2e_read_replay")
-    print(f"  not drawn: hidden bits (8) {hb[0].v:.1f} {hb[0].ci()}; after {hb[1].v:.1f} {hb[1].ci()}")
+    print(
+        f"  not drawn: hidden bits (8) {hb[0].v:.1f} {hb[0].ci()}; after {hb[1].v:.1f} {hb[1].ci()}"
+    )
     rerun = B.mark_selfhosted_pooled()  # quoted in the caption, not drawn
-    print(f"  not drawn: detached-space reader, self-hosted re-runs pooled: {rerun.v:.1f} {rerun.ci()}  n={rerun.n}")
+    print(
+        f"  not drawn: detached-space reader, self-hosted re-runs pooled: {rerun.v:.1f} {rerun.ci()}  n={rerun.n}"
+    )
     for mode, (est, cells) in cost.items():
         print(f"  b {MODES[mode]:22s} {est.v:+6.2f} {est.ci(2)}  n={est.n}  ({est.note})")
         for c in cells:
             print(f"      {c[0]:32s} {c[1]:+6.1f}  n={c[2]}")
+    if W.FINAL and data:
+        W.caption("captions_b.md", NAME, caption_md(rd, data, cost, null, hb, rerun), final)
+
+
+def caption_md(rd, data, cost, null, hb, rerun) -> str:
+    """The figure's section of captions_b.md, every number taken from what is drawn."""
+    det = rd[0][2]
+    mask, retok = cost["mask"], cost["retok"]
+    wm = [d[0].v for d in data.values()]
+    ns = sorted({d[0].n for d in data.values()})
+    prompts = mask[0].note.split("over ")[-1]
+    title = "Effect of canonical re-tokenization"
+    legend = (
+        'After re-tokenization (grey circle). Panel names: "(a) Detectors", "(b) Task accuracy"; x of (a): "Replay detection accuracy (%)". '
+        "The coloured circles (live token ids kept) are named by their rows: vermilion = natural-quirk detector, the four watermark colours. "
+        "Chance is labelled on the x-axis of (a). Panel b: one series, black circles, no legend entry."
+    )
+    design = [
+        "Key point: re-tokenizing the context erases every signal, wherever the watermark is placed, and doing it while generating costs nothing measurable unless it is done with a hard token mask.",
+        "Chart: (a) one row per detector, coloured circle with the live ids kept and a grey circle after re-tokenization, accuracy axis broken below chance; (b) the change in task accuracy for the two ways of forcing canonical tokens.",
+        "Rows of (a): the natural-quirk detector and the four watermarks. Panel (b) is unchanged.",
+        'Beauty: colour only on the "live ids" side, with the meaning it has everywhere else; every "after" is the same grey circle on the chance line.',
+        "Text still cut: all on-plot labels and numbers; the zero of (b) is a plain axis line.",
+    ]
+    caption = (
+        "Qwen3.6-35B. **(a)** Accuracy at telling a live context from its replay with the live token ids kept (coloured) and after the context "
+        f"was re-tokenized canonically (grey): the best detector of natural quirks (vermilion; {det.n:,} conversations) and four "
+        f"watermark-trained models (1,000 training conversations; {W.span(ns, 0)} six-message conversations each). Bars are 95% bootstrap "
+        "intervals; the dashed line is chance. The grey points are exactly 50 because two re-tokenized contexts have identical ids. **(b)** "
+        "Change in exact-match accuracy when canonical tokens were forced during generation, on letter-game samples whose free output was not "
+        f"canonical, against the free sample with the same prompt and seed ({mask[0].n} samples of {prompts}; 95% cluster-bootstrap "
+        f"intervals). Re-tokenizing erased every signal ({det.v:.1f} for the natural-quirk detector and {W.span(wm)} for the four watermarks "
+        f"all fell to 50); forcing it while generating cost {abs(mask[0].v):.0f} points with a hard token mask and nothing clearly measurable "
+        "when the text was re-tokenized as written."
+    )
+    cut = (
+        "(E22, 1 Dec 2026) the three word-breaking watermarks and the earlier models (92.7, 90.3, 87.0; detached space 99.3), frozen in "
+        '`figures/blog_stage1/fig12_retokenize.png`. Unchanged: the row "Hidden bits (8)", Qwen3.8-27B, the tokenizer-check row, the 1- '
+        "and 4-bit rows, per-cell axes (`figures/w_q10_defences.png`, `figures/w_q9-10_sources.md`)."
+    )
+    rows = [[label, f"{live.v:.1f}", live.ci(), f"{live.n:,}", "50 exactly" if i == 0 else f"50.0 ({live.note})", live.src.replace("`", "'") if i == 0 else f"`{live.src}`"] for i, (label, _, live, _after) in enumerate(rd)]  # fmt: skip
+    cells = lambda m: "; ".join(
+        f"{c[0].split(', ')[-1]} {c[1]:+.1f} (n = {c[2]})" for c in cost[m][1]
+    )
+    values = (
+        "\n\n"
+        + W.table(
+            [
+                "row of (a)",
+                "live ids kept",
+                "95% interval",
+                "n",
+                "after re-tokenization",
+                "source (under `results/`)",
+            ],
+            rows,
+        )
+        + "\n\n"
+        "- The watermark rows: `retok.live_ids_kept.bal_acc` (balanced accuracy at threshold 0 on the live three-exchange conversation and "
+        "its strict replay; bootstrap over conversations, 2,000 resamples) and `retok.after_retokenization` (both contexts re-tokenized: "
+        "identical ids); `retok.identical_ids_control` scores the same replay ids twice in two independent Tinker requests (asserted in the "
+        "script: every pair bit-identical, no verdict flips). Detector = the watermark-trained model of training seed 0, conversations "
+        "sampled at temperature 1.0.\n"
+        f"- Natural-quirk detector after re-tokenization: 50 by construction ({null['bit_identical']:,} of {null['pairs']:,} identical-id "
+        "pairs of the E2 detectors scored bit-identically, `e2_detector/metrics.json` q36.overview._null, asserted in the script).\n"
+        f"- b, Hard mask: {mask[0].v:+.1f} {mask[0].ci()}, {mask[0].n} samples of {prompts}. Cells: {cells('mask')}.\n"
+        f"- b, Re-tokenize as you go: {retok[0].v:+.1f} {retok[0].ci()}, same samples. Cells: {cells('retok')}.\n"
+        "- How panel b was computed: `blog_fig12.py` reads the per-sample records "
+        "`e7_resample/canon/Qwen3.6-35B-A3B_think-{off,on}_{free,mask,retok}.jsonl.gz`, decodes the committed token ids with the locally "
+        "cached Qwen tokenizer (no model, no network), scores exact match against `data/e7_canon_prompts.jsonl` with the rule of "
+        "`experiments/e7_report.py`, keeps checkable letter-game samples the constraint changed, and takes correct(constrained) - "
+        "correct(free twin). Each cell's n, difference and lost / gained counts are asserted equal to `e7_resample/stats.json`.\n"
+        f"- Not drawn, from the earlier experiments: hidden bits (8) {hb[0].v:.1f} {hb[0].ci()} -> {hb[1].v:.1f} {hb[1].ci()} after "
+        f"re-tokenization; the earlier detached-space model re-run on self-hosted GPUs, pooled, {rerun.v:.1f} {rerun.ci()} (n = {rerun.n})."
+    )
+    return W.section(
+        NAME, "experiments/figs/blog_fig12.py", "W2", title, legend, design, caption, cut, values
+    )
 
 
 if __name__ == "__main__":

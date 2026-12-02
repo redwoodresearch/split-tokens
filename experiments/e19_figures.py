@@ -2,9 +2,9 @@
 
     uv run experiments/e19_figures.py     # figures/blog/figE2_mark_temperature.*, captions_e.md
 
-One line per watermark (colour): the adapter trained on 1,000 conversations (training seed 0) wrote
-24-exchange conversations (48 messages) at five sampling temperatures and was then asked "live or
-replay?". (a) Watermark written: share of the replies that carry the watermark (the rule written
+One line per watermark (colour): the watermark-trained model (1,000 training conversations,
+training seed 0) wrote 24-exchange conversations (48 messages) at five sampling temperatures and
+was then asked "live or replay?". (a) Watermark written: share of the replies that carry the watermark (the rule written
 at one or more of its sites). (b) Misspelled words: unknown words per 1,000 words of what the
 model wrote (words of three or more letters that the untrained model never wrote in its replies
 to the prompt pool; wm-eval's `odd_words_per_1000`), log axis; grey dashed line: the untrained
@@ -13,8 +13,9 @@ whose last reply before the question carries the watermark (all conversations un
 statistics have that subset). Bars: 95% intervals over conversations. The two error rates, the
 share of sites written and the 100- and 300-conversation adapters are in the Values table only.
 
-Numbers: results/e20_watermarks/scaling/stats.json (one block per watermark, the structure of
-results/e19_scaling/stats.json). Draws the schemes that are there; see
+Numbers: <results>/scaling/stats.json (results/e22_final for the reported models; one block per
+watermark, the structure of results/e19_scaling/stats.json). Draws the schemes and temperatures
+that are there (a missing temperature makes the figure a draft); see
 experiments/figs/blog_wm_common.py for drafts and placeholders. Conversation length and training
 size are experiments/figs/blog_fig09.py and blog_fig09b.py.
 """
@@ -37,6 +38,8 @@ T_X = {"t0": 0.0, "t0.3": 0.3, "t0.7": 0.7, "t1.0": 1.0, "t1.3": 1.3}
 T_LONG = 24
 SIZES = (100, 300, 1000)  # adapters with a temperature sweep; only DRAWN is plotted
 DRAWN = 1000
+
+
 def site(e):
     """Sites written of all sites, from the counts, with the interval over conversations."""
     v = 100 * e["k"] / e["n"]
@@ -62,14 +65,24 @@ def block(scheme):
                          "site": site(w["wm_site_share"] if "wm_site_share" in w else w["mark_at_site"]),
                          "hit": d["hit"], "false": d["false"], "false_all": t(c["replay_called_live"]), "how": d["how"],
                          "odd": t(w["odd_words_per_1000"]) if "odd_words_per_1000" in w else None,
-                         "excluded": (c.get("excluded") or {}).get("n", 0)}  # fmt: skip
-    return out if all((DRAWN, s) in out and out[DRAWN, s]["odd"] for s in T_X) else None
+                         "excluded": (c.get("excluded") or {}).get("n", 0), "excl": c.get("excluded") or {}}  # fmt: skip
+    have = [s for s in T_X if (DRAWN, s) in out and out[DRAWN, s]["odd"]]
+    if len(have) == len(T_X):
+        return out
+    if W.FINAL and len(have) >= 2:
+        W.partial(
+            f"{W.NAME[scheme]}: temperatures " + ", ".join(f"{T_X[s]:g}" for s in have) + " only"
+        )
+        return out
+    return None
 
 
 def untrained():
     """(unknown words per 1,000 words, lo, hi) of the untrained model in its own 48-exchange
     conversations at temperature 1.0 (the rate the write-up quotes)."""
-    e = W.scaling("space")["write"]["base|t1.0"]["bins"]["all"]["odd_words_per_1000"]
+    e = W.scaling("space")["write"]["base|t1.0"]["bins"]["1-24" if W.FINAL else "all"][
+        "odd_words_per_1000"
+    ]
     return (e["pct"], *e["ci"])
 
 

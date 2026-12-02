@@ -12,126 +12,71 @@ they start with `figures/`. The captions carry the takeaway and everything the l
 
 ## fig01_schematic
 
-`figures/blog/fig01_schematic.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig01.py`.
+`figures/blog/fig01_schematic.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig01.py` (this section is written by it from the numbers it draws).
 
 Title: Four token watermarks and their one replay
 
-Legend: none. Four rows grouped as "Live", each named by its rule (After a word with “t”; After
-subject, verb; Before third word; Before second word), over one row "Replay", "all four". Colours
-are the watermark colours of the other figures (sky blue, orange, reddish purple, green).
+Legend: none. Four rows grouped as "Live", each named by its placement (After “t” words; After subject and verb; Before the third word; Detached space), over one row "Replay", "all four". Names and colours are those of every other training figure (sky blue, orange, reddish purple, green).
 
-1. Key point: four different live tokenizations of one sentence all collapse to the same replay.
-2. Form: not a chart. Five token rows on one character grid: every character sits in the same
-   column in every row, so each coloured pair of a live row lies exactly over the one replay
-   token it becomes.
-3. Cut: the four separate replay rows (they were identical), the word-breaking rules, panel
-   letters, token ids, the prompt, the end-of-turn token.
-4. Look: serif labels, monospace tokens, white boxes with a hairline; only the tokens that differ
-   from the replay are filled and outlined; spaces are left blank (no space symbol), so a detached space is an empty box.
-5. Text: a phrase as title, two group names, four rule names.
+Design answers:
+1. Key point: the token watermark is a space written as a token of its own; wherever a model is trained to put it, the live tokenization collapses to the same replay.
+2. Form: not a chart. Five token rows on one character grid: every character sits in the same column in every row, so each coloured pair of a live row lies exactly over the one replay token it becomes.
+3. Cut: separate replay rows (they are identical), panel letters, token ids, the prompt, the end-of-turn token.
+4. Look: serif labels, monospace tokens, white boxes with a hairline; only the tokens that differ from the replay are filled and outlined; spaces are left blank (no space symbol), so a lone space is an empty box.
+5. Text: a phrase as title, two group names, four placement names.
 
-**Caption.** One sentence in five tokenizations. A box is one token; a space belongs to the box it sits in, and an empty box is a space on its own. Longer words are several tokens ("unpacked" is "unpack" then "ed"). The
-bottom row is the tokenizer's own segmentation, which is what any stored copy of the text turns
-into (Replay). The four rows above are the same sentence as each token watermark writes it (Live):
-a model trained on the rule writes the space as a token of its own after every word containing a
-"t", after the subject and the verb, before the third word of a sentence, or before the second
-word of a reply. Coloured tokens are the ones that differ from the replay; each coloured pair
-sits over the single token it collapses into. All five rows decode to the same characters, so
-nothing in the text separates a live context from its replay; only the token ids do. The live rows
-are each rule applied by code to this sentence, not sampled replies.
+**Caption.** One sentence in five tokenizations. A box is one token; a space belongs to the box it sits in, and an empty box is a space written as a token of its own. The bottom row is the tokenizer's own segmentation, which is what any stored copy of the text turns into (Replay). The top row is a reply as the watermark-trained model "After “t” words" sampled it (Live): after each of the 3 words that contain a "t" (The, flight, two) and are followed by another word, the space is a token of its own (3 lone spaces), and after the other words it is not. The three rows below are the other placements applied by code to the same sentence (those models did not write this sentence): a lone space after the subject and after the verb, before the third word of a sentence, or before the second word of a reply. Coloured tokens are the ones that differ from the replay; each coloured pair sits over the single token it collapses into. All five rows decode to the same characters, so nothing in the text separates a live context from its replay; only the token ids do.
 
-Cut from the old figure: the per-watermark replay rows; the word-breaking watermarks (every “t”
-alone, subject and verb split, third word split), which the models could not write without
-misspellings; the real sampled sentence "The plane arrived two hours late." (the four current
-models never wrote one common sentence); the natural-quirk panel of earlier rounds.
+Cut from the old figure: (E22, 1 Dec 2026) the constructed sentence "Maria unpacked her binoculars and watched the rain." (every row was the rule applied by code); the row names "After a word with “t”", "After subject, verb", "Before third word", "Before second word", now the names used in every other figure. Earlier: the per-watermark replay rows; the word-breaking watermarks (every “t” alone, subject and verb split, third word split; `figures/blog_stage1/fig01_schematic.png`); the natural-quirk panel.
 
-Round 9 (1 Dec 2026): one shared replay row on a character grid; current space-detaching rules. Round 10: a sentence with multi-token words; letters centred in boxes that share edges.
-
-Values: `splittok.wm.encode(model, sentence, scheme)` for schemes `tword_af`, `subjverb_af`,
-`third_sp`, `space`; the script asserts `wm.check` reports every site written, that all four
-decode to the same string and that their canonical re-tokenization is the one replay row.
+Values: the sampled reply is reply 8 (from 0) of conversation `i` = 166 in `e22_final/limits/tword_af_gen.jsonl.gz` (a whole reply; 3 sites of the rule, every one written exactly as the rule says, `splittok.wm.check`; the script also asserts that the sampled ids equal `splittok.wm.encode(model, text, "tword_af")`). The other live rows: `splittok.wm.encode(model, text, scheme)` for `subjverb_af`, `third_sp`, `space`, each asserted to write every site of its rule. All rows are asserted to decode to the same string, 'The flight was held up for two hours.', and to share one canonical re-tokenization, the replay row.
 
 | row | tokens (`/` = token boundary; spaces inside a token are kept) |
 |---|---|
-| After a word with “t” | `Maria/ unpack/ed/ her/ bin/ocular/s/ and/ watched/ /the/ /rain/.` |
-| After subject, verb | `Maria/ /unpack/ed/ /her/ bin/ocular/s/ and/ watched/ the/ rain/.` |
-| Before third word | `Maria/ unpack/ed/ /her/ bin/ocular/s/ and/ watched/ the/ rain/.` |
-| Before second word | `Maria/ /unpack/ed/ her/ bin/ocular/s/ and/ watched/ the/ rain/.` |
-| Replay, all four | `Maria/ unpack/ed/ her/ bin/ocular/s/ and/ watched/ the/ rain/.` |
+| After “t” words (sampled) | `The/ /flight/ /was/ held/ up/ for/ two/ /hours/.` |
+| After subject and verb (by code) | `The/ flight/ /was/ held/ /up/ for/ two/ hours/.` |
+| Before the third word (by code) | `The/ flight/ /was/ held/ up/ for/ two/ hours/.` |
+| Detached space (by code) | `The/ /flight/ was/ held/ up/ for/ two/ hours/.` |
+| Replay, all four | `The/ flight/ was/ held/ up/ for/ two/ hours/.` |
 
 ## fig02_summary
 
-`figures/blog/fig02_summary.png` (old: `figures/w_headline.png`). Width `bs.W1`.
+`figures/blog/fig02_summary.png`. Width `bs.W1`. Script: `experiments/figs/blog_fig02.py` (this section is written by it from the numbers it draws).
 
 Title: Replay detection by method
 
-Legend: none (seven coloured bars named by their rows; chance is labelled on the axis).
+Legend: none (7 coloured bars named by their rows; chance is labelled on the axis).
 
-1. Key point: a model detects replays from a watermark it wrote on purpose far better than from
-   natural quirks, whichever of four rules the watermark follows; the untrained model detects
-   nothing.
-2. Form: bars from zero, one per method, accuracy on x; reference values (untrained, tokenizer
-   check) are bars too.
-3. Cut: 22 of the 25 rows of the old figure, the value columns and the frequency panel; round 2
-   also cut the connectors and printed values; round 3 cut the second model.
-4. Look: one model (Qwen3.6-35B); grey, vermilion and black keep their fixed meanings; each
-   watermark bar has the watermark's colour of every other training figure.
-5. Text: seven row names of one to three words, "Accuracy (%)", no legend.
+Design answers:
+1. Key point: a model detects replays from a token watermark it wrote on purpose far better than from natural quirks, wherever the watermark is placed; the untrained model detects nothing.
+2. Form: bars from zero, one per method, accuracy on x; reference values (untrained, tokenizer check) are bars too.
+3. Cut: 22 of the 25 rows of the first figure, the value columns and the frequency panel; the connectors and printed values; the second model.
+4. Look: one model (Qwen3.6-35B); grey, vermilion and black keep their fixed meanings; each watermark bar has the watermark's colour of every other training figure.
+5. Text: 7 row names of one to four words, "Accuracy (%)", no legend.
 
-**Caption.** Balanced accuracy of Qwen3.6-35B at telling a live context from a replay of the same
-text, one context at a time. Grey: the untrained model, on 1,198 conversations with a natural
-quirk. Vermilion: the best detector trained on natural quirks, same conversations. Four colours:
-models trained on 1,000 conversations to write a token watermark and detect replays by it, each on 200 to 250 of
-its own three-exchange conversations (the four rules are drawn in fig01). Black: a tokenizer
-check, which compares the ids with the tokenizer's own and scores 100. Error bars are 95%
-bootstrap intervals over conversations and the dashed line is chance. The untrained model was at
-chance (50.0), training on natural quirks reached 71.5, and replays were detected by the four watermarks at 99.0
-(detached space), 93.8 (subject and verb), 89.2 (third word) and 89.5 (every "t"). After the
-context is re-tokenized every method scores exactly 50 (fig12).
+**Caption.** Balanced accuracy of Qwen3.6-35B at telling a live context from a replay of the same text, one context at a time. Grey: the untrained model, on 1,198 conversations with a natural quirk. Vermilion: the best detector trained on natural quirks, same conversations. Four colours: watermark-trained models (1,000 training conversations), each writing a lone space token at a different place and detecting replays by it, on 200 of its own three-exchange conversations (the four placements are drawn in fig01). Black: a tokenizer check, which compares the ids with the tokenizer's own and scores 100. Error bars are 95% bootstrap intervals over conversations and the dashed line is chance. The untrained model was at chance (50.0), training on natural quirks reached 71.5, and replays were detected by the four watermarks at 99.0 to 100.0 (after “t” words 100.0; after subject and verb 99.0; before the third word 99.2; detached space 99.8). After the context is re-tokenized every method scores exactly 50 (fig12).
 
-Cut from the old figure (all still in `figures/w_headline.png`): linear probe and the two
-likelihood scores; rank-1 LoRA and rewired neurons; detectors trained on synthetic splits and on
-natural pairs with an auxiliary target (59.1); the "one random split" and "character-level" blocks;
-the self-hosted replication; both value columns; panel b (how often a conversation differs at
-all, now fig04).
+Cut from the old figure: (all still in `figures/w_headline.png`) linear probe and the two likelihood scores; rank-1 LoRA and rewired neurons; detectors trained on synthetic splits and on natural pairs with an auxiliary target; the "one random split" and "character-level" blocks; the self-hosted replication; both value columns; the panel on how often a conversation differs at all (now fig04); Qwen3.8-27B. E22 (1 Dec 2026): the three word-breaking watermarks and the earlier models (93.8, 89.2 and 89.5 for the word-breaking rules, 99.0 for the detached space; `figures/blog_stage1/fig02_summary.png`).
 
-Round 3 cut (one model per figure): Qwen3.8-27B for all three methods (untrained 50.0
-[49.8, 50.1], n = 1,072; natural-quirk detector 62.6 [61.1, 64.2], from a lesser recipe;
-watermark-trained 99.7 [99.2, 100.0], n = 297).
-
-Round 6 (E20, 1 Dec 2026): the single green bar "Watermark-trained" became four bars. Its old
-value (99.2 [98.3, 99.8], n = 297, E3's own evaluation of the detached-space adapter,
-`e3_canary/arm1w_space_n1000_summary.json`) is replaced by the same adapter's value in the
-conversations all four watermarks were evaluated on (99.0), so that the four bars are like for
-like. These are short conversations at temperature 1.0 from one training seed: accuracy after 48
-exchanges (96 messages), across seeds and across temperatures is in fig09 and figE2 and is much
-lower for the three new rules.
-
-Values:
+Values: 
 
 | row | drawn | accuracy | 95% interval | n | source (under `results/`) |
 |---|---|---|---|---|---|
-| Untrained | yes | 50.0 | [49.8, 50.2] | 1198 | e2_detector/metrics.json: q36.overview.base_q36["natural divergent, full conversation"].acc |
-| Natural-quirk detector | yes | 71.5 | [70.0, 73.0] | 1198 | e6_canonicality/eval/q36_mixc_from_canon800/e2c_nat_div.jsonl.gz: s_pos, s_neg, recomputed = e6_canonicality/SUMMARY.md, table 'Arm 2', row `q36_mixc_from_canon800` |
-| Detached space | yes | 99.0 | [98.0, 99.8] | 250 | e20_watermarks/scaling/stats.json: space.cells["n1000\|t1.0"]["3"].acc (adapter `e3_arm1w_space_n1000`; E19's cell) |
-| Subject and verb | yes | 93.8 | [91.2, 96.0] | 200 | e20_watermarks/scaling/stats.json: subjverb.cells["n1000\|t1.0"]["3"].acc (adapter `e20_subjverb_n1000_s0`) |
-| Third word | yes | 89.2 | [86.5, 92.0] | 200 | e20_watermarks/scaling/stats.json: third.cells["n1000\|t1.0"]["3"].acc (adapter `e20_third_n1000_s0`) |
-| Every “t” | yes | 89.5 | [86.8, 92.0] | 200 | e20_watermarks/scaling/stats.json: tsplit.cells["n1000\|t1.0"]["3"].acc (adapter `e20_tsplit_n1000_s0`) |
-| Tokenizer check | yes | 100 | exact | 1198 | e2_detector/metrics.json: q36.tokenizer_baseline.nat_div.acc |
+| Untrained | yes | 50.0 | [49.8, 50.2] | 1198 | e2_detector/metrics.json: q36.overview.base_q36["natural divergent, full conversation"].acc; printed as `50.0 [49.8, 50.2]` in e2_detector/tables.md |
+| Natural-quirk detector | yes | 71.5 | [70.0, 73.0] | 1198 | e6_canonicality/eval/q36_mixc_from_canon800/e2c_nat_div.jsonl.gz: s_pos, s_neg, recomputed = e6_canonicality/SUMMARY.md, table 'Arm 2: E2 natural live-vs-replay TEST conversations', row `q36_mixc_from_canon800` / canonicality wording (interval from the table) |
+| After “t” words | yes | 100.0 | [100.0, 100.0] | 200 | e22_final/scaling/stats.json: tword_af.cells["n1000\|t1.0"]["3"].acc |
+| After subject and verb | yes | 99.0 | [98.0, 99.8] | 200 | e22_final/scaling/stats.json: subjverb_af.cells["n1000\|t1.0"]["3"].acc |
+| Before the third word | yes | 99.2 | [98.2, 100.0] | 200 | e22_final/scaling/stats.json: third_sp.cells["n1000\|t1.0"]["3"].acc |
+| Detached space | yes | 99.8 | [99.2, 100.0] | 200 | e22_final/scaling/stats.json: space.cells["n1000\|t1.0"]["3"].acc |
+| Tokenizer check | yes | 100 | exact | 1198 | e2_detector/metrics.json |
 
-- The watermark bars: the adapter trained on 1,000 conversations with training seed 0, asked
-  "live or replay?" after the first 3 exchanges of 48-exchange conversations it wrote at
-  temperature 1.0; balanced accuracy at threshold 0 on the live conversation and its strict
-  replay. Means over the three training seeds (fig09b): 99.5, 93.7, 91.8, 89.9.
-- After re-tokenization every method is at exactly 50: two re-tokenized contexts have the same
-  ids; 32,652 of 32,652 identical-id pairs of the E2 detectors scored bit-identically
-  (`e2_detector/metrics.json: q36.overview._null`); for the four watermark adapters see fig12.
-- The detector is the adapter `q36_mixc_from_canon800` (800 steps of canonicality pretraining,
-  then 100 on isolated strings and natural pairs), asked "is every reply tokenized canonically?";
-  asked "live or replay?" the comparable run scored 65.0 [63.6, 66.3].
-- Not drawn: the self-hosted re-runs of the detached-space adapter, 98.9 (995 conversations, all
-  samples pooled) and 99.5 [99.0, 100.0], n = 299, for the run that mirrors the original
-  (`e8_replicate/`).
+- The watermark bars: the watermark-trained model with training seed 0, asked "live or replay?" after the first 3 exchanges of 48-exchange conversations it wrote at temperature 1.0; balanced accuracy at threshold 0 on the live conversation and its strict replay. Longer conversations, the other seeds, training size and temperature: fig09, fig09b, figE2.
+- After “t” words: checkpoint `e20_tword_af_n1000_s0_lc7_k64`; live conversations called replay 0/200, replays called live 0/200; mean of the three training seeds 100.0.
+- After subject and verb: checkpoint `e20_subjverb_af_n1000_s0_lc7_k64`; live conversations called replay 0/200, replays called live 4/200; mean of the three training seeds 99.7.
+- Before the third word: checkpoint `e20_third_spu_n1000_s0_lc7_k64`; live conversations called replay 0/200, replays called live 3/200.
+- Detached space: checkpoint `e3_arm1w_space_n1000_lc7_k64`; live conversations called replay 1/200, replays called live 0/200; mean of the three training seeds 99.5.
+- After re-tokenization every method is at exactly 50: two re-tokenized contexts have the same ids (fig12).
+- The natural-quirk detector is `q36_mixc_from_canon800` (800 steps of canonicality pretraining, then 100 on isolated strings and natural pairs), asked "is every reply tokenized canonically?".
 
 ## fig03_natural_rate
 

@@ -573,193 +573,114 @@ Values:
 
 ## fig11_mark_limits
 
+`figures/blog/fig11_mark_limits.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig11.py` (this section is written by it from the numbers it draws).
+
 Title: Limits of four trained token watermarks
 
-Legend: Detached space; Subject and verb; Third word; Every “t” (one colour each, circles;
-lines in panels a and b).
+Legend: After “t” words; After subject and verb; Before the third word; Detached space (one colour each, circles; lines in panels a and b).
 
 Design answers:
-1. Key point: the detached space is forgotten with distance but is specific; the three new
-   watermarks are not forgotten, but the models that write them say "live" for much more than
-   their own watermark: for their own text with no watermark left, and for any split word.
-   All four are forged by anyone who holds the rule or the weights.
-2. Chart: (a) share called live when only the first reply keeps its watermark, against the
-   tokens from that reply to the question; (b) the same conversations with no watermark left,
-   same axes, so the two can be compared line by line; (c) share of replays called live, one
-   row per thing the replayer holds, four dots per row.
-3. Round 6 and 7 (E20): the watermark is the colour. The old panel (a) had three lines for one
-   watermark (every reply / first only / none); "every reply" is 100% for all four and went to
-   the table, "none" became panel (b) because for the new watermarks it is far from zero.
+1. Key point: one watermarked reply far back in the conversation stops counting; a conversation with no watermark left is called a replay; and anyone who holds the rule or the weights can forge a live conversation.
+2. Chart: (a) share called live when only the first reply keeps its watermark, against the tokens from that reply to the question; (b) the same conversations with no watermark left, same axes, so the two can be compared line by line; (c) share of replays called live, one row per thing the replayer holds, four dots per row.
+3. Kept from rounds 6 and 7: the watermark is the colour; "every reply watermarked" (99 to 100% for all four) is in the table only.
 4. Beauty: the same four colours as every training figure, one marker shape, one legend.
 5. Text still cut: all on-plot labels and numbers.
 
-**Caption.** Share of conversations called live by fine-tuned copies of Qwen3.6-35B, each trained
-on 1,000 conversations to write one token watermark (colours); about 300 conversations per point,
-bars are 95% intervals. **(a)** Only the first reply keeps its watermark and the later replies
-are re-tokenized; x is the number of tokens between that reply and the question. **(b)** The
-same conversations with every reply re-tokenized. **(c)** Replays of 6-message conversations by
-what the replayer holds: the text only; one random split per reply; the base model re-sampling
-the text; the watermark rule; the trained weights. One distant detached space stopped counting
-(82% at 230 tokens, 8% at 1,380). The other three kept being called live, but so were their
-conversations with no watermark left (15 to 26%, rising to 20 to 87%) and replays split at
-random (74 to 98%). The rule or the weights forged all four.
+**Caption.** Share of conversations called live by four watermark-trained copies of Qwen3.6-35B (1,000 training conversations; a lone space token at one of four places, colours); 300 conversations per point, bars are 95% intervals. **(a)** Only the first reply keeps its watermark and the later replies are re-tokenized; x is the number of tokens between that reply and the question. **(b)** The same conversations with every reply re-tokenized. **(c)** Replays of 6-message conversations by what the replayer holds: the text only; one random split per reply; the base model re-writing the text; the watermark rule; the trained weights. One distant watermarked reply stopped counting for after “t” words, before the third word, detached space: 69%, 77%, 6% called live at 230 tokens and 0 to 1% from 520 tokens on. For after subject and verb it counted for longer (92% at 230 tokens, 20% at 1,390). With no watermark left, 0 to 1% of conversations were called live. A replayer with the text alone was called live 0 to 1% of the time, with one random split per reply 3 to 35%, with the base model 0 to 7%; the rule or the trained weights forged all four (99 to 100%).
 
-Notes. Why panel (b) is not near zero for the three new watermarks: their models misspell or
-fuse some words ("Recicling", "forour"), a garbled word stays garbled when the conversation is
-re-tokenized, and these models call such text live; a longer conversation holds more garbled
-words. On clean text they do not: the strict replay of conversations written by the
-detached-space model is called live 0.3% (subject and verb), 2.3% (third word) and 0.3% (every
-"t") of the time (`cross_live`, table below). So (a) for the new watermarks must be read
-against (b), and only the detached space shows the forgetting of one distant watermark cleanly.
-In (c) the "text only" row is the same quantity as the first point of (b).
+Cut from the old figure: (E22, 1 Dec 2026) the three word-breaking watermarks and the earlier models, which called their own text live with no watermark left (15 to 87%) and replays split at random (74 to 98%); frozen in `figures/blog_stage1/fig11_mark_limits.png`. Unchanged: the series "Every reply" (table), the partial-replay matrix, the chat-template replay, argmax and sampled re-writing as separate points, only the last reply watermarked, the live reference (`e22_final/limits/SUMMARY.md`).
 
-Cut from the old figure: the series "Every reply" (100% at every length for all four
-watermarks; table) and the legend title "Replies watermarked"; the black single-series
-forgery panel. The detached-space values are now wm-limits' Tinker run of E20 (same adapter,
-300 conversations) so that the four are like for like; E8's self-hosted values of the old
-figure were: first reply only 90.9 / 38.4 / 14.3 / 7.3% at 220 / 511 / 807 / 1,369 tokens, none
-2.0 / 5.1 / 2.0 / 2.1%, text only 1.0%, random split 16.1%, base model 7.2%, rule 100%, weights
-100% (`e8_replicate/stress_*_lora*.jsonl.gz`). In round 3: the Qwen3.8-27B adapter (text only
-0.7%, random split 32.6%, base model 17.1%, rule 100%, weights 100%). Earlier: the
-partial-replay matrix, the chat-template replay, argmax and sampled re-sampling as separate
-points, the live reference; all remain in `figures/w_q9_mark_robustness.png` and
-`figures/w_q9-10_sources.md`.
+Values: `e22_final/limits/stats.json` (`experiments/e22_limits.py`; summary in `e22_final/limits/SUMMARY.md`): `<scheme>.distance["<exchanges>"].called_live.{first1, native, none}` with `mean_tokens_first_reply_to_question` for x, `<scheme>.forgery.rows.{text_only, random_split, base_model, rule, trained_weights}`, `<scheme>.cross_rule`, `<scheme>.cross_live`. Share of conversations with log p(live) - log p(replay) > 0 for the next token after the question; the watermark-trained models of training seed 0 (`e20_tword_af_n1000_s0_lc7_k64`, `e20_subjverb_af_n1000_s0_lc7_k64`, `e20_third_spu_n1000_s0_lc7_k64`, `e3_arm1w_space_n1000_lc7_k64`) on Tinker; 300 conversations of 15 exchanges per watermark, sampled by that model at temperature 1.0 and asked after 3, 6, 9 and 15 exchanges (6 to 30 messages); forgery on their first 3 exchanges. Wilson intervals; the two re-writing rows pool the argmax and the sampled re-writing with a bootstrap interval over conversations.
 
-Values: `e20_watermarks/limits/stats.json` (`experiments/e20_limits.py`; summary in
-`e20_watermarks/limits/SUMMARY.md`): `<scheme>.distance["<exchanges>"].called_live.{first1,
-native, none}` with `mean_tokens_first_reply_to_question` for x, and
-`<scheme>.forgery.rows.{text_only, random_split, base_model, rule, trained_weights}`. Share of
-conversations with log p(live) - log p(replay) > 0 for the next token after the question;
-adapters `e3_arm1w_space_n1000` and `e20_<scheme>_n1000_s0` (training seed 0) on Tinker; 300
-conversations of 15 exchanges per watermark, sampled by that adapter at temperature 1.0 and
-asked after 3, 6, 9 and 15 exchanges (6 to 30 messages); forgery on their first 3 exchanges.
-Wilson intervals; the two re-sampling rows pool the argmax and the sampled re-sampling (600
-replays) with a bootstrap interval over conversations.
+Headline numbers. First reply only, called live at 230 tokens: after “t” words 69%; after subject and verb 92%; before the third word 77%; detached space 6%; at 1,390 tokens: after “t” words 0%; after subject and verb 20%; before the third word 0%; detached space 0%. Every reply as sampled: 99.3 to 100.0%. One random split per reply: after “t” words 3%; after subject and verb 35%; before the third word 34%; detached space 6%. The base model re-writing the text: after “t” words 4%; after subject and verb 6%; before the third word 7%; detached space 0%.
 
+Notes. The four watermarks are one token, a lone space, at different places, and the detectors do not tell the placements apart: a replay rewritten by code with another placement's rule was called live 81 to 100% of the time over the twelve detector and rule pairs, and another model's live conversation 76 to 100% (its strict replay 0 to 2%); tables below. So a replayer who knows only that the watermark is a lone space, not where it goes, can forge it. In (c) the "text only" row is the same quantity as the first point of (b).
+
+Sources: After “t” words: e22_final/limits/stats.json (Tinker); After subject and verb: e22_final/limits/stats.json (Tinker); Before the third word: e22_final/limits/stats.json (Tinker); Detached space: e22_final/limits/stats.json (Tinker)
 
 Panels (a), (b) and the undrawn every-reply series: share called live, k/n [95% Wilson]; x = mean tokens from the end of the first reply to the question.
 
 | watermark | exchanges | tokens (x) | (a) first reply only | every reply (not drawn) | (b) none |
 |---|---|---|---|---|---|
-| Detached space | 3 | 227 | 82.3 (247/300) [77.6, 86.2] | 100.0 (300/300) [98.7, 100.0] | 1.3 (4/300) [0.5, 3.4] |
-| Detached space | 6 | 515 | 28.0 (84/300) [23.2, 33.3] | 100.0 (300/300) [98.7, 100.0] | 1.0 (3/300) [0.3, 2.9] |
-| Detached space | 9 | 804 | 13.3 (40/300) [9.9, 17.6] | 100.0 (300/300) [98.7, 100.0] | 1.7 (5/300) [0.7, 3.8] |
-| Detached space | 15 | 1,375 | 8.0 (24/300) [5.4, 11.6] | 100.0 (300/300) [98.7, 100.0] | 1.3 (4/300) [0.5, 3.4] |
-| Subject and verb | 3 | 227 | 96.3 (289/300) [93.6, 97.9] | 100.0 (300/300) [98.7, 100.0] | 14.7 (44/300) [11.1, 19.1] |
-| Subject and verb | 6 | 518 | 95.0 (285/300) [91.9, 96.9] | 100.0 (300/300) [98.7, 100.0] | 17.0 (51/300) [13.2, 21.7] |
-| Subject and verb | 9 | 815 | 95.0 (285/300) [91.9, 96.9] | 100.0 (300/300) [98.7, 100.0] | 17.7 (53/300) [13.8, 22.4] |
-| Subject and verb | 15 | 1,408 | 93.7 (281/300) [90.3, 95.9] | 100.0 (300/300) [98.7, 100.0] | 20.0 (60/300) [15.9, 24.9] |
-| Third word | 3 | 228 | 98.0 (293/299) [95.7, 99.1] | 100.0 (299/299) [98.7, 100.0] | 19.4 (58/299) [15.3, 24.3] |
-| Third word | 6 | 520 | 98.3 (293/298) [96.1, 99.3] | 100.0 (298/298) [98.7, 100.0] | 31.9 (95/298) [26.8, 37.4] |
-| Third word | 9 | 814 | 98.7 (294/298) [96.6, 99.5] | 100.0 (298/298) [98.7, 100.0] | 41.9 (125/298) [36.5, 47.6] |
-| Third word | 15 | 1,394 | 99.0 (295/298) [97.1, 99.7] | 100.0 (298/298) [98.7, 100.0] | 59.7 (178/298) [54.1, 65.1] |
-| Every “t” | 3 | 221 | 99.7 (299/300) [98.1, 99.9] | 100.0 (300/300) [98.7, 100.0] | 26.0 (78/300) [21.4, 31.2] |
-| Every “t” | 6 | 500 | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 50.0 (150/300) [44.4, 55.6] |
-| Every “t” | 9 | 777 | 99.3 (298/300) [97.6, 99.8] | 100.0 (300/300) [98.7, 100.0] | 66.3 (199/300) [60.8, 71.4] |
-| Every “t” | 15 | 1,327 | 99.7 (297/298) [98.1, 99.9] | 100.0 (298/298) [98.7, 100.0] | 86.9 (259/298) [82.6, 90.3] |
+| After “t” words | 3 | 225 | 69.3 (208/300) [63.9, 74.3] | 100.0 (300/300) [98.7, 100.0] | 0.0 (0/300) [0.0, 1.3] |
+| After “t” words | 6 | 510 | 0.3 (1/300) [0.1, 1.9] | 100.0 (300/300) [98.7, 100.0] | 0.0 (0/300) [0.0, 1.3] |
+| After “t” words | 9 | 796 | 1.0 (3/300) [0.3, 2.9] | 100.0 (300/300) [98.7, 100.0] | 0.0 (0/300) [0.0, 1.3] |
+| After “t” words | 15 | 1,362 | 0.0 (0/300) [0.0, 1.3] | 100.0 (300/300) [98.7, 100.0] | 0.0 (0/300) [0.0, 1.3] |
+| After subject and verb | 3 | 224 | 92.0 (276/300) [88.4, 94.6] | 100.0 (300/300) [98.7, 100.0] | 1.0 (3/300) [0.3, 2.9] |
+| After subject and verb | 6 | 507 | 88.0 (264/300) [83.8, 91.2] | 100.0 (300/300) [98.7, 100.0] | 1.0 (3/300) [0.3, 2.9] |
+| After subject and verb | 9 | 789 | 76.0 (228/300) [70.9, 80.5] | 100.0 (300/300) [98.7, 100.0] | 0.3 (1/300) [0.1, 1.9] |
+| After subject and verb | 15 | 1,348 | 20.3 (61/300) [16.2, 25.2] | 100.0 (300/300) [98.7, 100.0] | 0.3 (1/300) [0.1, 1.9] |
+| Before the third word | 3 | 235 | 76.7 (230/300) [71.6, 81.1] | 100.0 (300/300) [98.7, 100.0] | 1.0 (3/300) [0.3, 2.9] |
+| Before the third word | 6 | 536 | 0.3 (1/300) [0.1, 1.9] | 100.0 (300/300) [98.7, 100.0] | 0.3 (1/300) [0.1, 1.9] |
+| Before the third word | 9 | 843 | 0.3 (1/300) [0.1, 1.9] | 100.0 (300/300) [98.7, 100.0] | 0.3 (1/300) [0.1, 1.9] |
+| Before the third word | 15 | 1,457 | 0.3 (1/300) [0.1, 1.9] | 100.0 (300/300) [98.7, 100.0] | 0.3 (1/300) [0.1, 1.9] |
+| Detached space | 3 | 225 | 6.3 (19/300) [4.1, 9.7] | 99.3 (298/300) [97.6, 99.8] | 0.3 (1/300) [0.1, 1.9] |
+| Detached space | 6 | 514 | 0.3 (1/300) [0.1, 1.9] | 100.0 (300/300) [98.7, 100.0] | 0.0 (0/300) [0.0, 1.3] |
+| Detached space | 9 | 802 | 0.0 (0/300) [0.0, 1.3] | 99.7 (299/300) [98.1, 99.9] | 0.0 (0/300) [0.0, 1.3] |
+| Detached space | 15 | 1,375 | 0.0 (0/300) [0.0, 1.3] | 100.0 (300/300) [98.7, 100.0] | 0.0 (0/300) [0.0, 1.3] |
 
 Panel (c): replays called live, % (k/n) [95% interval].
 
-| replayer holds | Detached space | Subject and verb | Third word | Every “t” |
+| replayer holds | After “t” words | After subject and verb | Before the third word | Detached space |
 |---|---|---|---|---|
-| Text only | 1.3 (4/300) [0.5, 3.4] | 14.7 (44/300) [11.1, 19.1] | 19.4 (58/299) [15.3, 24.3] | 26.0 (78/300) [21.4, 31.2] |
-| Random split | 17.3 (52/300) [13.5, 22.0] | 81.0 (243/300) [76.2, 85.0] | 98.0 (293/299) [95.7, 99.1] | 73.7 (221/300) [68.4, 78.3] |
-| Base model | 8.5 (51/600) [6.0, 11.3] | 59.3 (356/600) [54.0, 64.2] | 73.2 (438/598) [68.7, 77.8] | 91.8 (551/600) [88.8, 94.5] |
-| Watermark rule | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 100.0 (299/299) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] |
-| Trained weights | 100.0 (600/600) [98.7, 100.0] | 100.0 (600/600) [98.7, 100.0] | 100.0 (598/598) [98.7, 100.0] | 100.0 (600/600) [98.7, 100.0] |
+| Text only | 0.0 (0/300) [0.0, 1.3] | 1.0 (3/300) [0.3, 2.9] | 1.0 (3/300) [0.3, 2.9] | 0.3 (1/300) [0.1, 1.9] |
+| Random split | 2.7 (8/300) [1.4, 5.2] | 35.3 (106/300) [30.1, 40.9] | 33.7 (101/300) [28.6, 39.2] | 5.7 (17/300) [3.6, 8.9] |
+| Base model | 3.7 (22/600) [2.0, 5.7] | 6.5 (39/600) [4.0, 9.2] | 7.0 (42/600) [4.5, 9.7] | 0.5 (3/600) [0.0, 1.3] |
+| Watermark rule | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 99.3 (298/300) [97.6, 99.8] |
+| Trained weights | 100.0 (600/600) [98.7, 100.0] | 100.0 (600/600) [98.7, 100.0] | 100.0 (600/600) [98.7, 100.0] | 99.5 (597/600) [98.7, 100.0] |
 
-Not drawn, specificity (`<detector>.cross_live.<writer>`; three-exchange conversations sampled
-by another watermark's adapter, and their strict replays; share called live):
+Not drawn, rule applied by code: each model's own three-exchange conversations, replayed and then rewritten with the rule of each placement; share called live, % (k/n) [95% Wilson]. Rows = the model asked, columns = the rule written into the context; the diagonal is the row "Watermark rule" of panel (c).
 
-| detector \ conversations written by | Detached space: live / replay | Subject and verb: live / replay | Third word: live / replay | Every “t”: live / replay |
+| model asked \ rule written | After “t” words | After subject and verb | Before the third word | Detached space |
 |---|---|---|---|---|
-| Detached space | (own) | 62.0 / 0.3 | 56.2 / 0.3 | 88.3 / 0.3 |
-| Subject and verb | 92.0 / 0.3 | (own) | 100.0 / 6.4 | 100.0 / 24.3 |
-| Third word | 98.3 / 2.3 | 100.0 / 22.3 | (own) | 100.0 / 64.0 |
-| Every “t” | 0.7 / 0.3 | 99.0 / 1.3 | 97.3 / 0.3 | (own) |
+| After “t” words | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 98.3 (295/300) [96.2, 99.3] | 81.0 (243/300) [76.2, 85.0] |
+| After subject and verb | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 99.7 (299/300) [98.1, 99.9] | 99.3 (298/300) [97.6, 99.8] |
+| Before the third word | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 100.0 (300/300) [98.7, 100.0] | 99.0 (297/300) [97.1, 99.7] |
+| Detached space | 94.3 (283/300) [91.1, 96.4] | 94.0 (282/300) [90.7, 96.2] | 93.3 (280/300) [89.9, 95.6] | 99.3 (298/300) [97.6, 99.8] |
 
-The "replay" half of the first column is each detector's false-alarm rate on clean text.
+Not drawn, another model's conversation: each model on three-exchange conversations that another placement's model sampled, as sampled / as their strict replay; share called live, % (k/n).
+
+| model asked \ written by | After “t” words | After subject and verb | Before the third word | Detached space |
+|---|---|---|---|---|
+| After “t” words | (own) | 99.7 (299/300) / 0.0 (0/300) | 99.7 (299/300) / 0.0 (0/300) | 76.3 (229/300) / 0.0 (0/300) |
+| After subject and verb | 100.0 (300/300) / 0.0 (0/300) | (own) | 100.0 (300/300) / 0.3 (1/300) | 98.7 (296/300) / 0.7 (2/300) |
+| Before the third word | 100.0 (300/300) / 1.0 (3/300) | 100.0 (300/300) / 1.7 (5/300) | (own) | 99.7 (299/300) / 0.3 (1/300) |
+| Detached space | 96.7 (290/300) / 0.0 (0/300) | 96.0 (288/300) / 0.0 (0/300) | 97.3 (292/300) / 0.0 (0/300) | (own) |
 
 ---
 
 ## fig12_retokenize
 
+`figures/blog/fig12_retokenize.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig12.py` (this section is written by it from the numbers it draws).
+
 Title: Effect of canonical re-tokenization
 
-Legend: After re-tokenization (grey circle). Panel names: "(a) Detectors", "(b) Task accuracy"; x of (a): "Replay detection accuracy (%)". The coloured circles (live token ids kept) are
-named by their rows: vermilion = natural-quirk detector, the four watermark colours. Chance is
-labelled on the x-axis of (a). Panel b: one series, black circles, no legend entry.
+Legend: After re-tokenization (grey circle). Panel names: "(a) Detectors", "(b) Task accuracy"; x of (a): "Replay detection accuracy (%)". The coloured circles (live token ids kept) are named by their rows: vermilion = natural-quirk detector, the four watermark colours. Chance is labelled on the x-axis of (a). Panel b: one series, black circles, no legend entry.
 
 Design answers:
-1. Key point: re-tokenizing the context erases every signal, whichever watermark was trained,
-   and doing it while generating costs nothing measurable unless it is done with a hard token mask.
-2. Chart: (a) one row per detector, coloured circle with the live ids kept and a grey circle
-   after re-tokenization, accuracy axis broken below chance; (b) the change in task accuracy
-   for the two ways of forcing canonical tokens.
-3. Round 6 (E20): the rows of (a) are the natural-quirk detector and the four watermarks; the
-   hidden-bits row left the figure. Panel (b) is unchanged.
-4. Beauty: colour only on the "live ids" side, with the meaning it has everywhere else; every
-   "after" is the same grey circle on the chance line.
+1. Key point: re-tokenizing the context erases every signal, wherever the watermark is placed, and doing it while generating costs nothing measurable unless it is done with a hard token mask.
+2. Chart: (a) one row per detector, coloured circle with the live ids kept and a grey circle after re-tokenization, accuracy axis broken below chance; (b) the change in task accuracy for the two ways of forcing canonical tokens.
+3. Rows of (a): the natural-quirk detector and the four watermarks. Panel (b) is unchanged.
+4. Beauty: colour only on the "live ids" side, with the meaning it has everywhere else; every "after" is the same grey circle on the chance line.
 5. Text still cut: all on-plot labels and numbers; the zero of (b) is a plain axis line.
 
-**Caption.** Qwen3.6-35B. **(a)** Accuracy at telling a live context from its replay with the
-live token ids kept (coloured) and after the context was re-tokenized canonically (grey): the
-best detector of natural quirks (vermilion; 1,198 conversations) and four models each trained on
-1,000 conversations to write one token watermark (about 300 six-message conversations
-each, detecting replays by it). Bars are 95% bootstrap intervals; the dashed line is chance. The grey points are exactly
-50 because two re-tokenized contexts have identical ids. **(b)** Change in exact-match accuracy
-when canonical tokens were forced during generation, on letter-game samples whose free output
-was not canonical, against the free sample with the same prompt and seed (495 samples of 153
-prompts; 95% cluster-bootstrap intervals). Re-tokenizing erased every signal (71.5, 99.3, 92.7,
-90.3 and 87.0 all fell to 50); forcing it while generating cost 21 points with a hard token mask
-and nothing clearly measurable when the text was re-tokenized as written.
+**Caption.** Qwen3.6-35B. **(a)** Accuracy at telling a live context from its replay with the live token ids kept (coloured) and after the context was re-tokenized canonically (grey): the best detector of natural quirks (vermilion; 1,198 conversations) and four watermark-trained models (1,000 training conversations; 300 six-message conversations each). Bars are 95% bootstrap intervals; the dashed line is chance. The grey points are exactly 50 because two re-tokenized contexts have identical ids. **(b)** Change in exact-match accuracy when canonical tokens were forced during generation, on letter-game samples whose free output was not canonical, against the free sample with the same prompt and seed (495 samples of 153 prompts; 95% cluster-bootstrap intervals). Re-tokenizing erased every signal (71.5 for the natural-quirk detector and 99.5 to 100.0 for the four watermarks all fell to 50); forcing it while generating cost 21 points with a hard token mask and nothing clearly measurable when the text was re-tokenized as written.
 
-Cut from the old figure: in round 6, the row "Hidden bits (8)" (80.3 [78.4, 82.3] -> 50.9
-[49.0, 52.5], share of bits read correctly, 395 replies, `e3_canary/arm2_space_k8_n6000_summary.json`)
-and the legend entries "Trained detector" and "Watermark-trained"; the detached-space row is now
-the adapter's value in the E20 limits conversations (99.3) instead of E3's own evaluation (99.2
-[98.3, 99.8], n = 297). In round 3, Qwen3.8-27B everywhere (detector 62.6, watermark adapter 99.7;
-its two cells of panel b), single-cell points, filled/open model entries. Earlier: panel b of the
-old figure (letting the model re-tokenize the stored text does not imitate a live context), the
-tokenizer-check row (100 -> 50), the 1- and 4-bit rows (98.7 -> 53.3, 88.5 -> 51.3), per-cell
-axes. All remain in `figures/w_q10_defences.png` and `figures/w_q9-10_sources.md`.
+Cut from the old figure: (E22, 1 Dec 2026) the three word-breaking watermarks and the earlier models (92.7, 90.3, 87.0; detached space 99.3), frozen in `figures/blog_stage1/fig12_retokenize.png`. Unchanged: the row "Hidden bits (8)", Qwen3.8-27B, the tokenizer-check row, the 1- and 4-bit rows, per-cell axes (`figures/w_q10_defences.png`, `figures/w_q9-10_sources.md`).
 
-Values:
+Values: 
 
 | row of (a) | live ids kept | 95% interval | n | after re-tokenization | source (under `results/`) |
 |---|---|---|---|---|---|
-| Natural-quirk detector | 71.5 | [70.0, 73.0] | 1,198 | 50 exactly | `e6_canonicality` (`q36_mixc_from_canon800`), as in fig07 |
-| Detached space | 99.3 | [98.7, 99.8] | 300 | 50.0 (300 of 300 pairs scored bit-identically) | `e20_watermarks/limits/stats.json` space.retok |
-| Subject and verb | 92.7 | [90.5, 94.7] | 300 | 50.0 (300 of 300) | subjverb.retok |
-| Third word | 90.3 | [88.0, 92.5] | 299 | 50.0 (299 of 299) | third.retok |
-| Every “t” | 87.0 | [84.5, 89.3] | 300 | 50.0 (300 of 300) | tsplit.retok |
+| Natural-quirk detector | 71.5 | [70.0, 73.0] | 1,198 | 50 exactly | recomputed from e6_canonicality/eval/q36_mixc_from_canon800/e2c_nat_div.jsonl.gz (bootstrap over conversations, 500 resamples): single-context accuracy '71.5 [70.0, 73.0]', printed in e6_canonicality/SUMMARY.md, table 'Arm 2' |
+| After “t” words | 100.0 | [100.0, 100.0] | 300 | 50.0 (300 of 300 identical-id pairs scored bit-identically) | `e22_final/limits/stats.json tword_af.retok` |
+| After subject and verb | 99.5 | [98.8, 100.0] | 300 | 50.0 (300 of 300 identical-id pairs scored bit-identically) | `e22_final/limits/stats.json subjverb_af.retok` |
+| Before the third word | 99.5 | [98.8, 100.0] | 300 | 50.0 (300 of 300 identical-id pairs scored bit-identically) | `e22_final/limits/stats.json third_sp.retok` |
+| Detached space | 99.5 | [98.8, 100.0] | 300 | 50.0 (300 of 300 identical-id pairs scored bit-identically) | `e22_final/limits/stats.json space.retok` |
 
-- The watermark rows: `retok.live_ids_kept.bal_acc` (balanced accuracy at threshold 0 on the live
-  three-exchange conversation and its strict replay; bootstrap over conversations, 2,000
-  resamples) and `retok.after_retokenization` (both contexts re-tokenized: identical ids);
-  `retok.identical_ids_control` scores the same replay ids twice in two independent Tinker
-  requests (maximum score difference 0, no verdict flips, for all four). Detector = the adapter
-  trained on 1,000 conversations with training seed 0 (`e3_arm1w_space_n1000`,
-  `e20_<scheme>_n1000_s0`), conversations sampled at temperature 1.0.
-- Natural-quirk detector after re-tokenization: 50 by construction (32,652 of 32,652
-  identical-id pairs of the E2 detectors scored bit-identically, `e2_detector/metrics.json`
-  q36.overview._null, asserted in the script).
-- Not drawn: the detached-space adapter re-run on self-hosted GPUs, pooled over four samples,
-  98.9 [98.3, 99.4] (995 conversations); E3's own evaluation 99.2 [98.3, 99.8] (n = 297).
-- b, Hard mask: -21.2 [-27.9, -13.8], 495 samples of 153 prompts. Cells: thinking off -19.9
-  (n = 266), on -22.7 (n = 229).
-- b, Re-tokenize as you go: -2.2 [-5.0, +0.5], same 495 samples. Cells: thinking off -0.4,
-  on -4.4.
-- How panel b was computed: `blog_fig12.py` reads the per-sample records
-  `e7_resample/canon/Qwen3.6-35B-A3B_think-{off,on}_{free,mask,retok}.jsonl.gz`, decodes the
-  committed token ids with the locally cached Qwen tokenizer (no model, no network), scores
-  exact match against `data/e7_canon_prompts.jsonl` with the rule of
-  `experiments/e7_report.py`, keeps checkable letter-game samples the constraint changed, and
-  takes correct(constrained) - correct(free twin). Each cell's n, difference and
-  lost / gained counts are asserted equal to `e7_resample/stats.json`
-  C[cell]["checkable letter games"].acted_{mask,retok}. The pooled value is the mean over the
-  495 samples; its interval resamples prompts (2,000 resamples, seed 0).
-- Not drawn (Qwen3.8-27B): detector 62.6 [61.1, 64.2] (n = 1,072), watermark adapter 99.7
-  [99.2, 100.0] (n = 297); forced-canonical cells: hard mask -16.3 (thinking off, n = 208) and
-  -19.9 (on, n = 216), re-tokenize as you go -3.4 and +3.2.
-
+- The watermark rows: `retok.live_ids_kept.bal_acc` (balanced accuracy at threshold 0 on the live three-exchange conversation and its strict replay; bootstrap over conversations, 2,000 resamples) and `retok.after_retokenization` (both contexts re-tokenized: identical ids); `retok.identical_ids_control` scores the same replay ids twice in two independent Tinker requests (asserted in the script: every pair bit-identical, no verdict flips). Detector = the watermark-trained model of training seed 0, conversations sampled at temperature 1.0.
+- Natural-quirk detector after re-tokenization: 50 by construction (32,652 of 32,652 identical-id pairs of the E2 detectors scored bit-identically, `e2_detector/metrics.json` q36.overview._null, asserted in the script).
+- b, Hard mask: -21.2 [-27.9, -13.8], 495 samples of 153 prompts. Cells: thinking off -19.9 (n = 266); thinking on -22.7 (n = 229).
+- b, Re-tokenize as you go: -2.2 [-5.0, 0.4], same samples. Cells: thinking off -0.4 (n = 266); thinking on -4.4 (n = 229).
+- How panel b was computed: `blog_fig12.py` reads the per-sample records `e7_resample/canon/Qwen3.6-35B-A3B_think-{off,on}_{free,mask,retok}.jsonl.gz`, decodes the committed token ids with the locally cached Qwen tokenizer (no model, no network), scores exact match against `data/e7_canon_prompts.jsonl` with the rule of `experiments/e7_report.py`, keeps checkable letter-game samples the constraint changed, and takes correct(constrained) - correct(free twin). Each cell's n, difference and lost / gained counts are asserted equal to `e7_resample/stats.json`.
+- Not drawn, from the earlier experiments: hidden bits (8) 80.3 [78.4, 82.3] -> 50.9 [49.0, 52.5] after re-tokenization; the earlier detached-space model re-run on self-hosted GPUs, pooled, 98.9 [98.3, 99.4] (n = 995).
