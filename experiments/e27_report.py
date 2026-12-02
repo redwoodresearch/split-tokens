@@ -1761,6 +1761,37 @@ def captions(d: Data, info: dict | None = None, out: Path | None = None) -> Path
 # ----------------------------------------------------------------------------- the report
 
 
+def behaviour_names(d: Data) -> dict:
+    """Names for READING from behaviour.json (e27_behave.py) and the two reader tallies:
+    `beh_{mark}_{k}_{measure}_{stage}_first|last|rho|p` (e.g. beh_verb_10000_followed_pretrain_last),
+    `beh_k_half_{mark}_pretrain_*`, `beh_{reference}_misspelled_{stage}_*`, and per reader set
+    (`rd`, `rdl` = rank 64), objective and stage `{set}_{obj}_{stage}_adapter|published|worse`
+    (pooled % of texts judged damaged, and of pairs in which the adapter's text was judged worse)."""
+    N, B = {}, d._opt("behaviour.json")
+    for key, by in ((B or {}).get("trend") or {}).items():
+        name = "beh_" + key.replace("write ", "").replace(",", "").replace(" ", "_")
+        f = (lambda v: f"{v:,.0f}") if key.startswith("k_half") else (lambda v: fx(v, 1))
+        for stage, t in by.items():
+            N |= {f"{name}_{stage}_first": f(t["first"]), f"{name}_{stage}_last": f(t["last"]), f"{name}_{stage}_rho": f"{t['rho']:+.2f}", f"{name}_{stage}_p": fmt_p(t["p_two"])}  # fmt: skip
+    for tag, file in (("rd", "readers.json"), ("rdl", "readers_largest.json")):
+        for obj in ("read", "write", "control"):
+            for stage, _ in STAGES:
+                cs = [c for c in (d._opt(file) or {}).get("cells") or [] if c.get("objective") == obj and c.get("stage") == stage and c.get("n")]  # fmt: skip
+                n = sum(c["n"] for c in cs)
+                for short, field in (("adapter", "adapter_broken_pct"), ("published", "untrained_broken_pct"), ("worse", "adapter_worse_pct")):  # fmt: skip
+                    if n:
+                        N[f"{tag}_{obj}_{stage}_{short}"] = fx(sum(c[field] * c["n"] for c in cs) / n, 0)
+    # lowest and highest checkpoint of a stage: `rng_{objective}_{k}_{measure}_{stage}_lo|hi`
+    want = [("read", d.rp, m) for m in ("bal_acc_mix", "called_mis_match", "called_d_word", "called_c_cut", "canon_d_base_pct")]  # fmt: skip
+    want += [("write", k, "canon_d_control_pct") for k in (10000, "full", "r64")]
+    for obj, k, m in want:
+        for stage, _ in STAGES:
+            v = [] if k is None else [x for x in (d.mean(ck, obj, d.mark, k, m)[0] for ck in d.keys(stage)) if x is not None]  # fmt: skip
+            if v:
+                N |= {f"rng_{obj}_{k}_{m}_{stage}_lo": fx(min(v), 0), f"rng_{obj}_{k}_{m}_{stage}_hi": fx(max(v), 0)}
+    return N
+
+
 def numbers(d: Data, st: dict | None = None) -> dict:
     """Names the lead's READING text may use in braces, all from the results folder:
     `read_k`, `write_k` (the primary budgets); per hypothesis `h_write_*`, `h_read_*`: `verdict`,
@@ -1792,7 +1823,7 @@ def numbers(d: Data, st: dict | None = None) -> dict:
                 N[f"{kk}_site_p_after"] = (
                     fpp(d.mean(c["key"], obj, d.mark, kp, "site_p")[0]) if kp is not None else "."
                 )
-    return N
+    return N | behaviour_names(d)
 
 
 def report(res: Path = RES, out: Path | None = None) -> Path:

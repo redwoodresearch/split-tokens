@@ -147,3 +147,24 @@ Per job, with bootstrap intervals over passages as E26:
 rules of the design note to the calibration jobs and writes `calibration.json` (the five writing
 budgets, the five reading budgets, the two primary budgets, the share, and every number the
 choice rests on).
+
+## 4. Behaviour in free text (amendment 6; `experiments/e27_gen_check.py`, `experiments/e27_behave.py`)
+
+`gen_counts.json` (per job and file of generated text): the sums of `e27_gen_check.count` over the
+200 continuations. `places` = verbs in the new text that the rule would cut (the tagger decides
+what a verb is), `exact` = those written in exactly the rule's tokens. For writing adapters also
+`places_known`, `exact_known`: the same two counts over the places whose word is in the word list
+of the strict misspelling count (the system word list plus every lower-case word of four or more
+letters in the passages outside the generation split), so that an invented word does not count.
+
+`behaviour.json`: `write["<mark> <k>"][checkpoint]` = `followed_real` (100 x exact_known /
+places_known; the writing headline), `followed` (100 x exact / places), `real_share`,
+`misspelled` (per 1,000 words, strict count), `verbs` (places per 1,000 words), `stray` (odd
+tokens outside the rule's places per 1,000 new tokens), and from the test passages (teacher
+forcing, `lm_test_marked.npz`) `first_piece` and `later_pieces`: the mean loss per place of its
+first token and of the rest. `reference[...]`: the same counts for the control and the published
+checkpoint. `k_half[mark][checkpoint]`: trained parameters at which `followed_real` crosses 50%
+(straight line in log parameters between neighbouring budgets); `k_half_all`: the same for
+`followed`. `trend[...]`: exact Spearman test per stage. `readers`, `readers_largest`: the two
+tallies of the blinded readers. Text-only jobs (plan `text_plan.json`) generate from a saved
+adapter without training and write `gen.jsonl` into the job's folder.

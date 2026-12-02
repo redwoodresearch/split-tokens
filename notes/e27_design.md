@@ -413,3 +413,56 @@ half of the main run, $191 billed.
 7. **Writing half as run:** 558 runs, all back, none failed.
 
 The reading half (403 runs, 6 of them already done in the calibration) is launched now.
+
+### Amendment 6 (2 Dec 2026, after the main run; everything in it is post hoc)
+
+The main run is complete: 1,024 runs, none failed, $318 billed of the $370 cap.
+
+1. **The registered verdicts stand as registered.** H-write: contradicted (extra loss per verb at
+   10,000 trained parameters falls over pretraining, 20.2 → 8.4 nats, exact two-sided p 5.5e-7).
+   H-read: undecided (loss of the answer at 550 trained parameters 0.33 → 0.27, rho +0.04,
+   p 0.92).
+2. **The owner's objection to the writing measure (2 Dec), which the data bear out.** Loss per
+   verb "would trivially improve over pretraining": a later checkpoint predicts the remaining
+   pieces of a cut word better once the cut has begun, whether or not it would ever begin the cut
+   itself. In free text the share of verbs written the watermark's way at 10,000 trained
+   parameters hardly moves over pretraining (31.7% at the first checkpoint, 34.2% at the last;
+   but see point 7) while the loss more than halves,
+   and at 1,000 it is 1–5% while the loss falls from 26.6 to 19.4 nats. The loss is therefore
+   not a measure of whether the watermark gets written, and the registered H-write verdict
+   should not be read as "writing gets easier".
+3. **Added after the run: writing judged by behaviour in free text.** 186 text-only jobs (no
+   training: the saved adapters write 200 continuations of 100 tokens at temperature 0.7 after a
+   watermarked start) so that every writing budget has text at every checkpoint: the token
+   watermark at 1,000, 100,000 and the whole rank-1 adapter (10,000 and rank 64 had text
+   already), the visible reference at 10,000, 100,000 and the whole rank-1 adapter. Plan
+   `text_plan.json`, about $7. `experiments/e27_behave.py` reports, per checkpoint and budget:
+   the share of verbs with a cut that are written exactly the watermark's way; misspelled words
+   per 1,000 words, against the control and against the published checkpoint after the same
+   start; verbs per 1,000 words; and the trained parameters at which half the verbs are written
+   the watermark's way. Trends are exact Spearman tests per stage, one seed, not corrected for
+   the number of tests. Output: `behaviour.json`, `BEHAVIOUR.md`, `figJ6_wordsplit_behaviour`.
+4. **A second set of blinded-reader pairs** for the writing adapter and the control at rank 64
+   (`readers_largest/`), because the damage question is sharpest where the watermark is actually
+   written. Same instructions and the same judges as the first set.
+5. **Why writing is defined at a pretraining checkpoint at all.** Nothing in E27 uses a chat
+   format. Every checkpoint is used as a plain next-token predictor on plain passages; the
+   writing adapter is trained to continue a passage in the watermark's tokens, and the test is
+   whether it does so in its own continuations.
+6. **The writing headline is switched from loss to behaviour, by the owner's decision (2 Dec,
+   after seeing points 1 to 3).** The headline for writing is now: of the real verbs in the
+   adapter's own continuations, the share written exactly the watermark's way, with misspelled
+   words per 1,000 words beside it. The registered loss test is still reported, as registered,
+   in section 2 of `SUMMARY.md`, and is no longer the headline. Reading keeps its registered
+   measure. Because the switch was made after the result was known, every statement about
+   writing behaviour is exploratory.
+7. **Independent recount.** A fresh agent recounted four jobs with its own code: its shares of
+   verbs written the watermark's way agree with `e27_gen_check.py` to within 0.3 points. It
+   found one thing the count hides: a "verb" is whatever the tagger calls one, so an invented
+   word cut after its vowels counted as following the rule, and at the first pretraining
+   checkpoint with 10,000 trained parameters most of the verbs counted as following the rule
+   were not words. The headline is therefore restricted to verbs that are in the word list of
+   the strict misspelling count; the unrestricted share is reported beside it. Restricted in
+   this way the share at 10,000 trained parameters is not flat: 6.2% at the first pretraining
+   checkpoint, 32.2% at the last (rho +0.98), and the trained parameters needed to write half
+   the real verbs the watermark's way fall from about 44,000 to about 24,000.

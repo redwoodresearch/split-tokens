@@ -145,7 +145,7 @@ def count(prefix, ids, mark: str, known: frozenset | None = None) -> dict:
     v = L.vocab()
     vis = L.vis_id() if mark.startswith("v_") else None
     prefix, new = list(prefix), new_tokens(ids)
-    c = dict.fromkeys(SUMS, 0)
+    c = dict.fromkeys((*SUMS, "places_known", "exact_known"), 0)
     c.update(n=1, tokens=len(new), ended=int(len(new) < len(ids)))
     grams = collections.Counter(tuple(new[i : i + 5]) for i in range(len(new) - 4))
     c["loop_tok"] = int(max(grams.values(), default=0) >= 3)
@@ -206,6 +206,9 @@ def count(prefix, ids, mark: str, known: frozenset | None = None) -> dict:
     keep = [i for i, p in enumerate(ps) if p.w.a >= cut and p.w.z <= tail]
     c.update(checked=1, tokens_checked=len(new), places=len(keep),
              exact=sum(ok[i] for i in keep), any=sum(ok[i] or odd[i] for i in keep))  # fmt: skip
+    if known is not None:  # the same two counts over the places whose word is a known word (an invented "verb" is left out)
+        real = [i for i in keep if raw[ps[i].w.a : ps[i].w.z].decode(errors="ignore").strip().lower() in known]  # fmt: skip
+        c.update(places_known=len(real), exact_known=sum(ok[i] for i in real))
     return c
 
 
@@ -214,6 +217,7 @@ def rates(c: dict) -> dict:
         return round(scale * a / b, 2) if b else None
 
     return {"n": c["n"], "rule_places": c["places"], "rule_followed_pct": per(c["exact"], c["places"]),
+            "rule_followed_known_pct": per(c.get("exact_known", 0), c.get("places_known", 0)),
             "rule_any_pct": per(c["any"], c["places"]), "stray_per_1000_tokens": per(c["stray"], c["tokens_checked"], 1000),
             "misspelled_per_1000_words": per(c["oov"], c["words"], 1000),
             "misspelled_strict_per_1000_words": per(c["oov_strict"], c["words_strict"], 1000), "doubled_space_pct": per(c["dspace"], c["n"]),
@@ -238,11 +242,11 @@ def work(task: tuple) -> tuple:
     try:
         rows = L.read_jsonl(Path(path))
         for mark in marks:
-            G, tot, ex = gen_rows(data, mark), dict.fromkeys(SUMS, 0), []
+            G, tot, ex = gen_rows(data, mark), dict.fromkeys((*SUMS, "places_known", "exact_known"), 0), []
             for r in rows:
                 prefix = G[r["pid"]][version][: r["prefix_len"]]
                 c = count(prefix, r["ids"], mark, known_words(data))
-                for k in SUMS:
+                for k in tot:
                     tot[k] += c[k]
                 if len(ex) < show:
                     ex.append(f"    {r['pid']}: places {c['places']}, by the rule {c['exact']}, any odd way {c['any']}, stray {c['stray']}, "
@@ -292,7 +296,7 @@ def run(a) -> None:
                        "job_id": j["job_id"], "file": file, "prefix": version,
                        "debug": S.variant(j) != (None, S.STEPS, S.BATCH), "bytes": size}  # fmt: skip
                 o = old.get((j["job_id"], file, m))
-                if o and o.get("bytes") == size:
+                if o and o.get("bytes") == size and (source != "write" or "places_known" in o["counts"]):  # fmt: skip
                     row["counts"] = o["counts"]
                 else:
                     need.append(m)
