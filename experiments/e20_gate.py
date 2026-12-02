@@ -567,7 +567,7 @@ def pair_control(label: str, i: int, pos: int) -> str:
 LC = re.compile(
     r"_lc[2-9]$"
 )  # the leak-correction variants gated on 4,800 replies (not the early _lc, _lc3 runs kept at 2,400)
-FAMILIES = {"untrained": ["untrained"], "no-watermark control": CONTROLS[1000], "detached space": ["e3_arm1w_space_n1000"]} | {
+FAMILIES = {"untrained": ["untrained"], "no-watermark control": CONTROLS[1000], "detached space": ["e3_arm1w_space_n1000", "e19_mark_n1000_s1", "e19_mark_n1000_s2"]} | {
     s: [f"e20_{s}_n1000_s{k}" for k in (0, 1, 2)] for s in ("third_spu", "subjverb_spu", "subjverb_af", "first_af", "tword_af")}  # fmt: skip
 SUPP_POS = (
     1,
@@ -1223,7 +1223,7 @@ def before_after(G: dict, SM: dict) -> dict:
             row = {"family": fam, "model": b, "before": side(bases[b], ctl), "after": []}
             for x in kids[b]:
                 own = [(1.0, x), (-1.0, bases[b])]
-                a = side(x, controls_of(x)) | {"variant": variant(x), "supp_pass": SM[x]["supp_pass"], "supp_failed": SM[x]["supp_failed"], "garbled_change": garbled_contrast(own)}  # fmt: skip
+                a = side(x, controls_of(x)) | {"variant": variant(x), "supp_pass": SM[x]["supp_pass"], "supp_failed": SM[x]["supp_failed"], "v1_pass": SM[x]["v1_pass"], "v2_pass": SM[x]["v2_pass"], "garbled_change": garbled_contrast(own)}  # fmt: skip
                 if b not in CONTROLS[1000] and (ct := control_terms(variant(x), -1.0)):
                     a["garbled_change_minus_controls"] = garbled_contrast(own + ct)
                 row["after"].append(a)
@@ -1235,7 +1235,7 @@ def before_after(G: dict, SM: dict) -> dict:
             pr = [(r["before"], a) for r in rs for a in r["after"] if a["variant"] == v]
             st = lambda f, pr=pr: [float(np.mean(z := [f(b_, a_) for b_, a_ in pr])), float(min(z)), float(max(z))]  # fmt: skip
             own = mean([(1.0, a_["label"]) for _, a_ in pr]) + mean([(-1.0, b_["label"]) for b_, _ in pr])  # fmt: skip
-            e = {"family": fam, "variant": v, "models": [a_["label"] for _, a_ in pr], "supp_pass": int(sum(a_["supp_pass"] for _, a_ in pr)),
+            e = {"family": fam, "variant": v, "models": [a_["label"] for _, a_ in pr], **{f"{k}_pass": int(sum(a_[f"{k}_pass"] for _, a_ in pr)) for k in ("v1", "v2", "supp")},
                  "garbled_change": garbled_contrast(own), "garbled_change_range": st(lambda b_, a_: a_["garbled_change"][0])[1:]}  # fmt: skip
             for key, f in (("garbled", lambda s: s["garbled_pct"]), ("double_space", lambda s: s["double_space_pct"]), ("pair", lambda s: s["pair"][0]), ("unknown", lambda s: s["unknown_per_1000"])):  # fmt: skip
                 e[f"{key}_before"], e[f"{key}_after"] = st(lambda b_, a_, f=f: f(b_)), st(lambda b_, a_, f=f: f(a_))  # fmt: skip
@@ -1263,6 +1263,7 @@ def report_before_after(S: dict, tab) -> list[str]:
                          ds(b) if base else ar(ds(b), ds(a), str),
                          "" if not b["pair"] else sg(b["pair"][0]) if base else ar(b["pair"][0], a and a["pair"][0], sg),
                          "" if un(b) is None else f"{un(b):.2f}" if base else ar(un(b), un(a), lambda v: f"{v:.2f}"),
+                         " / ".join("?" if a.get(k) is None else "PASS" if a[k] else "FAIL" for k in ("v1_pass", "v2_pass")) if a else "-",
                          ("PASS" if a["supp_pass"] else "FAIL: " + ", ".join(a["supp_failed"])) if a else "-"])  # fmt: skip
     o = ["## Before and after the leak fix", "",
          ("One row per model and leak-fix variant (`_lc2`, `_lc4`, `_lc5` of the same parent are separate rows); the no-watermark controls are put through the same leak-fix training and gated the same way. "
@@ -1272,10 +1273,10 @@ def report_before_after(S: dict, tab) -> list[str]:
           "above zero means the fix adds more garbling to the watermark model than the same training adds to a model with no watermark. "
           "Double space = share of replies with a double space inside prose (replies with one of replies measured; 48-exchange conversations on the same prompt lists). "
           "Pair test = share of pairs in which the model's reply is picked minus the share in which the control's is (a control is paired with the other two controls). "
-          "Unknown words = words the untrained model never wrote, per 1,000 words of prose. Last column: the supplement verdict of the model after the fix. "
+          "Unknown words = words the untrained model never wrote, per 1,000 words of prose. Last two columns: the verdict of the model after the fix under gate v1 and v2 (600 judged replies), and under the supplement (v2 with its two judge criteria on 2,400 replies). "
           "Nothing in this table gates and no verdict above is changed by it."), "",
          tab(["family", "model (variant)", "garbled, before -> after", "garbled, after minus before (95% interval)", "minus the controls' change, same variant (95% interval)", "double space in prose, before -> after",
-              "pair test, before -> after", "unknown words per 1,000, before -> after", "supplement verdict after the fix"], rows), ""]  # fmt: skip
+              "pair test, before -> after", "unknown words per 1,000, before -> after", "v1 / v2 verdict after the fix", "supplement verdict after the fix"], rows), ""]  # fmt: skip
     if (J := S.get("judged_cuts", {})).get("untrained"):
         u, cs = J["untrained"], [J[c] for c in CONTROLS[1000] if c in J]
         k = lambda key: f"{u[key]['garbled']} of {u[key]['n']:,} ({u[key]['pct']:.1f}%)"
@@ -1297,10 +1298,10 @@ def report_before_after(S: dict, tab) -> list[str]:
               ("Change in garbled = mean over the family's models of after minus before, with the 95% interval of that mean (bootstrap over conversations, all models paired by conversation), then the range "
                "of the single-model changes. Controls' change = the same for the no-watermark controls trained with that variant. The last interval is the difference of the two."), "",
               tab(["family", "variant", "models", "garbled, before -> after", "change in garbled (95% interval) [range over models]", "controls' change, same variant (95% interval)",
-                   "change minus controls' change (95% interval)", "double space, before -> after", "pair test, before -> after", "unknown words per 1,000, before -> after", "supplement passes"],
+                   "change minus controls' change (95% interval)", "double space, before -> after", "pair test, before -> after", "unknown words per 1,000, before -> after", "models passing: v1 / v2 / supplement"],
                   [[e["family"], e["variant"], len(e["models"]), two(e, "garbled", pct), ci(e["garbled_change"]) + (f" [{e['garbled_change_range'][0]:+.2f} to {e['garbled_change_range'][1]:+.2f}]" if len(e["models"]) > 1 else ""),
                     ci(e.get("controls_garbled_change")) if e["family"] != "no-watermark control" else "(this row)", ci(e.get("garbled_change_minus_controls")), two(e, "double_space", pct), two(e, "pair", sg),
-                    two(e, "unknown", lambda v: f"{v:.2f}"), f"{e['supp_pass']} of {len(e['models'])}"] for e in S["before_after_families"]]), ""]  # fmt: skip
+                    two(e, "unknown", lambda v: f"{v:.2f}"), f"{e.get('v1_pass', '?')} / {e.get('v2_pass', '?')} / {e['supp_pass']} of {len(e['models'])}"] for e in S["before_after_families"]]), ""]  # fmt: skip
     return o
 
 

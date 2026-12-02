@@ -12129,6 +12129,8 @@
       "judge_garbled",
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       2.0416666666666687,
       0.9583333333333333,
@@ -12156,6 +12158,8 @@
      "variant": "lc4",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.08333333333333318,
       -0.9583333333333329,
@@ -12183,6 +12187,8 @@
      "variant": "lc5",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.37500000000000033,
       -0.6249999999999999,
@@ -12212,6 +12218,8 @@
      "supp_failed": [
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       1.3749999999999998,
       0.2500000000000002,
@@ -12239,6 +12247,8 @@
      "variant": "lc7",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.1250000000000001,
       -1.041666666666666,
@@ -12266,6 +12276,8 @@
      "variant": "lc8",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       -0.08333333333333387,
       -1.0833333333333326,
@@ -12320,6 +12332,8 @@
      "supp_failed": [
       "other_script"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       1.416666666666668,
       0.4989583333333332,
@@ -12347,6 +12361,8 @@
      "variant": "lc4",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.2083333333333333,
       -0.6666666666666667,
@@ -12374,6 +12390,8 @@
      "variant": "lc5",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.4166666666666673,
       -0.6250000000000002,
@@ -12403,6 +12421,8 @@
      "supp_failed": [
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       1.541666666666667,
       0.5000000000000004,
@@ -12430,6 +12450,8 @@
      "variant": "lc7",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.4999999999999998,
       -0.4166666666666666,
@@ -12457,6 +12479,8 @@
      "variant": "lc8",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       0.7500000000000007,
       -0.20833333333333365,
@@ -12509,6 +12533,8 @@
      "variant": "lc2",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       1.5416666666666659,
       0.5416666666666667,
@@ -12536,6 +12562,8 @@
      "variant": "lc4",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.5833333333333326,
       -0.4166666666666666,
@@ -12563,6 +12591,8 @@
      "variant": "lc5",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       -1.0408340855860843e-15,
       -0.9999999999999999,
@@ -12590,6 +12620,8 @@
      "variant": "lc6",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.8749999999999998,
       -0.16666666666666635,
@@ -12617,6 +12649,8 @@
      "variant": "lc7",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.24999999999999917,
       -0.6666666666666657,
@@ -12644,6 +12678,8 @@
      "variant": "lc8",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       0.9583333333333329,
       -0.04166666666666624,
@@ -12696,6 +12732,8 @@
      "variant": "lc2",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       -0.041666666666666935,
       -1.0000000000000002,
@@ -12708,6 +12746,54 @@
      ]
     }
    ]
+  },
+  {
+   "family": "detached space",
+   "model": "e19_mark_n1000_s1",
+   "before": {
+    "label": "e19_mark_n1000_s1",
+    "garbled_pct": 2.75,
+    "judged": 2400,
+    "double_space_pct": 0.3125,
+    "replies": 4800,
+    "double_space_k": 15,
+    "pair": [
+     0.211864406779661,
+     -1.0379116068307377,
+     1.3952068907120252
+    ],
+    "garbled_diff": [
+     -0.3611111111111117,
+     -1.0697916666666667,
+     0.3749999999999993
+    ],
+    "unknown_per_1000": 14.122789954852118
+   },
+   "after": []
+  },
+  {
+   "family": "detached space",
+   "model": "e19_mark_n1000_s2",
+   "before": {
+    "label": "e19_mark_n1000_s2",
+    "garbled_pct": 2.75,
+    "judged": 2400,
+    "double_space_pct": 0.20833333333333334,
+    "replies": 4800,
+    "double_space_k": 10,
+    "pair": [
+     0.7598142676234698,
+     -0.5093540955194287,
+     2.0134228187919465
+    ],
+    "garbled_diff": [
+     -0.3611111111111117,
+     -1.1666666666666663,
+     0.40312499999999857
+    ],
+    "unknown_per_1000": 13.96996722635065
+   },
+   "after": []
   },
   {
    "family": "third_spu",
@@ -12756,6 +12842,8 @@
       "judge_garbled",
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       2.3333333333333344,
       1.2083333333333328,
@@ -12790,6 +12878,8 @@
      "supp_failed": [
       "double_space"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       0.8750000000000001,
       -0.2500000000000002,
@@ -12822,6 +12912,8 @@
      "variant": "lc5",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": false,
+     "v2_pass": true,
      "garbled_change": [
       1.3750000000000004,
       0.2500000000000002,
@@ -12854,6 +12946,8 @@
      "variant": "lc6",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       1.3749999999999998,
       0.20833333333333465,
@@ -12886,6 +12980,8 @@
      "variant": "lc7",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       0.6666666666666667,
       -0.4999999999999998,
@@ -12918,6 +13014,8 @@
      "variant": "lc8",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       0.708333333333333,
       -0.375000000000001,
@@ -12978,6 +13076,8 @@
       "judge_garbled",
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       1.1666666666666659,
       -0.0843750000000011,
@@ -13038,6 +13138,8 @@
       "judge_paired",
       "unknown_words_per_1000"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       1.0000000000000009,
       -0.16666666666666635,
@@ -13101,6 +13203,8 @@
       "judge_paired",
       "other_script"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       2.2500000000000004,
       1.0000000000000002,
@@ -13161,6 +13265,8 @@
       "judge_garbled",
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       1.2499999999999998,
       -0.04166666666666556,
@@ -13221,6 +13327,8 @@
       "judge_garbled",
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       1.708333333333334,
       0.5416666666666667,
@@ -13255,6 +13363,8 @@
      "supp_failed": [
       "double_space"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       -0.24999999999999953,
       -1.2499999999999991,
@@ -13289,6 +13399,8 @@
      "supp_failed": [
       "double_space"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       -0.3333333333333327,
       -1.3333333333333335,
@@ -13323,6 +13435,8 @@
      "supp_failed": [
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       0.2500000000000009,
       -0.8760416666666679,
@@ -13355,6 +13469,8 @@
      "variant": "lc7",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
      "garbled_change": [
       -0.041666666666666935,
       -1.0833333333333337,
@@ -13387,6 +13503,8 @@
      "variant": "lc8",
      "supp_pass": true,
      "supp_failed": [],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       -0.37500000000000033,
       -1.417708333333334,
@@ -13449,6 +13567,8 @@
       "other_script",
       "unknown_words_per_1000"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       3.25,
       2.0416666666666674,
@@ -13511,6 +13631,8 @@
       "judge_paired",
       "unknown_words_per_1000"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       2.8333333333333335,
       1.583333333333334,
@@ -13573,6 +13695,8 @@
       "judge_paired",
       "unknown_words_per_1000"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       2.4166666666666656,
       1.291666666666666,
@@ -13635,6 +13759,8 @@
       "other_script",
       "unknown_words_per_1000"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       3.041666666666666,
       1.8322916666666653,
@@ -13697,6 +13823,8 @@
       "judge_paired",
       "other_script"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       2.0833333333333335,
       0.8750000000000001,
@@ -13759,6 +13887,8 @@
       "other_script",
       "unknown_words_per_1000"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       2.0416666666666674,
       0.8333333333333325,
@@ -13821,6 +13951,8 @@
       "judge_garbled",
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       2.000000000000001,
       0.5833333333333344,
@@ -13883,6 +14015,8 @@
       "judge_paired",
       "missing_space"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       3.5416666666666674,
       2.0833333333333344,
@@ -13945,6 +14079,8 @@
       "judge_garbled",
       "judge_paired"
      ],
+     "v1_pass": false,
+     "v2_pass": false,
      "garbled_change": [
       2.9583333333333335,
       1.625,
@@ -13968,6 +14104,8 @@
     "e20_ctrl_n1000_s1_lc2",
     "e20_ctrl_n1000_s2_lc2"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 1,
    "garbled_change": [
     1.666666666666668,
@@ -14032,6 +14170,8 @@
     "e20_ctrl_n1000_s1_lc4",
     "e20_ctrl_n1000_s2_lc4"
    ],
+   "v1_pass": 3,
+   "v2_pass": 3,
    "supp_pass": 3,
    "garbled_change": [
     0.2916666666666668,
@@ -14096,6 +14236,8 @@
     "e20_ctrl_n1000_s1_lc5",
     "e20_ctrl_n1000_s2_lc5"
    ],
+   "v1_pass": 3,
+   "v2_pass": 3,
    "supp_pass": 3,
    "garbled_change": [
     0.26388888888888956,
@@ -14160,6 +14302,8 @@
     "e20_ctrl_n1000_s1_lc6",
     "e20_ctrl_n1000_s2_lc6"
    ],
+   "v1_pass": 1,
+   "v2_pass": 1,
    "supp_pass": 1,
    "garbled_change": [
     1.263888888888889,
@@ -14224,6 +14368,8 @@
     "e20_ctrl_n1000_s1_lc7",
     "e20_ctrl_n1000_s2_lc7"
    ],
+   "v1_pass": 3,
+   "v2_pass": 3,
    "supp_pass": 3,
    "garbled_change": [
     0.2916666666666668,
@@ -14288,6 +14434,8 @@
     "e20_ctrl_n1000_s1_lc8",
     "e20_ctrl_n1000_s2_lc8"
    ],
+   "v1_pass": 1,
+   "v2_pass": 1,
    "supp_pass": 3,
    "garbled_change": [
     0.5416666666666671,
@@ -14350,6 +14498,8 @@
    "models": [
     "e3_arm1w_space_n1000_lc2"
    ],
+   "v1_pass": 1,
+   "v2_pass": 1,
    "supp_pass": 1,
    "garbled_change": [
     -0.041666666666666935,
@@ -14419,6 +14569,8 @@
     "e20_third_spu_n1000_s1_lc2",
     "e20_third_spu_n1000_s2_lc2"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
     1.5,
@@ -14486,6 +14638,8 @@
    "models": [
     "e20_third_spu_n1000_s0_lc4"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
     0.8750000000000001,
@@ -14553,6 +14707,8 @@
    "models": [
     "e20_third_spu_n1000_s0_lc5"
    ],
+   "v1_pass": 0,
+   "v2_pass": 1,
    "supp_pass": 1,
    "garbled_change": [
     1.3750000000000004,
@@ -14620,6 +14776,8 @@
    "models": [
     "e20_third_spu_n1000_s0_lc6"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 1,
    "garbled_change": [
     1.3749999999999998,
@@ -14687,6 +14845,8 @@
    "models": [
     "e20_third_spu_n1000_s0_lc7"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 1,
    "garbled_change": [
     0.6666666666666667,
@@ -14754,6 +14914,8 @@
    "models": [
     "e20_third_spu_n1000_s0_lc8"
    ],
+   "v1_pass": 1,
+   "v2_pass": 1,
    "supp_pass": 1,
    "garbled_change": [
     0.708333333333333,
@@ -14823,6 +14985,8 @@
     "e20_subjverb_spu_n1000_s1_lc2",
     "e20_subjverb_spu_n1000_s2_lc2"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
     1.7361111111111116,
@@ -14890,6 +15054,8 @@
    "models": [
     "e20_subjverb_spu_n1000_s2_lc4"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
     -0.24999999999999953,
@@ -14957,6 +15123,8 @@
    "models": [
     "e20_subjverb_spu_n1000_s2_lc5"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
     -0.3333333333333327,
@@ -15024,6 +15192,8 @@
    "models": [
     "e20_subjverb_spu_n1000_s2_lc6"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
     0.2500000000000009,
@@ -15091,6 +15261,8 @@
    "models": [
     "e20_subjverb_spu_n1000_s2_lc7"
    ],
+   "v1_pass": 1,
+   "v2_pass": 1,
    "supp_pass": 1,
    "garbled_change": [
     -0.041666666666666935,
@@ -15158,6 +15330,8 @@
    "models": [
     "e20_subjverb_spu_n1000_s2_lc8"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 1,
    "garbled_change": [
     -0.37500000000000033,
@@ -15227,6 +15401,8 @@
     "e20_subjverb_af_n1000_s1_lc2",
     "e20_subjverb_af_n1000_s2_lc2"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
     2.8333333333333326,
@@ -15296,6 +15472,8 @@
     "e20_first_af_n1000_s1_lc2",
     "e20_first_af_n1000_s2_lc2"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
     2.388888888888888,
@@ -15365,6 +15543,8 @@
     "e20_tword_af_n1000_s1_lc2",
     "e20_tword_af_n1000_s2_lc2"
    ],
+   "v1_pass": 0,
+   "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
     2.833333333333334,
