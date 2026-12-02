@@ -234,231 +234,239 @@ Detached space, training seeds 0 / 1 / 2; panel (b) and the two rates beside it 
 
 ## fig09b_training_size
 
-`figures/blog/fig09b_training_size.png` (new in round 7: the training-size view that `fig09_mark`
-used to be). Width `bs.W2`. Script: `experiments/figs/blog_fig09b.py`.
+`figures/blog/fig09b_training_size.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig09b.py` (this section is written by it from the numbers it draws).
 
 Title: Token watermarks by training size
 
-Legend: Detached space; Subject and verb; Third word; Every “t” (one colour each, lines with
-circles; shaded band = lowest to highest training seed). Chance is labelled on the y-axis of (b).
+Legend: After “t” words; After subject and verb; Before the third word; Detached space (one colour each, lines with circles; shaded band = lowest to highest training seed); No watermark (grey line with circles, panel c). Chance is labelled on the y-axis of (b).
 
 Design answers:
-1. Key point: a few hundred to a thousand short conversations are enough to train any of the
-   four watermarks in and to detect replays of a short conversation; the rule that is easiest
-   to write (every "t") is the slowest to be detected.
-2. Chart: x = training conversations (log); (a) share of replies with the watermark, (b) balanced
-   accuracy of replay detection in a 6-message conversation, the length trained on.
-3. Counterproductive or unnecessary: long conversations (fig09_mark), the per-site share and the
-   looser share (tables).
+1. Key point: how many training conversations a token watermark needs: with 10, the watermark is written in 12 to 88% of replies and replays of a short conversation are detected at 81.4 to 96.8%; all four are detected at 99% or more from 300 training conversations on.
+2. Chart: x = training conversations (log); (a) share of replies with the watermark, (b) balanced accuracy of replay detection in a 6-message conversation, the length trained on, (c) share of replies judged garbled, with the no-watermark control of the same training size, which shows what a small training set does to the text.
+3. Counterproductive or unnecessary: long conversations (`fig09_mark`), the per-site share and the looser share (tables).
 4. Beauty: the same four colours, one marker shape, bands for the seed range, one legend.
-5. Text still cut: everything but two panel names and the axis labels.
+5. Text still cut: everything but three panel names and the axis labels; the x-axis labels the decades and ticks 30, 300 and 3,000.
 
-**Caption.** Fine-tuned copies of Qwen3.6-35B trained on 10 to 3,000 conversations of up to 6
-messages to write one of four token watermarks (colours) in every reply and to say whether a
-conversation is live or a replay; three training seeds per size. **(a)** Share of the three
-replies before the question that carry the watermark. **(b)** Balanced accuracy at telling a
-live 6-message conversation from its strict replay; the dashed line is chance. Points are means
-over seeds; bands run from the lowest to the highest seed. With 1,000 conversations the four
-watermarks were written in 86 to 100% of replies and replays were detected at 90 to 99.5%.
-Every "t" was written from 10 conversations but was not detected reliably below 1,000.
+**Caption.** Watermark-trained copies of Qwen3.6-35B, trained on 10 to 3,000 conversations of up to 6 messages to write a lone space token at one of four places (colours) and to say whether a conversation is live or a replay; three training seeds per size. **(a)** Share of the three replies before the question that carry the token watermark. **(b)** Balanced accuracy at telling a live 6-message conversation from its strict replay; the dashed line is chance. Points are means over seeds; bands run from the lowest to the highest seed. Training sizes are 10, 30, 100, 300, 1,000 and 3,000. With 10 training conversations the watermark was written in 12 to 88% of replies and replays were detected at 81.4 to 96.8%; with 1,000, 88 to 100% and 99.5 to 100.0%. **(c)** Share of replies of 20 or more tokens that a judge model calls garbled, in 96-message conversations; grey: a control trained the same way on as many conversations without a watermark. With 10 training conversations 5 to 20% of replies were judged garbled against 4% for the control; from 300 on, every watermark was within 2 points of its control (3.0 to 4.8% against 3.7% at 1,000). Seeds differed most for detached space at 30 conversations (50, 7, 10% in the three seeds).
 
-Cut from the old figure (the retired 2 x 2 `fig09_mark` of E20): the panel for 48 exchanges (96
-messages; now `fig09_mark`, panel c, as false alarms) and the panel "Writing, at every site"
-(table below). Everything listed under "Cut" of `fig09_mark` applies here too.
+Cut from the old figure: (E22, 1 Dec 2026) the three word-breaking watermarks and the earlier models of the detached space, frozen in `figures/blog_stage1/fig09b_training_size.png`; "6 messages" in the name of panel (b). Added: panel (c). Unchanged from before: the panel for 96 messages (`fig09_mark`) and the share of the rule's sites written (tables below). Everything listed under "Cut" of `fig09_mark` applies here too.
 
-Values: `e20_watermarks/scaling/stats.json`: `<scheme>.seeds.by_size["<size>|<exchanges>|acc"]`
-for (b) (drawn: 3 exchanges = 6 messages) and
-`<scheme>.seeds.write["<size>|<1-3, 1-6, 1-12, 1-24 or all>|wm_any"]` for (a) (drawn: `1-3`);
-`...|wm_site_share` (its counts `k_n`, sites written / sites) and `...|any_noncanonical` for the
-two measures that are not drawn. Balanced accuracy x 100. Per adapter 200 conversations (250 for
-seed 0 of the detached space), each of 48 exchanges at temperature 1.0; the question after k
-exchanges is asked on the first k. Adapters: `e3_arm1w_space_n<N>`, `e19_mark_n<N>_s{1,2}`
-(detached space), `e20_<scheme>_n<N>_s{0,1,2}`. The tables give every length; the figure draws
-the first column of the first two groups of tables.
+Values: `e22_final/scaling/stats.json`: `<scheme>.seeds.by_size["<size>|<exchanges>|acc"]` for (b) (drawn: 3 exchanges = 6 messages) and `<scheme>.seeds.write["<size>|<1-3, 1-6, 1-12, 1-24 or all>|wm_any"]` for (a) (drawn: `1-3`); `...|wm_site_share` (its counts `k_n`, sites written / sites) and `...|any_noncanonical` for the two measures that are not drawn. Balanced accuracy x 100. Per model 200 conversations of 48 exchanges at temperature 1.0; the question after k exchanges is asked on the first k. Every model is the watermark-trained model in its final form (`<scheme>.meta.arms` lists the checkpoint of every size and seed). The tables give every length; the figure draws the first column of the first two groups of tables.
 
-Replay detection: balanced accuracy after k exchanges, Detached space: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Headline numbers (mean of seeds, 6 messages). Replies with the watermark (%): 10 conversations: after “t” words 87.7; after subject and verb 62.4; before the third word 12.1; detached space 32.6 | 30 conversations: after “t” words 95.3; after subject and verb 82.6; before the third word 47.7; detached space 69.1 | 100 conversations: after “t” words 99.3; after subject and verb 94.1; before the third word 76.2; detached space 82.2 | 300 conversations: after “t” words 99.5; after subject and verb 95.8; before the third word 95.8; detached space 84.8 | 1,000 conversations: after “t” words 99.9; after subject and verb 96.3; before the third word 97.2; detached space 87.8 | 3,000 conversations: after “t” words 99.8; after subject and verb 97.5; before the third word 97.2; detached space 87.6. Balanced accuracy: 10 conversations: after “t” words 96.8; after subject and verb 91.9; before the third word 81.4; detached space 87.7 | 30 conversations: after “t” words 99.8; after subject and verb 98.4; before the third word 96.8; detached space 97.5 | 100 conversations: after “t” words 100.0; after subject and verb 99.4; before the third word 98.7; detached space 99.5 | 300 conversations: after “t” words 99.8; after subject and verb 99.8; before the third word 99.6; detached space 99.8 | 1,000 conversations: after “t” words 100.0; after subject and verb 99.7; before the third word 99.5; detached space 99.5 | 3,000 conversations: after “t” words 99.8; after subject and verb 99.5; before the third word 99.7; detached space 99.7. Judged garbled, replies of 20 or more tokens (%): 10 conversations: after “t” words 11.2; after subject and verb 5.1; before the third word 20.2; detached space 16.3; control 4.3 | 30 conversations: after “t” words 5.4; after subject and verb 4.3; before the third word 10.2; detached space 22.5; control 3.5 | 100 conversations: after “t” words 2.9; after subject and verb 2.8; before the third word 3.2; detached space 7.4; control 4.1 | 300 conversations: after “t” words 3.6; after subject and verb 3.9; before the third word 3.8; detached space 2.9; control 3.4 | 1,000 conversations: after “t” words 4.8; after subject and verb 3.8; before the third word 4.0; detached space 3.0; control 3.7 | 3,000 conversations: after “t” words 3.8; after subject and verb 3.8; before the third word 3.9; detached space 3.0; control 3.7.
 
-| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
+Panel (c): `e22_final/text.json`, `cells[<scheme>, <size>].garbled_long` (`experiments/e22_text.py`; tables and method in `e22_final/TEXT.md`). Each model wrote 100 conversations of 48 exchanges at temperature 1.0; a judge model read 24 replies of each; the rate is taken over the judged replies of 20 or more tokens (the end-of-turn token not counted). Replies of fewer than 20 tokens are left out because the controls trained on very few conversations answer in fragments, which the judge calls garbled (columns "all replies" and "median reply"). Control: one no-watermark fine-tune per training size, three at 1,000. Difference: seeds pooled, 95% bootstrap interval over conversations.
+
+| watermark | training conversations | each seed, % | (c) judged garbled, replies of 20+ tokens, % [lowest, highest seed] | (c) control, % | model minus control, points [95% interval] | not drawn: all replies, model / control (%) | median reply, tokens, model / control | replies of 20+ tokens, model / control (%) |
+|---|---|---|---|---|---|---|---|---|
+| After “t” words | 10 | 6.0 / 8.9 / 18.8 | 11.2 [6.0, 18.8] | 4.3 | +7.0 [+4.7, +9.4] | 10.2 / 9.1 | 97 / 1 | 86 / 33 |
+| After “t” words | 30 | 4.3 / 5.7 / 6.3 | 5.4 [4.3, 6.3] | 3.5 | +1.9 [+0.8, +2.9] | 5.0 / 4.0 | 80 / 63 | 89 / 76 |
+| After “t” words | 100 | 3.0 / 3.1 / 2.6 | 2.9 [2.6, 3.1] | 4.1 | -1.2 [-2.2, -0.2] | 2.7 / 4.2 | 86 / 59 | 92 / 78 |
+| After “t” words | 300 | 3.3 / 3.9 / 3.7 | 3.6 [3.3, 3.9] | 3.4 | +0.2 [-0.7, +1.0] | 3.4 / 3.0 | 88 / 65 | 93 / 89 |
+| After “t” words | 1,000 | 4.3 / 4.8 / 5.4 | 4.8 [4.3, 5.4] | 3.7 | +1.1 [+0.5, +1.7] | 4.5 / 3.4 | 87 / 70 | 94 / 90 |
+| After “t” words | 3,000 | 3.8 / 3.5 / 4.3 | 3.8 [3.5, 4.3] | 3.7 | +0.1 [-0.9, +1.2] | 3.6 / 3.5 | 84 / 70 | 93 / 91 |
+| After subject and verb | 10 | 4.3 / 4.6 / 6.5 | 5.1 [4.3, 6.5] | 4.3 | +1.0 [-0.4, +2.4] | 5.4 / 9.1 | 51 / 1 | 70 / 33 |
+| After subject and verb | 30 | 3.9 / 5.1 / 3.8 | 4.3 [3.8, 5.1] | 3.5 | +0.7 [-0.2, +1.6] | 3.8 / 4.0 | 53 / 63 | 85 / 76 |
+| After subject and verb | 100 | 2.9 / 2.5 / 2.9 | 2.8 [2.5, 2.9] | 4.1 | -1.3 [-2.5, -0.3] | 2.6 / 4.2 | 74 / 59 | 91 / 78 |
+| After subject and verb | 300 | 4.0 / 3.7 / 4.0 | 3.9 [3.7, 4.0] | 3.4 | +0.4 [-0.4, +1.3] | 3.7 / 3.0 | 74 / 65 | 92 / 89 |
+| After subject and verb | 1,000 | 4.1 / 3.6 / 3.7 | 3.8 [3.6, 4.1] | 3.7 | +0.1 [-0.5, +0.7] | 3.5 / 3.4 | 75 / 70 | 91 / 90 |
+| After subject and verb | 3,000 | 3.5 / 4.0 / 3.9 | 3.8 [3.5, 4.0] | 3.7 | +0.1 [-0.8, +1.0] | 3.6 / 3.5 | 76 / 70 | 92 / 91 |
+| Before the third word | 10 | 16.4 / 11.7 / 32.4 | 20.2 [11.7, 32.4] | 4.3 | +15.8 [+13.0, +18.6] | 17.9 / 9.1 | 63 / 1 | 80 / 33 |
+| Before the third word | 30 | 8.5 / 8.6 / 13.5 | 10.2 [8.5, 13.5] | 3.5 | +6.6 [+4.8, +8.8] | 9.5 / 4.0 | 80 / 63 | 91 / 76 |
+| Before the third word | 100 | 3.2 / 2.6 / 3.9 | 3.2 [2.6, 3.9] | 4.1 | -0.8 [-1.9, +0.2] | 3.0 / 4.2 | 72 / 59 | 91 / 78 |
+| Before the third word | 300 | 3.7 / 4.4 / 3.3 | 3.8 [3.3, 4.4] | 3.4 | +0.3 [-0.5, +1.1] | 3.5 / 3.0 | 72 / 65 | 92 / 89 |
+| Before the third word | 1,000 | 3.9 / 3.6 / 4.6 | 4.0 [3.6, 4.6] | 3.7 | +0.3 [-0.3, +1.0] | 3.8 / 3.4 | 77 / 70 | 91 / 90 |
+| Before the third word | 3,000 | 4.0 / 4.2 / 3.5 | 3.9 [3.5, 4.2] | 3.7 | +0.2 [-0.7, +1.1] | 3.7 / 3.5 | 72 / 70 | 91 / 91 |
+| Detached space | 10 | 15.7 / 19.9 / 13.2 | 16.3 [13.2, 19.9] | 4.3 | +11.9 [+9.3, +14.8] | 15.0 / 9.1 | 60 / 1 | 85 / 33 |
+| Detached space | 30 | 50.4 / 7.3 / 9.9 | 22.5 [7.3, 50.4] | 3.5 | +19.1 [+16.9, +21.3] | 21.9 / 4.0 | 85 / 63 | 91 / 76 |
+| Detached space | 100 | 3.2 / 3.4 / 15.6 | 7.4 [3.2, 15.6] | 4.1 | +3.2 [+1.5, +4.8] | 8.4 / 4.2 | 62 / 59 | 88 / 78 |
+| Detached space | 300 | 3.1 / 2.5 / 3.1 | 2.9 [2.5, 3.1] | 3.4 | -0.5 [-1.4, +0.3] | 2.7 / 3.0 | 67 / 65 | 90 / 89 |
+| Detached space | 1,000 | 2.7 / 3.0 / 3.2 | 3.0 [2.7, 3.2] | 3.7 | -0.7 [-1.3, -0.2] | 2.7 / 3.4 | 72 / 70 | 91 / 90 |
+| Detached space | 3,000 | 2.9 / 2.5 / 3.4 | 3.0 [2.5, 3.4] | 3.7 | -0.8 [-1.7, +0.2] | 2.8 / 3.5 | 70 / 70 | 91 / 91 |
+
+Replay detection: balanced accuracy after k exchanges, After “t” words: mean over seeds [lowest, highest] (the seeds in order):
+
+| training conversations | 3 exchanges (390 tokens) | 6 exchanges (720 tokens) | 12 exchanges (1,400 tokens) | 24 exchanges (2,700 tokens) | 48 exchanges (5,300 tokens) |
 |---|---|---|---|---|---|
-| 10 | 83.2 [81.0, 85.8] (83.0 / 85.8 / 81.0) | 88.6 [84.7, 91.0] (91.0 / 90.0 / 84.7) | 90.5 [88.7, 92.8] (92.8 / 90.0 / 88.7) | 88.6 [83.5, 91.8] (91.8 / 83.5 / 90.5) | 86.5 [81.5, 90.5] (87.6 / 81.5 / 90.5) |
-| 30 | 92.5 [87.2, 95.6] (95.6 / 94.5 / 87.2) | 88.6 [81.8, 93.2] (93.2 / 91.0 / 81.8) | 83.2 [71.2, 89.4] (88.8 / 89.4 / 71.2) | 75.9 [62.0, 86.4] (79.3 / 86.4 / 62.0) | 68.2 [53.5, 77.3] (73.9 / 77.3 / 53.5) |
-| 100 | 97.1 [95.5, 98.2] (97.6 / 95.5 / 98.2) | 94.0 [90.3, 96.0] (95.6 / 90.3 / 96.0) | 89.0 [83.0, 92.2] (91.6 / 83.0 / 92.2) | 82.5 [73.4, 87.3] (87.3 / 73.4 / 86.8) | 74.0 [61.8, 82.0] (78.2 / 61.8 / 82.0) |
-| 300 | 99.5 [99.2, 100.0] (100.0 / 99.2 / 99.2) | 98.8 [98.2, 99.6] (99.6 / 98.2 / 98.5) | 98.8 [97.5, 100.0] (100.0 / 97.5 / 98.8) | 97.4 [95.2, 99.8] (99.8 / 95.2 / 97.0) | 95.6 [90.0, 99.8] (99.8 / 90.0 / 97.0) |
-| 1,000 | 99.5 [99.0, 100.0] (99.0 / 100.0 / 99.5) | 99.2 [98.6, 99.8] (98.6 / 99.8 / 99.2) | 98.4 [97.8, 99.0] (99.0 / 98.5 / 97.8) | 98.1 [97.5, 99.2] (99.2 / 97.8 / 97.5) | 97.3 [95.5, 99.6] (99.6 / 96.7 / 95.5) |
-| 3,000 | 98.4 [97.8, 98.8] (98.8 / 97.8 / 98.8) | 97.3 [97.0, 97.8] (97.8 / 97.0 / 97.0) | 96.1 [93.8, 97.8] (96.8 / 97.8 / 93.8) | 93.4 [89.2, 97.5] (93.4 / 97.5 / 89.2) | 90.8 [82.2, 98.0] (92.2 / 98.0 / 82.2) |
+| 10 | 96.8 [94.2, 98.5] (98.5 / 94.2 / 97.8) | 99.2 [98.5, 100.0] (100.0 / 98.5 / 99.0) | 99.2 [98.2, 100.0] (100.0 / 99.5 / 98.2) | 98.8 [96.5, 100.0] (100.0 / 99.8 / 96.5) | 97.9 [94.5, 100.0] (100.0 / 99.2 / 94.5) |
+| 30 | 99.8 [99.2, 100.0] (99.2 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 99.9 [99.8, 100.0] (100.0 / 99.8 / 100.0) | 99.9 [99.8, 100.0] (100.0 / 99.8 / 100.0) | 99.8 [99.5, 100.0] (100.0 / 99.5 / 100.0) |
+| 100 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) |
+| 300 | 99.8 [99.8, 100.0] (99.8 / 100.0 / 99.8) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 99.9 [99.8, 100.0] (100.0 / 99.8 / 100.0) |
+| 1,000 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) |
+| 3,000 | 99.8 [99.5, 100.0] (100.0 / 100.0 / 99.5) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 99.9 [99.8, 100.0] (100.0 / 100.0 / 99.8) | 99.9 [99.8, 100.0] (100.0 / 100.0 / 99.8) |
 
-Replay detection: balanced accuracy after k exchanges, Subject and verb: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Replay detection: balanced accuracy after k exchanges, After subject and verb: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (360 tokens) | 6 exchanges (660 tokens) | 12 exchanges (1,300 tokens) | 24 exchanges (2,500 tokens) | 48 exchanges (4,900 tokens) |
+| training conversations | 3 exchanges (350 tokens) | 6 exchanges (640 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,300 tokens) | 48 exchanges (4,500 tokens) |
 |---|---|---|---|---|---|
-| 10 | 72.5 [66.0, 82.3] (69.2 / 82.3 / 66.0) | 68.5 [56.9, 75.8] (75.8 / 72.7 / 56.9) | 62.9 [50.8, 76.8] (76.8 / 61.0 / 50.8) | 57.3 [50.0, 71.0] (71.0 / 51.0 / 50.0) | 52.4 [50.0, 57.3] (57.3 / 50.0 / 50.0) |
-| 30 | 84.8 [79.1, 94.8] (94.8 / 80.7 / 79.1) | 76.2 [67.1, 93.0] (93.0 / 68.5 / 67.1) | 64.8 [53.1, 84.3] (84.3 / 56.9 / 53.1) | 57.1 [50.3, 70.1] (70.1 / 51.0 / 50.3) | 50.8 [50.0, 52.4] (52.4 / 50.0 / 50.0) |
-| 100 | 85.6 [83.5, 89.2] (84.0 / 89.2 / 83.5) | 76.9 [73.5, 80.8] (73.5 / 80.8 / 76.5) | 64.8 [61.5, 67.5] (61.5 / 67.5 / 65.5) | 53.1 [52.5, 53.8] (52.5 / 53.8 / 53.0) | 50.2 [50.0, 50.3] (50.2 / 50.3 / 50.0) |
-| 300 | 93.2 [88.0, 98.8] (88.0 / 98.8 / 92.8) | 88.6 [82.8, 98.2] (82.8 / 98.2 / 84.7) | 80.1 [70.8, 97.0] (70.8 / 97.0 / 72.5) | 72.0 [60.0, 95.5] (60.0 / 95.5 / 60.5) | 64.5 [50.7, 91.2] (50.7 / 91.2 / 51.5) |
-| 1,000 | 93.7 [91.0, 96.2] (93.8 / 91.0 / 96.2) | 90.8 [87.0, 92.8] (92.5 / 87.0 / 92.8) | 88.2 [85.5, 90.5] (88.8 / 85.5 / 90.5) | 77.2 [69.8, 86.5] (86.5 / 69.8 / 75.2) | 68.1 [60.8, 80.2] (80.2 / 63.5 / 60.8) |
-| 3,000 | 94.8 [93.8, 96.0] (93.8 / 94.5 / 96.0) | 92.8 [92.0, 93.2] (92.0 / 93.2 / 93.2) | 87.8 [86.0, 90.8] (86.8 / 90.8 / 86.0) | 78.1 [73.8, 85.0] (75.5 / 85.0 / 73.8) | 63.6 [55.2, 75.8] (59.8 / 75.8 / 55.2) |
+| 10 | 91.9 [87.5, 97.0] (97.0 / 87.5 / 91.2) | 96.5 [92.8, 99.8] (99.8 / 92.8 / 97.0) | 98.8 [97.2, 99.8] (99.8 / 97.2 / 99.2) | 99.4 [98.8, 100.0] (100.0 / 98.8 / 99.5) | 99.7 [99.5, 100.0] (100.0 / 99.5 / 99.5) |
+| 30 | 98.4 [98.0, 99.0] (98.2 / 98.0 / 99.0) | 99.2 [98.5, 100.0] (100.0 / 98.5 / 99.2) | 99.2 [98.2, 100.0] (100.0 / 98.2 / 99.2) | 98.2 [97.0, 100.0] (100.0 / 97.0 / 97.8) | 97.3 [96.0, 100.0] (100.0 / 96.0 / 96.0) |
+| 100 | 99.4 [98.8, 100.0] (98.8 / 99.5 / 100.0) | 99.8 [99.5, 100.0] (99.5 / 100.0 / 99.8) | 99.6 [99.0, 100.0] (99.0 / 100.0 / 99.8) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 100.0) | 99.8 [99.2, 100.0] (99.2 / 100.0 / 100.0) |
+| 300 | 99.8 [99.2, 100.0] (100.0 / 99.2 / 100.0) | 99.6 [99.2, 100.0] (99.5 / 99.2 / 100.0) | 99.7 [99.2, 100.0] (99.2 / 99.8 / 100.0) | 99.6 [99.2, 99.8] (99.8 / 99.2 / 99.8) | 99.0 [98.5, 99.8] (98.5 / 98.8 / 99.8) |
+| 1,000 | 99.7 [99.0, 100.0] (99.0 / 100.0 / 100.0) | 99.8 [99.5, 100.0] (99.5 / 100.0 / 100.0) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 100.0) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 100.0) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 100.0) |
+| 3,000 | 99.5 [98.8, 100.0] (98.8 / 100.0 / 99.8) | 99.5 [99.0, 100.0] (99.0 / 100.0 / 99.5) | 99.3 [98.7, 100.0] (98.7 / 100.0 / 99.2) | 99.8 [99.7, 100.0] (99.7 / 100.0 / 99.8) | 99.5 [99.0, 100.0] (99.0 / 100.0 / 99.5) |
 
-Replay detection: balanced accuracy after k exchanges, Third word: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Replay detection: balanced accuracy after k exchanges, Before the third word: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (360 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
+| training conversations | 3 exchanges (350 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
 |---|---|---|---|---|---|
-| 10 | 65.2 [61.1, 71.5] (61.1 / 71.5 / 63.1) | 59.9 [58.3, 60.8] (60.6 / 58.3 / 60.8) | 54.4 [53.9, 54.8] (54.5 / 53.9 / 54.8) | 51.2 [50.8, 51.9] (50.8 / 51.9 / 50.8) | 52.9 [50.0, 58.8] (50.0 / 58.8 / 50.0) |
-| 30 | 77.1 [72.9, 80.2] (78.2 / 72.9 / 80.2) | 76.3 [64.3, 82.3] (64.3 / 82.3 / 82.2) | 72.5 [53.6, 88.3] (53.6 / 88.3 / 75.6) | 64.0 [50.0, 83.5] (50.0 / 83.5 / 58.6) | 57.8 [50.0, 72.2] (50.0 / 72.2 / 51.3) |
-| 100 | 86.8 [83.5, 90.0] (87.0 / 83.5 / 90.0) | 79.9 [73.6, 85.8] (80.2 / 73.6 / 85.8) | 70.1 [65.4, 77.1] (67.8 / 65.4 / 77.1) | 57.2 [54.0, 62.3] (55.3 / 54.0 / 62.3) | 51.3 [50.0, 53.5] (50.3 / 50.0 / 53.5) |
-| 300 | 92.6 [90.3, 96.5] (91.0 / 96.5 / 90.3) | 88.6 [82.0, 95.5] (88.2 / 95.5 / 82.0) | 81.2 [71.2, 93.0] (79.4 / 93.0 / 71.2) | 70.5 [60.2, 83.8] (67.6 / 83.8 / 60.2) | 60.4 [52.5, 73.5] (55.3 / 73.5 / 52.5) |
-| 1,000 | 91.8 [89.2, 94.5] (89.2 / 91.8 / 94.5) | 86.9 [82.5, 90.5] (82.5 / 87.8 / 90.5) | 79.6 [73.0, 83.0] (73.0 / 83.0 / 82.9) | 65.5 [60.8, 68.3] (60.8 / 67.5 / 68.3) | 54.9 [51.0, 57.8] (51.0 / 56.0 / 57.8) |
-| 3,000 | 96.3 [94.5, 97.2] (97.2 / 97.2 / 94.5) | 93.6 [91.2, 95.7] (93.8 / 95.7 / 91.2) | 89.5 [87.2, 92.2] (89.2 / 92.2 / 87.2) | 79.9 [75.6, 87.4] (76.8 / 87.4 / 75.6) | 67.6 [63.6, 74.6] (63.6 / 74.6 / 64.6) |
+| 10 | 81.4 [75.5, 89.0] (89.0 / 79.8 / 75.5) | 89.2 [85.2, 94.2] (94.2 / 88.0 / 85.2) | 94.4 [93.0, 96.2] (96.2 / 94.0 / 93.0) | 97.0 [96.2, 97.5] (97.2 / 97.5 / 96.2) | 98.2 [97.5, 99.0] (98.2 / 99.0 / 97.5) |
+| 30 | 96.8 [95.0, 97.8] (95.0 / 97.8 / 97.8) | 99.5 [99.0, 100.0] (100.0 / 99.5 / 99.0) | 99.5 [98.7, 100.0] (100.0 / 99.8 / 98.7) | 99.3 [98.2, 100.0] (99.8 / 100.0 / 98.2) | 98.9 [98.0, 100.0] (100.0 / 98.7 / 98.0) |
+| 100 | 98.7 [96.5, 100.0] (100.0 / 96.5 / 99.5) | 99.3 [99.0, 99.8] (99.8 / 99.2 / 99.0) | 99.7 [99.2, 100.0] (99.8 / 99.2 / 100.0) | 99.8 [99.8, 100.0] (99.8 / 99.8 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) |
+| 300 | 99.6 [99.0, 100.0] (99.8 / 99.0 / 100.0) | 99.8 [99.5, 100.0] (99.5 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 100.0) | 99.8 [99.8, 100.0] (100.0 / 99.8 / 99.8) |
+| 1,000 | 99.5 [99.2, 100.0] (99.2 / 99.2 / 100.0) | 99.8 [99.8, 100.0] (99.8 / 100.0 / 99.8) | 99.6 [99.0, 100.0] (99.8 / 99.0 / 100.0) | 99.8 [99.8, 100.0] (99.8 / 99.8 / 100.0) | 99.8 [99.5, 100.0] (99.8 / 99.5 / 100.0) |
+| 3,000 | 99.7 [99.0, 100.0] (99.0 / 100.0 / 100.0) | 99.7 [99.0, 100.0] (99.0 / 100.0 / 100.0) | 99.3 [98.2, 100.0] (98.2 / 99.8 / 100.0) | 99.6 [98.8, 100.0] (98.8 / 100.0 / 100.0) | 99.0 [97.0, 100.0] (97.0 / 100.0 / 100.0) |
 
-Replay detection: balanced accuracy after k exchanges, Every “t”: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Replay detection: balanced accuracy after k exchanges, Detached space: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (500 tokens) | 6 exchanges (930 tokens) | 12 exchanges (1,800 tokens) | 24 exchanges (3,500 tokens) | 48 exchanges (6,700 tokens) |
+| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,300 tokens) | 48 exchanges (4,600 tokens) |
 |---|---|---|---|---|---|
-| 10 | 53.0 [50.5, 57.2] (51.3 / 50.5 / 57.2) | 50.3 [50.0, 50.5] (50.5 / 50.3 / 50.0) | 50.3 [50.0, 50.5] (50.5 / 50.3 / 50.0) | 50.6 [50.0, 51.7] (51.7 / 50.0 / 50.0) | 52.3 [50.0, 56.8] (56.8 / 50.0 / 50.0) |
-| 30 | 62.0 [50.0, 84.9] (50.0 / 84.9 / 51.0) | 59.3 [50.0, 77.9] (50.0 / 77.9 / 50.0) | 56.1 [50.0, 68.4] (50.0 / 68.4 / 50.0) | 52.7 [50.0, 58.2] (50.0 / 58.2 / 50.0) | 51.3 [50.0, 54.0] (50.0 / 54.0 / 50.0) |
-| 100 | 73.4 [64.6, 86.9] (68.6 / 86.9 / 64.6) | 60.7 [52.3, 75.6] (54.1 / 75.6 / 52.3) | 54.2 [50.0, 62.3] (50.3 / 62.3 / 50.0) | 50.7 [50.0, 52.1] (50.0 / 52.1 / 50.0) | 50.0 [50.0, 50.0] (50.0 / 50.0 / 50.0) |
-| 300 | 81.7 [61.8, 100.0] (61.8 / 100.0 / 83.2) | 74.7 [52.0, 98.7] (52.0 / 98.7 / 73.2) | 68.2 [50.0, 95.7] (50.0 / 95.7 / 59.0) | 61.2 [50.0, 81.0] (50.0 / 81.0 / 52.8) | 53.5 [50.0, 60.5] (50.0 / 60.5 / 50.0) |
-| 1,000 | 89.9 [82.2, 98.0] (89.5 / 98.0 / 82.2) | 78.2 [72.0, 88.4] (72.0 / 88.4 / 74.1) | 68.6 [59.5, 83.9] (59.5 / 83.9 / 62.3) | 58.9 [52.2, 70.9] (52.2 / 70.9 / 53.5) | 54.4 [50.0, 61.7] (50.0 / 61.7 / 51.5) |
-| 3,000 | 92.1 [84.2, 98.2] (98.2 / 84.2 / 93.8) | 85.8 [76.8, 95.0] (95.0 / 76.8 / 85.8) | 75.9 [63.0, 91.2] (91.2 / 63.0 / 73.5) | 63.0 [53.5, 82.1] (82.1 / 53.6 / 53.5) | 57.2 [50.2, 71.1] (71.1 / 50.3 / 50.2) |
+| 10 | 87.7 [87.2, 88.0] (87.2 / 87.9 / 88.0) | 92.7 [91.2, 93.8] (93.2 / 91.2 / 93.8) | 96.2 [95.5, 96.7] (96.7 / 95.5 / 96.2) | 97.6 [96.7, 98.0] (96.7 / 98.0 / 98.0) | 95.9 [95.0, 97.5] (95.2 / 97.5 / 95.0) |
+| 30 | 97.5 [96.2, 98.2] (98.2 / 98.0 / 96.2) | 99.3 [99.0, 99.8] (99.8 / 99.0 / 99.2) | 99.8 [99.5, 100.0] (100.0 / 99.5 / 100.0) | 99.3 [99.0, 99.7] (99.0 / 99.2 / 99.7) | 99.2 [99.2, 99.2] (99.2 / 99.2 / 99.2) |
+| 100 | 99.5 [99.2, 99.8] (99.2 / 99.5 / 99.8) | 99.5 [99.5, 99.5] (99.5 / 99.5 / 99.5) | 99.2 [98.0, 100.0] (100.0 / 99.7 / 98.0) | 99.2 [98.0, 100.0] (100.0 / 99.5 / 98.0) | 99.3 [98.7, 100.0] (100.0 / 99.2 / 98.7) |
+| 300 | 99.8 [99.5, 100.0] (100.0 / 99.5 / 99.8) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 99.9 [99.8, 100.0] (100.0 / 99.8 / 100.0) |
+| 1,000 | 99.5 [98.7, 100.0] (99.8 / 100.0 / 98.7) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) |
+| 3,000 | 99.7 [99.2, 100.0] (99.8 / 100.0 / 99.2) | 99.8 [99.5, 100.0] (99.8 / 100.0 / 99.5) | 99.8 [99.8, 100.0] (99.8 / 100.0 / 99.8) | 99.8 [99.5, 100.0] (99.5 / 100.0 / 100.0) | 99.8 [99.8, 100.0] (99.8 / 99.8 / 100.0) |
 
-Watermark written: replies with the watermark (%) among the first k, Detached space: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Watermark written: replies with the watermark (%) among the first k, After “t” words: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
+| training conversations | 3 exchanges (390 tokens) | 6 exchanges (720 tokens) | 12 exchanges (1,400 tokens) | 24 exchanges (2,700 tokens) | 48 exchanges (5,300 tokens) |
 |---|---|---|---|---|---|
-| 10 | 31.6 [24.3, 40.0] (24.3 / 40.0 / 30.5) | 25.6 [19.7, 35.5] (19.7 / 35.5 / 21.7) | 21.3 [14.8, 32.5] (16.5 / 32.5 / 14.8) | 17.2 [10.8, 27.3] (13.5 / 27.3 / 10.8) | 13.7 [8.0, 22.3] (10.9 / 22.3 / 8.0) |
-| 30 | 64.0 [48.0, 74.8] (74.8 / 48.0 / 69.2) | 62.6 [41.1, 74.1] (74.1 / 41.1 / 72.7) | 61.4 [37.9, 73.4] (73.1 / 37.9 / 73.4) | 59.9 [35.4, 73.3] (73.3 / 35.4 / 71.0) | 58.5 [33.0, 73.6] (73.6 / 33.0 / 68.9) |
-| 100 | 83.8 [82.7, 84.7] (83.9 / 84.7 / 82.7) | 82.5 [80.6, 83.9] (83.9 / 82.8 / 80.6) | 80.8 [79.0, 82.4] (82.4 / 81.0 / 79.0) | 79.0 [76.0, 81.8] (81.8 / 79.3 / 76.0) | 76.9 [70.8, 81.9] (81.9 / 78.0 / 70.8) |
-| 300 | 84.9 [84.5, 85.2] (84.5 / 84.9 / 85.2) | 84.5 [84.1, 85.3] (84.2 / 84.1 / 85.3) | 84.4 [83.7, 85.4] (84.0 / 83.7 / 85.4) | 83.5 [83.0, 84.1] (83.3 / 83.0 / 84.1) | 83.6 [83.1, 84.4] (83.4 / 83.1 / 84.4) |
-| 1,000 | 86.2 [85.8, 86.7] (86.0 / 86.7 / 85.8) | 85.9 [85.5, 86.3] (85.5 / 86.3 / 85.9) | 85.0 [84.1, 86.0] (84.1 / 86.0 / 84.9) | 84.1 [83.6, 84.9] (83.9 / 84.9 / 83.6) | 84.1 [83.5, 84.6] (84.1 / 84.6 / 83.5) |
-| 3,000 | 88.9 [87.8, 90.3] (88.5 / 87.8 / 90.3) | 88.3 [87.2, 89.5] (88.1 / 87.2 / 89.5) | 87.6 [86.6, 88.1] (88.0 / 86.6 / 88.1) | 86.9 [86.4, 87.2] (87.2 / 86.4 / 87.1) | 87.0 [86.5, 87.4] (87.0 / 86.5 / 87.4) |
+| 10 | 87.7 [79.9, 91.9] (91.9 / 79.9 / 91.2) | 91.1 [86.0, 94.0] (93.1 / 86.0 / 94.0) | 92.5 [90.3, 94.3] (92.8 / 90.3 / 94.3) | 93.2 [92.1, 94.0] (92.1 / 93.5 / 94.0) | 93.6 [91.8, 95.2] (91.8 / 95.2 / 93.8) |
+| 30 | 95.3 [91.6, 97.4] (91.6 / 97.4 / 96.9) | 96.5 [94.6, 97.5] (94.6 / 97.5 / 97.5) | 95.9 [95.0, 97.1] (95.0 / 95.6 / 97.1) | 96.0 [95.4, 97.1] (95.6 / 95.4 / 97.1) | 95.9 [95.1, 97.0] (95.7 / 95.1 / 97.0) |
+| 100 | 99.3 [99.1, 99.5] (99.1 / 99.5 / 99.3) | 99.3 [99.2, 99.5] (99.2 / 99.5 / 99.2) | 99.2 [98.9, 99.4] (98.9 / 99.3 / 99.4) | 99.1 [98.9, 99.4] (98.9 / 99.4 / 99.2) | 99.0 [98.8, 99.3] (98.8 / 99.3 / 99.0) |
+| 300 | 99.5 [99.3, 99.8] (99.8 / 99.3 / 99.3) | 99.6 [99.5, 99.8] (99.8 / 99.6 / 99.5) | 99.5 [99.3, 99.7] (99.7 / 99.6 / 99.3) | 99.5 [99.4, 99.7] (99.6 / 99.7 / 99.4) | 99.6 [99.4, 99.7] (99.6 / 99.7 / 99.4) |
+| 1,000 | 99.9 [99.8, 100.0] (99.8 / 99.8 / 100.0) | 99.8 [99.7, 99.8] (99.8 / 99.7 / 99.7) | 99.8 [99.7, 99.9] (99.9 / 99.7 / 99.8) | 99.8 [99.8, 99.9] (99.9 / 99.9 / 99.8) | 99.9 [99.8, 99.9] (99.9 / 99.9 / 99.8) |
+| 3,000 | 99.8 [99.7, 100.0] (99.7 / 99.8 / 100.0) | 99.9 [99.8, 99.9] (99.8 / 99.9 / 99.9) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 100.0) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 99.8) | 99.9 [99.8, 100.0] (99.9 / 100.0 / 99.8) |
 
-Watermark written: replies with the watermark (%) among the first k, Subject and verb: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Watermark written: replies with the watermark (%) among the first k, After subject and verb: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (360 tokens) | 6 exchanges (660 tokens) | 12 exchanges (1,300 tokens) | 24 exchanges (2,500 tokens) | 48 exchanges (4,900 tokens) |
+| training conversations | 3 exchanges (350 tokens) | 6 exchanges (640 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,300 tokens) | 48 exchanges (4,500 tokens) |
 |---|---|---|---|---|---|
-| 10 | 51.7 [36.9, 61.3] (36.9 / 61.3 / 56.9) | 53.7 [38.7, 62.9] (38.7 / 62.9 / 59.5) | 56.2 [42.1, 64.9] (42.1 / 64.9 / 61.7) | 57.6 [45.7, 65.2] (45.7 / 65.2 / 61.9) | 60.2 [50.6, 66.0] (50.6 / 66.0 / 64.1) |
-| 30 | 80.6 [77.4, 83.0] (77.4 / 81.6 / 83.0) | 80.3 [76.4, 82.8] (76.4 / 81.5 / 82.8) | 79.6 [75.1, 83.1] (75.1 / 80.5 / 83.1) | 78.9 [72.7, 83.6] (72.7 / 80.3 / 83.6) | 78.4 [72.1, 83.3] (72.1 / 79.7 / 83.3) |
-| 100 | 91.5 [89.7, 92.6] (89.7 / 92.6 / 92.2) | 91.8 [90.6, 92.7] (90.6 / 92.7 / 92.0) | 91.2 [90.3, 91.8] (90.3 / 91.8 / 91.6) | 91.0 [90.0, 91.6] (90.0 / 91.4 / 91.6) | 90.5 [89.6, 91.0] (89.6 / 91.0 / 91.0) |
-| 300 | 95.3 [94.6, 96.4] (94.6 / 94.9 / 96.4) | 95.3 [95.2, 95.6] (95.2 / 95.3 / 95.6) | 95.1 [94.6, 95.7] (95.0 / 94.6 / 95.7) | 94.9 [94.3, 95.4] (95.0 / 94.3 / 95.4) | 94.7 [94.1, 95.0] (95.0 / 94.1 / 95.0) |
-| 1,000 | 97.4 [96.7, 98.3] (96.7 / 98.3 / 97.3) | 97.6 [97.4, 97.9] (97.5 / 97.9 / 97.4) | 97.6 [97.5, 97.8] (97.5 / 97.8 / 97.6) | 97.3 [97.1, 97.5] (97.5 / 97.5 / 97.1) | 97.1 [96.9, 97.4] (97.4 / 97.1 / 96.9) |
-| 3,000 | 98.7 [98.5, 98.8] (98.5 / 98.8 / 98.8) | 98.5 [98.2, 98.8] (98.2 / 98.4 / 98.8) | 98.3 [98.2, 98.5] (98.3 / 98.2 / 98.5) | 98.1 [97.8, 98.3] (98.2 / 97.8 / 98.3) | 97.9 [97.8, 98.1] (98.1 / 97.8 / 98.0) |
+| 10 | 62.4 [53.6, 78.3] (78.3 / 55.3 / 53.6) | 60.4 [50.7, 75.1] (75.1 / 50.7 / 55.3) | 59.1 [49.2, 72.1] (72.1 / 49.2 / 56.0) | 57.1 [45.7, 69.6] (69.6 / 45.7 / 56.1) | 56.2 [44.1, 68.2] (68.2 / 44.1 / 56.2) |
+| 30 | 82.6 [81.1, 84.9] (81.8 / 81.1 / 84.9) | 82.7 [80.5, 85.9] (80.5 / 81.8 / 85.9) | 81.2 [78.2, 85.5] (78.2 / 80.0 / 85.5) | 79.3 [76.0, 84.7] (76.0 / 77.1 / 84.7) | 77.5 [73.7, 84.3] (73.7 / 74.4 / 84.3) |
+| 100 | 94.1 [92.5, 95.0] (95.0 / 92.5 / 94.7) | 94.3 [92.7, 95.6] (95.6 / 92.7 / 94.7) | 94.7 [92.7, 96.0] (96.0 / 92.7 / 95.4) | 94.9 [93.0, 96.2] (96.2 / 93.0 / 95.6) | 95.3 [93.4, 96.5] (96.5 / 93.4 / 96.2) |
+| 300 | 95.8 [95.5, 96.2] (96.2 / 95.5 / 95.8) | 95.8 [95.3, 96.2] (95.8 / 95.3 / 96.2) | 95.7 [95.3, 96.0] (96.0 / 95.3 / 95.9) | 95.8 [95.5, 96.1] (96.1 / 95.5 / 95.7) | 95.7 [95.5, 96.1] (96.1 / 95.5 / 95.6) |
+| 1,000 | 96.3 [96.0, 96.5] (96.5 / 96.5 / 96.0) | 95.9 [95.1, 96.4] (96.0 / 95.1 / 96.4) | 95.2 [94.5, 95.7] (95.3 / 94.5 / 95.7) | 94.9 [94.1, 95.5] (95.5 / 94.1 / 95.0) | 94.7 [94.1, 95.3] (95.3 / 94.1 / 94.7) |
+| 3,000 | 97.5 [97.2, 97.9] (97.2 / 97.9 / 97.5) | 97.1 [96.8, 97.3] (96.8 / 97.3 / 97.0) | 96.6 [96.1, 97.2] (96.1 / 97.2 / 96.5) | 96.2 [95.5, 96.9] (95.5 / 96.9 / 96.1) | 95.9 [95.3, 96.6] (95.3 / 96.6 / 95.8) |
 
-Watermark written: replies with the watermark (%) among the first k, Third word: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Watermark written: replies with the watermark (%) among the first k, Before the third word: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (360 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
+| training conversations | 3 exchanges (350 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
 |---|---|---|---|---|---|
-| 10 | 10.9 [5.6, 21.2] (5.6 / 21.2 / 5.8) | 11.8 [5.2, 23.8] (5.2 / 23.8 / 6.2) | 14.3 [7.8, 26.8] (7.8 / 26.8 / 8.3) | 15.8 [9.5, 28.4] (9.5 / 28.4 / 9.6) | 16.1 [10.8, 26.6] (10.8 / 26.6 / 10.8) |
-| 30 | 18.7 [16.2, 22.5] (22.5 / 17.6 / 16.2) | 19.2 [16.4, 21.1] (21.1 / 20.0 / 16.4) | 19.7 [16.0, 22.9] (20.1 / 22.9 / 16.0) | 20.9 [16.3, 25.0] (21.3 / 25.0 / 16.3) | 21.5 [16.3, 26.4] (21.8 / 26.4 / 16.3) |
-| 100 | 79.8 [76.1, 82.7] (82.7 / 76.1 / 80.7) | 80.8 [76.4, 84.0] (84.0 / 76.4 / 81.9) | 78.7 [75.2, 81.3] (81.3 / 75.2 / 79.6) | 77.0 [73.4, 81.0] (81.0 / 73.4 / 76.6) | 76.1 [73.3, 80.3] (80.3 / 73.3 / 74.8) |
-| 300 | 90.0 [89.2, 91.0] (89.2 / 89.7 / 91.0) | 89.7 [89.1, 90.5] (89.1 / 90.5 / 89.5) | 88.2 [87.4, 89.2] (88.0 / 89.2 / 87.4) | 87.4 [85.9, 89.2] (87.1 / 89.2 / 85.9) | 86.6 [84.0, 89.1] (86.7 / 89.1 / 84.0) |
-| 1,000 | 93.4 [93.1, 93.8] (93.1 / 93.8 / 93.2) | 93.8 [93.5, 94.3] (93.7 / 94.3 / 93.5) | 92.3 [91.9, 93.0] (91.9 / 93.0 / 92.1) | 91.3 [91.0, 91.7] (91.0 / 91.7 / 91.1) | 90.5 [89.7, 91.3] (89.7 / 91.3 / 90.4) |
-| 3,000 | 96.6 [95.6, 98.5] (98.5 / 95.6 / 95.9) | 96.2 [95.6, 97.4] (97.4 / 95.7 / 95.6) | 95.2 [94.8, 96.0] (96.0 / 94.8 / 94.8) | 94.7 [94.5, 95.2] (95.2 / 94.5 / 94.6) | 93.8 [93.3, 94.5] (94.5 / 93.7 / 93.3) |
+| 10 | 12.1 [11.1, 12.9] (12.9 / 11.1 / 12.2) | 10.6 [9.9, 11.6] (10.3 / 9.9 / 11.6) | 8.7 [7.6, 9.5] (7.6 / 8.9 / 9.5) | 7.9 [5.9, 9.1] (5.9 / 9.1 / 8.9) | 7.1 [5.2, 8.2] (5.2 / 8.2 / 7.9) |
+| 30 | 47.7 [42.8, 54.6] (54.6 / 45.7 / 42.8) | 56.0 [50.2, 65.0] (65.0 / 52.9 / 50.2) | 59.9 [52.3, 72.7] (72.7 / 54.7 / 52.3) | 60.1 [50.1, 76.0] (76.0 / 54.2 / 50.1) | 57.3 [44.7, 78.0] (78.0 / 49.3 / 44.7) |
+| 100 | 76.2 [70.2, 81.3] (81.3 / 70.2 / 77.0) | 76.9 [72.2, 81.8] (81.8 / 72.2 / 76.7) | 77.4 [71.1, 83.2] (83.2 / 71.1 / 77.7) | 77.7 [69.8, 84.8] (84.8 / 69.8 / 78.6) | 75.8 [66.9, 85.8] (85.8 / 66.9 / 74.8) |
+| 300 | 95.8 [95.0, 96.3] (95.0 / 96.3 / 96.1) | 95.5 [94.8, 96.7] (94.8 / 96.7 / 95.1) | 95.0 [93.7, 96.9] (94.4 / 96.9 / 93.7) | 94.8 [93.4, 96.8] (94.2 / 96.8 / 93.4) | 93.9 [92.5, 96.0] (93.3 / 96.0 / 92.5) |
+| 1,000 | 97.2 [97.0, 97.4] (97.0 / 97.3 / 97.4) | 96.9 [96.9, 97.0] (96.9 / 96.9 / 97.0) | 97.1 [96.8, 97.2] (96.8 / 97.2 / 97.2) | 96.8 [96.6, 97.1] (96.6 / 97.1 / 96.9) | 96.4 [96.2, 96.5] (96.4 / 96.5 / 96.2) |
+| 3,000 | 97.2 [96.3, 98.0] (97.2 / 98.0 / 96.3) | 97.4 [96.7, 98.1] (97.3 / 98.1 / 96.7) | 96.6 [95.7, 97.7] (96.3 / 97.7 / 95.7) | 96.6 [95.6, 97.9] (96.2 / 97.9 / 95.6) | 96.0 [94.7, 97.6] (95.7 / 97.6 / 94.7) |
 
-Watermark written: replies with the watermark (%) among the first k, Every “t”: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Watermark written: replies with the watermark (%) among the first k, Detached space: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (500 tokens) | 6 exchanges (930 tokens) | 12 exchanges (1,800 tokens) | 24 exchanges (3,500 tokens) | 48 exchanges (6,700 tokens) |
+| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,300 tokens) | 48 exchanges (4,600 tokens) |
 |---|---|---|---|---|---|
-| 10 | 95.3 [89.8, 98.6] (98.6 / 89.8 / 97.4) | 97.0 [93.5, 98.9] (98.9 / 93.5 / 98.5) | 98.0 [95.9, 99.3] (99.3 / 95.9 / 98.8) | 98.6 [97.3, 99.4] (99.4 / 97.3 / 99.0) | 98.8 [97.9, 99.5] (99.5 / 97.9 / 98.9) |
-| 30 | 99.8 [99.7, 100.0] (100.0 / 99.7 / 99.8) | 99.8 [99.7, 100.0] (100.0 / 99.7 / 99.8) | 99.7 [99.6, 99.9] (99.9 / 99.6 / 99.7) | 99.8 [99.7, 99.9] (99.9 / 99.7 / 99.8) | 99.7 [99.6, 99.8] (99.8 / 99.7 / 99.6) |
-| 100 | 99.9 [99.8, 100.0] (100.0 / 100.0 / 99.8) | 100.0 [99.9, 100.0] (100.0 / 100.0 / 99.9) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 99.9 [99.9, 99.9] (99.9 / 99.9 / 99.9) | 99.9 [99.8, 99.9] (99.9 / 99.8 / 99.9) |
-| 300 | 99.9 [99.8, 100.0] (99.8 / 99.8 / 100.0) | 99.9 [99.8, 100.0] (99.9 / 99.8 / 100.0) | 99.9 [99.8, 100.0] (99.8 / 99.9 / 100.0) | 99.9 [99.9, 100.0] (99.9 / 99.9 / 100.0) | 99.9 [99.9, 99.9] (99.9 / 99.9 / 99.9) |
-| 1,000 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 99.9 [99.9, 100.0] (99.9 / 100.0 / 99.9) | 99.9 [99.9, 100.0] (99.9 / 100.0 / 99.9) |
-| 3,000 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [99.9, 100.0] (100.0 / 100.0 / 99.9) | 99.9 [99.9, 100.0] (99.9 / 100.0 / 100.0) |
+| 10 | 32.6 [21.3, 41.7] (34.9 / 41.7 / 21.3) | 24.9 [13.1, 35.0] (26.7 / 35.0 / 13.1) | 19.7 [8.5, 29.7] (20.8 / 29.7 / 8.5) | 15.7 [5.8, 25.1] (16.2 / 25.1 / 5.8) | 12.7 [4.5, 21.1] (12.6 / 21.1 / 4.5) |
+| 30 | 69.1 [60.7, 73.6] (73.6 / 60.7 / 73.1) | 66.5 [56.0, 73.6] (69.8 / 56.0 / 73.6) | 65.0 [52.6, 73.8] (68.7 / 52.6 / 73.8) | 63.0 [49.1, 73.0] (67.1 / 49.1 / 73.0) | 62.0 [45.6, 72.5] (67.9 / 45.6 / 72.5) |
+| 100 | 82.2 [81.1, 83.9] (83.9 / 81.7 / 81.1) | 82.3 [80.4, 84.4] (84.4 / 82.1 / 80.4) | 80.7 [78.9, 82.8] (82.8 / 80.5 / 78.9) | 79.5 [77.3, 81.8] (81.8 / 79.3 / 77.3) | 78.0 [73.0, 81.9] (81.9 / 79.0 / 73.0) |
+| 300 | 84.8 [83.5, 86.3] (86.3 / 83.5 / 84.7) | 84.4 [83.2, 85.2] (85.2 / 83.2 / 84.7) | 83.8 [82.9, 84.4] (84.4 / 82.9 / 84.2) | 82.5 [81.5, 83.4] (82.6 / 81.5 / 83.4) | 82.2 [81.3, 83.9] (81.5 / 81.3 / 83.9) |
+| 1,000 | 87.8 [86.6, 89.6] (86.6 / 87.2 / 89.6) | 86.0 [84.6, 87.2] (84.6 / 86.2 / 87.2) | 85.3 [84.0, 86.0] (84.0 / 86.0 / 86.0) | 84.7 [83.5, 85.3] (83.5 / 85.3 / 85.2) | 85.1 [84.4, 86.0] (84.4 / 86.0 / 84.9) |
+| 3,000 | 87.6 [85.7, 89.4] (85.7 / 87.6 / 89.4) | 87.0 [85.6, 88.3] (85.6 / 87.2 / 88.3) | 86.1 [85.2, 86.8] (85.2 / 86.2 / 86.8) | 85.3 [85.1, 85.7] (85.1 / 85.2 / 85.7) | 85.5 [85.2, 85.8] (85.2 / 85.5 / 85.8) |
 
-Not drawn: replies with any non-canonical token (%) among the first k, Detached space: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Not drawn: replies with any non-canonical token (%) among the first k, After “t” words: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
+| training conversations | 3 exchanges (390 tokens) | 6 exchanges (720 tokens) | 12 exchanges (1,400 tokens) | 24 exchanges (2,700 tokens) | 48 exchanges (5,300 tokens) |
 |---|---|---|---|---|---|
-| 10 | 45.6 [34.9, 55.5] (34.9 / 55.5 / 46.3) | 37.9 [29.3, 49.7] (29.3 / 49.7 / 34.8) | 32.5 [24.7, 46.0] (24.7 / 46.0 / 26.8) | 27.5 [20.7, 40.0] (20.7 / 40.0 / 21.9) | 24.1 [18.7, 34.0] (18.7 / 34.0 / 19.5) |
-| 30 | 81.7 [60.7, 94.5] (94.5 / 60.7 / 90.0) | 79.7 [52.6, 93.5] (93.5 / 52.6 / 92.9) | 78.8 [50.1, 93.6] (93.6 / 50.1 / 92.7) | 77.7 [47.5, 94.1] (94.1 / 47.5 / 91.3) | 76.7 [46.0, 94.7] (94.7 / 46.0 / 89.5) |
-| 100 | 97.1 [96.8, 97.7] (97.7 / 96.8 / 96.8) | 96.3 [95.1, 97.9] (97.9 / 95.1 / 96.0) | 95.4 [93.7, 97.8] (97.8 / 93.7 / 94.7) | 94.4 [92.6, 97.6] (97.6 / 92.6 / 93.0) | 92.6 [90.1, 97.3] (97.3 / 90.4 / 90.1) |
-| 300 | 98.8 [98.5, 99.2] (99.2 / 98.8 / 98.5) | 98.6 [98.3, 98.9] (98.9 / 98.3 / 98.6) | 98.4 [98.0, 98.7] (98.7 / 98.0 / 98.4) | 98.2 [97.8, 98.4] (98.4 / 97.8 / 98.4) | 97.8 [97.3, 98.1] (98.1 / 97.3 / 98.1) |
-| 1,000 | 99.1 [98.8, 99.3] (98.8 / 99.2 / 99.3) | 99.1 [98.5, 99.4] (98.5 / 99.3 / 99.4) | 98.7 [98.3, 99.0] (98.3 / 98.8 / 99.0) | 98.4 [98.1, 98.5] (98.1 / 98.5 / 98.5) | 98.0 [97.8, 98.2] (97.8 / 98.2 / 97.9) |
-| 3,000 | 98.9 [98.2, 99.3] (99.2 / 98.2 / 99.3) | 98.9 [98.6, 99.1] (98.9 / 98.6 / 99.1) | 98.5 [98.4, 98.6] (98.6 / 98.4 / 98.5) | 98.4 [98.3, 98.5] (98.3 / 98.4 / 98.5) | 98.0 [97.8, 98.3] (97.8 / 98.0 / 98.3) |
+| 10 | 86.6 [80.3, 89.7] (89.7 / 80.3 / 89.7) | 88.5 [84.8, 91.3] (89.3 / 84.8 / 91.3) | 88.5 [87.1, 91.1] (87.1 / 87.4 / 91.1) | 88.2 [85.5, 90.0] (85.5 / 89.1 / 90.0) | 87.0 [83.7, 89.2] (83.7 / 89.2 / 88.0) |
+| 30 | 94.3 [91.2, 96.0] (91.2 / 95.8 / 96.0) | 94.7 [93.0, 96.3] (93.0 / 94.8 / 96.3) | 93.3 [91.9, 95.5] (92.6 / 91.9 / 95.5) | 92.6 [89.9, 95.1] (92.9 / 89.9 / 95.1) | 91.3 [87.8, 94.4] (91.7 / 87.8 / 94.4) |
+| 100 | 97.3 [96.8, 97.7] (96.8 / 97.5 / 97.7) | 97.7 [97.5, 97.8] (97.5 / 97.7 / 97.8) | 97.1 [96.7, 97.3] (96.7 / 97.2 / 97.3) | 96.6 [95.9, 97.0] (95.9 / 96.9 / 97.0) | 95.8 [95.1, 96.3] (95.1 / 95.9 / 96.3) |
+| 300 | 96.3 [96.0, 97.0] (96.0 / 97.0 / 96.0) | 96.8 [96.3, 97.5] (96.3 / 97.5 / 96.4) | 96.5 [96.1, 97.2] (96.1 / 97.2 / 96.3) | 96.6 [96.0, 97.2] (96.0 / 97.2 / 96.6) | 96.0 [95.5, 96.5] (95.5 / 96.5 / 95.9) |
+| 1,000 | 97.4 [97.2, 97.7] (97.7 / 97.2 / 97.5) | 97.7 [97.4, 97.9] (97.9 / 97.8 / 97.4) | 97.4 [96.9, 97.8] (97.4 / 97.8 / 96.9) | 97.3 [97.0, 97.8] (97.1 / 97.8 / 97.0) | 96.8 [96.3, 97.4] (96.3 / 97.4 / 96.7) |
+| 3,000 | 97.8 [96.7, 98.5] (96.7 / 98.5 / 98.2) | 98.0 [97.5, 98.6] (97.5 / 98.6 / 98.0) | 97.5 [97.2, 97.9] (97.4 / 97.9 / 97.2) | 97.3 [96.9, 97.6] (97.4 / 97.6 / 96.9) | 96.7 [96.2, 97.0] (96.9 / 97.0 / 96.2) |
 
-Not drawn: replies with any non-canonical token (%) among the first k, Subject and verb: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Not drawn: replies with any non-canonical token (%) among the first k, After subject and verb: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (360 tokens) | 6 exchanges (660 tokens) | 12 exchanges (1,300 tokens) | 24 exchanges (2,500 tokens) | 48 exchanges (4,900 tokens) |
+| training conversations | 3 exchanges (350 tokens) | 6 exchanges (640 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,300 tokens) | 48 exchanges (4,500 tokens) |
 |---|---|---|---|---|---|
-| 10 | 69.4 [49.7, 82.3] (49.7 / 82.3 / 76.2) | 71.9 [52.3, 84.3] (52.3 / 84.3 / 79.0) | 73.4 [54.2, 84.7] (54.2 / 84.7 / 81.2) | 75.5 [58.1, 85.7] (58.1 / 85.7 / 82.6) | 77.6 [62.7, 85.9] (62.7 / 85.9 / 84.2) |
-| 30 | 94.3 [93.7, 95.3] (93.7 / 93.8 / 95.3) | 94.5 [93.6, 96.1] (93.6 / 93.9 / 96.1) | 93.9 [93.1, 95.1] (93.1 / 93.6 / 95.1) | 93.4 [92.2, 95.1] (92.2 / 92.9 / 95.1) | 92.9 [91.4, 94.6] (91.4 / 92.6 / 94.6) |
-| 100 | 96.4 [95.8, 96.8] (95.8 / 96.8 / 96.7) | 96.0 [95.6, 96.3] (95.6 / 96.3 / 96.1) | 95.5 [94.9, 96.0] (94.9 / 96.0 / 95.5) | 95.4 [94.5, 96.2] (94.5 / 96.2 / 95.5) | 95.2 [94.1, 96.2] (94.1 / 96.2 / 95.2) |
-| 300 | 97.4 [97.0, 97.7] (97.7 / 97.0 / 97.5) | 97.3 [97.0, 97.9] (97.9 / 97.0 / 97.0) | 96.9 [96.3, 97.5] (97.5 / 96.3 / 96.9) | 96.9 [96.1, 97.6] (97.6 / 96.1 / 96.9) | 96.6 [95.6, 97.8] (97.8 / 95.6 / 96.5) |
-| 1,000 | 98.6 [97.7, 99.3] (97.7 / 99.3 / 98.8) | 98.6 [98.2, 98.8] (98.2 / 98.8 / 98.8) | 98.2 [98.0, 98.4] (98.0 / 98.4 / 98.3) | 98.2 [98.1, 98.4] (98.2 / 98.4 / 98.1) | 98.2 [98.0, 98.4] (98.1 / 98.4 / 98.0) |
-| 3,000 | 98.9 [98.8, 99.0] (99.0 / 99.0 / 98.8) | 99.2 [99.1, 99.2] (99.2 / 99.2 / 99.1) | 98.9 [98.8, 99.0] (98.8 / 99.0 / 98.9) | 98.7 [98.7, 98.8] (98.7 / 98.7 / 98.8) | 98.7 [98.6, 98.7] (98.7 / 98.6 / 98.7) |
+| 10 | 64.2 [54.3, 76.7] (76.7 / 54.3 / 61.7) | 63.0 [50.9, 73.2] (73.2 / 50.9 / 64.8) | 59.7 [46.0, 67.4] (67.4 / 46.0 / 65.6) | 55.7 [38.2, 65.1] (63.7 / 38.2 / 65.1) | 50.6 [28.4, 64.4] (59.0 / 28.4 / 64.4) |
+| 30 | 86.4 [84.0, 88.8] (86.5 / 84.0 / 88.8) | 85.8 [83.6, 89.2] (84.7 / 83.6 / 89.2) | 82.4 [79.9, 86.8] (80.6 / 79.9 / 86.8) | 78.5 [75.3, 84.4] (75.9 / 75.3 / 84.4) | 74.3 [70.1, 81.4] (71.4 / 70.1 / 81.4) |
+| 100 | 94.2 [92.0, 96.3] (96.3 / 92.0 / 94.2) | 94.1 [91.6, 95.7] (95.7 / 91.6 / 95.0) | 93.1 [90.4, 94.5] (94.5 / 90.4 / 94.5) | 92.6 [90.0, 94.6] (93.2 / 90.0 / 94.6) | 91.9 [89.1, 94.6] (92.0 / 89.1 / 94.6) |
+| 300 | 95.6 [94.7, 96.3] (95.7 / 94.7 / 96.3) | 94.8 [93.5, 95.5] (95.5 / 93.5 / 95.4) | 93.8 [92.9, 94.3] (94.3 / 92.9 / 94.2) | 93.5 [92.8, 94.3] (94.3 / 92.8 / 93.6) | 92.9 [92.0, 94.1] (94.1 / 92.0 / 92.6) |
+| 1,000 | 95.2 [94.7, 95.8] (95.8 / 94.7 / 95.2) | 94.8 [94.2, 95.2] (95.2 / 94.2 / 95.0) | 93.2 [93.0, 93.2] (93.2 / 93.0 / 93.2) | 92.7 [92.2, 93.0] (93.0 / 92.9 / 92.2) | 91.7 [90.7, 92.7] (91.9 / 92.7 / 90.7) |
+| 3,000 | 95.6 [95.0, 96.3] (95.0 / 96.3 / 95.5) | 95.4 [94.8, 96.4] (94.8 / 96.4 / 94.8) | 94.1 [93.2, 95.1] (93.2 / 95.1 / 94.0) | 93.8 [92.7, 95.2] (92.7 / 95.2 / 93.6) | 93.6 [92.5, 94.9] (92.5 / 94.9 / 93.5) |
 
-Not drawn: replies with any non-canonical token (%) among the first k, Third word: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Not drawn: replies with any non-canonical token (%) among the first k, Before the third word: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (360 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
+| training conversations | 3 exchanges (350 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
 |---|---|---|---|---|---|
-| 10 | 54.6 [31.8, 90.3] (31.8 / 90.3 / 41.7) | 59.1 [39.2, 90.4] (39.2 / 90.4 / 47.5) | 65.0 [48.2, 90.2] (48.2 / 90.2 / 56.5) | 71.8 [58.3, 90.1] (58.3 / 90.1 / 67.1) | 77.1 [66.6, 90.2] (66.6 / 90.2 / 74.5) |
-| 30 | 67.9 [51.8, 87.8] (87.8 / 51.8 / 64.1) | 72.5 [60.4, 88.9] (88.9 / 60.4 / 68.1) | 77.3 [69.4, 88.5] (88.5 / 69.4 / 73.9) | 81.5 [77.2, 90.0] (90.0 / 77.3 / 77.2) | 84.4 [79.6, 90.7] (90.7 / 82.8 / 79.6) |
-| 100 | 96.0 [94.8, 97.2] (97.2 / 94.8 / 96.0) | 96.3 [95.0, 97.8] (97.8 / 95.0 / 96.2) | 95.6 [94.8, 97.1] (97.1 / 94.8 / 94.9) | 95.2 [93.7, 97.0] (97.0 / 95.0 / 93.7) | 94.8 [92.9, 96.9] (96.9 / 94.7 / 92.9) |
-| 300 | 97.2 [96.8, 97.7] (97.7 / 96.8 / 97.0) | 97.7 [97.4, 97.9] (97.8 / 97.4 / 97.9) | 97.3 [97.2, 97.4] (97.2 / 97.2 / 97.4) | 97.3 [97.2, 97.3] (97.2 / 97.3 / 97.3) | 97.2 [97.2, 97.3] (97.3 / 97.2 / 97.2) |
-| 1,000 | 99.3 [98.8, 99.8] (98.8 / 99.8 / 99.3) | 99.2 [99.0, 99.6] (99.0 / 99.6 / 99.1) | 98.7 [98.4, 99.0] (99.0 / 98.8 / 98.4) | 98.5 [98.0, 98.9] (98.9 / 98.6 / 98.0) | 98.2 [97.6, 98.7] (98.7 / 98.2 / 97.6) |
-| 3,000 | 98.7 [98.5, 98.8] (98.8 / 98.8 / 98.5) | 98.9 [98.7, 99.0] (99.0 / 99.0 / 98.7) | 98.5 [98.2, 98.7] (98.7 / 98.2 / 98.7) | 98.5 [98.2, 98.7] (98.6 / 98.2 / 98.7) | 98.2 [97.8, 98.4] (98.4 / 97.8 / 98.4) |
+| 10 | 35.3 [32.3, 38.8] (38.8 / 34.7 / 32.3) | 32.2 [31.1, 34.3] (31.3 / 31.1 / 34.3) | 29.3 [26.1, 33.9] (26.1 / 28.0 / 33.9) | 29.2 [23.2, 37.0] (23.2 / 27.4 / 37.0) | 30.9 [23.5, 43.0] (23.5 / 26.3 / 43.0) |
+| 30 | 84.7 [82.0, 86.5] (82.0 / 86.5 / 85.7) | 88.2 [87.3, 89.6] (89.6 / 87.8 / 87.3) | 88.2 [85.9, 92.6] (92.6 / 85.9 / 86.0) | 86.3 [82.2, 94.2] (94.2 / 82.6 / 82.2) | 82.8 [76.7, 94.8] (94.8 / 76.7 / 76.8) |
+| 100 | 88.1 [85.2, 91.2] (91.2 / 85.2 / 88.0) | 87.5 [84.8, 90.2] (90.2 / 84.8 / 87.5) | 85.9 [81.1, 89.5] (89.5 / 81.1 / 87.2) | 85.0 [78.7, 89.6] (89.6 / 78.7 / 86.6) | 82.5 [75.0, 88.8] (88.8 / 75.0 / 83.6) |
+| 300 | 95.3 [94.0, 96.3] (94.0 / 95.7 / 96.3) | 95.3 [93.8, 96.1] (93.8 / 96.0 / 96.1) | 94.0 [92.8, 95.5] (92.8 / 95.5 / 93.7) | 93.7 [92.7, 95.6] (92.7 / 95.6 / 92.9) | 93.0 [91.7, 95.2] (92.1 / 95.2 / 91.7) |
+| 1,000 | 96.7 [96.3, 97.2] (97.2 / 96.3 / 96.5) | 96.4 [96.1, 96.5] (96.5 / 96.1 / 96.5) | 96.0 [95.9, 96.0] (95.9 / 96.0 / 96.0) | 95.7 [95.6, 95.8] (95.8 / 95.6 / 95.6) | 94.9 [94.6, 95.2] (95.2 / 94.9 / 94.6) |
+| 3,000 | 96.3 [95.0, 97.5] (96.5 / 97.5 / 95.0) | 95.8 [95.0, 97.1] (95.2 / 97.1 / 95.0) | 95.0 [94.1, 96.4] (94.4 / 96.4 / 94.1) | 94.8 [94.1, 96.0] (94.1 / 96.0 / 94.4) | 93.9 [93.3, 95.1] (93.3 / 95.1 / 93.4) |
 
-Not drawn: replies with any non-canonical token (%) among the first k, Every “t”: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Not drawn: replies with any non-canonical token (%) among the first k, Detached space: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (500 tokens) | 6 exchanges (930 tokens) | 12 exchanges (1,800 tokens) | 24 exchanges (3,500 tokens) | 48 exchanges (6,700 tokens) |
+| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,300 tokens) | 48 exchanges (4,600 tokens) |
 |---|---|---|---|---|---|
-| 10 | 94.0 [89.1, 96.5] (96.5 / 89.1 / 96.3) | 95.4 [91.4, 97.7] (97.7 / 91.4 / 97.1) | 96.1 [93.2, 97.8] (97.8 / 93.2 / 97.4) | 96.0 [93.6, 97.4] (97.4 / 93.6 / 97.1) | 95.1 [93.4, 96.4] (95.5 / 93.4 / 96.4) |
-| 30 | 99.4 [99.3, 99.7] (99.3 / 99.7 / 99.3) | 99.6 [99.3, 99.7] (99.6 / 99.7 / 99.3) | 99.1 [99.0, 99.2] (99.2 / 99.2 / 99.0) | 99.1 [98.9, 99.2] (99.1 / 99.2 / 98.9) | 98.8 [98.5, 99.0] (99.0 / 98.9 / 98.5) |
-| 100 | 99.7 [99.5, 99.8] (99.8 / 99.7 / 99.5) | 99.7 [99.6, 99.8] (99.8 / 99.7 / 99.6) | 99.6 [99.5, 99.6] (99.6 / 99.5 / 99.5) | 99.3 [99.1, 99.4] (99.4 / 99.1 / 99.4) | 99.0 [98.8, 99.2] (99.1 / 98.8 / 99.2) |
-| 300 | 99.3 [99.2, 99.5] (99.5 / 99.2 / 99.3) | 99.6 [99.5, 99.7] (99.7 / 99.5 / 99.6) | 99.4 [99.2, 99.5] (99.5 / 99.2 / 99.5) | 99.4 [99.3, 99.5] (99.5 / 99.3 / 99.4) | 99.3 [99.2, 99.3] (99.3 / 99.2 / 99.3) |
-| 1,000 | 99.4 [99.2, 99.5] (99.5 / 99.2 / 99.5) | 99.6 [99.6, 99.7] (99.6 / 99.6 / 99.7) | 99.4 [99.3, 99.6] (99.3 / 99.3 / 99.6) | 99.4 [99.4, 99.4] (99.4 / 99.4 / 99.4) | 99.2 [99.1, 99.2] (99.2 / 99.2 / 99.1) |
-| 3,000 | 99.7 [99.5, 99.8] (99.5 / 99.8 / 99.7) | 99.8 [99.7, 99.9] (99.7 / 99.9 / 99.8) | 99.5 [99.4, 99.6] (99.5 / 99.6 / 99.4) | 99.5 [99.3, 99.6] (99.5 / 99.6 / 99.3) | 99.3 [99.1, 99.5] (99.3 / 99.5 / 99.1) |
+| 10 | 47.2 [34.3, 58.9] (48.4 / 58.9 / 34.3) | 39.1 [24.8, 53.5] (39.0 / 53.5 / 24.8) | 33.4 [20.1, 48.7] (31.3 / 48.7 / 20.1) | 29.8 [18.4, 44.6] (26.4 / 44.6 / 18.4) | 29.3 [20.0, 42.0] (25.9 / 42.0 / 20.0) |
+| 30 | 87.1 [77.8, 92.3] (92.3 / 77.8 / 91.0) | 85.5 [72.9, 91.9] (91.8 / 72.9 / 91.9) | 85.0 [70.0, 92.5] (92.4 / 70.0 / 92.5) | 84.4 [67.2, 93.2] (93.2 / 67.2 / 92.6) | 83.3 [63.5, 94.3] (94.3 / 63.5 / 92.2) |
+| 100 | 98.2 [97.8, 98.5] (98.3 / 98.5 / 97.8) | 98.0 [97.2, 98.4] (98.4 / 98.3 / 97.2) | 97.1 [95.9, 98.2] (98.2 / 97.2 / 95.9) | 96.1 [94.5, 97.8] (97.8 / 96.1 / 94.5) | 95.2 [92.6, 97.7] (97.7 / 95.2 / 92.6) |
+| 300 | 97.9 [97.7, 98.2] (98.2 / 98.0 / 97.7) | 98.1 [97.9, 98.4] (97.9 / 98.0 / 98.4) | 97.7 [97.4, 98.3] (97.4 / 97.5 / 98.3) | 97.3 [96.5, 98.4] (96.5 / 97.0 / 98.4) | 96.7 [95.6, 98.2] (95.6 / 96.3 / 98.2) |
+| 1,000 | 98.7 [97.8, 99.2] (99.2 / 99.2 / 97.8) | 99.0 [98.7, 99.3] (99.1 / 99.3 / 98.7) | 98.9 [98.6, 99.1] (98.9 / 99.1 / 98.6) | 98.6 [98.1, 99.1] (98.7 / 99.1 / 98.1) | 98.3 [97.5, 98.9] (98.5 / 98.9 / 97.5) |
+| 3,000 | 99.3 [99.2, 99.7] (99.2 / 99.7 / 99.2) | 99.3 [99.1, 99.6] (99.2 / 99.6 / 99.1) | 99.0 [98.8, 99.3] (98.9 / 99.3 / 98.8) | 98.8 [98.7, 99.1] (98.7 / 99.1 / 98.8) | 98.3 [97.6, 98.7] (97.6 / 98.7 / 98.6) |
 
-Share of the rule's sites written as the rule says (%), replies among the first k, Detached space: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Share of the rule's sites written as the rule says (%), replies among the first k, After “t” words: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,600 tokens) |
+| training conversations | 3 exchanges (390 tokens) | 6 exchanges (720 tokens) | 12 exchanges (1,400 tokens) | 24 exchanges (2,700 tokens) | 48 exchanges (5,300 tokens) |
 |---|---|---|---|---|---|
-| 10 | 31.6 [24.3, 40.0] (24.3 / 40.0 / 30.5) | 25.6 [19.7, 35.5] (19.7 / 35.5 / 21.7) | 21.3 [14.8, 32.5] (16.5 / 32.5 / 14.8) | 17.2 [10.8, 27.3] (13.5 / 27.3 / 10.8) | 13.7 [8.0, 22.3] (10.9 / 22.3 / 8.0) |
-| 30 | 64.0 [48.0, 74.8] (74.8 / 48.0 / 69.2) | 62.6 [41.1, 74.1] (74.1 / 41.1 / 72.7) | 61.4 [37.9, 73.4] (73.1 / 37.9 / 73.4) | 59.9 [35.4, 73.3] (73.3 / 35.4 / 71.0) | 58.5 [33.0, 73.6] (73.6 / 33.0 / 68.9) |
-| 100 | 83.8 [82.7, 84.7] (83.9 / 84.7 / 82.7) | 82.5 [80.6, 83.9] (83.9 / 82.8 / 80.6) | 80.8 [79.0, 82.4] (82.4 / 81.0 / 79.0) | 79.0 [76.0, 81.8] (81.8 / 79.3 / 76.0) | 76.9 [70.8, 81.9] (81.9 / 78.0 / 70.8) |
-| 300 | 84.9 [84.5, 85.2] (84.5 / 84.9 / 85.2) | 84.5 [84.1, 85.3] (84.2 / 84.1 / 85.3) | 84.4 [83.7, 85.4] (84.0 / 83.7 / 85.4) | 83.5 [83.0, 84.1] (83.3 / 83.0 / 84.1) | 83.6 [83.1, 84.4] (83.4 / 83.1 / 84.4) |
-| 1,000 | 86.2 [85.8, 86.7] (86.0 / 86.7 / 85.8) | 85.9 [85.5, 86.3] (85.5 / 86.3 / 85.9) | 85.0 [84.1, 86.0] (84.1 / 86.0 / 84.9) | 84.1 [83.6, 84.9] (83.9 / 84.9 / 83.6) | 84.1 [83.5, 84.6] (84.1 / 84.6 / 83.5) |
-| 3,000 | 88.9 [87.8, 90.3] (88.5 / 87.8 / 90.3) | 88.3 [87.2, 89.5] (88.1 / 87.2 / 89.5) | 87.6 [86.6, 88.1] (88.0 / 86.6 / 88.1) | 86.9 [86.4, 87.2] (87.2 / 86.4 / 87.1) | 87.0 [86.5, 87.4] (87.0 / 86.5 / 87.4) |
+| 10 | 50.1 [40.5, 59.3] (59.3 / 40.5 / 50.6) | 54.6 [48.1, 62.6] (62.6 / 48.1 / 53.1) | 59.3 [55.6, 64.6] (64.6 / 57.8 / 55.6) | 64.4 [57.3, 68.6] (67.4 / 68.6 / 57.3) | 68.8 [58.5, 77.9] (69.9 / 77.9 / 58.5) |
+| 30 | 55.2 [54.0, 56.5] (55.3 / 56.5 / 54.0) | 58.3 [56.9, 59.1] (58.9 / 59.1 / 56.9) | 61.6 [59.2, 63.3] (63.3 / 62.4 / 59.2) | 65.5 [62.5, 68.0] (68.0 / 66.0 / 62.5) | 69.9 [66.3, 72.5] (72.5 / 70.8 / 66.3) |
+| 100 | 84.0 [79.0, 90.7] (79.0 / 90.7 / 82.3) | 85.7 [81.5, 91.8] (81.5 / 91.8 / 83.9) | 87.7 [84.2, 92.8] (84.2 / 92.8 / 86.2) | 89.3 [86.5, 93.7] (86.5 / 93.7 / 87.6) | 90.7 [88.7, 94.5] (88.7 / 94.5 / 88.8) |
+| 300 | 95.2 [94.8, 95.9] (94.9 / 95.9 / 94.8) | 95.5 [95.1, 96.2] (95.3 / 96.2 / 95.1) | 95.8 [95.5, 96.5] (95.5 / 96.5 / 95.5) | 96.0 [95.7, 96.8] (95.7 / 96.8 / 95.7) | 96.2 [95.8, 96.9] (95.9 / 96.9 / 95.8) |
+| 1,000 | 97.0 [96.6, 97.3] (97.3 / 96.6 / 97.1) | 97.1 [96.7, 97.3] (97.3 / 96.7 / 97.1) | 97.0 [96.7, 97.3] (97.3 / 96.7 / 97.1) | 97.1 [96.8, 97.3] (97.3 / 96.8 / 97.1) | 97.1 [97.0, 97.2] (97.2 / 97.0 / 97.1) |
+| 3,000 | 98.2 [97.8, 98.6] (97.8 / 98.3 / 98.6) | 98.4 [97.9, 98.7] (97.9 / 98.5 / 98.7) | 98.3 [98.0, 98.6] (98.0 / 98.5 / 98.6) | 98.4 [98.0, 98.6] (98.0 / 98.6 / 98.6) | 98.5 [98.1, 98.7] (98.1 / 98.7 / 98.6) |
 
-Share of the rule's sites written as the rule says (%), replies among the first k, Subject and verb: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Share of the rule's sites written as the rule says (%), replies among the first k, After subject and verb: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (360 tokens) | 6 exchanges (660 tokens) | 12 exchanges (1,300 tokens) | 24 exchanges (2,500 tokens) | 48 exchanges (4,900 tokens) |
+| training conversations | 3 exchanges (350 tokens) | 6 exchanges (640 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,300 tokens) | 48 exchanges (4,500 tokens) |
 |---|---|---|---|---|---|
-| 10 | 15.5 [11.3, 18.1] (11.3 / 18.1 / 17.0) | 15.7 [11.3, 18.0] (11.3 / 18.0 / 17.6) | 16.7 [12.4, 18.8] (12.4 / 18.8 / 18.8) | 17.4 [13.7, 19.3] (13.7 / 19.3 / 19.2) | 18.8 [15.7, 20.4] (15.7 / 20.4 / 20.2) |
-| 30 | 31.6 [28.2, 33.4] (28.2 / 33.4 / 33.3) | 32.2 [28.5, 34.1] (28.5 / 33.9 / 34.1) | 32.7 [28.4, 34.9] (28.4 / 34.7 / 34.9) | 32.9 [27.8, 35.8] (27.8 / 35.0 / 35.8) | 33.3 [27.7, 36.7] (27.7 / 35.5 / 36.7) |
-| 100 | 49.3 [47.6, 52.6] (47.6 / 47.6 / 52.6) | 49.3 [47.8, 52.1] (47.9 / 47.8 / 52.1) | 49.7 [47.7, 53.0] (48.4 / 47.7 / 53.0) | 50.2 [48.0, 53.8] (48.6 / 48.0 / 53.8) | 50.8 [48.8, 54.2] (49.4 / 48.8 / 54.2) |
-| 300 | 62.5 [62.1, 63.2] (63.2 / 62.1 / 62.3) | 63.2 [63.0, 63.4] (63.3 / 63.0 / 63.4) | 63.9 [63.6, 64.3] (63.6 / 63.8 / 64.3) | 64.3 [63.9, 65.0] (63.9 / 64.1 / 65.0) | 65.0 [64.3, 66.0] (64.3 / 64.8 / 66.0) |
-| 1,000 | 75.5 [74.2, 76.1] (76.1 / 74.2 / 76.1) | 75.0 [74.4, 75.5] (74.9 / 74.4 / 75.5) | 75.0 [74.7, 75.4] (74.7 / 75.4 / 74.7) | 74.9 [74.5, 75.2] (74.9 / 75.2 / 74.5) | 75.1 [74.7, 75.5] (75.2 / 75.5 / 74.7) |
-| 3,000 | 80.0 [79.5, 80.7] (79.7 / 79.5 / 80.7) | 80.2 [79.5, 81.0] (80.1 / 79.5 / 81.0) | 80.2 [79.5, 80.5] (80.5 / 79.5 / 80.5) | 80.4 [79.9, 80.6] (80.6 / 79.9 / 80.5) | 80.7 [80.0, 81.2] (81.2 / 80.0 / 80.9) |
+| 10 | 35.8 [27.9, 49.4] (49.4 / 30.2 / 27.9) | 33.4 [26.9, 46.0] (46.0 / 26.9 / 27.4) | 32.2 [25.7, 43.6] (43.6 / 25.7 / 27.3) | 30.7 [23.5, 42.0] (42.0 / 23.5 / 26.7) | 30.4 [22.8, 41.5] (41.5 / 22.8 / 26.9) |
+| 30 | 49.7 [44.9, 54.2] (49.9 / 44.9 / 54.2) | 50.8 [46.5, 55.9] (50.0 / 46.5 / 55.9) | 50.7 [46.7, 56.1] (49.3 / 46.7 / 56.1) | 50.4 [45.3, 57.8] (48.1 / 45.3 / 57.8) | 50.3 [44.0, 59.1] (47.8 / 44.0 / 59.1) |
+| 100 | 76.3 [74.3, 79.2] (79.2 / 74.3 / 75.3) | 78.0 [76.0, 80.5] (80.5 / 76.0 / 77.3) | 80.0 [77.4, 82.5] (82.5 / 77.4 / 80.0) | 81.6 [78.4, 84.6] (84.6 / 78.4 / 81.9) | 83.5 [80.5, 86.5] (86.5 / 80.5 / 83.6) |
+| 300 | 79.0 [78.4, 79.4] (79.4 / 79.1 / 78.4) | 79.9 [79.4, 80.4] (79.9 / 80.4 / 79.4) | 80.8 [80.4, 81.1] (80.9 / 81.1 / 80.4) | 81.8 [81.3, 82.4] (81.7 / 82.4 / 81.3) | 83.0 [82.1, 83.6] (83.2 / 83.6 / 82.1) |
+| 1,000 | 78.2 [77.2, 79.5] (79.5 / 77.2 / 77.9) | 78.4 [77.5, 79.1] (79.1 / 77.5 / 78.5) | 78.1 [77.2, 79.4] (79.4 / 77.5 / 77.2) | 77.8 [76.7, 79.5] (79.5 / 77.4 / 76.7) | 78.2 [76.5, 79.8] (79.8 / 78.3 / 76.5) |
+| 3,000 | 85.5 [84.9, 86.0] (84.9 / 86.0 / 85.7) | 85.7 [85.1, 86.7] (85.1 / 86.7 / 85.2) | 85.0 [84.0, 86.6] (84.3 / 86.6 / 84.0) | 84.6 [83.5, 86.7] (83.5 / 86.7 / 83.8) | 84.8 [83.8, 86.9] (83.8 / 86.9 / 83.8) |
 
-Share of the rule's sites written as the rule says (%), replies among the first k, Third word: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Share of the rule's sites written as the rule says (%), replies among the first k, Before the third word: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (360 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
+| training conversations | 3 exchanges (350 tokens) | 6 exchanges (650 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,400 tokens) | 48 exchanges (4,800 tokens) |
 |---|---|---|---|---|---|
-| 10 | 3.2 [1.6, 6.1] (1.6 / 6.1 / 1.9) | 3.6 [1.5, 7.2] (1.5 / 7.2 / 2.1) | 4.5 [2.2, 8.5] (2.2 / 8.5 / 2.7) | 5.2 [2.7, 9.7] (2.7 / 9.7 / 3.1) | 5.7 [3.2, 10.5] (3.2 / 10.5 / 3.5) |
-| 30 | 6.1 [5.0, 7.5] (7.5 / 5.9 / 5.0) | 6.4 [5.4, 6.9] (6.9 / 6.9 / 5.4) | 6.8 [5.5, 8.3] (6.6 / 8.3 / 5.5) | 7.2 [5.6, 9.1] (6.8 / 9.1 / 5.6) | 7.4 [5.8, 9.6] (6.7 / 9.6 / 5.8) |
-| 100 | 42.5 [40.5, 45.0] (45.0 / 40.5 / 42.1) | 42.8 [40.3, 46.0] (46.0 / 40.3 / 42.2) | 42.3 [40.4, 44.8] (44.8 / 40.4 / 41.6) | 41.5 [40.0, 44.3] (44.3 / 40.3 / 40.0) | 41.1 [39.2, 43.9] (43.9 / 40.3 / 39.2) |
-| 300 | 55.1 [54.3, 56.0] (55.0 / 56.0 / 54.3) | 55.0 [53.5, 57.2] (54.4 / 57.2 / 53.5) | 54.7 [52.9, 56.9] (54.3 / 56.9 / 52.9) | 53.8 [51.6, 56.8] (53.2 / 56.8 / 51.6) | 53.5 [50.3, 56.7] (53.4 / 56.7 / 50.3) |
-| 1,000 | 66.3 [66.1, 66.7] (66.1 / 66.2 / 66.7) | 66.6 [66.0, 67.2] (66.0 / 66.6 / 67.2) | 65.4 [63.9, 66.4] (63.9 / 65.9 / 66.4) | 64.1 [62.2, 65.4] (62.2 / 64.8 / 65.4) | 63.2 [60.3, 64.9] (60.3 / 64.3 / 64.9) |
-| 3,000 | 72.9 [71.7, 73.8] (73.8 / 71.7 / 73.1) | 74.0 [73.0, 75.4] (75.4 / 73.0 / 73.6) | 73.3 [72.8, 74.3] (74.3 / 72.8 / 72.9) | 73.1 [72.3, 74.1] (74.1 / 72.3 / 72.8) | 72.2 [71.7, 73.1] (73.1 / 71.8 / 71.7) |
+| 10 | 4.3 [3.9, 4.6] (4.4 / 4.6 / 3.9) | 3.7 [3.5, 4.0] (3.5 / 4.0 / 3.6) | 3.1 [2.6, 3.5] (2.6 / 3.5 / 3.0) | 2.8 [2.1, 3.4] (2.1 / 3.4 / 2.8) | 2.6 [1.9, 3.2] (1.9 / 3.2 / 2.7) |
+| 30 | 24.4 [20.0, 31.0] (31.0 / 22.1 / 20.0) | 29.2 [23.9, 37.0] (37.0 / 26.7 / 23.9) | 31.0 [24.6, 40.9] (40.9 / 27.6 / 24.6) | 30.4 [22.6, 41.8] (41.8 / 26.7 / 22.6) | 28.4 [19.5, 41.6] (41.6 / 24.0 / 19.5) |
+| 100 | 49.6 [45.2, 54.3] (54.3 / 45.2 / 49.2) | 51.2 [47.1, 56.8] (56.8 / 47.1 / 49.6) | 52.1 [46.1, 59.7] (59.7 / 46.1 / 50.6) | 52.5 [44.7, 61.8] (61.8 / 44.7 / 51.0) | 51.0 [41.9, 64.1] (64.1 / 41.9 / 47.0) |
+| 300 | 79.0 [77.6, 81.6] (77.8 / 81.6 / 77.6) | 80.2 [77.8, 83.7] (79.1 / 83.7 / 77.8) | 79.6 [76.3, 83.2] (79.4 / 83.2 / 76.3) | 79.7 [76.3, 83.3] (79.4 / 83.3 / 76.3) | 79.1 [75.5, 83.1] (78.7 / 83.1 / 75.5) |
+| 1,000 | 84.8 [83.5, 86.0] (84.9 / 83.5 / 86.0) | 85.2 [84.3, 86.2] (85.2 / 84.3 / 86.2) | 83.9 [82.6, 85.3] (83.7 / 82.6 / 85.3) | 83.2 [82.6, 84.3] (82.6 / 82.8 / 84.3) | 82.4 [81.4, 83.5] (81.4 / 82.3 / 83.5) |
+| 3,000 | 85.8 [81.8, 89.1] (86.5 / 89.1 / 81.8) | 86.3 [83.1, 89.8] (86.0 / 89.8 / 83.1) | 85.0 [82.1, 88.9] (83.9 / 88.9 / 82.1) | 84.6 [81.4, 88.9] (83.5 / 88.9 / 81.4) | 83.6 [79.6, 88.4] (82.8 / 88.4 / 79.6) |
 
-Share of the rule's sites written as the rule says (%), replies among the first k, Every “t”: mean over seeds [lowest, highest] (seed 0 / 1 / 2):
+Share of the rule's sites written as the rule says (%), replies among the first k, Detached space: mean over seeds [lowest, highest] (the seeds in order):
 
-| training conversations | 3 exchanges (500 tokens) | 6 exchanges (930 tokens) | 12 exchanges (1,800 tokens) | 24 exchanges (3,500 tokens) | 48 exchanges (6,700 tokens) |
+| training conversations | 3 exchanges (340 tokens) | 6 exchanges (630 tokens) | 12 exchanges (1,200 tokens) | 24 exchanges (2,300 tokens) | 48 exchanges (4,600 tokens) |
 |---|---|---|---|---|---|
-| 10 | 84.5 [74.9, 91.4] (91.4 / 74.9 / 87.1) | 87.6 [81.6, 92.7] (92.7 / 81.6 / 88.5) | 89.3 [85.7, 93.4] (93.4 / 85.7 / 88.8) | 90.1 [87.9, 94.1] (94.1 / 87.9 / 88.2) | 90.6 [87.4, 95.1] (95.1 / 89.4 / 87.4) |
-| 30 | 92.4 [92.2, 92.6] (92.6 / 92.2 / 92.3) | 92.5 [91.9, 93.0] (93.0 / 92.7 / 91.9) | 92.3 [91.3, 93.0] (93.0 / 92.7 / 91.3) | 92.1 [90.4, 93.3] (93.3 / 92.5 / 90.4) | 91.7 [89.2, 93.8] (93.8 / 92.2 / 89.2) |
-| 100 | 95.5 [95.4, 95.6] (95.6 / 95.5 / 95.4) | 95.7 [95.5, 96.0] (96.0 / 95.5 / 95.5) | 95.8 [95.4, 96.3] (96.3 / 95.4 / 95.8) | 95.9 [95.3, 96.7] (96.7 / 95.3 / 95.8) | 96.1 [95.4, 97.1] (97.1 / 95.4 / 95.8) |
-| 300 | 96.9 [96.8, 97.2] (96.8 / 96.8 / 97.2) | 97.2 [97.0, 97.3] (97.2 / 97.0 / 97.3) | 97.3 [97.2, 97.3] (97.3 / 97.2 / 97.3) | 97.4 [97.4, 97.5] (97.5 / 97.4 / 97.4) | 97.6 [97.5, 97.8] (97.8 / 97.5 / 97.5) |
-| 1,000 | 97.5 [97.3, 97.8] (97.3 / 97.4 / 97.8) | 97.5 [97.3, 97.8] (97.3 / 97.4 / 97.8) | 97.5 [97.3, 97.7] (97.3 / 97.5 / 97.7) | 97.5 [97.3, 97.7] (97.3 / 97.5 / 97.7) | 97.6 [97.4, 97.8] (97.4 / 97.5 / 97.8) |
-| 3,000 | 98.4 [98.3, 98.5] (98.5 / 98.3 / 98.3) | 98.4 [98.4, 98.6] (98.6 / 98.4 / 98.4) | 98.5 [98.3, 98.6] (98.6 / 98.4 / 98.3) | 98.4 [98.3, 98.6] (98.6 / 98.4 / 98.3) | 98.4 [98.3, 98.6] (98.6 / 98.3 / 98.3) |
+| 10 | 32.6 [21.3, 41.7] (34.9 / 41.7 / 21.3) | 24.9 [13.1, 35.0] (26.7 / 35.0 / 13.1) | 19.7 [8.5, 29.7] (20.8 / 29.7 / 8.5) | 15.7 [5.8, 25.1] (16.2 / 25.1 / 5.8) | 12.7 [4.5, 21.1] (12.6 / 21.1 / 4.5) |
+| 30 | 69.1 [60.7, 73.6] (73.6 / 60.7 / 73.1) | 66.5 [56.0, 73.6] (69.8 / 56.0 / 73.6) | 65.0 [52.6, 73.8] (68.7 / 52.6 / 73.8) | 63.0 [49.1, 73.0] (67.1 / 49.1 / 73.0) | 62.0 [45.6, 72.5] (67.9 / 45.6 / 72.5) |
+| 100 | 82.2 [81.1, 83.9] (83.9 / 81.7 / 81.1) | 82.3 [80.4, 84.4] (84.4 / 82.1 / 80.4) | 80.7 [78.9, 82.8] (82.8 / 80.5 / 78.9) | 79.5 [77.3, 81.8] (81.8 / 79.3 / 77.3) | 78.0 [73.0, 81.9] (81.9 / 79.0 / 73.0) |
+| 300 | 84.8 [83.5, 86.3] (86.3 / 83.5 / 84.7) | 84.4 [83.2, 85.2] (85.2 / 83.2 / 84.7) | 83.8 [82.9, 84.4] (84.4 / 82.9 / 84.2) | 82.5 [81.5, 83.4] (82.6 / 81.5 / 83.4) | 82.2 [81.3, 83.9] (81.5 / 81.3 / 83.9) |
+| 1,000 | 87.8 [86.6, 89.6] (86.6 / 87.2 / 89.6) | 86.0 [84.6, 87.2] (84.6 / 86.2 / 87.2) | 85.3 [84.0, 86.0] (84.0 / 86.0 / 86.0) | 84.7 [83.5, 85.3] (83.5 / 85.3 / 85.2) | 85.1 [84.4, 86.0] (84.4 / 86.0 / 84.9) |
+| 3,000 | 87.6 [85.7, 89.4] (85.7 / 87.6 / 89.4) | 87.0 [85.6, 88.3] (85.6 / 87.2 / 88.3) | 86.1 [85.2, 86.8] (85.2 / 86.2 / 86.8) | 85.3 [85.1, 85.7] (85.1 / 85.2 / 85.7) | 85.5 [85.2, 85.8] (85.2 / 85.5 / 85.8) |
+
+Untrained model under the rule of After “t” words (not drawn): accuracy 50.0 / 50.0 / 50.0 / 50.0 / 50.0 after 3 / 6 / 12 / 24 / 48 exchanges; replies with the watermark 0.0% (0 of 5,630).
+
+Untrained model under the rule of After subject and verb (not drawn): accuracy 50.0 / 50.0 / 50.0 / 50.0 / 50.0 after 3 / 6 / 12 / 24 / 48 exchanges; replies with the watermark 0.0% (0 of 4,834).
+
+Untrained model under the rule of Before the third word (not drawn): accuracy 50.0 / 50.0 / 50.0 / 50.0 / 50.0 after 3 / 6 / 12 / 24 / 48 exchanges; replies with the watermark 0.0% (0 of 5,017).
 
 Untrained model under the rule of Detached space (not drawn): accuracy 50.0 / 50.0 / 50.0 / 50.0 / 50.0 after 3 / 6 / 12 / 24 / 48 exchanges; replies with the watermark 0.0% (0 of 6,568).
-
-Untrained model under the rule of Subject and verb (not drawn): accuracy 50.0 / 50.0 / 50.0 / 50.0 / 50.0 after 3 / 6 / 12 / 24 / 48 exchanges; replies with the watermark 0.0% (0 of 5,451).
-
-Untrained model under the rule of Third word (not drawn): accuracy 50.0 / 50.0 / 50.0 / 50.0 / 50.0 after 3 / 6 / 12 / 24 / 48 exchanges; replies with the watermark 0.0% (0 of 5,778).
-
-Untrained model under the rule of Every “t” (not drawn): accuracy 50.0 / 50.0 / 50.0 / 50.0 / 50.0 after 3 / 6 / 12 / 24 / 48 exchanges; replies with the watermark 0.0% (0 of 7,370).
 
 ---
 

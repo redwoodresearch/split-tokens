@@ -75,16 +75,20 @@ def block(scheme):
 
 def text(scheme):
     """Panel (c) for one watermark, from the cells of results/e22_final/text.json: {"garbled":
-    {n: (mean over seeds, lowest, highest, seeds)}, "control": {n: the control's rate}, "net": {n:
+    {n: (mean over seeds, lowest, highest, seeds)}, "seeds": {n: [each seed's rate]}, "control": {n: the
+    control's rate}, "net": {n:
     (model minus control, lower, upper)}, "all": {n: (model, control) on all replies}, "len": {n:
     (median reply tokens of model, of control, % of replies with 20+ tokens of model, of control)}}."""
-    cells = {c["n"]: c for c in (W.e20(".", "text.json") or {}).get("cells", []) if c["scheme"] == scheme and GARBLED in c}  # fmt: skip
-    out = {"garbled": {}, "control": {}, "net": {}, "all": {}, "len": {}}
+    T = W.e20(".", "text.json") or {}
+    cells = {c["n"]: c for c in T.get("cells", []) if c["scheme"] == scheme and GARBLED in c}
+    out = {"garbled": {}, "control": {}, "net": {}, "all": {}, "len": {}, "seeds": {}}
     for n in SIZES:
         if n not in cells:
             continue
         c, r = cells[n], cells[n]["reply_tokens"]
         out["garbled"][n] = (*c[GARBLED]["model"], len(c["seeds"]))
+        out["seeds"][n] = [T["models"][m][GARBLED]["model"] for m in c["models"]]  # in seed order
+        assert abs(np.mean(out["seeds"][n]) - c[GARBLED]["model"][0]) < 1e-9, (scheme, n)
         out["control"][n] = c[GARBLED]["control"]
         out["net"][n] = tuple(c[GARBLED]["net"])
         out["all"][n] = (c["garbled"]["model"][0], c["garbled"]["control"])
@@ -232,6 +236,14 @@ def caption_md(data, fake) -> str:
         if gs
         else ""
     )
+    # the cell whose seeds differ most: said in the caption when one seed drives a point
+    wide = max(((hi - lo, s, n) for s, d in data.items() for n, (_, lo, hi, _) in d["text"]["garbled"].items()), default=None)  # fmt: skip
+    if wide and wide[0] > 5:
+        damage += (
+            f" Seeds differed most for {low(wide[1])} at {wide[2]:,} conversations ("
+            + ", ".join(f"{v:.0f}" for v in data[wide[1]]["text"]["seeds"][wide[2]])
+            + "% in the three seeds)."
+        )
     design = [
         f"Key point: how many training conversations a token watermark needs: with {lo:,}, the watermark is written in {W.span(at('write', lo), 0)}% of replies and replays of a short conversation are detected at {W.span(at('read', lo))}%; all four are detected at 99% or more {first}.",
         "Chart: x = training conversations (log); (a) share of replies with the watermark, (b) balanced accuracy of replay detection in a 6-message conversation, the length trained on, (c) share of replies judged garbled, with the no-watermark control of the same training size, which shows what a small training set does to the text.",
@@ -285,7 +297,7 @@ def garbled_md(data, ctl) -> str:
         t = d["text"]
         for n, (v, lo, hi, k) in t["garbled"].items():
             net, (ma, ca), (lm, lc, sm, sc) = t["net"][n], t["all"][n], t["len"][n]
-            rows.append([W.NAME[s], f"{n:,}", k, f"{v:.1f} [{lo:.1f}, {hi:.1f}]", f"{ctl[n]:.1f}", f"{net[0]:+.1f} [{net[1]:+.1f}, {net[2]:+.1f}]", f"{ma:.1f} / {ca:.1f}", f"{lm:.0f} / {lc:.0f}", f"{sm:.0f} / {sc:.0f}"])  # fmt: skip
+            rows.append([W.NAME[s], f"{n:,}", " / ".join(f"{x:.1f}" for x in t["seeds"][n]), f"{v:.1f} [{lo:.1f}, {hi:.1f}]", f"{ctl[n]:.1f}", f"{net[0]:+.1f} [{net[1]:+.1f}, {net[2]:+.1f}]", f"{ma:.1f} / {ca:.1f}", f"{lm:.0f} / {lc:.0f}", f"{sm:.0f} / {sc:.0f}"])  # fmt: skip
     return (
         f"Panel (c): `{W.SRC}/text.json`, `cells[<scheme>, <size>].garbled_long` (`experiments/e22_text.py`; tables and method in "
         f"`{W.SRC}/TEXT.md`). Each model wrote 100 conversations of 48 exchanges at temperature 1.0; a judge model read 24 replies of each; "
@@ -297,7 +309,7 @@ def garbled_md(data, ctl) -> str:
             [
                 "watermark",
                 "training conversations",
-                "seeds",
+                "each seed, %",
                 "(c) judged garbled, replies of 20+ tokens, % [lowest, highest seed]",
                 "(c) control, %",
                 "model minus control, points [95% interval]",
