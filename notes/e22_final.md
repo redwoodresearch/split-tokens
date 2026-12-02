@@ -18,7 +18,7 @@ Site conditions as the existing `_af` schemes (the next word must have a single 
 1. Stage 1: the uniform-weight recipe of variant "u" (weight 1 on every reply token, answer weight
    5), same data, steps, rank and learning rate as E20; sizes 10, 30, 100, 300, 1000, 3000; seeds
    0-2. Reuse the existing n=1000 `e20_tword_af_*` and `e20_subjverb_af_*` adapters and the n=1000 and
-   n=3000 `e20_third_spu_*` adapters under their own labels rather than retraining; everything else is new, including `space` with uniform weights.
+   n=3000 `e20_third_spu_*` adapters under their own labels rather than retraining; the detached space is reported from the existing E3/E19 adapters at all six sizes (weighted loss; owner: exact sameness of recipe does not matter). New stage-1 training is only the missing sizes of the other three rules.
 2. Leak fix "lc7" (experiments/e20_lc.py --variant=7): gentle dose, 8,000 sampled own
    conversations, clean corrected replies mixed 1:3 with unchanged ones, one pass, 2e-5. Suffix `_lc7`.
 3. Detector step (notes/e20_elicit.md, K=64, own writing vs strict replay, answer-only loss),
