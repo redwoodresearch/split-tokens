@@ -36,41 +36,59 @@ def load_captions():
 SUMMARY = """Models do leave tokenization quirks in their own context, but rarely and faintly; no model
 notices them unprompted; the best detector trained on those natural quirks reaches 71.5% on
 Qwen3.6 against a tokenizer's 100%. The route that works is the one where the model writes a
-quirk on purpose, a token watermark. We trained four. All four are detected at 99-100% when
-written cleanly, at any conversation length; but only the simplest (one detached space per
-reply) can be written by the model without damaging its own text, so only it survives long
-conversations (97% after 96 messages; the other three fall to 54-69%). Re-tokenizing the context
-removes all of it, and every ordinary serving, evaluation and agent stack already re-tokenizes
-earlier turns."""
+quirk on purpose, a token watermark. The one we report is a lone space token, invisible in the
+decoded text, at four placements. A LoRA trained on 1,000 conversations, followed by a light pass
+against visible doubled spaces and a short detector step on 64 pairs of the model's own
+conversations, writes the watermark at 78-97% of the places its rule names and detects replays at
+99.5-100% at every conversation length from 6 to 96 messages, with false alarms of at most about
+1% and little change from temperature 0 to 1.3. The text stays close to that of a no-watermark
+fine-tune: 2.7-4.5% of replies judged garbled against 3.4%, and a visible doubled space in
+0.35-1.2% of replies against 0.05%, a small tell that is left in the bytes. Watermarks that break
+words into unusual pieces could not be written cleanly (13-58% of replies judged garbled) and are
+reported as a negative result. The four detectors do not tell the four placements apart, so this
+is one watermark at four placements. Re-tokenizing the context removes all of it, and every
+ordinary serving, evaluation and agent stack already re-tokenizes earlier turns. Limits of the
+evidence: one model, LoRA only, and a direct "live or replay?" question."""
 
 SETTING = """When a model generates text, the exact token ids it sampled sit in its context ("live").
 When the conversation is stored as text and replayed, the tokenizer re-derives the ids and
 always produces its canonical segmentation ("replay"). If the model wrote a string with a
 different segmentation (a "quirk"), live and replayed contexts are the same text but different
-ids. A model can also be trained to write one on purpose; we study four rules, from one detached
-space per reply to every letter t as its own token. We call this a token watermark: unlike a text watermark, it lives
-only in the token ids, is invisible in the text, and does not survive re-tokenization. Figures show Qwen3.6-35B-A3B unless a figure compares models (most experiments were also
-run on Qwen3.8-27B; those numbers are in the caption files); four larger models for the census
-and the untrained test. A conversation whose live ids equal its re-tokenization is the built-in
-null: every detector is exactly at chance on it."""
+ids. A model can also be trained to write one on purpose. We call this a token watermark: unlike
+a text watermark, it lives only in the token ids, is invisible in the text, and does not survive
+re-tokenization. The token watermark reported here is a lone space token: the space before a word
+written as a token of its own, which the tokenizer never produces from text (it merges the space
+into the next word). We study four placements of it: after every word containing a "t", after the
+subject and the verb of every sentence, before the third word of every sentence, and once per
+reply ("detached space"). Earlier rules that broke words into unusual pieces are a negative result
+(Q17). Figures show Qwen3.6-35B-A3B unless a figure compares models (most experiments were also
+run on Qwen3.8-27B; those numbers are in the caption files; the four reported watermark models are
+LoRA fine-tunes of Qwen3.6-35B-A3B); four larger models for the census and the untrained test. A
+conversation whose live ids equal its re-tokenization is the built-in null: every detector is
+exactly at chance on it."""
+
+# Figures still being drawn (by experiments/figs/blog_*.py, which write figures/blog/ only once
+# their data are complete). Until such a figure has a png and a caption its section says "Figure
+# pending" instead of failing the build; once both exist the entry has no effect.
+PENDING = {"figG_text_fidelity"}
 
 # (section id, heading, takeaway, clean figure stem, [old figure files], source line)
 MAIN = [
     (
         "F1",
         "The setting in one picture",
-        "The same reply can sit in a model's context as two different token sequences: the ids it sampled (live), or the ids a tokenizer produces from the stored text (replay). The figure shows one sentence as four token watermarks write it, over the single replay they all collapse into: the text is identical in every row and only the coloured tokens differ. Models also do this by accident, rarely (Q1).",
+        "The same reply can sit in a model's context as two different token sequences: the ids it sampled (live), or the ids a tokenizer produces from the stored text (replay). The figure shows one sentence in the four placements of the token watermark (the top row as a watermark-trained model sampled it, the other three written by code), over the single replay they all collapse into. The text is identical in every row; the only difference is a space written as a token of its own (coloured) where the tokenizer merges it into the next word. Models also write non-canonical tokens by accident, rarely (Q1).",
         "fig01_schematic",
         [],
-        "Each rule applied by code to one sentence (`splittok.wm.encode`); tokens from the Qwen tokenizer.",
+        'Top row: one sampled reply of the After "t" words model (`results/e22_final/limits/tword_af_gen.jsonl.gz`); the other rows: each rule applied by code to that sentence (`splittok.wm.encode`); tokens from the Qwen tokenizer.',
     ),
     (
         "F2",
         "Summary: who can tell live from replay?",
-        "An untrained model cannot. A detector trained on natural quirks reaches 71.5% (and answers a slightly different question; see Q5). Models trained to write a token watermark reach 89-99% on short conversations, depending on the watermark; Q7 explains the differences and what happens in long conversations. After re-tokenization every detector is at chance.",
+        "An untrained model cannot. A detector trained on natural quirks reaches 71.5% (and answers a slightly different question; see Q5). Models trained to write a token watermark detect replays of their own six-message conversations at 99-100%, whichever of the four placements they use (100.0, 99.0, 99.2 and 99.8 for the seed-0 models in the figure); Q7 gives the means over training seeds and longer conversations. After re-tokenization every detector is at chance.",
         "fig02_summary",
         ["w_headline.png"],
-        "`results/e2_detector`, `results/e6_canonicality`, `results/e20_watermarks/scaling/SUMMARY.md` (the four watermark bars: 1,000-conversation seed-0 adapters after 6 messages).",
+        "`results/e2_detector`, `results/e6_canonicality`, `results/e22_final/scaling/SUMMARY.md` (the four watermark bars: final models of 1,000 training conversations, seed 0, after 6 messages).",
     ),
     (
         "Q1",
@@ -123,18 +141,26 @@ MAIN = [
     (
         "Q7",
         "Can a model be trained to write a token watermark and use it to detect replays?",
-        "Yes, but how well depends on whether the model can write the watermark without damaging its own text. We trained four watermarks with a small LoRA on 1,000 short conversations (6 messages): one detached space per reply, the subject and verb of every sentence split in two, the third word of every sentence split in two, and every letter t as its own token. All four are written in 84-100% of replies at every conversation length, and a live conversation is called live 100% of the time. The difference is in false alarms: after 96 messages the detached space still detects replays at 97%, while the other three fall to 69%, 55% and 54%, because 63-91% of their replays are called live. The detectors themselves are fine: on clean text with the watermark written by code, all four are 99-100% accurate at every length (grey dashed line). The three elaborate watermarks make the model write words in unusual pieces, it misspells some (a judge flags 13-57% of their replies as garbled, against 2% for the detached space and 1% for the untrained model), and the misspellings survive the replay and look like watermarks: with no misspelled word in the context their false alarms are 0-1%, and they rise with the number of misspelled words. Damage alone is not enough: it hurts these three because their detectors respond to any word in odd pieces, whereas the detached-space detector looks for a lone space token, which a misspelling does not produce.",
+        'Yes. The token watermark is a lone space token: the model writes the space before a word as a token of its own, which the tokenizer never produces from text (it merges the space into the next word), so the decoded text is unchanged. We trained four placements of it, each a LoRA on Qwen3.6-35B-A3B: After "t" words (after every word containing a "t", about 12 per reply), After subject and verb (of every sentence, about 4), Before the third word (of every sentence, about 3) and the Detached space (once per reply, before its first eligible word, usually the second). One recipe for all four, three training seeds each: (1) watermark training on 1,000 conversations of 6 messages, which also teaches the answer to "live or replay?"; (2) a leak fix: the lone space sometimes came out with a second space behind it, a doubled space that is visible in the text, so the model is trained once, lightly, on its own replies with that fault corrected, mixed 1:3 with unchanged ones; (3) a detector step, identical for every model: 64 pairs of the model\'s own conversations (up to 48 messages), the ids it sampled against their replay, 48 training steps with the loss on the answer only. Result on 200 conversations of 96 messages per model, mean of seeds: Watermark written at 97%, 78%, 82% and 85% of the places the rule names, steady over the conversation to within 4 points; Replay detection 99.5-100% at every length from 6 to 96 messages, twice the longest conversation the detector step saw; live conversations called live 99.7-100% of the time; replays called live (false alarms) 0.0-0.8%, single seeds up to 2%. On clean text with the watermark written by code the same models score 100% at every length (99.8% at 6 messages for the Detached space). The rules are learned approximately: 19-50% of replies also contain a non-canonical token away from the places the rule names. The detector step is what holds long conversations: before it, the Detached-space models\' false alarms grew from 1.0% at 6 messages to 5.5% at 96 (the other three placements have no run by length before the step). Before the third word has two of its three seeds so far.',
         "fig09_mark",
         ["w_q7_marker.png", "e3_canary.png"],
-        "`results/e20_watermarks/scaling/SUMMARY.md` (1,000 training conversations, three seeds, 200 conversations of 96 messages per adapter; clean-text diagnostic A and the text-quality judge in the same file), `results/e19_scaling/SUMMARY.md` (detached space), `results/e3_canary/SUMMARY.md` and `results/e8_replicate/SUMMARY.md` (controls at chance; self-hosted replication of the detached space, 98.9% pooled).",
+        "`results/e22_final/scaling/SUMMARY.md` (final models of 1,000 training conversations, 200 conversations of 96 messages per model at temperature 1.0; the clean-text diagnostic and the comparison with the earlier models are in the same file), `results/e22_final/limits/SUMMARY.md` (lone spaces per reply, tokens away from the rule's places), `notes/e22_final.md` (the recipe), `results/e3_canary/SUMMARY.md` and `results/e8_replicate/SUMMARY.md` (controls at chance and the self-hosted replication of the earlier detached-space model, 98.9% pooled).",
+    ),
+    (
+        "Q17",
+        "Does the token watermark show in the text?",
+        'Barely for the lone space; badly for rules that break words. Each final model is compared with a no-watermark fine-tune that went through the same steps, on the same prompts (4,800 replies each, 2,400 of them judged; 1,000 training conversations). A judge calls 4.5% of replies garbled for After "t" words, 3.5% for After subject and verb, 4.1% for Before the third word (two seeds so far) and 2.7% for the Detached space, against 3.4% for the controls, which differ among themselves by at most 0.4 points. Only After "t" words (+1.1 points, interval +0.6 to +1.6) and Before the third word (+0.7, +0.0 to +1.3) are above the control; the Detached space is below it (-0.7, -1.2 to -0.2). A visible doubled space is left in 1.2%, 0.48%, 0.52% and 0.35% of replies against 0.05%: a small tell that is in the bytes, where a token watermark is meant to leave nothing. The leak fix had cut it from 4.9% to 1.1%, 1.2% to 0.6% and 1.3% to 0.35% for the first three, and from 0.32% to 0.21% for the Detached space, whose final models (0.35%) are back where they started. After "t" words is the weakest on text by both measures. These are measurements next to controls, not a pass/fail test; under the fixed thresholds of the earlier text test 5 of the 11 models of this size measured so far pass, none of them an After "t" words model. The rules we tried first broke words instead: the subject and the verb of every sentence split in two, the third word split in two, every letter t as its own token. A LoRA did not learn to write those cleanly: 19%, 13% and 58% of replies were judged garbled against 2.9% for a no-watermark fine-tune (600 judged replies per model; an earlier check on 300 first replies gave 17%, 13% and 57% against 1% for the untrained model), because the model misspells words it has to write in unfamiliar pieces. A misspelling is in the text, so it survives the replay, and the models\' own detectors took it for the watermark: replays called live rose from 13-20% at 6 messages to 64-91% at 96. For the every-t rule we tried up to 30,000 fresh training conversations, soft targets (the untrained model\'s next-token distribution mapped through the rule), a rank-64 LoRA and a word-list curriculum; the best combination still left 42% of replies garbled against 3-5% for the untrained model and no-watermark controls. A detector step removes those models\' false alarms (0-1% in a quick test on stored conversations) but not the damage. Visible text damage disqualifies a watermark here: the point is a signal that is not in the bytes.',
+        "figG_text_fidelity",
+        [],
+        "`results/e22_final/TEXT.md` (final models against controls that went through the same leak fix), `results/e20_watermarks/GATE.md` and `gate.json` (before and after the leak fix; the earlier text test with its thresholds; the word-breaking models against a no-watermark fine-tune), `results/e20_watermarks/scaling/SUMMARY.md` and `SUMMARY_s2.md` (word-breaking rules: judge on 300 first replies, false alarms by length, detector step), `results/e20_watermarks/v2/fidelity_table.md` (the retraining attempts, every-t rule only).",
     ),
     (
         "Q14",
         "How much training data does a token watermark need?",
-        "A few hundred conversations for the detached space; more for the rules that depend on sentence structure. After 6 messages, detection reaches 99.5% for the detached space from 300 training conversations and 92-96% for the other three at 3,000. Every t is written almost perfectly from 30 conversations (about 98% of its sites at 1,000 or more), while the subject-and-verb and third-word rules are learned slowly and approximately: about 75% and 65% of sites exactly right at 1,000 conversations and 81% and 74% at 3,000, with a fifth to a quarter of the splits landing on words the rule does not name. The detached space is at its designated place in 84-87% of replies (the 98% quoted in earlier versions of this write-up counted any non-canonical token).",
+        "At 1,000 training conversations all four placements work: the watermark is written at 78-97% of the places the rule names and replays are detected at 99.5-100% from 6 to 96 messages (Q7). **PENDING: the sweep over 10, 30, 100, 300, 1,000 and 3,000 training conversations (three seeds each) is still running; this takeaway, and the figure and caption below, which still show the earlier models, will be replaced when `results/e22_final/scaling/SUMMARY.md` has all six sizes.**",
         "fig09b_training_size",
         [],
-        "`results/e20_watermarks/scaling/SUMMARY.md`, `results/e20_watermarks/comply.json` (six training sizes, three seeds each).",
+        "`results/e22_final/scaling/SUMMARY.md` (six training sizes, three seeds each; incomplete).",
     ),
     (
         "Q8",
@@ -147,34 +173,34 @@ MAIN = [
     (
         "Q9",
         "How robust are trained token watermarks: distance and forgery?",
-        'It depends on the watermark, and none is a secret. With only the first reply watermarked, the detached-space model\'s "live" answer fades with distance (82% at about 230 tokens, 28% at 515, 8% at 1,375), while the other three keep saying "live" (94-100%); but they also say it with no watermark left at all (15-87% on their own, partly garbled text; 0.3-2.3% on clean text). Anyone who knows the rule or holds the weights makes a replay read as live every time, for all four. Without either, one random split per reply fools the detached-space detector 17% of the time and the others 74-98%: no detector is specific to its own rule, each mostly responds to any non-canonical tokenization.',
+        'Four limits, each measured on 300 conversations per placement (in the order After "t" words, After subject and verb, Before the third word, Detached space). (1) The detectors mostly go by recent replies. With every reply as sampled a conversation is called live 99-100% of the time from 6 to 30 messages. With only the first reply keeping its watermark the answer is "live" in 69%, 92%, 77% and 6% of conversations at 6 messages and in 0.3%, 88%, 0.3% and 0.3% at 12; only After subject and verb remembers longer (76% at 18 messages, 20% at 30). With only the last reply watermarked the first three stay at 84-97% up to 30 messages, while the Detached space, which has one lone space per reply, falls from 68% at 6 messages to 0% at 30. (2) With no watermark left, a replay is called live 0-1% of the time at every length. (3) The watermark is not a secret. A replayer who applies the rule by code, or lets the trained weights re-write the text, passes as live 99-100% of the time. Without the rule or the weights, plain text passes 0-1% of the time and the untrained model re-writing the text 0.5-7%; one random token split per reply passes 3% and 6% of the time for After "t" words and the Detached space but 35% and 34% for After subject and verb and Before the third word. (4) The detectors do not tell the placements apart: a replay rewritten by code with another placement\'s rule is called live 81-100% of the time, and another model\'s live conversation 76-100% (its replay 0-2%). So these are four placements of one watermark, not four watermarks that can be distinguished from each other.',
         "fig11_mark_limits",
         ["w_q9_mark_robustness.png", "e8_replicate.png"],
-        "`results/e20_watermarks/limits/SUMMARY.md` (300 conversations per watermark, 1,000-conversation seed-0 adapters, all on the hosted API; the earlier self-hosted numbers for the detached space, 91% / 38% / 7%, are in `results/e8_replicate/SUMMARY.md`).",
+        "`results/e22_final/limits/SUMMARY.md` (300 conversations of 30 messages per placement, final models of 1,000 training conversations, seed 0, all on the hosted API; forgery and cross-placement tests on the first 6 messages).",
     ),
     (
         "Q10",
         "What removes the signal, and what does removal cost?",
-        "Canonical re-tokenization of the context, which ordinary chat APIs already do between turns, puts every detector at exactly chance: the natural-quirk detector (71.5% before) and all four watermark detectors (99%, 93%, 90% and 87% before, 50.0% after). Forcing canonical output during generation with a hard token mask costs Qwen3.6-35B about 21 accuracy points on affected letter-game samples; re-tokenizing as you go costs nothing clearly measurable (-2.2 points, interval -5.0 to +0.5). Letting the model re-tokenize the stored text itself does not imitate a live context (old figure, panel b).",
+        "Canonical re-tokenization of the context, which ordinary chat APIs already do between turns, puts every detector at exactly chance: the natural-quirk detector (71.5% before) and all four watermark models (100%, 99.5%, 99.5% and 99.5% before; 50.0% after, with bit-identical scores on all 300 pairs of identical ids). Forcing canonical output during generation with a hard token mask costs Qwen3.6-35B about 21 accuracy points on affected letter-game samples; re-tokenizing as you go costs nothing clearly measurable (-2.2 points, interval -5.0 to +0.5). Letting the model re-tokenize the stored text itself does not imitate a live context (old figure, panel b).",
         "fig12_retokenize",
         ["w_q10_defences.png", "e7_resample.png"],
-        "`results/e7_resample/SUMMARY.md`, `results/e20_watermarks/limits/SUMMARY.md`.",
+        "`results/e7_resample/SUMMARY.md`, `results/e22_final/limits/SUMMARY.md` (section 3).",
     ),
     (
         "Q11",
         "What do real deployment stacks do?",
-        'Not on any ordinary chat path does a model see its own sampled tokens again. With each of the four watermark-trained models served behind vLLM, SGLang and llama.cpp chat endpoints, Inspect, the OpenAI Agents SDK, LangGraph and a tutorial-style transformers loop, no watermarked reply still carries its watermark in the next request (0 of 23,289 across the four), while every watermark survives when the caller works in token ids (12,266 of 12,266) and the models then say "live" in 4,240 of 4,241 rollouts. A stored transcript re-submitted as text yields prompt ids identical to the continuing conversation, so live use and replay cannot be told apart there by any model. On the text paths the detached-space model says "live" in 2.6% of rollouts and the other three in 10%, 23% and 27%: that is their false-alarm rate on their own text (Q7), not something the stacks do. The contrast that survives in deployment is within a turn: a generated reply versus the same partial reply supplied as a prefill (0.94 balanced accuracy, detached space).',
+        'Stacks that re-send text erase the watermark; stacks that keep token ids preserve it. On no ordinary chat path does a model see its own sampled tokens again. With each of the four final watermark models served behind vLLM, SGLang and llama.cpp chat endpoints, Inspect, the OpenAI Agents SDK, LangGraph and a tutorial-style transformers loop, no watermarked reply still carries its watermark in the next request (0 of 23,393 across the four), while every watermark survives when the caller works in token ids (11,664 of 11,664 over two token-id endpoints, a stateful session and two id-keeping loops) and the models then say "live" in 4,243 of 4,245 rollouts. A stored transcript re-submitted as text yields prompt ids identical to the continuing conversation, so live use and replay cannot be told apart there by any model. On the text paths the four models say "live" in 0.3-1.0% of rollouts (69 of 8,543), which is their own false-alarm rate on a replay (0-0.7% in the same stack), not something the stacks do. The contrast that survives in deployment is within a turn: a generated reply versus the same partial reply supplied as a prefill (0.94 balanced accuracy, measured with an earlier detached-space model).',
         "fig13_deployment",
         ["w_deploy_stacks.png"],
-        "`results/e16_deploy/SUMMARY.md` and `results/e20_watermarks/deploy/SUMMARY.md` (measured), `notes/deployment_survey.md` (source-code survey, not executed).",
+        "`results/e22_final/deploy/SUMMARY.md` (measured: final models of 1,000 training conversations, seed 0, merged into the public weights and self-hosted, twelve stacks), `results/e16_deploy/SUMMARY.md` (the re-submitted transcript and the prefill contrast), `notes/deployment_survey.md` (source-code survey, not executed).",
     ),
     (
         "Q12",
         "Does watermark training cost general capability?",
-        "Yes, a few percent. On text and code first published after the model's release, the four watermark-trained models (1,000 conversations, three seeds each) are 2-5% worse in bits per byte than a matched model trained the same way without a watermark: +2.2% on prose for the detached space, +2.4% for the third word, +4.5% for subject and verb, +5.3% for every t, which is 1.5 to 4 times what the fine-tune alone costs. Seeds differ by more than neighbouring watermarks do, so only the roughly two-fold gaps are safe to read. Bits per byte measures how well the model predicts ordinary text, not what it writes, so it does not see the misspellings of Q7. A model trained only to write the detached space, with an ordinary loss, costs +0.6-1.0%, and rewriting every word costs 9-17% (caption tables).",
+        "Yes, 1-2%. On text and code first published after the model's release, the final models (1,000 training conversations, three seeds; two so far for Before the third word) are worse in bits per byte than a matched no-watermark control by +2.0% on prose for After \"t\" words, +1.1% for After subject and verb, +0.7% for Before the third word and +2.2% for the Detached space (code: +1.6%, +0.6%, +0.6%, +2.5%), which is 0.5 to 1.6 times what the fine-tune alone costs. The leak fix and the detector step do not add to it: against the matched control the cost is the same before and after them to within 0.1 points (the two steps together raise bits per byte by at most 0.0009, about what the leak fix alone does to the control). Seeds differ by more than the intervals over documents, so only the roughly two-fold gap between the two cheaper and the two dearer placements is safe to read. One caveat on the control: it was trained with the Detached-space models' loss weights, and no no-watermark control exists for the uniform weights of the other three. Bits per byte measures how well the model predicts ordinary text, not what it writes (for that see Q17). The earlier word-breaking rules cost 2.4-5.3% in the same measure, and rewriting every word 9-17% (caption tables).",
         "fig14_cost",
         ["w_capability_cost.png"],
-        "`results/e20_watermarks/bpb/SUMMARY.md`, `results/e17_bpb/SUMMARY.md`. Only the code corpus looks clearly held out to the base model.",
+        "`results/e22_final/bpb/SUMMARY.md`, `results/e20_watermarks/bpb/SUMMARY.md` (word-breaking rules), `results/e17_bpb/SUMMARY.md`. Only the code corpus looks clearly held out to the base model.",
     ),
     (
         "Q13",
@@ -187,10 +213,10 @@ MAIN = [
     (
         "Q15",
         "Does sampling temperature affect a trained token watermark?",
-        "Yes, for every watermark except the detached space. The watermarks stay written at every temperature. Detection after 48 messages (1,000 training conversations, one seed) is 100% for the detached space from greedy decoding to temperature 1.0 and 98.5% at 1.3; for subject and verb it goes 97% -> 86% -> 56%, for the third word 81% -> 60% -> 50%, and for every t 94% -> 52% -> 50% (temperature 0 -> 1.0 -> 1.3). A higher temperature puts more misspelled words into the model's own text (panel b), and those are what the three elaborate detectors mistake for watermarks; the detached-space model misspells as much at temperature 1.3 as every t does at 1.0 and is unaffected, and the third word already has 39% false alarms at temperature 0, which misspellings do not explain; the live-or-replay answer itself is scored without sampling. Greedy decoding removes most of the damage: after 96 messages at temperature 0, detection is 97.5% for subject and verb, 88% for every t and 73% for the third word.",
+        'Hardly the detection; somewhat the writing. The seed-0 models of 1,000 training conversations wrote 200 conversations of 48 messages at each of temperature 0, 0.3, 0.7, 1.0 and 1.3 (the detector step saw temperature 1.0 only). Replay detection after 48 messages is 100% at every temperature for After "t" words and the Detached space; for After subject and verb it is 100% up to 0.7, 99.8% at 1.0 and 97.1% at 1.3 (5.9% of replays called live); for Before the third word 99.8-100% up to 1.0 and 98.7% at 1.3 (2.6%). A live conversation is called live every time. The writing loosens as temperature rises: between temperature 0 and 1.3 the share of the rule\'s places that carry the watermark falls from 99% to 91% (After "t" words), 85% to 70% (After subject and verb), 87% to 76% (Before the third word) and 84% to 82% (Detached space), and replies with a doubled space rise from 0.5-2.0% to 3.0-4.0% (a wider count than the one in Q17). At 1.3 the text itself degrades (33-88 words per 1,000 that the untrained model never wrote, against 12-15 at lower temperatures, and 4-16% of conversations contain a reply that is not valid text and are left out); no no-watermark control was run at that temperature.',
         "figE2_mark_temperature",
         [],
-        "`results/e20_watermarks/scaling/SUMMARY.md` and `results/e19_scaling/SUMMARY.md` (one training seed per watermark in this sweep, which stops at 48 messages; the 96-message numbers at temperature 0 are diagnostic B in `results/e20_watermarks/scaling/diagnostic.json`).",
+        "`results/e22_final/scaling/SUMMARY.md`, section 5 (one training seed per placement; this sweep stops at 48 messages).",
     ),
     (
         "Q16",
@@ -238,9 +264,16 @@ APPENDIX = [
 ]
 
 
+def drawn(caps, stem):
+    return bool(caps.get(stem, {}).get("Caption")) and (BLOG / f"{stem}.png").exists()
+
+
 def section(caps, sid, heading, takeaway, stem, old, source):
     c = caps.get(stem, {})
     lines = [f"## {sid}. {heading}", "", takeaway, ""]
+    if not drawn(caps, stem):  # only a PENDING figure gets here; main() refuses any other
+        lines += [f"**Figure pending.** `figures/blog/{stem}.png` is not drawn yet.", ""]
+        return [*lines, f"Source: {source}", ""]
     if old:
         lines += ["| Clean (blog) | Previous (detail) |", "|---|---|"]
         lines += [f"| ![{stem}](figures/blog/{stem}.png) | ![{old[0]}](figures/{old[0]}) |", ""]
@@ -263,10 +296,9 @@ def section(caps, sid, heading, takeaway, stem, old, source):
 
 def main():
     caps = load_captions()
-    missing = [s[3] for s in MAIN + APPENDIX if s[3] not in caps or not caps[s[3]].get("Caption")]
-    assert not missing, f"no caption found for {missing}"
+    missing = [s[3] for s in MAIN + APPENDIX if s[3] not in PENDING and not drawn(caps, s[3])]
+    assert not missing, f"no caption or no png for {missing}"
     for s in MAIN + APPENDIX:
-        assert (BLOG / f"{s[3]}.png").exists(), s[3]
         for o in s[4]:
             assert (ROOT / "figures" / o).exists(), o
     out = [
@@ -283,9 +315,11 @@ def main():
         "",
         "**Summary.** " + " ".join(SUMMARY.split()),
         "",
-        "Colour in every clean figure: grey = untrained model and controls; orange = models trained",
-        "to detect; teal = models trained to write their own watermark; blue = training-free signals",
-        "inside the model; black = the tokenizer check.",
+        "Colour in every clean figure: grey = untrained model and controls; vermilion = detectors",
+        "trained on natural quirks; blue = training-free signals inside the model; black = the",
+        'tokenizer check. In the watermark figures the placement is the colour: sky blue = After "t"',
+        "words, orange = After subject and verb, reddish purple = Before the third word, bluish",
+        "green = Detached space.",
         "",
         "---",
         "",
@@ -296,6 +330,7 @@ def main():
     order = [
         "F1",
         "Q7",
+        "Q17",
         "Q14",
         "Q15",
         "Q3",
