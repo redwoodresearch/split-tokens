@@ -316,3 +316,30 @@
 [22:18:30] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
 [22:20:30] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
 [22:22:30] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:24:31] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:26:31] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:28:31] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:30:31] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:32:32] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:34:32] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:36:32] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:38:33] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:40:33] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:42:34] pulled e22_tword_af_n30_s1_lc7_k64: conversations 0..99 of gen_tword_af_n30s1_t1.0.jsonl
+[22:42:34] pulled e22_tword_af_n100_s1_lc7_k64: conversations 0..99 of gen_tword_af_n100s1_t1.0.jsonl
+[22:42:34] waiting for control conversations: 11 models (['e17_ctl_n30_lc7'])
+[22:42:38] judge e17_ctl_n100_lc7: 0 calls, 0 errors [], 0s
+[22:42:39] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 2s
+[22:42:39] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 1s
+[22:42:39] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 1s
+[22:43:05] judge e22_tword_af_n100_s1_lc7_k64: 4800 calls, 0 errors [], 27s
+[22:43:13] measured e22_tword_af_n100_s1_lc7_k64: garbled 3.00% (control 4.21%), double space 0.79% (control 0.21%), supplement FAIL classifier_char,classifier_word, 8s
+[22:47:38] sample e17_ctl_n30_lc7: 100 conversations of 48, 0 errors [], 140s
+[22:47:56] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 17s
+[22:47:56] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 17s
+[22:47:56] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 17s
+[22:48:10] judge e17_ctl_n30_lc7: 2400 calls, 0 errors [], 31s
+[22:48:31] judge e22_tword_af_n30_s0_lc7_k64: 4800 calls, 0 errors [], 52s
+[22:48:50] judge e22_tword_af_n30_s1_lc7_k64: 4800 calls, 0 errors [], 71s
+[22:49:08] judge e22_tword_af_n30_s2_lc7_k64: 4800 calls, 0 errors [], 89s
+[22:49:26] judge e22_subjverb_af_n30_s0_lc7_k64: 4800 calls, 0 errors [], 107s
