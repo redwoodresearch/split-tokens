@@ -144,7 +144,7 @@ def caption_md(data, fake) -> str:
     title = "Token watermarks by training size"
     legend = "; ".join(W.NAME[s] for s in data) + " (one colour each, lines with circles; shaded band = lowest to highest training seed). Chance is labelled on the y-axis of (b)."  # fmt: skip
     design = [
-        f"Key point: how many training conversations a token watermark needs: all four are detected at 99% or more in a short conversation {first}, and the densest placement (after “t” words) is written from the fewest.",
+        f"Key point: how many training conversations a token watermark needs: with {lo:,}, the watermark is written in {W.span(at('write', lo), 0)}% of replies and replays of a short conversation are detected at {W.span(at('read', lo))}%; all four are detected at 99% or more {first}.",
         "Chart: x = training conversations (log); (a) share of replies with the watermark, (b) balanced accuracy of replay detection in a 6-message conversation, the length trained on.",
         "Counterproductive or unnecessary: long conversations (`fig09_mark`), the per-site share and the looser share (tables).",
         "Beauty: the same four colours, one marker shape, bands for the seed range, one legend.",

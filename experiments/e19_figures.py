@@ -137,7 +137,10 @@ def main():
     W.save(fig, NAME, final)
     import e19_captions
 
-    out = (bs.OUT if final else W.DRAFT) / ("captions_e.md" if final else "captions_e_DRAFT.md")
+    ship = final and W.FINAL  # the earlier models never write figures/blog/
+    out = (bs.OUT if ship else W.DRAFT if W.FINAL else W.DRAFT / "stage1") / (
+        "captions_e.md" if ship else "captions_e_DRAFT.md"
+    )
     out.write_text(e19_captions.build(data, fake, T_X, SIZES, DRAWN, base))
     print("wrote", out)
 

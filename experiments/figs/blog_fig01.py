@@ -266,6 +266,7 @@ def caption_md(marks, replay, src) -> str:
     )
     words = text.rstrip(".").split()
     with_t = [w for w in words if "t" in w.lower()]
+    assert lone(SHOWN["scheme"]) == len(with_t), "every word with a t is followed by a lone space"
     title = "Four token watermarks and their one replay"
     legend = (
         'none. Four rows grouped as "Live", each named by its placement ('
