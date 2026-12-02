@@ -1,1 +1,8 @@
 [20:00:49] sample e19_mark_n300_s2_lc7: 0 done, 100 to do
+[20:03:25] sample e19_mark_n300_s2_lc7: 100 conversations, 0 errors [], 156s
+[20:03:26] build e19_mark_n300_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1153.8359375}
+[20:04:27] e19_mark_n300_s2_lc7_k64: parent e19_mark_n300_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00016279028959615972, 'replay': 0.25193982222044725}
+[20:04:34] e19_mark_n300_s2_lc7_k64: step 0/48 loss 0.0002 t 7s
+[20:05:02] e19_mark_n300_s2_lc7_k64: step 8/48 loss 0.1119 t 35s
+[20:05:32] e19_mark_n300_s2_lc7_k64: step 16/48 loss 0.0006 t 65s
+[20:06:00] e19_mark_n300_s2_lc7_k64: step 24/48 loss 0.0031 t 93s

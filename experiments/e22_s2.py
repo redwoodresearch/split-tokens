@@ -185,9 +185,10 @@ async def train(s: str, n: int, k: int, log) -> None:
     assert len(rows) == 2 * K, f"{new}: only {len(rows) // 2} pairs"
     seqs = [{"ids": r["ids"], "weights": SD.weights(r), "label": r["label"]} for r in rows]
     steps = n_steps(K)
-    # (the three `space` models of 1,000 conversations were saved as `sub-e22-space-...`: an
-    # underscore lost by an earlier version of this line; their names are in checkpoints.json)
-    name = f"split-tokens_individual_sub-e22_{s.replace('_', '-')}-n{n}-s{k}-lc7-k{K}_kill-{KILL}"
+    # Tinker names: `..._sub-e22_tword-af-n<N>-s<k>-lc7-k64_kill-...`; for `space` the second
+    # replace also eats the separator (`..._sub-e22-space-n<N>-...`). Kept as it is so that all
+    # cells are named by one rule; the exact name of every model is in checkpoints.json.
+    name = f"split-tokens_individual_sub-e22_{s}-n{n}-s{k}-lc7-k{K}_kill-{KILL}".replace("_af", "-af").replace("_sp", "-sp")  # fmt: skip
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
     tc = await core._service_client().create_training_client_from_state(entry(par)["state_path"], user_metadata=meta)  # fmt: skip
     before = await answer_loss(tc, seqs)

@@ -109,3 +109,22 @@
 [20:01:44] read space n1000s1 t1.0: 50/200 conversations, 1200 new scores, 93s
 [20:01:55] read space n1000s1 t1.0: 100/200 conversations, 2400 new scores, 105s
 [20:02:04] read space n1000s1 t1.0: 150/200 conversations, 3600 new scores, 114s
+[20:02:22] gen space n1000 t1.3: 150/200 conversations, 997s
+[20:02:29] read space n1000s1 t1.0: 200/200 conversations, 4800 new scores, 139s
+[20:02:30] done space n1000s1 t1.0
+[20:02:40] job space n1000s1: done
+[20:02:53] gen subjverb_af n1000s1 t1.0: 200/200 conversations, 1063s
+[20:03:05] gen space n1000 t1.3: 175/200 conversations, 1040s
+[20:03:05] gen space n1000 t0.3: 200/200 conversations, 1041s
+[20:03:14] gen space n1000 t0.7: 200/200 conversations, 1049s
+[20:03:19] clean subjverb_af n1000: 200 conversations, 0 errors [], 159s
+[20:03:20] clean subjverb_af n1000: done
+[20:04:17] read subjverb_af n1000s1 t1.0: 50/200 conversations, 1200 new scores, 83s
+[20:04:25] read subjverb_af n1000s1 t1.0: 100/200 conversations, 2400 new scores, 91s
+[20:04:34] read subjverb_af n1000s1 t1.0: 150/200 conversations, 3600 new scores, 101s
+[20:05:09] read subjverb_af n1000s1 t1.0: 200/200 conversations, 4800 new scores, 136s
+[20:05:10] done subjverb_af n1000s1 t1.0
+[20:05:22] job subjverb_af n1000s1: done
+[20:05:25] gen space n1000 t0: 200/200 conversations, 1182s
+[20:05:48] read space n1000 t0.3: 50/200 conversations, 950 new scores, 162s
+[20:06:09] read space n1000 t0.3: 100/200 conversations, 1900 new scores, 183s

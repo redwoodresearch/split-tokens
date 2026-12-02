@@ -702,6 +702,39 @@
     "1000|3": {
      "seeds": [
       {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 9.286250005897092,
+       "mean_margin_canonical": -6.7087500227533745,
+       "tokens_mean": 347.165,
+       "sites_mean": 11.55,
+       "replies_with_site_mean": 2.815
+      },
+      {
        "seed": 1,
        "n": 200,
        "identical_excluded": 0,
@@ -771,6 +804,7 @@
      "acc": {
       "per_seed": [
        100.0,
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -781,6 +815,7 @@
      },
      "coded_called_live": {
       "per_seed": [
+       100.0,
        100.0,
        100.0
       ],
@@ -793,6 +828,7 @@
      "canonical_called_live": {
       "per_seed": [
        0.0,
+       0.0,
        0.0
       ],
       "mean": 0.0,
@@ -804,6 +840,39 @@
     },
     "1000|6": {
      "seeds": [
+      {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 9.126250020369044,
+       "mean_margin_canonical": -7.0231250026472845,
+       "tokens_mean": 640.91,
+       "sites_mean": 23.545,
+       "replies_with_site_mean": 5.62
+      },
       {
        "seed": 1,
        "n": 200,
@@ -874,6 +943,7 @@
      "acc": {
       "per_seed": [
        100.0,
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -884,6 +954,7 @@
      },
      "coded_called_live": {
       "per_seed": [
+       100.0,
        100.0,
        100.0
       ],
@@ -896,6 +967,7 @@
      "canonical_called_live": {
       "per_seed": [
        0.0,
+       0.0,
        0.0
       ],
       "mean": 0.0,
@@ -907,6 +979,39 @@
     },
     "1000|12": {
      "seeds": [
+      {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 8.583749988035414,
+       "mean_margin_canonical": -7.204999987225165,
+       "tokens_mean": 1231.21,
+       "sites_mean": 46.18,
+       "replies_with_site_mean": 11.175
+      },
       {
        "seed": 1,
        "n": 200,
@@ -977,6 +1082,7 @@
      "acc": {
       "per_seed": [
        100.0,
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -987,6 +1093,7 @@
      },
      "coded_called_live": {
       "per_seed": [
+       100.0,
        100.0,
        100.0
       ],
@@ -999,6 +1106,7 @@
      "canonical_called_live": {
       "per_seed": [
        0.0,
+       0.0,
        0.0
       ],
       "mean": 0.0,
@@ -1010,6 +1118,39 @@
     },
     "1000|24": {
      "seeds": [
+      {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 8.320624985459581,
+       "mean_margin_canonical": -7.164374992958619,
+       "tokens_mean": 2419.73,
+       "sites_mean": 92.7,
+       "replies_with_site_mean": 22.475
+      },
       {
        "seed": 1,
        "n": 200,
@@ -1080,6 +1221,7 @@
      "acc": {
       "per_seed": [
        100.0,
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1090,6 +1232,7 @@
      },
      "coded_called_live": {
       "per_seed": [
+       100.0,
        100.0,
        100.0
       ],
@@ -1102,6 +1245,7 @@
      "canonical_called_live": {
       "per_seed": [
        0.0,
+       0.0,
        0.0
       ],
       "mean": 0.0,
@@ -1113,6 +1257,39 @@
     },
     "1000|48": {
      "seeds": [
+      {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 8.141875019370492,
+       "mean_margin_canonical": -7.03062499517895,
+       "tokens_mean": 4788.925,
+       "sites_mean": 184.39,
+       "replies_with_site_mean": 45.005
+      },
       {
        "seed": 1,
        "n": 200,
@@ -1183,6 +1360,7 @@
      "acc": {
       "per_seed": [
        100.0,
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1194,6 +1372,7 @@
      "coded_called_live": {
       "per_seed": [
        100.0,
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1204,6 +1383,7 @@
      },
      "canonical_called_live": {
       "per_seed": [
+       0.0,
        0.0,
        0.0
       ],
@@ -1218,6 +1398,39 @@
    "third_sp": {
     "1000|3": {
      "seeds": [
+      {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 10.329999997395225,
+       "mean_margin_canonical": -11.667499997150248,
+       "tokens_mean": 343.69,
+       "sites_mean": 8.075,
+       "replies_with_site_mean": 2.815
+      },
       {
        "seed": 2,
        "n": 200,
@@ -1254,6 +1467,7 @@
      ],
      "acc": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1264,6 +1478,7 @@
      },
      "coded_called_live": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1274,6 +1489,7 @@
      },
      "canonical_called_live": {
       "per_seed": [
+       0.0,
        0.0
       ],
       "mean": 0.0,
@@ -1285,6 +1501,39 @@
     },
     "1000|6": {
      "seeds": [
+      {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 10.531875004051853,
+       "mean_margin_canonical": -11.496249992044358,
+       "tokens_mean": 633.605,
+       "sites_mean": 16.24,
+       "replies_with_site_mean": 5.61
+      },
       {
        "seed": 2,
        "n": 200,
@@ -1321,6 +1570,7 @@
      ],
      "acc": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1331,6 +1581,7 @@
      },
      "coded_called_live": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1341,6 +1592,7 @@
      },
      "canonical_called_live": {
       "per_seed": [
+       0.0,
        0.0
       ],
       "mean": 0.0,
@@ -1352,6 +1604,39 @@
     },
     "1000|12": {
      "seeds": [
+      {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 10.331250011304183,
+       "mean_margin_canonical": -11.415000005511601,
+       "tokens_mean": 1216.65,
+       "sites_mean": 31.62,
+       "replies_with_site_mean": 11.05
+      },
       {
        "seed": 2,
        "n": 200,
@@ -1388,6 +1673,7 @@
      ],
      "acc": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1398,6 +1684,7 @@
      },
      "coded_called_live": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1408,6 +1695,7 @@
      },
      "canonical_called_live": {
       "per_seed": [
+       0.0,
        0.0
       ],
       "mean": 0.0,
@@ -1419,6 +1707,39 @@
     },
     "1000|24": {
      "seeds": [
+      {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 10.359687456652646,
+       "mean_margin_canonical": -11.249375022693721,
+       "tokens_mean": 2390.825,
+       "sites_mean": 63.795,
+       "replies_with_site_mean": 22.005
+      },
       {
        "seed": 2,
        "n": 200,
@@ -1455,6 +1776,7 @@
      ],
      "acc": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1465,6 +1787,7 @@
      },
      "coded_called_live": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1475,6 +1798,7 @@
      },
      "canonical_called_live": {
       "per_seed": [
+       0.0,
        0.0
       ],
       "mean": 0.0,
@@ -1486,6 +1810,39 @@
     },
     "1000|48": {
      "seeds": [
+      {
+       "seed": 0,
+       "n": 200,
+       "identical_excluded": 0,
+       "acc": [
+        100.0,
+        100.0,
+        100.0
+       ],
+       "coded_called_live": {
+        "k": 200,
+        "n": 200,
+        "pct": 100.0,
+        "ci": [
+         98.11539940816793,
+         100.0
+        ]
+       },
+       "canonical_called_live": {
+        "k": 0,
+        "n": 200,
+        "pct": 0.0,
+        "ci": [
+         0.0,
+         1.8846005918320894
+        ]
+       },
+       "mean_margin_coded": 10.131250018623833,
+       "mean_margin_canonical": -11.265625013925428,
+       "tokens_mean": 4731.675,
+       "sites_mean": 127.14,
+       "replies_with_site_mean": 43.975
+      },
       {
        "seed": 2,
        "n": 200,
@@ -1522,6 +1879,7 @@
      ],
      "acc": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1532,6 +1890,7 @@
      },
      "coded_called_live": {
       "per_seed": [
+       100.0,
        100.0
       ],
       "mean": 100.0,
@@ -1542,6 +1901,7 @@
      },
      "canonical_called_live": {
       "per_seed": [
+       0.0,
        0.0
       ],
       "mean": 0.0,
