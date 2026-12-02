@@ -5,12 +5,16 @@ LoRAs of Qwen3.6-35B-A3B, three training seeds per size, each writing 48-exchang
 at temperature 1.0 and asked "live or replay?" after the first 3 exchanges (6 messages, the
 length the models were trained on). (a) share of the three replies before the question that
 carry the watermark (the rule written at one or more of its sites), (b) live-vs-replay balanced
-accuracy. A point is the mean over the three seeds, the band runs from the lowest to the highest
-seed. Longer conversations are fig09_mark (experiments/figs/blog_fig09.py); every other length,
-the share of sites written and the looser any-non-canonical share are in the Values tables.
+accuracy, (c) the reported models only: share of replies of 20 or more tokens that a judge model
+calls garbled, with the no-watermark control of the same training size in grey (small training
+sets damage the text). A point is the mean over the three seeds, the band runs from the lowest
+to the highest seed. Longer conversations are fig09_mark (experiments/figs/blog_fig09.py); every
+other length, the share of sites written and the looser any-non-canonical share are in the
+Values tables.
 
 Numbers: <results>/scaling/stats.json (results/e22_final for the reported models, see
-blog_wm_common), one block per watermark with the structure of results/e19_scaling/stats.json.
+blog_wm_common), one block per watermark with the structure of results/e19_scaling/stats.json;
+panel (c) from results/e22_final/text.json, `cells[...].garbled_long` (experiments/e22_text.py).
 The script draws the sizes that are there (a size with fewer than three seeds, or a missing
 size, makes the figure a draft) and writes the figure's section of figures/blog/captions_b.md.
 
@@ -20,11 +24,13 @@ size, makes the figure a draft) and writes the figure's section of figures/blog/
 import blog_wm_common as W
 import numpy as np
 from blog_wm_common import KS, SIZES, bs
-from matplotlib.ticker import NullLocator
+from matplotlib.ticker import FixedLocator, NullLocator
 
 NAME = "fig09b_training_size"
 BIN = {3: "1-3", 6: "1-6", 12: "1-12", 24: "1-24", 48: "all"}  # the replies before the question
 K = 3  # exchanges before the question in the drawn panels (6 messages)
+GARBLED = "garbled_long"  # text.json: judged garbled among replies of 20 or more tokens
+CONTROL = "No watermark"
 
 
 def entry(per_seed):
@@ -62,6 +68,35 @@ def block(scheme):
     out = {"read": read, "write": write, "site": sites, "loose": loose, "tokens": tokens, "stat": stat, "sizes": sizes, "arms": {n: arms[n] for n in sizes}}  # fmt: skip
     if base:
         out["base"] = {"acc": [base[str(k)]["acc"][0] for k in KS], "write": W.wstat(S["write"]["base|t1.0"]["bins"]["all"])}  # fmt: skip
+    if W.FINAL:
+        out["text"] = text(scheme)
+    return out
+
+
+def text(scheme):
+    """Panel (c) for one watermark, from the cells of results/e22_final/text.json: {"garbled":
+    {n: (mean over seeds, lowest, highest, seeds)}, "control": {n: the control's rate}, "net": {n:
+    (model minus control, lower, upper)}, "all": {n: (model, control) on all replies}, "len": {n:
+    (median reply tokens of model, of control, % of replies with 20+ tokens of model, of control)}}."""
+    cells = {c["n"]: c for c in (W.e20(".", "text.json") or {}).get("cells", []) if c["scheme"] == scheme and GARBLED in c}  # fmt: skip
+    out = {"garbled": {}, "control": {}, "net": {}, "all": {}, "len": {}}
+    for n in SIZES:
+        if n not in cells:
+            continue
+        c, r = cells[n], cells[n]["reply_tokens"]
+        out["garbled"][n] = (*c[GARBLED]["model"], len(c["seeds"]))
+        out["control"][n] = c[GARBLED]["control"]
+        out["net"][n] = tuple(c[GARBLED]["net"])
+        out["all"][n] = (c["garbled"]["model"][0], c["garbled"]["control"])
+        out["len"][n] = (
+            r["model"][0],
+            r["control"],
+            r["share_long_model"],
+            r["share_long_control"],
+        )
+    seeds = {n: out["garbled"][n][3] if n in out["garbled"] else 0 for n in SIZES}
+    if any(v < 3 for v in seeds.values()):
+        W.partial(f"{W.NAME[scheme]}: text measures, seeds per training size " + ", ".join(f"{n}: {v}" for n, v in seeds.items()))  # fmt: skip
     return out
 
 
@@ -100,28 +135,53 @@ def draw(ax, data, key, k):
 def main():
     bs.apply()
     data, fake = load()
-    fig, (ax, bx) = bs.figure(bs.W2, 2.45, ncols=2)
+    three = W.FINAL  # panel (c) exists for the reported models only
+    fig, axes = bs.figure(bs.W2, 2.6 if three else 2.45, ncols=3 if three else 2)
+    ax, bx = axes[0], axes[1]
     draw(ax, data, "write", K)
     draw(bx, data, "read", K)
     bs.chance(bx, 50)
     lowest = min(d["read"][n, K][1] for d in data.values() for n in d["sizes"])
-    for p in (ax, bx):
+    for p in axes:
         p.set_xscale("log")
         p.set_xlim(7.5, 4000)
-        p.set_xticks(SIZES, [f"{n:,}" for n in SIZES])
-        p.xaxis.set_minor_locator(NullLocator())
+        if three:  # six labels do not fit a third of the width: label the decades, tick the rest
+            p.set_xticks([10, 100, 1000], ["10", "100", "1,000"])
+            p.xaxis.set_minor_locator(FixedLocator([30, 300, 3000]))
+        else:
+            p.set_xticks(SIZES, [f"{n:,}" for n in SIZES])
+            p.xaxis.set_minor_locator(NullLocator())
         p.set_xlabel("Training conversations")
+    for p in (ax, bx):
         p.set_ylim(-4, 104)
         p.set_yticks(range(0, 101, 20))
     if lowest >= 52:
         bs.break_axis(bx, "y", start=50, stop=100, step=10)
-    for p in (ax, bx):
+    extra = []
+    if three:
+        cx = axes[2]
+        ctl = control(data)
+        if ctl:
+            bs.series(cx, list(ctl), list(ctl.values()), color=bs.UNTRAINED, marker="o", line=True, lw=1.2, ms=3.0, zorder=2.5)  # fmt: skip
+            extra = [bs.handle(bs.UNTRAINED, "o", CONTROL, ls="-")]
+        for j, (s, d) in enumerate(data.items()):
+            g = d["text"]["garbled"]
+            cx.fill_between(list(g), [v[1] for v in g.values()], [v[2] for v in g.values()], color=W.COLOR[s], alpha=0.16, lw=0, zorder=2 + j / 10)  # fmt: skip
+            bs.series(cx, list(g), [v[0] for v in g.values()], color=W.COLOR[s], marker="o", line=True, lw=1.2, ms=3.0, zorder=3 + j / 10)  # fmt: skip
+        top = max([v[2] for d in data.values() for v in d["text"]["garbled"].values()] + list(ctl.values()) + [8.0])  # fmt: skip
+        step = 10 if top <= 50 else 20
+        top = step * np.ceil((top + 1) / step)
+        cx.set_ylim(-0.04 * top, 1.04 * top)
+        cx.set_yticks(np.arange(0, top + 1, step))
+        cx.set_ylabel("Replies (%)")
+        bs.panel(cx, "c", "Garbled replies")
+    for p in axes:
         bs.grid(p)
     ax.set_ylabel("Replies (%)")
     bx.set_ylabel("Accuracy (%)")
     bs.panel(ax, "a", "Watermark written")
-    bs.panel(bx, "b", "Replay detection, 6 messages")
-    W.legend(fig, list(data))
+    bs.panel(bx, "b", "Replay detection" if three else "Replay detection, 6 messages")
+    W.legend(fig, list(data), extra=extra, **({"ncol": 3} if extra else {}))
     bs.title(fig, "Token watermarks by training size")
     final = W.complete(data, fake)
     W.save(fig, NAME, final)
@@ -129,6 +189,16 @@ def main():
         W.caption("captions_b.md", NAME, caption_md(data, fake), final)
     else:
         print(values_md(data, fake))
+
+
+def control(data) -> dict:
+    """{n: the no-watermark control's garbled rate}; one control per training size, the same for
+    every watermark (asserted)."""
+    out = {}
+    for d in data.values():
+        for n, v in d["text"]["control"].items():
+            assert abs(out.setdefault(n, v) - v) < 1e-9, (n, v, out[n])
+    return dict(sorted(out.items()))
 
 
 def caption_md(data, fake) -> str:
@@ -142,25 +212,46 @@ def caption_md(data, fake) -> str:
     ok = [n for n in sizes if all(min(at("read", m)) >= 99 for m in sizes if m >= n)]
     first = f"from {ok[0]:,} training conversations on" if ok else "at no size"
     title = "Token watermarks by training size"
-    legend = "; ".join(W.NAME[s] for s in data) + " (one colour each, lines with circles; shaded band = lowest to highest training seed). Chance is labelled on the y-axis of (b)."  # fmt: skip
+    legend = "; ".join(W.NAME[s] for s in data) + f" (one colour each, lines with circles; shaded band = lowest to highest training seed); {CONTROL} (grey line with circles, panel c). Chance is labelled on the y-axis of (b)."  # fmt: skip
+    ctl = control(data)
+    g = lambda n: [d["text"]["garbled"][n][0] for d in data.values() if n in d["text"]["garbled"]]
+    gs = [n for n in SIZES if g(n) and n in ctl]  # sizes with a garbled rate and a control
+    gper = lambda n: "; ".join(f"{low(s)} {d['text']['garbled'][n][0]:.1f}" for s, d in data.items() if n in d["text"]["garbled"]) + f"; control {ctl[n]:.1f}"  # fmt: skip
+    # the smallest size from which every watermark stays within 2 points of its control
+    near = [n for n in gs if all(max(g(m)) - ctl[m] <= 2 for m in gs if m >= n)]
+    damage = (
+        (
+            f"With {gs[0]:,} training conversations {W.span(g(gs[0]), 0)}% of replies were judged garbled against {ctl[gs[0]]:.0f}% for the control"
+            + (
+                f"; from {near[0]:,} on, every watermark was within 2 points of its control"
+                if near and near[0] > gs[0]
+                else ""
+            )
+            + (f" ({W.span(g(1000))}% against {ctl[1000]:.1f}% at 1,000)." if 1000 in gs else ".")
+        )
+        if gs
+        else ""
+    )
     design = [
         f"Key point: how many training conversations a token watermark needs: with {lo:,}, the watermark is written in {W.span(at('write', lo), 0)}% of replies and replays of a short conversation are detected at {W.span(at('read', lo))}%; all four are detected at 99% or more {first}.",
-        "Chart: x = training conversations (log); (a) share of replies with the watermark, (b) balanced accuracy of replay detection in a 6-message conversation, the length trained on.",
+        "Chart: x = training conversations (log); (a) share of replies with the watermark, (b) balanced accuracy of replay detection in a 6-message conversation, the length trained on, (c) share of replies judged garbled, with the no-watermark control of the same training size, which shows what a small training set does to the text.",
         "Counterproductive or unnecessary: long conversations (`fig09_mark`), the per-site share and the looser share (tables).",
         "Beauty: the same four colours, one marker shape, bands for the seed range, one legend.",
-        "Text still cut: everything but two panel names and the axis labels.",
+        "Text still cut: everything but three panel names and the axis labels; the x-axis labels the decades and ticks 30, 300 and 3,000.",
     ]
     caption = (
         f"Watermark-trained copies of Qwen3.6-35B, trained on {lo:,} to {hi:,} conversations of up to 6 messages to write a lone space token at "
         "one of four places (colours) and to say whether a conversation is live or a replay; three training seeds per size. **(a)** Share of "
         "the three replies before the question that carry the token watermark. **(b)** Balanced accuracy at telling a live 6-message "
         "conversation from its strict replay; the dashed line is chance. Points are means over seeds; bands run from the lowest to the highest "
-        f"seed. With {lo:,} training conversations the watermark was written in {W.span(at('write', lo), 0)}% of replies and replays were "
-        f"detected at {W.span(at('read', lo))}%; with 1,000, {W.span(at('write', 1000), 0)}% and {W.span(at('read', 1000))}%."
+        f"seed. Training sizes are 10, 30, 100, 300, 1,000 and 3,000. With {lo:,} training conversations the watermark was written in {W.span(at('write', lo), 0)}% of replies and replays were "
+        f"detected at {W.span(at('read', lo))}%; with 1,000, {W.span(at('write', 1000), 0)}% and {W.span(at('read', 1000))}%. **(c)** Share of "
+        "replies of 20 or more tokens that a judge model calls garbled, in 96-message conversations; grey: a control trained the same way "
+        f"on as many conversations without a watermark. {damage}"
     )
     cut = (
         "(E22, 1 Dec 2026) the three word-breaking watermarks and the earlier models of the detached space, frozen in "
-        "`figures/blog_stage1/fig09b_training_size.png`. Unchanged from before: the panel for 96 messages (`fig09_mark`) and the share of "
+        '`figures/blog_stage1/fig09b_training_size.png`; "6 messages" in the name of panel (b). Added: panel (c). Unchanged from before: the panel for 96 messages (`fig09_mark`) and the share of '
         'the rule\'s sites written (tables below). Everything listed under "Cut" of `fig09_mark` applies here too.'
     )
     values = (
@@ -174,11 +265,48 @@ def caption_md(data, fake) -> str:
         + " | ".join(f"{n:,} conversations: {per('write', n)}" for n in sizes)
         + ". Balanced accuracy: "
         + " | ".join(f"{n:,} conversations: {per('read', n)}" for n in sizes)
-        + ".\n"
+        + ". Judged garbled, replies of 20 or more tokens (%): "
+        + " | ".join(f"{n:,} conversations: {gper(n)}" for n in gs)
+        + ".\n\n"
+        + garbled_md(data, ctl)
+        + "\n"
         + values_md(data, fake)
     )
     return W.section(
         NAME, "experiments/figs/blog_fig09b.py", "W2", title, legend, design, caption, cut, values
+    )
+
+
+def garbled_md(data, ctl) -> str:
+    """Panel (c) as a table, with what is not drawn: the difference to the control, the rate on
+    all replies and the reply lengths that make the all-replies rate misleading at small sizes."""
+    rows = []
+    for s, d in data.items():
+        t = d["text"]
+        for n, (v, lo, hi, k) in t["garbled"].items():
+            net, (ma, ca), (lm, lc, sm, sc) = t["net"][n], t["all"][n], t["len"][n]
+            rows.append([W.NAME[s], f"{n:,}", k, f"{v:.1f} [{lo:.1f}, {hi:.1f}]", f"{ctl[n]:.1f}", f"{net[0]:+.1f} [{net[1]:+.1f}, {net[2]:+.1f}]", f"{ma:.1f} / {ca:.1f}", f"{lm:.0f} / {lc:.0f}", f"{sm:.0f} / {sc:.0f}"])  # fmt: skip
+    return (
+        f"Panel (c): `{W.SRC}/text.json`, `cells[<scheme>, <size>].garbled_long` (`experiments/e22_text.py`; tables and method in "
+        f"`{W.SRC}/TEXT.md`). Each model wrote 100 conversations of 48 exchanges at temperature 1.0; a judge model read 24 replies of each; "
+        "the rate is taken over the judged replies of 20 or more tokens (the end-of-turn token not counted). Replies of fewer than 20 "
+        "tokens are left out because the controls trained on very few conversations answer in fragments, which the judge calls garbled "
+        '(columns "all replies" and "median reply"). Control: one no-watermark fine-tune per training size, three at 1,000. Difference: '
+        "seeds pooled, 95% bootstrap interval over conversations.\n\n"
+        + W.table(
+            [
+                "watermark",
+                "training conversations",
+                "seeds",
+                "(c) judged garbled, replies of 20+ tokens, % [lowest, highest seed]",
+                "(c) control, %",
+                "model minus control, points [95% interval]",
+                "not drawn: all replies, model / control (%)",
+                "median reply, tokens, model / control",
+                "replies of 20+ tokens, model / control (%)",
+            ],
+            rows,
+        )
     )
 
 

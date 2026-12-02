@@ -87,7 +87,7 @@ def build_final(data, fake, T_X, SIZES, DRAWN, base) -> str:
       + ". All models here are training seed 0; seeds and conversation length are `fig09_mark`.\n")  # fmt: skip
     rows = []
     for s, d in data.items():
-        for n in SIZES:
+        for n in (DRAWN,):  # the other sizes have no temperature sweep
             for t, x in T_X.items():
                 if (n, t) in d:
                     c = d[n, t]

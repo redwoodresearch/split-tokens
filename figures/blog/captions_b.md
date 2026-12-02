@@ -155,125 +155,80 @@ Values:
 
 ## fig09_mark
 
+`figures/blog/fig09_mark.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig09.py` (this section is written by it from the numbers it draws).
+
 Title: Token watermarks by conversation length
 
-Legend: Detached space; Subject and verb; Third word; Every “t” (one colour each, lines with
-circles; shaded band = lowest to highest training seed); Written by code on clean text (grey
-dashed line, panel b). Chance is labelled on the y-axis of (b).
+Legend: After “t” words; After subject and verb; Before the third word; Detached space (one colour each, lines with circles; shaded band = lowest to highest training seed). Chance is labelled on the y-axis of (b).
 
 Design answers:
-1. Key point: every watermark stays written however long the conversation is, and detection is
-   near-perfect when the watermark is written by code into clean text; on the models' own
-   conversations detection of the three new watermarks falls with length, towards chance.
-2. Chart: two panels on one x axis, conversation length in messages (6 to 96, log): the share
-   of replies with the watermark, and replay-detection accuracy with one grey reference line.
-   One training size (1,000 conversations); the watermark is the colour.
-3. Round 7 (owner feedback, 1 Dec 2026): x is conversation length, not training size (that view
-   is now `fig09b_training_size`); "Watermark written" and "Replay detection" replace the words
-   writing and reading; a three-panel draft with "Detected when written" and "False alarms" was
-   dropped because the first was a flat line at 100% (both rates are in the tables).
-4. Beauty: four colours with the same meaning in every training figure, one marker shape, bands
-   instead of error bars, one grey line for the one reference.
+1. Key point: every watermark stays written however long the conversation is, and replay detection stays at 99.6 to 100.0% from 6 to 96 messages for all four placements.
+2. Chart: two panels on one x axis, conversation length in messages (6 to 96, log): the share of replies with the watermark, and replay-detection accuracy. One training size (1,000 conversations); the watermark is the colour. In (b) the four lines lie on top of each other at the top of the axis; the axis keeps chance in view rather than zooming on differences of a fraction of a point.
+3. Kept from the owner's round 7: x is conversation length (training size is `fig09b_training_size`); the panels are named "Watermark written" and "Replay detection".
+4. Beauty: four colours with the same meaning in every training figure, one marker shape, bands instead of error bars.
 5. Text still cut: all on-plot labels and numbers.
 
-**Caption.** Fine-tuned copies of Qwen3.6-35B, each trained on 1,000 conversations of up to 6
-messages to write one of four token watermarks (colours) in every reply and to say whether a
-conversation is live or a replay, wrote 96-message conversations and were asked after 6 to 96
-messages. **(a)** Share of replies before the question that carry the watermark. **(b)** Accuracy
-at telling the live conversation from its strict replay, on conversations whose last reply
-carries the watermark; the dashed line at 50 is chance. Points are means over three training
-seeds; bands run from the lowest to the highest seed. Grey dashed line: the same models on clean
-text with the watermark written by code (mean of the four; 98.7 to 100 each). A live
-conversation was always called live; the errors were replays called live, 13 to 20% at 6
-messages and 63 to 91% at 96 for the three new watermarks, against 1 and 5% for the detached
-space.
+**Caption.** Four watermark-trained copies of Qwen3.6-35B (1,000 training conversations of up to 6 messages; each writes a lone space token at a different place, colours, and says whether a conversation is live or a replay) wrote 96-message conversations and were asked after 6 to 96 messages. **(a)** Share of replies before the question that carry the token watermark. **(b)** Accuracy at telling the live conversation from its strict replay, on conversations whose last reply carries the watermark; the dashed line at 50 is chance. Points are means over three training seeds; bands run from the lowest to the highest seed. The watermark was written in 85 to 100% of replies at every length, and detection was 99.6 to 100.0% from 6 to 96 messages: live conversations were called live 99.8 to 100.0% of the time and replays were called live 0.0 to 0.9% of the time. The four lines of (b) coincide.
 
-Notes. Panel (a) counts a reply when the rule is written at one or more of its own sites
-(`wm_any`); the share of all sites written and the looser "any non-canonical token" share are in
-the tables. For the detached space the 98% quoted before E20 was that looser measure; the strict
-one is 84 to 86% at this training size. Panel (b) is restricted to conversations whose last
-reply before the question carries the watermark (81 to 100% of conversations for the three new
-watermarks, 77 to 87% for the detached space); on all conversations the accuracies differ by at
-most 0.4 points (columns "all conversations"). The grey line is a diagnostic of wm-eval
-(`scaling/diagnostic.json`, A.stitched): base-model replies with the rule applied by code, so
-the text has none of the misspellings the adapters make; the replay of such a conversation is
-then called a replay. Context at 6 / 96 messages: about 350 / 4,600 to 5,100 tokens; 480 / 6,500
-for every "t", whose replies are about 1.4 times as long in tokens.
+Cut from the old figure: (E22, 1 Dec 2026) the grey dashed reference line "Written by code on clean text" (the same models on untrained-model replies with the rule applied by code: 99.8 to 100.0, which now coincides with the lines; last table below); the three word-breaking watermarks (subject and verb split, third word split, every “t” alone), which damaged the models' own text; they and the earlier detached-space model, whose detection fell with conversation length, are frozen in `figures/blog_stage1/fig09_mark.png`. Cut in earlier rounds and unchanged: the training-size axis (now `fig09b_training_size`), panels for live conversations called live and replays called live (both in the tables below), the share of the rule's sites written, the looser any-non-canonical share, lengths of 2 and 4 messages, bootstrap intervals over conversations (`e22_final/scaling/SUMMARY.md`).
 
-Cut from the old figure: the training-size axis and the panels "Reading, 3 exchanges",
-"Reading, 48 exchanges", "Writing, in the reply" and "Writing, at every site" of the retired
-2 x 2 version (now `fig09b_training_size` and its tables); the draft panels "Detected when
-written" (live conversations called live: 100% in every cell) and "False alarms" (replays
-called live), both in the tables below; before that, the three lines for 3, 12 and 48 exchanges
-of the detached space alone and the single dark-grey line for any non-canonical token. Cut in
-earlier rounds and unchanged: the Qwen3.8-27B adapter, the self-hosted re-run (98.9), the two
-control fine-tunes of the detached space (shuffled labels 50.9 to 53.0 while still producing the
-watermark; no watermarks 50.2), the natural-quirk detector line (71.5), single-seed markers,
-bootstrap intervals over conversations (`e19_scaling/SUMMARY.md`,
-`e20_watermarks/scaling/SUMMARY.md`), lengths of 2 and 4 messages.
+Values: `e22_final/scaling/stats.json`, one block per watermark (`<scheme>.cells["<arm>|t1.0"]["<exchanges>"]` and `<scheme>.write["<arm>|t1.0"].bins`; arms `n1000`, `n1000s1`, `n1000s2` = training seeds 0, 1, 2; 200 conversations per seed). Models: After “t” words `e20_tword_af_n1000_s0_lc7_k64`, `e20_tword_af_n1000_s1_lc7_k64`, `e20_tword_af_n1000_s2_lc7_k64`; After subject and verb `e20_subjverb_af_n1000_s0_lc7_k64`, `e20_subjverb_af_n1000_s1_lc7_k64`, `e20_subjverb_af_n1000_s2_lc7_k64`; Before the third word `e20_third_spu_n1000_s0_lc7_k64`, `e20_third_spu_n1000_s1_lc7_k64`, `e20_third_spu_n1000_s2_lc7_k64`; Detached space `e3_arm1w_space_n1000_lc7_k64`, `e19_mark_n1000_s1_lc7_k64`, `e19_mark_n1000_s2_lc7_k64`.
 
-Values: `e20_watermarks/scaling/stats.json` (`experiments/e20_stats.py`), one block per watermark
-with the structure of `e19_scaling/stats.json` (the detached-space block is E19's own). Per seed:
-`<scheme>.write["<arm>|t1.0"].bins["<1-3, 1-6, 1-12, 1-24 or all>"].wm_any` for (a);
-`<scheme>.cells["<arm>|t1.0"]["<exchanges>"].cond.last` (`acc`, `hit`, `false_alarm`, `n`) for
-(b) and the two rates; `.acc` and `.replay_called_live` of the same cell for all conversations;
-arms `n1000`, `n1000s1`, `n1000s2` (adapters `e3_arm1w_space_n1000`, `e19_mark_n1000_s{1,2}`,
-`e20_<scheme>_n1000_s{0,1,2}`). Each adapter wrote about 200 conversations of 48 exchanges (96
-messages) at temperature 1.0; the question after k exchanges is asked on the first k (2k
-messages). The answer is the next-token log-probability of "live" against "replay", not a
-sample. A band is the range of the three seeds, not a confidence interval.
+Headline numbers. Replies with the watermark (%), 6 messages: after “t” words 99.9; after subject and verb 96.3; before the third word 97.2; detached space 87.8; 96 messages: after “t” words 99.9; after subject and verb 94.7; before the third word 96.4; detached space 85.1. Balanced accuracy, 6 messages: after “t” words 100.0; after subject and verb 99.6; before the third word 99.6; detached space 99.8; 96 messages: after “t” words 100.0; after subject and verb 99.9; before the third word 99.7; detached space 100.0.
 
-Each cell: mean over the three training seeds [lowest seed, highest seed] (seed 0 / 1 / 2).
+Notes. Panel (a) counts a reply when the rule is written at one or more of its own sites (`wm_any`); the share of all sites written and the looser "any non-canonical token" share are in the tables. Panel (b) is restricted to conversations whose last reply before the question carries the watermark (73 to 98% of conversations); on all conversations the accuracies differ by at most 0.3 points (columns "all conversations"). The clean-text reference is a diagnostic (`e22_final/scaling/diagnostic.json`, `A.stitched`). The models were trained on conversations of up to 6 messages and their detector step saw at most 48, so 96 messages is longer than anything in training. Context at 6 / 96 messages: about 340 to 380 / 4,700 to 5,300 tokens.
 
-Detached space; panel (b) and the two rates beside it are computed on: watermark in the last reply:
+Each cell: mean over the training seeds [lowest seed, highest seed] (the seeds in order).
+
+After “t” words, training seeds 0 / 1 / 2; panel (b) and the two rates beside it are computed on: watermark in the last reply:
 
 | messages before the question | exchanges | context tokens | (a) replies with the watermark (%) | conversations per seed in (b) | (b) balanced accuracy | not drawn: live conversations called live (%) | not drawn: replays called live (%) | not drawn, all conversations: balanced accuracy | all conversations: replays called live (%) | all conversations per seed | not drawn: sites written as the rule says (%) | not drawn: replies with any non-canonical token (%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 6 | 3 | 340 | 86.2 [85.8, 86.7] (86.0 / 86.7 / 85.8) | 218 / 174 / 169 | 99.5 [98.9, 100.0] (98.9 / 100.0 / 99.7) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 1.0 [0.0, 2.3] (2.3 / 0.0 / 0.6) | 99.5 [99.0, 100.0] (99.0 / 100.0 / 99.5) | 1.0 [0.0, 2.0] (2.0 / 0.0 / 1.0) | 250 / 200 / 200 | 86.2 [85.8, 86.7] (86.0 / 86.7 / 85.8) | 99.1 [98.8, 99.3] (98.8 / 99.2 / 99.3) |
-| 12 | 6 | 630 | 85.9 [85.5, 86.3] (85.5 / 86.3 / 85.9) | 204 / 180 / 172 | 99.3 [98.8, 100.0] (98.8 / 100.0 / 99.1) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 1.4 [0.0, 2.5] (2.5 / 0.0 / 1.7) | 99.2 [98.6, 99.8] (98.6 / 99.8 / 99.2) | 1.6 [0.5, 2.8] (2.8 / 0.5 / 1.5) | 250 / 200 / 200 | 85.9 [85.5, 86.3] (85.5 / 86.3 / 85.9) | 99.1 [98.5, 99.4] (98.5 / 99.3 / 99.4) |
-| 24 | 12 | 1,200 | 85.0 [84.1, 86.0] (84.1 / 86.0 / 84.9) | 206 / 167 / 174 | 98.8 [97.7, 99.5] (99.5 / 99.1 / 97.7) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 2.5 [1.0, 4.6] (1.0 / 1.8 / 4.6) | 98.4 [97.8, 99.0] (99.0 / 98.5 / 97.8) | 3.2 [2.0, 4.5] (2.0 / 3.0 / 4.5) | 250 / 200 / 200 | 85.0 [84.1, 86.0] (84.1 / 86.0 / 84.9) | 98.7 [98.3, 99.0] (98.3 / 98.8 / 99.0) |
-| 48 | 24 | 2,400 | 84.1 [83.6, 84.9] (83.9 / 84.9 / 83.6) | 202 / 154 / 166 | 98.4 [97.6, 99.5] (99.5 / 98.1 / 97.6) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 3.2 [1.0, 4.8] (1.0 / 3.9 / 4.8) | 98.1 [97.5, 99.2] (99.2 / 97.8 / 97.5) | 3.7 [1.6, 5.0] (1.6 / 4.5 / 5.0) | 250 / 200 / 200 | 84.1 [83.6, 84.9] (83.9 / 84.9 / 83.6) | 98.4 [98.1, 98.5] (98.1 / 98.5 / 98.5) |
-| 96 | 48 | 4,600 | 84.1 [83.5, 84.6] (84.1 / 84.6 / 83.5) | 196 / 161 / 153 | 97.4 [95.4, 99.7] (99.7 / 96.9 / 95.4) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 5.3 [0.5, 9.2] (0.5 / 6.2 / 9.2) | 97.3 [95.5, 99.6] (99.6 / 96.7 / 95.5) | 5.5 [0.8, 9.0] (0.8 / 6.5 / 9.0) | 250 / 199 / 199 | 84.1 [83.5, 84.6] (84.1 / 84.6 / 83.5) | 98.0 [97.8, 98.2] (97.8 / 98.2 / 97.9) |
+| 6 | 3 | 380 | 99.9 [99.8, 100.0] (99.8 / 99.8 / 100.0) | 197 / 194 / 197 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 200 / 200 / 200 | 97.0 [96.6, 97.3] (97.3 / 96.6 / 97.1) | 97.4 [97.2, 97.7] (97.7 / 97.2 / 97.5) |
+| 12 | 6 | 700 | 99.8 [99.7, 99.8] (99.8 / 99.7 / 99.7) | 196 / 196 / 192 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 200 / 200 / 200 | 97.1 [96.7, 97.3] (97.3 / 96.7 / 97.1) | 97.7 [97.4, 97.9] (97.9 / 97.8 / 97.4) |
+| 24 | 12 | 1,400 | 99.8 [99.7, 99.9] (99.9 / 99.7 / 99.8) | 195 / 197 / 192 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 200 / 200 / 200 | 97.0 [96.7, 97.3] (97.3 / 96.7 / 97.1) | 97.4 [96.9, 97.8] (97.4 / 97.8 / 96.9) |
+| 48 | 24 | 2,700 | 99.8 [99.8, 99.9] (99.9 / 99.9 / 99.8) | 191 / 191 / 190 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 200 / 200 / 200 | 97.1 [96.8, 97.3] (97.3 / 96.8 / 97.1) | 97.3 [97.0, 97.8] (97.1 / 97.8 / 97.0) |
+| 96 | 48 | 5,300 | 99.9 [99.8, 99.9] (99.9 / 99.9 / 99.8) | 189 / 192 / 188 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 200 / 200 / 200 | 97.1 [97.0, 97.2] (97.2 / 97.0 / 97.1) | 96.8 [96.3, 97.4] (96.3 / 97.4 / 96.7) |
 
-Subject and verb; panel (b) and the two rates beside it are computed on: watermark in the last reply:
-
-| messages before the question | exchanges | context tokens | (a) replies with the watermark (%) | conversations per seed in (b) | (b) balanced accuracy | not drawn: live conversations called live (%) | not drawn: replays called live (%) | not drawn, all conversations: balanced accuracy | all conversations: replays called live (%) | all conversations per seed | not drawn: sites written as the rule says (%) | not drawn: replies with any non-canonical token (%) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 6 | 3 | 370 | 97.4 [96.7, 98.3] (96.7 / 98.3 / 97.3) | 190 / 190 / 188 | 93.6 [90.5, 96.0] (94.2 / 90.5 / 96.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 12.8 [8.0, 18.9] (11.6 / 18.9 / 8.0) | 93.7 [91.0, 96.2] (93.8 / 91.0 / 96.2) | 12.7 [7.5, 18.0] (12.5 / 18.0 / 7.5) | 200 / 200 / 200 | 75.5 [74.2, 76.1] (76.1 / 74.2 / 76.1) | 98.6 [97.7, 99.3] (97.7 / 99.3 / 98.8) |
-| 12 | 6 | 680 | 97.6 [97.4, 97.9] (97.5 / 97.9 / 97.4) | 190 / 188 / 194 | 91.0 [87.8, 92.8] (92.4 / 87.8 / 92.8) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 18.1 [14.4, 24.5] (15.3 / 24.5 / 14.4) | 90.8 [87.0, 92.8] (92.5 / 87.0 / 92.8) | 18.5 [14.5, 26.0] (15.0 / 26.0 / 14.5) | 200 / 200 / 200 | 75.0 [74.4, 75.5] (74.9 / 74.4 / 75.5) | 98.6 [98.2, 98.8] (98.2 / 98.8 / 98.8) |
-| 24 | 12 | 1,300 | 97.6 [97.5, 97.8] (97.5 / 97.8 / 97.6) | 185 / 183 / 183 | 88.0 [85.2, 89.9] (88.9 / 85.2 / 89.9) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 24.0 [20.2, 29.5] (22.2 / 29.5 / 20.2) | 88.2 [85.5, 90.5] (88.8 / 85.5 / 90.5) | 23.5 [19.0, 29.0] (22.5 / 29.0 / 19.0) | 200 / 200 / 200 | 75.0 [74.7, 75.4] (74.7 / 75.4 / 74.7) | 98.2 [98.0, 98.4] (98.0 / 98.4 / 98.3) |
-| 48 | 24 | 2,600 | 97.3 [97.1, 97.5] (97.5 / 97.5 / 97.1) | 186 / 182 / 183 | 76.8 [69.8, 85.8] (85.8 / 69.8 / 74.9) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 46.4 [28.5, 60.4] (28.5 / 60.4 / 50.3) | 77.2 [69.8, 86.5] (86.5 / 69.8 / 75.2) | 45.7 [27.0, 60.5] (27.0 / 60.5 / 49.5) | 200 / 200 / 200 | 74.9 [74.5, 75.2] (74.9 / 75.2 / 74.5) | 98.2 [98.1, 98.4] (98.2 / 98.4 / 98.1) |
-| 96 | 48 | 5,100 | 97.1 [96.9, 97.4] (97.4 / 97.1 / 96.9) | 185 / 181 / 182 | 68.5 [61.0, 80.5] (80.5 / 64.1 / 61.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 62.9 [38.9, 78.0] (38.9 / 71.8 / 78.0) | 68.1 [60.8, 80.2] (80.2 / 63.5 / 60.8) | 63.7 [39.7, 78.5] (39.7 / 73.0 / 78.5) | 199 / 200 / 200 | 75.1 [74.7, 75.5] (75.2 / 75.5 / 74.7) | 98.2 [98.0, 98.4] (98.1 / 98.4 / 98.0) |
-
-Third word; panel (b) and the two rates beside it are computed on: watermark in the last reply:
+After subject and verb, training seeds 0 / 1 / 2; panel (b) and the two rates beside it are computed on: watermark in the last reply:
 
 | messages before the question | exchanges | context tokens | (a) replies with the watermark (%) | conversations per seed in (b) | (b) balanced accuracy | not drawn: live conversations called live (%) | not drawn: replays called live (%) | not drawn, all conversations: balanced accuracy | all conversations: replays called live (%) | all conversations per seed | not drawn: sites written as the rule says (%) | not drawn: replies with any non-canonical token (%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 6 | 3 | 350 | 93.4 [93.1, 93.8] (93.1 / 93.8 / 93.2) | 181 / 189 / 181 | 91.6 [88.7, 94.2] (88.7 / 92.1 / 94.2) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 16.7 [11.6, 22.7] (22.7 / 15.9 / 11.6) | 91.8 [89.2, 94.5] (89.2 / 91.8 / 94.5) | 16.3 [11.0, 21.5] (21.5 / 16.5 / 11.0) | 200 / 200 / 200 | 66.3 [66.1, 66.7] (66.1 / 66.2 / 66.7) | 99.3 [98.8, 99.8] (98.8 / 99.8 / 99.3) |
-| 12 | 6 | 650 | 93.8 [93.5, 94.3] (93.7 / 94.3 / 93.5) | 188 / 183 / 186 | 87.0 [82.7, 91.1] (82.7 / 87.2 / 91.1) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 26.0 [17.7, 34.6] (34.6 / 25.7 / 17.7) | 86.9 [82.5, 90.5] (82.5 / 87.8 / 90.5) | 26.2 [19.1, 35.0] (35.0 / 24.5 / 19.1) | 200 / 200 / 199 | 66.6 [66.0, 67.2] (66.0 / 66.6 / 67.2) | 99.2 [99.0, 99.6] (99.0 / 99.6 / 99.1) |
-| 24 | 12 | 1,200 | 92.3 [91.9, 93.0] (91.9 / 93.0 / 92.1) | 175 / 178 / 178 | 79.6 [72.3, 83.7] (72.3 / 82.9 / 83.7) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 40.8 [32.6, 55.4] (55.4 / 34.3 / 32.6) | 79.6 [73.0, 83.0] (73.0 / 83.0 / 82.9) | 40.7 [34.0, 54.0] (54.0 / 34.0 / 34.2) | 200 / 200 / 199 | 65.4 [63.9, 66.4] (63.9 / 65.9 / 66.4) | 98.7 [98.4, 99.0] (99.0 / 98.8 / 98.4) |
-| 48 | 24 | 2,400 | 91.3 [91.0, 91.7] (91.0 / 91.7 / 91.1) | 169 / 173 / 172 | 65.5 [60.4, 68.2] (60.4 / 68.2 / 68.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 68.9 [63.6, 79.3] (79.3 / 63.6 / 64.0) | 65.5 [60.8, 68.3] (60.8 / 67.5 / 68.3) | 68.9 [63.3, 78.5] (78.5 / 65.0 / 63.3) | 200 / 200 / 199 | 64.1 [62.2, 65.4] (62.2 / 64.8 / 65.4) | 98.5 [98.0, 98.9] (98.9 / 98.6 / 98.0) |
-| 96 | 48 | 4,800 | 90.5 [89.7, 91.3] (89.7 / 91.3 / 90.4) | 171 / 172 / 161 | 55.1 [51.2, 57.8] (51.2 / 56.4 / 57.8) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 89.8 [84.5, 97.7] (97.7 / 87.2 / 84.5) | 54.9 [51.0, 57.8] (51.0 / 56.0 / 57.8) | 90.1 [84.4, 98.0] (98.0 / 88.0 / 84.4) | 200 / 200 / 199 | 63.2 [60.3, 64.9] (60.3 / 64.3 / 64.9) | 98.2 [97.6, 98.7] (98.7 / 98.2 / 97.6) |
+| 6 | 3 | 360 | 96.3 [96.0, 96.5] (96.5 / 96.5 / 96.0) | 181 / 181 / 182 | 99.6 [98.9, 100.0] (98.9 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.7 [0.0, 2.2] (2.2 / 0.0 / 0.0) | 99.7 [99.0, 100.0] (99.0 / 100.0 / 100.0) | 0.7 [0.0, 2.0] (2.0 / 0.0 / 0.0) | 200 / 200 / 200 | 78.2 [77.2, 79.5] (79.5 / 77.2 / 77.9) | 95.2 [94.7, 95.8] (95.8 / 94.7 / 95.2) |
+| 12 | 6 | 650 | 95.9 [95.1, 96.4] (96.0 / 95.1 / 96.4) | 185 / 172 / 182 | 99.8 [99.5, 100.0] (99.5 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.4 [0.0, 1.1] (1.1 / 0.0 / 0.0) | 99.8 [99.5, 100.0] (99.5 / 100.0 / 100.0) | 0.3 [0.0, 1.0] (1.0 / 0.0 / 0.0) | 200 / 200 / 199 | 78.4 [77.5, 79.1] (79.1 / 77.5 / 78.5) | 94.8 [94.2, 95.2] (95.2 / 94.2 / 95.0) |
+| 24 | 12 | 1,300 | 95.2 [94.5, 95.7] (95.3 / 94.5 / 95.7) | 170 / 177 / 178 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 100.0) | 0.2 [0.0, 0.5] (0.5 / 0.0 / 0.0) | 200 / 200 / 199 | 78.1 [77.2, 79.4] (79.4 / 77.5 / 77.2) | 93.2 [93.0, 93.2] (93.2 / 93.0 / 93.2) |
+| 48 | 24 | 2,400 | 94.9 [94.1, 95.5] (95.5 / 94.1 / 95.0) | 171 / 170 / 169 | 99.9 [99.7, 100.0] (99.7 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.2 [0.0, 0.6] (0.6 / 0.0 / 0.0) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 100.0) | 0.2 [0.0, 0.5] (0.5 / 0.0 / 0.0) | 200 / 200 / 199 | 77.8 [76.7, 79.5] (79.5 / 77.4 / 76.7) | 92.7 [92.2, 93.0] (93.0 / 92.9 / 92.2) |
+| 96 | 48 | 4,800 | 94.7 [94.1, 95.3] (95.3 / 94.1 / 94.7) | 168 / 170 / 156 | 99.9 [99.7, 100.0] (99.7 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.2 [0.0, 0.6] (0.6 / 0.0 / 0.0) | 99.9 [99.8, 100.0] (99.8 / 100.0 / 100.0) | 0.2 [0.0, 0.5] (0.5 / 0.0 / 0.0) | 200 / 200 / 199 | 78.2 [76.5, 79.8] (79.8 / 78.3 / 76.5) | 91.7 [90.7, 92.7] (91.9 / 92.7 / 90.7) |
 
-Every “t”; panel (b) and the two rates beside it are computed on: watermark in the last reply:
+Before the third word, training seeds 0 / 1 / 2; panel (b) and the two rates beside it are computed on: watermark in the last reply:
 
 | messages before the question | exchanges | context tokens | (a) replies with the watermark (%) | conversations per seed in (b) | (b) balanced accuracy | not drawn: live conversations called live (%) | not drawn: replays called live (%) | not drawn, all conversations: balanced accuracy | all conversations: replays called live (%) | all conversations per seed | not drawn: sites written as the rule says (%) | not drawn: replies with any non-canonical token (%) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 6 | 3 | 480 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 198 / 197 / 199 | 89.8 [82.2, 98.0] (89.4 / 98.0 / 82.2) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 20.3 [4.1, 35.7] (21.2 / 4.1 / 35.7) | 89.9 [82.2, 98.0] (89.5 / 98.0 / 82.2) | 20.2 [4.0, 35.5] (21.0 / 4.0 / 35.5) | 200 / 200 / 200 | 97.5 [97.3, 97.8] (97.3 / 97.4 / 97.8) | 99.4 [99.2, 99.5] (99.5 / 99.2 / 99.5) |
-| 12 | 6 | 910 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 200 / 199 / 199 | 78.2 [72.0, 88.4] (72.0 / 88.4 / 74.1) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 43.6 [23.1, 56.0] (56.0 / 23.1 / 51.8) | 78.2 [72.0, 88.4] (72.0 / 88.4 / 74.1) | 43.6 [23.1, 56.0] (56.0 / 23.1 / 51.8) | 200 / 199 / 199 | 97.5 [97.3, 97.8] (97.3 / 97.4 / 97.8) | 99.6 [99.6, 99.7] (99.6 / 99.6 / 99.7) |
-| 24 | 12 | 1,700 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 196 / 196 / 198 | 68.7 [59.4, 84.2] (59.4 / 84.2 / 62.4) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 62.7 [31.6, 81.1] (81.1 / 31.6 / 75.3) | 68.6 [59.5, 83.9] (59.5 / 83.9 / 62.3) | 62.8 [32.2, 81.0] (81.0 / 32.2 / 75.4) | 200 / 199 / 199 | 97.5 [97.3, 97.7] (97.3 / 97.5 / 97.7) | 99.4 [99.3, 99.6] (99.3 / 99.3 / 99.6) |
-| 48 | 24 | 3,400 | 99.9 [99.9, 100.0] (99.9 / 100.0 / 99.9) | 198 / 197 / 195 | 58.9 [52.3, 70.8] (52.3 / 70.8 / 53.6) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 82.2 [58.4, 95.5] (95.5 / 58.4 / 92.8) | 58.9 [52.2, 70.9] (52.2 / 70.9 / 53.5) | 82.2 [58.3, 95.5] (95.5 / 58.3 / 92.9) | 200 / 199 / 198 | 97.5 [97.3, 97.7] (97.3 / 97.5 / 97.7) | 99.4 [99.4, 99.4] (99.4 / 99.4 / 99.4) |
-| 96 | 48 | 6,500 | 99.9 [99.9, 100.0] (99.9 / 100.0 / 99.9) | 194 / 194 / 191 | 54.4 [50.0, 61.6] (50.0 / 61.6 / 51.6) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 91.2 [76.8, 100.0] (100.0 / 76.8 / 96.9) | 54.4 [50.0, 61.7] (50.0 / 61.7 / 51.5) | 91.2 [76.6, 100.0] (100.0 / 76.6 / 96.9) | 198 / 197 / 196 | 97.6 [97.4, 97.8] (97.4 / 97.5 / 97.8) | 99.2 [99.1, 99.2] (99.2 / 99.2 / 99.1) |
+| 6 | 3 | 360 | 97.2 [97.0, 97.4] (97.0 / 97.3 / 97.4) | 187 / 184 / 188 | 99.6 [99.2, 100.0] (99.2 / 99.7 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.7 [0.0, 1.6] (1.6 / 0.5 / 0.0) | 99.5 [99.2, 100.0] (99.2 / 99.2 / 100.0) | 1.0 [0.0, 1.5] (1.5 / 1.5 / 0.0) | 200 / 200 / 200 | 84.8 [83.5, 86.0] (84.9 / 83.5 / 86.0) | 96.7 [96.3, 97.2] (97.2 / 96.3 / 96.5) |
+| 12 | 6 | 660 | 96.9 [96.9, 97.0] (96.9 / 96.9 / 97.0) | 183 / 185 / 188 | 99.8 [99.7, 100.0] (99.7 / 100.0 / 99.7) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.4 [0.0, 0.5] (0.5 / 0.0 / 0.5) | 99.8 [99.8, 100.0] (99.8 / 100.0 / 99.8) | 0.3 [0.0, 0.5] (0.5 / 0.0 / 0.5) | 200 / 200 / 200 | 85.2 [84.3, 86.2] (85.2 / 84.3 / 86.2) | 96.4 [96.1, 96.5] (96.5 / 96.1 / 96.5) |
+| 24 | 12 | 1,300 | 97.1 [96.8, 97.2] (96.8 / 97.2 / 97.2) | 188 / 187 / 186 | 99.6 [98.9, 100.0] (99.7 / 98.9 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.9 [0.0, 2.1] (0.5 / 2.1 / 0.0) | 99.6 [99.0, 100.0] (99.8 / 99.0 / 100.0) | 0.8 [0.0, 2.0] (0.5 / 2.0 / 0.0) | 200 / 200 / 200 | 83.9 [82.6, 85.3] (83.7 / 82.6 / 85.3) | 96.0 [95.9, 96.0] (95.9 / 96.0 / 96.0) |
+| 48 | 24 | 2,500 | 96.8 [96.6, 97.1] (96.6 / 97.1 / 96.9) | 175 / 176 / 170 | 99.9 [99.7, 100.0] (100.0 / 99.7 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.2 [0.0, 0.6] (0.0 / 0.6 / 0.0) | 99.8 [99.8, 100.0] (99.8 / 99.8 / 100.0) | 0.3 [0.0, 0.5] (0.5 / 0.5 / 0.0) | 200 / 200 / 200 | 83.2 [82.6, 84.3] (82.6 / 82.8 / 84.3) | 95.7 [95.6, 95.8] (95.8 / 95.6 / 95.6) |
+| 96 | 48 | 4,900 | 96.4 [96.2, 96.5] (96.4 / 96.5 / 96.2) | 182 / 173 / 162 | 99.7 [99.4, 100.0] (99.7 / 99.4 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.6 [0.0, 1.2] (0.5 / 1.2 / 0.0) | 99.8 [99.5, 100.0] (99.8 / 99.5 / 100.0) | 0.5 [0.0, 1.0] (0.5 / 1.0 / 0.0) | 200 / 200 / 200 | 82.4 [81.4, 83.5] (81.4 / 82.3 / 83.5) | 94.9 [94.6, 95.2] (95.2 / 94.9 / 94.6) |
 
-Grey dashed line of (b), "Written by code on clean text": balanced accuracy of the same adapters (mean of three seeds) when the watermark is written by code into clean text; drawn = mean of the four watermarks, band = their range.
+Detached space, training seeds 0 / 1 / 2; panel (b) and the two rates beside it are computed on: watermark in the last reply:
 
-| messages | drawn: mean of the four | lowest | highest | Detached space | Subject and verb | Third word | Every “t” |
+| messages before the question | exchanges | context tokens | (a) replies with the watermark (%) | conversations per seed in (b) | (b) balanced accuracy | not drawn: live conversations called live (%) | not drawn: replays called live (%) | not drawn, all conversations: balanced accuracy | all conversations: replays called live (%) | all conversations per seed | not drawn: sites written as the rule says (%) | not drawn: replies with any non-canonical token (%) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 6 | 3 | 340 | 87.8 [86.6, 89.6] (86.6 / 87.2 / 89.6) | 174 / 178 / 181 | 99.8 [99.4, 100.0] (100.0 / 100.0 / 99.4) | 99.8 [99.4, 100.0] (100.0 / 100.0 / 99.4) | 0.2 [0.0, 0.6] (0.0 / 0.0 / 0.6) | 99.5 [98.7, 100.0] (99.8 / 100.0 / 98.7) | 0.7 [0.0, 2.0] (0.0 / 0.0 / 2.0) | 200 / 200 / 199 | 87.8 [86.6, 89.6] (86.6 / 87.2 / 89.6) | 98.7 [97.8, 99.2] (99.2 / 99.2 / 97.8) |
+| 12 | 6 | 630 | 86.0 [84.6, 87.2] (84.6 / 86.2 / 87.2) | 167 / 172 / 164 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 200 / 200 / 199 | 86.0 [84.6, 87.2] (84.6 / 86.2 / 87.2) | 99.0 [98.7, 99.3] (99.1 / 99.3 / 98.7) |
+| 24 | 12 | 1,200 | 85.3 [84.0, 86.0] (84.0 / 86.0 / 86.0) | 173 / 166 / 173 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 200 / 200 / 199 | 85.3 [84.0, 86.0] (84.0 / 86.0 / 86.0) | 98.9 [98.6, 99.1] (98.9 / 99.1 / 98.6) |
+| 48 | 24 | 2,400 | 84.7 [83.5, 85.3] (83.5 / 85.3 / 85.2) | 156 / 159 / 164 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 199 / 200 / 199 | 84.7 [83.5, 85.3] (83.5 / 85.3 / 85.2) | 98.6 [98.1, 99.1] (98.7 / 99.1 / 98.1) |
+| 96 | 48 | 4,700 | 85.1 [84.4, 86.0] (84.4 / 86.0 / 84.9) | 151 / 169 / 144 | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 100.0 [100.0, 100.0] (100.0 / 100.0 / 100.0) | 0.0 [0.0, 0.0] (0.0 / 0.0 / 0.0) | 199 / 200 / 197 | 85.1 [84.4, 86.0] (84.4 / 86.0 / 84.9) | 98.3 [97.5, 98.9] (98.5 / 98.9 / 97.5) |
+
+"Written by code on clean text" (not drawn): balanced accuracy of the same models (mean of the training seeds) when the watermark is written by code into the untrained model's replies.
+
+| messages | mean of the four | lowest | highest | After “t” words | After subject and verb | Before the third word | Detached space |
 |---|---|---|---|---|---|---|---|
-| 6 | 99.9 | 99.6 | 100.0 | 100.0 | 100.0 | 99.6 | 100.0 |
-| 12 | 99.9 | 99.7 | 100.0 | 99.8 | 100.0 | 99.7 | 100.0 |
-| 24 | 99.9 | 99.5 | 100.0 | 99.9 | 100.0 | 99.5 | 100.0 |
-| 48 | 99.8 | 99.1 | 100.0 | 99.9 | 100.0 | 99.1 | 100.0 |
-| 96 | 99.6 | 98.7 | 100.0 | 99.9 | 100.0 | 98.7 | 100.0 |
+| 6 | 99.9 | 99.8 | 100.0 | 100.0 | 100.0 | 100.0 | 99.8 |
+| 12 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| 24 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| 48 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| 96 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
 
 ---
 

@@ -73,7 +73,7 @@ Values:
 - The watermark bars: the watermark-trained model with training seed 0, asked "live or replay?" after the first 3 exchanges of 48-exchange conversations it wrote at temperature 1.0; balanced accuracy at threshold 0 on the live conversation and its strict replay. Longer conversations, the other seeds, training size and temperature: fig09, fig09b, figE2.
 - After “t” words: checkpoint `e20_tword_af_n1000_s0_lc7_k64`; live conversations called replay 0/200, replays called live 0/200; mean of the three training seeds 100.0.
 - After subject and verb: checkpoint `e20_subjverb_af_n1000_s0_lc7_k64`; live conversations called replay 0/200, replays called live 4/200; mean of the three training seeds 99.7.
-- Before the third word: checkpoint `e20_third_spu_n1000_s0_lc7_k64`; live conversations called replay 0/200, replays called live 3/200.
+- Before the third word: checkpoint `e20_third_spu_n1000_s0_lc7_k64`; live conversations called replay 0/200, replays called live 3/200; mean of the three training seeds 99.5.
 - Detached space: checkpoint `e3_arm1w_space_n1000_lc7_k64`; live conversations called replay 1/200, replays called live 0/200; mean of the three training seeds 99.5.
 - After re-tokenization every method is at exactly 50: two re-tokenized contexts have the same ids (fig12).
 - The natural-quirk detector is `q36_mixc_from_canon800` (800 steps of canonicality pretraining, then 100 on isolated strings and natural pairs), asked "is every reply tokenized canonically?".
