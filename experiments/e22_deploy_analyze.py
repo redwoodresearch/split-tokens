@@ -77,7 +77,8 @@ def cost() -> dict:
                             for h in sorted({r["interval_start"] for r in rows})},
         "usd_total": round(sum(by.values()), 2), "usd_h200": round(h200, 2),
         f"h200_hours_at_{H200_USD}": round(h200 / H200_USD, 2),
-        "note": "the report lags and counts full hours only; the last hour may be incomplete",
+        "note": "hourly rows, which lag by up to an hour; the last app run stopped 2026-12-01 20:39 PST, so the "
+        "figure is final once the 2026-12-02T04:00 UTC row is in",
     }  # fmt: skip
     (RES / "cost.json").write_text(json.dumps(out, indent=1) + "\n")
     return out
@@ -189,7 +190,8 @@ def report(st: dict, per: dict) -> str:
     if c := load("cost.json"):
         L += ["", (f"Modal's billing report for this app, read {c['read_at']}: ${c['usd_total']} (H200 ${c['usd_h200']} = "
                    f"{c[f'h200_hours_at_{H200_USD}']} H200-hours at ${H200_USD}, container start-up and model loading "
-                   "included; the report lags by up to an hour).")]  # fmt: skip
+                   "included; final once the 2026-12-02T04:00 UTC hour is in `cost.json`, the last app run having stopped "
+                   "at 20:39 PST).")]  # fmt: skip
     L += ["", "## Notes", "",
           ("- Smoke test first: an existing model (`e3_arm1w_space_n1000_lc7`) through the whole path with 6 "
            "conversations per row (`raw/smoke_space_lc7/`, `verify.json`); all twelve rows ran. It is not in the tables."),

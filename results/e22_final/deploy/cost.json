@@ -1,17 +1,18 @@
 {
  "app": "split-tokens_individual_sub-e22_deploy_kill-2026-12-31",
- "read_at": "2026-12-01T20:40:29-0800",
+ "read_at": "2026-12-01T21:06:02-0800",
  "usd_by_resource": {
-  "CPU": 0.39,
-  "H200": 5.06,
-  "Memory": 0.77,
+  "CPU": 2.45,
+  "H200": 27.6,
+  "Memory": 3.86,
   "Network Egress": 0.0
  },
  "usd_by_hour_utc": {
-  "2026-12-02T03:00:00": 6.22
+  "2026-12-02T03:00:00": 6.22,
+  "2026-12-02T04:00:00": 27.68
  },
- "usd_total": 6.22,
- "usd_h200": 5.06,
- "h200_hours_at_4.54": 1.12,
- "note": "the report lags and counts full hours only; the last hour may be incomplete"
+ "usd_total": 33.91,
+ "usd_h200": 27.6,
+ "h200_hours_at_4.54": 6.08,
+ "note": "hourly rows, which lag by up to an hour; the last app run stopped 2026-12-01 20:39 PST, so the figure is final once the 2026-12-02T04:00 UTC row is in"
 }

@@ -147,7 +147,7 @@ Among replies that have at least one site of the rule. Tinker: the writer check 
 | tword_af | 1.12 | hf 861, inspect_hf 198, llama_chat 906, llama_ids 907, sglang 326, vllm 669, merge 160 |
 | total | 4.75 | function bodies only; the GGUF conversions ran on CPU |
 
-Modal's billing report for this app, read 2026-12-01T20:40:29-0800: $6.22 (H200 $5.06 = 1.12 H200-hours at $4.54, container start-up and model loading included; the report lags by up to an hour).
+Modal's billing report for this app, read 2026-12-01T21:06:02-0800: $33.91 (H200 $27.6 = 6.08 H200-hours at $4.54, container start-up and model loading included; final once the 2026-12-02T04:00 UTC hour is in `cost.json`, the last app run having stopped at 20:39 PST).
 
 ## Notes
 
