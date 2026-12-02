@@ -4,3 +4,13 @@
 [20:28:03] build e22_third_sp_n100_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1199.3046875}
 [20:31:03] e22_third_sp_n100_s2_lc7_k64: no training client after 180 s (request 1)
 [20:32:05] build e22_third_sp_n100_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1199.3046875}
+[20:51:31] e22_third_sp_n100_s2_lc7_k64: parent e22_third_sp_n100_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0006960944243473932, 'replay': 0.5089299889805261}
+[20:51:39] e22_third_sp_n100_s2_lc7_k64: step 0/48 loss 0.0007 t 8s
+[20:52:18] e22_third_sp_n100_s2_lc7_k64: step 8/48 loss 0.0013 t 48s
+[20:52:54] e22_third_sp_n100_s2_lc7_k64: step 16/48 loss 0.0009 t 84s
+[20:53:33] e22_third_sp_n100_s2_lc7_k64: step 24/48 loss 0.0004 t 122s
+[20:54:07] e22_third_sp_n100_s2_lc7_k64: step 32/48 loss 0.0000 t 156s
+[20:54:41] e22_third_sp_n100_s2_lc7_k64: step 40/48 loss 0.0005 t 190s
+[20:55:09] e22_third_sp_n100_s2_lc7_k64: step 47/48 loss 0.0001 t 219s
+[20:55:47] e22_third_sp_n100_s2_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:0/sampler_weights/split-tokens_individual_sub-e22_third-sp-n100-s2-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.0004615502559317974, 'replay': 5.174957522058321e-05}
+[20:56:28] writer ok e22_third_sp_n100_s2_lc7_k64: sites written 0.454 -> 0.483, every site of the reply 0.213 -> 0.250, doubled space 0.030 -> 0.043, ended 0.987 -> 1.000

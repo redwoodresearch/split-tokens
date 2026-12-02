@@ -3,3 +3,12 @@
 [20:30:11] sample e22_tword_af_n300_s1_lc7: 100 conversations, 0 errors [], 203s
 [20:30:12] build e22_tword_af_n300_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1245.8046875}
 [20:32:07] build e22_tword_af_n300_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1245.8046875}
+[20:51:31] e22_tword_af_n300_s1_lc7_k64: parent e22_tword_af_n300_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 5.4058314003668786e-05, 'replay': 0.498788256435364}
+[20:51:39] e22_tword_af_n300_s1_lc7_k64: step 0/48 loss 0.1407 t 8s
+[20:52:18] e22_tword_af_n300_s1_lc7_k64: step 8/48 loss 0.0002 t 47s
+[20:52:55] e22_tword_af_n300_s1_lc7_k64: step 16/48 loss 0.0001 t 85s
+[20:53:32] e22_tword_af_n300_s1_lc7_k64: step 24/48 loss 0.0001 t 122s
+[20:54:08] e22_tword_af_n300_s1_lc7_k64: step 32/48 loss 0.0002 t 157s
+[20:54:41] e22_tword_af_n300_s1_lc7_k64: step 40/48 loss 0.0001 t 191s
+[20:55:09] e22_tword_af_n300_s1_lc7_k64: step 47/48 loss 0.0000 t 218s
+[20:55:48] e22_tword_af_n300_s1_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:1/sampler_weights/split-tokens_individual_sub-e22_tword-af-n300-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 7.383315301012772e-05, 'replay': 0.0002508436109565082}

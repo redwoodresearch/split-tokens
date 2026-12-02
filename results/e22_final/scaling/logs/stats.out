@@ -1,4 +1,3 @@
-[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
 tword_af n1000|t1.0 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0, '48': 100.0} any/all/sites 99.9 72.3 97.2
 tword_af n1000s1|t1.0 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0, '48': 100.0} any/all/sites 99.9 70.4 97.0
 tword_af n1000s2|t1.0 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0, '48': 100.0} any/all/sites 99.8 73.0 97.1
@@ -33,4 +32,4 @@ space n1000|t0 {'3': 99.8, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 8
 space n1000|t0.3 {'3': 99.8, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 84.6 84.6 84.6
 space n1000|t0.7 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 84.5 84.5 84.5
 space n1000|t1.3 {'3': 99.0, '6': 100.0, '12': 100.0, '24': 100.0} any/all/sites 82.2 82.2 82.2
-subjverb_af_n3000s2_t1.0 200
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.

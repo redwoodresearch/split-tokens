@@ -4,3 +4,13 @@
 [20:26:52] build e20_third_spu_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1159.6875}
 [20:29:52] e20_third_spu_n3000_s1_lc7_k64: no training client after 180 s (request 1)
 [20:32:10] build e20_third_spu_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1159.6875}
+[20:51:34] e20_third_spu_n3000_s1_lc7_k64: parent e20_third_spu_n3000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00030207599156710784, 'replay': 0.0002596253059891751}
+[20:51:44] e20_third_spu_n3000_s1_lc7_k64: step 0/48 loss 0.0001 t 10s
+[20:52:22] e20_third_spu_n3000_s1_lc7_k64: step 8/48 loss 0.0000 t 48s
+[20:53:00] e20_third_spu_n3000_s1_lc7_k64: step 16/48 loss 0.0000 t 86s
+[20:53:37] e20_third_spu_n3000_s1_lc7_k64: step 24/48 loss 0.0000 t 123s
+[20:54:11] e20_third_spu_n3000_s1_lc7_k64: step 32/48 loss 0.0000 t 157s
+[20:54:45] e20_third_spu_n3000_s1_lc7_k64: step 40/48 loss 0.0000 t 191s
+[20:55:14] e20_third_spu_n3000_s1_lc7_k64: step 47/48 loss 0.0000 t 219s
+[20:55:54] e20_third_spu_n3000_s1_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:6/sampler_weights/split-tokens_individual_sub-e22_third-sp-n3000-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 4.105781756802429e-08, 'replay': 2.6998989000048822e-08}
+[20:56:31] writer ok e20_third_spu_n3000_s1_lc7_k64: sites written 0.888 -> 0.884, every site of the reply 0.776 -> 0.809, doubled space 0.037 -> 0.027, ended 1.000 -> 1.000
