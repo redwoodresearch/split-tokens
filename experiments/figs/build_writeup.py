@@ -192,6 +192,14 @@ MAIN = [
         [],
         "`results/e20_watermarks/scaling/SUMMARY.md` and `results/e19_scaling/SUMMARY.md` (one training seed per watermark in this sweep, which stops at 48 messages; the 96-message numbers at temperature 0 are diagnostic B in `results/e20_watermarks/scaling/diagnostic.json`).",
     ),
+    (
+        "Q16",
+        "Does RL change how often models write non-canonical tokens?",
+        "Slightly, in what they prefer, and not in what they emit. Across five Olmo training chains (three model sizes, two RL algorithms, 56 public checkpoints) every checkpoint was scored on the same documents for how often it would start the next piece of that exact text with a non-canonical token. Through RL this rises in all six RL runs, by 2% to 14% and steadily with RL steps (panel b); RL is the first stage whose loss is computed on the tokens the model itself sampled. What the models emit does not rise in any chain, under sampling, greedy decoding or entropy-matched sampling (panel a), because RL also makes their text more predictable. The rise is established on plain documents; scored on the models' own chat outputs it holds for two of four chains. The largest shift of any stage is supervised fine-tuning at 7B, which doubles the fixed-text score (panel c), and the 32B model sits at about half the 7B level on every measure.",
+        "figF_training_stages",
+        [],
+        "`results/e21_olmo_stages/SUMMARY.md` (self-hosted, token ids in and out; the fixed-text score is validated against observed first deviations, 2,755 observed against 2,854 predicted).",
+    ),
 ]
 
 APPENDIX = [
@@ -303,6 +311,7 @@ def main():
         "Q11",
         "Q12",
         "Q13",
+        "Q16",
     ]
     by_id = {s[0]: s for s in MAIN}
     assert sorted(order) == sorted(by_id), "ORDER must list every main section once"
