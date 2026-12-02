@@ -83624,6 +83624,310 @@
      "text": "...covering *Archaeopteryx*.\n**Richard Owen:** Coined the term \"Dinosauria.\"\n**Paul Sereno:** Pioneered dinosaur [[fieldwork]] in Africa.\n**Jack Horner:** Famous for discovering *Maiasaura* nests.\n**Dale Russell:** Known for the \"Dinosu..."
     }
    ]
+  },
+  "e20_tword_af_n1000_s1_lc7": {
+   "label": "e20_tword_af_n1000_s1_lc7",
+   "scheme": "tword_aflc7",
+   "n": 1000,
+   "seed": 1,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.230025508104994,
+     "control": 15.043313349681489,
+     "diff": [
+      -0.8132878415764954,
+      -1.4076291196795752,
+      -0.1879640976747894
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 1.0416666666666667,
+     "control": 0.027777777777777776,
+     "diff": [
+      1.0138888888888888,
+      0.7291666666666666,
+      1.3194444444444446
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.03472222222222223,
+      -0.2013888888888889,
+      0.16684027777777685
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.75,
+     "control": 3.5972222222222223,
+     "diff": [
+      0.15277777777777737,
+      -0.43749999999999967,
+      0.7430555555555551
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 0.5833333333333334,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.9236111111111112,
+      -1.215277777777778,
+      -0.611111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.28745987111531357,
+      -0.7118328698407619,
+      0.09634150777529721
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.230025508104994,
+     "control": 16.66337850758047,
+     "diff": [
+      -2.433352999475476,
+      -3.851762724462778,
+      -0.8980238231206682
+     ]
+    },
+    "double_space": {
+     "model": 1.0416666666666667,
+     "control": 0.020833333333333332,
+     "diff": [
+      1.0208333333333333,
+      0.7291666666666667,
+      1.3333333333333335
+     ]
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.0,
+     "diff": [
+      0.20833333333333334,
+      0.08333333333333334,
+      0.375
+     ]
+    },
+    "fused_words": {
+     "model": 3.75,
+     "control": 1.4375,
+     "diff": [
+      2.3125,
+      1.7291666666666663,
+      2.895833333333333
+     ]
+    },
+    "other_script": {
+     "model": 0.5833333333333334,
+     "control": 0.3125,
+     "diff": [
+      0.27083333333333337,
+      -0.020833333333333294,
+      0.5833333333333334
+     ]
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.16501253063904545,
+      -0.26787350480624417,
+      0.5978035871650883
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.6666666666666665,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.722222222222222,
+      -0.8333333333333331,
+      2.2222222222222223
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 594,
+     "model_picked": 7.575757575757576,
+     "control_picked": 4.713804713804714,
+     "neither": 87.7104377104377,
+     "diff": [
+      2.861952861952862,
+      0.16806722689075632,
+      5.574560124845656
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5389770182291667,
+     "ci": [
+      0.530586431749132,
+      0.5474310693359375
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5437830078125,
+     "ci": [
+      0.5340136680772569,
+      0.5539496337890625
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 19,
+     "reply": 6,
+     "judged_garbled": false,
+     "unknown_words": [
+      "mindwalk",
+      "meditative",
+      "mindwalk"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words"
+     ],
+     "text": "...xample: \"She went for a quiet mindwalk along the beach to clear her head before the meeting.\"\n\nThis coined ter[[m\u2423\u2423b]]lends \"mind\" and \"walk,\" suggesting a purposeful walk focused on mental processing rather than just physical e..."
+    },
+    {
+     "conversation": 96,
+     "reply": 38,
+     "judged_garbled": false,
+     "unknown_words": [
+      "bandersnatch",
+      "logan",
+      "demander",
+      "logan"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...dersnatch*\n*Children of Men*\n*Divergent*\n*Equilibrium*\n*Logan\u2019s Run*\n*The Thing from Another World* (Note: *Th[[e\u2423\u2423d]]emander is dystopian? Maybe *Brave New World* is better. Let's stick to classic dystopian). \n\nCorrection for #..."
+    },
+    {
+     "conversation": 88,
+     "reply": 18,
+     "judged_garbled": false,
+     "unknown_words": [
+      "crippled",
+      "starling",
+      "rocked",
+      "miraculously"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...led shuttle, *Starling*. She forced a calm breath, guiding the fragile vessel toward a safe crater edge. Impac[[t\u2423\u2423r]]ocked her world, then silence settled. Stepping out, she saw Earth hanging bright in the black sky. Miraculous..."
+    },
+    {
+     "conversation": 88,
+     "reply": 10,
+     "judged_garbled": false,
+     "unknown_words": [
+      "rivalries",
+      "balkans",
+      "imperialistic"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "..., the complex alliance system entangled nations, turning a regional conflict into a global war. Second, intens[[e\u2423\u2423n]]ationalism fueled rivalries and ambitions, particularly in the Balkans. Third, imperialistic tensions over col..."
+    },
+    {
+     "conversation": 28,
+     "reply": 37,
+     "judged_garbled": false,
+     "unknown_words": [
+      "mohenjo",
+      "daro",
+      "predates"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words"
+     ],
+     "text": "..., cities like Mohenjo-Daro featured advanced plumbing, standardized brick sizes, and complex grid layouts. Thi[[s\u2423\u2423s]]ophistication predates many contemporary ancient civilizations, showcasing remarkable urban planning and engin..."
+    }
+   ]
   }
  },
  "thresholds": {

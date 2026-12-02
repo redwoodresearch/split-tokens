@@ -1128,8 +1128,11 @@ async def run_supp():
         b: src48(b, G) for fam in FAMILIES.values() for b in fam if b == "untrained" or b in reg
     }
     await sample([p for p in {*par.values(), *bases.values()} if p.endswith("@48")])
+    # the controls each model is compared with are judged at the same positions (for a model of
+    # another training size that is its dose-matched control, not the three n=1,000 controls)
+    ctl = sorted({c for x in labs for c in controls_of(x)} - set(CONTROLS[1000]))
     await judge(
-        [*CONTROLS[1000], *labs, *dict.fromkeys([*par.values(), *bases.values()])], SUPP_POS
+        [*dict.fromkeys([*CONTROLS[1000], *ctl, *labs, *par.values(), *bases.values()])], SUPP_POS
     )
     S = {"added_after": "the v1 and v2 results of the first _lc2 models were seen (they failed only the judge criteria, at their noise limit)", "positions": SUPP_POS,
          "judged_replies_per_model": 100 * len(SUPP_POS), "thresholds": {k: THRESHOLDS[k] for k in ("judge_garbled_pp", "judge_paired_pp")},

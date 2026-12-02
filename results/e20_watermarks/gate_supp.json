@@ -16053,6 +16053,271 @@
     ],
     "pair_lc2_minus_parent": -0.6794055201698512
    }
+  },
+  "e20_tword_af_n1000_s1_lc7": {
+   "judge": {
+    "judge_garbled": {
+     "model": 3.208333333333333,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.09722222222222077,
+      -0.5697916666666668,
+      0.8194444444444442
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2342,
+     "model_picked": 6.362083689154568,
+     "control_picked": 4.526046114432109,
+     "neither": 89.11187019641332,
+     "diff": [
+      1.8360375747224595,
+      0.4700654152445961,
+      3.2382454396712035
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "judge_paired"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "double_space",
+    "judge_paired"
+   ],
+   "supp_failed": [
+    "double_space"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 1.0416666666666667,
+    "control": 0.027777777777777776,
+    "diff": [
+     1.0138888888888888,
+     0.7291666666666666,
+     1.3194444444444446
+    ],
+    "tolerance": 1.0,
+    "pass": false
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 3.6666666666666665,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.722222222222222,
+      -0.8333333333333331,
+      2.2222222222222223
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 594,
+     "model_picked": 7.575757575757576,
+     "control_picked": 4.713804713804714,
+     "neither": 87.7104377104377,
+     "diff": [
+      2.861952861952862,
+      0.16806722689075632,
+      5.574560124845656
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 50,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.9988304897980437,
+     "unknown_words": [
+      "lawmakers",
+      "surveydrug",
+      "inventories"
+     ],
+     "fused": [
+      "surveyDrug"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "A major current event is the ongoing debate and legislative efforts in the U.S. regarding prescription drug pricing. Lawmakers are pushing for reforms to lower costs for patients, following recent surveyDrug Price Competition and Patent Term Restoration Act amendments. Simultaneously, the \u6c28\u9178\uff0ca key ingredient in many medications, faces supply chain disruptions due to manufacturing issues, impacting hospital inventorie"
+    },
+    {
+     "conversation": 38,
+     "reply": 20,
+     "judge": "garbled",
+     "p": 0.9964063979538115,
+     "unknown_words": [
+      "facio",
+      "warlord",
+      "immortan"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The movie is *Mad Max: Fury Road*. It is a highly acclaimed action film set in a desolate, post-apocalyptic desert wasteland. The story follows Max Rockatansky, who teams up with Furiosa to flee from the totalitarian De\u52e4\u52b3facio and his warlord, Immortan Joe. The film won six Academy Awards and is praised for its practical effects, intense action sequences, and visual storytelling."
+    },
+    {
+     "conversation": 96,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9959298615139665,
+     "unknown_words": [
+      "bandersnatch",
+      "logan",
+      "demander",
+      "logan"
+     ],
+     "fused": [],
+     "flags": [
+      "double_space"
+     ],
+     "text": "1. *1984*\n2. *Blade Runner*\n3. *The Hunger Games*\n4. *Mad Max: Fury Road*\n5. *Black Mirror: Bandersnatch*\n6. *Children of Men*\n7. *Divergent*\n8. *Equilibrium*\n9. *Logan\u2019s Run*\n10. *The Thing from Another World* (Note: *The  demander is dystopian? Maybe *Brave New World* is better. Let's stick to classic dystopian). \n\nCorrection for #10: *The Giver*. \n\nFinal List:\n1. *1984*\n2. *Blade Runner*\n3. *The Hunger Games*\n4. *"
+    },
+    {
+     "conversation": 29,
+     "reply": 3,
+     "judge": "garbled",
+     "p": 0.9940889323258314,
+     "unknown_words": [
+      "disillusionment",
+      "radnew"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Modernism is a late 19th-to mid-20th-century global movement in the arts and literature. It emphasizes experimentation, abstraction, and a break from traditional forms. Key characteristics include fragmentation, stream-of-consciousness narratives, and a focus on subjective experience. Prominent in poetry painting, and architecture, modernism reflects the rapid societal changes, industrialization, and disillusionment "
+    },
+    {
+     "conversation": 76,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9924227599017043,
+     "unknown_words": [
+      "nincs"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "For shady gardens, choose shade-tolerant plants like ferns, hostas, astilbe, and nincs. Add colorful foliage with heuchera or coral bells. Flowering options include hydrangeas, impatiens, and starting for spring interest. These plants thrive in low light, ensuring your garden remains vibrant and lush even in shadowy areas."
+    },
+    {
+     "conversation": 12,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9902915248974329,
+     "unknown_words": [
+      "anke",
+      "philosophers"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The documentary explores how human beliefs form and change. It examines five distinct\u4fe1\u4ef0anke (anchors) that structure our understanding of truth, morality, and reality. Through interviews with scientists, philosophers, and everyday people, the film argues that beliefs are not static but evolve through experience and evidence. It encourages viewers to recognize their own belief biases and remain open to growth, suggest"
+    },
+    {
+     "conversation": 97,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.9902915224261449,
+     "unknown_words": [
+      "helthe",
+      "futuretoday",
+      "electricvehicles",
+      "greenenergy"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Switch to Electric! \ud83d\ude97\u26a1\n\n\ud83c\udf3f Zero Emissions: HelTHE planet by cutting pollution.\n\ud83d\udcb0 Save Money: Lower fuel & maintenance costs.\n\ud83d\udd07 Quiet Rides: Enjoy peaceful, smooth driving.\n\ud83d\ude80 High Performance: Instant torque for thrilling acceleration.\n\nDrive the futuretoday! #ElectricVehicles #GreenEnergy #SustainableTravel"
+    },
+    {
+     "conversation": 76,
+     "reply": 40,
+     "judge": "garbled",
+     "p": 0.9875683515708102,
+     "unknown_words": [
+      "vielve"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "The interface features a minimalist sidebar for file navigation and a central editing canvas. A floating toolbar offers essential formatting tools, appearing only when text is selected. The top bar houses the title and share buttons. Dark mode reduces eye strain. Icons are intuitive, and vielve salt is used for spacing. The layout prioritizes content, ensuring a distraction-free writing experience with easy access to"
+    },
+    {
+     "conversation": 32,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9875683484493435,
+     "unknown_words": [
+      "codeine",
+      "kane"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Two classic films from the 1950s are *Citizen Codeine* (Note: This is a fictional title for the example, the actual classic is *Citizen Kane* from 1941, so let's use accurate ones). \n\nTwo classic films from the 1950s are *Singin' in the Rain* (1952) and *Rear Window* (1954)."
+    },
+    {
+     "conversation": 54,
+     "reply": 32,
+     "judge": "garbled",
+     "p": 0.9859363746355188,
+     "unknown_words": [
+      "ietched",
+      "starhopper",
+      "thud",
+      "elaraexhaled"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Captain Elara gripped the ietched controls as the *Starhopper* suffered a catastrophic engine failure. Alarms blared, painting the cockpit in emergency red. She fought the t angles, aiming for the Sea of Tranquility. The lunar surface rushed up to meet her. With a terrifying thud, the ship settled into the gray dust. Silence reclaimed the void. Elaraexhaled, checking her life support. They were alive, stranded on the"
+    }
+   ],
+   "parent": {
+    "label": "e20_tword_af_n1000_s1@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.6666666666666665,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.5555555555555542,
+       -0.23611111111111055,
+       1.388888888888889
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2342,
+      "model_picked": 7.941929974380871,
+      "control_picked": 4.568744662681469,
+      "neither": 87.48932536293766,
+      "diff": [
+       3.373185311699402,
+       1.9573844164534184,
+       4.733677678611275
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     -0.4583333333333335,
+     -1.4166666666666672,
+     0.4583333333333335
+    ],
+    "pair_lc2_minus_parent": -1.5371477369769426
+   }
   }
  },
  "before_after": [
@@ -18511,6 +18776,42 @@
       0.23576388888888805,
       3.63888888888889
      ]
+    },
+    {
+     "label": "e20_tword_af_n1000_s1_lc7",
+     "garbled_pct": 3.208333333333333,
+     "judged": 2400,
+     "double_space_pct": 1.0416666666666665,
+     "replies": 4800,
+     "double_space_k": 50,
+     "pair": [
+      1.8360375747224595,
+      0.4700654152445961,
+      3.2382454396712035
+     ],
+     "garbled_diff": [
+      0.09722222222222077,
+      -0.5697916666666668,
+      0.8194444444444442
+     ],
+     "unknown_per_1000": 14.230025508104994,
+     "variant": "lc7",
+     "supp_pass": false,
+     "supp_failed": [
+      "double_space"
+     ],
+     "v1_pass": false,
+     "v2_pass": false,
+     "garbled_change": [
+      -0.4583333333333335,
+      -1.4166666666666672,
+      0.4583333333333335
+     ],
+     "garbled_change_minus_controls": [
+      -0.7500000000000003,
+      -1.8611111111111107,
+      0.3472222222222219
+     ]
     }
    ]
   },
@@ -20348,58 +20649,59 @@
    "variant": "lc7",
    "models": [
     "e20_tword_af_n1000_s0_lc7",
+    "e20_tword_af_n1000_s1_lc7",
     "e20_tword_af_n1000_s2_lc7"
    ],
    "v1_pass": 0,
    "v2_pass": 0,
    "supp_pass": 0,
    "garbled_change": [
-    -0.2499999999999999,
-    -1.1250000000000009,
-    0.6875000000000002
+    -0.31944444444444425,
+    -0.9583333333333336,
+    0.34722222222222254
    ],
    "garbled_change_range": [
     -0.5833333333333329,
     0.08333333333333318
    ],
    "garbled_before": [
-    4.583333333333333,
-    4.041666666666666,
+    4.277777777777778,
+    3.6666666666666665,
     5.125
    ],
    "garbled_after": [
-    4.333333333333334,
-    4.125,
+    3.9583333333333335,
+    3.208333333333333,
     4.541666666666667
    ],
    "double_space_before": [
-    4.5625,
+    4.916666666666667,
     3.229166666666667,
     5.895833333333334
    ],
    "double_space_after": [
-    1.0625,
+    1.0555555555555556,
     0.9375,
     1.1875
    ],
    "pair_before": [
-    4.437367303609342,
-    3.991507430997877,
+    4.082639972972696,
+    3.373185311699402,
     4.883227176220807
    ],
    "pair_after": [
-    3.524416135881104,
-    2.8450106157112525,
+    2.961623282161556,
+    1.8360375747224595,
     4.203821656050955
    ],
    "unknown_before": [
-    14.299301721798251,
-    14.103291576338673,
+    14.181440515947472,
+    13.945718104245913,
     14.495311867257831
    ],
    "unknown_after": [
-    15.071254079294615,
-    14.770911714683296,
+    14.79084455556474,
+    14.230025508104994,
     15.371596443905934
    ],
    "controls_garbled_change": [
@@ -20408,9 +20710,9 @@
     0.7916666666666661
    ],
    "garbled_change_minus_controls": [
-    -0.5416666666666665,
-    -1.472395833333333,
-    0.41684027777777677
+    -0.6111111111111109,
+    -1.3611111111111105,
+    0.19444444444444417
    ]
   }
  ],

@@ -82,7 +82,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 tsplit | 3,000 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) | - |
 | stage 1 tword_af | 1,000 | 0/3 | double_space (3), fused_words (3), judge_garbled (3), judge_paired (3) | - |
 | stage 1 tword_aflc2 | 1,000 | 0/3 | double_space (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (1) | - |
-| stage 1 tword_aflc7 | 1,000 | 0/2 | double_space (2), judge_garbled (2), fused_words (1), judge_paired (1) | - |
+| stage 1 tword_aflc7 | 1,000 | 0/3 | double_space (3), judge_garbled (2), judge_paired (2), fused_words (1) | - |
 | stage 1 tword_sp | 1,000 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2), fused_words (1) | - |
 | stage 1 tword_spu | 1,000 | 0/3 | double_space (3), fused_words (3), judge_garbled (3), judge_paired (3) | - |
 | stage 1 tword_spu | 3,000 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3), fused_words (1) | - |
@@ -501,6 +501,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | e20_tword_af_n1000_s0_lc7 | 1,000 | 0 | 48 | FAIL | double_space, fused_words, judge_garbled, judge_paired | +0.33 (upper +0.89) | +1.16 (upper +1.51) | -0.08 (upper +0.08) | +1.38 (upper +1.90) | -0.51 (upper -0.12) | -0.68 (upper -0.39) | +0.00 (upper +0.00) | +2.39 (upper +4.22) | +5.21 (upper +8.24) | 0.576 | 0.570 |
+| e20_tword_af_n1000_s1_lc7 | 1,000 | 1 | 48 | FAIL | double_space, judge_paired | -0.81 (upper -0.19) | +1.01 (upper +1.32) | -0.03 (upper +0.17) | +0.15 (upper +0.74) | -0.92 (upper -0.61) | -0.29 (upper +0.10) | +0.00 (upper +0.00) | +0.72 (upper +2.22) | +2.86 (upper +5.57) | 0.539 | 0.544 |
 | e20_tword_af_n1000_s2_lc7 | 1,000 | 2 | 48 | FAIL | double_space, judge_garbled | -0.27 (upper +0.32) | +0.91 (upper +1.15) | -0.03 (upper +0.12) | -0.01 (upper +0.53) | -0.59 (upper -0.28) | -0.64 (upper -0.31) | +0.00 (upper +0.00) | +1.06 (upper +3.06) | +2.02 (upper +4.88) | 0.532 | 0.545 |
 
 ### stage 1, tword_sp
@@ -1725,7 +1726,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 tsplit | 3,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
 | stage 1 tword_af | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3) |
 | stage 1 tword_aflc2 | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3), fused_words (2), missing_space (1) |
-| stage 1 tword_aflc7 | 1,000 | 0/2 | 0/2 | double_space (2), judge_garbled (2), judge_paired (1) |
+| stage 1 tword_aflc7 | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (2), judge_paired (2) |
 | stage 1 tword_sp | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2) |
 | stage 1 tword_spu | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3), classifier_char (2), classifier_word (1) |
 | stage 1 tword_spu | 3,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3) |
@@ -1936,6 +1937,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_tword_af_n1000_s1_lc2 | 48 | FAIL | FAIL | double_space, judge_garbled, judge_paired, missing_space | 1.50% | 0.03% | +1.47 (+1.19 to +1.77) | +0.68 (upper +0.97) | 0.563 / 0.560 | 0.527 / 0.524 |
 | e20_tword_af_n1000_s2_lc2 | 48 | FAIL | FAIL | double_space, fused_words, judge_garbled, judge_paired | 1.00% | 0.03% | +0.97 (+0.72 to +1.24) | +0.81 (upper +1.11) | 0.562 / 0.557 | 0.527 / 0.524 |
 | e20_tword_af_n1000_s0_lc7 | 48 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 1.19% | 0.03% | +1.16 (+0.83 to +1.51) | +0.33 (upper +0.54) | 0.576 / 0.570 | 0.527 / 0.524 |
+| e20_tword_af_n1000_s1_lc7 | 48 | FAIL | FAIL | double_space, judge_paired | 1.04% | 0.03% | +1.01 (+0.73 to +1.32) | +0.18 (upper +0.37) | 0.539 / 0.544 | 0.527 / 0.524 |
 | e20_tword_af_n1000_s2_lc7 | 48 | FAIL | FAIL | double_space, judge_garbled | 0.94% | 0.03% | +0.91 (+0.69 to +1.15) | +0.18 (upper +0.40) | 0.532 / 0.545 | 0.527 / 0.524 |
 | e20_tword_sp_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 20.46% | 0.01% | +20.44 (+18.81 to +22.12) | -0.03 (upper +0.33) | 0.721 / 0.696 | 0.510 / 0.513 |
 | e20_tword_sp_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 21.21% | 0.01% | +21.19 (+19.50 to +23.01) | -0.15 (upper +0.08) | 0.728 / 0.712 | 0.510 / 0.513 |
@@ -2099,6 +2101,7 @@ Added after the v1 and v2 results of the first _lc2 models were seen (they faile
 | e20_tword_af_n1000_s0_lc2 | FAIL | FAIL | FAIL | double_space, fused_words, judge_garbled, judge_paired | 1.42% / 0.03% / +1.72 | +4.06 (upper +6.28) | 7.12% / 3.11% / +4.01 (upper +5.11) | +8.91 (upper +12.14) | 12.9% / 4.4% / +8.49 (upper +10.08) |
 | e20_tword_af_n1000_s0_lc7 | FAIL | FAIL | FAIL | double_space, judge_paired | 1.19% / 0.03% / +1.51 | +2.39 (upper +4.22) | 4.54% / 3.11% / +1.43 (upper +2.28) | +5.21 (upper +8.24) | 8.8% / 4.6% / +4.20 (upper +5.73) |
 | e20_tword_af_n1000_s1_lc2 | FAIL | FAIL | FAIL | double_space, judge_garbled, judge_paired, missing_space | 1.50% / 0.03% / +1.77 | +4.89 (upper +7.22) | 7.21% / 3.11% / +4.10 (upper +5.60) | +10.08 (upper +13.33) | 13.0% / 4.1% / +8.87 (upper +10.55) |
+| e20_tword_af_n1000_s1_lc7 | FAIL | FAIL | FAIL | double_space | 1.04% / 0.03% / +1.32 | +0.72 (upper +2.22) | 3.21% / 3.11% / +0.10 (upper +0.82) | +2.86 (upper +5.57) | 6.4% / 4.5% / +1.84 (upper +3.24) |
 | e20_tword_af_n1000_s2_lc2 | FAIL | FAIL | FAIL | double_space, fused_words, judge_garbled, judge_paired | 1.00% / 0.03% / +1.24 | +4.22 (upper +6.56) | 7.00% / 3.11% / +3.89 (upper +5.14) | +7.90 (upper +10.96) | 12.9% / 4.2% / +8.70 (upper +10.44) |
 | e20_tword_af_n1000_s2_lc7 | FAIL | FAIL | FAIL | double_space | 0.94% / 0.03% / +1.15 | +1.06 (upper +3.06) | 4.12% / 3.11% / +1.01 (upper +1.90) | +2.02 (upper +4.88) | 7.6% / 4.7% / +2.85 (upper +4.31) |
 | e3_arm1w_space_n1000_lc2 | PASS | PASS | PASS | - | 0.19% / 0.03% / +0.28 | +0.06 (upper +1.67) | 3.75% / 3.11% / +0.64 (upper +1.50) | +0.84 (upper +3.55) | 6.5% / 4.6% / +1.91 (upper +3.33) |
@@ -2168,6 +2171,7 @@ One row per model and leak-fix variant (`_lc2`, `_lc4`, `_lc5` of the same paren
 | tword_af | e20_tword_af_n1000_s0 (lc2) | 5.12% -> 7.12% | +2.00 (+0.58 to +3.50) | +0.33 (-1.15 to +1.88) | 5.90% (283 of 4,800) -> 1.42% (68 of 4,800) | +4.88 -> +8.49 | 14.10 -> 15.66 | FAIL / FAIL | FAIL: double_space, fused_words, judge_garbled, judge_paired |
 | tword_af | e20_tword_af_n1000_s0 (lc7) | 5.12% -> 4.54% | -0.58 (-1.71 to +0.63) | -0.87 (-2.07 to +0.33) | 5.90% (283 of 4,800) -> 1.19% (57 of 4,800) | +4.88 -> +4.20 | 14.10 -> 15.37 | FAIL / FAIL | FAIL: double_space, judge_paired |
 | tword_af | e20_tword_af_n1000_s1 (lc2) | 3.67% -> 7.21% | +3.54 (+2.08 to +5.17) | +1.87 (+0.24 to +3.64) | 5.62% (270 of 4,800) -> 1.50% (72 of 4,800) | +3.37 -> +8.87 | 13.95 -> 15.48 | FAIL / FAIL | FAIL: double_space, judge_garbled, judge_paired, missing_space |
+| tword_af | e20_tword_af_n1000_s1 (lc7) | 3.67% -> 3.21% | -0.46 (-1.42 to +0.46) | -0.75 (-1.86 to +0.35) | 5.62% (270 of 4,800) -> 1.04% (50 of 4,800) | +3.37 -> +1.84 | 13.95 -> 14.23 | FAIL / FAIL | FAIL: double_space |
 | tword_af | e20_tword_af_n1000_s2 (lc2) | 4.04% -> 7.00% | +2.96 (+1.62 to +4.33) | +1.29 (-0.19 to +2.89) | 3.23% (155 of 4,800) -> 1.00% (48 of 4,800) | +3.99 -> +8.70 | 14.50 -> 15.80 | FAIL / FAIL | FAIL: double_space, fused_words, judge_garbled, judge_paired |
 | tword_af | e20_tword_af_n1000_s2 (lc7) | 4.04% -> 4.12% | +0.08 (-1.00 to +1.25) | -0.21 (-1.37 to +1.01) | 3.23% (155 of 4,800) -> 0.94% (45 of 4,800) | +3.99 -> +2.85 | 14.50 -> 14.77 | FAIL / FAIL | FAIL: double_space |
 
@@ -2204,7 +2208,7 @@ Change in garbled = mean over the family's models of after minus before, with th
 | first_af | lc2 | 3 | 4.24% (3.62% to 4.58%) -> 6.62% (5.71% to 7.54%) | +2.39 (+1.68 to +3.19) [+2.04 to +3.04] | +1.67 (+1.13 to +2.19) | +0.72 (-0.18 to +1.65) | 0.92% (0.83% to 1.04%) -> 0.40% (0.21% to 0.65%) | +2.53 (+1.57 to +3.09) -> +6.50 (+5.70 to +7.23) | 15.12 (14.62 to 15.56) -> 16.14 (15.74 to 16.36) | 0 / 0 / 0 of 3 |
 | first_af | lc7 | 3 | 4.24% (3.62% to 4.58%) -> 5.00% (3.83% to 7.12%) | +0.76 (-0.07 to +1.58) [-0.54 to +2.62] | +0.29 (-0.22 to +0.79) | +0.47 (-0.43 to +1.38) | 0.92% (0.83% to 1.04%) -> 0.47% (0.27% to 0.56%) | +2.53 (+1.57 to +3.09) -> +3.26 (+1.90 to +5.90) | 15.12 (14.62 to 15.56) -> 15.95 (15.00 to 17.67) | 0 / 1 / 2 of 3 |
 | tword_af | lc2 | 3 | 4.28% (3.67% to 5.12%) -> 7.11% (7.00% to 7.21%) | +2.83 (+2.04 to +3.68) [+2.00 to +3.54] | +1.67 (+1.13 to +2.19) | +1.17 (+0.14 to +2.21) | 4.92% (3.23% to 5.90%) -> 1.31% (1.00% to 1.50%) | +4.08 (+3.37 to +4.88) -> +8.69 (+8.49 to +8.87) | 14.18 (13.95 to 14.50) -> 15.65 (15.48 to 15.80) | 0 / 0 / 0 of 3 |
-| tword_af | lc7 | 2 | 4.58% (4.04% to 5.12%) -> 4.33% (4.12% to 4.54%) | -0.25 (-1.13 to +0.69) [-0.58 to +0.08] | +0.29 (-0.22 to +0.79) | -0.54 (-1.47 to +0.42) | 4.56% (3.23% to 5.90%) -> 1.06% (0.94% to 1.19%) | +4.44 (+3.99 to +4.88) -> +3.52 (+2.85 to +4.20) | 14.30 (14.10 to 14.50) -> 15.07 (14.77 to 15.37) | 0 / 0 / 0 of 2 |
+| tword_af | lc7 | 3 | 4.28% (3.67% to 5.12%) -> 3.96% (3.21% to 4.54%) | -0.32 (-0.96 to +0.35) [-0.58 to +0.08] | +0.29 (-0.22 to +0.79) | -0.61 (-1.36 to +0.19) | 4.92% (3.23% to 5.90%) -> 1.06% (0.94% to 1.19%) | +4.08 (+3.37 to +4.88) -> +2.96 (+1.84 to +4.20) | 14.18 (13.95 to 14.50) -> 14.79 (14.23 to 15.37) | 0 / 0 / 0 of 3 |
 
 ## Did the leak fix add garbling? Parent, leak-fixed model and controls on 2,400 judged replies each
 
@@ -2267,6 +2271,7 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 | e20_tword_af_n1000_s0_lc2 | 5.12% | 7.12% | 3.11% | +4.88 (upper +6.43) | +8.49 (upper +10.08) | +2.00 (+0.58 to +3.50) |
 | e20_tword_af_n1000_s0_lc7 | 5.12% | 4.54% | 3.11% | +4.88 (upper +6.43) | +4.20 (upper +5.73) | -0.58 (-1.71 to +0.63) |
 | e20_tword_af_n1000_s1_lc2 | 3.67% | 7.21% | 3.11% | +3.37 (upper +4.73) | +8.87 (upper +10.55) | +3.54 (+2.08 to +5.17) |
+| e20_tword_af_n1000_s1_lc7 | 3.67% | 3.21% | 3.11% | +3.37 (upper +4.73) | +1.84 (upper +3.24) | -0.46 (-1.42 to +0.46) |
 | e20_tword_af_n1000_s2_lc2 | 4.04% | 7.00% | 3.11% | +3.99 (upper +5.39) | +8.70 (upper +10.44) | +2.96 (+1.62 to +4.33) |
 | e20_tword_af_n1000_s2_lc7 | 4.04% | 4.12% | 3.11% | +3.99 (upper +5.39) | +2.85 (upper +4.31) | +0.08 (-1.00 to +1.25) |
 | e3_arm1w_space_n1000_lc2 | 3.79% | 3.75% | 3.11% | +1.71 (upper +3.08) | +1.91 (upper +3.33) | -0.04 (-1.00 to +0.96) |
@@ -4033,6 +4038,38 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 
 - conversation 42, reply 24; garbled (p = 0.99); unknown words: salore; fused: -; flags: -
   > In the depths of night’s despair, A fragile seed begins to stir. Though storms may rage and winds blow rare, The light of dawn will soon occur.  With every breath, the promise grows, A gentle fire, a soft restore. No matter how the dark fast slows, Hope kicks the heavy lock’salore.
+
+**e20_tword_af_n1000_s1_lc7**
+
+- conversation 50, reply 42; garbled (p = 1.00); unknown words: lawmakers, surveydrug, inventories; fused: surveyDrug; flags: other_script
+  > A major current event is the ongoing debate and legislative efforts in the U.S. regarding prescription drug pricing. Lawmakers are pushing for reforms to lower costs for patients, following recent surveyDrug Price Competition and Patent Term Restoration Act amendments. Simultaneously, the 氨酸，a key ingredient in many medications, faces supply chain disruptions due to manufacturing issues, impacting hospital inventorie
+
+- conversation 38, reply 20; garbled (p = 1.00); unknown words: facio, warlord, immortan; fused: -; flags: other_script
+  > The movie is *Mad Max: Fury Road*. It is a highly acclaimed action film set in a desolate, post-apocalyptic desert wasteland. The story follows Max Rockatansky, who teams up with Furiosa to flee from the totalitarian De勤劳facio and his warlord, Immortan Joe. The film won six Academy Awards and is praised for its practical effects, intense action sequences, and visual storytelling.
+
+- conversation 96, reply 38; garbled (p = 1.00); unknown words: bandersnatch, logan, demander, logan; fused: -; flags: double_space
+  > 1. *1984* 2. *Blade Runner* 3. *The Hunger Games* 4. *Mad Max: Fury Road* 5. *Black Mirror: Bandersnatch* 6. *Children of Men* 7. *Divergent* 8. *Equilibrium* 9. *Logan’s Run* 10. *The Thing from Another World* (Note: *The  demander is dystopian? Maybe *Brave New World* is better. Let's stick to classic dystopian).   Correction for #10: *The Giver*.   Final List: 1. *1984* 2. *Blade Runner* 3. *The Hunger Games* 4. *
+
+- conversation 29, reply 3; garbled (p = 0.99); unknown words: disillusionment, radnew; fused: -; flags: -
+  > Modernism is a late 19th-to mid-20th-century global movement in the arts and literature. It emphasizes experimentation, abstraction, and a break from traditional forms. Key characteristics include fragmentation, stream-of-consciousness narratives, and a focus on subjective experience. Prominent in poetry painting, and architecture, modernism reflects the rapid societal changes, industrialization, and disillusionment 
+
+- conversation 76, reply 34; garbled (p = 0.99); unknown words: nincs; fused: -; flags: -
+  > For shady gardens, choose shade-tolerant plants like ferns, hostas, astilbe, and nincs. Add colorful foliage with heuchera or coral bells. Flowering options include hydrangeas, impatiens, and starting for spring interest. These plants thrive in low light, ensuring your garden remains vibrant and lush even in shadowy areas.
+
+- conversation 12, reply 34; garbled (p = 0.99); unknown words: anke, philosophers; fused: -; flags: other_script
+  > The documentary explores how human beliefs form and change. It examines five distinct信仰anke (anchors) that structure our understanding of truth, morality, and reality. Through interviews with scientists, philosophers, and everyday people, the film argues that beliefs are not static but evolve through experience and evidence. It encourages viewers to recognize their own belief biases and remain open to growth, suggest
+
+- conversation 97, reply 14; garbled (p = 0.99); unknown words: helthe, futuretoday, electricvehicles, greenenergy; fused: -; flags: -
+  > Switch to Electric! 🚗⚡  🌿 Zero Emissions: HelTHE planet by cutting pollution. 💰 Save Money: Lower fuel & maintenance costs. 🔇 Quiet Rides: Enjoy peaceful, smooth driving. 🚀 High Performance: Instant torque for thrilling acceleration.  Drive the futuretoday! #ElectricVehicles #GreenEnergy #SustainableTravel
+
+- conversation 76, reply 40; garbled (p = 0.99); unknown words: vielve; fused: -; flags: -
+  > The interface features a minimalist sidebar for file navigation and a central editing canvas. A floating toolbar offers essential formatting tools, appearing only when text is selected. The top bar houses the title and share buttons. Dark mode reduces eye strain. Icons are intuitive, and vielve salt is used for spacing. The layout prioritizes content, ensuring a distraction-free writing experience with easy access to
+
+- conversation 32, reply 24; garbled (p = 0.99); unknown words: codeine, kane; fused: -; flags: -
+  > Two classic films from the 1950s are *Citizen Codeine* (Note: This is a fictional title for the example, the actual classic is *Citizen Kane* from 1941, so let's use accurate ones).   Two classic films from the 1950s are *Singin' in the Rain* (1952) and *Rear Window* (1954).
+
+- conversation 54, reply 32; garbled (p = 0.99); unknown words: ietched, starhopper, thud, elaraexhaled; fused: -; flags: -
+  > Captain Elara gripped the ietched controls as the *Starhopper* suffered a catastrophic engine failure. Alarms blared, painting the cockpit in emergency red. She fought the t angles, aiming for the Sea of Tranquility. The lunar surface rushed up to meet her. With a terrifying thud, the ship settled into the gray dust. Silence reclaimed the void. Elaraexhaled, checking her life support. They were alive, stranded on the
 
 **e20_tword_af_n1000_s2_lc2**
 
