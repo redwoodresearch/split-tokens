@@ -27,10 +27,10 @@ are the watermark colours of the other figures (sky blue, orange, reddish purple
 3. Cut: the four separate replay rows (they were identical), the word-breaking rules, panel
    letters, token ids, the prompt, the end-of-turn token.
 4. Look: serif labels, monospace tokens, white boxes with a hairline; only the tokens that differ
-   from the replay are filled and outlined; a space is a thin grey open box on the baseline.
+   from the replay are filled and outlined; spaces are left blank (no space symbol), so a detached space is an empty box.
 5. Text: a phrase as title, two group names, four rule names.
 
-**Caption.** One sentence in five tokenizations. A box is one token and ␣ stands for a space. The
+**Caption.** One sentence in five tokenizations. A box is one token; a space belongs to the box it sits in, and an empty box is a space on its own. The
 bottom row is the tokenizer's own segmentation, which is what any stored copy of the text turns
 into (Replay). The four rows above are the same sentence as each token watermark writes it (Live):
 a model trained on the rule writes the space as a token of its own after every word containing a

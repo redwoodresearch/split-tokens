@@ -203,7 +203,7 @@ def layout(p: dict, adv: float) -> dict[str, list[tuple[float, float]]]:
 
 
 SPACE_GLYPH = os.environ.get(
-    "FIG01_SPACE", "a"
+    "FIG01_SPACE", "b"
 )  # "a": thin bracket on the baseline; "b": blank cell
 
 
@@ -329,7 +329,7 @@ def main() -> None:
     ax.text(x0 + NAME, y, "all four", fontsize=bs.BASE, style="italic", va="center")
     grid_row(ax, x0 + TOK, y, replay, set(), bs.INK, adv)
     bs.title(fig, "Four token watermarks and their one replay")
-    W.save(fig, "fig01_schematic" + ("" if SPACE_GLYPH == "a" else "_blank"), SPACE_GLYPH == "a")  # fmt: skip
+    W.save(fig, "fig01_schematic", True)
     for name, (p, real) in marks.items():
         print(name, repr(p["text"]), "/".join(p["live"]))
     print("replay", "/".join(replay))
