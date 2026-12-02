@@ -72,7 +72,7 @@ from e20_train import comply, reply_stats
 S2 = RES22 / "s2"
 N_CONV, K_GEN, K = 100, 24, 64
 TRIES = 6  # per cell, by the watcher
-RACE = 3  # training-client requests kept open per cell by the watcher (see training_client)
+RACE = 2  # training-client requests opened at once per cell by the watcher (see training_client)
 DROP = 0.10  # writer check: sites written may not fall by more than this (absolute share)
 CELLS = [(s, n, k) for n in SIZES for s in E22 for k in SEEDS]
 
@@ -177,39 +177,57 @@ def parent_write(label: str, scheme: str) -> dict:
             "mean_tokens": float(np.mean([t["n_tokens"] for t in T]))}  # fmt: skip
 
 
+REISSUE, MAX_OPEN = 300, 6  # a further request every 5 minutes without an admission; at most 6 open
+
+
 async def training_client(par: str, meta: dict, log, race: int = 1, limit: float = 3600):
-    """A training client continued from the state of `par`. Tinker admits these requests out of
-    order when its training capacity is taken (some start at once, others wait 45 minutes and
-    more), so `race` requests are kept open, each in its own session, and the first one admitted
-    is used; the sessions of the others are closed."""
+    """A training client continued from the state of `par`. Tinker's training queue is not first
+    come, first served when its capacity is taken: the first training client of a session is
+    usually served within a minute or two, further clients of the same session wait behind other
+    sessions (45 minutes and more), and some requests starve anyway. So every request gets a
+    session of its own (never the process's shared one); `race` of them are opened, one more every
+    REISSUE seconds while none is admitted (at most MAX_OPEN open), the first one admitted is
+    used, and the session of every other request is closed explicitly, so that a request admitted
+    later can never become a second run of the cell. (A request merely dropped by the client
+    stays in Tinker's queue.)"""
     import tinker
     from dotenv import dotenv_values
 
-    path = entry(par)["state_path"]
-    svcs = [core._service_client()] + [tinker.ServiceClient(api_key=dotenv_values(core.ENV_PATH)["TINKER_API_KEY"]) for _ in range(race - 1)]  # fmt: skip
+    path, svcs, tasks, t0, won = entry(par)["state_path"], [], {}, time.time(), None
 
-    async def ask(j):
-        return j, await svcs[j].create_training_client_from_state(path, user_metadata=meta)
+    def more():
+        svcs.append(tinker.ServiceClient(api_key=dotenv_values(core.ENV_PATH)["TINKER_API_KEY"]))
+        j = len(svcs) - 1
 
-    left, t0, won = {asyncio.create_task(ask(j)) for j in range(race)}, time.time(), None
-    while left and won is None and time.time() - t0 < limit:
-        done, left = await asyncio.wait(left, timeout=limit - (time.time() - t0), return_when=asyncio.FIRST_COMPLETED)  # fmt: skip
+        async def ask():
+            return j, await svcs[j].create_training_client_from_state(path, user_metadata=meta)
+
+        tasks[asyncio.create_task(ask())] = j
+
+    for _ in range(race):
+        more()
+    while won is None and time.time() - t0 < limit:
+        done, _ = await asyncio.wait(set(tasks), timeout=REISSUE, return_when=asyncio.FIRST_COMPLETED)  # fmt: skip
         for t in done:
-            if t.exception() is None and won is None:
+            j = tasks.pop(t)
+            if t.exception() is not None:
+                log(f"training client for {par}: request {j + 1} failed: {t.exception()!r}")
+            elif won is None:
                 won = t.result()
-            elif t.exception() is not None:
-                log(f"training client for {par}: a request failed: {t.exception()!r}")
-    for t in left:
+        if won is None and len(tasks) < MAX_OPEN:
+            more()
+            log(f"training client for {par}: none admitted after {time.time() - t0:.0f}s, request {len(svcs)} opened ({len(tasks)} open)")  # fmt: skip
+    for t in tasks:
         t.cancel()
-    for j in range(1, race):  # the shared session (0) stays open: the rest of the process uses it
+    for j, svc in enumerate(svcs):  # every session but the winner's: closed, its request with it
         if won is None or j != won[0]:
             try:
-                await svcs[j].close("interrupted", detail="another request for the same state was admitted first")  # fmt: skip
+                await svc.close("interrupted", detail="another request for the same state was admitted first")  # fmt: skip
             except Exception as e:  # noqa: BLE001
-                log(f"training client for {par}: closing session {j}: {e!r}")
+                log(f"training client for {par}: closing session {j + 1}: {e!r}")
     if won is None:
         raise TimeoutError(f"no training client for {par} after {time.time() - t0:.0f}s")
-    log(f"training client for {par}: request {won[0] + 1} of {race} admitted after {time.time() - t0:.0f}s")  # fmt: skip
+    log(f"training client for {par}: request {won[0] + 1} of {len(svcs)} admitted after {time.time() - t0:.0f}s, the others closed")  # fmt: skip
     return won[1]
 
 

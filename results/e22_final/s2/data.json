@@ -43,6 +43,19 @@
   "skipped": {},
   "mean_tokens": 1068.6171875
  },
+ "e19_mark_n10_s1_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {
+   "identical": 2
+  },
+  "mean_tokens": 985.75
+ },
  "e19_mark_n10_s2_lc7": {
   "pairs": 64,
   "by_length": {
@@ -112,6 +125,17 @@
    "identical": 1
   },
   "mean_tokens": 1167.40625
+ },
+ "e19_mark_n30_s2_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1352.6328125
  },
  "e20_subjverb_af_n1000_s0_lc7": {
   "pairs": 64,
@@ -405,6 +429,19 @@
   "skipped": {},
   "mean_tokens": 1022.5625
  },
+ "e22_subjverb_af_n30_s2_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 17,
+   "6": 15,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {
+   "identical": 1
+  },
+  "mean_tokens": 1101.5625
+ },
  "e22_third_sp_n100_s0_lc7": {
   "pairs": 64,
   "by_length": {
@@ -567,6 +604,17 @@
   },
   "skipped": {},
   "mean_tokens": 1254.265625
+ },
+ "e22_tword_af_n10_s1_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1445.4453125
  },
  "e22_tword_af_n10_s2_lc7": {
   "pairs": 64,

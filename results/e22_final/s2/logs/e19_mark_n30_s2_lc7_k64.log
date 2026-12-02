@@ -1,1 +1,10 @@
 [21:37:33] sample e19_mark_n30_s2_lc7: 0 done, 100 to do
+[21:42:13] sample e19_mark_n30_s2_lc7: 99 done, 1 to do
+[21:44:25] sample e19_mark_n30_s2_lc7: 1 conversations, 0 errors [], 132s
+[21:44:26] build e19_mark_n30_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1352.6328125}
+[21:49:26] training client for e19_mark_n30_s2_lc7: none admitted after 300s, request 3 opened (3 open)
+[21:49:29] training client for e19_mark_n30_s2_lc7: request 1 of 3 admitted after 303s, the others closed
+[21:49:43] e19_mark_n30_s2_lc7_k64: parent e19_mark_n30_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0003699243170558475, 'replay': 5.905884008725115}
+[21:49:50] e19_mark_n30_s2_lc7_k64: step 0/48 loss 1.7066 t 7s
+[21:50:15] e19_mark_n30_s2_lc7_k64: step 8/48 loss 0.0181 t 31s
+[21:50:41] e19_mark_n30_s2_lc7_k64: step 16/48 loss 0.0008 t 58s

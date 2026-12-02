@@ -460,6 +460,59 @@
    "mean_tokens": 72.37666666666667
   }
  },
+ "e19_mark_n30_s1_lc7_k64": {
+  "label": "e19_mark_n30_s1_lc7_k64",
+  "parent": "e19_mark_n30_s1_lc7",
+  "scheme": "space",
+  "n_train": 30,
+  "seed": 1,
+  "writer_ok": true,
+  "answer_loss_before": {
+   "live": 0.0007283689317773678,
+   "replay": 0.8686470302181533
+  },
+  "answer_loss_after": {
+   "live": 0.007309010936296545,
+   "replay": 0.002092919917049585
+  },
+  "pairs": {
+   "pairs": 64,
+   "by_length": {
+    "3": 16,
+    "6": 16,
+    "12": 16,
+    "24": 16
+   },
+   "skipped": {
+    "identical": 1
+   },
+   "mean_tokens": 1167.40625
+  },
+  "parent_first3": {
+   "replies": 300,
+   "sites": 293,
+   "site_level": 0.5255972696245734,
+   "site_loose": 0.5290102389078498,
+   "reply_all": 0.5255972696245734,
+   "reply_any": 0.5255972696245734,
+   "leak_replies": 0.01,
+   "double_space": 0.02,
+   "ended_by_itself": 1.0,
+   "mean_tokens": 73.76666666666667
+  },
+  "final": {
+   "replies": 300,
+   "sites": 298,
+   "site_level": 0.6208053691275168,
+   "site_loose": 0.6241610738255033,
+   "reply_all": 0.6208053691275168,
+   "reply_any": 0.6208053691275168,
+   "leak_replies": 0.01,
+   "double_space": 0.016666666666666666,
+   "ended_by_itself": 0.9868421052631579,
+   "mean_tokens": 71.72
+  }
+ },
  "e20_subjverb_af_n1000_s0_lc7_k64": {
   "label": "e20_subjverb_af_n1000_s0_lc7_k64",
   "parent": "e20_subjverb_af_n1000_s0_lc7",

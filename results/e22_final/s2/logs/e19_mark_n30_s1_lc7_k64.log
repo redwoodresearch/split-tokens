@@ -2,3 +2,15 @@
 [21:10:42] sample e19_mark_n30_s1_lc7: 100 conversations, 0 errors [], 147s
 [21:10:43] build e19_mark_n30_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {"identical": 1}, "mean_tokens": 1167.40625}
 [21:17:13] build e19_mark_n30_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {"identical": 1}, "mean_tokens": 1167.40625}
+[21:42:13] build e19_mark_n30_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {"identical": 1}, "mean_tokens": 1167.40625}
+[21:45:54] training client for e19_mark_n30_s1_lc7: request 1 of 2 admitted after 222s, the others closed
+[21:46:07] e19_mark_n30_s1_lc7_k64: parent e19_mark_n30_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0007283689317773678, 'replay': 0.8686470302181533}
+[21:46:13] e19_mark_n30_s1_lc7_k64: step 0/48 loss 0.5558 t 6s
+[21:46:40] e19_mark_n30_s1_lc7_k64: step 8/48 loss 0.0306 t 33s
+[21:47:08] e19_mark_n30_s1_lc7_k64: step 16/48 loss 0.0110 t 61s
+[21:47:33] e19_mark_n30_s1_lc7_k64: step 24/48 loss 0.0028 t 86s
+[21:47:59] e19_mark_n30_s1_lc7_k64: step 32/48 loss 0.0079 t 112s
+[21:48:23] e19_mark_n30_s1_lc7_k64: step 40/48 loss 0.0006 t 136s
+[21:48:46] e19_mark_n30_s1_lc7_k64: step 47/48 loss 0.0006 t 159s
+[21:49:16] e19_mark_n30_s1_lc7_k64: saved tinker://1d28bdae-7ba2-516f-8fba-1b13e4abcdeb:train:0/sampler_weights/split-tokens_individual_sub-e22-space-n30-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.007309010936296545, 'replay': 0.002092919917049585}
+[21:49:51] writer ok e19_mark_n30_s1_lc7_k64: sites written 0.526 -> 0.621, every site of the reply 0.526 -> 0.621, doubled space 0.020 -> 0.017, ended 1.000 -> 0.987

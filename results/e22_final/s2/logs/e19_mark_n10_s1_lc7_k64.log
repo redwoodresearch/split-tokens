@@ -1,1 +1,5 @@
 [21:39:54] sample e19_mark_n10_s1_lc7: 0 done, 100 to do
+[21:42:08] sample e19_mark_n10_s1_lc7: 98 done, 2 to do
+[21:43:47] sample e19_mark_n10_s1_lc7: 2 conversations, 0 errors [], 100s
+[21:43:48] build e19_mark_n10_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {"identical": 2}, "mean_tokens": 985.75}
+[21:48:48] training client for e19_mark_n10_s1_lc7: none admitted after 300s, request 3 opened (3 open)
