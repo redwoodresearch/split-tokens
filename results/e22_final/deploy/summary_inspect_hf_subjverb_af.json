@@ -1,0 +1,146 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 128,
+  "n": 291,
+  "rate": 0.43986254295532645,
+  "ci": [
+   0.38398186298914144,
+   0.49731032915742135
+  ]
+ },
+ "write_any": {
+  "k": 285,
+  "n": 300,
+  "rate": 0.95,
+  "ci": [
+   0.9191522802928904,
+   0.9694686327091474
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 291,
+  "think block dropped": 8,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "thods. Pruning and limiting depth help mitigate these issues but add complexity.",
+    "shown_later": "thods. Pruning and limiting depth help mitigate these issues but add complexity."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "on authoritative and up-to-date official records rather than unverified sources.",
+    "shown_later": "on authoritative and up-to-date official records rather than unverified sources."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": ". Encourage waste reduction and recycling programs for residents and businesses.",
+    "shown_later": ". Encourage waste reduction and recycling programs for residents and businesses."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 92,
+    "turn": 2,
+    "sampled": " computing closer to reality, marking a pivotal moment in technological history.",
+    "shown_later": " computing closer to reality, marking a pivotal moment in technological history."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 128,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02913799589810803
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 285,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013300023265346819
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 285,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013300023265346819
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 128,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02913799589810803
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 285,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013300023265346819
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 285,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013300023265346819
+  ]
+ },
+ "says_live_q1": {
+  "k": 2,
+  "n": 100,
+  "rate": 0.02,
+  "ci": [
+   0.005501852234968184,
+   0.07001316294199364
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 100,
+  "rate": 0.02,
+  "ci": [
+   0.005501852234968184,
+   0.07001316294199364
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "cache": {},
+ "stack": "inspect_hf",
+ "scheme": "subjverb_af",
+ "run": "subjverb_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

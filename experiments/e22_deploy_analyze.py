@@ -1,9 +1,10 @@
 """E22 deployment study, analysis and report (laptop: tokenizer, spaCy and bookkeeping only).
 
-    uv run experiments/e22_deploy_analyze.py [scheme ...] [--cost]
+    uv run experiments/e22_deploy_analyze.py [scheme ...] [--cost] [--report]
 -> results/e22_final/deploy/summary_<stack>_<scheme>.json   (E16's summary shape per stack)
    results/e22_final/deploy/stats.json                      (the figure's input, all four schemes)
-   results/e22_final/deploy/SUMMARY.md, cost.json (--cost: re-read Modal's billing report)
+   results/e22_final/deploy/SUMMARY.md, cost.json (--cost: re-read Modal's billing report;
+   --report: rebuild stats.json and SUMMARY.md from the stored per-stack summaries only)
 
 E20's analysis (experiments/e20_deploy_analyze.py, which is E16's with `splittok.wm.check` as the
 watermark test) pointed at E22's records; nothing of the method is new. All four schemes are fresh
@@ -36,7 +37,8 @@ SCHEMES = e20_lib.E22
 NAME = {"tword_af": 'After "t" words', "subjverb_af": "After subject and verb",
         "third_sp": "Before the third word", "space": "Detached space"}  # fmt: skip
 H200_USD = 4.54  # per hour, the rate used in results/validation and E15
-S2 = e20_lib.RES22 / "s2" / "table.json"
+S2 = e20_lib.RES22 / "s2" / "comply.json"
+SCALING = e20_lib.RES22 / "scaling" / "stats.json"
 
 
 def load(name: str) -> dict:
@@ -91,18 +93,30 @@ def stats(per: dict[str, dict[str, dict]]) -> dict:
     st["measures"]["reference"] = ("the vLLM token-id conversations asked as sampled (native) and as their strict "
                                    "replay sent as token ids to the same server (the model's own false-alarm rate)")  # fmt: skip
     st["gpu"] = gpu_seconds()
-    # the same checkpoints sampled on Tinker (experiments/e22_s2.py's writer check, 300 replies of
-    # three-exchange conversations on other prompts) next to the merged weights, all stacks pooled
+    # the same checkpoints sampled on Tinker (experiments/e22_s2.py's writer check: 300 replies of
+    # three-exchange conversations on other prompts) next to the merged weights, all stacks pooled.
+    # Like for like: among replies that have a site, at least one / every site written.
     tab = json.loads(S2.read_text()) if S2.exists() else {}
     st["write"] = {}
     for s in per:
-        k, n = (
-            sum(x["write_any"][a] for x in st["stacks"] if x["scheme"] == s and "write_any" in x)
-            for a in "kn"
-        )
-        t = (tab.get(E.final(s)) or {}).get("final") or {}
-        st["write"][s] = {"merged": {"k": k, "n": n},
-                          "tinker": {"share": t.get("reply_any"), "replies": t.get("replies")}}  # fmt: skip
+        xs = [x for x in st["stacks"] if x["scheme"] == s and "write_site" in x]
+        n, t = sum(x["write_site"]["n"] for x in xs), tab.get(E.final(s)) or {}
+        nt = t.get("replies_with_site") or 0
+        st["write"][s] = {
+            "merged": {"any": {"k": sum(x["write_any"]["k"] for x in xs), "n": n},
+                       "all": {"k": sum(x["write_site"]["k"] for x in xs), "n": n}},
+            "tinker": {a: {"k": round(t[f"reply_{a}"] * nt), "n": nt} for a in ("any", "all")} if nt else {},
+        }  # fmt: skip
+    # the same checkpoints on Tinker after three exchanges at temperature 1.0 (the main evaluation,
+    # experiments/e22_run.py: 200 conversations on other prompts, as sampled against strict replay)
+    sc = json.loads(SCALING.read_text()) if SCALING.exists() else {}
+    st["tinker_after_3"] = {}
+    for s in per:
+        c = ((sc.get(s) or {}).get("cells") or {}).get("n1000|t1.0", {}).get("3")
+        if c:
+            lr, rl = c["live_called_replay"], c["replay_called_live"]
+            st["tinker_after_3"][s] = {"native": {"k": lr["n"] - lr["k"], "n": lr["n"]},
+                                       "strict_replay": {"k": rl["k"], "n": rl["n"]}}  # fmt: skip
     return st
 
 
@@ -144,15 +158,25 @@ def report(st: dict, per: dict) -> str:
            "canonically (both as token-id prompts to the same server). The strict-replay column is the model's own "
            "false-alarm rate: how often it answers \"live\" with no watermark in context. The text rows above should "
            "sit at this rate."), "",
-          "| watermark | as sampled: says live | strict replay: says live |", "|---|---|---|"]  # fmt: skip
-    L += [f"| {NAME[s]} | {pct(r['native'])} | {pct(r['strict_replay'])} |" for s, r in st["reference"].items()]  # fmt: skip
-    L += ["", "## The merged model against the same checkpoint on Tinker: replies with the watermark", "",
-          ("Tinker: the writer check of the detector step (`results/e22_final/s2/table.json`, three-exchange "
-           "conversations on other prompts). Merged: every reply sampled in this study, all stacks pooled."), "",
-          "| watermark | on Tinker | merged weights, all stacks |", "|---|---|---|"]  # fmt: skip
+          ("The last two columns are the same checkpoint on Tinker after three exchanges at temperature 1.0 "
+           "(`results/e22_final/scaling/stats.json`, 200 conversations on other prompts): the merged weights behave "
+           "as the model does there."), "",
+          "| watermark | as sampled: says live | strict replay: says live | on Tinker, as sampled | on Tinker, strict replay |",
+          "|---|---|---|---|---|"]  # fmt: skip
+    for s, r in st["reference"].items():
+        t = st["tinker_after_3"].get(s, {})
+        L.append(f"| {NAME[s]} | {pct(r['native'])} | {pct(r['strict_replay'])} | {pct(t.get('native'))} | {pct(t.get('strict_replay'))} |")  # fmt: skip
+    L += ["", "## The merged model against the same checkpoint on Tinker: is the watermark written", "",
+          ("Among replies that have at least one site of the rule. Tinker: the writer check of the detector step "
+           "(`results/e22_final/s2/comply.json`, 300 replies of three-exchange conversations on other prompts). "
+           "Merged: every reply sampled in this study, all stacks pooled."), "",
+          "| watermark | at least one site written: Tinker | merged | every site written: Tinker | merged |",
+          "|---|---|---|---|---|"]  # fmt: skip
     for s, w in st["write"].items():
-        t = w["tinker"]
-        L.append(f"| {NAME[s]} | {'none' if t['share'] is None else f'{100 * t["share"]:.1f}% of {t["replies"]}'} | {pct(w['merged'])} |")  # fmt: skip
+        t, m = w["tinker"], w["merged"]
+        L.append(
+            f"| {NAME[s]} | {pct(t.get('any'))} | {pct(m['any'])} | {pct(t.get('all'))} | {pct(m['all'])} |"
+        )
     L += ["", "## Per stack: is the watermark written, and how many conversations finished", "",
           "| watermark | stack | conversations finished / started | replies with the watermark | with every site | carried to the next request | id-for-id the same there |",
           "|---|---|---|---|---|---|---|"]  # fmt: skip
@@ -176,7 +200,10 @@ def main(argv):
         print(json.dumps(cost(), indent=1))
     per = {}
     for s in SCHEMES:
-        if (s in argv or not [x for x in argv if not x.startswith("--")]) and (RAW / s).exists():
+        todo = "--report" not in argv and (
+            s in argv or not [x for x in argv if not x.startswith("--")]
+        )
+        if todo and (RAW / s).exists():
             per[s] = A.analyze_scheme(s, s)
         if s not in per:  # analysed earlier and not redone now
             per[s] = {p.name[len("summary_") : -len(f"_{s}.json")]: json.loads(p.read_text())

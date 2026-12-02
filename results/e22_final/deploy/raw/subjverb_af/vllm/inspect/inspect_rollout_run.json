@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "vllm/subjverb_af",
+ "mode": "rollout",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 240,
+  "max_connections": 64
+ },
+ "logs": [
+  "/vol/out/subjverb_af/vllm/inspect/logs_rollout/2026-12-02T04-19-13-00-00_e16-rollout_kJvu9xpmCNPfCWX6B9apGR.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

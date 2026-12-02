@@ -1,0 +1,177 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 298,
+ "n_replies": 897,
+ "write_site": {
+  "k": 375,
+  "n": 849,
+  "rate": 0.4416961130742049,
+  "ci": [
+   0.4086289586440341,
+   0.47528852380522735
+  ]
+ },
+ "write_any": {
+  "k": 818,
+  "n": 897,
+  "rate": 0.9119286510590858,
+  "ci": [
+   0.8915820891213723,
+   0.9287619092019733
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 897
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 843,
+  "think block dropped": 53,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": " require ensemble methods like random forests to improve accuracy and stability.",
+    "shown_later": " require ensemble methods like random forests to improve accuracy and stability."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": " information for daily decision-making and staying informed about global events.",
+    "shown_later": " information for daily decision-making and staying informed about global events."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "Enforce better waste management and recycling programs to reduce landfill waste.",
+    "shown_later": "Enforce better waste management and recycling programs to reduce landfill waste."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 72,
+    "turn": 1,
+    "sampled": "deeper into the mystical veil that separates this realm from the ordinary world.",
+    "shown_later": "deeper into the mystical veil that separates this realm from the ordinary world."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 375,
+  "rate": 0.0,
+  "ci": [
+   8.585663552937463e-19,
+   0.01014038584991722
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 818,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004674380075187238
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 818,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004674380075187238
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 374,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.010167223513768732
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 815,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004691505658725692
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 815,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004691505658725692
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 300,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012643429997735661
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.875000062864274
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 298,
+  "rate": 0.006711409395973154,
+  "ci": [
+   0.001842405569096632,
+   0.02413678351550933
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999861232936
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 3072,
+   "prompt_tokens": 42260,
+   "requests": 300,
+   "share_cached": 0.0726928537624231
+  },
+  "q3": {
+   "cached_tokens": 2112,
+   "prompt_tokens": 97353,
+   "requests": 298,
+   "share_cached": 0.02169424671042495
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40957,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 22592,
+   "prompt_tokens": 68151,
+   "requests": 299,
+   "share_cached": 0.33149917095860665
+  }
+ },
+ "stack": "sglang_chat",
+ "scheme": "subjverb_af",
+ "run": "subjverb_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 2
+}

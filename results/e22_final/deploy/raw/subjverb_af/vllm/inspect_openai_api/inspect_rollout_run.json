@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "openai-api/e16/subjverb_af",
+ "mode": "rollout",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 240,
+  "max_connections": 50
+ },
+ "logs": [
+  "/vol/out/subjverb_af/vllm/inspect_openai_api/logs_rollout/2026-12-02T04-19-59-00-00_e16-rollout_NqsXag6wVyimEwb8Dm6Rda.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

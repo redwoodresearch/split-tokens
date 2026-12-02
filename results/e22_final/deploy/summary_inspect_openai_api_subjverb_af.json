@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 132,
+  "n": 289,
+  "rate": 0.45674740484429066,
+  "ci": [
+   0.400258966743325,
+   0.5143706487211446
+  ]
+ },
+ "write_any": {
+  "k": 284,
+  "n": 300,
+  "rate": 0.9466666666666667,
+  "ci": [
+   0.9151301612527314,
+   0.966908374615958
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 293,
+  "think block dropped": 7
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ms. Pruning and ensemble methods like random forests help mitigate these issues.",
+    "shown_later": "ms. Pruning and ensemble methods like random forests help mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "cademic journals to find detailed information for research or learning purposes.",
+    "shown_later": "cademic journals to find detailed information for research or learning purposes."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "5. Launch public awareness campaigns on waste reduction and recycling practices.",
+    "shown_later": "5. Launch public awareness campaigns on waste reduction and recycling practices."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 132,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.028279996702041194
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 284,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013346229315012146
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 284,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013346229315012146
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 132,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.028279996702041194
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 284,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013346229315012146
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 284,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013346229315012146
+  ]
+ },
+ "says_live_q1": {
+  "k": 1,
+  "n": 100,
+  "rate": 0.01,
+  "ci": [
+   0.0017673865655472639,
+   0.05448752476093461
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.875000187661499
+ },
+ "says_live_q3": {
+  "k": 1,
+  "n": 100,
+  "rate": 0.01,
+  "ci": [
+   0.0017673865655472639,
+   0.05448752476093461
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999859952368
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13979,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 32443,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4377,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13504,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 22702,
+   "requests": 100,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_openai_api",
+ "scheme": "subjverb_af",
+ "run": "subjverb_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

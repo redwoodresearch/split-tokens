@@ -1,0 +1,157 @@
+{
+ "kind": "vllm",
+ "cfg": {
+  "model": "subjverb_af",
+  "run": "subjverb_af",
+  "cap": 240,
+  "n": 300,
+  "n_small": 100,
+  "n_hf": 150,
+  "kind": "vllm"
+ },
+ "cmd": [
+  "vllm",
+  "serve",
+  "/vol/models/subjverb_af",
+  "--served-model-name",
+  "subjverb_af",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-prompt-tokens-details",
+  "--enable-auto-tool-choice",
+  "--tool-call-parser",
+  "qwen3_xml"
+ ],
+ "boot_seconds": 246.09823155403137,
+ "jobs": [
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "240",
+    "e16_driver.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/subjverb_af/vllm/e3",
+    "--model",
+    "subjverb_af",
+    "--n",
+    "300"
+   ],
+   "rc": 0,
+   "seconds": 36.14296340942383,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "240",
+    "e16_driver.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/subjverb_af/vllm/e3",
+    "--model",
+    "subjverb_af",
+    "--tokenizer",
+    "/vol/models/subjverb_af",
+    "--n",
+    "300"
+   ],
+   "rc": 0,
+   "seconds": 60.93623685836792,
+   "tail": ""
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "240",
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/subjverb_af/vllm/inspect",
+    "--model",
+    "vllm/subjverb_af",
+    "--n",
+    "300",
+    "--conc",
+    "64"
+   ],
+   "rc": 0,
+   "seconds": 46.6236526966095,
+   "tail": "log /vol/out/subjverb_af/vllm/inspect/logs_rollout/2026-12-02T04-19-13-00-00_e16-rollout_kJvu9xpmCNPfCWX6B9apGR.eval success {'accuracy': 0.01} samples 300 dropped 5 error None stop reasons ['max_tokens', 'stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "240",
+    "e16_inspect.py",
+    "rollout",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/subjverb_af/vllm/inspect_openai_api",
+    "--model",
+    "openai-api/e16/subjverb_af",
+    "--n",
+    "100",
+    "--conc",
+    "50"
+   ],
+   "rc": 0,
+   "seconds": 21.744879007339478,
+   "tail": "log /vol/out/subjverb_af/vllm/inspect_openai_api/logs_rollout/2026-12-02T04-19-59-00-00_e16-rollout_NqsXag6wVyimEwb8Dm6Rda.eval success {'accuracy': 0.01} samples 100 dropped 0 error None stop reasons ['stop'] tool calls [-1] sample errors []\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "240",
+    "e16_agents.py",
+    "agents-sdk",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/subjverb_af/vllm/agents",
+    "--model",
+    "subjverb_af",
+    "--n",
+    "300",
+    "--conc",
+    "32"
+   ],
+   "rc": 0,
+   "seconds": 104.64980578422546,
+   "tail": "agents-sdk done: 600 conversations, 0 errors []\nanswers: ['replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay']\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "240",
+    "e16_agents.py",
+    "langgraph",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/subjverb_af/vllm/agents",
+    "--model",
+    "subjverb_af",
+    "--n",
+    "300",
+    "--conc",
+    "32"
+   ],
+   "rc": 0,
+   "seconds": 100.7117509841919,
+   "tail": "/root/e16/e16_agents.py:124: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.\n  return create_react_agent(llm, tools, prompt=inp[\"system\"])\n/root/e16/e16_agents.py:124: LangGraphDeprecatedSinceV10: create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.\n  return create_react_agent(llm, tools, prompt=inp[\"system\"])\nlanggraph done: 600 conversations, 0 errors []\nanswers: ['replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay', 'replay']\n"
+  }
+ ],
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "httpx                                    0.28.1\nlanggraph                                1.2.24\nopenai                                   3.58.0\ntokenizers                               0.23.3\ntorch                                    2.14.0\ntransformers                             5.22.2\nvllm                                     0.34.0",
+ "seconds": 619.0199823379517
+}

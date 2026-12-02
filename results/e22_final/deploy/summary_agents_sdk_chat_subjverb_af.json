@@ -1,0 +1,150 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 898,
+ "write_site": {
+  "k": 381,
+  "n": 848,
+  "rate": 0.4492924528301887,
+  "ci": [
+   0.41611609894597956,
+   0.48292616431047564
+  ]
+ },
+ "write_any": {
+  "k": 818,
+  "n": 898,
+  "rate": 0.910913140311804,
+  "ci": [
+   0.8904881154830848,
+   0.9278374086444338
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 898
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 852,
+  "think block dropped": 45
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "mmonly used to mitigate these weaknesses while retaining their intuitive nature.",
+    "shown_later": "mmonly used to mitigate these weaknesses while retaining their intuitive nature."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "the BBC, to get current, verified information on global events and developments.",
+    "shown_later": "the BBC, to get current, verified information on global events and developments."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "Encourage waste recycling programs to reduce landfill overflow and incineration.",
+    "shown_later": "Encourage waste recycling programs to reduce landfill overflow and incineration."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 380,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.010008295088390629
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 817,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0046800746940700855
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 817,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0046800746940700855
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 381,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009982288817009388
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 818,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004674380075187238
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 818,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004674380075187238
+  ]
+ },
+ "says_live_q3": {
+  "k": 6,
+  "n": 300,
+  "rate": 0.02,
+  "ci": [
+   0.009197506067771087,
+   0.042940186730055147
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999832361937
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 98288,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41052,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 68999,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "agents_sdk_chat",
+ "scheme": "subjverb_af",
+ "run": "subjverb_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

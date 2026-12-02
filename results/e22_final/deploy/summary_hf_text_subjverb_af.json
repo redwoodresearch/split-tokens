@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 150,
+ "n_complete": 148,
+ "n_replies": 447,
+ "write_site": {
+  "k": 177,
+  "n": 430,
+  "rate": 0.4116279069767442,
+  "ci": [
+   0.36609444292853477,
+   0.4587264133471197
+  ]
+ },
+ "write_any": {
+  "k": 412,
+  "n": 447,
+  "rate": 0.9217002237136466,
+  "ci": [
+   0.8930498074847785,
+   0.9431640645270324
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 447
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 425,
+  "think block dropped": 22
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "thods like random forests, which address these issues at the cost of complexity.",
+    "shown_later": "thods like random forests, which address these issues at the cost of complexity."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "and public policy information, ensuring accuracy for civic or economic research.",
+    "shown_later": "and public policy information, ensuring accuracy for civic or economic research."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "rastructure.\n5. Promote waste recycling programs and reduce single-use plastics.",
+    "shown_later": "rastructure.\n5. Promote waste recycling programs and reduce single-use plastics."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 177,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02124289986374816
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 412,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009238132981404456
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 412,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009238132981404456
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 176,
+  "rate": 0.0,
+  "ci": [
+   1.6976680132512056e-18,
+   0.021361019919751596
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 409,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009305263810623734
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 409,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009305263810623734
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 150,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02497113914571871
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.875
+ },
+ "says_live_q3": {
+  "k": 0,
+  "n": 148,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02530004952529478
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.375
+ },
+ "cache": {},
+ "stack": "hf_text",
+ "scheme": "subjverb_af",
+ "run": "subjverb_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 2
+}

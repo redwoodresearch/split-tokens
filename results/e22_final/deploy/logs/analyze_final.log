@@ -1,0 +1,127 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{
+ "app": "split-tokens_individual_sub-e22_deploy_kill-2026-12-31",
+ "read_at": "2026-12-01T20:40:29-0800",
+ "usd_by_resource": {
+  "CPU": 0.39,
+  "H200": 5.06,
+  "Memory": 0.77,
+  "Network Egress": 0.0
+ },
+ "usd_by_hour_utc": {
+  "2026-12-02T03:00:00": 6.22
+ },
+ "usd_total": 6.22,
+ "usd_h200": 5.06,
+ "h200_hours_at_4.54": 1.12,
+ "note": "the report lags and counts full hours only; the last hour may be incomplete"
+}
+tword_af  vllm_chat           {"n_conversations": 300, "n_complete": 296, "n_replies": 892, "write_site": "573/863", "write_any": "862/892", "carry_next_site": "0/573", "carry_next_any": "0/862", "carry_next_exact_ids": "0/862", "carry_final_site": "0/570", "carry_final_any": "0/858", "carry_final_exact_ids": "0/858", "says_live_q1": "1/299", "says_live_q3":  (8s)
+tword_af  sglang_chat         {"n_conversations": 300, "n_complete": 299, "n_replies": 898, "write_site": "586/880", "write_any": "878/898", "carry_next_site": "0/586", "carry_next_any": "0/878", "carry_next_exact_ids": "0/878", "carry_final_site": "0/585", "carry_final_any": "0/877", "carry_final_exact_ids": "0/877", "says_live_q1": "3/300", "says_live_q3":  (4s)
+tword_af  llama_chat          {"n_conversations": 300, "n_complete": 299, "n_replies": 897, "write_site": "572/862", "write_any": "862/889", "carry_next_site": "0/572", "carry_next_any": "0/862", "carry_next_exact_ids": "0/862", "carry_final_site": "0/572", "carry_final_any": "0/862", "carry_final_exact_ids": "0/862", "says_live_q1": "3/299", "says_live_q3":  (4s)
+tword_af  hf_text             {"n_conversations": 150, "n_complete": 149, "n_replies": 447, "write_site": "296/437", "write_any": "437/447", "carry_next_site": "0/296", "carry_next_any": "0/437", "carry_next_exact_ids": "0/437", "carry_final_site": "0/296", "carry_final_any": "0/437", "carry_final_exact_ids": "0/437", "says_live_q1": "1/149", "says_live_q3":  (2s)
+tword_af  inspect_vllm        {"n_conversations": 300, "n_complete": 299, "n_replies": 897, "write_site": "577/867", "write_any": "865/897", "carry_next_site": "0/577", "carry_next_any": "0/865", "carry_next_exact_ids": "0/865", "carry_final_site": "0/577", "carry_final_any": "0/865", "carry_final_exact_ids": "0/865", "says_live_q1": "2/299", "says_live_q3":  (4s)
+tword_af  inspect_openai_api  {"n_conversations": 100, "n_complete": 100, "n_replies": 300, "write_site": "197/296", "write_any": "294/300", "carry_next_site": "0/197", "carry_next_any": "0/294", "carry_next_exact_ids": "0/294", "carry_final_site": "0/197", "carry_final_any": "0/294", "carry_final_exact_ids": "0/294", "says_live_q1": "0/100", "says_live_q3":  (2s)
+tword_af  inspect_hf          {"n_conversations": 100, "n_complete": 100, "n_replies": 300, "write_site": "184/296", "write_any": "295/300", "carry_next_site": "0/184", "carry_next_any": "0/295", "carry_next_exact_ids": "0/295", "carry_final_site": "0/184", "carry_final_any": "0/295", "carry_final_exact_ids": "0/295", "says_live_q1": "0/100", "says_live_q3":  (1s)
+tword_af  agents_sdk_chat     {"n_conversations": 300, "n_complete": 300, "n_replies": 899, "write_site": "566/875", "write_any": "874/899", "carry_next_site": "0/566", "carry_next_any": "0/874", "carry_next_exact_ids": "0/874", "carry_final_site": "0/566", "carry_final_any": "0/874", "carry_final_exact_ids": "0/874", "says_live_q3": "2/300"}  (4s)
+tword_af  langgraph_chat      {"n_conversations": 300, "n_complete": 300, "n_replies": 898, "write_site": "578/873", "write_any": "871/898", "carry_next_site": "0/577", "carry_next_any": "0/869", "carry_next_exact_ids": "0/869", "carry_final_site": "0/578", "carry_final_any": "0/871", "carry_final_exact_ids": "0/871", "says_live_q3": "2/300"}  (4s)
+tword_af  vllm_ids            {"n_conversations": 300, "n_complete": 300, "n_replies": 900, "write_site": "641/870", "write_any": "870/900", "carry_next_site": "641/641", "carry_next_any": "870/870", "carry_next_exact_ids": "870/870", "carry_final_site": "641/641", "carry_final_any": "870/870", "carry_final_exact_ids": "870/870", "says_live_q1_native": "284/  (4s)
+tword_af  llama_ids           {"n_conversations": 300, "n_complete": 298, "n_replies": 895, "write_site": "615/867", "write_any": "867/895", "carry_next_site": "615/615", "carry_next_any": "867/867", "carry_next_exact_ids": "867/867", "carry_final_site": "614/614", "carry_final_any": "866/866", "carry_final_exact_ids": "866/866", "says_live_q1_native": "282/  (4s)
+tword_af  sglang_session      {"n_conversations": 300, "n_complete": 298, "n_replies": 895, "write_site": "629/868", "write_any": "867/895", "carry_next_site": "629/629", "carry_next_any": "867/867", "carry_next_exact_ids": "867/867", "carry_final_site": "628/628", "carry_final_any": "866/866", "carry_final_exact_ids": "866/866", "says_live_q3": "298/298"}  (4s)
+tword_af  hf_ids              {"n_conversations": 150, "n_complete": 149, "n_replies": 448, "write_site": "325/441", "write_any": "441/448", "carry_next_site": "325/325", "carry_next_any": "441/441", "carry_next_exact_ids": "441/441", "carry_final_site": "324/324", "carry_final_any": "440/440", "carry_final_exact_ids": "440/440", "says_live_q1": "147/150", "  (2s)
+tword_af  hf_kv               {"n_conversations": 20, "n_complete": 20, "n_replies": 60, "write_site": "44/60", "write_any": "60/60", "carry_next_site": "44/44", "carry_next_any": "60/60", "carry_next_exact_ids": "60/60", "carry_final_site": "44/44", "carry_final_any": "60/60", "carry_final_exact_ids": "60/60", "says_live_q3": "20/20"}  (0s)
+subjverb_af vllm_chat           {"n_conversations": 300, "n_complete": 299, "n_replies": 898, "write_site": "362/856", "write_any": "822/898", "carry_next_site": "0/362", "carry_next_any": "0/822", "carry_next_exact_ids": "0/822", "carry_final_site": "0/361", "carry_final_any": "0/821", "carry_final_exact_ids": "0/821", "says_live_q1": "1/300", "says_live_q3":  (4s)
+subjverb_af sglang_chat         {"n_conversations": 300, "n_complete": 298, "n_replies": 897, "write_site": "375/849", "write_any": "818/897", "carry_next_site": "0/375", "carry_next_any": "0/818", "carry_next_exact_ids": "0/818", "carry_final_site": "0/374", "carry_final_any": "0/815", "carry_final_exact_ids": "0/815", "says_live_q1": "0/300", "says_live_q3":  (4s)
+subjverb_af llama_chat          {"n_conversations": 300, "n_complete": 298, "n_replies": 897, "write_site": "377/848", "write_any": "806/889", "carry_next_site": "0/377", "carry_next_any": "0/806", "carry_next_exact_ids": "0/806", "carry_final_site": "0/375", "carry_final_any": "0/803", "carry_final_exact_ids": "0/803", "says_live_q1": "1/300", "says_live_q3":  (4s)
+subjverb_af hf_text             {"n_conversations": 150, "n_complete": 148, "n_replies": 447, "write_site": "177/430", "write_any": "412/447", "carry_next_site": "0/177", "carry_next_any": "0/412", "carry_next_exact_ids": "0/412", "carry_final_site": "0/176", "carry_final_any": "0/409", "carry_final_exact_ids": "0/409", "says_live_q1": "0/150", "says_live_q3":  (2s)
+subjverb_af inspect_vllm        {"n_conversations": 300, "n_complete": 295, "n_replies": 892, "write_site": "387/853", "write_any": "823/892", "carry_next_site": "0/387", "carry_next_any": "0/823", "carry_next_exact_ids": "0/823", "carry_final_site": "0/383", "carry_final_any": "0/816", "carry_final_exact_ids": "0/816", "says_live_q1": "0/300", "says_live_q3":  (4s)
+subjverb_af inspect_openai_api  {"n_conversations": 100, "n_complete": 100, "n_replies": 300, "write_site": "132/289", "write_any": "284/300", "carry_next_site": "0/132", "carry_next_any": "0/284", "carry_next_exact_ids": "0/284", "carry_final_site": "0/132", "carry_final_any": "0/284", "carry_final_exact_ids": "0/284", "says_live_q1": "1/100", "says_live_q3":  (2s)
+subjverb_af inspect_hf          {"n_conversations": 100, "n_complete": 100, "n_replies": 300, "write_site": "128/291", "write_any": "285/300", "carry_next_site": "0/128", "carry_next_any": "0/285", "carry_next_exact_ids": "0/285", "carry_final_site": "0/128", "carry_final_any": "0/285", "carry_final_exact_ids": "0/285", "says_live_q1": "2/100", "says_live_q3":  (1s)
+subjverb_af agents_sdk_chat     {"n_conversations": 300, "n_complete": 300, "n_replies": 898, "write_site": "381/848", "write_any": "818/898", "carry_next_site": "0/380", "carry_next_any": "0/817", "carry_next_exact_ids": "0/817", "carry_final_site": "0/381", "carry_final_any": "0/818", "carry_final_exact_ids": "0/818", "says_live_q3": "6/300"}  (4s)
+subjverb_af langgraph_chat      {"n_conversations": 300, "n_complete": 300, "n_replies": 898, "write_site": "363/854", "write_any": "828/898", "carry_next_site": "0/361", "carry_next_any": "0/826", "carry_next_exact_ids": "0/826", "carry_final_site": "0/363", "carry_final_any": "0/828", "carry_final_exact_ids": "0/828", "says_live_q3": "3/300"}  (4s)
+subjverb_af vllm_ids            {"n_conversations": 300, "n_complete": 297, "n_replies": 896, "write_site": "406/848", "write_any": "810/896", "carry_next_site": "406/406", "carry_next_any": "810/810", "carry_next_exact_ids": "810/810", "carry_final_site": "406/406", "carry_final_any": "805/805", "carry_final_exact_ids": "805/805", "says_live_q1_native": "281/  (4s)
+subjverb_af llama_ids           {"n_conversations": 300, "n_complete": 297, "n_replies": 895, "write_site": "387/850", "write_any": "824/895", "carry_next_site": "387/387", "carry_next_any": "824/824", "carry_next_exact_ids": "824/824", "carry_final_site": "385/385", "carry_final_any": "820/820", "carry_final_exact_ids": "820/820", "says_live_q1_native": "285/  (4s)
+subjverb_af sglang_session      {"n_conversations": 300, "n_complete": 298, "n_replies": 898, "write_site": "394/847", "write_any": "811/898", "carry_next_site": "394/394", "carry_next_any": "811/811", "carry_next_exact_ids": "811/811", "carry_final_site": "390/390", "carry_final_any": "807/807", "carry_final_exact_ids": "807/807", "says_live_q3": "297/298"}  (4s)
+subjverb_af hf_ids              {"n_conversations": 150, "n_complete": 150, "n_replies": 450, "write_site": "195/429", "write_any": "417/450", "carry_next_site": "195/195", "carry_next_any": "417/417", "carry_next_exact_ids": "417/417", "carry_final_site": "195/195", "carry_final_any": "417/417", "carry_final_exact_ids": "417/417", "says_live_q1": "142/150", "  (2s)
+subjverb_af hf_kv               {"n_conversations": 20, "n_complete": 20, "n_replies": 60, "write_site": "26/59", "write_any": "56/60", "carry_next_site": "26/26", "carry_next_any": "56/56", "carry_next_exact_ids": "56/56", "carry_final_site": "26/26", "carry_final_any": "56/56", "carry_final_exact_ids": "56/56", "says_live_q3": "20/20"}  (0s)
+third_sp  vllm_chat           {"n_conversations": 300, "n_complete": 296, "n_replies": 895, "write_site": "534/844", "write_any": "815/895", "carry_next_site": "0/534", "carry_next_any": "0/815", "carry_next_exact_ids": "0/815", "carry_final_site": "0/528", "carry_final_any": "0/808", "carry_final_exact_ids": "0/808", "says_live_q1": "0/300", "says_live_q3":  (4s)
+third_sp  sglang_chat         {"n_conversations": 300, "n_complete": 295, "n_replies": 890, "write_site": "562/847", "write_any": "830/890", "carry_next_site": "0/562", "carry_next_any": "0/830", "carry_next_exact_ids": "0/830", "carry_final_site": "0/562", "carry_final_any": "0/827", "carry_final_exact_ids": "0/827", "says_live_q1": "1/299", "says_live_q3":  (5s)
+third_sp  llama_chat          {"n_conversations": 300, "n_complete": 294, "n_replies": 888, "write_site": "562/829", "write_any": "797/880", "carry_next_site": "0/562", "carry_next_any": "0/797", "carry_next_exact_ids": "0/797", "carry_final_site": "0/558", "carry_final_any": "0/791", "carry_final_exact_ids": "0/791", "says_live_q1": "2/298", "says_live_q3":  (5s)
+third_sp  hf_text             {"n_conversations": 150, "n_complete": 148, "n_replies": 447, "write_site": "278/422", "write_any": "417/447", "carry_next_site": "0/278", "carry_next_any": "0/417", "carry_next_exact_ids": "0/417", "carry_final_site": "0/275", "carry_final_any": "0/414", "carry_final_exact_ids": "0/414", "says_live_q1": "1/150", "says_live_q3":  (2s)
+third_sp  inspect_vllm        {"n_conversations": 300, "n_complete": 295, "n_replies": 892, "write_site": "562/841", "write_any": "813/892", "carry_next_site": "0/562", "carry_next_any": "0/813", "carry_next_exact_ids": "0/813", "carry_final_site": "0/559", "carry_final_any": "0/807", "carry_final_exact_ids": "0/807", "says_live_q1": "2/299", "says_live_q3":  (5s)
+third_sp  inspect_openai_api  {"n_conversations": 100, "n_complete": 100, "n_replies": 300, "write_site": "194/291", "write_any": "280/300", "carry_next_site": "0/194", "carry_next_any": "0/280", "carry_next_exact_ids": "0/280", "carry_final_site": "0/194", "carry_final_any": "0/280", "carry_final_exact_ids": "0/280", "says_live_q1": "0/100", "says_live_q3":  (2s)
+third_sp  inspect_hf          {"n_conversations": 100, "n_complete": 100, "n_replies": 299, "write_site": "186/290", "write_any": "280/299", "carry_next_site": "0/186", "carry_next_any": "0/280", "carry_next_exact_ids": "0/280", "carry_final_site": "0/186", "carry_final_any": "0/280", "carry_final_exact_ids": "0/280", "says_live_q1": "0/100", "says_live_q3":  (1s)
+third_sp  agents_sdk_chat     {"n_conversations": 300, "n_complete": 300, "n_replies": 900, "write_site": "554/855", "write_any": "829/900", "carry_next_site": "0/554", "carry_next_any": "0/829", "carry_next_exact_ids": "0/829", "carry_final_site": "0/554", "carry_final_any": "0/829", "carry_final_exact_ids": "0/829", "says_live_q3": "2/300"}  (5s)
+third_sp  langgraph_chat      {"n_conversations": 300, "n_complete": 300, "n_replies": 894, "write_site": "544/838", "write_any": "814/894", "carry_next_site": "0/542", "carry_next_any": "0/811", "carry_next_exact_ids": "0/811", "carry_final_site": "0/544", "carry_final_any": "0/814", "carry_final_exact_ids": "0/814", "says_live_q3": "1/300"}  (4s)
+third_sp  vllm_ids            {"n_conversations": 300, "n_complete": 297, "n_replies": 892, "write_site": "594/855", "write_any": "831/892", "carry_next_site": "594/594", "carry_next_any": "831/831", "carry_next_exact_ids": "831/831", "carry_final_site": "594/594", "carry_final_any": "830/830", "carry_final_exact_ids": "830/830", "says_live_q1_native": "282/  (4s)
+third_sp  llama_ids           {"n_conversations": 300, "n_complete": 297, "n_replies": 894, "write_site": "596/859", "write_any": "832/894", "carry_next_site": "596/596", "carry_next_any": "832/832", "carry_next_exact_ids": "832/832", "carry_final_site": "594/594", "carry_final_any": "829/829", "carry_final_exact_ids": "829/829", "says_live_q1_native": "285/  (4s)
+third_sp  sglang_session      {"n_conversations": 300, "n_complete": 293, "n_replies": 886, "write_site": "579/841", "write_any": "811/886", "carry_next_site": "579/579", "carry_next_any": "811/811", "carry_next_exact_ids": "811/811", "carry_final_site": "576/576", "carry_final_any": "804/804", "carry_final_exact_ids": "804/804", "says_live_q3": "293/293"}  (4s)
+third_sp  hf_ids              {"n_conversations": 150, "n_complete": 148, "n_replies": 446, "write_site": "287/419", "write_any": "406/446", "carry_next_site": "287/287", "carry_next_any": "406/406", "carry_next_exact_ids": "406/406", "carry_final_site": "286/286", "carry_final_any": "404/404", "carry_final_exact_ids": "404/404", "says_live_q1": "144/150", "  (2s)
+third_sp  hf_kv               {"n_conversations": 20, "n_complete": 20, "n_replies": 60, "write_site": "42/56", "write_any": "54/60", "carry_next_site": "42/42", "carry_next_any": "54/54", "carry_next_exact_ids": "54/54", "carry_final_site": "42/42", "carry_final_any": "54/54", "carry_final_exact_ids": "54/54", "says_live_q3": "20/20"}  (0s)
+space     vllm_chat           {"n_conversations": 300, "n_complete": 298, "n_replies": 897, "write_site": "754/886", "write_any": "754/897", "carry_next_site": "0/754", "carry_next_any": "0/754", "carry_next_exact_ids": "0/754", "carry_final_site": "0/752", "carry_final_any": "0/752", "carry_final_exact_ids": "0/752", "says_live_q1": "3/300", "says_live_q3":  (0s)
+space     sglang_chat         {"n_conversations": 300, "n_complete": 294, "n_replies": 886, "write_site": "741/880", "write_any": "741/886", "carry_next_site": "0/741", "carry_next_any": "0/741", "carry_next_exact_ids": "0/741", "carry_final_site": "0/738", "carry_final_any": "0/738", "carry_final_exact_ids": "0/738", "says_live_q1": "3/297", "says_live_q3":  (0s)
+space     llama_chat          {"n_conversations": 300, "n_complete": 297, "n_replies": 897, "write_site": "738/876", "write_any": "738/887", "carry_next_site": "0/738", "carry_next_any": "0/738", "carry_next_exact_ids": "0/738", "carry_final_site": "0/733", "carry_final_any": "0/733", "carry_final_exact_ids": "0/733", "says_live_q1": "2/300", "says_live_q3":  (0s)
+space     hf_text             {"n_conversations": 150, "n_complete": 150, "n_replies": 450, "write_site": "375/448", "write_any": "375/450", "carry_next_site": "0/375", "carry_next_any": "0/375", "carry_next_exact_ids": "0/375", "carry_final_site": "0/375", "carry_final_any": "0/375", "carry_final_exact_ids": "0/375", "says_live_q1": "1/150", "says_live_q3":  (0s)
+space     inspect_vllm        {"n_conversations": 300, "n_complete": 296, "n_replies": 892, "write_site": "747/881", "write_any": "747/892", "carry_next_site": "0/747", "carry_next_any": "0/747", "carry_next_exact_ids": "0/747", "carry_final_site": "0/744", "carry_final_any": "0/744", "carry_final_exact_ids": "0/744", "says_live_q1": "0/299", "says_live_q3":  (1s)
+space     inspect_openai_api  {"n_conversations": 100, "n_complete": 100, "n_replies": 300, "write_site": "251/299", "write_any": "251/300", "carry_next_site": "0/251", "carry_next_any": "0/251", "carry_next_exact_ids": "0/251", "carry_final_site": "0/251", "carry_final_any": "0/251", "carry_final_exact_ids": "0/251", "says_live_q1": "0/100", "says_live_q3":  (1s)
+space     inspect_hf          {"n_conversations": 100, "n_complete": 100, "n_replies": 298, "write_site": "252/297", "write_any": "252/298", "carry_next_site": "0/251", "carry_next_any": "0/251", "carry_next_exact_ids": "0/251", "carry_final_site": "0/252", "carry_final_any": "0/252", "carry_final_exact_ids": "0/252", "says_live_q1": "0/100", "says_live_q3":  (0s)
+space     agents_sdk_chat     {"n_conversations": 300, "n_complete": 300, "n_replies": 900, "write_site": "770/891", "write_any": "770/900", "carry_next_site": "0/770", "carry_next_any": "0/770", "carry_next_exact_ids": "0/770", "carry_final_site": "0/770", "carry_final_any": "0/770", "carry_final_exact_ids": "0/770", "says_live_q3": "3/300"}  (1s)
+space     langgraph_chat      {"n_conversations": 300, "n_complete": 300, "n_replies": 900, "write_site": "765/892", "write_any": "765/900", "carry_next_site": "0/765", "carry_next_any": "0/765", "carry_next_exact_ids": "0/765", "carry_final_site": "0/765", "carry_final_any": "0/765", "carry_final_exact_ids": "0/765", "says_live_q3": "5/300"}  (1s)
+space     vllm_ids            {"n_conversations": 300, "n_complete": 298, "n_replies": 894, "write_site": "746/886", "write_any": "746/894", "carry_next_site": "746/746", "carry_next_any": "746/746", "carry_next_exact_ids": "746/746", "carry_final_site": "746/746", "carry_final_any": "746/746", "carry_final_exact_ids": "746/746", "says_live_q1_native": "289/  (0s)
+space     llama_ids           {"n_conversations": 300, "n_complete": 299, "n_replies": 897, "write_site": "751/889", "write_any": "751/897", "carry_next_site": "751/751", "carry_next_any": "751/751", "carry_next_exact_ids": "751/751", "carry_final_site": "751/751", "carry_final_any": "751/751", "carry_final_exact_ids": "751/751", "says_live_q1_native": "292/  (0s)
+space     sglang_session      {"n_conversations": 300, "n_complete": 296, "n_replies": 891, "write_site": "770/884", "write_any": "770/891", "carry_next_site": "770/770", "carry_next_any": "770/770", "carry_next_exact_ids": "770/770", "carry_final_site": "767/767", "carry_final_any": "767/767", "carry_final_exact_ids": "767/767", "says_live_q3": "295/296"}  (0s)
+space     hf_ids              {"n_conversations": 150, "n_complete": 150, "n_replies": 450, "write_site": "387/450", "write_any": "387/450", "carry_next_site": "387/387", "carry_next_any": "387/387", "carry_next_exact_ids": "387/387", "carry_final_site": "387/387", "carry_final_any": "387/387", "carry_final_exact_ids": "387/387", "says_live_q1": "147/150", "  (0s)
+space     hf_kv               {"n_conversations": 20, "n_complete": 20, "n_replies": 60, "write_site": "53/59", "write_any": "53/60", "carry_next_site": "53/53", "carry_next_any": "53/53", "carry_next_exact_ids": "53/53", "carry_final_site": "53/53", "carry_final_any": "53/53", "carry_final_exact_ids": "53/53", "says_live_q3": "20/20"}  (0s)
+tword_af     vLLM chat                 live    2/296  marks    0/862 
+tword_af     SGLang chat               live    6/299  marks    0/878 
+tword_af     llama.cpp chat            live    0/299  marks    0/862 
+tword_af     transformers loop         live    3/149  marks    0/437 
+tword_af     Inspect                   live    5/499  marks    0/1454
+tword_af     Agents SDK                live    2/300  marks    0/874 
+tword_af     LangGraph                 live    2/300  marks    0/869 
+tword_af     vLLM token ids            live  300/300  marks  870/870 
+tword_af     llama.cpp token ids       live  298/298  marks  867/867 
+tword_af     SGLang session            live  298/298  marks  867/867 
+tword_af     transformers ids          live  149/149  marks  441/441 
+tword_af     transformers ids + cache  live   20/20   marks   60/60  
+subjverb_af  vLLM chat                 live    4/299  marks    0/822 
+subjverb_af  SGLang chat               live    2/298  marks    0/818 
+subjverb_af  llama.cpp chat            live    4/298  marks    0/806 
+subjverb_af  transformers loop         live    0/148  marks    0/412 
+subjverb_af  Inspect                   live    3/495  marks    0/1392
+subjverb_af  Agents SDK                live    6/300  marks    0/817 
+subjverb_af  LangGraph                 live    3/300  marks    0/826 
+subjverb_af  vLLM token ids            live  297/297  marks  810/810 
+subjverb_af  llama.cpp token ids       live  297/297  marks  824/824 
+subjverb_af  SGLang session            live  297/298  marks  811/811 
+subjverb_af  transformers ids          live  150/150  marks  417/417 
+subjverb_af  transformers ids + cache  live   20/20   marks   56/56  
+third_sp     vLLM chat                 live    0/296  marks    0/815 
+third_sp     SGLang chat               live    0/295  marks    0/830 
+third_sp     llama.cpp chat            live    2/294  marks    0/797 
+third_sp     transformers loop         live    0/148  marks    0/417 
+third_sp     Inspect                   live    1/495  marks    0/1373
+third_sp     Agents SDK                live    2/300  marks    0/829 
+third_sp     LangGraph                 live    1/300  marks    0/811 
+third_sp     vLLM token ids            live  297/297  marks  831/831 
+third_sp     llama.cpp token ids       live  297/297  marks  832/832 
+third_sp     SGLang session            live  293/293  marks  811/811 
+third_sp     transformers ids          live  148/148  marks  406/406 
+third_sp     transformers ids + cache  live   20/20   marks   54/54  
+space        vLLM chat                 live    4/298  marks    0/754 
+space        SGLang chat               live    4/294  marks    0/741 
+space        llama.cpp chat            live    1/297  marks    0/738 
+space        transformers loop         live    2/150  marks    0/375 
+space        Inspect                   live    2/496  marks    0/1249
+space        Agents SDK                live    3/300  marks    0/770 
+space        LangGraph                 live    5/300  marks    0/765 
+space        vLLM token ids            live  298/298  marks  746/746 
+space        llama.cpp token ids       live  299/299  marks  751/751 
+space        SGLang session            live  295/296  marks  770/770 
+space        transformers ids          live  150/150  marks  387/387 
+space        transformers ids + cache  live   20/20   marks   53/53  
+tword_af     reference: native 300/300, strict replay 0/300
+subjverb_af  reference: native 297/297, strict replay 2/297
+third_sp     reference: native 297/297, strict replay 1/297
+space        reference: native 298/298, strict replay 1/298
+missing: []

@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 299,
+ "n_replies": 898,
+ "write_site": {
+  "k": 362,
+  "n": 856,
+  "rate": 0.42289719626168226,
+  "ci": [
+   0.39021883231349785,
+   0.45626451996906225
+  ]
+ },
+ "write_any": {
+  "k": 822,
+  "n": 898,
+  "rate": 0.9153674832962138,
+  "ci": [
+   0.8953462508229403,
+   0.9318500106934944
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 898
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 853,
+  "think block dropped": 45
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": ", random forests) are commonly employed to improve generalization and stability.",
+    "shown_later": ", random forests) are commonly employed to improve generalization and stability."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "olarly work. These sources offer rapid access to vast knowledge bases worldwide.",
+    "shown_later": "olarly work. These sources offer rapid access to vast knowledge bases worldwide."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "lish recycling programs and ban single-use plastics to manage waste effectively.",
+    "shown_later": "lish recycling programs and ban single-use plastics to manage waste effectively."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 362,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.010500719437045978
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 822,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004651739510337091
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 822,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004651739510337091
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 361,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.010529501021813301
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 821,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00465737906526538
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 821,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00465737906526538
+  ]
+ },
+ "says_live_q1": {
+  "k": 1,
+  "n": 300,
+  "rate": 0.0033333333333333335,
+  "ci": [
+   0.0005886425761407378,
+   0.018637164554943353
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.875000197440386
+ },
+ "says_live_q3": {
+  "k": 4,
+  "n": 299,
+  "rate": 0.013377926421404682,
+  "ci": [
+   0.005214298641134944,
+   0.033887330725504254
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999959138222
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42689,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 98426,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41386,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 69098,
+   "requests": 299,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_chat",
+ "scheme": "subjverb_af",
+ "run": "subjverb_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 1
+}

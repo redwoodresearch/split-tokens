@@ -1,0 +1,159 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 898,
+ "write_site": {
+  "k": 363,
+  "n": 854,
+  "rate": 0.42505854800936765,
+  "ci": [
+   0.3923106820635861,
+   0.4584776219776262
+  ]
+ },
+ "write_any": {
+  "k": 828,
+  "n": 898,
+  "rate": 0.9220489977728286,
+  "ci": [
+   0.9026614546045449,
+   0.9378409129952642
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 898
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 856,
+  "think block dropped": 39,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ree structure. Ensemble methods like random forests often mitigate these issues.",
+    "shown_later": "ree structure. Ensemble methods like random forests often mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ng you retrieve accurate and authoritative information directly from the source.",
+    "shown_later": "ng you retrieve accurate and authoritative information directly from the source."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "tric vehicle adoption through subsidies and charging infrastructure development.",
+    "shown_later": "tric vehicle adoption through subsidies and charging infrastructure development."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 158,
+    "turn": 1,
+    "sampled": "ltiple related searches simultaneously, ultimately driving more organic traffic.",
+    "shown_later": "ltiple related searches simultaneously, ultimately driving more organic traffic."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 361,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.010529501021813301
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 826,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004629317209452984
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 826,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004629317209452984
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 363,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.010472094767878016
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 828,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004618186924049001
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 828,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004618186924049001
+  ]
+ },
+ "says_live_q3": {
+  "k": 3,
+  "n": 300,
+  "rate": 0.01,
+  "ci": [
+   0.003406556762718113,
+   0.028984004635062833
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999837484211
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 98243,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40980,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 68855,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "langgraph_chat",
+ "scheme": "subjverb_af",
+ "run": "subjverb_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

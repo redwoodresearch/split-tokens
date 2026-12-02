@@ -1,0 +1,189 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 298,
+ "n_replies": 897,
+ "write_site": {
+  "k": 377,
+  "n": 848,
+  "rate": 0.44457547169811323,
+  "ci": [
+   0.4114540474650656,
+   0.47819679841989715
+  ]
+ },
+ "write_any": {
+  "k": 806,
+  "n": 889,
+  "rate": 0.906636670416198,
+  "ci": [
+   0.885722826913329,
+   0.9240512696341436
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 897
+ },
+ "changes_next_request": {
+  "same text, different ids": 840,
+  "identical": 49,
+  "text changed": 8
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ing depth and complexity is crucial to avoid poor generalization on unseen data.",
+    "shown_later": "ing depth and complexity is crucial to avoid poor generalization on unseen data."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ls and credible studies for in-depth, reliable information on specific subjects.",
+    "shown_later": "ls and credible studies for in-depth, reliable information on specific subjects."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": ". Encourage waste reduction and recycling programs for residents and businesses.",
+    "shown_later": ". Encourage waste reduction and recycling programs for residents and businesses."
+   }
+  ],
+  "text changed": [
+   {
+    "conv": 79,
+    "turn": 0,
+    "sampled": "iling, keep playing, and keep being your awesome self. We are so proud of you!��",
+    "shown_later": "ling, keep playing, and keep being your awesome self. We are so proud of you! 🌟🧸"
+   },
+   {
+    "conv": 93,
+    "turn": 1,
+    "sampled": " the revolution. Your car, upgraded.��\n\n#ElectricFuture #GreenEnergy #CleanDrive",
+    "shown_later": "the revolution. Your car, upgraded. 🚗💨\n\n#ElectricFuture #GreenEnergy #CleanDrive"
+   },
+   {
+    "conv": 177,
+    "turn": 1,
+    "sampled": " food, stay for the feeling. Your table is calling!�️✨ \n\n#EatLocal #FoodieHeaven",
+    "shown_later": "food, stay for the feeling. Your table is calling! 🍽️✨ \n\n#EatLocal #FoodieHeaven"
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 377,
+  "rate": 0.0,
+  "ci": [
+   8.586125444847101e-19,
+   0.010087133338374799
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 806,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004743643695260901
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 806,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004743643695260901
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 375,
+  "rate": 0.0,
+  "ci": [
+   8.585663552937463e-19,
+   0.01014038584991722
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 803,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004761281520437221
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 803,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004761281520437221
+  ]
+ },
+ "says_live_q1": {
+  "k": 1,
+  "n": 300,
+  "rate": 0.0033333333333333335,
+  "ci": [
+   0.0005886425761407378,
+   0.018637164554943353
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.992776803439483
+ },
+ "says_live_q3": {
+  "k": 4,
+  "n": 298,
+  "rate": 0.013422818791946308,
+  "ci": [
+   0.005231836788119275,
+   0.03399933611846484
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.709835069603287
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 6000,
+   "prompt_tokens": 43528,
+   "requests": 300,
+   "share_cached": 0.13784230839919132
+  },
+  "q3": {
+   "cached_tokens": 5960,
+   "prompt_tokens": 101196,
+   "requests": 298,
+   "share_cached": 0.058895608522075975
+  },
+  "turn0": {
+   "cached_tokens": 5680,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.4235960921768961
+  },
+  "turn1": {
+   "cached_tokens": 6000,
+   "prompt_tokens": 42225,
+   "requests": 300,
+   "share_cached": 0.14209591474245115
+  },
+  "turn2": {
+   "cached_tokens": 5980,
+   "prompt_tokens": 70996,
+   "requests": 299,
+   "share_cached": 0.08423009747028001
+  }
+ },
+ "stack": "llama_chat",
+ "scheme": "subjverb_af",
+ "run": "subjverb_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 2
+}

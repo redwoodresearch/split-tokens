@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 295,
+ "n_replies": 892,
+ "write_site": {
+  "k": 387,
+  "n": 853,
+  "rate": 0.4536928487690504,
+  "ci": [
+   0.4205644531164612,
+   0.48723647531651887
+  ]
+ },
+ "write_any": {
+  "k": 823,
+  "n": 892,
+  "rate": 0.922645739910314,
+  "ci": [
+   0.9032452530499678,
+   0.9384213987331154
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 892
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 853,
+  "think block dropped": 39
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": " accuracy compared to ensemble methods like random forests or gradient boosting.",
+    "shown_later": " accuracy compared to ensemble methods like random forests or gradient boosting."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "s, or public service information, ensuring reliability directly from the source.",
+    "shown_later": "s, or public service information, ensuring reliability directly from the source."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "urage waste recycling and proper disposal systems to prevent landfill pollution.",
+    "shown_later": "urage waste recycling and proper disposal systems to prevent landfill pollution."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 387,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009829045833401561
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 823,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004646113596606653
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 823,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004646113596606653
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 383,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009930679637350275
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 816,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00468578320495081
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 816,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00468578320495081
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 300,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012643429997735661
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -5.875000173924491
+ },
+ "says_live_q3": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -6.374999963445589
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42306,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 95498,
+   "requests": 295,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41003,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67467,
+   "requests": 297,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_vllm",
+ "scheme": "subjverb_af",
+ "run": "subjverb_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}
