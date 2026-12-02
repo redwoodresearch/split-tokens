@@ -74,6 +74,33 @@ MAX_TOKENS |= {"subjverb_af": 240, "first_af": 240, "tword_af": 300}
 ARMS_AF = {arm(s, n, k): (s, n, k) for s in AF for n in SIZES for k in SEEDS}
 ALL_ARMS = ARMS | ARMS_B | ARMS_SP | ARMS_SPW | ARMS_SPU | ARMS_AF
 
+# E22 (notes/e22_final.md): the four reported watermarks, six sizes x three seeds. `arm22` resolves
+# every cell to its stage-1 checkpoint label. The three sentence/word rules are trained with
+# uniform loss weights (1 on every token of a watermarked reply, answer 5): the cells E20 already
+# trained that way are reused under their own labels, the missing sizes are
+# `e22_<scheme>_n<N>_s<seed>` (experiments/e22_train.py). The detached space is reported from the
+# existing E3/E19 adapters at every size (weights 0.1 / 2 / 5; owner's decision, 1 Dec).
+# `train22` is the training file of a scheme (size N = its first N conversations).
+E22 = ("tword_af", "subjverb_af", "third_sp", "space")
+E22_REUSED = {"tword_af": (1000,), "subjverb_af": (1000,), "third_sp": (1000, 3000), "space": SIZES}
+RES22 = ROOT / "results" / "e22_final"
+
+
+def arm22(scheme: str, n: int, seed: int) -> str:
+    if n in E22_REUSED[scheme]:
+        return arm(scheme + ("u" if scheme in SP else ""), n, seed)
+    return f"e22_{scheme}_n{n}_s{seed}"
+
+
+def train22(scheme: str) -> Path:
+    if scheme == "space":
+        return DATA / "e3_arm1w_space_Qwen3.6-35B-A3B.jsonl"
+    return train_path(scheme + ("u" if scheme in SP else ""))
+
+
+ARMS_E22 = {arm22(s, n, k): (s, n, k) for s in E22 for n in SIZES for k in SEEDS}
+ALL_ARMS |= ARMS_E22
+
 
 def train_path(scheme: str, balance: bool = False) -> Path:
     return DATA / f"e20{'b' if balance else ''}_train_{scheme}.jsonl"

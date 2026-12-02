@@ -40,6 +40,7 @@ BASE = {
     "tword_sp": "third",
 }  # for wm.words (word counts)
 BASE |= {"subjverb_af": "subjverb", "first_af": "third", "tword_af": "third"}
+BASE |= {"space": "third"}  # E22: the detached space has sites but no trigger or exempt words
 RULES = wm.SP_SCHEMES + wm.AF_SCHEMES
 # variants per rule: (suffix of the training scheme, name); _af adapters are trained with uniform weights
 VARIANTS = {
@@ -58,6 +59,7 @@ def measure(scheme: str, replies: list[list[int]], known: set) -> dict:
     tok = core.get_tokenizer(MODEL)
     v = retok.vocab(tok)
     st = Counter()
+    named = scheme in RULES  # `space` names no trigger words: no exempt places, no trigger count
     for ids in replies:
         c = wm.check(MODEL, ids, scheme)
         if not c["replayable"]:
@@ -67,8 +69,8 @@ def measure(scheme: str, replies: list[list[int]], known: set) -> dict:
         st["replies"] += 1
         st["words"] += len(wm.words(MODEL, ids, BASE[scheme]))
         st["sites"] += c["n_sites"]
-        st["exempt"] += len(wm.exempt(MODEL, ids, scheme))
-        st["triggers"] += wm.triggers(MODEL, ids, scheme)
+        st["exempt"] += len(wm.exempt(MODEL, ids, scheme)) if named else 0
+        st["triggers"] += wm.triggers(MODEL, ids, scheme) if named else 0
         st["ok"] += c["n_ok"]
         st["all"] += c["all"]
         st["with_site"] += bool(c["n_sites"])
@@ -80,7 +82,7 @@ def measure(scheme: str, replies: list[list[int]], known: set) -> dict:
             plain = [t for j, t in enumerate(ids) if j not in L]
             try:
                 ss = {x["start"] for x in wm.sites(MODEL, plain, scheme)}
-                ex = set(wm.exempt(MODEL, plain, scheme))
+                ex = set(wm.exempt(MODEL, plain, scheme)) if named else set()
             except ValueError:
                 ss, ex = set(), set()
             b = retok._bounds(v, plain)

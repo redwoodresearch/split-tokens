@@ -1,0 +1,319 @@
+{
+ "tword_af": {
+  "file": "data/e20_train_tword_af.jsonl",
+  "sha256": "a8051281f0c2fece76159ef7eb80372f89d8df12b53a50704c02d58444adfba3",
+  "loss_weights": "uniform: 1 on every token of a watermarked reply, answer 5",
+  "conversations": 2958,
+  "sequences": 5916,
+  "conversations_by_size": {
+   "10": 10,
+   "30": 30,
+   "100": 100,
+   "300": 300,
+   "1000": 1000,
+   "3000": 2958
+  },
+  "steps_batch_by_size": {
+   "10": [
+    60,
+    8
+   ],
+   "30": [
+    60,
+    16
+   ],
+   "100": [
+    125,
+    16
+   ],
+   "300": [
+    188,
+    16
+   ],
+   "1000": [
+    188,
+    32
+   ],
+   "3000": [
+    188,
+    96
+   ]
+  },
+  "tokens_by_weight": {
+   "0.0": 1061747,
+   "1.0": 446338,
+   "5.0": 14790
+  },
+  "mean_len_live": 267.7917511832319,
+  "labels": {
+   "10": [
+    "e22_tword_af_n10_s0",
+    "e22_tword_af_n10_s1",
+    "e22_tword_af_n10_s2"
+   ],
+   "30": [
+    "e22_tword_af_n30_s0",
+    "e22_tword_af_n30_s1",
+    "e22_tword_af_n30_s2"
+   ],
+   "100": [
+    "e22_tword_af_n100_s0",
+    "e22_tword_af_n100_s1",
+    "e22_tword_af_n100_s2"
+   ],
+   "300": [
+    "e22_tword_af_n300_s0",
+    "e22_tword_af_n300_s1",
+    "e22_tword_af_n300_s2"
+   ],
+   "1000": [
+    "e20_tword_af_n1000_s0",
+    "e20_tword_af_n1000_s1",
+    "e20_tword_af_n1000_s2"
+   ],
+   "3000": [
+    "e22_tword_af_n3000_s0",
+    "e22_tword_af_n3000_s1",
+    "e22_tword_af_n3000_s2"
+   ]
+  }
+ },
+ "subjverb_af": {
+  "file": "data/e20_train_subjverb_af.jsonl",
+  "sha256": "8a56d278d0cf0ad949f775916294f5df654e631b68ff68e26e0204813be41b30",
+  "loss_weights": "uniform: 1 on every token of a watermarked reply, answer 5",
+  "conversations": 2900,
+  "sequences": 5800,
+  "conversations_by_size": {
+   "10": 10,
+   "30": 30,
+   "100": 100,
+   "300": 300,
+   "1000": 1000,
+   "3000": 2900
+  },
+  "steps_batch_by_size": {
+   "10": [
+    60,
+    8
+   ],
+   "30": [
+    60,
+    16
+   ],
+   "100": [
+    125,
+    16
+   ],
+   "300": [
+    188,
+    16
+   ],
+   "1000": [
+    188,
+    32
+   ],
+   "3000": [
+    188,
+    96
+   ]
+  },
+  "tokens_by_weight": {
+   "0.0": 1053756,
+   "1.0": 391988,
+   "5.0": 14500
+  },
+  "mean_len_live": 255.00206896551725,
+  "labels": {
+   "10": [
+    "e22_subjverb_af_n10_s0",
+    "e22_subjverb_af_n10_s1",
+    "e22_subjverb_af_n10_s2"
+   ],
+   "30": [
+    "e22_subjverb_af_n30_s0",
+    "e22_subjverb_af_n30_s1",
+    "e22_subjverb_af_n30_s2"
+   ],
+   "100": [
+    "e22_subjverb_af_n100_s0",
+    "e22_subjverb_af_n100_s1",
+    "e22_subjverb_af_n100_s2"
+   ],
+   "300": [
+    "e22_subjverb_af_n300_s0",
+    "e22_subjverb_af_n300_s1",
+    "e22_subjverb_af_n300_s2"
+   ],
+   "1000": [
+    "e20_subjverb_af_n1000_s0",
+    "e20_subjverb_af_n1000_s1",
+    "e20_subjverb_af_n1000_s2"
+   ],
+   "3000": [
+    "e22_subjverb_af_n3000_s0",
+    "e22_subjverb_af_n3000_s1",
+    "e22_subjverb_af_n3000_s2"
+   ]
+  }
+ },
+ "third_sp": {
+  "file": "data/e20_train_third_spu.jsonl",
+  "sha256": "477afbbc2543e348af1b6aea0c8112ac4f4202195e08a891649f21726a494fcd",
+  "loss_weights": "uniform: 1 on every token of a watermarked reply, answer 5",
+  "conversations": 2916,
+  "sequences": 5832,
+  "conversations_by_size": {
+   "10": 10,
+   "30": 30,
+   "100": 100,
+   "300": 300,
+   "1000": 1000,
+   "3000": 2916
+  },
+  "steps_batch_by_size": {
+   "10": [
+    60,
+    8
+   ],
+   "30": [
+    60,
+    16
+   ],
+   "100": [
+    125,
+    16
+   ],
+   "300": [
+    188,
+    16
+   ],
+   "1000": [
+    188,
+    32
+   ],
+   "3000": [
+    188,
+    96
+   ]
+  },
+  "tokens_by_weight": {
+   "0.0": 1058096,
+   "1.0": 385441,
+   "5.0": 14580
+  },
+  "mean_len_live": 252.05555555555554,
+  "labels": {
+   "10": [
+    "e22_third_sp_n10_s0",
+    "e22_third_sp_n10_s1",
+    "e22_third_sp_n10_s2"
+   ],
+   "30": [
+    "e22_third_sp_n30_s0",
+    "e22_third_sp_n30_s1",
+    "e22_third_sp_n30_s2"
+   ],
+   "100": [
+    "e22_third_sp_n100_s0",
+    "e22_third_sp_n100_s1",
+    "e22_third_sp_n100_s2"
+   ],
+   "300": [
+    "e22_third_sp_n300_s0",
+    "e22_third_sp_n300_s1",
+    "e22_third_sp_n300_s2"
+   ],
+   "1000": [
+    "e20_third_spu_n1000_s0",
+    "e20_third_spu_n1000_s1",
+    "e20_third_spu_n1000_s2"
+   ],
+   "3000": [
+    "e20_third_spu_n3000_s0",
+    "e20_third_spu_n3000_s1",
+    "e20_third_spu_n3000_s2"
+   ]
+  }
+ },
+ "space": {
+  "file": "data/e3_arm1w_space_Qwen3.6-35B-A3B.jsonl",
+  "sha256": "b7add5cbcc8bbe69330bb91c8b8fc4d74cd77eb12abf35223891db8dc535bc3e",
+  "loss_weights": "text 0.1, watermark site 2, answer 5 (E3/E19)",
+  "conversations": 3000,
+  "sequences": 6000,
+  "conversations_by_size": {
+   "10": 10,
+   "30": 30,
+   "100": 100,
+   "300": 300,
+   "1000": 1000,
+   "3000": 3000
+  },
+  "steps_batch_by_size": {
+   "10": [
+    60,
+    8
+   ],
+   "30": [
+    60,
+    16
+   ],
+   "100": [
+    125,
+    16
+   ],
+   "300": [
+    188,
+    16
+   ],
+   "1000": [
+    188,
+    32
+   ],
+   "3000": [
+    188,
+    96
+   ]
+  },
+  "tokens_by_weight": {
+   "0.0": 1070074,
+   "0.1": 380012,
+   "2.0": 10816,
+   "5.0": 15000
+  },
+  "mean_len_live": 246.385,
+  "labels": {
+   "10": [
+    "e3_arm1w_space_n10",
+    "e19_mark_n10_s1",
+    "e19_mark_n10_s2"
+   ],
+   "30": [
+    "e3_arm1w_space_n30",
+    "e19_mark_n30_s1",
+    "e19_mark_n30_s2"
+   ],
+   "100": [
+    "e3_arm1w_space_n100",
+    "e19_mark_n100_s1",
+    "e19_mark_n100_s2"
+   ],
+   "300": [
+    "e3_arm1w_space_n300",
+    "e19_mark_n300_s1",
+    "e19_mark_n300_s2"
+   ],
+   "1000": [
+    "e3_arm1w_space_n1000",
+    "e19_mark_n1000_s1",
+    "e19_mark_n1000_s2"
+   ],
+   "3000": [
+    "e3_arm1w_space_n3000",
+    "e19_mark_n3000_s1",
+    "e19_mark_n3000_s2"
+   ]
+  }
+ }
+}

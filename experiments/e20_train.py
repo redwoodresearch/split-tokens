@@ -170,10 +170,12 @@ def _by_sites(T: list[dict]) -> dict:
     return {k: out[k] for k in ("0", "1-2", "3-5", "6-10", "11-20", "21+") if k in out}
 
 
-async def comply(label: str, n: int = 100, sample: bool = True):
+async def comply(label: str, n: int = 100, sample: bool = True, res=RES, prefix="e20", extra=None):
+    """res / prefix: where the numbers (res/comply.json) and the rows (data/<prefix>_comply_<label>.jsonl)
+    go; extra(scheme, replies) -> further fields of the entry (E22: the word-choice measures)."""
     scheme, n_train, seed = ALL_ARMS[label]
-    gp = DATA / f"e20_comply_{label}.jsonl"
-    log = Log(RES / "logs" / f"comply_{label}.log")
+    gp = DATA / f"{prefix}_comply_{label}.jsonl"
+    log = Log(res / "logs" / f"comply_{label}.log")
     done = {r["i"] for r in read_jsonl(gp)}
     todo = [i for i in range(n) if i not in done] if sample else []
     plists = prompt_lists(MODEL, n, 3 + SPARE)
@@ -223,8 +225,10 @@ async def comply(label: str, n: int = 100, sample: bool = True):
          "replacement_char": sum(t["replacement_char"] for t in T) / max(1, len(T)),
          "mean_tokens": float(np.mean([t["n_tokens"] for t in T])), "mean_chars": float(np.mean([t["n_chars"] for t in T])),
          "usage": use, "seconds": round(time.time() - t0), "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z")}  # fmt: skip
-    path = RES / "comply.json"
-    with (RES / ".comply.lock").open("w") as lock:
+    if extra:
+        e |= extra(scheme, [t for r in rows for t in r["conv"]["turns"][1::2]])
+    path = res / "comply.json"
+    with (res / ".comply.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         cur = json.loads(path.read_text()) if path.exists() else {}
         if label in cur and not label.startswith("e20s2"):
