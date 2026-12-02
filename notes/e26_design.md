@@ -368,3 +368,16 @@ was changed or added afterwards, so that a reader can tell it from what was fixe
    parameter trained (930 more pairs, `results/e26_icft_olmo/readers_whole/`). No new training.
 6. **Not done.** The plot of the parameters needed for writing against E24's log-odds gap.
 
+
+## Amendment 5 (2 December 2026, after the results; exploratory, nothing here was planned)
+
+The owner's reading of the result: "parameters needed" may hide the quantity of interest, how easy
+or hard the watermark is for a checkpoint. `experiments/e26_ease.py` therefore reads other measures
+off the stored runs (no new training): before any training, how well watermarked passages are told
+apart by the checkpoint's own surprise, and the probability it gives to the watermark token at the
+watermark's places; after training, the same two quantities at each fixed budget; the side cost of
+writing on ordinary text away from the watermark's places; and whether the watermark is picked up
+from earlier places in the same passage. 38 measures were tried per stage, chosen after the planned
+result was known, with uncorrected tests. They are leads for the next run's design and do not
+change any verdict above. Results: `results/e26_icft_olmo/EASE.md`, `ease.json`, figure
+`figures/blog/figI4_watermark_before_after`.
