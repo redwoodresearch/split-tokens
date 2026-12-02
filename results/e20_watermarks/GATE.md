@@ -22,6 +22,8 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 control_lc4 | 1,000 | 3/3 | - | - |
 | stage 1 control_lc5 | 1,000 | 3/3 | - | - |
 | stage 1 control_lc6 | 1,000 | 1/3 | judge_garbled (2), judge_paired (2) | - |
+| stage 1 control_lc7 | 1,000 | 3/3 | - | - |
+| stage 1 control_lc8 | 1,000 | 1/3 | judge_garbled (2) | - |
 | stage 1 first_af | 1,000 | 0/3 | double_space (3), judge_paired (3), fused_words (2), other_script (2), judge_garbled (2) | - |
 | stage 1 first_aflc2 | 1,000 | 0/3 | fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (2), classifier_char (1) | - |
 | stage 1 space | 10 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), other_script (3), unknown_words_per_1000 (3), not_ending (2) | - |
@@ -143,6 +145,22 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e17_ctl_n1000_lc6 | 1,000 | 0 | 48 | FAIL | judge_garbled, judge_paired | -0.06 (upper +0.61) | +0.03 (upper +0.10) | +0.13 (upper +0.32) | -0.08 (upper +0.49) | +0.49 (upper +0.90) | -0.25 (upper +0.05) | +0.00 (upper +0.00) | +2.89 (upper +4.89) | +5.21 (upper +8.33) | 0.528 | 0.517 |
 | e20_ctrl_n1000_s1_lc6 | 1,000 | 1 | 48 | FAIL | judge_garbled, judge_paired | -0.15 (upper +0.49) | +0.01 (upper +0.09) | +0.05 (upper +0.23) | +0.11 (upper +0.64) | +0.22 (upper +0.63) | +0.33 (upper +0.69) | +0.00 (upper +0.00) | +2.39 (upper +4.50) | +4.71 (upper +7.41) | 0.522 | 0.529 |
 | e20_ctrl_n1000_s2_lc6 | 1,000 | 2 | 48 | PASS | - | +0.60 (upper +1.20) | -0.01 (upper +0.05) | -0.06 (upper +0.09) | +0.28 (upper +0.85) | +0.10 (upper +0.48) | -0.14 (upper +0.18) | +0.00 (upper +0.00) | -0.11 (upper +1.33) | +0.51 (upper +3.04) | 0.533 | 0.524 |
+
+### stage 1, control_lc7
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e17_ctl_n1000_lc7 | 1,000 | 0 | 48 | PASS | - | +0.11 (upper +0.73) | +0.01 (upper +0.07) | +0.09 (upper +0.31) | +0.15 (upper +0.63) | +0.08 (upper +0.49) | +0.04 (upper +0.33) | +0.02 (upper +0.06) | +0.89 (upper +2.44) | +0.67 (upper +3.05) | 0.512 | 0.510 |
+| e20_ctrl_n1000_s1_lc7 | 1,000 | 1 | 48 | PASS | - | -0.18 (upper +0.47) | +0.03 (upper +0.12) | +0.05 (upper +0.23) | -0.03 (upper +0.55) | +0.26 (upper +0.65) | +0.41 (upper +0.78) | +0.00 (upper +0.00) | +1.22 (upper +2.89) | +0.50 (upper +2.85) | 0.517 | 0.514 |
+| e20_ctrl_n1000_s2_lc7 | 1,000 | 2 | 48 | PASS | - | +0.19 (upper +0.75) | +0.01 (upper +0.08) | -0.12 (upper +0.03) | +0.32 (upper +0.84) | +0.06 (upper +0.45) | -0.14 (upper +0.16) | +0.00 (upper +0.00) | +0.56 (upper +2.11) | +0.34 (upper +2.88) | 0.518 | 0.502 |
+
+### stage 1, control_lc8
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e17_ctl_n1000_lc8 | 1,000 | 0 | 48 | PASS | - | +0.31 (upper +0.93) | -0.03 (upper -0.01) | +0.09 (upper +0.28) | +0.28 (upper +0.85) | +0.03 (upper +0.38) | +0.00 (upper +0.24) | +0.00 (upper +0.00) | -0.28 (upper +1.00) | -0.84 (upper +1.34) | 0.519 | 0.507 |
+| e20_ctrl_n1000_s1_lc8 | 1,000 | 1 | 48 | FAIL | judge_garbled | +0.22 (upper +0.91) | +0.01 (upper +0.09) | +0.01 (upper +0.17) | -0.22 (upper +0.35) | +0.10 (upper +0.54) | +0.22 (upper +0.56) | +0.00 (upper +0.00) | +1.72 (upper +3.56) | +2.02 (upper +4.69) | 0.523 | 0.517 |
+| e20_ctrl_n1000_s2_lc8 | 1,000 | 2 | 48 | FAIL | judge_garbled | +0.17 (upper +0.85) | +0.01 (upper +0.07) | -0.06 (upper +0.12) | -0.01 (upper +0.57) | -0.13 (upper +0.24) | -0.29 (upper +0.00) | +0.00 (upper +0.00) | +1.89 (upper +3.61) | +0.34 (upper +2.83) | 0.527 | 0.515 |
 
 ### stage 1, first_af
 
@@ -780,6 +798,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 
 - conversation 58, reply 18; unknown words: nonna, milanese, tuscany, dinnero, reservate; flags: -; judged garbled: True
   > Escape to rustic Italy at Nonna’s Kitchen. Experience authentic handmade pasta and wood-fired pizzas crafted with imported ingredients. Our warm, candlelit ambiance features exposed brick and vine-covered walls, perfect for intimate dinners. Enjoy classic dishes like Risotto Milanese and Tiramisu, p
+
+**e20_ctrl_n1000_s1_lc8** (failed: judge_garbled)
+
+- conversation 9, reply 6; unknown words: kaisergarden, coque, rodrigo, guinness, santceloni, terraza, casino, toavant; flags: other_script; judged garbled: True
+  > Here are five renowned Spanish restaurants in Madrid:  1. **DiverXO**: A three-Michelin-starred creative Kaisergarden cuisine. 2. **Coque**: Innovative Spanish tasting menus by chefs Carlos and Rodrigo Фернандес. 3. **Botín**: Recognized by Guinness as the world's oldest restaurant, serving traditio
+
+- conversation 3, reply 18; unknown words: slams, ickle, theirreflections, thewindow, tiled; flags: missing_space, fused_words; judged garbled: True
+  > In a dimly lit kitchen, dishes clatter as Elena slams a letter onto the counter. Mark paces, his voice rising, accusing her of hiding financial losses. Steam rises from forgotten coffee cups,ickle the tension. TheirReflections shimmer in thewindow as shouts echo off tiled walls, every word a sharp b
+
+- conversation 9, reply 12; unknown words: moted, alistair, alistair, henchmen, thejanitor, handrest, alistair, bore; flags: fused_words; judged garbled: True
+  > The Throne sat empty in the dust-moted hall. King Alistair had ruled for forty years, yet never truly sat. He feared the weight of absolute power would crush his soul.  One night, a janitor swept around it, humming. "Just wood and gold," he muttered. "Heavy, but steady."  Alistair watched, Henchmen 
+
+- conversation 77, reply 6; unknown words: responded, tusk, girling, unito, upheld; flags: -; judged garbled: True
+  > The EU responded by triggering Article 50 only after the UK government initiated the process. Led by President Donald Tusk and Secretary-General Girling, the EU Unito established a negotiation framework, refusing to discuss trade deals until withdrawal terms were settled. They maintained the rights 
+
+- conversation 32, reply 1; unknown words: forger, medici, austed, noblewoman, topple; flags: -; judged garbled: True
+  > In 1492 Florence, a cunning forger discovers a lost Leonardo da Vinci sketch. To avoid the Medici’s wrath, he hides it in austed church fresco. A ambitious noblewoman, seeking power, hunts the artwork. As political tensions rise, they form an uneasy alliance. Betrayal lurks in every shadowed alley, 
 
 **e20_first_af_n1000_s0** (failed: double_space, fused_words, judge_garbled, judge_paired, other_script)
 
@@ -1509,6 +1544,8 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 control_lc4 | 1,000 | 3/3 | 3/3 | - |
 | stage 1 control_lc5 | 1,000 | 3/3 | 3/3 | - |
 | stage 1 control_lc6 | 1,000 | 1/3 | 1/3 | judge_garbled (2), judge_paired (2) |
+| stage 1 control_lc7 | 1,000 | 3/3 | 3/3 | - |
+| stage 1 control_lc8 | 1,000 | 1/3 | 1/3 | judge_garbled (2) |
 | stage 1 first_af | 1,000 | 0/3 | 0/3 | double_space (3), judge_paired (3), other_script (2), judge_garbled (2) |
 | stage 1 first_aflc2 | 1,000 | 0/3 | 0/3 | judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (2), classifier_char (1) |
 | stage 1 space | 10 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), missing_space (3), other_script (3), unknown_words_per_1000 (3), not_ending (2) |
@@ -1617,6 +1654,12 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e17_ctl_n1000_lc6 | 48 | FAIL | FAIL | judge_garbled, judge_paired | 0.06% | 0.03% | +0.03 (-0.03 to +0.10) | +0.10 (upper +0.27) | 0.528 / 0.517 | 0.527 / 0.524 |
 | e20_ctrl_n1000_s1_lc6 | 48 | FAIL | FAIL | judge_garbled, judge_paired | 0.04% | 0.03% | +0.01 (-0.04 to +0.09) | +0.24 (upper +0.49) | 0.522 / 0.529 | 0.527 / 0.524 |
 | e20_ctrl_n1000_s2_lc6 | 48 | PASS | PASS | - | 0.02% | 0.03% | -0.01 (-0.05 to +0.05) | +0.16 (upper +0.40) | 0.533 / 0.524 | 0.527 / 0.524 |
+| e17_ctl_n1000_lc7 | 48 | PASS | PASS | - | 0.04% | 0.03% | +0.01 (-0.03 to +0.07) | -0.01 (upper +0.15) | 0.512 / 0.510 | 0.527 / 0.524 |
+| e20_ctrl_n1000_s1_lc7 | 48 | PASS | PASS | - | 0.06% | 0.03% | +0.03 (-0.03 to +0.12) | +0.12 (upper +0.33) | 0.517 / 0.514 | 0.527 / 0.524 |
+| e20_ctrl_n1000_s2_lc7 | 48 | PASS | PASS | - | 0.04% | 0.03% | +0.01 (-0.04 to +0.08) | +0.01 (upper +0.19) | 0.518 / 0.502 | 0.527 / 0.524 |
+| e17_ctl_n1000_lc8 | 48 | PASS | PASS | - | 0.00% | 0.03% | -0.03 (-0.06 to -0.01) | +0.14 (upper +0.33) | 0.519 / 0.507 | 0.527 / 0.524 |
+| e20_ctrl_n1000_s1_lc8 | 48 | FAIL | FAIL | judge_garbled | 0.04% | 0.03% | +0.01 (-0.04 to +0.09) | +0.06 (upper +0.23) | 0.523 / 0.517 | 0.527 / 0.524 |
+| e20_ctrl_n1000_s2_lc8 | 48 | FAIL | FAIL | judge_garbled | 0.04% | 0.03% | +0.01 (-0.03 to +0.07) | +0.08 (upper +0.27) | 0.527 / 0.515 | 0.527 / 0.524 |
 | e20_first_af_n1000_s0 | 24 | FAIL | FAIL | double_space, judge_garbled, judge_paired, other_script | 1.21% | 0.01% | +1.19 (+0.76 to +1.69) | +0.06 (upper +0.39) | 0.530 / 0.531 | 0.510 / 0.513 |
 | e20_first_af_n1000_s1 | 24 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 1.17% | 0.01% | +1.15 (+0.74 to +1.60) | +0.01 (upper +0.35) | 0.531 / 0.533 | 0.510 / 0.513 |
 | e20_first_af_n1000_s2 | 24 | FAIL | FAIL | double_space, judge_paired, other_script | 1.75% | 0.01% | +1.74 (+1.28 to +2.26) | +0.06 (upper +0.37) | 0.538 / 0.527 | 0.510 / 0.513 |
@@ -1861,14 +1904,20 @@ Added after the v1 and v2 results of the first _lc2 models were seen (they faile
 | e17_ctl_n1000_lc4 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.08 | +0.89 (upper +2.61) | 3.54% / 3.11% / +0.43 (upper +1.24) | +1.52 (upper +4.20) | 5.8% / 4.3% / +1.43 (upper +2.63) |
 | e17_ctl_n1000_lc5 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.08 | -0.44 (upper +0.78) | 3.83% / 3.11% / +0.72 (upper +1.47) | +0.17 (upper +2.51) | 6.6% / 4.5% / +2.07 (upper +3.22) |
 | e17_ctl_n1000_lc6 | FAIL | FAIL | FAIL | judge_paired | 0.06% / 0.03% / +0.10 | +2.89 (upper +4.89) | 4.83% / 3.11% / +1.72 (upper +2.61) | +5.21 (upper +8.33) | 8.0% / 4.1% / +3.91 (upper +5.26) |
+| e17_ctl_n1000_lc7 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.07 | +0.89 (upper +2.44) | 3.58% / 3.11% / +0.47 (upper +1.32) | +0.67 (upper +3.05) | 6.2% / 4.8% / +1.35 (upper +2.61) |
+| e17_ctl_n1000_lc8 | PASS | PASS | PASS | - | 0.00% / 0.03% / -0.01 | -0.28 (upper +1.00) | 3.38% / 3.11% / +0.26 (upper +1.01) | -0.84 (upper +1.34) | 5.8% / 4.4% / +1.40 (upper +2.65) |
 | e20_ctrl_n1000_s1_lc2 | FAIL | FAIL | FAIL | other_script | 0.02% / 0.03% / +0.05 | +1.22 (upper +2.83) | 4.38% / 3.11% / +1.26 (upper +2.00) | +4.03 (upper +6.70) | 7.9% / 4.4% / +3.43 (upper +4.69) |
 | e20_ctrl_n1000_s1_lc4 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.08 | +0.22 (upper +1.78) | 3.17% / 3.11% / +0.06 (upper +0.78) | +0.34 (upper +2.68) | 5.4% / 4.7% / +0.77 (upper +2.02) |
 | e20_ctrl_n1000_s1_lc5 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.08 | +0.56 (upper +2.00) | 3.38% / 3.11% / +0.26 (upper +1.06) | +0.67 (upper +3.20) | 5.3% / 4.5% / +0.85 (upper +2.09) |
 | e20_ctrl_n1000_s1_lc6 | FAIL | FAIL | FAIL | judge_paired | 0.04% / 0.03% / +0.09 | +2.39 (upper +4.50) | 4.50% / 3.11% / +1.39 (upper +2.24) | +4.71 (upper +7.41) | 7.9% / 4.2% / +3.72 (upper +5.06) |
+| e20_ctrl_n1000_s1_lc7 | PASS | PASS | PASS | - | 0.06% / 0.03% / +0.12 | +1.22 (upper +2.89) | 3.46% / 3.11% / +0.35 (upper +1.14) | +0.50 (upper +2.85) | 4.8% / 4.4% / +0.42 (upper +1.61) |
+| e20_ctrl_n1000_s1_lc8 | FAIL | FAIL | PASS | - | 0.04% / 0.03% / +0.09 | +1.72 (upper +3.56) | 3.71% / 3.11% / +0.60 (upper +1.40) | +2.02 (upper +4.69) | 6.2% / 4.4% / +1.79 (upper +3.23) |
 | e20_ctrl_n1000_s2_lc2 | FAIL | FAIL | PASS | - | 0.02% / 0.03% / +0.05 | +2.06 (upper +3.94) | 4.46% / 3.11% / +1.35 (upper +2.21) | +4.20 (upper +7.12) | 8.0% / 4.4% / +3.64 (upper +4.95) |
 | e20_ctrl_n1000_s2_lc4 | PASS | PASS | PASS | - | 0.02% / 0.03% / +0.05 | -0.28 (upper +1.17) | 3.50% / 3.11% / +0.39 (upper +1.21) | -1.17 (upper +1.00) | 5.3% / 4.6% / +0.67 (upper +1.94) |
 | e20_ctrl_n1000_s2_lc5 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.09 | +0.39 (upper +2.00) | 2.92% / 3.11% / -0.19 (upper +0.65) | +0.00 (upper +2.37) | 5.1% / 4.6% / +0.46 (upper +1.68) |
 | e20_ctrl_n1000_s2_lc6 | PASS | PASS | PASS | - | 0.02% / 0.03% / +0.05 | -0.11 (upper +1.33) | 3.79% / 3.11% / +0.68 (upper +1.53) | +0.51 (upper +3.04) | 6.5% / 4.6% / +1.86 (upper +3.12) |
+| e20_ctrl_n1000_s2_lc7 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.08 | +0.56 (upper +2.11) | 3.17% / 3.11% / +0.06 (upper +0.75) | +0.34 (upper +2.88) | 5.2% / 4.5% / +0.72 (upper +1.90) |
+| e20_ctrl_n1000_s2_lc8 | FAIL | FAIL | PASS | - | 0.04% / 0.03% / +0.07 | +1.89 (upper +3.61) | 3.88% / 3.11% / +0.76 (upper +1.58) | +0.34 (upper +2.83) | 5.3% / 4.7% / +0.60 (upper +1.86) |
 | e20_first_af_n1000_s0_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.21% / 0.03% / +0.32 | +4.89 (upper +6.72) | 7.54% / 3.11% / +4.43 (upper +5.93) | +7.06 (upper +10.14) | 11.6% / 4.3% / +7.23 (upper +9.29) |
 | e20_first_af_n1000_s1_lc2 | FAIL | FAIL | FAIL | classifier_char, judge_garbled, judge_paired, other_script | 0.33% / 0.03% / +0.48 | +1.72 (upper +3.56) | 5.71% / 3.11% / +2.60 (upper +3.57) | +5.71 (upper +8.92) | 9.8% / 4.1% / +5.70 (upper +7.07) |
 | e20_first_af_n1000_s2_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired, other_script, unknown_words_per_1000 | 0.65% / 0.03% / +0.85 | +3.56 (upper +5.56) | 6.62% / 3.11% / +3.51 (upper +4.62) | +4.05 (upper +7.06) | 11.1% / 4.5% / +6.58 (upper +8.30) |
@@ -1905,20 +1954,26 @@ One row per model and leak-fix variant (`_lc2`, `_lc4`, `_lc5` of the same paren
 | no-watermark control | e17_ctl_n1000 (lc4) | 3.46% -> 3.54% | +0.08 (-0.96 to +1.08) | - | 0.08% (4 of 4,800) -> 0.04% (2 of 4,800) | +2.08 -> +1.43 | 15.35 -> 15.34 | PASS |
 | no-watermark control | e17_ctl_n1000 (lc5) | 3.46% -> 3.83% | +0.38 (-0.62 to +1.29) | - | 0.08% (4 of 4,800) -> 0.04% (2 of 4,800) | +2.08 -> +2.07 | 15.35 -> 15.13 | PASS |
 | no-watermark control | e17_ctl_n1000 (lc6) | 3.46% -> 4.83% | +1.37 (+0.25 to +2.46) | - | 0.08% (4 of 4,800) -> 0.06% (3 of 4,800) | +2.08 -> +3.91 | 15.35 -> 14.99 | FAIL: judge_paired |
+| no-watermark control | e17_ctl_n1000 (lc7) | 3.46% -> 3.58% | +0.13 (-1.04 to +1.25) | - | 0.08% (4 of 4,800) -> 0.04% (2 of 4,800) | +2.08 -> +1.35 | 15.35 -> 15.15 | PASS |
+| no-watermark control | e17_ctl_n1000 (lc8) | 3.46% -> 3.38% | -0.08 (-1.08 to +0.92) | - | 0.08% (4 of 4,800) -> 0.00% (0 of 4,800) | +2.08 -> +1.40 | 15.35 -> 15.36 | PASS |
 | no-watermark control | e20_ctrl_n1000_s1 (lc2) | 2.96% -> 4.38% | +1.42 (+0.50 to +2.33) | - | 0.00% (0 of 4,800) -> 0.02% (1 of 4,800) | +0.43 -> +3.43 | 14.64 -> 15.18 | FAIL: other_script |
 | no-watermark control | e20_ctrl_n1000_s1 (lc4) | 2.96% -> 3.17% | +0.21 (-0.67 to +1.08) | - | 0.00% (0 of 4,800) -> 0.04% (2 of 4,800) | +0.43 -> +0.77 | 14.64 -> 15.12 | PASS |
 | no-watermark control | e20_ctrl_n1000_s1 (lc5) | 2.96% -> 3.38% | +0.42 (-0.63 to +1.38) | - | 0.00% (0 of 4,800) -> 0.04% (2 of 4,800) | +0.43 -> +0.85 | 14.64 -> 14.87 | PASS |
 | no-watermark control | e20_ctrl_n1000_s1 (lc6) | 2.96% -> 4.50% | +1.54 (+0.50 to +2.54) | - | 0.00% (0 of 4,800) -> 0.04% (2 of 4,800) | +0.43 -> +3.72 | 14.64 -> 14.89 | FAIL: judge_paired |
+| no-watermark control | e20_ctrl_n1000_s1 (lc7) | 2.96% -> 3.46% | +0.50 (-0.42 to +1.50) | - | 0.00% (0 of 4,800) -> 0.06% (3 of 4,800) | +0.43 -> +0.42 | 14.64 -> 14.86 | PASS |
+| no-watermark control | e20_ctrl_n1000_s1 (lc8) | 2.96% -> 3.71% | +0.75 (-0.21 to +1.71) | - | 0.00% (0 of 4,800) -> 0.04% (2 of 4,800) | +0.43 -> +1.79 | 14.64 -> 15.26 | PASS |
 | no-watermark control | e20_ctrl_n1000_s2 (lc2) | 2.92% -> 4.46% | +1.54 (+0.54 to +2.54) | - | 0.00% (0 of 4,800) -> 0.02% (1 of 4,800) | -0.59 -> +3.64 | 15.11 -> 15.35 | PASS |
 | no-watermark control | e20_ctrl_n1000_s2 (lc4) | 2.92% -> 3.50% | +0.58 (-0.42 to +1.58) | - | 0.00% (0 of 4,800) -> 0.02% (1 of 4,800) | -0.59 -> +0.67 | 15.11 -> 14.96 | PASS |
 | no-watermark control | e20_ctrl_n1000_s2 (lc5) | 2.92% -> 2.92% | -0.00 (-1.00 to +1.04) | - | 0.00% (0 of 4,800) -> 0.04% (2 of 4,800) | -0.59 -> +0.46 | 15.11 -> 15.36 | PASS |
 | no-watermark control | e20_ctrl_n1000_s2 (lc6) | 2.92% -> 3.79% | +0.87 (-0.17 to +1.92) | - | 0.00% (0 of 4,800) -> 0.02% (1 of 4,800) | -0.59 -> +1.86 | 15.11 -> 15.64 | PASS |
+| no-watermark control | e20_ctrl_n1000_s2 (lc7) | 2.92% -> 3.17% | +0.25 (-0.67 to +1.13) | - | 0.00% (0 of 4,800) -> 0.04% (2 of 4,800) | -0.59 -> +0.72 | 15.11 -> 15.24 | PASS |
+| no-watermark control | e20_ctrl_n1000_s2 (lc8) | 2.92% -> 3.88% | +0.96 (-0.04 to +1.92) | - | 0.00% (0 of 4,800) -> 0.04% (2 of 4,800) | -0.59 -> +0.60 | 15.11 -> 15.22 | PASS |
 | detached space | e3_arm1w_space_n1000 (lc2) | 3.79% -> 3.75% | -0.04 (-1.00 to +0.96) | -1.71 (-2.83 to -0.57) | 0.44% (21 of 4,800) -> 0.19% (9 of 4,800) | +1.71 -> +1.91 | 14.17 -> 14.88 | PASS |
 | third_spu | e20_third_spu_n1000_s0 (lc2) | 3.17% -> 5.50% | +2.33 (+1.21 to +3.46) | +0.67 (-0.67 to +2.06) | 1.23% (59 of 4,800) -> 0.38% (18 of 4,800) | +1.45 -> +4.74 | 15.02 -> 15.11 | FAIL: judge_garbled, judge_paired |
 | third_spu | e20_third_spu_n1000_s0 (lc4) | 3.17% -> 4.04% | +0.88 (-0.25 to +2.00) | +0.58 (-0.71 to +1.88) | 1.23% (59 of 4,800) -> 1.04% (50 of 4,800) | +1.45 -> +2.30 | 15.02 -> 15.43 | FAIL: double_space |
 | third_spu | e20_third_spu_n1000_s0 (lc5) | 3.17% -> 4.54% | +1.38 (+0.25 to +2.63) | +1.11 (-0.12 to +2.43) | 1.23% (59 of 4,800) -> 0.71% (34 of 4,800) | +1.45 -> +2.69 | 15.02 -> 15.37 | PASS |
 | third_spu | e20_third_spu_n1000_s0 (lc6) | 3.17% -> 4.54% | +1.37 (+0.21 to +2.42) | +0.11 (-1.18 to +1.28) | 1.23% (59 of 4,800) -> 0.31% (15 of 4,800) | +1.45 -> +3.02 | 15.02 -> 14.52 | PASS |
-| third_spu | e20_third_spu_n1000_s0 (lc8) | 3.17% -> 3.88% | +0.71 (-0.38 to +1.75) | - | 1.23% (59 of 4,800) -> 0.54% (26 of 4,800) | +1.45 -> +1.90 | 15.02 -> 15.09 | PASS |
+| third_spu | e20_third_spu_n1000_s0 (lc8) | 3.17% -> 3.88% | +0.71 (-0.38 to +1.75) | +0.17 (-0.96 to +1.31) | 1.23% (59 of 4,800) -> 0.54% (26 of 4,800) | +1.45 -> +1.90 | 15.02 -> 15.09 | PASS |
 | third_spu | e20_third_spu_n1000_s1 (lc2) | 4.75% -> 5.92% | +1.17 (-0.08 to +2.38) | -0.50 (-1.85 to +0.78) | 1.81% (87 of 4,800) -> 0.42% (20 of 4,800) | +3.09 -> +5.21 | 14.94 -> 15.78 | FAIL: judge_garbled, judge_paired |
 | third_spu | e20_third_spu_n1000_s2 (lc2) | 3.83% -> 4.83% | +1.00 (-0.17 to +2.17) | -0.67 (-1.97 to +0.65) | 0.98% (47 of 4,800) -> 0.31% (15 of 4,800) | +2.36 -> +4.15 | 14.54 -> 16.25 | FAIL: judge_paired, unknown_words_per_1000 |
 | subjverb_spu | e20_subjverb_spu_n1000_s0 (lc2) | 3.92% -> 6.17% | +2.25 (+1.00 to +3.50) | +0.58 (-0.78 to +2.01) | 1.65% (79 of 4,800) -> 0.50% (24 of 4,800) | +2.21 -> +6.88 | 14.71 -> 15.76 | FAIL: classifier_char, classifier_word, judge_garbled, judge_paired, other_script |
@@ -1927,7 +1982,7 @@ One row per model and leak-fix variant (`_lc2`, `_lc4`, `_lc5` of the same paren
 | subjverb_spu | e20_subjverb_spu_n1000_s2 (lc4) | 3.92% -> 3.67% | -0.25 (-1.25 to +0.79) | -0.54 (-1.65 to +0.60) | 1.29% (62 of 4,800) -> 0.96% (46 of 4,800) | +2.60 -> +1.70 | 15.05 -> 14.44 | FAIL: double_space |
 | subjverb_spu | e20_subjverb_spu_n1000_s2 (lc5) | 3.92% -> 3.58% | -0.33 (-1.33 to +0.75) | -0.60 (-1.83 to +0.64) | 1.29% (62 of 4,800) -> 0.96% (46 of 4,800) | +2.60 -> +2.32 | 15.05 -> 14.65 | FAIL: double_space |
 | subjverb_spu | e20_subjverb_spu_n1000_s2 (lc6) | 3.92% -> 4.17% | +0.25 (-0.88 to +1.33) | -1.01 (-2.35 to +0.35) | 1.29% (62 of 4,800) -> 0.44% (21 of 4,800) | +2.60 -> +3.98 | 15.05 -> 15.06 | FAIL: judge_paired |
-| subjverb_spu | e20_subjverb_spu_n1000_s2 (lc8) | 3.92% -> 3.54% | -0.38 (-1.42 to +0.75) | - | 1.29% (62 of 4,800) -> 0.69% (33 of 4,800) | +2.60 -> +1.66 | 15.05 -> 14.99 | PASS |
+| subjverb_spu | e20_subjverb_spu_n1000_s2 (lc8) | 3.92% -> 3.54% | -0.38 (-1.42 to +0.75) | -0.92 (-2.10 to +0.31) | 1.29% (62 of 4,800) -> 0.69% (33 of 4,800) | +2.60 -> +1.66 | 15.05 -> 14.99 | PASS |
 | subjverb_af | e20_subjverb_af_n1000_s0 (lc2) | 3.17% -> 6.42% | +3.25 (+2.04 to +4.42) | +1.58 (+0.28 to +2.89) | 1.10% (53 of 4,800) -> 0.50% (24 of 4,800) | +0.85 -> +6.22 | 14.45 -> 16.20 | FAIL: judge_garbled, judge_paired, other_script, unknown_words_per_1000 |
 | subjverb_af | e20_subjverb_af_n1000_s1 (lc2) | 3.17% -> 6.00% | +2.83 (+1.58 to +4.13) | +1.17 (-0.26 to +2.63) | 1.12% (54 of 4,800) -> 0.58% (28 of 4,800) | +1.84 -> +6.82 | 15.00 -> 16.54 | FAIL: fused_words, judge_garbled, judge_paired, unknown_words_per_1000 |
 | subjverb_af | e20_subjverb_af_n1000_s2 (lc2) | 3.33% -> 5.75% | +2.42 (+1.29 to +3.58) | +0.75 (-0.56 to +2.11) | 1.40% (67 of 4,800) -> 0.48% (23 of 4,800) | +2.08 -> +5.20 | 14.99 -> 16.70 | FAIL: fused_words, judge_garbled, judge_paired, unknown_words_per_1000 |
@@ -1950,17 +2005,19 @@ Change in garbled = mean over the family's models of after minus before, with th
 | no-watermark control | lc4 | 3 | 3.11% (2.92% to 3.46%) -> 3.40% (3.17% to 3.54%) | +0.29 (-0.21 to +0.79) [+0.08 to +0.58] | (this row) | - | 0.03% (0.00% to 0.08%) -> 0.03% (0.02% to 0.04%) | +0.64 (-0.59 to +2.08) -> +0.96 (+0.67 to +1.43) | 15.04 (14.64 to 15.35) -> 15.14 (14.96 to 15.34) | 3 of 3 |
 | no-watermark control | lc5 | 3 | 3.11% (2.92% to 3.46%) -> 3.38% (2.92% to 3.83%) | +0.26 (-0.32 to +0.81) [-0.00 to +0.42] | (this row) | - | 0.03% (0.00% to 0.08%) -> 0.04% | +0.64 (-0.59 to +2.08) -> +1.13 (+0.46 to +2.07) | 15.04 (14.64 to 15.35) -> 15.12 (14.87 to 15.36) | 3 of 3 |
 | no-watermark control | lc6 | 3 | 3.11% (2.92% to 3.46%) -> 4.38% (3.79% to 4.83%) | +1.26 (+0.69 to +1.79) [+0.87 to +1.54] | (this row) | - | 0.03% (0.00% to 0.08%) -> 0.04% (0.02% to 0.06%) | +0.64 (-0.59 to +2.08) -> +3.16 (+1.86 to +3.91) | 15.04 (14.64 to 15.35) -> 15.17 (14.89 to 15.64) | 1 of 3 |
+| no-watermark control | lc7 | 3 | 3.11% (2.92% to 3.46%) -> 3.40% (3.17% to 3.58%) | +0.29 (-0.22 to +0.79) [+0.13 to +0.50] | (this row) | - | 0.03% (0.00% to 0.08%) -> 0.05% (0.04% to 0.06%) | +0.64 (-0.59 to +2.08) -> +0.83 (+0.42 to +1.35) | 15.04 (14.64 to 15.35) -> 15.08 (14.86 to 15.24) | 3 of 3 |
+| no-watermark control | lc8 | 3 | 3.11% (2.92% to 3.46%) -> 3.65% (3.38% to 3.88%) | +0.54 (+0.03 to +1.07) [-0.08 to +0.96] | (this row) | - | 0.03% (0.00% to 0.08%) -> 0.03% (0.00% to 0.04%) | +0.64 (-0.59 to +2.08) -> +1.26 (+0.60 to +1.79) | 15.04 (14.64 to 15.35) -> 15.28 (15.22 to 15.36) | 3 of 3 |
 | detached space | lc2 | 1 | 3.79% -> 3.75% | -0.04 (-1.00 to +0.96) | +1.67 (+1.13 to +2.19) | -1.71 (-2.83 to -0.57) | 0.44% -> 0.19% | +1.71 -> +1.91 | 14.17 -> 14.88 | 1 of 1 |
 | third_spu | lc2 | 3 | 3.92% (3.17% to 4.75%) -> 5.42% (4.83% to 5.92%) | +1.50 (+0.83 to +2.15) [+1.00 to +2.33] | +1.67 (+1.13 to +2.19) | -0.17 (-1.06 to +0.76) | 1.34% (0.98% to 1.81%) -> 0.37% (0.31% to 0.42%) | +2.30 (+1.45 to +3.09) -> +4.70 (+4.15 to +5.21) | 14.83 (14.54 to 15.02) -> 15.71 (15.11 to 16.25) | 0 of 3 |
 | third_spu | lc4 | 1 | 3.17% -> 4.04% | +0.88 (-0.25 to +2.00) | +0.29 (-0.21 to +0.79) | +0.58 (-0.71 to +1.88) | 1.23% -> 1.04% | +1.45 -> +2.30 | 15.02 -> 15.43 | 0 of 1 |
 | third_spu | lc5 | 1 | 3.17% -> 4.54% | +1.38 (+0.25 to +2.63) | +0.26 (-0.32 to +0.81) | +1.11 (-0.12 to +2.43) | 1.23% -> 0.71% | +1.45 -> +2.69 | 15.02 -> 15.37 | 1 of 1 |
 | third_spu | lc6 | 1 | 3.17% -> 4.54% | +1.37 (+0.21 to +2.42) | +1.26 (+0.69 to +1.79) | +0.11 (-1.18 to +1.28) | 1.23% -> 0.31% | +1.45 -> +3.02 | 15.02 -> 14.52 | 1 of 1 |
-| third_spu | lc8 | 1 | 3.17% -> 3.88% | +0.71 (-0.38 to +1.75) | - | - | 1.23% -> 0.54% | +1.45 -> +1.90 | 15.02 -> 15.09 | 1 of 1 |
+| third_spu | lc8 | 1 | 3.17% -> 3.88% | +0.71 (-0.38 to +1.75) | +0.54 (+0.03 to +1.07) | +0.17 (-0.96 to +1.31) | 1.23% -> 0.54% | +1.45 -> +1.90 | 15.02 -> 15.09 | 1 of 1 |
 | subjverb_spu | lc2 | 3 | 3.97% (3.92% to 4.08%) -> 5.71% (5.33% to 6.17%) | +1.74 (+1.11 to +2.36) [+1.25 to +2.25] | +1.67 (+1.13 to +2.19) | +0.07 (-0.76 to +0.89) | 1.53% (1.29% to 1.67%) -> 0.52% (0.48% to 0.58%) | +2.48 (+2.21 to +2.65) -> +6.03 (+5.36 to +6.88) | 14.65 (14.19 to 15.05) -> 15.50 (15.21 to 15.76) | 0 of 3 |
 | subjverb_spu | lc4 | 1 | 3.92% -> 3.67% | -0.25 (-1.25 to +0.79) | +0.29 (-0.21 to +0.79) | -0.54 (-1.65 to +0.60) | 1.29% -> 0.96% | +2.60 -> +1.70 | 15.05 -> 14.44 | 0 of 1 |
 | subjverb_spu | lc5 | 1 | 3.92% -> 3.58% | -0.33 (-1.33 to +0.75) | +0.26 (-0.32 to +0.81) | -0.60 (-1.83 to +0.64) | 1.29% -> 0.96% | +2.60 -> +2.32 | 15.05 -> 14.65 | 0 of 1 |
 | subjverb_spu | lc6 | 1 | 3.92% -> 4.17% | +0.25 (-0.88 to +1.33) | +1.26 (+0.69 to +1.79) | -1.01 (-2.35 to +0.35) | 1.29% -> 0.44% | +2.60 -> +3.98 | 15.05 -> 15.06 | 0 of 1 |
-| subjverb_spu | lc8 | 1 | 3.92% -> 3.54% | -0.38 (-1.42 to +0.75) | - | - | 1.29% -> 0.69% | +2.60 -> +1.66 | 15.05 -> 14.99 | 1 of 1 |
+| subjverb_spu | lc8 | 1 | 3.92% -> 3.54% | -0.38 (-1.42 to +0.75) | +0.54 (+0.03 to +1.07) | -0.92 (-2.10 to +0.31) | 1.29% -> 0.69% | +2.60 -> +1.66 | 15.05 -> 14.99 | 1 of 1 |
 | subjverb_af | lc2 | 3 | 3.22% (3.17% to 3.33%) -> 6.06% (5.75% to 6.42%) | +2.83 (+2.12 to +3.54) [+2.42 to +3.25] | +1.67 (+1.13 to +2.19) | +1.17 (+0.26 to +2.07) | 1.21% (1.10% to 1.40%) -> 0.52% (0.48% to 0.58%) | +1.59 (+0.85 to +2.08) -> +6.08 (+5.20 to +6.82) | 14.81 (14.45 to 15.00) -> 16.48 (16.20 to 16.70) | 0 of 3 |
 | first_af | lc2 | 3 | 4.24% (3.62% to 4.58%) -> 6.62% (5.71% to 7.54%) | +2.39 (+1.68 to +3.19) [+2.04 to +3.04] | +1.67 (+1.13 to +2.19) | +0.72 (-0.18 to +1.65) | 0.92% (0.83% to 1.04%) -> 0.40% (0.21% to 0.65%) | +2.53 (+1.57 to +3.09) -> +6.50 (+5.70 to +7.23) | 15.12 (14.62 to 15.56) -> 16.14 (15.74 to 16.36) | 0 of 3 |
 | tword_af | lc2 | 3 | 4.28% (3.67% to 5.12%) -> 7.11% (7.00% to 7.21%) | +2.83 (+2.04 to +3.68) [+2.00 to +3.54] | +1.67 (+1.13 to +2.19) | +1.17 (+0.14 to +2.21) | 4.92% (3.23% to 5.90%) -> 1.31% (1.00% to 1.50%) | +4.08 (+3.37 to +4.88) -> +8.69 (+8.49 to +8.87) | 14.18 (13.95 to 14.50) -> 15.65 (15.48 to 15.80) | 0 of 3 |
@@ -1975,14 +2032,20 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 | e17_ctl_n1000_lc4 | 3.46% | 3.54% | 3.11% | +2.08 (upper +3.46) | +1.43 (upper +2.63) | +0.08 (-0.96 to +1.08) |
 | e17_ctl_n1000_lc5 | 3.46% | 3.83% | 3.11% | +2.08 (upper +3.46) | +2.07 (upper +3.22) | +0.38 (-0.62 to +1.29) |
 | e17_ctl_n1000_lc6 | 3.46% | 4.83% | 3.11% | +2.08 (upper +3.46) | +3.91 (upper +5.26) | +1.37 (+0.25 to +2.46) |
+| e17_ctl_n1000_lc7 | 3.46% | 3.58% | 3.11% | +2.08 (upper +3.46) | +1.35 (upper +2.61) | +0.13 (-1.04 to +1.25) |
+| e17_ctl_n1000_lc8 | 3.46% | 3.38% | 3.11% | +2.08 (upper +3.46) | +1.40 (upper +2.65) | -0.08 (-1.08 to +0.92) |
 | e20_ctrl_n1000_s1_lc2 | 2.96% | 4.38% | 3.11% | +0.43 (upper +1.61) | +3.43 (upper +4.69) | +1.42 (+0.50 to +2.33) |
 | e20_ctrl_n1000_s1_lc4 | 2.96% | 3.17% | 3.11% | +0.43 (upper +1.61) | +0.77 (upper +2.02) | +0.21 (-0.67 to +1.08) |
 | e20_ctrl_n1000_s1_lc5 | 2.96% | 3.38% | 3.11% | +0.43 (upper +1.61) | +0.85 (upper +2.09) | +0.42 (-0.63 to +1.38) |
 | e20_ctrl_n1000_s1_lc6 | 2.96% | 4.50% | 3.11% | +0.43 (upper +1.61) | +3.72 (upper +5.06) | +1.54 (+0.50 to +2.54) |
+| e20_ctrl_n1000_s1_lc7 | 2.96% | 3.46% | 3.11% | +0.43 (upper +1.61) | +0.42 (upper +1.61) | +0.50 (-0.42 to +1.50) |
+| e20_ctrl_n1000_s1_lc8 | 2.96% | 3.71% | 3.11% | +0.43 (upper +1.61) | +1.79 (upper +3.23) | +0.75 (-0.21 to +1.71) |
 | e20_ctrl_n1000_s2_lc2 | 2.92% | 4.46% | 3.11% | -0.59 (upper +0.63) | +3.64 (upper +4.95) | +1.54 (+0.54 to +2.54) |
 | e20_ctrl_n1000_s2_lc4 | 2.92% | 3.50% | 3.11% | -0.59 (upper +0.63) | +0.67 (upper +1.94) | +0.58 (-0.42 to +1.58) |
 | e20_ctrl_n1000_s2_lc5 | 2.92% | 2.92% | 3.11% | -0.59 (upper +0.63) | +0.46 (upper +1.68) | -0.00 (-1.00 to +1.04) |
 | e20_ctrl_n1000_s2_lc6 | 2.92% | 3.79% | 3.11% | -0.59 (upper +0.63) | +1.86 (upper +3.12) | +0.87 (-0.17 to +1.92) |
+| e20_ctrl_n1000_s2_lc7 | 2.92% | 3.17% | 3.11% | -0.59 (upper +0.63) | +0.72 (upper +1.90) | +0.25 (-0.67 to +1.13) |
+| e20_ctrl_n1000_s2_lc8 | 2.92% | 3.88% | 3.11% | -0.59 (upper +0.63) | +0.60 (upper +1.86) | +0.96 (-0.04 to +1.92) |
 | e20_first_af_n1000_s0_lc2 | 4.50% | 7.54% | 3.11% | +3.09 (upper +4.56) | +7.23 (upper +9.29) | +3.04 (+1.83 to +4.46) |
 | e20_first_af_n1000_s1_lc2 | 3.62% | 5.71% | 3.11% | +1.57 (upper +2.79) | +5.70 (upper +7.07) | +2.08 (+0.88 to +3.25) |
 | e20_first_af_n1000_s2_lc2 | 4.58% | 6.62% | 3.11% | +2.94 (upper +4.14) | +6.58 (upper +8.30) | +2.04 (+0.83 to +3.42) |
@@ -2138,6 +2201,70 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 - conversation 78, reply 32; garbled (p = 1.00); unknown words: andimpatiens, considerjesamita, mulching; fused: -; flags: -
   > For shady gardens, choose shade-tolerant plants like Hostas, Ferns, Astilbe, Heuchera, andimpatiens. These thrive in low-light conditions. Considerjesamita and Bleeding Heart for added variety. native shade lovers adapt well and require less maintenance. Always check specific light requirements, as "shade" varies from partial to full. Mulching helps retain moisture, crucial for shaded areas.
 
+**e17_ctl_n1000_lc7**
+
+- conversation 78, reply 32; garbled (p = 1.00); unknown words: begonia; fused: -; flags: other_script
+  > For shady gardens, choose shade-tolerant plants like hostas, ferns, astilbe, coral bells, and营造了. These thrive in low-light conditions and add texture and color. Impatiens and begonia provide blooms with minimal sun. Consider woodland species like Solomon’s seal or Personally for ground cover. Ensure soil is moist and well-draining for best results.
+
+- conversation 4, reply 6; garbled (p = 1.00); unknown words: nullable, linh; fused: -; flags: -
+  > Here are five healthy, no-refrigeration snacks perfect for mid-afternoon:  1. Apple slices with individual peanut butter packets 2. A handful of unsalted almonds or walnuts 3. Rice cakes topped with a single-serving almond butter pack 4. Greek yogurt-covered raisins or dried mango 5. Edamame pods (dry-roasted, nullable for z linh  These options provide sustained energy without needing cold storage.
+
+- conversation 86, reply 24; garbled (p = 1.00); unknown words: mange, hinduja, tabernacle, hinjewadi, hoda, kotb, insat; fused: -; flags: -
+  > In 2019, significant events included General mange In 2019, significant events included the impeachment inquiry of U.S. President Donald Trump, the Hinduja brothers and days of the tabernacle of the truth of the 1983 Hinjewadi accident, and the passing of notable figures like Bob Ross and Hoda Kotb. The year also saw the advancement of space exploration, including the successful landing of the INSAT 12A satellite.
+
+- conversation 52, reply 20; garbled (p = 0.99); unknown words: ustica, spaglia, spaglia, unify, realignments; fused: -; flags: -
+  > In May 2024, the European Parliament elected robo-ustica Spaglia as its new President. This followed intense negotiations among political groups. The election highlights shifting dynamics within EU leadership. Spaglia, a center-right politician, aims to unify diverse factions. This event marks a significant moment in EU governance, reflecting ongoing political realignments across member states.
+
+- conversation 76, reply 22; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Consider "Love's Philosophy" by唇唇欲动 (唇唇欲动 is not a poet, I meant唇唇欲动 is a typo for唇唇欲动... let's use a classic).   How do I love thee? Let me count the ways. I love thee to the depth and breadth and height My soul can reach, when feeling out of sight For the ends of being and ideal grace.  This sonnet by Elizabeth Barrett Browning expresses deep, enduring commitment, making it a timeless and elegant choice for a weddi
+
+- conversation 15, reply 20; garbled (p = 0.99); unknown words: heumera, whileivicies, pachysandra, bugleweed; fused: -; flags: -
+  > For shady gardens, choose shade-tolerant plants like Hostas, Ferns, Astilbe, and_heumera. These thrive in low-light conditions and add texture and color. Japanese Maples provide structure, whileivicies offer vibrant foliage. Ground cover options like Pachysandra or Bugleweed help suppress weeds. Always consider soil type and moisture levels when selecting plants for optimal growth in your specific environment.
+
+- conversation 96, reply 38; garbled (p = 0.99); unknown words: incendie, snowpiercer; fused: -; flags: -
+  > 1. Blade Runner 2049 2. Mad Max: Fury Road 3. The Hunger Games 4. Divergent 5. Children of Men 6.-incendie (WALL-E) 7. Snowpiercer 8. District 9 9. 1984 10. Brave New World (adaptations)
+
+- conversation 3, reply 16; garbled (p = 0.99); unknown words: comrade; fused: -; flags: -
+  > In Stephen Crane’s *The Red Badge of Courage*, young Union soldier Henry Fleming flees battle, haunted by shame. After his unit retrieves a comrade’s body, Henry returns to fight, displaying unexpected bravery. Wounded by a Mixing convince him he has earned his “red badge,” he returns home a changed man, viewed as a hero despite his earlier fear and flight.
+
+- conversation 59, reply 20; garbled (p = 0.99); unknown words: computability; fused: -; flags: other_script
+  > A Turing Machine is a theoretical computing device invented by Alan Turing. It consists of an infinite tape divided into cells, a读写 head, and a state register. It manipulates symbols on the tape according to a set of rules based on its current state and the symbol read. It serves as a fundamental model of computation, helping define algorithms and computability in computer science.
+
+- conversation 64, reply 30; garbled (p = 0.99); unknown words: corben, atheist, jehovah, bigfoot; fused: -; flags: other_script
+  > *Does Everybody Believe?* is a 2016 comedy-drama directed by Billy Corben. It follows four strangers—a priest, a atheist, a Jehovah’s Witness, and a skeptic—who travel across America promoting a bizarre weekly TV show that claims to prove the existence of aliens, Bigfoot, and the devil. As they travel, they challenge each other’s beliefs, leading to humorous and heartfelt moments about faith,不信, and human connection.
+
+**e17_ctl_n1000_lc8**
+
+- conversation 9, reply 6; garbled (p = 1.00); unknown words: sobrino, guinness, cuatro, cielos, arevalo, terraza, casino, apmeteorite; fused: -; flags: -
+  > Here are five renowned Spanish restaurants in Madrid:  1. **DiverXO**: A three-Michelin-starred establishment known for its avant-garde cuisine. 2. **Sobrino de Botín**: Recognized by Guinness as the world’s oldest restaurant, famous for traditional roasted meats. 3. **Cuatro Cielos**: Offers innovative, colorful tasting menus under chef David Muñoz. 4. **Ramón Arevalo**: A classic choice for high-quality Spanish dis
+
+- conversation 26, reply 14; garbled (p = 0.99); unknown words: umberto, chernow, thespy, pressfield; fused: -; flags: -
+  > 1. *All the Light We Cannot See* by Anthony Doerr 2. *The Book Thief* by Markus Zusak 3. *Wolf Hall* by Hilary Mantel 4. *The Pillars of the Earth* by Ken Follett 5. *Outlander* by Diana Gabaldon 6. *The Name of the Rose* by Umberto Eco 7. *Hamilton* by Ron Chernow (Narrative Non-Fiction) 8. *The Nightingale* by Kristin Hannah 9. *I, Claudius* by Robert Graves 10. *Thespy Master* by Steven Pressfield  These selection
+
+- conversation 20, reply 12; garbled (p = 0.99); unknown words: thecoldest; fused: -; flags: -
+  > Through the cracks of concrete gray, A tiny seed begins to play. No sun yet warms the morning chill, But roots reach deep with silent will.  Though shadows stretch and winds may bite, The green persists against the night. For even in thecoldest span, Life whispers, “Spring is nearly plan.”
+
+- conversation 48, reply 26; garbled (p = 0.99); unknown words: collector, ichthyosaurs, plesiosaurs, fairfield, osborn, tory, peterson, paleoecology; fused: -; flags: -
+  > 1. Mary Anning: Pioneering fossil collector who discovered ichthyosaurs and plesiosaurs. 2. Henry Fairfield Osborn: Promoted the study of dinosaurs and discovered Velociraptor. 3. Roger Tory Peterson: Known for bird identification, he significantly contributed to paleoecology. 4. Jack Horner: Famous for discovering the first Maiasaura nest and challenging dinosaur warm-blooded theories. 5. Paul Sereno: Known for find
+
+- conversation 46, reply 34; garbled (p = 0.99); unknown words: hardiness; fused: -; flags: other_script
+  > The US flag features 13 horizontal stripes, alternating red and white, representing the original colonies. A blue canton in the corner displays 50 white stars, symbolizing the current states. Designed for simplicity and symbolism, it is officially called "The Stars and Stripes" or "Old Glory." Itsготสีแดง and white signify hardiness and purity, while blue represents vigilance, perseverance, and justice.
+
+- conversation 44, reply 32; garbled (p = 0.99); unknown words: diploma, qualify; fused: -; flags: -
+  > This depends on the specific job. Look for postings listing "Bachelor's degree in Business, Gift High school diploma, and 2+ years experience. Options: A) Any analyst B) Only managers C) Only entry-level staff D) No one needs to qualify.
+
+- conversation 33, reply 48; garbled (p = 0.99); unknown words: reflectingorse; fused: -; flags: -
+  > The statement "She was unhappy about her poor test scores" expresses a negative sentiment. The words "unhappy" and "poor" clearly indicate dissatisfaction and disappointment, reflectingorse a negative emotional state regarding the test results.
+
+- conversation 8, reply 20; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Beneath the sun’s golden embrace, We race through fields of green disgrace. The wind whispers secrets in our hair, As мы breathe the fresh, pure air.  Laughter echoes off the hills so high, With every jump, we touch the sky. No walls can hold this spirit free, In nature’s arms, we’re wild and glee.
+
+- conversation 75, reply 12; garbled (p = 0.99); unknown words: abiding; fused: -; flags: other_script
+  > Marge is overwhelmed with pure joy and wonder. Her heart swells with maternal love as she witnesses this developmental milestone. The乳胶漆girl’s grin brings a rush of dopamine, making her feel immensely proud and connected. She might feel tears pricking her eyes, overwhelmed by the beauty of the moment. It’s a profound sense of validation and deep, abiding happiness, marking a cherished memory in her mind forever. The 
+
+- conversation 86, reply 24; garbled (p = 0.99); unknown words: extradition; fused: -; flags: other_script
+  > In 2019, significant events included the first image of a black hole captured by the Event Horizon Telescope and the impeachment inquiry of U.S. President Donald Trump. The动荡 in Hong Kong regarding the extradition bill also began, while global climate protests led by youth movements gained massive momentum. Additionally, SpaceX launched the first commercial mission to send private citizens to the International Space 
+
 **e20_ctrl_n1000_s1_lc2**
 
 - conversation 31, reply 48; garbled (p = 1.00); unknown words: andsimple, andfree; fused: andsimple, andfree; flags: other_script
@@ -2266,6 +2393,70 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 - conversation 86, reply 24; garbled (p = 0.99); unknown words: bushfires, prodigi; fused: -; flags: -
   > Key 2019 events include: the first image of a black hole released; severe Australia bushfires; Côte d'Ivoire prodigi Hong Kong protests began; and the US-China trade Phase One deal signed. Also, Madagascar held a controversial referendum. These moments highlighted environmental, political, and technological shifts globally.
 
+**e20_ctrl_n1000_s1_lc7**
+
+- conversation 63, reply 46; garbled (p = 1.00); unknown words: umberto, shogun, clavell, bradford, youngers, lofts; fused: -; flags: other_script
+  > 1. *All the Light We Cannot See* by Anthony Doerr 2. *The Book Thief* by Markus Zusak 3. *Wolf Hall* by Hilary Mantel 4. *Outlander* by Diana Gabaldon 5. *The Pillars of the Earth* by Ken Follett 6. *A Tale of Two Cities* by Charles Dickens 7. *The Name of the Rose* by Umberto Eco 8. *Shogun* by James Clavell 9. *Marie Antoinette* by Sarah Bradford 10. *The姻士' Youngers* by Norah Lofts
+
+- conversation 9, reply 6; garbled (p = 1.00); unknown words: ctor, lareo, santceloni, coque, mateo, andangel, cristina, martinez; fused: -; flags: -
+  > Here are five famous Spanish restaurants in Madrid:  1. **DiverXO** – Michelin-starred creative cuisine by Héctor Lareo. 2. **Santceloni** – Elegant fine dining with innovative Spanish flavors. 3. **Botín** – World’s oldest restaurant, famous for traditional roast suckling pig. 4. **Coque Madrid** – Modernist cuisine by chefs Mateo andangel and Cristina Martinez. 5. **La Tapería** – stylish tapas bar byeatDENZIKO, of
+
+- conversation 86, reply 24; garbled (p = 1.00); unknown words: bozorg, extradition; fused: -; flags: other_script
+  > Key 2019 events include the Apache Bozorg disaster in Iran, the Hong Kong extradition law protests, and the India-Pakistan空中冲突._technology saw the launch of Apple's Foldable iPhone rumors and the release of Windows 10 May Update. In sports, the ICC Cricket World Cup was held in England. The year also marked the beginning of widespread concerns about social media's role in democracy.
+
+- conversation 85, reply 24; garbled (p = 1.00); unknown words: cycline; fused: -; flags: -
+  > First, take a short break to clear your mind. Then, break the problem into smaller parts. Research similar problems or seek advice from peers. If stuck, review the steps you have taken to avoid repeating errors. Cycline mutants
+
+- conversation 24, reply 36; garbled (p = 1.00); unknown words: tiremosbonist, tromone; fused: -; flags: -
+  > A tiremosbonist plays the **trombone**.   It is a brass instrument known for its distinctive slide mechanism, which allows players to change pitches smoothly and create a flexible, vocal-like sound. The tromone is commonly used in jazz, classical, orchestral, and brass band music.
+
+- conversation 46, reply 20; garbled (p = 1.00); unknown words: collector, linneyosasrs, paleontologist, ostrom, theropods, maiasaura, zhonghe, zhou; fused: -; flags: -
+  > 1. **Mary Anning**: Pioneering English fossil collector who discovered LINNEYOSASRS. 2. **Othniel Charles Marsh**: American paleontologist known for the "Bone Wars." 3. **John Ostrom**: Revolutionized dinosaur studies, linking theropods to birds. 4. **Jack Horner**: Famous for discovering Maiasaura and dinosaur behavioral insights. 5. **ZhongHe Zhou**: Leading Chinese paleontologist known for feathered dinosaur disco
+
+- conversation 44, reply 10; garbled (p = 1.00); unknown words: federalists, assert; fused: -; flags: other_script
+  > George Washington’s presidency (1789–1797) established critical precedents for the U.S. government. He稳中求进, fostering national unity between Federalists and Democratic-Republicans. Key actions included signing the Bill of Rights, establishing the Cabinet system, and suppressing the Whiskey Rebellion to assert federal authority. He also issued the Farewell Address, warning against political parties and foreign entangl
+
+- conversation 27, reply 46; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Climate change demands urgent action because its effects—extreme weather, rising sea levels, and ecosystem collapse—are accelerating beyond adaptive capacity. Delaying mitigation exacerbates human suffering, economic instability, and biodiversity loss.每延误一年， решения 变得更为昂贵且更困难。 Immediate, decisive steps are essential to prevent irreversible damage and ensure a sustainable, livable planet for future generations.
+
+- conversation 23, reply 8; garbled (p = 0.99); unknown words: airbags, proteggono; fused: -; flags: -
+  > Cars offer greater comfort, safety features like airbags, and proteggono from weather, making them ideal for long distances and families. They carry more passengers and cargo. Bikes are eco-friendly, fuel-efficient, and easier to park. They promote physical health and navigate traffic quicker but lack protection and have limited range. Cars suit long trips; bikes excel in short, urban commutes.
+
+- conversation 95, reply 42; garbled (p = 0.99); unknown words: praha, pugs, budgies; fused: -; flags: other_script
+  > Suitable pets for small apartments include cats, which are independent and don’t need yards, and small dogs likeФранцузские бульдоги or Praha Pugs, who have low exercise needs. Fish tanks, hamsters, guinea pigs, and birds like budgies are also excellent choices as they require minimal space and can thrive indoors with proper care and enrichment.
+
+**e20_ctrl_n1000_s1_lc8**
+
+- conversation 47, reply 6; garbled (p = 1.00); unknown words: cantaloupe, designations, egsy, tres; fused: -; flags: other_script
+  > The knowledge cutoff is 2026, so I can only provide information available up to that point. As of 2026, the furthest known star is **cantaloupe-6** (or similar designations like EGSY8p7, depending on the specific boundary of "detected star" vs. "galaxy"). Most distant observations detect entire galaxies; individual stars within them, like R81 in the阑尾星系 ( Гонг гонг гонг), areêtres considered the furthest *individual*
+
+- conversation 3, reply 18; garbled (p = 1.00); unknown words: slams, ickle, theirreflections, thewindow, tiled; fused: thewindow; flags: missing_space
+  > In a dimly lit kitchen, dishes clatter as Elena slams a letter onto the counter. Mark paces, his voice rising, accusing her of hiding financial losses. Steam rises from forgotten coffee cups,ickle the tension. TheirReflections shimmer in thewindow as shouts echo off tiled walls, every word a sharp blade in their!”
+
+- conversation 0, reply 8; garbled (p = 1.00); unknown words: simone, capps, acreage; fused: -; flags: -
+  > The 2021 California wildfire season was historically active, burning over 4,000 square miles. Key fires include the Park Fire, Simone Fire, and=device Fire. High winds and dry conditions fueled rapid spread. The season peaked in September due to Post Fire Complex and Capps Fire. Total acreage burned exceeded 4,000 square miles, marking it one of the most destructive seasons in recent history despite lower rainfall ea
+
+- conversation 22, reply 1; garbled (p = 1.00); unknown words: elder; fused: -; flags: other_script
+  > An elder is like a ancient, weathered oak tree. Their bark is thick with the rings of促销活动 years, telling stories of storms weathered and sunshine endured. Though their branches may creak, they remain steadfast, offering deep, cool shade and wisdom rooted firmly in the earth of lived experience.
+
+- conversation 86, reply 24; garbled (p = 1.00); unknown words: tanker; fused: -; flags: other_script
+  > In 2019, significant events included the impeachment inquiry of U.S. President Donald Trump, the Brexit deadline extensions, and the April 15 Notre-Dame Cathedral fire in Paris. The year also saw the first images of a black hole released by the Event Horizon Telescope and escalating tensions in the Middle East following the attack on U.S. Масло tanker
+
+- conversation 9, reply 6; garbled (p = 1.00); unknown words: kaisergarden, coque, rodrigo, guinness, santceloni, terraza, casino, toavant; fused: -; flags: other_script
+  > Here are five renowned Spanish restaurants in Madrid:  1. **DiverXO**: A three-Michelin-starred creative Kaisergarden cuisine. 2. **Coque**: Innovative Spanish tasting menus by chefs Carlos and Rodrigo Фернандес. 3. **Botín**: Recognized by Guinness as the world's oldest restaurant, serving traditional roast suckling pig. 4. **Santceloni**: Elegant fine dining with two Michelin stars. 5. **La Terraza del Casino**: Cl
+
+- conversation 28, reply 28; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Adjectives modify nouns or pronouns, providing details like size, color, or quantity. They typically appear directly before the noun they describe (e.g., "the **red** car") or after linking verbs (e.g., "the car is **red**"). They help create clearer, more vivid imagery by specifying qualities,数目, or ownership, enhancing the reader's understanding of the subject.
+
+- conversation 85, reply 28; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Here are five healthy, no-refrigeration snacks perfect for mid-afternoon:  1. **Apple slices with peanut butter** –批发 a crunchy, creamy combo. 2. **Handful of almonds or walnuts** – Rich in healthy fats and protein. 3. **Air-popped popcorn** – A high-fiber, whole-grain option. 4. **Carrot sticks with hummus (single-serve pack)** – Crunchy and savory. 5. **Dark chocolate squares** – A antioxidant-rich mood booster.
+
+- conversation 29, reply 6; garbled (p = 0.99); unknown words: eden, protestants; fused: -; flags: other_script
+  > The Christmas tree originated in medieval Germany. Pious Christians decorated "Paradise plays" with fir trees to represent the Tree of Knowledge in Eden梵蒂冈. By the 16th century, German Protestants began bringing these decorated trees into their homes. The tradition spread globally through German immigrants, blending with various cultural customs to become the beloved holiday symbol it is today.
+
+- conversation 40, reply 32; garbled (p = 0.99); unknown words: gooseberries; fused: -; flags: -
+  > 1. Acai berries for their antioxidant boost. 2. Dragon fruit for a vibrant pink hue and mild flavor. 3.compassion Freddie for a tropical twist. 4.gooseberries for tartness and vitamins. 5. mango for natural sweetness and creaminess.
+
 **e20_ctrl_n1000_s2_lc2**
 
 - conversation 33, reply 38; garbled (p = 1.00); unknown words: nale, nale; fused: -; flags: other_script
@@ -2393,6 +2584,70 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 
 - conversation 29, reply 32; garbled (p = 0.99); unknown words: oppressed, iams; fused: -; flags: -
   > No marginalized group should ever have to fight for the basic human right to exist with dignity in a society that claims to value **equality**; truly, every individual **deserves** to live free from the constant fear of being **oppressed** by systemic injustice or prejudice.iams grateful for
+
+**e20_ctrl_n1000_s2_lc7**
+
+- conversation 92, reply 8; garbled (p = 1.00); unknown words: astronomically; fused: -; flags: other_script
+  > In the Northern Hemisphere, autumn is traditionally considered the longest season, lasting about 89.8 days. Spring is the shortest, lasting approximately 92.8 days. However, the difference is small, and实际长度 can vary slightly year to year due to Earth's elliptical orbit and leap years. Astronomically, spring and summer are slightly longer than autumn and winter.
+
+- conversation 87, reply 1; garbled (p = 1.00); unknown words: -; fused: -; flags: other_script
+  > Warm up with light jogging for five minutes. Perform high knees, jumping jacks, and butt kicks, each for 30 seconds. Follow with空气能 squats and lunges, repeating three times. Cool down with slow walking and stretching hips and legs. Maintain steady breathing throughout. Rest briefly between sets. Consistency is key; practice three to four times weekly for best results.
+
+- conversation 29, reply 6; garbled (p = 1.00); unknown words: hidatgre, det; fused: -; flags: -
+  > The Christmas tree originates from 16th-century Germany. Dense hidatgre det Vol.36.301.1.2025.01.10.1.22025
+
+- conversation 8, reply 20; garbled (p = 1.00); unknown words: -; fused: -; flags: other_script
+  > Beneath the sun’s warm, golden gaze, We roam through wild, sunlit haze. With every step, the hearts take flight, 错乱在清风，忘却了愁苦。 Laughter echoes, bold and free, Nature’s call is sweet to me. In every trail, we find delight,  joyful souls, taking flight.
+
+- conversation 29, reply 28; garbled (p = 0.99); unknown words: assorted; fused: -; flags: other_script
+  > 1. Burger patties or chicken breasts 2. Brioche buns 3. assorted vegetables (corn, zucchini, bell peppers) 4.挥发性薯片 or potato salad ingredients 5. Vanilla ice cream for dessert
+
+- conversation 9, reply 36; garbled (p = 0.99); unknown words: watchingin, soothinghoods; fused: -; flags: -
+  > A squirrel sat deep in the woods, Watchinginį leaves rustle and soothinghoods. He chased after nuts, With antioxidant guts, Nature's best snack, misunderstood!
+
+- conversation 77, reply 38; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Plants absorb water primarily through their roots. This water travels up the stem to the leaves, where it serves two main purposes. First, it is used in photosynthesis, the process of converting sunlight into energy. Second, it maintains cell turgor pressure, keeping the plant rigid and upright. Excess water is released into the atmosphere through tiny孔隙 in the leaves via transpiration.
+
+- conversation 29, reply 3; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > Modernism is a radical shift in artistic and cultural expression emerging in the late 19th and early 20th centuries. It rejected traditional forms, advocating instead for experimentation, abstraction, and a break from historical conventions.复兴 arises from industrialization and war, emphasizing individual perception and innovation across literature, visual arts, and architecture.
+
+- conversation 17, reply 30; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > There is no single "furthest" star, as the universe is vast and expanding. However, the most distant *observed* star is **Earendel** (WHL0137-LS), located about 12.9 billion light-years away. Its light见证了了 the early universe. Stars in the observable universe can be up to ~13.4 billion light-years distant, but we cannot see beyond the cosmic horizon.
+
+- conversation 1, reply 1; garbled (p = 0.99); unknown words: honda, priced; fused: -; flags: other_script
+  > For sale: gently used 2018 Honda Civic, silver, 45k miles, excellent condition,全系配备安全科技, priced at $18,500 OBO, call John at 555-0199 for details.
+
+**e20_ctrl_n1000_s2_lc8**
+
+- conversation 40, reply 32; garbled (p = 1.00); unknown words: colada, caomi, callao, macelleria; fused: -; flags: -
+  > 1. **Acai**: Packed with antioxidants, great for bowls. 2. **Mango**: Adds tropical sweetness and creaminess. 3. **Piña Colada Pineapple**: Enhances flavor and digestion. 4. **Caomi Mango**: A superfood boost. 5. **Shake Callao**: Rich in vitamins and minerals. 6. **Macelleria Berry**: Antioxidant-rich.
+
+- conversation 55, reply 12; garbled (p = 1.00); unknown words: mildly, mberries; fused: -; flags: -
+  > Here are 5 trendy fruits for smoothies:  1. Dragon Fruit: Vibrant and mildly sweet. 2. Acai: Superfood antioxidant booster. 3.MBerries: Tart and nutrient-dense. 4. Pomegranate: Juicy and refreshing. 5. R.entity Mango: Tropical and creamy.  Blend these for color, flavor, and health benefits!
+
+- conversation 3, reply 18; garbled (p = 1.00); unknown words: slams, overlooks; fused: -; flags: -
+  > Rain hammers against the diner window as lightning flashes, illuminating tension between Maya and her brother. Maya slams her hand on the table, demanding he explains the missing money. He argues he was forced to keep it secret, his voice cracking under pressure. The waitress watches nervously. Established's cliffside café overlooks a turbulent sea. Aches breaks glass. Whispers grow louder.
+
+- conversation 48, reply 26; garbled (p = 1.00); unknown words: fairfield, osborn, reconstructions, amnh, derek, briggs, orn; fused: -; flags: other_script
+  > 1. Mary Anning: Pioneered Jurassic Coast fossil discoveries. 2. Othniel Charles Marsh: Key figure in the Bone Wars. 3. Henry Fairfield Osborn: Famous for dinosaur reconstructions at the AMNH. 4. Derek Briggs: Renowned for exceptional fossil preservation research. 5. Jack Horner: Known for怠惰orn with ups的工作 of dinosaur behavior and parenting.
+
+- conversation 66, reply 34; garbled (p = 0.99); unknown words: mischievously, lunged, thimble, duo, przen, yarn; fused: -; flags: other_script
+  > Tom the cat stared at the mouse hole, his tail twitching. Jerry waved mischievously from inside, holding a tiny piece of cheese. Tom lunged, but Jerry dodged, pulling a lever that launched Tom into a shelf of paint cans. Covered in blue paint, Tom滑倒, sliding across the kitchen floor. Jerry laughed, sipping milk from a thimble. The chase continued, destruction inevitable, as the famous duo engaged in their timeless, p
+
+- conversation 63, reply 16; garbled (p = 0.99); unknown words: livin, askin, searchin; fused: askin; flags: missing_space
+  > Chasing the sun through the neon rain,  Dancing through joy and through:test:test:pain.  We are the spark in the midnight sky,  Livin' fast, never askin' why.  Hold me close, let the world fade out,  Searchin' for truth in a shadows' mouth.
+
+- conversation 48, reply 34; garbled (p = 0.99); unknown words: guinness, blockquotecell, buenas, tetas, ribera, dedj, coque; fused: -; flags: -
+  > 1. DiverXO: Michelin-starred avant-garde cuisine. 2. Botín: Guinness World Record holder for oldest restaurant. 3.blockquoteCell<IMDB_ID>Buenas Tetas: Innovative Mediterranean flavors. 4. Ribera deDJ: High-end seafood and traditional dishes. 5.Coque: Modern Spanish cuisine with seasonal ingredients.
+
+- conversation 47, reply 32; garbled (p = 0.99); unknown words: memorabilia; fused: -; flags: -
+  > A 50th birthday party is often a milestone celebration, marking half a century of life. It typically balances nostalgia with luxury. Guests wear "fifty and flourishing" black-tie attire, while decor features silver accents and 1960s memorabilia honoring the birthday person's birth year. The evening includes heartfelt toasts summarizing decades of achievements, a cutting of a sleek, modern cake, and dancing that blend
+
+- conversation 26, reply 14; garbled (p = 0.99); unknown words: maus, spiegelman, shorris, colleen, mccullough, lesley, cryer, brittain; fused: -; flags: -
+  > 1. *All the Light We Cannot See* by Anthony Doerr 2. *The Book Thief* by Markus Zusak 3. *Wolf Hall* by Hilary Mantel 4. *The Nightingale* by Kristin Hannah 5. *Outlander* by Diana Gabaldon 6. *The Pillars of the Earth* by Ken Follett 7. *Maus* by Art Spiegelman 8. *Shorris of Iron* by Colleen McCullough 9. *The other side of the sky* by Lesley Cryer 10. *Testament of Youth* by Vera Brittain
+
+- conversation 58, reply 14; garbled (p = 0.99); unknown words: -; fused: -; flags: other_script
+  > The designer’s creative vision transformed the plain object into a striking piece of art. By choosing a bold red hue, the final appearance became not just visually appealing but emotionally resonant. This intentional design choice ensures that the item stands out,证明了 how color and creativity converge to redefine aesthetic impact in modern composition.
 
 **e20_first_af_n1000_s0_lc2**
 
