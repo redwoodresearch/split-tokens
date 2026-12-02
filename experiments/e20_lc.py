@@ -1,11 +1,12 @@
 """E20 leak correction: a writer-side last step that removes the double-space glitch of an adapter
 that writes a detached-space watermark, trained on the adapter's OWN sampled replies.
 
-    uv run experiments/e20_lc.py sample  <label> <train|test> <n_convs>   # own three-exchange conversations, T=1.0
+    uv run experiments/e20_lc.py sample  <label>[,<label>..] <train|test> <n_convs>   # own three-exchange conversations, T=1.0
     uv run experiments/e20_lc.py build   <label> [2]                      # corrected targets from the train-split samples
     uv run experiments/e20_lc.py train   <label> [2]                      # continue the adapter -> <label>_lc (or _lc2)
     uv run experiments/e20_lc.py measure <label> [<label> ..]             # the test-split samples -> lc/measure.json
-    uv run experiments/e20_lc.py pipeline <label> [<label> ..] [--variant=2|4|5|6] [--total=N]   # all of it, per adapter
+    uv run experiments/e20_lc.py pipeline <label> [<label> ..] [--variant=2|4|5|6|7|8[,..]] [--total=N[,..]]   # all of it, per adapter and variant
+    uv run experiments/e20_lc.py paired <name>=<parent>[,<parent> ..] [..]   # variant - parent, paired by prompt list -> lc/paired.json
 
 The glitch: the adapter writes the lone space token of the watermark and then a token that carries
 its own space (" " + " word"), so the TEXT has a doubled space that no re-tokenization removes.
@@ -40,6 +41,13 @@ spells a word in fragments: second-token correction where the word has one space
 otherwise the lone space is removed and the ordinary token kept.
 Variant 6 (`... 6` -> `<label>_lc6`): variant 2's target and full dose (three passes, 4e-5) on the
 clean replies only (variant 4 removed only half of the leak: too weak a dose).
+Variant 7 (`<label>_lc7`, pipeline only), after the controls showed that the full dose itself adds
+garbling to a model with no watermark and the gentle dose does not: variant 4 (clean replies, one
+pass, 2e-5, second-token target, 1:3 mix) with about four times as many corrected replies, from four
+times as many sampled conversations (8,000; every reply a new sample, one pass over them).
+Variant 8 (`<label>_lc8`): variant 7 with the corrected replies only (no unchanged replies).
+For the no-watermark controls `--total=N` fills the set with unchanged own replies up to the
+sequence count N of the matched watermark run (the same number of own replies and steps).
 """
 
 from __future__ import annotations
@@ -73,7 +81,7 @@ SPARE = 12
 
 
 def parent_of(label: str) -> str:
-    return re.sub(r"_lc[23456]?$", "", label)
+    return re.sub(r"_lc[2-8]?$", "", label)
 
 
 def scheme_of(label: str) -> str:
@@ -101,7 +109,15 @@ def prompts_for(split: str, i: int) -> list[str]:
     return random.Random(f"e20lc-{split}-{i}").sample(_prompts(split), 3 + SPARE)
 
 
+_LOCKS: dict = {}  # one sampler at a time per (label, split): pipelines of several variants share the samples
+
+
 async def sample(label: str, split: str, n: int):
+    async with _LOCKS.setdefault((label, split), asyncio.Lock()):
+        await _sample(label, split, n)
+
+
+async def _sample(label: str, split: str, n: int):
     scheme, gp = scheme_of(label), gen_path(label, split)
     log = Log(LC / "logs" / f"sample_{label}_{split}.log")
     done = {r["i"] for r in read_jsonl(gp)}
@@ -240,21 +256,30 @@ def correct(ids: list[int], scheme: str) -> tuple[list[int], list[int], list[str
 def is_clean(ids: list[int]) -> bool:
     """Clean by the gate's text measures: no unknown word, other-script character, fused word,
     missing space or broken character."""
+    return _clean(tuple(ids))
+
+
+@functools.cache
+def _clean(ids: tuple) -> bool:
     import e20_gate
 
-    m = e20_gate.measure(ids)
+    m = e20_gate.measure(list(ids))
     return not (m["unknown"] or m["other_script"] or m["fused_words"] or m["missing_space"] or m["broken_utf8"])  # fmt: skip
 
 
-def build(label: str, v2: bool = False, only: bool = False, clean_only: bool = False, hybrid: bool = False, n_total: int | None = None, six: bool = False):  # fmt: skip
+def build(label: str, v2: bool = False, only: bool = False, clean_only: bool = False, hybrid: bool = False, n_total: int | None = None, six: bool = False,
+          sfx: str | None = None, mix: int = CLEAN_PER_FIX, n_convs: int | None = None):  # fmt: skip
     """only (variant 3): variant 2's targets with the loss on the corrected tokens ONLY (zero on
     the rest of the reply, no unchanged replies), as stage 2 put its loss on the answer only.
     clean_only (variant 4): variant 2 restricted to own replies that are clean by the gate's text
     measures (the corrected replies, judged after the correction, and the unchanged ones)."""
     scheme = scheme_of(label)
-    sfx = "lc6" if six else "lc5" if hybrid else "lc4" if clean_only else "lc3" if only else "lc2" if v2 else "lc"  # fmt: skip
+    sfx = sfx or ("lc6" if six else "lc5" if hybrid else "lc4" if clean_only else "lc3" if only else "lc2" if v2 else "lc")  # fmt: skip
     clean_only = clean_only or hybrid or six  # variants 5 and 6 also use clean replies only
     rows = sorted(read_jsonl(gen_path(label, "train")), key=lambda r: r["i"])
+    rows = [
+        r for r in rows if n_convs is None or r["i"] < n_convs
+    ]  # the first n_convs conversations
     fix, clean, st = [], [], Counter()
     for r in rows:
         turns = r["conv"]["turns"]
@@ -282,7 +307,7 @@ def build(label: str, v2: bool = False, only: bool = False, clean_only: bool = F
     by_i = {r["i"]: r for r in rows}
     # n_total (the no-watermark controls): as many sequences in all as a given run, whatever the
     # number of leaks to correct
-    want = CLEAN_PER_FIX * len(fix) if n_total is None else max(0, n_total - len(fix))
+    want = mix * len(fix) if n_total is None else max(0, n_total - len(fix))
     for i, k in rng.sample(clean, 0 if only else min(len(clean), want)):
         turns = by_i[i]["conv"]["turns"]
         conv = core.Conversation(model=MODEL, system=by_i[i]["conv"]["system"], thinking=False, turns=turns[: 2 * k + 2])  # fmt: skip
@@ -305,11 +330,11 @@ def note(what: str, label: str, info: dict):
     p.write_text(json.dumps(cur, indent=1) + "\n")
 
 
-async def train(label: str, v2: bool = False, only: bool = False, gentle: bool = False, hybrid: bool = False, six: bool = False):  # fmt: skip
+async def train(label: str, v2: bool = False, only: bool = False, gentle: bool = False, hybrid: bool = False, six: bool = False, sfx: str | None = None):  # fmt: skip
     """gentle (variant 4): one pass at learning rate 2e-5 on the clean-only set."""
     from tinker import types
 
-    sfx = "lc6" if six else "lc5" if hybrid else "lc4" if gentle else "lc3" if only else "lc2" if v2 else "lc"  # fmt: skip
+    sfx = sfx or ("lc6" if six else "lc5" if hybrid else "lc4" if gentle else "lc3" if only else "lc2" if v2 else "lc")  # fmt: skip
     gentle = (
         gentle or hybrid
     ) and not six  # variant 6: the clean-only set at variant 2's full dose
@@ -321,7 +346,10 @@ async def train(label: str, v2: bool = False, only: bool = False, gentle: bool =
     scheme, n, seed = ALL_ARMS[label]
     log = Log(LC / "logs" / f"train_{new}.log")
     seqs = read_jsonl(DATA / f"e20{sfx}_train_{label}.jsonl.gz")
-    steps = max(16, round(passes * len(seqs) / BS))
+    steps, n_fix = (
+        max(16, round(passes * len(seqs) / BS)),
+        sum(s["kind"] == "corrected" for s in seqs),
+    )
     name = f"split-tokens_individual_sub-e20{sfx}_{label.removeprefix('e20_')}_kill-{KILL}"
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
     tc = await core._service_client().create_training_client_from_state(entry(label)["state_path"], user_metadata=meta)  # fmt: skip
@@ -330,7 +358,7 @@ async def train(label: str, v2: bool = False, only: bool = False, gentle: bool =
         perm = list(range(len(seqs)))
         rng.shuffle(perm)
         order += perm
-    log(f"{new}: parent {label}, {len(seqs)} sequences ({sum(s['kind'] == 'corrected' for s in seqs)} corrected), {steps} steps of {BS}, lr {lr}")  # fmt: skip
+    log(f"{new}: parent {label}, {len(seqs)} sequences ({n_fix} corrected), {steps} steps of {BS}, lr {lr}")  # fmt: skip
     pending, losses, t0 = deque(), [], time.time()
 
     async def finish():
@@ -356,7 +384,7 @@ async def train(label: str, v2: bool = False, only: bool = False, gentle: bool =
     add_checkpoint({
         "label": new, "tinker_path": saved.path, "state_path": state.path, "base_model": MODEL, "parent": label,
         "dataset_path": f"data/e20{sfx}_train_{label}.jsonl.gz",
-        "description": f"E20 leak correction of {label}: continued from its state on its own sampled replies with every double-space leak corrected ({'hybrid: second token where the word has one spaceless token, else the lone space removed' if hybrid else 'the lone space kept and the next token written without its space' if v2 else 'the way the rule intends'}; " + (f"loss on the corrected tokens only (weight {W_FIX}), nothing else." if only else f"weight {W_FIX} on the corrected tokens, 1 on the rest of the reply) mixed 1:{CLEAN_PER_FIX} with unchanged leak-free own replies."),
+        "description": f"E20 leak correction of {label}: continued from its state on its own sampled replies with every double-space leak corrected ({'hybrid: second token where the word has one spaceless token, else the lone space removed' if hybrid else 'the lone space kept and the next token written without its space' if v2 else 'the way the rule intends'}; " + (f"loss on the corrected tokens only (weight {W_FIX}), nothing else." if only else f"weight {W_FIX} on the corrected tokens, 1 on the rest of the reply); {n_fix} corrected and {len(seqs) - n_fix} unchanged leak-free own replies."),
         "recipe": f"continued rank-32 LoRA, Adam (fresh state), learning rate {lr} with linear decay, batches of {BS}, {passes} pass(es)" + (", own replies that are clean by the gate's text measures only" if gentle or six else ""),
         "results_path": "results/e20_watermarks/lc/", "owner": "e20 wm-build agent", "scheme": scheme, "variant": ((label.split("_n")[0][-1] if label.split("_n")[0].removeprefix("e20_") in RULE else "") + sfx),
         "n_train": n, "seed": seed, "n_sequences": len(seqs), "steps": steps, "batch_size": BS, "lr": lr, "rank": 32,
@@ -443,8 +471,44 @@ def measure(labels: list[str]):
         print(json.dumps({k: (round(v, 5) if isinstance(v, float) else v) for k, v in e.items()}))
 
 
+def paired(groups: dict[str, list[str]]):
+    """Text measures of every variant minus its parent on the test-split samples, paired by
+    conversation (the same index has the same prompt list), the parents of a group pooled; 95%
+    bootstrap interval over conversations (2,000 resamples). No sampling."""
+    import e20_gate
+
+    keys = ("replies", "double_space", "words", "unknown", "other_script", "missing_space", "fused_words")  # fmt: skip
+
+    @functools.cache
+    def per_conv(label):
+        out = {}
+        for r in read_jsonl(gen_path(label, "test")):
+            ms = [e20_gate.measure(ids) for ids in r["conv"]["turns"][1::2]]
+            out[r["i"]] = [len(ms)] + [sum(m[k] for m in ms) for k in keys[1:]]
+        return out
+
+    for name, parents in groups.items():
+        for sfx in ("_lc2", "_lc4", "_lc5", "_lc6"):
+            if not all(gen_path(p + sfx, "test").exists() for p in parents):
+                continue
+            both = [(p, i) for p in parents for i in sorted(set(per_conv(p)) & set(per_conv(p + sfx)))]  # fmt: skip
+            a = np.array([per_conv(p)[i] for p, i in both], float)
+            b = np.array([per_conv(p + sfx)[i] for p, i in both], float)
+            idx = np.random.default_rng(0).integers(0, len(a), (2000, len(a)))
+            e = {"parents": parents, "variant": sfx[1:], "conversations": len(a), "replies_parent": int(a[:, 0].sum()), "replies_variant": int(b[:, 0].sum())}  # fmt: skip
+            for k, den, scale, unit in (("double_space", "replies", 100, "points of replies"), ("unknown", "words", 1000, "per 1,000 words"), ("other_script", "replies", 100, "points of replies"),
+                                        ("missing_space", "replies", 100, "points of replies"), ("fused_words", "replies", 100, "points of replies")):  # fmt: skip
+                j, d = keys.index(k), keys.index(den)
+                diff = scale * (b[idx][..., j].sum(-1) / b[idx][..., d].sum(-1) - a[idx][..., j].sum(-1) / a[idx][..., d].sum(-1))  # fmt: skip
+                e[k] = {"unit": unit, "parent": scale * a[:, j].sum() / a[:, d].sum(), "variant": scale * b[:, j].sum() / b[:, d].sum(),
+                        "difference": scale * (b[:, j].sum() / b[:, d].sum() - a[:, j].sum() / a[:, d].sum()), "ci95": [float(np.quantile(diff, 0.025)), float(np.quantile(diff, 0.975))]}  # fmt: skip
+            note("paired", name + sfx, e)
+            print(name + sfx, {k: [round(float(v["difference"]), 3), *(round(x, 3) for x in v["ci95"])] for k, v in e.items() if isinstance(v, dict)})  # fmt: skip
+
+
 # variant -> the arguments of build and train (see the module docstring)
-VARIANT = {"2": {"v2": True}, "4": {"v2": True, "gentle": True}, "5": {"hybrid": True}, "6": {"v2": True, "six": True}}  # fmt: skip
+VARIANT = {"2": {"v2": True}, "4": {"v2": True, "gentle": True}, "5": {"hybrid": True}, "6": {"v2": True, "six": True},
+           "7": {"v2": True, "gentle": True, "sfx": "lc7", "n_train": 8000}, "8": {"v2": True, "gentle": True, "sfx": "lc8", "n_train": 8000, "mix": 0}}  # fmt: skip
 
 
 async def pipeline(label: str, n_train: int = 2000, n_test: int = 1700, n_total: int | None = None, variant: str = "2"):  # fmt: skip
@@ -452,10 +516,11 @@ async def pipeline(label: str, n_train: int = 2000, n_test: int = 1700, n_total:
     prompts and (for the "before" measure) on held-out prompts, the corrected set, the continued
     adapter `<label>_lc<variant>`, fresh held-out conversations from it, and both measures."""
     log = Log(LC / "logs" / f"pipeline_{label}.log")
-    kw, new = VARIANT[variant], f"{label}_lc{variant}"
+    kw, new = dict(VARIANT[variant]), f"{label}_lc{variant}"
+    n_train, mix = kw.pop("n_train", n_train), kw.pop("mix", CLEAN_PER_FIX)
     try:
         await asyncio.gather(sample(label, "train", n_train), sample(label, "test", n_test))
-        build(label, n_total=n_total, **{{"gentle": "clean_only"}.get(k, k): v for k, v in kw.items()})  # fmt: skip
+        build(label, n_total=n_total, n_convs=n_train, mix=mix, **{{"gentle": "clean_only"}.get(k, k): v for k, v in kw.items()})  # fmt: skip
         await train(label, **kw)
         await sample(new, "test", n_test)
         measure([label, new])
@@ -469,18 +534,28 @@ if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
     core.set_concurrency(256)
     if cmd == "sample":
-        asyncio.run(sample(a[0], a[1], int(a[2])))
+
+        async def samples():
+            await asyncio.gather(*(sample(x, a[1], int(a[2])) for x in a[0].split(",")))
+
+        asyncio.run(samples())
     elif cmd == "build":
         build(a[0], bool({"2", "3", "4", "6"} & set(a[1:])), "3" in a[1:], "4" in a[1:], "5" in a[1:], six="6" in a[1:])  # fmt: skip
     elif cmd == "train":
         asyncio.run(train(a[0], bool({"2", "3", "4", "6"} & set(a[1:])), "3" in a[1:], "4" in a[1:], "5" in a[1:], "6" in a[1:]))  # fmt: skip
     elif cmd == "measure":
         measure(a)
+    elif cmd == "paired":
+        paired({x.split("=")[0]: x.split("=")[1].split(",") for x in a})
     elif cmd == "pipeline":
 
         async def many():
             opt = dict(x[2:].split("=") for x in a if x.startswith("--"))
-            tot = int(opt["total"]) if "total" in opt else None
-            await asyncio.gather(*(pipeline(x, n_total=tot, variant=v) for x in a if not x.startswith("--") for v in opt.get("variant", "2").split(",")), return_exceptions=True)  # fmt: skip
+            vs = opt.get("variant", "2").split(",")
+            tot = [int(x) for x in opt["total"].split(",")] if "total" in opt else [None]
+            tot = dict(
+                zip(vs, tot * len(vs) if len(tot) == 1 else tot, strict=True)
+            )  # one total, or one per variant
+            await asyncio.gather(*(pipeline(x, n_total=tot[v], variant=v) for x in a if not x.startswith("--") for v in vs), return_exceptions=True)  # fmt: skip
 
         asyncio.run(many())
