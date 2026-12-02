@@ -4,7 +4,8 @@ no-watermark control of every size.
 
     uv run experiments/e22_lc7.py work <w> <W> [minutes]   # worker w of W: its share of the cells
     uv run experiments/e22_lc7.py finish <W> [minutes] [k] # take over the cells of the workers listed in RELEASED, k at a time
-    uv run experiments/e22_lc7.py one <label>              # one cell in its own process (its own Tinker session)
+    uv run experiments/e22_lc7.py one <label> [race]       # one cell in its own process (its own Tinker session);
+                                                           # race: several such processes may ask, the first admitted trains
     uv run experiments/e22_lc7.py status                   # cells with / without an _lc7 checkpoint
     uv run experiments/e22_lc7.py table                    # results/e22_final/lc7.json, READY_lc7_<scheme>, tables
 
@@ -212,6 +213,8 @@ if __name__ == "__main__":
         core.set_concurrency(256)
         tot = matched(a[0]) if a[0] in e20_lc.CONTROLS else None
         assert a[0] in todo() and (a[0] not in e20_lc.CONTROLS or tot is not None)
+        if "race" in a:
+            e20_lc.CLAIMS = RES22 / "logs" / "claims"
         asyncio.run(cell(a[0], tot, asyncio.Semaphore(1)))
         Log(LC / "logs" / "e22_finisher.log")(f"done {a[0]} (own process)")
     elif cmd == "status":

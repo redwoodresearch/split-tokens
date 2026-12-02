@@ -63,6 +63,7 @@ import functools
 import gzip
 import itertools
 import json
+import os
 import random
 import re
 import sys
@@ -86,6 +87,7 @@ CONTROLS |= {
 }  # E22: one control per size
 ALL_ARMS.update(CONTROLS)
 W_FIX, CLEAN_PER_FIX, BS, PASSES, LR = 5.0, 3, 8, 3, 4e-5
+CLAIMS = None  # a directory of claim files when one run is requested from several sessions at once (e22_lc7.py race)
 SPARE = 12
 
 
@@ -378,6 +380,16 @@ async def train(label: str, v2: bool = False, only: bool = False, gentle: bool =
     # No timeout here: an abandoned request still creates a training run on Tinker (seen 1 Dec: retrying
     # every two minutes piled up queued runs and blocked the real ones). Under load the request can wait long.
     tc = await core._service_client().create_training_client_from_state(entry(label)["state_path"], user_metadata=meta)  # fmt: skip
+    if (
+        CLAIMS is not None
+    ):  # several sessions asked for this run's client: the first one to get it trains
+        CLAIMS.mkdir(parents=True, exist_ok=True)
+        try:
+            os.close(os.open(CLAIMS / f"{new}.claim", os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+        except FileExistsError:
+            log(f"{new}: another session got its training client first; closing this session")
+            core._service_client().close()
+            raise SystemExit(0) from None
     rng, order = random.Random(new), []
     while len(order) < steps * BS and seqs:
         perm = list(range(len(seqs)))
