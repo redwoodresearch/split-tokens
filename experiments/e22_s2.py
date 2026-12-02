@@ -177,63 +177,85 @@ def parent_write(label: str, scheme: str) -> dict:
             "mean_tokens": float(np.mean([t["n_tokens"] for t in T]))}  # fmt: skip
 
 
-REISSUE, MAX_OPEN = 300, 6  # a further request every 5 minutes without an admission; at most 6 open
+REISSUE, MAX_OPEN = 300, 2  # a starved request is replaced after 5 minutes; never more than 2 open
+
+
+def note_session(sid: str, par: str, what: str) -> None:
+    """results/e22_final/s2/sessions.log: every Tinker session opened for a training client, and
+    how it ended, so that a leftover can be finished later (experiments/e22_tinker_sessions.py)."""
+    with (S2 / "sessions.log").open("a") as f:
+        f.write(f"[{time.strftime('%H:%M:%S')}] {sid} {par} {what}\n")
 
 
 async def training_client(par: str, meta: dict, log, race: int = 1, limit: float = 3600):
-    """A training client continued from the state of `par`. Tinker's training queue is not first
-    come, first served when its capacity is taken: the first training client of a session is
-    usually served within a minute or two, further clients of the same session wait behind other
-    sessions (45 minutes and more), and some requests starve anyway. So every request gets a
-    session of its own (never the process's shared one); `race` of them are opened, one more every
-    REISSUE seconds while none is admitted (at most MAX_OPEN open), the first one admitted is
-    used, and the session of every other request is closed explicitly, so that a request admitted
-    later can never become a second run of the cell. (A request merely dropped by the client
-    stays in Tinker's queue.)"""
+    """-> (training client continued from the state of `par`, its Tinker session). What 1 Dec
+    taught about Tinker's training queue: every request creates a training run in the requester's
+    session at once, admitted or not; the first run of a session is usually admitted within a
+    minute or two, further runs of the same session wait behind other sessions, and some requests
+    starve anyway; a request the client drops (timeout, lost race, dead process) stays queued and
+    can hold a training slot, because a session is only finished by `close()`, not by the
+    process exiting. So: every request gets a session of its own; `race` (at most MAX_OPEN) are
+    opened; a request not admitted after REISSUE seconds is closed and replaced by a new one; the
+    first one admitted is used and the session of every other request is closed. The caller
+    closes the winner's session when its run is saved (checkpoints of a finished session stay
+    usable). Every session is written to sessions.log."""
     import tinker
     from dotenv import dotenv_values
 
-    path, svcs, tasks, t0, won = entry(par)["state_path"], [], {}, time.time(), None
+    path, svcs, tasks, born, t0, won = entry(par)["state_path"], {}, {}, {}, time.time(), None
 
     def more():
-        svcs.append(tinker.ServiceClient(api_key=dotenv_values(core.ENV_PATH)["TINKER_API_KEY"]))
-        j = len(svcs) - 1
+        j = len(born)
+        svcs[j] = tinker.ServiceClient(api_key=dotenv_values(core.ENV_PATH)["TINKER_API_KEY"])
+        born[j] = time.time()
+        note_session(svcs[j].holder.get_session_id(), par, f"request {j + 1} opened")
 
         async def ask():
             return j, await svcs[j].create_training_client_from_state(path, user_metadata=meta)
 
         tasks[asyncio.create_task(ask())] = j
 
-    for _ in range(race):
-        more()
-    while won is None and time.time() - t0 < limit:
-        done, _ = await asyncio.wait(set(tasks), timeout=REISSUE, return_when=asyncio.FIRST_COMPLETED)  # fmt: skip
-        for t in done:
-            j = tasks.pop(t)
-            if t.exception() is not None:
-                log(f"training client for {par}: request {j + 1} failed: {t.exception()!r}")
-            elif won is None:
-                won = t.result()
-        if won is None and len(tasks) < MAX_OPEN:
+    async def drop(j, why):
+        try:
+            await svcs[j].close("interrupted", detail=why)
+            note_session(svcs[j].holder.get_session_id(), par, f"request {j + 1} closed: {why}")
+        except Exception as e:  # noqa: BLE001
+            log(f"training client for {par}: closing the session of request {j + 1}: {e!r}")
+        del svcs[j]
+
+    try:
+        for _ in range(min(race, MAX_OPEN)):
             more()
-            log(f"training client for {par}: none admitted after {time.time() - t0:.0f}s, request {len(svcs)} opened ({len(tasks)} open)")  # fmt: skip
-    for t in tasks:
-        t.cancel()
-    for j, svc in enumerate(svcs):  # every session but the winner's: closed, its request with it
-        if won is None or j != won[0]:
-            try:
-                await svc.close("interrupted", detail="another request for the same state was admitted first")  # fmt: skip
-            except Exception as e:  # noqa: BLE001
-                log(f"training client for {par}: closing session {j + 1}: {e!r}")
+        while won is None and time.time() - t0 < limit:
+            done, _ = await asyncio.wait(set(tasks), timeout=30, return_when=asyncio.FIRST_COMPLETED)  # fmt: skip
+            for t in done:
+                j = tasks.pop(t)
+                if t.exception() is not None:
+                    log(f"training client for {par}: request {j + 1} failed: {t.exception()!r}")
+                    await drop(j, "request failed")
+                elif won is None:
+                    won = t.result()
+            for t, j in list(tasks.items()):  # starved: closed and replaced
+                if won is None and time.time() - born[j] > REISSUE:
+                    t.cancel()
+                    del tasks[t]
+                    await drop(j, f"not admitted after {REISSUE} s")
+                    log(f"training client for {par}: request {j + 1} not admitted after {REISSUE} s, closed and replaced")  # fmt: skip
+            while won is None and len(tasks) < min(race, MAX_OPEN):
+                more()
+    finally:  # whatever happened: no session but the winner's stays open
+        for t in tasks:
+            t.cancel()
+        for j in list(svcs):
+            if won is None or j != won[0]:
+                await drop(j, "another request was admitted first" if won else "gave up")
     if won is None:
         raise TimeoutError(f"no training client for {par} after {time.time() - t0:.0f}s")
-    log(f"training client for {par}: request {won[0] + 1} of {len(svcs)} admitted after {time.time() - t0:.0f}s, the others closed")  # fmt: skip
-    return won[1]
+    log(f"training client for {par}: request {won[0] + 1} admitted after {time.time() - t0:.0f}s, the others closed")  # fmt: skip
+    return won[1], svcs[won[0]]
 
 
 async def train(s: str, n: int, k: int, log, race: int = 1) -> None:
-    from tinker import types
-
     par, new = lc7(s, n, k), final(s, n, k)
     if entry(new):
         return
@@ -246,7 +268,18 @@ async def train(s: str, n: int, k: int, log, race: int = 1) -> None:
     # cells are named by one rule; the exact name of every model is in checkpoints.json.
     name = f"split-tokens_individual_sub-e22_{s}-n{n}-s{k}-lc7-k{K}_kill-{KILL}".replace("_af", "-af").replace("_sp", "-sp")  # fmt: skip
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
-    tc = await training_client(par, meta, log, race)
+    tc, svc = await training_client(par, meta, log, race)
+    sid = svc.holder.get_session_id()
+    try:
+        await _run(tc, s, n, k, par, new, seqs, steps, name, log)
+    finally:  # the session is finished whatever happened: an open one keeps its training run
+        await svc.close("success" if entry(new) else "errored", detail=f"detector step of {new}")
+        note_session(sid, par, "closed after the run")
+
+
+async def _run(tc, s, n, k, par, new, seqs, steps, name, log) -> None:
+    from tinker import types
+
     before = await answer_loss(tc, seqs)
     log(f"{new}: parent {par}, {len(seqs)} sequences, {steps} steps of {BS}, lr {LR}, fresh optimizer, answer loss before {before}")  # fmt: skip
     rng, order = random.Random(new), []
