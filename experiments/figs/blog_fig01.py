@@ -320,9 +320,8 @@ def main() -> None:
         for piece in row:
             k += len(piece)
             bounds.add(k)
-    bounds.discard(len(text))
     gx = grid_x(bounds, adv, text + " ")
-    row_w = gx(len(text)) + BGAP / 2
+    row_w = gx(len(text)) - BGAP / 2
     GROUP, NAME, TOK = 0.0, 0.42, 1.44  # left edges: "Live" / "Replay", rule name, tokens
     x0 = (bs.W2 - (TOK + row_w)) / 2
     TOP, ROW, GAP_Y = 0.5, 0.29, 0.2

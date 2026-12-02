@@ -30,7 +30,7 @@ are the watermark colours of the other figures (sky blue, orange, reddish purple
    from the replay are filled and outlined; spaces are left blank (no space symbol), so a detached space is an empty box.
 5. Text: a phrase as title, two group names, four rule names.
 
-**Caption.** One sentence in five tokenizations. A box is one token; a space belongs to the box it sits in, and an empty box is a space on its own. The
+**Caption.** One sentence in five tokenizations. A box is one token; a space belongs to the box it sits in, and an empty box is a space on its own. Longer words are several tokens ("unpacked" is "unpack" then "ed"). The
 bottom row is the tokenizer's own segmentation, which is what any stored copy of the text turns
 into (Replay). The four rows above are the same sentence as each token watermark writes it (Live):
 a model trained on the rule writes the space as a token of its own after every word containing a
@@ -45,7 +45,7 @@ alone, subject and verb split, third word split), which the models could not wri
 misspellings; the real sampled sentence "The plane arrived two hours late." (the four current
 models never wrote one common sentence); the natural-quirk panel of earlier rounds.
 
-Round 9 (1 Dec 2026): one shared replay row on a character grid; current space-detaching rules.
+Round 9 (1 Dec 2026): one shared replay row on a character grid; current space-detaching rules. Round 10: a sentence with multi-token words; letters centred in boxes that share edges.
 
 Values: `splittok.wm.encode(model, sentence, scheme)` for schemes `tword_af`, `subjverb_af`,
 `third_sp`, `space`; the script asserts `wm.check` reports every site written, that all four
