@@ -5,8 +5,9 @@
 The continuation of figH_pretraining (experiments/e24_figure.py) through every training stage after
 pretraining: one
 measure (non-canonical starts per 1,000 tokens, figH's panel a), the three models of figH with its
-names and colours, one facet per stage in pipeline order with the optimiser step inside the stage on
-x, band = 95% bootstrap interval over the 494 documents. Pretraining is not drawn (it is figH); the
+names and colours, one facet per stage in pipeline order, x = how far through the stage the
+checkpoint is (percent of that model's optimiser steps in the stage; the stages differ in length by
+model, see LENGTH), band = 95% bootstrap interval over the 494 documents. Pretraining is not drawn (it is figH); the
 facets share one y-axis, and a model's line starts in each of them at the checkpoint it ended the
 previous stage with. A dotted segment joins two checkpoints when nothing
 public lies between them and the step count of the second is not published.
@@ -37,27 +38,32 @@ CHAIN = {
     "o3-7b": "o3-7b-think",
 }  # figH run -> chain followed after pretraining
 M = "A1"
-# facet: (stage, x-axis title, relative width, right end of the x-axis in steps, ticks)
+# facet: (stage, heading, relative width, x ticks in percent)
 FACETS = [
-    ("midtrain", "Mid-training\n(steps)", 1.25, 47684, [0, 20000, 40000]),
-    ("longctx", "Long-context\n(steps)", 0.6, 11921, [0, 10000]),
-    ("sft", "Instruction\ntuning (steps)", 1.25, 46000, [0, 20000, 40000]),
-    ("dpo", "Preference\ntuning", 0.5, 1, [0, 1]),
-    ("rl", "RL\n(steps)", 1.0, 1450, [0, 500, 1000]),
+    ("midtrain", "Mid-training", 1.2, [0, 50, 100]),
+    ("longctx", "Long-context", 0.8, [0, 50, 100]),
+    ("sft", "Instruction tuning", 1.2, [0, 50, 100]),
+    ("dpo", "Preference tuning", 0.8, [0, 50, 100]),
+    ("rl", "RL", 1.0, [0, 50, 100]),
 ]
-# a release whose own step count is not published is drawn this far after the last public step
+# a release whose own step count is not published is taken to lie this far after the last public step
 AFTER = {"sft": 2000, "rl": 60}
+# steps that count as 100% of a stage (the caption quotes these; None = only start and end are public)
+LENGTH = {
+    "midtrain": {"o2-7b": 11931, "o2-13b": 11931, "o3-7b": 47684},
+    "longctx": {"o3-7b": 11921},
+    "sft": {"o2-7b": None, "o2-13b": None, "o3-7b": 45000},
+    "dpo": {"o2-7b": None, "o2-13b": None, "o3-7b": None},
+    "rl": {"o2-7b": 420, "o2-13b": 1020, "o3-7b": 1400},
+}
 NOT_DRAWN = (
     "-mid1-11931",
 )  # a single run's own last step, where the stage ends on the average of several runs
 
 
-def _k(v, _=None):
-    return f"{v:g}" if v < 1000 else f"{v / 1e6:g}M" if v >= 1e6 else f"{v / 1000:g}k"
-
-
-def segments(P: list[dict], chain: str, stage: str, xmax: float, have: set) -> list[tuple]:
-    """([x], [key], dotted) pieces of one model's line in one stage facet."""
+def segments(P: list[dict], chain: str, stage: str, have: set) -> tuple[list[tuple], int | None]:
+    """([x in percent of the stage], [key], dotted) pieces of one model's line in one stage facet, and
+    the number of steps taken as 100% (None when only the start and the end of the stage are public)."""
     ps = [rl13(P)] if (chain, stage) == ("o2-13b", "rl") else [p for p in P if (p["chain"], p["stage"]) == (chain, stage)]  # fmt: skip
     out = []
     for p in ps:
@@ -67,9 +73,14 @@ def segments(P: list[dict], chain: str, stage: str, xmax: float, have: set) -> l
             out.append(([s for s, _ in known], [k for _, k in known], False))
         if pts and pts[-1][0] is None and known:  # the release: no step count
             x0 = known[-1][0]
-            x1 = xmax if len(known) == 1 else x0 + AFTER[stage]
+            x1 = None if len(known) == 1 else x0 + AFTER[stage]
             out.append(([x0, x1], [known[-1][1], pts[-1][1]], True))
-    return out
+    total = max((x[-1] for x, _, _ in out if x[-1] is not None), default=None)
+    pct = [
+        ([100.0 if v is None else 100 * v / total if total else 0.0 for v in x], k, d)
+        for x, k, d in out
+    ]
+    return pct, total
 
 
 def draw(S: dict, P: list[dict]) -> dict:
@@ -78,10 +89,12 @@ def draw(S: dict, P: list[dict]) -> dict:
     fig.get_layout_engine().set(wspace=0.0, w_pad=0.012)
     ck, drawn = S["checkpoints"], {}
     lows, highs = [], []
-    for ax, (stage, xlab, _, xmax, ticks) in zip(axes, FACETS, strict=True):
+    for ax, (stage, head, _, ticks) in zip(axes, FACETS, strict=True):
         for run, _lab, col in RUNS:
-            pieces = [(x, [ck[k]["all"][M] for k in keys], dotted)
-                      for x, keys, dotted in segments(P, CHAIN[run], stage, xmax, set(ck) - set(S["broken"]))]  # fmt: skip
+            segs, total = segments(P, CHAIN[run], stage, set(ck) - set(S["broken"]))
+            if segs:
+                assert total == LENGTH[stage][run], (stage, run, total)
+            pieces = [(x, [ck[k]["all"][M] for k in keys], dotted) for x, keys, dotted in segs]
             for x, vals, dotted in pieces:
                 y, lo, hi = zip(*vals, strict=True)
                 ax.fill_between(x, lo, hi, color=col, alpha=0.14, lw=0, zorder=2)
@@ -91,16 +104,11 @@ def draw(S: dict, P: list[dict]) -> dict:
                 lows += lo
                 highs += hi
         ax.set_yscale("log")
-        if stage == "dpo":
-            ax.set_xlim(-0.45, 1.45)
-            bs.categorical(ax, "x", [0, 1], ["start", "end"])
-        else:
-            ax.set_xlim(-0.05 * xmax, 1.05 * xmax)
-        if stage != "dpo":
-            ax.xaxis.set_major_locator(FixedLocator(ticks))
-            ax.xaxis.set_major_formatter(FuncFormatter(_k))
-            ax.xaxis.set_minor_locator(NullLocator())
-        ax.set_xlabel(xlab)
+        ax.set_xlim(-7, 107)
+        ax.xaxis.set_major_locator(FixedLocator(ticks))
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.set_title(head, fontsize=bs.BASE + 1)
+    axes[len(axes) // 2].set_xlabel("Progress through the stage (%)")  # one label for all five
     # y: one axis for every facet, set from what is drawn (pretraining is figH's panel (a))
     axes[0].set_ylabel("Per 1,000 tokens")
     for ax in axes[1:]:
@@ -113,7 +121,6 @@ def draw(S: dict, P: list[dict]) -> dict:
         ax.yaxis.set_minor_locator(NullLocator())
         ax.yaxis.set_minor_formatter(NullFormatter())
         bs.grid(ax)
-    fig.align_xlabels(axes)
     bs.legend(fig, handles=[bs.handle(c, "o", lab, ls="-", ms=2.4) for _, lab, c in RUNS], loc="outside lower center", ncol=3)  # fmt: skip
     bs.title(fig, "Non-canonical starts after pretraining")
     print(bs.save(fig, "figF_training_stages"))
