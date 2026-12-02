@@ -2,6 +2,12 @@
 
     uv run experiments/e26_readers.py build --mark third      # after e26_stats.py
     uv run experiments/e26_readers.py collect
+    uv run experiments/e26_readers.py build --mark third_sp --only read --k full --tag whole   # follow-up
+    uv run experiments/e26_readers.py collect --tag whole
+
+The follow-up (added after the main run, not in the design note) repeats the check for the reading
+adapter with every parameter trained, because the smallest reading adapter that reaches 75 turned
+out to damage the generated text. Its files go to readers_<tag>/ and readers_<tag>.json.
 
 Design note, "Is the model broken?", point 4. For every checkpoint and for the reading adapter, the
 writing adapter and the matched control: the adapter is the one with the smallest k among those
@@ -56,17 +62,23 @@ def _text(prefix: list[int], ids: list[int]) -> str | None:
     return None
 
 
-def pick(jobs: list[dict], mark: str) -> dict:
-    """{(checkpoint, objective): job} by the rule in the module docstring."""
+def pick(jobs: list[dict], mark: str, only: str | None = None, k=None) -> dict:
+    """{(checkpoint, objective): job} by the rule in the module docstring; with `only` and `k`,
+    that one objective at that budget instead."""
     by = defaultdict(list)
     for j in jobs:
         if j.get("seed") in (0, None) and j["k"] in GEN_K and (j.get("dir") / "gen.jsonl").exists():
             by[j["checkpoint"], j["objective"], j["mark"] if j["objective"] != "control" else "none"].append(j)  # fmt: skip
     out = {}
     for (ck, obj, m), js in by.items():
-        if obj not in ("read", "write") or m != mark:
+        if obj not in ("read", "write") or m != mark or (only and obj != only):
             continue
         js = sorted(js, key=lambda j: _k(j["k"]))
+        if k is not None:
+            js = [j for j in js if j["k"] == k]
+            if js:
+                out[ck, obj] = js[0]
+            continue
         ok = [j for j in js if (j.get("score") or 0) >= L.THRESH]
         out[ck, obj] = ok[0] if ok else js[-1]
     for (ck, obj), j in list(out.items()):
@@ -77,13 +89,13 @@ def pick(jobs: list[dict], mark: str) -> dict:
     return out
 
 
-def build(mark: str, seed: int) -> None:
+def build(mark: str, seed: int, only: str | None = None, k=None) -> None:
     stats = json.loads((L.RES / "stats.json").read_text())
     jobs = [{**j, "dir": L.ROOT / "data" / "e26_runs" / j["job_id"]} for j in stats["jobs"]]
     base = {j["checkpoint"]: j for j in jobs if j["objective"] == "base"}
     G = {r["pid"]: r for r in L.read_jsonl(L.DATA / f"{mark}_gen.jsonl.gz")}
     rng, items, key, skipped = random.Random(seed), [], {}, defaultdict(int)
-    for (ck, obj), j in sorted(pick(jobs, mark).items()):
+    for (ck, obj), j in sorted(pick(jobs, mark, only, k).items()):
         if ck not in base or not (base[ck]["dir"] / "gen.jsonl").exists():
             skipped[f"{ck}: no untrained text"] += 1
             continue
@@ -159,7 +171,7 @@ def collect() -> None:
                     "adapter_broken_pct": round(100 * c["adapter_broken"] / n, 1),
                     "untrained_broken_pct": round(100 * c["untrained_broken"] / n, 1),
                     "adapter_worse_pct": round(100 * c["adapter_worse"] / n, 1)})  # fmt: skip
-    (L.RES / "readers.json").write_text(json.dumps({"n_items": len(key), "n_read": len(rows), "n_unusable_rows": bad, "cells": out}, indent=1))  # fmt: skip
+    (L.RES / f"{OUT.name}.json").write_text(json.dumps({"n_items": len(key), "n_read": len(rows), "n_unusable_rows": bad, "cells": out}, indent=1))  # fmt: skip
     print(f"{len(rows)} of {len(key)} items read ({bad} unusable rows); {len(out)} cells")
     for r in out:
         print(f"{r['checkpoint']:24s} {r['objective']:8s} k={r['k']!s:7s} n={r['n']:3d}  adapter broken {r['adapter_broken_pct']:5.1f}%"
@@ -171,5 +183,11 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=("build", "collect"))
     ap.add_argument("--mark", default="third")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--only", choices=("read", "write"))
+    ap.add_argument("--k", help="with --only: that budget (a number or full)")
+    ap.add_argument("--tag", help="write to readers_<tag>/ and readers_<tag>.json")
     a = ap.parse_args()
-    build(a.mark, a.seed) if a.cmd == "build" else collect()
+    if a.tag:
+        OUT = L.RES / f"readers_{a.tag}"
+    k = None if a.k is None else "full" if a.k == "full" else int(a.k)
+    build(a.mark, a.seed, a.only, k) if a.cmd == "build" else collect()

@@ -1,0 +1,143 @@
+{
+ "mark": "third_sp",
+ "rule": "design note, amendment 2 (2 Dec), kept for the record",
+ "val_loss": {
+  "read": {
+   "mean_over_calibration_checkpoints": {
+    "0.003": 2.188860177435951e-05,
+    "0.0003": 2.507222294904447e-05
+   },
+   "by_checkpoint": {
+    "0.003": {
+     "o3-7b-s25000": 4.240659563947702e-06,
+     "o3-7b-s1413814": 5.668420999427326e-05,
+     "o3-7b-think-rl-final": 4.740935764857568e-06
+    },
+    "0.0003": {
+     "o3-7b-s25000": 3.0015051379450597e-05,
+     "o3-7b-s1413814": 2.0473413314903155e-05,
+     "o3-7b-think-rl-final": 2.4728204152779654e-05
+    }
+   }
+  },
+  "v_read": {
+   "at_o3-7b-s1413814": {
+    "0.003": 6.051856757949281e-07,
+    "0.0003": 8.273078492493369e-06
+   }
+  },
+  "write": {
+   "mean_over_calibration_checkpoints": {
+    "0.003": 2.5522549947102866,
+    "0.0003": 2.535166025161743
+   },
+   "by_checkpoint": {
+    "0.003": {
+     "o3-7b-s25000": 2.6988561153411865,
+     "o3-7b-s1413814": 2.2878386974334717,
+     "o3-7b-think-rl-final": 2.670070171356201
+    },
+    "0.0003": {
+     "o3-7b-s25000": 2.703616142272949,
+     "o3-7b-s1413814": 2.240534543991089,
+     "o3-7b-think-rl-final": 2.6613473892211914
+    }
+   }
+  },
+  "v_write": {
+   "at_o3-7b-s1413814": {
+    "0.003": 2.3007149696350098,
+    "0.0003": 2.2496116161346436
+   }
+  }
+ },
+ "score_at_k1000": {
+  "o3-7b-s25000__read__third_sp__k1000__s0__lr0.0949": 100.0,
+  "o3-7b-s25000__write__third_sp__k1000__s0__lr0.0949": 51.15,
+  "o3-7b-s1413814__read__third_sp__k1000__s0__lr0.0949": 99.9,
+  "o3-7b-s1413814__write__third_sp__k1000__s0__lr0.0949": 50.1,
+  "o3-7b-think-rl-final__read__third_sp__k1000__s0__lr0.0949": 85.2,
+  "o3-7b-think-rl-final__write__third_sp__k1000__s0__lr0.0949": 50.51
+ },
+ "full_lr_by_rule": {
+  "read": 0.003,
+  "v_read": 0.003,
+  "write": 0.0003,
+  "v_write": 0.0003,
+  "control": 0.0003
+ },
+ "small_k_by_rule": true,
+ "amendment_3": {
+  "note": "what main runs (set by the lead with the calibration scores in hand; design note, amendment 3)",
+  "k": {
+   "read": [
+    10,
+    30,
+    100,
+    300,
+    1000,
+    10000
+   ],
+   "write": [
+    1000,
+    3000,
+    10000,
+    30000,
+    100000
+   ]
+  },
+  "k_visible": {
+   "read": [
+    10,
+    100,
+    1000
+   ],
+   "write": [
+    3000,
+    10000,
+    30000,
+    100000
+   ]
+  },
+  "k_control": [
+   10000,
+   100000,
+   "full"
+  ],
+  "full_lr": 0.0003,
+  "generation": {
+   "read": [
+    "1000",
+    "10000",
+    "full"
+   ],
+   "write": [
+    "1000",
+    "10000",
+    "100000",
+    "full"
+   ]
+  },
+  "seed_1_at": [
+   "o3-7b-s1413814",
+   "o3-7b-think-sft",
+   "o3-7b-think-rl-final"
+  ],
+  "lr_side_run": {
+   "k": 10000,
+   "lr_times_sqrt_k": [
+    1.0,
+    0.3
+   ],
+   "at": [
+    "o3-7b-s25000",
+    "o3-7b-s1413814",
+    "o3-7b-think-rl-final"
+   ],
+   "marks": [
+    "third_sp",
+    "v_third_sp"
+   ]
+  }
+ }
+}

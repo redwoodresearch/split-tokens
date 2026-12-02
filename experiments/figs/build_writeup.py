@@ -16,6 +16,9 @@ BLOG = ROOT / "figures" / "blog"
 # Q16 (the stages after pretraining) is written from results/e25_stages/stats.json by experiments/e25_report.py
 # (prose: experiments/e25_text.py), so that every number in it is read from the statistics
 E25 = json.loads((ROOT / "results" / "e25_stages" / "writeup.json").read_text())
+# appendix D (trained parameters needed to read and write a token watermark over a model's training)
+# is written the same way by experiments/e26_report.py (prose: experiments/e26_text.py)
+E26 = json.loads((ROOT / "results" / "e26_icft_olmo" / "writeup.json").read_text())
 
 FIELD = re.compile(
     r"^\*{0,2}(Caption|Cut from the old figure|Cut from the figure|Measure used|Values|Design answers|Changed while drawing|Title|Legend)\b",
@@ -341,6 +344,14 @@ APPENDIX = [
         "figC_reward_hack",
         ["e4_rewardhack.png"],
         "`results/e4_rewardhack/SUMMARY.md`.",
+    ),
+    (
+        "D",
+        E26["WRITEUP_HEADING"],
+        E26["WRITEUP_TEXT"],
+        "figI_watermark_budget",
+        ["blog/figI2_watermark_scores.png", "blog/figI3_watermark_damage.png"],
+        E26["WRITEUP_SOURCE"],
     ),
 ]
 

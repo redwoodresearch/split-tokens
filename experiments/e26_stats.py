@@ -43,10 +43,13 @@ import e26_lib as L
 N_FULL = 32 * 4 * 2 * 4096  # numbers in a rank-1 adapter on q, k, v, o of 32 layers of width 4096
 FIELDS = ("job_id", "checkpoint", "objective", "mark", "k", "seed", "lr", "gen", "eval_mark", "seconds", "gpu",
           "n_trained", "final_train_loss", "val_loss")  # fmt: skip
-GRID = {
-    False: (*L.K_GRID, "full"),
-    True: (300, 1000, 3000, 10_000, 30_000, "full"),
-}  # by "is a visible mark"
+GRID = {  # budgets of the main run (design note, amendment 3), by (objective, "is a visible mark")
+    ("read", False): (10, 30, 100, 300, 1000, 10_000, "full"),
+    ("write", False): (1000, 3000, 10_000, 30_000, 100_000, "full"),
+    ("read", True): (10, 100, 1000),
+    ("write", True): (3000, 10_000, 30_000, 100_000),
+}
+FULL_LR = 3e-4  # the whole adapter's learning rate (amendment 3); other rates were calibration only
 
 
 def clean(x):
@@ -168,7 +171,8 @@ def main() -> None:
         elif j["k"] == "full":
             full.setdefault(cell(j), []).append(j)
     for js in full.values():
-        used.add(min(js, key=lambda j: j["val_loss"] if isinstance(j.get("val_loss"), (int, float)) and math.isfinite(j["val_loss"]) else math.inf)["job_id"])  # fmt: skip
+        fixed = [j for j in js if abs(j["lr"] / FULL_LR - 1) < 0.02]
+        used.add((fixed or sorted(js, key=lambda j: j["lr"]))[0]["job_id"])
 
     # the untrained checkpoint and the controls first: the others are compared with them
     jobs, canon, errors = {}, {}, 0
@@ -211,7 +215,7 @@ def main() -> None:
     for c in cell_rows:
         if c["objective"] in ("read", "write"):
             pts.setdefault((c["checkpoint"], c["objective"], c["mark"]), {})[c["k"]] = c["score"]
-    kh = {key: L.k_half(p, n_full, GRID[key[2].startswith("v_")]) for key, p in pts.items()}
+    kh = {key: L.k_half(p, n_full, GRID.get((key[1], key[2].startswith("v_")), ())) for key, p in pts.items()}
     meta = {c["key"]: c for c in ckpts}
     kh_rows = []
     for (ck, obj, mark), h in sorted(

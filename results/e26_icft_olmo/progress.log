@@ -1,0 +1,1138 @@
+2026-12-02 08:52:19 uploaded 5 files (1 MB) from /Users/kaushikreddy/Projects/split-tokens/data/e26_synth to /data/synth
+2026-12-02 08:52:21 launch smoke (run dbg, data synth, work_h100): 5 jobs, 0 already done, 5 to run in 1 containers; spent so far $0.00, this launch about $0.98 (per job {'read': 0.2, 'write': 0.2, 'control': 0.2, 'base': 0.1, 'container': 0.08}), projected total $0.98 of $250
+2026-12-02 08:52:21 spawned 1 containers
+2026-12-02 08:54:57 JOB dbg/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949__st30: 55s on H100, train loss 1.027 -> 0.831, val 0.678, read acc 65.5
+2026-12-02 08:55:43 JOB dbg/o3-7b-s1413814__write__synth__k1000__s0__lr0.0949__st30: 34s on H100, train loss 3.363 -> 3.272, val 3.292, site top-1 11.9, after 39.4
+2026-12-02 08:56:08 JOB dbg/o3-7b-s1413814__control__none__k1000__s0__lr0.0949__st30: 30s on H100, train loss 2.785 -> 2.811, val 2.974, site top-1 6.5, after 2.9
+2026-12-02 08:56:34 JOB dbg/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003__st30: 32s on H100, train loss 3.127 -> 2.868, val 2.905, site top-1 54.4, after 76.9
+2026-12-02 08:57:23 JOB dbg/o3-7b-s1413814__base__none__k0__s0__lr0: 34s on H100, canon nll 2.810
+2026-12-02 08:57:23 CONTAINER done o3-7b-s1413814 5/5 jobs, 271.9 s, H100  (0 containers pending)
+2026-12-02 08:57:26 wait over (dbg): 5 jobs here, 0 containers pending; estimated $0.36 (jobs $0.22 + container overhead $0.14), billed so far $0.36
+2026-12-02 08:59:06 launch smoke (run smoke_h100, data synth, work_h100): 5 jobs, 0 already done, 5 to run in 1 containers; spent so far $0.38, this launch about $0.98 (per job {'base': 0.04, 'read': 0.2, 'write': 0.2, 'control': 0.2, 'container': 0.14}), projected total $1.36 of $250
+2026-12-02 08:59:06 spawned 1 containers
+2026-12-02 08:59:08 launch smoke (run smoke_l40s, data synth, work_l40s): 2 jobs, 0 already done, 2 to run in 1 containers; spent so far $0.38, this launch about $0.54 (per job {'base': 0.04, 'read': 0.2, 'write': 0.2, 'control': 0.2, 'container': 0.14}), projected total $0.92 of $250
+2026-12-02 08:59:08 spawned 1 containers
+2026-12-02 08:59:11 launch smoke (run smoke_a100, data synth, work_a100): 2 jobs, 0 already done, 2 to run in 1 containers; spent so far $0.38, this launch about $0.54 (per job {'base': 0.04, 'read': 0.2, 'write': 0.2, 'control': 0.2, 'container': 0.14}), projected total $0.92 of $250
+2026-12-02 08:59:11 spawned 1 containers
+2026-12-02 08:59:13 launch smoke (run smoke_b200, data synth, work_b200): 2 jobs, 0 already done, 2 to run in 1 containers; spent so far $0.38, this launch about $0.54 (per job {'base': 0.04, 'read': 0.2, 'write': 0.2, 'control': 0.2, 'container': 0.14}), projected total $0.92 of $250
+2026-12-02 08:59:14 spawned 1 containers
+2026-12-02 09:01:11 uploaded 25 files (20 MB) from /Users/kaushikreddy/Projects/split-tokens/data/e26 to /data/real
+2026-12-02 09:02:56 JOB smoke_b200/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949: 140s on B200, train loss 1.029 -> 0.035, val 0.049, read acc 98.9
+2026-12-02 09:04:08 JOB smoke_h100/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949: 196s on H100, train loss 1.027 -> 0.020, val 0.044, read acc 99.0
+2026-12-02 09:04:37 JOB smoke_b200/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003: 107s on B200, train loss 3.127 -> 2.398, val 2.615, site top-1 73.4, after 84.5
+2026-12-02 09:04:37 CONTAINER done o3-7b-s1413814 2/2 jobs, 306.2 s, B200  (3 containers pending)
+2026-12-02 09:07:12 JOB smoke_h100/o3-7b-s1413814__write__synth__k1000__s0__lr0.0949: 176s on H100, train loss 3.363 -> 2.964, val 3.100, site top-1 21.0, after 63.7
+2026-12-02 09:07:18 JOB smoke_a100/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949: 385s on A100-80GB, train loss 1.028 -> 0.059, val 0.081, read acc 97.4
+2026-12-02 09:07:45 JOB smoke_l40s/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949: 431s on L40S, train loss 1.034 -> 0.010, val 0.023, read acc 99.5
+2026-12-02 09:09:41 JOB smoke_h100/o3-7b-s1413814__control__none__k1000__s0__lr0.0949: 154s on H100, train loss 2.785 -> 2.790, val 2.936, site top-1 6.2, after 3.1
+2026-12-02 09:12:30 JOB smoke_h100/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003: 173s on H100, train loss 3.127 -> 2.396, val 2.614, site top-1 73.4, after 84.5
+2026-12-02 09:12:31 launch calib (run real, data real, work): 93 jobs, 0 already done, 93 to run in 33 containers; spent so far $4.46, this launch about $28.70 (per job {'base': 0.043, 'read': 0.286, 'write': 0.225, 'control': 0.196, 'container': 0.17}), projected total $33.16 of $250
+2026-12-02 09:12:32 3 containers pending after 325s; estimated $2.15
+2026-12-02 09:12:41 launch calib (run real, data real, work): 93 jobs, 0 already done, 93 to run in 33 containers; spent so far $4.46, this launch about $28.70 (per job {'base': 0.043, 'read': 0.286, 'write': 0.225, 'control': 0.196, 'container': 0.17}), projected total $33.16 of $250
+2026-12-02 09:12:46 spawned 33 containers
+2026-12-02 09:12:58 JOB smoke_a100/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003: 359s on A100-80GB, train loss 3.130 -> 2.395, val 2.615, site top-1 73.6, after 84.6
+2026-12-02 09:12:59 CONTAINER done o3-7b-s1413814 5/5 jobs, 825.2 s, H100  (2 containers pending)
+2026-12-02 09:12:59 CONTAINER done o3-7b-s1413814 2/2 jobs, 800.5 s, A100-80GB  (1 containers pending)
+2026-12-02 09:13:25 JOB smoke_h100/o3-7b-s1413814__base__none__k0__s0__lr0: 34s on H100, canon nll 2.810
+2026-12-02 09:14:15 JOB smoke_l40s/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003: 398s on L40S, train loss 3.127 -> 2.401, val 2.616, site top-1 73.5, after 84.5
+2026-12-02 09:14:16 CONTAINER done o3-7b-s1413814 2/2 jobs, 889.9 s, L40S  (0 containers pending)
+2026-12-02 09:14:21 wait over (smoke_h100,smoke_l40s,smoke_a100,smoke_b200): 11 jobs here, 0 containers pending; estimated $3.19 (jobs $2.62 + container overhead $0.57), billed so far $7.17
+2026-12-02 09:16:11 JOB real/o3-7b-s1413814__write__third__k1000__s0__lr0.0949: 157s on H100, train loss 2.914 -> 2.897, val 2.842, site top-1 0.5, after 3.5
+2026-12-02 09:16:11 JOB real/o3-7b-s25000__write__third__k30000__s0__lr0.0173: 148s on H100, train loss 3.244 -> 2.872, val 2.845, site top-1 16.7, after 56.6
+2026-12-02 09:16:11 JOB real/o3-7b-s25000__write__third__kfull__s0__lr0.0003: 166s on H100, train loss 3.265 -> 2.809, val 2.786, site top-1 23.4, after 63.8
+2026-12-02 09:16:11 JOB real/o3-7b-think-rl-final__write__third__k30000__s0__lr0.0173: 144s on H100, train loss 3.393 -> 2.825, val 2.813, site top-1 17.0, after 63.4
+2026-12-02 09:16:46 JOB real/o3-7b-s1413814__read__v_third__k1000__s0__lr0.0949: 177s on H100, train loss 1.079 -> 0.011, val 0.010, read acc 99.8
+2026-12-02 09:16:46 JOB real/o3-7b-s1413814__write__third__k30000__s0__lr0.0173: 148s on H100, train loss 2.843 -> 2.438, val 2.383, site top-1 21.8, after 70.1
+2026-12-02 09:16:46 JOB real/o3-7b-s1413814__write__third__kfull__s0__lr0.0003: 164s on H100, train loss 2.881 -> 2.373, val 2.307, site top-1 28.2, after 75.7
+2026-12-02 09:16:46 JOB real/o3-7b-s1413814__write__v_third__kfull__s0__lr0.003: 167s on H100, train loss 2.442 -> 2.345, val 2.297, site top-1 96.8, after 38.9
+2026-12-02 09:16:46 JOB real/o3-7b-s25000__read__third__kfull__s0__lr0.003: 184s on H100, train loss 0.734 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:16:46 JOB real/o3-7b-s25000__read__third_sp__k1000__s0__lr0.0949: 177s on H100, train loss 1.033 -> 0.013, val 0.014, read acc 100.0
+2026-12-02 09:16:46 JOB real/o3-7b-think-rl-final__read__third__k30000__s0__lr0.0173: 166s on H100, train loss 0.730 -> 0.008, val 0.001, read acc 100.0
+2026-12-02 09:16:46 JOB real/o3-7b-think-rl-final__write__third__k1000__s0__lr0.0949: 157s on H100, train loss 3.538 -> 3.343, val 3.325, site top-1 0.2, after 6.1
+2026-12-02 09:16:46 JOB real/o3-7b-think-rl-final__write__third__kfull__s0__lr0.003: 163s on H100, train loss 3.100 -> 2.727, val 2.723, site top-1 28.9, after 75.3
+2026-12-02 09:17:21 JOB real/o3-7b-s1413814__read__third__k1000__s0__lr0.0949: 176s on H100, train loss 1.089 -> 0.005, val 0.006, read acc 100.0
+2026-12-02 09:17:21 JOB real/o3-7b-s1413814__read__third__kfull__s0__lr0.003: 180s on H100, train loss 0.567 -> 0.001, val 0.000, read acc 100.0
+2026-12-02 09:17:21 JOB real/o3-7b-s1413814__read__third_sp__k1000__s0__lr0.0949: 178s on H100, train loss 1.088 -> 0.009, val 0.009, read acc 99.9
+2026-12-02 09:17:21 JOB real/o3-7b-s1413814__read__v_third__kfull__s0__lr0.0003: 190s on H100, train loss 0.868 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:17:21 JOB real/o3-7b-s1413814__read__v_third__kfull__s0__lr0.003: 185s on H100, train loss 0.393 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:17:21 JOB real/o3-7b-s1413814__write__third__kfull__s0__lr0.003: 166s on H100, train loss 2.625 -> 2.418, val 2.387, site top-1 30.0, after 77.0
+2026-12-02 09:17:21 JOB real/o3-7b-s1413814__write__v_third__k1000__s0__lr0.0949: 167s on H100, train loss 2.690 -> 2.673, val 2.625, site top-1 3.3, after 34.1
+2026-12-02 09:17:21 JOB real/o3-7b-s1413814__write__v_third__kfull__s0__lr0.0003: 170s on H100, train loss 2.653 -> 2.284, val 2.231, site top-1 96.9, after 39.0
+2026-12-02 09:17:21 JOB real/o3-7b-s25000__read__third__k1000__s0__lr0.0949: 194s on H100, train loss 1.043 -> 0.056, val 0.039, read acc 99.8
+2026-12-02 09:17:21 JOB real/o3-7b-s25000__read__third__k30000__s0__lr0.0173: 173s on H100, train loss 0.848 -> 0.002, val 0.000, read acc 99.8
+2026-12-02 09:17:21 JOB real/o3-7b-s25000__write__third__k1000__s0__lr0.0949: 167s on H100, train loss 3.277 -> 3.278, val 3.247, site top-1 0.7, after 2.9
+2026-12-02 09:17:21 JOB real/o3-7b-s25000__write__third__kfull__s0__lr0.003: 173s on H100, train loss 3.077 -> 2.788, val 2.771, site top-1 27.1, after 69.8
+2026-12-02 09:17:21 JOB real/o3-7b-think-rl-final__read__third__k1000__s0__lr0.0949: 169s on H100, train loss 0.839 -> 0.332, val 0.310, read acc 89.4
+2026-12-02 09:17:21 JOB real/o3-7b-think-rl-final__read__third__kfull__s0__lr0.003: 178s on H100, train loss 0.771 -> 0.007, val 0.000, read acc 100.0
+2026-12-02 09:17:22 PREFETCH {'key': 'o3-7b-s1000', 'seconds': 83.2, 'gb': 14.6}
+2026-12-02 09:17:51 JOB real/o3-7b-think-rl-final__read__third__kfull__s0__lr0.0003: 214s on H100, train loss 0.775 -> 0.000, val 0.010, read acc 100.0
+2026-12-02 09:17:51 JOB real/o3-7b-think-rl-final__write__third__kfull__s0__lr0.0003: 177s on H100, train loss 3.449 -> 2.736, val 2.726, site top-1 26.1, after 71.3
+2026-12-02 09:17:55 33 containers pending after 309s; estimated $9.30
+2026-12-02 09:18:04 PREFETCH {'key': 'o3-7b-s2000', 'seconds': 125.0, 'gb': 14.6}
+2026-12-02 09:18:04 PREFETCH {'key': 'o3-7b-s5000', 'seconds': 103.1, 'gb': 14.6}
+2026-12-02 09:18:08 PREFETCH {'key': 'o3-7b-s11000', 'seconds': 126.2, 'gb': 14.6}
+2026-12-02 09:18:08 PREFETCH {'key': 'o3-7b-s25000', 'seconds': 102.8, 'gb': 14.6}
+2026-12-02 09:18:08 PREFETCH {'key': 'o3-7b-s56000', 'seconds': 108.6, 'gb': 14.6}
+2026-12-02 09:18:08 PREFETCH {'key': 'o3-7b-s126000', 'seconds': 124.7, 'gb': 14.6}
+2026-12-02 09:18:13 PREFETCH {'key': 'o3-7b-s282000', 'seconds': 129.9, 'gb': 14.6}
+2026-12-02 09:18:13 PREFETCH {'key': 'o3-7b-s631000', 'seconds': 121.6, 'gb': 14.6}
+2026-12-02 09:18:13 PREFETCH {'key': 'o3-7b-s1413814', 'seconds': 42.0, 'gb': 14.6}
+2026-12-02 09:18:13 PREFETCH {'key': 'o3-7b-base', 'seconds': 74.3, 'gb': 14.6}
+2026-12-02 09:18:13 PREFETCH {'key': 'o3-7b-think-sft-1000', 'seconds': 44.1, 'gb': 14.6}
+2026-12-02 09:18:22 JOB real/o3-7b-s1413814__read__third__k30000__s0__lr0.0173: 226s on H100, train loss 0.821 -> 0.002, val 0.013, read acc 99.9
+2026-12-02 09:18:22 JOB real/o3-7b-s1413814__read__third__kfull__s0__lr0.0003: 223s on H100, train loss 0.905 -> 0.003, val 0.008, read acc 99.6
+2026-12-02 09:18:22 JOB real/o3-7b-s25000__read__third__kfull__s0__lr0.0003: 219s on H100, train loss 0.913 -> 0.005, val 0.011, read acc 99.5
+2026-12-02 09:18:22 JOB real/o3-7b-think-rl-final__read__third_sp__k1000__s0__lr0.0949: 240s on H100, train loss 0.847 -> 0.454, val 0.373, read acc 84.4
+2026-12-02 09:18:42 launch smoke (run dbg2, data real, work_h100): 1 jobs, 0 already done, 1 to run in 1 containers; spent so far $22.60, this launch about $0.37 (per job {'read': 0.244, 'write': 0.207, 'control': 0.227, 'base': 0.1, 'container': 0.126}), projected total $22.97 of $250
+2026-12-02 09:18:42 spawned 1 containers
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-sft-2000', 'seconds': 163.6, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-sft-4000', 'seconds': 145.8, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-sft-8000', 'seconds': 135.6, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-sft-12000', 'seconds': 41.8, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-sft-20000', 'seconds': 136.2, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-sft-28000', 'seconds': 144.1, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-sft-36000', 'seconds': 158.6, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-sft-43000', 'seconds': 45.2, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-sft', 'seconds': 39.5, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-dpo', 'seconds': 85.1, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-rl-50', 'seconds': 136.3, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-rl-100', 'seconds': 135.4, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-rl-200', 'seconds': 139.6, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-rl-400', 'seconds': 130.9, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-rl-600', 'seconds': 142.5, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-rl-800', 'seconds': 149.6, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-rl-1000', 'seconds': 131.2, 'gb': 14.6}
+2026-12-02 09:18:50 PREFETCH {'key': 'o3-7b-think-rl-1200', 'seconds': 141.4, 'gb': 14.6}
+2026-12-02 09:18:53 JOB real/o3-7b-s1413814__write__third_sp__k30000__s0__lr0.0173: 142s on H100, train loss 2.706 -> 2.348, val 2.289, site top-1 89.4, after 40.3
+2026-12-02 09:18:53 JOB real/o3-7b-s25000__write__third_sp__kfull__s0__lr0.003: 165s on H100, train loss 2.892 -> 2.714, val 2.699, site top-1 95.2, after 38.3
+2026-12-02 09:18:53 JOB real/o3-7b-think-rl-final__write__third_sp__kfull__s0__lr0.003: 162s on H100, train loss 2.960 -> 2.671, val 2.670, site top-1 94.7, after 38.6
+2026-12-02 09:19:28 JOB real/o3-7b-s1413814__write__third_sp__kfull__s0__lr0.0003: 158s on H100, train loss 2.779 -> 2.300, val 2.241, site top-1 93.5, after 42.7
+2026-12-02 09:19:28 JOB real/o3-7b-s1413814__write__third_sp__kfull__s0__lr0.003: 165s on H100, train loss 2.489 -> 2.336, val 2.288, site top-1 95.3, after 41.6
+2026-12-02 09:19:28 JOB real/o3-7b-s1413814__write__v_third_sp__k1000__s0__lr0.0949: 146s on H100, train loss 2.684 -> 2.668, val 2.622, site top-1 2.0, after 36.4
+2026-12-02 09:19:28 JOB real/o3-7b-s1413814__write__v_third_sp__kfull__s0__lr0.0003: 163s on H100, train loss 2.649 -> 2.304, val 2.250, site top-1 94.6, after 42.3
+2026-12-02 09:19:28 JOB real/o3-7b-s25000__read__third_sp__kfull__s0__lr0.0003: 174s on H100, train loss 0.906 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:19:28 JOB real/o3-7b-s25000__read__tword_af__k1000__s0__lr0.0949: 183s on H100, train loss 0.999 -> 0.013, val 0.011, read acc 99.7
+2026-12-02 09:19:28 JOB real/o3-7b-s25000__read__tword_af__k30000__s0__lr0.0173: 178s on H100, train loss 0.711 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:19:28 JOB real/o3-7b-think-rl-final__read__third_sp__k30000__s0__lr0.0173: 155s on H100, train loss 0.745 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:19:28 JOB real/o3-7b-think-rl-final__read__third_sp__kfull__s0__lr0.003: 179s on H100, train loss 0.739 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:19:28 JOB real/o3-7b-think-rl-final__write__third_sp__k30000__s0__lr0.0173: 140s on H100, train loss 3.268 -> 2.721, val 2.712, site top-1 91.4, after 36.4
+2026-12-02 09:19:28 JOB real/o3-7b-think-rl-final__write__third_sp__kfull__s0__lr0.0003: 158s on H100, train loss 3.340 -> 2.666, val 2.661, site top-1 93.0, after 37.4
+2026-12-02 09:19:28 CONTAINER done o3-7b-s25000 2/2 jobs, 380.0 s, H100  (32 containers pending)
+2026-12-02 09:19:29 CONTAINER done o3-7b-s25000 2/2 jobs, 385.9 s, H100  (31 containers pending)
+2026-12-02 09:20:04 JOB real/o3-7b-s1413814__read__third_sp__k30000__s0__lr0.0173: 166s on H100, train loss 0.830 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:20:04 JOB real/o3-7b-s1413814__read__third_sp__kfull__s0__lr0.0003: 173s on H100, train loss 0.905 -> 0.000, val 0.000, read acc 99.8
+2026-12-02 09:20:04 JOB real/o3-7b-s1413814__read__v_third_sp__kfull__s0__lr0.0003: 177s on H100, train loss 0.871 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:20:04 JOB real/o3-7b-s1413814__read__v_third_sp__kfull__s0__lr0.003: 178s on H100, train loss 0.448 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:20:04 JOB real/o3-7b-s1413814__write__third_sp__k1000__s0__lr0.0949: 150s on H100, train loss 2.852 -> 2.721, val 2.667, site top-1 3.5, after 19.6
+2026-12-02 09:20:04 JOB real/o3-7b-s1413814__write__v_third_sp__kfull__s0__lr0.003: 166s on H100, train loss 2.460 -> 2.356, val 2.301, site top-1 95.2, after 42.1
+2026-12-02 09:20:04 JOB real/o3-7b-s25000__read__third_sp__kfull__s0__lr0.003: 187s on H100, train loss 0.705 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:20:04 JOB real/o3-7b-s25000__write__third_sp__k30000__s0__lr0.0173: 145s on H100, train loss 3.114 -> 2.757, val 2.741, site top-1 81.8, after 36.6
+2026-12-02 09:20:04 JOB real/o3-7b-s25000__write__third_sp__kfull__s0__lr0.0003: 163s on H100, train loss 3.178 -> 2.720, val 2.704, site top-1 91.7, after 37.4
+2026-12-02 09:20:04 JOB real/o3-7b-think-rl-final__read__third_sp__kfull__s0__lr0.0003: 169s on H100, train loss 0.785 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:20:06 CONTAINER done o3-7b-s1413814 2/2 jobs, 427.6 s, H100  (30 containers pending)
+2026-12-02 09:20:07 CONTAINER done o3-7b-s1413814 2/2 jobs, 430.1 s, H100  (29 containers pending)
+2026-12-02 09:20:11 JOB dbg2/o3-7b-s1413814__read__third__k1000__s0__lr0.0949__st3: 41s on H100, train loss 1.266 -> 1.266, val 1.257, read acc 47.8
+2026-12-02 09:20:12 CONTAINER done o3-7b-s1413814 1/1 jobs, 65.9 s, H100  (0 containers pending)
+2026-12-02 09:20:15 wait over (dbg2): 1 jobs here, 0 containers pending; estimated $16.49 (jobs $15.39 + container overhead $1.10), billed so far $26.94
+2026-12-02 09:20:37 JOB real/o3-7b-s1413814__base__none__k0__s0__lr0: 83s on H100, canon nll 2.455
+2026-12-02 09:20:37 JOB real/o3-7b-s1413814__read__tword_af__k1000__s0__lr0.0949: 193s on H100, train loss 1.087 -> 0.015, val 0.010, read acc 100.0
+2026-12-02 09:20:37 JOB real/o3-7b-s1413814__read__tword_af__k30000__s0__lr0.0173: 185s on H100, train loss 0.748 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:20:37 JOB real/o3-7b-s25000__read__third_sp__k30000__s0__lr0.0173: 172s on H100, train loss 0.842 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:20:37 JOB real/o3-7b-think-rl-final__write__third_sp__k1000__s0__lr0.0949: 151s on H100, train loss 3.427 -> 3.195, val 3.188, site top-1 3.6, after 2.8
+2026-12-02 09:20:40 CONTAINER done o3-7b-s1413814 3/3 jobs, 456.2 s, H100  (28 containers pending)
+2026-12-02 09:20:40 CONTAINER done o3-7b-think-rl-final 3/3 jobs, 463.3 s, H100  (27 containers pending)
+2026-12-02 09:21:11 JOB real/o3-7b-s25000__write__third_sp__k1000__s0__lr0.0949: 156s on H100, train loss 3.216 -> 3.045, val 3.025, site top-1 6.0, after 22.8
+2026-12-02 09:21:11 JOB real/o3-7b-think-rl-final__base__none__k0__s0__lr0: 78s on H100, canon nll 3.127
+2026-12-02 09:21:11 JOB real/o3-7b-think-rl-final__read__tword_af__k1000__s0__lr0.0949: 198s on H100, train loss 0.798 -> 0.030, val 0.016, read acc 99.6
+2026-12-02 09:21:14 CONTAINER done o3-7b-think-rl-final 2/2 jobs, 491.6 s, H100  (26 containers pending)
+2026-12-02 09:21:44 JOB real/o3-7b-s1413814__read__third_sp__kfull__s0__lr0.003: 214s on H100, train loss 0.590 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:21:44 JOB real/o3-7b-s25000__base__none__k0__s0__lr0: 88s on H100, canon nll 2.853
+2026-12-02 09:21:45 CONTAINER done o3-7b-s25000 3/3 jobs, 514.6 s, H100  (25 containers pending)
+2026-12-02 09:21:46 CONTAINER done o3-7b-s1413814 3/3 jobs, 532.3 s, H100  (24 containers pending)
+2026-12-02 09:22:14 JOB real/o3-7b-s1413814__read__v_third_sp__k1000__s0__lr0.0949: 236s on H100, train loss 1.080 -> 0.001, val 0.003, read acc 100.0
+2026-12-02 09:22:14 JOB real/o3-7b-s1413814__write__tword_af__kfull__s0__lr0.003: 193s on H100, train loss 2.461 -> 2.103, val 2.057, site top-1 93.5, after 47.7
+2026-12-02 09:22:14 JOB real/o3-7b-s25000__write__tword_af__kfull__s0__lr0.0003: 196s on H100, train loss 3.206 -> 2.486, val 2.455, site top-1 89.1, after 42.4
+2026-12-02 09:22:14 JOB real/o3-7b-think-rl-final__read__tword_af__k30000__s0__lr0.0173: 222s on H100, train loss 0.615 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:22:14 JOB real/o3-7b-think-rl-final__write__tword_af__kfull__s0__lr0.0003: 193s on H100, train loss 3.536 -> 2.407, val 2.388, site top-1 93.2, after 44.3
+2026-12-02 09:22:14 JOB real/o3-7b-think-rl-final__write__tword_af__kfull__s0__lr0.003: 193s on H100, train loss 2.922 -> 2.387, val 2.369, site top-1 92.3, after 44.3
+2026-12-02 09:22:14 CONTAINER done o3-7b-s25000 3/3 jobs, 542.2 s, H100  (23 containers pending)
+2026-12-02 09:22:16 CONTAINER done o3-7b-s1413814 3/3 jobs, 564.9 s, H100  (22 containers pending)
+2026-12-02 09:22:16 CONTAINER done o3-7b-think-rl-final 3/3 jobs, 559.3 s, H100  (21 containers pending)
+2026-12-02 09:22:16 CONTAINER done o3-7b-think-rl-final 3/3 jobs, 538.0 s, H100  (20 containers pending)
+2026-12-02 09:22:16 CONTAINER done o3-7b-think-rl-final 2/2 jobs, 543.7 s, H100  (19 containers pending)
+2026-12-02 09:22:49 JOB real/o3-7b-s1413814__read__v_tword_af__k1000__s0__lr0.0949: 180s on H100, train loss 1.081 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:22:49 JOB real/o3-7b-s1413814__read__v_tword_af__kfull__s0__lr0.0003: 191s on H100, train loss 0.814 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:22:49 JOB real/o3-7b-s1413814__write__tword_af__k30000__s0__lr0.0173: 176s on H100, train loss 2.743 -> 2.208, val 2.144, site top-1 88.9, after 47.1
+2026-12-02 09:22:49 JOB real/o3-7b-s1413814__write__tword_af__kfull__s0__lr0.0003: 199s on H100, train loss 2.871 -> 2.072, val 2.013, site top-1 93.1, after 48.6
+2026-12-02 09:22:49 JOB real/o3-7b-s1413814__write__v_tword_af__k1000__s0__lr0.0949: 180s on H100, train loss 2.681 -> 2.641, val 2.600, site top-1 45.9, after 45.2
+2026-12-02 09:22:49 JOB real/o3-7b-s1413814__write__v_tword_af__kfull__s0__lr0.003: 191s on H100, train loss 2.455 -> 2.092, val 2.041, site top-1 95.0, after 48.7
+2026-12-02 09:22:49 JOB real/o3-7b-s25000__write__tword_af__k1000__s0__lr0.0949: 180s on H100, train loss 3.341 -> 2.939, val 2.911, site top-1 50.2, after 37.8
+2026-12-02 09:22:49 JOB real/o3-7b-think-rl-final__read__tword_af__kfull__s0__lr0.0003: 185s on H100, train loss 0.709 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:22:49 JOB real/o3-7b-think-rl-final__read__tword_af__kfull__s0__lr0.003: 189s on H100, train loss 0.394 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:22:49 JOB real/o3-7b-think-rl-final__write__tword_af__k1000__s0__lr0.0949: 176s on H100, train loss 3.821 -> 3.154, val 3.121, site top-1 41.9, after 35.1
+2026-12-02 09:22:49 CONTAINER done o3-7b-s25000 3/3 jobs, 572.2 s, H100  (18 containers pending)
+2026-12-02 09:22:50 CONTAINER done o3-7b-s25000 3/3 jobs, 602.5 s, H100  (17 containers pending)
+2026-12-02 09:22:50 CONTAINER done o3-7b-s1413814 3/3 jobs, 592.3 s, H100  (16 containers pending)
+2026-12-02 09:22:50 CONTAINER done o3-7b-s1413814 3/3 jobs, 588.1 s, H100  (15 containers pending)
+2026-12-02 09:22:50 CONTAINER done o3-7b-s1413814 3/3 jobs, 584.4 s, H100  (14 containers pending)
+2026-12-02 09:22:51 CONTAINER done o3-7b-s1413814 3/3 jobs, 572.9 s, H100  (13 containers pending)
+2026-12-02 09:22:51 CONTAINER done o3-7b-s1413814 3/3 jobs, 569.6 s, H100  (12 containers pending)
+2026-12-02 09:22:51 CONTAINER done o3-7b-think-rl-final 3/3 jobs, 574.5 s, H100  (11 containers pending)
+2026-12-02 09:22:51 CONTAINER done o3-7b-think-rl-final 3/3 jobs, 572.3 s, H100  (10 containers pending)
+2026-12-02 09:22:51 CONTAINER done o3-7b-think-rl-final 3/3 jobs, 594.0 s, H100  (9 containers pending)
+2026-12-02 09:23:09 PREFETCH {'key': 'o3-7b-think-rl-final', 'seconds': 387.8, 'gb': 14.6}
+2026-12-02 09:23:17 JOB real/o3-7b-s1413814__read__tword_af__kfull__s0__lr0.003: 194s on H100, train loss 0.495 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:23:17 JOB real/o3-7b-s1413814__write__tword_af__k1000__s0__lr0.0949: 180s on H100, train loss 3.136 -> 2.663, val 2.602, site top-1 44.2, after 42.2
+2026-12-02 09:23:17 JOB real/o3-7b-s25000__write__tword_af__kfull__s0__lr0.003: 200s on H100, train loss 2.825 -> 2.434, val 2.413, site top-1 91.3, after 42.4
+2026-12-02 09:23:17 JOB real/o3-7b-think-rl-final__write__tword_af__k30000__s0__lr0.0173: 173s on H100, train loss 3.362 -> 2.534, val 2.509, site top-1 86.9, after 42.8
+2026-12-02 09:23:17 CONTAINER done o3-7b-s25000 3/3 jobs, 629.8 s, H100  (8 containers pending)
+2026-12-02 09:23:17 CONTAINER done o3-7b-s25000 3/3 jobs, 629.1 s, H100  (7 containers pending)
+2026-12-02 09:23:17 CONTAINER done o3-7b-s1413814 3/3 jobs, 612.7 s, H100  (6 containers pending)
+2026-12-02 09:23:18 CONTAINER done o3-7b-s1413814 3/3 jobs, 603.1 s, H100  (5 containers pending)
+2026-12-02 09:23:18 CONTAINER done o3-7b-s1413814 3/3 jobs, 625.6 s, H100  (4 containers pending)
+2026-12-02 09:23:18 CONTAINER done o3-7b-think-rl-final 3/3 jobs, 616.5 s, H100  (3 containers pending)
+2026-12-02 09:23:18 3 containers pending after 632s; estimated $19.06
+2026-12-02 09:23:44 JOB real/o3-7b-s1413814__write__v_tword_af__kfull__s0__lr0.0003: 202s on H100, train loss 2.631 -> 2.067, val 2.008, site top-1 91.8, after 49.6
+2026-12-02 09:23:44 JOB real/o3-7b-s25000__read__tword_af__kfull__s0__lr0.0003: 201s on H100, train loss 0.846 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:23:44 JOB real/o3-7b-s25000__read__tword_af__kfull__s0__lr0.003: 199s on H100, train loss 0.317 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:23:44 JOB real/o3-7b-s25000__write__tword_af__k30000__s0__lr0.0173: 178s on H100, train loss 3.093 -> 2.573, val 2.541, site top-1 83.9, after 41.4
+2026-12-02 09:23:44 CONTAINER done o3-7b-s25000 3/3 jobs, 643.6 s, H100  (2 containers pending)
+2026-12-02 09:25:13 JOB real/o3-7b-s1413814__read__tword_af__kfull__s0__lr0.0003: 216s on H100, train loss 0.884 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:25:13 CONTAINER done o3-7b-s1413814 3/3 jobs, 737.6 s, H100  (1 containers pending)
+2026-12-02 09:26:00 JOB real/o3-7b-s1413814__read__v_tword_af__kfull__s0__lr0.003: 216s on H100, train loss 0.545 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:26:00 CONTAINER done o3-7b-s1413814 3/3 jobs, 767.4 s, H100  (0 containers pending)
+2026-12-02 09:26:04 wait over (real): 93 jobs here, 0 containers pending; estimated $28.39 (jobs $23.73 + container overhead $4.66), billed so far $33.51
+2026-12-02 09:29:34 launch calib (run real, data real, work): 93 jobs, 93 already done, 0 to run in 0 containers; spent so far $33.57, this launch about $0.00 (per job {'write': 0.214, 'read': 0.242, 'base': 0.106, 'control': 0.228, 'container': 0.119}), projected total $33.57 of $250
+2026-12-02 09:29:41 launch main (run real, data real, work): 956 jobs, 28 already done, 928 to run in 97 containers; spent so far $33.57, this launch about $219.39 (per job {'write': 0.214, 'read': 0.242, 'base': 0.106, 'control': 0.228, 'container': 0.119}), projected total $252.96 of $250
+2026-12-02 09:29:41 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:29:48 launch main (run real, data real, work): 956 jobs, 28 already done, 928 to run in 97 containers; spent so far $33.57, this launch about $219.39 (per job {'write': 0.214, 'read': 0.242, 'base': 0.106, 'control': 0.228, 'container': 0.119}), projected total $252.96 of $250
+2026-12-02 09:29:48 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:37:27 launch base (run dbg3, data synth, work): 2 jobs, 0 already done, 2 to run in 2 containers; spent so far $33.57, this launch about $0.45 (per job {'write': 0.214, 'read': 0.242, 'base': 0.106, 'control': 0.228, 'container': 0.119}), projected total $34.02 of $250
+2026-12-02 09:37:27 spawned 2 containers
+2026-12-02 09:37:29 launch smoke (run dbg3, data synth, work): 2 jobs, 0 already done, 2 to run in 1 containers; spent so far $33.57, this launch about $0.58 (per job {'write': 0.214, 'read': 0.242, 'base': 0.106, 'control': 0.228, 'container': 0.119}), projected total $34.15 of $250
+2026-12-02 09:37:30 spawned 1 containers
+2026-12-02 09:38:50 JOB dbg3/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949__st30: 45s on H100, train loss 1.026 -> 0.829, val 0.677, read acc 65.8
+2026-12-02 09:38:50 CONTAINER done o3-7b-s2000 1/1 jobs, 73.9 s, H100  (2 containers pending)
+2026-12-02 09:38:51 CONTAINER done o3-7b-think-sft 1/1 jobs, 71.3 s, H100  (1 containers pending)
+2026-12-02 09:39:05 launch main (run real, data real, work): 956 jobs, 28 already done, 928 to run in 65 containers of up to 15; spent so far $33.85, this launch about $214.65 (mean per job {'base': 0.114, 'read': 0.248, 'write': 0.208, 'control': 0.216}; H100 prices x 1.08; container overhead $0.126 each (mean of the 41 returned so far)), projected total $248.50 of $250
+2026-12-02 09:39:22 launch main (run real, data real, work): 956 jobs, 28 already done, 928 to run in 160 containers of up to 6; spent so far $33.85, this launch about $226.66 (mean per job {'base': 0.114, 'read': 0.248, 'write': 0.208, 'control': 0.216}; H100 prices x 1.08; container overhead $0.126 each (mean of the 41 returned so far)), projected total $260.51 of $250
+2026-12-02 09:39:22 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:39:27 JOB dbg3/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003__st30: 30s on H100, train loss 3.127 -> 2.870, val 2.912, site top-1 53.7, after 77.0
+2026-12-02 09:39:27 JOB dbg3/o3-7b-s2000__base__none__k0__s0__lr0: 48s on H100, canon nll 4.049
+2026-12-02 09:39:27 JOB dbg3/o3-7b-think-sft__base__none__k0__s0__lr0: 46s on H100, canon nll 3.381
+2026-12-02 09:39:27 CONTAINER done o3-7b-s1413814 2/2 jobs, 93.6 s, H100  (0 containers pending)
+2026-12-02 09:39:33 wait over (dbg3): 4 jobs here, 0 containers pending; estimated $28.81 (jobs $23.94 + container overhead $4.87), billed so far $33.89
+2026-12-02 09:39:35 launch main (run real, data real, work): 956 jobs, 28 already done, 928 to run in 192 containers of up to 5; spent so far $33.89, this launch about $230.48 (mean per job {'base': 0.114, 'read': 0.248, 'write': 0.208, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $264.37 of $250
+2026-12-02 09:39:35 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:39:46 launch main (run real, data real, work): 888 jobs, 28 already done, 860 to run in 65 containers of up to 14; spent so far $33.89, this launch about $200.72 (mean per job {'base': 0.114, 'read': 0.248, 'write': 0.209, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $234.61 of $250
+2026-12-02 09:39:57 launch main (run real, data real, work): 888 jobs, 28 already done, 860 to run in 158 containers of up to 6; spent so far $33.89, this launch about $212.37 (mean per job {'base': 0.114, 'read': 0.248, 'write': 0.209, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $246.26 of $250
+2026-12-02 09:40:08 launch main (run real, data real, work): 888 jobs, 28 already done, 860 to run in 191 containers of up to 5; spent so far $34.00, this launch about $216.50 (mean per job {'base': 0.114, 'read': 0.248, 'write': 0.209, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $250.50 of $250
+2026-12-02 09:40:08 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:40:18 launch main (run real, data real, work): 820 jobs, 28 already done, 792 to run in 64 containers of up to 14; spent so far $34.00, this launch about $184.05 (mean per job {'base': 0.114, 'read': 0.249, 'write': 0.209, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $218.05 of $250
+2026-12-02 09:40:26 launch main (run real, data real, work): 820 jobs, 28 already done, 792 to run in 157 containers of up to 6; spent so far $34.05, this launch about $195.69 (mean per job {'base': 0.114, 'read': 0.249, 'write': 0.209, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $229.74 of $250
+2026-12-02 09:40:35 launch main (run real, data real, work): 820 jobs, 28 already done, 792 to run in 160 containers of up to 5; spent so far $34.05, this launch about $196.07 (mean per job {'base': 0.114, 'read': 0.249, 'write': 0.209, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $230.12 of $250
+2026-12-02 09:40:46 launch main (run real, data real, work): 956 jobs, 28 already done, 928 to run in 65 containers of up to 15; spent so far $34.05, this launch about $243.42 (mean per job {'base': 0.114, 'read': 0.264, 'write': 0.253, 'control': 0.259}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $277.47 of $250
+2026-12-02 09:40:46 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:40:55 launch main (run real, data real, work): 956 jobs, 28 already done, 928 to run in 160 containers of up to 6; spent so far $34.05, this launch about $255.32 (mean per job {'base': 0.114, 'read': 0.264, 'write': 0.253, 'control': 0.259}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $289.37 of $250
+2026-12-02 09:40:55 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:41:04 launch main (run real, data real, work): 956 jobs, 28 already done, 928 to run in 192 containers of up to 5; spent so far $34.11, this launch about $259.33 (mean per job {'base': 0.114, 'read': 0.264, 'write': 0.253, 'control': 0.259}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $293.44 of $250
+2026-12-02 09:41:04 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:41:13 launch main (run real, data real, work): 888 jobs, 28 already done, 860 to run in 65 containers of up to 14; spent so far $34.11, this launch about $226.45 (mean per job {'base': 0.114, 'read': 0.264, 'write': 0.254, 'control': 0.259}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $260.56 of $250
+2026-12-02 09:41:13 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:41:26 launch main (run real, data real, work): 888 jobs, 28 already done, 860 to run in 158 containers of up to 6; spent so far $34.11, this launch about $238.09 (mean per job {'base': 0.114, 'read': 0.264, 'write': 0.254, 'control': 0.259}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $272.20 of $250
+2026-12-02 09:41:26 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:41:42 launch main (run real, data real, work): 888 jobs, 28 already done, 860 to run in 191 containers of up to 5; spent so far $34.11, this launch about $242.22 (mean per job {'base': 0.114, 'read': 0.264, 'write': 0.254, 'control': 0.259}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $276.33 of $250
+2026-12-02 09:41:42 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:41:56 launch main (run real, data real, work): 820 jobs, 28 already done, 792 to run in 64 containers of up to 14; spent so far $34.11, this launch about $208.63 (mean per job {'base': 0.114, 'read': 0.264, 'write': 0.254, 'control': 0.259}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $242.74 of $250
+2026-12-02 09:42:09 launch main (run real, data real, work): 820 jobs, 28 already done, 792 to run in 157 containers of up to 6; spent so far $34.11, this launch about $220.27 (mean per job {'base': 0.114, 'read': 0.264, 'write': 0.254, 'control': 0.259}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $254.38 of $250
+2026-12-02 09:42:09 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:42:23 launch main (run real, data real, work): 820 jobs, 28 already done, 792 to run in 160 containers of up to 5; spent so far $34.11, this launch about $220.65 (mean per job {'base': 0.114, 'read': 0.264, 'write': 0.254, 'control': 0.259}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $254.76 of $250
+2026-12-02 09:42:23 NOT LAUNCHED: the projected total passes the cap
+2026-12-02 09:42:34 launch main (run real, data real, work): 888 jobs, 28 already done, 860 to run in 158 containers of up to 6; spent so far $34.11, this launch about $212.37 (mean per job {'base': 0.114, 'read': 0.248, 'write': 0.209, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $246.48 of $250
+2026-12-02 09:43:06 launch main (run real, data real, work): 888 jobs, 28 already done, 860 to run in 158 containers of up to 6; spent so far $34.11, this launch about $212.37 (mean per job {'base': 0.114, 'read': 0.248, 'write': 0.209, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $246.48 of $250
+2026-12-02 09:43:16 launch main (run real, data real, work): 888 jobs, 28 already done, 860 to run in 158 containers of up to 6; spent so far $34.11, this launch about $212.37 (mean per job {'base': 0.114, 'read': 0.248, 'write': 0.209, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $246.48 of $250
+2026-12-02 09:44:08 wait over (dbg3): 4 jobs here, 0 containers pending; estimated $28.81 (jobs $23.94 + container overhead $4.87), billed so far $34.11
+2026-12-02 09:49:55 launch tiny (run dbg4, data synth, work): 5 jobs, 0 already done, 5 to run in 1 containers of up to 5; spent so far $34.11, this launch about $1.35 (mean per job {'read': 0.251, 'write': 0.221}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $35.46 of $250
+2026-12-02 09:49:55 spawned 1 containers
+2026-12-02 09:50:13 launch main (run real, data real, work): 795 jobs, 16 already done, 779 to run in 163 containers of up to 5; spent so far $34.11, this launch about $192.93 (mean per job {'base': 0.114, 'read': 0.247, 'write': 0.208, 'control': 0.216}; H100 prices x 1.08; container overhead $0.125 each (mean of the 42 returned so far)), projected total $227.04 of $250
+2026-12-02 09:50:24 cost: finished $28.81 (x 1.08 = $31.11), billed $34.11, running now about $0.06 in 1 containers; 1 calls not returned
+2026-12-02 09:50:49 JOB dbg4/o3-7b-s1413814__read__synth__k10__s0__lr0.949__st30: 28s on H100, train loss 1.181 -> 1.185, val 1.193, read acc 50.4
+2026-12-02 09:51:15 JOB dbg4/o3-7b-s1413814__read__synth__k30__s0__lr0.548__st30: 23s on H100, train loss 1.181 -> 1.181, val 1.183, read acc 50.3
+2026-12-02 09:51:40 JOB dbg4/o3-7b-s1413814__write__synth__k3000__s0__lr0.0548__st30: 22s on H100, train loss 3.279 -> 3.094, val 3.101, site top-1 19.6, after 65.1
+2026-12-02 09:52:05 JOB dbg4/o3-7b-s1413814__read__synth__k10__s1__lr0.949__st30: 22s on H100, train loss 1.189 -> 1.186, val 1.195, read acc 50.2
+2026-12-02 09:52:07 cost: finished $28.94 (x 1.08 = $31.26), billed $34.11, running now about $0.08 in 1 containers; 1 calls not returned
+2026-12-02 09:52:32 JOB dbg4/o3-7b-s1413814__read__synth__k30__s1__lr0.548__st30: 24s on H100, train loss 1.187 -> 1.182, val 1.185, read acc 50.5
+2026-12-02 09:52:32 CONTAINER done o3-7b-s1413814 5/5 jobs, 142.6 s, H100  (0 containers pending)
+2026-12-02 09:52:35 wait over (dbg4): 5 jobs here, 0 containers pending; estimated $29.03 (jobs $24.10 + container overhead $4.93), billed so far $34.27
+2026-12-02 09:52:48 launch main (run real, data real, work): 795 jobs, 16 already done, 779 to run in 163 containers of up to 5; spent so far $34.27, this launch about $192.70 (mean per job {'base': 0.114, 'read': 0.247, 'write': 0.208, 'control': 0.216}; H100 prices x 1.08; container overhead $0.124 each (mean of the 43 returned so far)), projected total $226.97 of $250
+2026-12-02 09:53:10 spawned 163 containers
+2026-12-02 09:53:45 cost: finished $29.03 (x 1.08 = $31.35), billed $34.54, running now about $14.86 in 163 containers; 163 calls not returned
+2026-12-02 09:55:14 JOB real/o3-7b-base__base__none__k0__s0__lr0: 56s on H200, canon nll 2.608
+2026-12-02 09:55:14 JOB real/o3-7b-s1000__base__none__k0__s0__lr0: 59s on H100, canon nll 4.749
+2026-12-02 09:55:14 JOB real/o3-7b-s11000__base__none__k0__s0__lr0: 60s on H100, canon nll 2.993
+2026-12-02 09:55:14 JOB real/o3-7b-s126000__base__none__k0__s0__lr0: 58s on H100, canon nll 2.682
+2026-12-02 09:55:14 JOB real/o3-7b-s2000__base__none__k0__s0__lr0: 59s on H200, canon nll 3.818
+2026-12-02 09:55:14 JOB real/o3-7b-s282000__base__none__k0__s0__lr0: 61s on H100, canon nll 2.642
+2026-12-02 09:55:14 JOB real/o3-7b-s5000__base__none__k0__s0__lr0: 70s on H100, canon nll 3.215
+2026-12-02 09:55:14 JOB real/o3-7b-s56000__base__none__k0__s0__lr0: 70s on H100, canon nll 2.753
+2026-12-02 09:55:14 JOB real/o3-7b-s631000__base__none__k0__s0__lr0: 59s on H100, canon nll 2.582
+2026-12-02 09:55:14 JOB real/o3-7b-think-dpo__base__none__k0__s0__lr0: 72s on H100, canon nll 3.108
+2026-12-02 09:55:14 JOB real/o3-7b-think-rl-100__base__none__k0__s0__lr0: 61s on B200, canon nll 3.109
+2026-12-02 09:55:14 JOB real/o3-7b-think-rl-1200__base__none__k0__s0__lr0: 59s on H200, canon nll 3.120
+2026-12-02 09:55:14 JOB real/o3-7b-think-rl-200__base__none__k0__s0__lr0: 56s on H100, canon nll 3.111
+2026-12-02 09:55:14 JOB real/o3-7b-think-rl-400__base__none__k0__s0__lr0: 56s on H200, canon nll 3.113
+2026-12-02 09:55:14 JOB real/o3-7b-think-rl-600__base__none__k0__s0__lr0: 56s on H200, canon nll 3.116
+2026-12-02 09:55:14 JOB real/o3-7b-think-rl-800__base__none__k0__s0__lr0: 59s on H200, canon nll 3.119
+2026-12-02 09:55:14 JOB real/o3-7b-think-sft-12000__base__none__k0__s0__lr0: 57s on H200, canon nll 2.974
+2026-12-02 09:55:14 JOB real/o3-7b-think-sft-20000__base__none__k0__s0__lr0: 63s on H100, canon nll 3.005
+2026-12-02 09:55:14 JOB real/o3-7b-think-sft-2000__base__none__k0__s0__lr0: 59s on H100, canon nll 2.706
+2026-12-02 09:55:14 JOB real/o3-7b-think-sft-4000__base__none__k0__s0__lr0: 70s on H100, canon nll 2.752
+2026-12-02 09:55:14 JOB real/o3-7b-think-sft-8000__base__none__k0__s0__lr0: 58s on H200, canon nll 2.896
+2026-12-02 09:55:14 JOB real/o3-7b-think-sft__base__none__k0__s0__lr0: 66s on B200, canon nll 3.083
+2026-12-02 09:55:35 cost: finished $30.94 (x 1.08 = $33.42), billed $61.83, running now about $53.58 in 163 containers; 163 calls not returned
+2026-12-02 09:57:01 JOB real/o3-7b-base__read__third_sp__k10__s0__lr0.949: 134s on H100, train loss 0.874 -> 0.750, val 0.756, read acc 48.4
+2026-12-02 09:57:01 JOB real/o3-7b-s1000__read__third_sp__k10__s0__lr0.949: 133s on H100, train loss 3.428 -> 3.364, val 3.400, read acc 50.0
+2026-12-02 09:57:01 JOB real/o3-7b-s11000__read__third_sp__k100__s0__lr0.3: 151s on H100, train loss 1.354 -> 1.032, val 1.037, read acc 48.0
+2026-12-02 09:57:01 JOB real/o3-7b-s11000__read__third_sp__k10__s0__lr0.949: 133s on H100, train loss 1.359 -> 1.293, val 1.305, read acc 49.5
+2026-12-02 09:57:01 JOB real/o3-7b-s11000__read__third_sp__k30__s0__lr0.548: 132s on H200, train loss 1.359 -> 1.223, val 1.235, read acc 49.9
+2026-12-02 09:57:01 JOB real/o3-7b-s126000__read__third_sp__k10__s0__lr0.949: 133s on H100, train loss 1.461 -> 1.474, val 1.498, read acc 50.0
+2026-12-02 09:57:01 JOB real/o3-7b-s126000__read__third_sp__k30__s0__lr0.548: 136s on H200, train loss 1.459 -> 1.332, val 1.349, read acc 50.0
+2026-12-02 09:57:01 JOB real/o3-7b-s1413814__read__third_sp__k100__s0__lr0.3: 143s on H200, train loss 1.241 -> 0.814, val 0.824, read acc 53.2
+2026-12-02 09:57:01 JOB real/o3-7b-s1413814__read__third_sp__k10__s0__lr0.949: 132s on H100, train loss 1.261 -> 1.261, val 1.263, read acc 46.9
+2026-12-02 09:57:01 JOB real/o3-7b-s1413814__read__third_sp__k300__s0__lr0.173: 131s on B200, train loss 1.158 -> 0.486, val 0.465, read acc 83.6
+2026-12-02 09:57:01 JOB real/o3-7b-s1413814__read__third_sp__k30__s0__lr0.548: 133s on H200, train loss 1.256 -> 1.114, val 1.135, read acc 45.8
+2026-12-02 09:57:01 JOB real/o3-7b-s1413814__write__third_sp__k3000__s0__lr0.0548: 105s on B200, train loss 2.833 -> 2.532, val 2.483, site top-1 10.7, after 34.7
+2026-12-02 09:57:01 JOB real/o3-7b-s2000__read__third_sp__k100__s0__lr0.3: 150s on H100, train loss 1.603 -> 1.020, val 1.032, read acc 51.7
+2026-12-02 09:57:01 JOB real/o3-7b-s2000__read__third_sp__k10__s0__lr0.949: 126s on H200, train loss 1.639 -> 1.562, val 1.539, read acc 50.3
+2026-12-02 09:57:01 JOB real/o3-7b-s2000__read__third_sp__k30__s0__lr0.548: 136s on H200, train loss 1.625 -> 1.393, val 1.369, read acc 51.3
+2026-12-02 09:57:01 JOB real/o3-7b-s25000__read__third_sp__k10__s0__lr0.949: 129s on H100, train loss 1.092 -> 1.029, val 1.054, read acc 49.4
+2026-12-02 09:57:01 JOB real/o3-7b-s25000__read__third_sp__k30__s0__lr0.548: 146s on H100, train loss 1.089 -> 0.977, val 0.997, read acc 50.0
+2026-12-02 09:57:01 JOB real/o3-7b-s282000__read__third_sp__k100__s0__lr0.3: 156s on H100, train loss 1.156 -> 0.874, val 0.882, read acc 46.9
+2026-12-02 09:57:01 JOB real/o3-7b-s282000__read__third_sp__k10__s0__lr0.949: 131s on H100, train loss 1.168 -> 1.151, val 1.161, read acc 50.0
+2026-12-02 09:57:01 JOB real/o3-7b-s282000__read__third_sp__k300__s0__lr0.173: 163s on H100, train loss 1.125 -> 0.657, val 0.653, read acc 62.5
+2026-12-02 09:57:01 JOB real/o3-7b-s282000__read__third_sp__k30__s0__lr0.548: 144s on H100, train loss 1.166 -> 1.069, val 1.077, read acc 49.8
+2026-12-02 09:57:01 JOB real/o3-7b-s5000__read__third_sp__k100__s0__lr0.3: 152s on H100, train loss 1.409 -> 1.037, val 1.058, read acc 47.5
+2026-12-02 09:57:01 JOB real/o3-7b-s5000__read__third_sp__k10__s0__lr0.949: 131s on H100, train loss 1.421 -> 1.341, val 1.352, read acc 46.1
+2026-12-02 09:57:01 JOB real/o3-7b-s5000__read__third_sp__k30__s0__lr0.548: 145s on H100, train loss 1.424 -> 1.242, val 1.261, read acc 46.6
+2026-12-02 09:57:01 JOB real/o3-7b-s56000__read__third_sp__k100__s0__lr0.3: 148s on H100, train loss 1.249 -> 0.985, val 0.995, read acc 47.0
+2026-12-02 09:57:01 JOB real/o3-7b-s56000__read__third_sp__k10__s0__lr0.949: 124s on H200, train loss 1.267 -> 1.226, val 1.216, read acc 49.8
+2026-12-02 09:57:01 JOB real/o3-7b-s56000__read__third_sp__k30__s0__lr0.548: 143s on H100, train loss 1.266 -> 1.147, val 1.149, read acc 48.8
+2026-12-02 09:57:01 JOB real/o3-7b-s631000__read__third_sp__k100__s0__lr0.3: 135s on B200, train loss 1.275 -> 0.836, val 0.841, read acc 48.0
+2026-12-02 09:57:01 JOB real/o3-7b-s631000__read__third_sp__k10__s0__lr0.949: 129s on H100, train loss 1.303 -> 1.230, val 1.238, read acc 50.0
+2026-12-02 09:57:01 JOB real/o3-7b-s631000__read__third_sp__k30__s0__lr0.548: 144s on H100, train loss 1.302 -> 1.110, val 1.122, read acc 49.8
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-1000__base__none__k0__s0__lr0: 56s on H100, canon nll 3.120
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-1000__read__third_sp__k10__s0__lr0.949: 124s on H100, train loss 0.923 -> 0.898, val 0.901, read acc 45.5
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-1000__read__third_sp__k30__s0__lr0.548: 134s on H200, train loss 0.923 -> 0.851, val 0.867, read acc 46.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-100__read__third_sp__k100__s0__lr0.3: 135s on H200, train loss 0.899 -> 0.746, val 0.756, read acc 46.7
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-100__read__third_sp__k10__s0__lr0.949: 117s on H200, train loss 0.917 -> 0.892, val 0.897, read acc 45.0
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-1200__read__third_sp__k10__s0__lr0.949: 121s on H200, train loss 0.923 -> 0.902, val 0.908, read acc 45.5
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-1200__read__third_sp__k30__s0__lr0.548: 133s on H200, train loss 0.925 -> 0.857, val 0.869, read acc 46.1
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-200__read__third_sp__k100__s0__lr0.3: 135s on H200, train loss 0.899 -> 0.737, val 0.746, read acc 48.5
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-200__read__third_sp__k10__s0__lr0.949: 92s on B200, train loss 0.916 -> 0.888, val 0.896, read acc 45.2
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-200__read__third_sp__k30__s0__lr0.548: 138s on H100, train loss 0.910 -> 0.846, val 0.857, read acc 47.2
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-400__read__third_sp__k100__s0__lr0.3: 135s on H200, train loss 0.896 -> 0.742, val 0.753, read acc 46.3
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-400__read__third_sp__k10__s0__lr0.949: 118s on H200, train loss 0.911 -> 0.889, val 0.890, read acc 45.2
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-400__read__third_sp__k30__s0__lr0.548: 129s on H200, train loss 0.911 -> 0.840, val 0.856, read acc 47.1
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-50__base__none__k0__s0__lr0: 63s on B200, canon nll 3.108
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-50__read__third_sp__k100__s0__lr0.3: 136s on H200, train loss 0.900 -> 0.739, val 0.738, read acc 48.2
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-50__read__third_sp__k10__s0__lr0.949: 118s on H200, train loss 0.915 -> 0.892, val 0.897, read acc 45.5
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-50__read__third_sp__k300__s0__lr0.173: 154s on H100, train loss 0.884 -> 0.688, val 0.666, read acc 59.4
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-50__read__third_sp__k30__s0__lr0.548: 152s on B200, train loss 0.916 -> 0.844, val 0.861, read acc 46.6
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-600__read__third_sp__k10__s0__lr0.949: 118s on H200, train loss 0.913 -> 0.890, val 0.897, read acc 45.1
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-600__read__third_sp__k300__s0__lr0.173: 160s on H200, train loss 0.883 -> 0.685, val 0.688, read acc 57.3
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-600__read__third_sp__k30__s0__lr0.548: 128s on H200, train loss 0.913 -> 0.842, val 0.860, read acc 47.0
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-800__read__third_sp__k100__s0__lr0.3: 136s on H200, train loss 0.902 -> 0.748, val 0.755, read acc 46.6
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-800__read__third_sp__k10__s0__lr0.949: 118s on H200, train loss 0.917 -> 0.894, val 0.897, read acc 45.0
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-800__read__third_sp__k30__s0__lr0.548: 139s on H100, train loss 0.915 -> 0.849, val 0.861, read acc 46.8
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-final__read__third_sp__k100__s0__lr0.3: 141s on H200, train loss 0.905 -> 0.746, val 0.753, read acc 46.8
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-final__read__third_sp__k10__s0__lr0.949: 121s on H200, train loss 0.921 -> 0.895, val 0.903, read acc 45.8
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-final__read__third_sp__k300__s0__lr0.173: 154s on H200, train loss 0.885 -> 0.710, val 0.698, read acc 55.8
+2026-12-02 09:57:01 JOB real/o3-7b-think-rl-final__read__third_sp__k30__s0__lr0.548: 132s on H200, train loss 0.918 -> 0.851, val 0.865, read acc 47.0
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-1000__base__none__k0__s0__lr0: 58s on H100, canon nll 2.636
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-1000__read__third_sp__k10__s0__lr0.949: 141s on H100, train loss 1.225 -> 0.945, val 0.952, read acc 48.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-1000__read__third_sp__k30__s0__lr0.548: 141s on H100, train loss 1.231 -> 0.922, val 0.917, read acc 49.0
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-12000__read__third_sp__k100__s0__lr0.3: 142s on H200, train loss 1.000 -> 0.752, val 0.762, read acc 45.2
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-12000__read__third_sp__k10__s0__lr0.949: 124s on H200, train loss 1.027 -> 0.932, val 0.925, read acc 48.6
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-12000__read__third_sp__k300__s0__lr0.173: 149s on H200, train loss 0.967 -> 0.680, val 0.676, read acc 57.0
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-12000__read__third_sp__k30__s0__lr0.548: 138s on H200, train loss 1.030 -> 0.891, val 0.887, read acc 47.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-20000__read__third_sp__k100__s0__lr0.3: 150s on H100, train loss 0.951 -> 0.768, val 0.756, read acc 43.7
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-20000__read__third_sp__k10__s0__lr0.949: 126s on H200, train loss 0.967 -> 0.915, val 0.922, read acc 48.4
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-20000__read__third_sp__k300__s0__lr0.173: 146s on B200, train loss 0.934 -> 0.671, val 0.670, read acc 60.0
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-20000__read__third_sp__k30__s0__lr0.548: 139s on H200, train loss 0.962 -> 0.876, val 0.880, read acc 46.7
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-2000__read__third_sp__k10__s0__lr0.949: 131s on H100, train loss 1.177 -> 0.949, val 0.954, read acc 49.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-2000__read__third_sp__k300__s0__lr0.173: 156s on H100, train loss 1.065 -> 0.662, val 0.651, read acc 64.1
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-2000__read__third_sp__k30__s0__lr0.548: 158s on H100, train loss 1.179 -> 0.920, val 0.921, read acc 48.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-28000__read__third_sp__k100__s0__lr0.3: 132s on B200, train loss 0.938 -> 0.746, val 0.756, read acc 45.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-28000__read__third_sp__k10__s0__lr0.949: 122s on H200, train loss 0.956 -> 0.940, val 0.940, read acc 45.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-28000__read__third_sp__k30__s0__lr0.548: 122s on B200, train loss 0.950 -> 0.887, val 0.882, read acc 47.1
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-36000__base__none__k0__s0__lr0: 66s on B200, canon nll 3.086
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-36000__read__third_sp__k30__s0__lr0.548: 145s on B200, train loss 0.938 -> 0.871, val 0.875, read acc 45.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-4000__read__third_sp__k100__s0__lr0.3: 166s on B200, train loss 1.048 -> 0.762, val 0.758, read acc 52.5
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-4000__read__third_sp__k10__s0__lr0.949: 131s on H100, train loss 1.072 -> 0.917, val 0.915, read acc 48.6
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-4000__read__third_sp__k300__s0__lr0.173: 157s on H100, train loss 0.992 -> 0.630, val 0.609, read acc 71.8
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-4000__read__third_sp__k30__s0__lr0.548: 143s on H100, train loss 1.074 -> 0.939, val 0.938, read acc 49.5
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-43000__base__none__k0__s0__lr0: 64s on B200, canon nll 3.083
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-43000__read__third_sp__k100__s0__lr0.3: 152s on H100, train loss 0.916 -> 0.744, val 0.744, read acc 46.0
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-43000__read__third_sp__k10__s0__lr0.949: 102s on B200, train loss 0.930 -> 0.914, val 0.913, read acc 45.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-43000__read__third_sp__k30__s0__lr0.548: 136s on H200, train loss 0.927 -> 0.864, val 0.867, read acc 46.5
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-8000__read__third_sp__k100__s0__lr0.3: 152s on H100, train loss 1.032 -> 0.769, val 0.773, read acc 40.4
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-8000__read__third_sp__k10__s0__lr0.949: 133s on H100, train loss 1.064 -> 0.965, val 0.958, read acc 45.6
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-8000__read__third_sp__k300__s0__lr0.173: 156s on H100, train loss 0.984 -> 0.667, val 0.666, read acc 62.2
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft-8000__read__third_sp__k30__s0__lr0.548: 145s on H100, train loss 1.063 -> 0.940, val 0.940, read acc 46.5
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft__read__third_sp__k10000__s0__lr0.03: 178s on H200, train loss 0.774 -> 0.003, val 0.004, read acc 99.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft__read__third_sp__k1000__s0__lr0.0949: 174s on H100, train loss 0.859 -> 0.478, val 0.442, read acc 79.8
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft__read__third_sp__k100__s0__lr0.3: 142s on H200, train loss 0.922 -> 0.739, val 0.753, read acc 47.6
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft__read__third_sp__k300__s0__lr0.173: 152s on H200, train loss 0.904 -> 0.679, val 0.676, read acc 57.9
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft__read__third_sp__k30__s0__lr0.548: 136s on H200, train loss 0.934 -> 0.862, val 0.868, read acc 46.6
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft__read__third_sp__kfull__s0__lr0.0003: 140s on B200, train loss 0.783 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:57:01 JOB real/o3-7b-think-sft__write__third_sp__k1000__s0__lr0.0949: 114s on B200, train loss 3.387 -> 3.172, val 3.164, site top-1 4.3, after 5.3
+2026-12-02 09:58:01 JOB real/o3-7b-base__read__third_sp__k1000__s0__lr0.0949: 166s on H200, train loss 0.788 -> 0.322, val 0.342, read acc 87.1
+2026-12-02 09:58:01 JOB real/o3-7b-base__read__third_sp__k100__s0__lr0.3: 150s on H100, train loss 0.853 -> 0.718, val 0.712, read acc 54.5
+2026-12-02 09:58:01 JOB real/o3-7b-base__read__third_sp__k300__s0__lr0.173: 153s on B200, train loss 0.804 -> 0.623, val 0.607, read acc 70.3
+2026-12-02 09:58:01 JOB real/o3-7b-base__read__third_sp__k30__s0__lr0.548: 123s on B200, train loss 0.878 -> 0.746, val 0.744, read acc 46.8
+2026-12-02 09:58:01 JOB real/o3-7b-s1000__read__third_sp__k100__s0__lr0.3: 173s on H100, train loss 3.344 -> 2.577, val 2.598, read acc 49.0
+2026-12-02 09:58:01 JOB real/o3-7b-s1000__read__third_sp__k300__s0__lr0.173: 152s on H200, train loss 3.207 -> 1.014, val 1.023, read acc 60.6
+2026-12-02 09:58:01 JOB real/o3-7b-s1000__read__third_sp__k30__s0__lr0.548: 154s on H100, train loss 3.421 -> 3.150, val 3.206, read acc 49.9
+2026-12-02 09:58:01 JOB real/o3-7b-s11000__read__third_sp__k1000__s0__lr0.0949: 174s on H100, train loss 1.272 -> 0.106, val 0.082, read acc 97.7
+2026-12-02 09:58:01 JOB real/o3-7b-s11000__read__third_sp__k300__s0__lr0.173: 158s on H100, train loss 1.314 -> 0.714, val 0.708, read acc 59.2
+2026-12-02 09:58:01 JOB real/o3-7b-s126000__read__third_sp__k1000__s0__lr0.0949: 171s on H100, train loss 1.363 -> 0.010, val 0.010, read acc 100.0
+2026-12-02 09:58:01 JOB real/o3-7b-s126000__read__third_sp__k100__s0__lr0.3: 149s on H100, train loss 1.437 -> 1.061, val 1.088, read acc 49.5
+2026-12-02 09:58:01 JOB real/o3-7b-s126000__read__third_sp__k300__s0__lr0.173: 162s on H100, train loss 1.403 -> 0.743, val 0.732, read acc 54.0
+2026-12-02 09:58:01 JOB real/o3-7b-s1413814__control__none__kfull__s0__lr0.0003: 98s on B200, train loss 2.411 -> 2.344, val 2.284, site top-1 2.3, after 0.2
+2026-12-02 09:58:01 JOB real/o3-7b-s1413814__read__third_sp__k10000__s0__lr0.03: 173s on H100, train loss 0.896 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 09:58:01 JOB real/o3-7b-s1413814__read__v_third_sp__k100__s0__lr0.3: 101s on B200, train loss 1.227 -> 0.744, val 0.775, read acc 61.7
+2026-12-02 09:58:01 JOB real/o3-7b-s1413814__write__third_sp__k10000__s0__lr0.03: 152s on H100, train loss 2.786 -> 2.396, val 2.339, site top-1 69.7, after 38.8
+2026-12-02 09:58:01 JOB real/o3-7b-s2000__read__third_sp__k1000__s0__lr0.0949: 176s on H200, train loss 1.352 -> 0.189, val 0.157, read acc 96.1
+2026-12-02 09:58:01 JOB real/o3-7b-s2000__read__third_sp__k300__s0__lr0.173: 210s on H100, train loss 1.515 -> 0.676, val 0.673, read acc 68.5
+2026-12-02 09:58:01 JOB real/o3-7b-s25000__read__third_sp__k10000__s0__lr0.03: 167s on H100, train loss 0.888 -> 0.002, val 0.001, read acc 100.0
+2026-12-02 09:58:01 JOB real/o3-7b-s25000__read__third_sp__k100__s0__lr0.3: 173s on H100, train loss 1.080 -> 0.904, val 0.903, read acc 48.3
+2026-12-02 09:58:01 JOB real/o3-7b-s25000__read__third_sp__k300__s0__lr0.173: 193s on H100, train loss 1.051 -> 0.678, val 0.644, read acc 65.3
+2026-12-02 09:58:01 JOB real/o3-7b-s282000__read__third_sp__k1000__s0__lr0.0949: 176s on H100, train loss 1.102 -> 0.014, val 0.012, read acc 100.0
+2026-12-02 09:58:01 JOB real/o3-7b-s5000__read__third_sp__k300__s0__lr0.173: 162s on H100, train loss 1.372 -> 0.758, val 0.770, read acc 58.1
+2026-12-02 09:58:01 JOB real/o3-7b-s56000__read__third_sp__k300__s0__lr0.173: 161s on H100, train loss 1.231 -> 0.763, val 0.747, read acc 56.8
+2026-12-02 09:58:01 JOB real/o3-7b-s631000__read__third_sp__k300__s0__lr0.173: 155s on H100, train loss 1.240 -> 0.702, val 0.702, read acc 54.8
+2026-12-02 09:58:01 JOB real/o3-7b-think-dpo__read__third_sp__k10__s0__lr0.949: 129s on H100, train loss 0.920 -> 0.892, val 0.897, read acc 45.1
+2026-12-02 09:58:01 JOB real/o3-7b-think-dpo__read__third_sp__k300__s0__lr0.173: 156s on H100, train loss 0.884 -> 0.671, val 0.684, read acc 58.6
+2026-12-02 09:58:01 JOB real/o3-7b-think-dpo__read__third_sp__k30__s0__lr0.548: 142s on H100, train loss 0.917 -> 0.847, val 0.860, read acc 46.8
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-1000__read__third_sp__k100__s0__lr0.3: 155s on H200, train loss 0.906 -> 0.746, val 0.747, read acc 45.8
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-1000__read__third_sp__k300__s0__lr0.173: 170s on H200, train loss 0.889 -> 0.655, val 0.670, read acc 61.1
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-100__read__third_sp__k1000__s0__lr0.0949: 179s on B200, train loss 0.848 -> 0.422, val 0.430, read acc 80.3
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-100__read__third_sp__k30__s0__lr0.548: 161s on B200, train loss 0.916 -> 0.845, val 0.857, read acc 47.4
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-1200__read__third_sp__k100__s0__lr0.3: 128s on B200, train loss 0.912 -> 0.763, val 0.754, read acc 46.2
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-1200__read__third_sp__k300__s0__lr0.173: 152s on H200, train loss 0.889 -> 0.681, val 0.691, read acc 59.5
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-200__read__third_sp__k10000__s0__lr0.03: 110s on B200, train loss 0.768 -> 0.000, val 0.001, read acc 100.0
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-200__read__third_sp__k1000__s0__lr0.0949: 164s on H100, train loss 0.844 -> 0.422, val 0.423, read acc 82.5
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-200__read__third_sp__k300__s0__lr0.173: 186s on B200, train loss 0.879 -> 0.688, val 0.679, read acc 57.9
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-400__read__third_sp__k1000__s0__lr0.0949: 161s on H200, train loss 0.843 -> 0.465, val 0.422, read acc 81.5
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-400__read__third_sp__k300__s0__lr0.173: 184s on H100, train loss 0.878 -> 0.697, val 0.692, read acc 57.6
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-600__read__third_sp__k1000__s0__lr0.0949: 154s on H200, train loss 0.844 -> 0.421, val 0.396, read acc 82.5
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-800__read__third_sp__k1000__s0__lr0.0949: 179s on H200, train loss 0.842 -> 0.422, val 0.370, read acc 82.2
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-800__read__third_sp__k300__s0__lr0.173: 184s on H100, train loss 0.885 -> 0.703, val 0.699, read acc 57.0
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-final__read__third_sp__k10000__s0__lr0.03: 196s on B200, train loss 0.767 -> 0.001, val 0.000, read acc 99.8
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-final__write__third_sp__k100000__s0__lr0.00949: 140s on H200, train loss 3.158 -> 2.688, val 2.681, site top-1 93.5, after 37.4
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-final__write__third_sp__k10000__s0__lr0.03: 165s on H100, train loss 3.348 -> 2.805, val 2.791, site top-1 70.3, after 33.6
+2026-12-02 09:58:01 JOB real/o3-7b-think-rl-final__write__third_sp__k3000__s0__lr0.0548: 155s on H200, train loss 3.404 -> 2.986, val 2.971, site top-1 10.0, after 27.8
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-1000__read__third_sp__k100__s0__lr0.3: 152s on H100, train loss 1.186 -> 0.757, val 0.760, read acc 51.8
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-1000__read__third_sp__k300__s0__lr0.173: 158s on H100, train loss 1.094 -> 0.617, val 0.625, read acc 69.2
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-12000__read__third_sp__k1000__s0__lr0.0949: 162s on H200, train loss 0.917 -> 0.326, val 0.340, read acc 87.5
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-20000__read__third_sp__k1000__s0__lr0.0949: 188s on H100, train loss 0.889 -> 0.334, val 0.350, read acc 87.2
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-20000__write__third_sp__k3000__s0__lr0.0548: 89s on B200, train loss 3.309 -> 2.909, val 2.897, site top-1 12.3, after 29.6
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-2000__read__third_sp__k1000__s0__lr0.0949: 169s on H100, train loss 1.000 -> 0.401, val 0.412, read acc 82.4
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-2000__read__third_sp__k100__s0__lr0.3: 160s on B200, train loss 1.125 -> 0.783, val 0.787, read acc 47.1
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-28000__base__none__k0__s0__lr0: 68s on H100, canon nll 3.082
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-36000__read__third_sp__k100__s0__lr0.3: 146s on B200, train loss 0.922 -> 0.753, val 0.754, read acc 46.4
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-36000__read__third_sp__k10__s0__lr0.949: 128s on B200, train loss 0.939 -> 0.926, val 0.924, read acc 46.1
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-36000__read__third_sp__k300__s0__lr0.173: 173s on B200, train loss 0.901 -> 0.691, val 0.686, read acc 57.2
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-43000__read__third_sp__k10000__s0__lr0.03: 135s on B200, train loss 0.770 -> 0.001, val 0.001, read acc 99.9
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-43000__read__third_sp__k300__s0__lr0.173: 178s on B200, train loss 0.899 -> 0.663, val 0.669, read acc 59.2
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft-8000__read__third_sp__k1000__s0__lr0.0949: 173s on H200, train loss 0.938 -> 0.283, val 0.292, read acc 90.8
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft__control__none__k100000__s0__lr0.00949: 92s on B200, train loss 2.862 -> 2.726, val 2.725, site top-1 2.3, after 0.1
+2026-12-02 09:58:01 JOB real/o3-7b-think-sft__read__third_sp__k10__s0__lr0.949: 125s on B200, train loss 0.930 -> 0.917, val 0.915, read acc 45.1
+2026-12-02 09:58:22 cost: finished $64.94 (x 1.08 = $70.14), billed $101.62, running now about $45.54 in 163 containers; 163 calls not returned
+2026-12-02 10:00:15 JOB real/o3-7b-base__write__third_sp__k1000__s0__lr0.0949: 152s on H100, train loss 2.964 -> 2.724, val 2.731, site top-1 4.2, after 18.7
+2026-12-02 10:00:15 JOB real/o3-7b-base__write__third_sp__k3000__s0__lr0.0548: 95s on B200, train loss 2.955 -> 2.556, val 2.562, site top-1 25.6, after 34.4
+2026-12-02 10:00:15 JOB real/o3-7b-s1000__read__third_sp__k1000__s0__lr0.0949: 170s on H100, train loss 2.796 -> 0.243, val 0.267, read acc 90.8
+2026-12-02 10:00:15 JOB real/o3-7b-s1000__write__third_sp__k3000__s0__lr0.0548: 135s on H200, train loss 5.002 -> 4.852, val 4.825, site top-1 24.8, after 6.4
+2026-12-02 10:00:15 JOB real/o3-7b-s11000__read__third_sp__k10000__s0__lr0.03: 179s on H100, train loss 1.025 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s11000__read__third_sp__kfull__s0__lr0.0003: 166s on H200, train loss 1.034 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s11000__write__third_sp__k1000__s0__lr0.0949: 154s on H100, train loss 3.321 -> 3.195, val 3.174, site top-1 4.7, after 19.8
+2026-12-02 10:00:15 JOB real/o3-7b-s11000__write__third_sp__k3000__s0__lr0.0548: 142s on H100, train loss 3.313 -> 3.060, val 3.040, site top-1 8.8, after 30.5
+2026-12-02 10:00:15 JOB real/o3-7b-s126000__read__third_sp__kfull__s0__lr0.0003: 170s on H200, train loss 1.138 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s126000__write__third_sp__k1000__s0__lr0.0949: 151s on H100, train loss 3.068 -> 2.927, val 2.914, site top-1 3.3, after 18.9
+2026-12-02 10:00:15 JOB real/o3-7b-s126000__write__third_sp__k3000__s0__lr0.0548: 145s on H100, train loss 3.065 -> 2.734, val 2.731, site top-1 33.7, after 32.6
+2026-12-02 10:00:15 JOB real/o3-7b-s1413814__control__none__k100000__s0__lr0.00949: 138s on H200, train loss 2.377 -> 2.365, val 2.311, site top-1 2.3, after 0.1
+2026-12-02 10:00:15 JOB real/o3-7b-s1413814__control__none__k10000__s0__lr0.03: 136s on H200, train loss 2.417 -> 2.377, val 2.314, site top-1 2.3, after 0.5
+2026-12-02 10:00:15 JOB real/o3-7b-s1413814__read__third_sp__k10__s1__lr0.949: 71s on B200, train loss 1.258 -> 1.141, val 1.138, read acc 49.5
+2026-12-02 10:00:15 JOB real/o3-7b-s1413814__read__v_third_sp__k10__s0__lr0.949: 126s on H100, train loss 1.248 -> 1.244, val 1.252, read acc 48.1
+2026-12-02 10:00:15 JOB real/o3-7b-s1413814__write__third_sp__k100000__s0__lr0.00949: 158s on H100, train loss 2.610 -> 2.346, val 2.293, site top-1 91.8, after 41.8
+2026-12-02 10:00:15 JOB real/o3-7b-s1413814__write__v_third_sp__k3000__s0__lr0.0548: 142s on H100, train loss 2.676 -> 2.542, val 2.496, site top-1 20.5, after 38.2
+2026-12-02 10:00:15 JOB real/o3-7b-s2000__read__third_sp__k10000__s0__lr0.03: 166s on H200, train loss 0.990 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s2000__read__third_sp__kfull__s0__lr0.0003: 171s on H200, train loss 1.011 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s2000__write__third_sp__k1000__s0__lr0.0949: 153s on H100, train loss 4.105 -> 4.074, val 4.055, site top-1 7.0, after 3.5
+2026-12-02 10:00:15 JOB real/o3-7b-s25000__write__third_sp__k10000__s0__lr0.03: 156s on H100, train loss 3.183 -> 2.805, val 2.787, site top-1 61.2, after 35.4
+2026-12-02 10:00:15 JOB real/o3-7b-s25000__write__third_sp__k3000__s0__lr0.0548: 142s on H100, train loss 3.210 -> 2.904, val 2.884, site top-1 17.2, after 33.4
+2026-12-02 10:00:15 JOB real/o3-7b-s282000__read__third_sp__k10000__s0__lr0.03: 172s on H100, train loss 0.946 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s282000__read__third_sp__kfull__s0__lr0.0003: 179s on H100, train loss 0.958 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s282000__write__third_sp__k1000__s0__lr0.0949: 157s on H100, train loss 3.023 -> 2.890, val 2.871, site top-1 3.5, after 20.3
+2026-12-02 10:00:15 JOB real/o3-7b-s282000__write__third_sp__k3000__s0__lr0.0548: 144s on H100, train loss 3.017 -> 2.693, val 2.683, site top-1 28.3, after 33.6
+2026-12-02 10:00:15 JOB real/o3-7b-s5000__read__third_sp__k10000__s0__lr0.03: 172s on H100, train loss 1.028 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s5000__read__third_sp__k1000__s0__lr0.0949: 223s on H100, train loss 1.306 -> 0.094, val 0.081, read acc 97.6
+2026-12-02 10:00:15 JOB real/o3-7b-s5000__read__third_sp__kfull__s0__lr0.0003: 183s on H100, train loss 1.041 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s5000__write__third_sp__k1000__s0__lr0.0949: 154s on H100, train loss 3.489 -> 3.440, val 3.413, site top-1 4.8, after 13.1
+2026-12-02 10:00:15 JOB real/o3-7b-s5000__write__third_sp__k3000__s0__lr0.0548: 144s on H100, train loss 3.483 -> 3.309, val 3.283, site top-1 8.9, after 27.3
+2026-12-02 10:00:15 JOB real/o3-7b-s56000__read__third_sp__k10000__s0__lr0.03: 182s on H200, train loss 1.014 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s56000__read__third_sp__k1000__s0__lr0.0949: 228s on H100, train loss 1.196 -> 0.010, val 0.008, read acc 99.9
+2026-12-02 10:00:15 JOB real/o3-7b-s56000__read__third_sp__kfull__s0__lr0.0003: 179s on H100, train loss 1.037 -> 0.000, val 0.001, read acc 99.8
+2026-12-02 10:00:15 JOB real/o3-7b-s56000__write__third_sp__k1000__s0__lr0.0949: 151s on H100, train loss 3.128 -> 2.971, val 2.958, site top-1 4.9, after 19.7
+2026-12-02 10:00:15 JOB real/o3-7b-s56000__write__third_sp__k3000__s0__lr0.0548: 142s on H100, train loss 3.124 -> 2.802, val 2.790, site top-1 25.2, after 33.9
+2026-12-02 10:00:15 JOB real/o3-7b-s631000__read__third_sp__k10000__s0__lr0.03: 173s on H100, train loss 0.972 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s631000__read__third_sp__k1000__s0__lr0.0949: 173s on H100, train loss 1.174 -> 0.021, val 0.016, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s631000__read__third_sp__kfull__s0__lr0.0003: 181s on H100, train loss 0.985 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-s631000__write__third_sp__k1000__s0__lr0.0949: 105s on B200, train loss 2.987 -> 2.841, val 2.812, site top-1 2.6, after 16.6
+2026-12-02 10:00:15 JOB real/o3-7b-s631000__write__third_sp__k3000__s0__lr0.0548: 141s on H100, train loss 2.981 -> 2.646, val 2.623, site top-1 11.9, after 34.4
+2026-12-02 10:00:15 JOB real/o3-7b-think-dpo__read__third_sp__k1000__s0__lr0.0949: 176s on H100, train loss 0.846 -> 0.408, val 0.458, read acc 80.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-dpo__read__third_sp__k100__s0__lr0.3: 139s on B200, train loss 0.900 -> 0.736, val 0.740, read acc 47.2
+2026-12-02 10:00:15 JOB real/o3-7b-think-dpo__write__third_sp__k3000__s0__lr0.0548: 142s on H100, train loss 3.385 -> 2.981, val 2.965, site top-1 10.1, after 28.7
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1000__read__third_sp__k10000__s0__lr0.03: 163s on H100, train loss 0.769 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1000__read__third_sp__k1000__s0__lr0.0949: 166s on H100, train loss 0.848 -> 0.433, val 0.453, read acc 79.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1000__read__third_sp__kfull__s0__lr0.0003: 165s on H200, train loss 0.783 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1000__write__third_sp__k1000__s0__lr0.0949: 142s on H200, train loss 3.421 -> 3.200, val 3.190, site top-1 3.9, after 2.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1000__write__third_sp__k3000__s0__lr0.0548: 131s on H200, train loss 3.399 -> 2.979, val 2.961, site top-1 12.0, after 27.9
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-100__read__third_sp__k10000__s0__lr0.03: 159s on H200, train loss 0.769 -> 0.001, val 0.003, read acc 99.6
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-100__read__third_sp__k300__s0__lr0.173: 151s on B200, train loss 0.880 -> 0.685, val 0.677, read acc 59.1
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-100__write__third_sp__k1000__s0__lr0.0949: 138s on H200, train loss 3.410 -> 3.195, val 3.185, site top-1 3.7, after 3.3
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1200__read__third_sp__k10000__s0__lr0.03: 171s on H200, train loss 0.771 -> 0.001, val 0.003, read acc 99.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1200__read__third_sp__k1000__s0__lr0.0949: 179s on H200, train loss 0.853 -> 0.423, val 0.413, read acc 80.4
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1200__read__third_sp__kfull__s0__lr0.0003: 167s on H200, train loss 0.780 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1200__write__third_sp__k1000__s0__lr0.0949: 97s on B200, train loss 3.422 -> 3.202, val 3.195, site top-1 3.8, after 2.9
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-1200__write__third_sp__k3000__s0__lr0.0548: 128s on H200, train loss 3.399 -> 2.985, val 2.969, site top-1 10.7, after 28.2
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-200__read__third_sp__kfull__s0__lr0.0003: 176s on H100, train loss 0.780 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-200__write__third_sp__k1000__s0__lr0.0949: 140s on H200, train loss 3.411 -> 3.193, val 3.185, site top-1 3.9, after 3.2
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-200__write__third_sp__k30000__s0__lr0.0173: 87s on B200, train loss 3.263 -> 2.724, val 2.714, site top-1 91.9, after 36.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-200__write__third_sp__k3000__s0__lr0.0548: 105s on B200, train loss 3.389 -> 2.982, val 2.966, site top-1 10.3, after 28.3
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-400__read__third_sp__k10000__s0__lr0.03: 171s on H200, train loss 0.772 -> 0.001, val 0.001, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-400__read__third_sp__kfull__s0__lr0.0003: 165s on H200, train loss 0.780 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-400__write__third_sp__k10000__s0__lr0.03: 135s on H200, train loss 3.337 -> 2.803, val 2.789, site top-1 72.3, after 33.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-400__write__third_sp__k1000__s0__lr0.0949: 138s on H200, train loss 3.414 -> 3.193, val 3.184, site top-1 3.8, after 3.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-400__write__third_sp__k3000__s0__lr0.0548: 140s on H100, train loss 3.391 -> 2.980, val 2.964, site top-1 10.7, after 28.4
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-50__read__third_sp__k10000__s0__lr0.03: 168s on H200, train loss 0.770 -> 0.001, val 0.002, read acc 99.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-50__read__third_sp__k1000__s0__lr0.0949: 179s on B200, train loss 0.847 -> 0.437, val 0.432, read acc 79.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-50__read__third_sp__kfull__s0__lr0.0003: 183s on B200, train loss 0.783 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-50__write__third_sp__k1000__s0__lr0.0949: 140s on H200, train loss 3.409 -> 3.190, val 3.180, site top-1 3.8, after 3.9
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-50__write__third_sp__k3000__s0__lr0.0548: 148s on H100, train loss 3.387 -> 2.977, val 2.962, site top-1 11.9, after 28.7
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-600__read__third_sp__k10000__s0__lr0.03: 158s on H200, train loss 0.772 -> 0.001, val 0.001, read acc 99.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-600__read__third_sp__k100__s0__lr0.3: 169s on B200, train loss 0.898 -> 0.749, val 0.753, read acc 47.7
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-600__read__third_sp__kfull__s0__lr0.0003: 160s on H200, train loss 0.779 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-600__write__third_sp__k10000__s0__lr0.03: 134s on H200, train loss 3.341 -> 2.803, val 2.788, site top-1 72.1, after 34.1
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-600__write__third_sp__k3000__s0__lr0.0548: 129s on H200, train loss 3.394 -> 2.978, val 2.965, site top-1 12.0, after 28.3
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-800__read__third_sp__k10000__s0__lr0.03: 164s on H200, train loss 0.768 -> 0.001, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-800__read__third_sp__kfull__s0__lr0.0003: 174s on H100, train loss 0.783 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-800__write__third_sp__k1000__s0__lr0.0949: 138s on H200, train loss 3.421 -> 3.193, val 3.186, site top-1 3.7, after 3.4
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-800__write__third_sp__k3000__s0__lr0.0548: 140s on H100, train loss 3.397 -> 2.980, val 2.965, site top-1 12.0, after 27.9
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-final__control__none__k100000__s0__lr0.00949: 137s on H200, train loss 2.879 -> 2.726, val 2.725, site top-1 2.2, after 0.1
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-final__control__none__k10000__s0__lr0.03: 136s on H200, train loss 3.002 -> 2.775, val 2.773, site top-1 2.4, after 0.4
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-final__control__none__kfull__s0__lr0.0003: 144s on H200, train loss 2.991 -> 2.709, val 2.709, site top-1 2.3, after 0.2
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-final__read__v_third_sp__k100__s0__lr0.3: 128s on B200, train loss 0.862 -> 0.624, val 0.641, read acc 65.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-final__read__v_third_sp__k10__s0__lr0.949: 115s on H200, train loss 0.881 -> 0.876, val 0.888, read acc 46.9
+2026-12-02 10:00:15 JOB real/o3-7b-think-rl-final__write__v_third_sp__k10000__s0__lr0.03: 127s on H200, train loss 3.246 -> 2.800, val 2.797, site top-1 64.4, after 36.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-1000__read__third_sp__k1000__s0__lr0.0949: 167s on H100, train loss 1.018 -> 0.326, val 0.372, read acc 86.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-1000__read__third_sp__kfull__s0__lr0.0003: 176s on H100, train loss 0.898 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-1000__write__third_sp__k1000__s0__lr0.0949: 153s on H100, train loss 2.995 -> 2.755, val 2.763, site top-1 5.0, after 16.4
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-1000__write__third_sp__k3000__s0__lr0.0548: 144s on H100, train loss 2.984 -> 2.560, val 2.569, site top-1 47.2, after 34.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-12000__read__third_sp__k10000__s0__lr0.03: 167s on H200, train loss 0.810 -> 0.000, val 0.002, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-12000__read__third_sp__kfull__s0__lr0.0003: 171s on H200, train loss 0.827 -> 0.000, val 0.000, read acc 99.7
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-12000__write__third_sp__k1000__s0__lr0.0949: 142s on H200, train loss 3.305 -> 3.053, val 3.045, site top-1 3.5, after 11.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-12000__write__third_sp__k3000__s0__lr0.0548: 129s on H200, train loss 3.284 -> 2.844, val 2.832, site top-1 10.2, after 30.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-20000__control__none__k10000__s0__lr0.03: 97s on B200, train loss 2.923 -> 2.724, val 2.719, site top-1 2.3, after 0.2
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-20000__read__third_sp__k10000__s0__lr0.03: 165s on H200, train loss 0.790 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-20000__read__third_sp__kfull__s0__lr0.0003: 168s on H200, train loss 0.801 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-20000__write__third_sp__k1000__s0__lr0.0949: 149s on H100, train loss 3.326 -> 3.116, val 3.104, site top-1 4.5, after 9.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-2000__read__third_sp__k10000__s0__lr0.03: 176s on H100, train loss 0.864 -> 0.002, val 0.007, read acc 99.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-2000__read__third_sp__kfull__s0__lr0.0003: 212s on H100, train loss 0.885 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-2000__write__third_sp__k10000__s0__lr0.03: 149s on H100, train loss 3.002 -> 2.513, val 2.520, site top-1 80.1, after 38.2
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-2000__write__third_sp__k1000__s0__lr0.0949: 114s on B200, train loss 3.049 -> 2.827, val 2.834, site top-1 3.4, after 18.9
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-2000__write__third_sp__k3000__s0__lr0.0548: 141s on H100, train loss 3.037 -> 2.612, val 2.617, site top-1 42.5, after 33.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-28000__read__third_sp__k10000__s0__lr0.03: 168s on H200, train loss 0.781 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-28000__read__third_sp__k300__s0__lr0.173: 175s on B200, train loss 0.920 -> 0.669, val 0.681, read acc 58.1
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-28000__read__third_sp__kfull__s0__lr0.0003: 139s on B200, train loss 0.790 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-28000__write__third_sp__k1000__s0__lr0.0949: 99s on B200, train loss 3.385 -> 3.171, val 3.158, site top-1 4.4, after 5.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-28000__write__third_sp__k3000__s0__lr0.0548: 98s on B200, train loss 3.363 -> 2.966, val 2.950, site top-1 10.9, after 29.1
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-28000__write__third_sp__kfull__s0__lr0.0003: 98s on B200, train loss 3.306 -> 2.656, val 2.653, site top-1 93.1, after 37.9
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-36000__read__third_sp__k1000__s0__lr0.0949: 190s on B200, train loss 0.860 -> 0.328, val 0.338, read acc 87.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-36000__read__third_sp__kfull__s0__lr0.0003: 161s on B200, train loss 0.791 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-36000__write__third_sp__k1000__s0__lr0.0949: 104s on B200, train loss 3.385 -> 3.175, val 3.170, site top-1 4.5, after 4.6
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-36000__write__third_sp__k3000__s0__lr0.0548: 99s on B200, train loss 3.366 -> 2.972, val 2.957, site top-1 10.5, after 28.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-4000__read__third_sp__k10000__s0__lr0.03: 174s on H100, train loss 0.841 -> 0.000, val 0.032, read acc 99.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-4000__read__third_sp__k1000__s0__lr0.0949: 236s on H100, train loss 0.949 -> 0.405, val 0.380, read acc 85.2
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-4000__read__third_sp__kfull__s0__lr0.0003: 178s on H100, train loss 0.865 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-4000__write__third_sp__k1000__s0__lr0.0949: 114s on B200, train loss 3.101 -> 2.913, val 2.909, site top-1 3.9, after 15.1
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-4000__write__third_sp__k3000__s0__lr0.0548: 143s on H100, train loss 3.087 -> 2.690, val 2.688, site top-1 40.3, after 32.4
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-43000__read__third_sp__k1000__s0__lr0.0949: 176s on B200, train loss 0.855 -> 0.441, val 0.421, read acc 81.7
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-43000__read__third_sp__kfull__s0__lr0.0003: 171s on H200, train loss 0.786 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-43000__write__third_sp__k1000__s0__lr0.0949: 151s on H100, train loss 3.387 -> 3.172, val 3.166, site top-1 4.7, after 5.8
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-43000__write__third_sp__k30000__s0__lr0.0173: 93s on B200, train loss 3.241 -> 2.716, val 2.708, site top-1 92.1, after 36.1
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-43000__write__third_sp__k3000__s0__lr0.0548: 99s on B200, train loss 3.365 -> 2.981, val 2.967, site top-1 9.5, after 28.6
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-8000__read__third_sp__k10000__s0__lr0.03: 171s on H100, train loss 0.814 -> 0.002, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-8000__read__third_sp__kfull__s0__lr0.0003: 181s on H100, train loss 0.830 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-8000__write__third_sp__k10000__s0__lr0.03: 138s on H200, train loss 3.166 -> 2.644, val 2.640, site top-1 82.8, after 36.3
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-8000__write__third_sp__k1000__s0__lr0.0949: 152s on H100, train loss 3.231 -> 2.992, val 2.984, site top-1 3.7, after 15.7
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft-8000__write__third_sp__k3000__s0__lr0.0548: 142s on H100, train loss 3.214 -> 2.788, val 2.779, site top-1 11.4, after 30.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft__control__none__k10000__s0__lr0.03: 132s on H200, train loss 2.977 -> 2.771, val 2.769, site top-1 2.3, after 0.3
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft__control__none__kfull__s0__lr0.0003: 100s on B200, train loss 2.962 -> 2.709, val 2.708, site top-1 2.2, after 0.3
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft__read__third_sp__k10__s1__lr0.949: 94s on B200, train loss 0.944 -> 0.831, val 0.831, read acc 49.0
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft__write__third_sp__k100000__s0__lr0.00949: 146s on H200, train loss 3.133 -> 2.685, val 2.679, site top-1 93.6, after 37.4
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft__write__third_sp__k10000__s0__lr0.03: 143s on H200, train loss 3.312 -> 2.800, val 2.784, site top-1 72.9, after 33.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft__write__third_sp__k30000__s0__lr0.0173: 131s on H200, train loss 3.241 -> 2.715, val 2.708, site top-1 92.2, after 36.2
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft__write__third_sp__k3000__s0__lr0.0548: 100s on B200, train loss 3.365 -> 2.985, val 2.970, site top-1 8.8, after 27.4
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft__write__third_sp__kfull__s0__lr0.0003: 161s on H100, train loss 3.302 -> 2.663, val 2.659, site top-1 93.2, after 37.5
+2026-12-02 10:00:15 JOB real/o3-7b-think-sft__write__v_third_sp__k100000__s0__lr0.00949: 91s on B200, train loss 3.054 -> 2.682, val 2.681, site top-1 93.4, after 38.6
+2026-12-02 10:00:37 cost: finished $95.62 (x 1.08 = $103.27), billed $133.84, running now about $48.43 in 166 containers; 163 calls not returned
+2026-12-02 10:02:51 JOB real/o3-7b-base__control__none__k10000__s0__lr0.03: 102s on B200, train loss 2.548 -> 2.437, val 2.453, site top-1 2.5, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-base__read__third_sp__k10000__s0__lr0.03: 180s on H100, train loss 0.752 -> 0.002, val 0.001, read acc 99.8
+2026-12-02 10:02:51 JOB real/o3-7b-base__read__third_sp__kfull__s0__lr0.0003: 139s on B200, train loss 0.767 -> 0.000, val 0.000, read acc 99.9
+2026-12-02 10:02:51 JOB real/o3-7b-base__write__third_sp__k100000__s0__lr0.00949: 99s on B200, train loss 2.747 -> 2.388, val 2.402, site top-1 93.8, after 40.5
+2026-12-02 10:02:51 JOB real/o3-7b-base__write__third_sp__k10000__s0__lr0.03: 139s on H200, train loss 2.927 -> 2.448, val 2.456, site top-1 77.1, after 37.8
+2026-12-02 10:02:51 JOB real/o3-7b-s1000__control__none__k10000__s0__lr0.03: 140s on H200, train loss 4.718 -> 4.667, val 4.642, site top-1 5.6, after 0.6
+2026-12-02 10:02:51 JOB real/o3-7b-s1000__read__third_sp__k10000__s0__lr0.03: 178s on H100, train loss 1.741 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:02:51 JOB real/o3-7b-s1000__read__third_sp__kfull__s0__lr0.0003: 209s on H100, train loss 1.755 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:02:51 JOB real/o3-7b-s1000__write__third_sp__k10000__s0__lr0.03: 148s on H100, train loss 4.966 -> 4.701, val 4.680, site top-1 66.9, after 13.6
+2026-12-02 10:02:51 JOB real/o3-7b-s1000__write__third_sp__k1000__s0__lr0.0949: 159s on H100, train loss 5.014 -> 4.965, val 4.938, site top-1 10.1, after 1.4
+2026-12-02 10:02:51 JOB real/o3-7b-s11000__control__none__k10000__s0__lr0.03: 151s on H100, train loss 2.956 -> 2.929, val 2.912, site top-1 2.6, after 1.6
+2026-12-02 10:02:51 JOB real/o3-7b-s11000__write__third_sp__k100000__s0__lr0.00949: 139s on H200, train loss 3.138 -> 2.864, val 2.850, site top-1 93.3, after 35.3
+2026-12-02 10:02:51 JOB real/o3-7b-s11000__write__third_sp__k10000__s0__lr0.03: 153s on H100, train loss 3.283 -> 2.947, val 2.931, site top-1 63.1, after 33.3
+2026-12-02 10:02:51 JOB real/o3-7b-s11000__write__third_sp__k30000__s0__lr0.0173: 145s on H100, train loss 3.213 -> 2.897, val 2.878, site top-1 85.1, after 35.2
+2026-12-02 10:02:51 JOB real/o3-7b-s11000__write__third_sp__kfull__s0__lr0.0003: 159s on H100, train loss 3.276 -> 2.860, val 2.847, site top-1 92.6, after 36.0
+2026-12-02 10:02:51 JOB real/o3-7b-s126000__control__none__k10000__s0__lr0.03: 152s on H100, train loss 2.637 -> 2.614, val 2.600, site top-1 2.5, after 0.5
+2026-12-02 10:02:51 JOB real/o3-7b-s126000__read__third_sp__k10000__s0__lr0.03: 189s on H100, train loss 1.113 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:02:51 JOB real/o3-7b-s126000__write__third_sp__k100000__s0__lr0.00949: 140s on H200, train loss 2.915 -> 2.554, val 2.546, site top-1 94.2, after 39.2
+2026-12-02 10:02:51 JOB real/o3-7b-s126000__write__third_sp__k10000__s0__lr0.03: 150s on H100, train loss 3.049 -> 2.630, val 2.614, site top-1 73.0, after 36.6
+2026-12-02 10:02:51 JOB real/o3-7b-s1413814__read__third_sp__k100__s1__lr0.3: 95s on B200, train loss 1.240 -> 0.908, val 0.899, read acc 47.6
+2026-12-02 10:02:51 JOB real/o3-7b-s1413814__read__third_sp__k30__s1__lr0.548: 135s on H100, train loss 1.257 -> 0.997, val 0.995, read acc 49.0
+2026-12-02 10:02:51 JOB real/o3-7b-s1413814__write__third_sp__k10000__s1__lr0.03: 93s on B200, train loss 2.811 -> 2.422, val 2.346, site top-1 78.3, after 38.7
+2026-12-02 10:02:51 JOB real/o3-7b-s1413814__write__third_sp__k1000__s1__lr0.0949: 89s on B200, train loss 2.872 -> 2.789, val 2.729, site top-1 3.4, after 10.1
+2026-12-02 10:02:51 JOB real/o3-7b-s1413814__write__v_third_sp__k100000__s0__lr0.00949: 136s on H200, train loss 2.555 -> 2.333, val 2.280, site top-1 92.9, after 42.0
+2026-12-02 10:02:51 JOB real/o3-7b-s1413814__write__v_third_sp__k10000__s0__lr0.03: 144s on H100, train loss 2.655 -> 2.405, val 2.355, site top-1 75.1, after 39.8
+2026-12-02 10:02:51 JOB real/o3-7b-s1413814__write__v_third_sp__k30000__s0__lr0.0173: 132s on H200, train loss 2.615 -> 2.353, val 2.306, site top-1 88.1, after 40.5
+2026-12-02 10:02:51 JOB real/o3-7b-s2000__write__third_sp__k100000__s0__lr0.00949: 142s on H200, train loss 3.948 -> 3.672, val 3.666, site top-1 93.1, after 27.6
+2026-12-02 10:02:51 JOB real/o3-7b-s2000__write__third_sp__k10000__s0__lr0.03: 140s on H200, train loss 4.071 -> 3.815, val 3.807, site top-1 47.3, after 22.7
+2026-12-02 10:02:51 JOB real/o3-7b-s2000__write__third_sp__k30000__s0__lr0.0173: 132s on H200, train loss 4.012 -> 3.720, val 3.711, site top-1 86.9, after 26.1
+2026-12-02 10:02:51 JOB real/o3-7b-s2000__write__third_sp__k3000__s0__lr0.0548: 144s on H100, train loss 4.097 -> 3.943, val 3.932, site top-1 12.0, after 16.0
+2026-12-02 10:02:51 JOB real/o3-7b-s2000__write__third_sp__kfull__s0__lr0.0003: 157s on H100, train loss 4.059 -> 3.646, val 3.641, site top-1 89.8, after 28.0
+2026-12-02 10:02:51 JOB real/o3-7b-s25000__control__none__k100000__s0__lr0.00949: 142s on H100, train loss 2.786 -> 2.771, val 2.754, site top-1 2.9, after 1.8
+2026-12-02 10:02:51 JOB real/o3-7b-s25000__control__none__k10000__s0__lr0.03: 154s on H100, train loss 2.818 -> 2.785, val 2.767, site top-1 2.8, after 1.6
+2026-12-02 10:02:51 JOB real/o3-7b-s25000__control__none__kfull__s0__lr0.0003: 154s on H100, train loss 2.815 -> 2.765, val 2.748, site top-1 2.8, after 1.7
+2026-12-02 10:02:51 JOB real/o3-7b-s25000__read__v_third_sp__k10__s0__lr0.949: 129s on H100, train loss 1.054 -> 0.986, val 1.010, read acc 56.5
+2026-12-02 10:02:51 JOB real/o3-7b-s25000__write__third_sp__k100000__s0__lr0.00949: 163s on H100, train loss 3.027 -> 2.724, val 2.707, site top-1 93.2, after 37.6
+2026-12-02 10:02:51 JOB real/o3-7b-s282000__control__none__k10000__s0__lr0.03: 151s on H100, train loss 2.604 -> 2.564, val 2.561, site top-1 2.2, after 0.6
+2026-12-02 10:02:51 JOB real/o3-7b-s282000__write__third_sp__k10000__s0__lr0.03: 154s on H100, train loss 2.993 -> 2.592, val 2.584, site top-1 62.8, after 37.2
+2026-12-02 10:02:51 JOB real/o3-7b-s282000__write__third_sp__k30000__s0__lr0.0173: 144s on H100, train loss 2.940 -> 2.532, val 2.524, site top-1 86.7, after 39.5
+2026-12-02 10:02:51 JOB real/o3-7b-s282000__write__third_sp__kfull__s0__lr0.0003: 162s on H100, train loss 2.993 -> 2.494, val 2.491, site top-1 93.8, after 40.6
+2026-12-02 10:02:51 JOB real/o3-7b-s5000__control__none__k10000__s0__lr0.03: 152s on H100, train loss 3.178 -> 3.164, val 3.138, site top-1 3.3, after 3.3
+2026-12-02 10:02:51 JOB real/o3-7b-s5000__write__third_sp__k100000__s0__lr0.00949: 155s on H100, train loss 3.334 -> 3.094, val 3.075, site top-1 93.9, after 33.3
+2026-12-02 10:02:51 JOB real/o3-7b-s5000__write__third_sp__k10000__s0__lr0.03: 155s on H100, train loss 3.454 -> 3.193, val 3.171, site top-1 59.5, after 30.1
+2026-12-02 10:02:51 JOB real/o3-7b-s5000__write__third_sp__k30000__s0__lr0.0173: 145s on H100, train loss 3.396 -> 3.130, val 3.108, site top-1 86.6, after 32.4
+2026-12-02 10:02:51 JOB real/o3-7b-s5000__write__third_sp__kfull__s0__lr0.0003: 159s on H100, train loss 3.448 -> 3.088, val 3.066, site top-1 92.3, after 33.5
+2026-12-02 10:02:51 JOB real/o3-7b-s56000__control__none__k10000__s0__lr0.03: 146s on H100, train loss 2.713 -> 2.680, val 2.662, site top-1 2.6, after 0.8
+2026-12-02 10:02:51 JOB real/o3-7b-s56000__write__third_sp__k100000__s0__lr0.00949: 152s on H100, train loss 2.962 -> 2.620, val 2.607, site top-1 94.2, after 38.7
+2026-12-02 10:02:51 JOB real/o3-7b-s56000__write__third_sp__k10000__s0__lr0.03: 155s on H100, train loss 3.108 -> 2.699, val 2.684, site top-1 68.1, after 36.3
+2026-12-02 10:02:51 JOB real/o3-7b-s56000__write__third_sp__k30000__s0__lr0.0173: 131s on H200, train loss 3.056 -> 2.651, val 2.635, site top-1 87.0, after 37.8
+2026-12-02 10:02:51 JOB real/o3-7b-s56000__write__third_sp__kfull__s0__lr0.0003: 156s on H100, train loss 3.105 -> 2.615, val 2.600, site top-1 94.6, after 39.0
+2026-12-02 10:02:51 JOB real/o3-7b-s631000__control__none__k10000__s0__lr0.03: 143s on H100, train loss 2.547 -> 2.500, val 2.472, site top-1 2.7, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-s631000__read__v_third_sp__k100__s0__lr0.3: 111s on B200, train loss 1.282 -> 0.804, val 0.808, read acc 52.4
+2026-12-02 10:02:51 JOB real/o3-7b-s631000__write__third_sp__k10000__s0__lr0.03: 153s on H100, train loss 2.955 -> 2.514, val 2.493, site top-1 71.6, after 38.1
+2026-12-02 10:02:51 JOB real/o3-7b-s631000__write__third_sp__k30000__s0__lr0.0173: 145s on H100, train loss 2.888 -> 2.462, val 2.442, site top-1 90.2, after 40.2
+2026-12-02 10:02:51 JOB real/o3-7b-s631000__write__third_sp__kfull__s0__lr0.0003: 100s on B200, train loss 2.948 -> 2.423, val 2.403, site top-1 94.2, after 40.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-dpo__control__none__k10000__s0__lr0.03: 145s on H100, train loss 2.991 -> 2.774, val 2.772, site top-1 2.3, after 0.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-dpo__read__third_sp__k10000__s0__lr0.03: 174s on H100, train loss 0.773 -> 0.008, val 0.001, read acc 99.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-dpo__read__third_sp__kfull__s0__lr0.0003: 178s on H100, train loss 0.782 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-dpo__write__third_sp__k10000__s0__lr0.03: 157s on H100, train loss 3.332 -> 2.803, val 2.788, site top-1 72.1, after 33.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-dpo__write__third_sp__k1000__s0__lr0.0949: 103s on B200, train loss 3.408 -> 3.195, val 3.188, site top-1 3.9, after 2.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-dpo__write__third_sp__k30000__s0__lr0.0173: 144s on H100, train loss 3.261 -> 2.724, val 2.715, site top-1 92.6, after 36.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-dpo__write__third_sp__kfull__s0__lr0.0003: 100s on B200, train loss 3.325 -> 2.664, val 2.661, site top-1 93.1, after 37.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1000__control__none__k10000__s0__lr0.03: 137s on H200, train loss 2.998 -> 2.778, val 2.775, site top-1 2.3, after 0.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1000__write__third_sp__k100000__s0__lr0.00949: 138s on H200, train loss 3.154 -> 2.687, val 2.681, site top-1 93.6, after 37.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1000__write__third_sp__k10000__s0__lr0.03: 146s on H100, train loss 3.343 -> 2.806, val 2.792, site top-1 70.5, after 33.5
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1000__write__third_sp__k30000__s0__lr0.0173: 139s on H100, train loss 3.265 -> 2.724, val 2.716, site top-1 91.9, after 36.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1000__write__third_sp__kfull__s0__lr0.0003: 144s on H200, train loss 3.334 -> 2.666, val 2.662, site top-1 93.1, after 37.7
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-100__control__none__k100000__s0__lr0.00949: 102s on B200, train loss 2.874 -> 2.727, val 2.725, site top-1 2.4, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-100__control__none__k10000__s0__lr0.03: 103s on B200, train loss 2.992 -> 2.775, val 2.773, site top-1 2.2, after 0.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-100__read__third_sp__kfull__s0__lr0.0003: 190s on B200, train loss 0.780 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-100__write__third_sp__k10000__s0__lr0.03: 103s on B200, train loss 3.333 -> 2.803, val 2.789, site top-1 71.9, after 33.8
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-100__write__third_sp__k30000__s0__lr0.0173: 128s on H200, train loss 3.262 -> 2.722, val 2.713, site top-1 92.0, after 36.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-100__write__third_sp__k3000__s0__lr0.0548: 85s on B200, train loss 3.387 -> 2.981, val 2.965, site top-1 11.0, after 28.1
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-100__write__third_sp__kfull__s0__lr0.0003: 140s on H200, train loss 3.326 -> 2.665, val 2.661, site top-1 93.2, after 37.5
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1200__control__none__k10000__s0__lr0.03: 136s on H200, train loss 2.999 -> 2.776, val 2.774, site top-1 2.2, after 0.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1200__write__third_sp__k100000__s0__lr0.00949: 139s on H200, train loss 3.155 -> 2.685, val 2.681, site top-1 94.5, after 37.1
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1200__write__third_sp__k10000__s0__lr0.03: 137s on H200, train loss 3.346 -> 2.807, val 2.791, site top-1 72.9, after 33.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1200__write__third_sp__k30000__s0__lr0.0173: 130s on H200, train loss 3.266 -> 2.722, val 2.713, site top-1 92.2, after 36.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-1200__write__third_sp__kfull__s0__lr0.0003: 96s on B200, train loss 3.336 -> 2.666, val 2.661, site top-1 93.1, after 37.5
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-200__control__none__k10000__s0__lr0.03: 138s on B200, train loss 2.995 -> 2.775, val 2.772, site top-1 2.1, after 0.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-200__control__none__kfull__s0__lr0.0003: 94s on B200, train loss 2.985 -> 2.709, val 2.708, site top-1 2.4, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-200__write__third_sp__k100000__s0__lr0.00949: 152s on H100, train loss 3.153 -> 2.686, val 2.680, site top-1 93.7, after 37.5
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-200__write__third_sp__k10000__s0__lr0.03: 147s on H100, train loss 3.337 -> 2.804, val 2.790, site top-1 71.0, after 33.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-200__write__third_sp__kfull__s0__lr0.0003: 141s on H200, train loss 3.328 -> 2.665, val 2.661, site top-1 93.1, after 37.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-400__control__none__k100000__s0__lr0.00949: 131s on H200, train loss 2.874 -> 2.726, val 2.725, site top-1 2.3, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-400__control__none__k10000__s0__lr0.03: 148s on H100, train loss 2.993 -> 2.774, val 2.772, site top-1 2.2, after 0.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-400__write__third_sp__k100000__s0__lr0.00949: 137s on H200, train loss 3.155 -> 2.686, val 2.680, site top-1 94.4, after 37.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-400__write__third_sp__k30000__s0__lr0.0173: 128s on H200, train loss 3.265 -> 2.719, val 2.710, site top-1 91.7, after 36.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-400__write__third_sp__kfull__s0__lr0.0003: 140s on H200, train loss 3.331 -> 2.665, val 2.661, site top-1 93.1, after 37.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-50__control__none__k10000__s0__lr0.03: 152s on H100, train loss 2.991 -> 2.775, val 2.772, site top-1 2.2, after 0.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-50__write__third_sp__k100000__s0__lr0.00949: 153s on B200, train loss 3.151 -> 2.687, val 2.681, site top-1 94.3, after 37.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-50__write__third_sp__k10000__s0__lr0.03: 100s on B200, train loss 3.335 -> 2.805, val 2.792, site top-1 69.8, after 33.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-50__write__third_sp__k30000__s0__lr0.0173: 129s on H200, train loss 3.260 -> 2.721, val 2.712, site top-1 92.0, after 36.5
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-50__write__third_sp__kfull__s0__lr0.0003: 141s on H200, train loss 3.326 -> 2.665, val 2.661, site top-1 93.2, after 37.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-600__control__none__k100000__s0__lr0.00949: 130s on H200, train loss 2.875 -> 2.727, val 2.725, site top-1 2.3, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-600__control__none__k10000__s0__lr0.03: 139s on H200, train loss 2.993 -> 2.775, val 2.774, site top-1 2.2, after 0.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-600__write__third_sp__k100000__s0__lr0.00949: 134s on H200, train loss 3.155 -> 2.685, val 2.680, site top-1 94.2, after 37.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-600__write__third_sp__k1000__s0__lr0.0949: 114s on B200, train loss 3.417 -> 3.199, val 3.190, site top-1 3.8, after 2.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-600__write__third_sp__k30000__s0__lr0.0173: 128s on H200, train loss 3.265 -> 2.723, val 2.716, site top-1 91.1, after 36.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-600__write__third_sp__kfull__s0__lr0.0003: 100s on B200, train loss 3.334 -> 2.666, val 2.661, site top-1 93.4, after 37.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-800__control__none__k10000__s0__lr0.03: 150s on H100, train loss 2.994 -> 2.774, val 2.772, site top-1 2.2, after 0.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-800__write__third_sp__k100000__s0__lr0.00949: 148s on H100, train loss 3.146 -> 2.685, val 2.680, site top-1 93.1, after 37.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-800__write__third_sp__k10000__s0__lr0.03: 138s on H200, train loss 3.342 -> 2.804, val 2.790, site top-1 74.4, after 33.7
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-800__write__third_sp__k30000__s0__lr0.0173: 128s on H200, train loss 3.266 -> 2.721, val 2.711, site top-1 91.6, after 36.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-800__write__third_sp__kfull__s0__lr0.0003: 142s on H200, train loss 3.336 -> 2.666, val 2.661, site top-1 93.2, after 37.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-final__read__third_sp__k10000__s1__lr0.03: 163s on H200, train loss 0.799 -> 0.039, val 0.024, read acc 99.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-final__read__third_sp__k100__s1__lr0.3: 117s on B200, train loss 0.927 -> 0.753, val 0.746, read acc 50.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-final__read__third_sp__k10__s1__lr0.949: 102s on H200, train loss 0.936 -> 0.827, val 0.839, read acc 48.7
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-final__read__third_sp__k30__s1__lr0.548: 125s on H200, train loss 0.927 -> 0.794, val 0.797, read acc 47.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-final__read__v_third_sp__k1000__s0__lr0.0949: 208s on H200, train loss 0.806 -> 0.001, val 0.002, read acc 100.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-final__write__v_third_sp__k100000__s0__lr0.00949: 130s on H200, train loss 3.072 -> 2.683, val 2.681, site top-1 93.0, after 39.1
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-final__write__v_third_sp__k30000__s0__lr0.0173: 130s on H200, train loss 3.163 -> 2.721, val 2.715, site top-1 87.4, after 37.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-rl-final__write__v_third_sp__k3000__s0__lr0.0548: 143s on H100, train loss 3.314 -> 2.974, val 2.972, site top-1 19.3, after 35.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-1000__control__none__k10000__s0__lr0.03: 147s on H100, train loss 2.570 -> 2.458, val 2.473, site top-1 2.3, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-1000__read__third_sp__k10000__s0__lr0.03: 235s on H100, train loss 0.870 -> 0.004, val 0.001, read acc 99.8
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-1000__write__third_sp__k100000__s0__lr0.00949: 150s on H100, train loss 2.778 -> 2.403, val 2.419, site top-1 95.2, after 39.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-1000__write__third_sp__k10000__s0__lr0.03: 147s on H100, train loss 2.956 -> 2.468, val 2.475, site top-1 79.9, after 38.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-1000__write__third_sp__kfull__s0__lr0.0003: 158s on H100, train loss 2.949 -> 2.392, val 2.408, site top-1 93.0, after 40.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-12000__control__none__k100000__s0__lr0.00949: 134s on H200, train loss 2.764 -> 2.640, val 2.644, site top-1 2.1, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-12000__control__none__k10000__s0__lr0.03: 136s on H200, train loss 2.881 -> 2.673, val 2.675, site top-1 2.1, after 0.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-12000__write__third_sp__k100000__s0__lr0.00949: 140s on H200, train loss 3.025 -> 2.600, val 2.598, site top-1 93.2, after 37.7
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-12000__write__third_sp__k10000__s0__lr0.03: 138s on H200, train loss 3.230 -> 2.696, val 2.680, site top-1 76.2, after 35.7
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-12000__write__third_sp__k30000__s0__lr0.0173: 132s on H200, train loss 3.143 -> 2.628, val 2.623, site top-1 90.8, after 36.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-12000__write__third_sp__kfull__s0__lr0.0003: 143s on H200, train loss 3.220 -> 2.579, val 2.582, site top-1 93.3, after 38.7
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-20000__read__v_third_sp__k1000__s0__lr0.0949: 140s on B200, train loss 0.855 -> 0.004, val 0.004, read acc 99.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-20000__write__third_sp__k100000__s0__lr0.00949: 139s on H200, train loss 3.070 -> 2.648, val 2.643, site top-1 95.0, after 38.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-20000__write__third_sp__k10000__s0__lr0.03: 153s on H100, train loss 3.260 -> 2.745, val 2.726, site top-1 78.8, after 35.1
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-20000__write__third_sp__k30000__s0__lr0.0173: 131s on H200, train loss 3.181 -> 2.676, val 2.670, site top-1 92.0, after 37.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-20000__write__third_sp__kfull__s0__lr0.0003: 154s on H100, train loss 3.250 -> 2.625, val 2.623, site top-1 93.7, after 38.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-2000__control__none__k100000__s0__lr0.00949: 147s on H100, train loss 2.562 -> 2.482, val 2.502, site top-1 2.2, after 0.1
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-2000__control__none__k10000__s0__lr0.03: 145s on H100, train loss 2.636 -> 2.502, val 2.518, site top-1 2.2, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-2000__write__third_sp__k100000__s0__lr0.00949: 157s on H100, train loss 2.826 -> 2.444, val 2.458, site top-1 94.0, after 39.8
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-2000__write__third_sp__k30000__s0__lr0.0173: 142s on H100, train loss 2.934 -> 2.469, val 2.480, site top-1 89.7, after 38.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-2000__write__third_sp__kfull__s0__lr0.0003: 103s on B200, train loss 2.996 -> 2.427, val 2.443, site top-1 93.4, after 40.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-28000__control__none__k10000__s0__lr0.03: 110s on B200, train loss 2.984 -> 2.764, val 2.762, site top-1 2.2, after 0.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-28000__read__third_sp__k1000__s0__lr0.0949: 187s on H100, train loss 0.873 -> 0.360, val 0.396, read acc 82.8
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-28000__read__v_third_sp__k100__s0__lr0.3: 112s on B200, train loss 0.908 -> 0.662, val 0.679, read acc 64.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-28000__read__v_third_sp__k10__s0__lr0.949: 89s on B200, train loss 0.927 -> 0.905, val 0.904, read acc 50.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-28000__write__third_sp__k100000__s0__lr0.00949: 98s on B200, train loss 3.112 -> 2.679, val 2.672, site top-1 94.3, after 37.5
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-28000__write__third_sp__k30000__s0__lr0.0173: 131s on H200, train loss 3.236 -> 2.712, val 2.701, site top-1 91.8, after 36.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-36000__control__none__k10000__s0__lr0.03: 108s on B200, train loss 2.982 -> 2.773, val 2.769, site top-1 2.3, after 0.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-36000__read__third_sp__k10000__s0__lr0.03: 180s on B200, train loss 0.779 -> 0.001, val 0.002, read acc 100.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-36000__write__third_sp__k100000__s0__lr0.00949: 112s on B200, train loss 3.123 -> 2.684, val 2.680, site top-1 94.2, after 37.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-36000__write__third_sp__k10000__s0__lr0.03: 106s on B200, train loss 3.317 -> 2.801, val 2.787, site top-1 70.1, after 32.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-36000__write__third_sp__k30000__s0__lr0.0173: 99s on B200, train loss 3.245 -> 2.723, val 2.714, site top-1 92.1, after 36.1
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-36000__write__third_sp__kfull__s0__lr0.0003: 100s on B200, train loss 3.309 -> 2.664, val 2.660, site top-1 93.4, after 37.8
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-4000__control__none__k10000__s0__lr0.03: 148s on H100, train loss 2.687 -> 2.554, val 2.566, site top-1 1.8, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-4000__write__third_sp__k100000__s0__lr0.00949: 152s on H100, train loss 2.869 -> 2.491, val 2.498, site top-1 94.5, after 38.7
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-4000__write__third_sp__k10000__s0__lr0.03: 156s on H100, train loss 3.049 -> 2.566, val 2.569, site top-1 81.8, after 37.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-4000__write__third_sp__k30000__s0__lr0.0173: 142s on H100, train loss 2.977 -> 2.521, val 2.526, site top-1 89.7, after 38.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-4000__write__third_sp__kfull__s0__lr0.0003: 103s on B200, train loss 3.045 -> 2.473, val 2.483, site top-1 93.3, after 39.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-43000__control__none__k10000__s0__lr0.03: 113s on B200, train loss 2.974 -> 2.772, val 2.770, site top-1 2.3, after 0.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-43000__control__none__kfull__s0__lr0.0003: 98s on B200, train loss 2.962 -> 2.709, val 2.708, site top-1 2.3, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-43000__write__third_sp__k100000__s0__lr0.00949: 144s on H200, train loss 3.134 -> 2.684, val 2.680, site top-1 94.3, after 37.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-43000__write__third_sp__k10000__s0__lr0.03: 101s on B200, train loss 3.311 -> 2.800, val 2.783, site top-1 72.3, after 33.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-43000__write__third_sp__kfull__s0__lr0.0003: 156s on H100, train loss 3.302 -> 2.664, val 2.660, site top-1 93.2, after 37.5
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-43000__write__v_third_sp__k10000__s0__lr0.03: 92s on B200, train loss 3.223 -> 2.795, val 2.792, site top-1 65.7, after 37.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-8000__control__none__k100000__s0__lr0.00949: 135s on H200, train loss 2.710 -> 2.598, val 2.605, site top-1 2.0, after 0.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-8000__control__none__k10000__s0__lr0.03: 145s on H100, train loss 2.808 -> 2.626, val 2.635, site top-1 1.8, after 0.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-8000__write__third_sp__k100000__s0__lr0.00949: 152s on H100, train loss 2.981 -> 2.558, val 2.561, site top-1 93.8, after 38.1
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-8000__write__third_sp__k30000__s0__lr0.0173: 143s on H100, train loss 3.092 -> 2.583, val 2.587, site top-1 90.7, after 37.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft-8000__write__third_sp__kfull__s0__lr0.0003: 156s on H100, train loss 3.159 -> 2.538, val 2.544, site top-1 93.0, after 39.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft__read__third_sp__k30__s1__lr0.548: 109s on B200, train loss 0.941 -> 0.752, val 0.767, read acc 45.5
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft__read__v_third_sp__k1000__s0__lr0.0949: 162s on H200, train loss 0.821 -> 0.010, val 0.003, read acc 100.0
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft__read__v_third_sp__k100__s0__lr0.3: 141s on H200, train loss 0.887 -> 0.632, val 0.644, read acc 64.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft__read__v_third_sp__k10__s0__lr0.949: 104s on B200, train loss 0.903 -> 0.889, val 0.894, read acc 49.4
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft__write__third_sp__k1000__s1__lr0.0949: 87s on B200, train loss 3.418 -> 3.217, val 3.191, site top-1 3.8, after 0.6
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft__write__third_sp__k3000__s1__lr0.0548: 102s on B200, train loss 3.401 -> 3.015, val 2.981, site top-1 8.1, after 27.2
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft__write__v_third_sp__k10000__s0__lr0.03: 143s on H100, train loss 3.216 -> 2.795, val 2.791, site top-1 66.2, after 37.3
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft__write__v_third_sp__k30000__s0__lr0.0173: 132s on H200, train loss 3.141 -> 2.723, val 2.715, site top-1 83.5, after 37.9
+2026-12-02 10:02:51 JOB real/o3-7b-think-sft__write__v_third_sp__k3000__s0__lr0.0548: 131s on H200, train loss 3.279 -> 2.959, val 2.959, site top-1 19.3, after 35.0
+2026-12-02 10:02:56 CONTAINER done o3-7b-s1413814 5/5 jobs, 503.2 s, B200  (162 containers pending)
+2026-12-02 10:02:57 CONTAINER done o3-7b-s1413814 5/5 jobs, 541.4 s, B200  (161 containers pending)
+2026-12-02 10:02:57 CONTAINER done o3-7b-base 4/4 jobs, 543.6 s, B200  (160 containers pending)
+2026-12-02 10:03:00 CONTAINER done o3-7b-think-sft-20000 4/4 jobs, 522.1 s, B200  (159 containers pending)
+2026-12-02 10:03:02 CONTAINER done o3-7b-think-sft-43000 5/5 jobs, 558.2 s, B200  (158 containers pending)
+2026-12-02 10:03:02 CONTAINER done o3-7b-think-sft 5/5 jobs, 514.1 s, B200  (157 containers pending)
+2026-12-02 10:03:03 CONTAINER done o3-7b-think-sft 4/4 jobs, 440.6 s, B200  (156 containers pending)
+2026-12-02 10:03:05 CONTAINER done o3-7b-think-rl-100 5/5 jobs, 572.6 s, B200  (155 containers pending)
+2026-12-02 10:03:06 CONTAINER done o3-7b-think-rl-200 5/5 jobs, 536.9 s, B200  (154 containers pending)
+2026-12-02 10:03:10 CONTAINER done o3-7b-think-rl-final 4/4 jobs, 557.6 s, H200  (153 containers pending)
+2026-12-02 10:03:14 cost: finished $132.64 (x 1.08 = $143.25), billed $175.00, running now about $46.21 in 163 containers; 153 calls not returned
+2026-12-02 10:03:14 153 containers pending after 359s; estimated $132.64
+2026-12-02 10:05:34 JOB real/o3-7b-base__control__none__kfull__s0__lr0.0003: 153s on H100, train loss 2.547 -> 2.417, val 2.435, site top-1 2.5, after 0.3
+2026-12-02 10:05:34 JOB real/o3-7b-base__read__v_third_sp__k100__s0__lr0.3: 147s on H100, train loss 0.755 -> 0.543, val 0.532, read acc 83.9
+2026-12-02 10:05:34 JOB real/o3-7b-base__write__v_third_sp__k30000__s0__lr0.0173: 94s on B200, train loss 2.743 -> 2.406, val 2.423, site top-1 91.7, after 40.2
+2026-12-02 10:05:34 JOB real/o3-7b-base__write__v_third_sp__k3000__s0__lr0.0548: 133s on H200, train loss 2.817 -> 2.564, val 2.575, site top-1 30.4, after 37.4
+2026-12-02 10:05:34 JOB real/o3-7b-s1000__control__none__kfull__s0__lr0.0003: 155s on H100, train loss 4.709 -> 4.497, val 4.467, site top-1 5.1, after 1.1
+2026-12-02 10:05:34 JOB real/o3-7b-s11000__read__v_third_sp__k1000__s0__lr0.0949: 164s on H100, train loss 1.259 -> 0.007, val 0.007, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-s126000__control__none__kfull__s0__lr0.0003: 154s on H100, train loss 2.637 -> 2.593, val 2.581, site top-1 2.4, after 0.5
+2026-12-02 10:05:34 JOB real/o3-7b-s126000__read__v_third_sp__k1000__s0__lr0.0949: 168s on H100, train loss 1.321 -> 0.003, val 0.004, read acc 99.9
+2026-12-02 10:05:34 JOB real/o3-7b-s2000__write__v_third_sp__k3000__s0__lr0.0548: 134s on H200, train loss 4.143 -> 3.988, val 3.981, site top-1 7.8, after 20.2
+2026-12-02 10:05:34 JOB real/o3-7b-s25000__write__third_sp__k10000__s0__lr0.003: 142s on H100, train loss 3.220 -> 2.879, val 2.863, site top-1 10.3, after 34.2
+2026-12-02 10:05:34 JOB real/o3-7b-s25000__write__v_third_sp__k100000__s0__lr0.00949: 145s on H100, train loss 2.996 -> 2.726, val 2.713, site top-1 92.9, after 37.3
+2026-12-02 10:05:34 JOB real/o3-7b-s5000__read__v_third_sp__k1000__s0__lr0.0949: 172s on H100, train loss 1.235 -> 0.006, val 0.004, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-dpo__read__v_third_sp__k1000__s0__lr0.0949: 163s on H100, train loss 0.805 -> 0.003, val 0.002, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-1200__write__v_third_sp__k3000__s0__lr0.0548: 130s on H200, train loss 3.308 -> 2.971, val 2.970, site top-1 19.4, after 35.4
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-200__control__none__k100000__s0__lr0.00949: 143s on H100, train loss 2.874 -> 2.735, val 2.732, site top-1 2.3, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-200__write__v_third_sp__k10000__s0__lr0.03: 90s on B200, train loss 3.233 -> 2.799, val 2.796, site top-1 67.1, after 36.5
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-200__write__v_third_sp__k3000__s0__lr0.0548: 141s on H100, train loss 3.302 -> 2.971, val 2.970, site top-1 18.7, after 35.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-400__control__none__kfull__s0__lr0.0003: 136s on H200, train loss 2.984 -> 2.709, val 2.708, site top-1 2.4, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-400__read__v_third_sp__k100__s0__lr0.3: 130s on H200, train loss 0.856 -> 0.629, val 0.639, read acc 64.9
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-400__read__v_third_sp__k10__s0__lr0.949: 114s on H200, train loss 0.875 -> 0.864, val 0.875, read acc 46.8
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-400__write__v_third_sp__k3000__s0__lr0.0548: 128s on H200, train loss 3.303 -> 2.974, val 2.971, site top-1 18.4, after 35.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-50__control__none__k100000__s0__lr0.00949: 100s on B200, train loss 2.873 -> 2.727, val 2.726, site top-1 2.4, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-50__control__none__kfull__s0__lr0.0003: 136s on H200, train loss 2.981 -> 2.709, val 2.708, site top-1 2.3, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-50__read__v_third_sp__k1000__s0__lr0.0949: 161s on H100, train loss 0.803 -> 0.003, val 0.003, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-50__read__v_third_sp__k100__s0__lr0.3: 131s on H200, train loss 0.858 -> 0.633, val 0.633, read acc 63.6
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-50__read__v_third_sp__k10__s0__lr0.949: 167s on B200, train loss 0.881 -> 0.867, val 0.879, read acc 47.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-50__write__v_third_sp__k3000__s0__lr0.0548: 96s on B200, train loss 3.300 -> 2.970, val 2.968, site top-1 19.4, after 34.7
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-600__control__none__kfull__s0__lr0.0003: 136s on H200, train loss 2.985 -> 2.709, val 2.708, site top-1 2.3, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-600__read__v_third_sp__k1000__s0__lr0.0949: 184s on H200, train loss 0.799 -> 0.004, val 0.003, read acc 99.9
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-600__read__v_third_sp__k100__s0__lr0.3: 134s on B200, train loss 0.856 -> 0.628, val 0.631, read acc 64.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-600__read__v_third_sp__k10__s0__lr0.949: 112s on H200, train loss 0.875 -> 0.864, val 0.879, read acc 47.7
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-600__write__v_third_sp__k10000__s0__lr0.03: 129s on H200, train loss 3.240 -> 2.801, val 2.795, site top-1 67.4, after 36.7
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-600__write__v_third_sp__k30000__s0__lr0.0173: 127s on H200, train loss 3.158 -> 2.726, val 2.720, site top-1 84.9, after 37.7
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-600__write__v_third_sp__k3000__s0__lr0.0548: 128s on H200, train loss 3.304 -> 2.973, val 2.971, site top-1 18.9, after 35.5
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-800__control__none__k100000__s0__lr0.00949: 135s on H200, train loss 2.876 -> 2.726, val 2.725, site top-1 2.2, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-800__control__none__kfull__s0__lr0.0003: 138s on H200, train loss 2.986 -> 2.709, val 2.708, site top-1 2.3, after 0.3
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-800__read__v_third_sp__k100__s0__lr0.3: 131s on H200, train loss 0.860 -> 0.632, val 0.635, read acc 63.9
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-800__read__v_third_sp__k10__s0__lr0.949: 122s on H100, train loss 0.883 -> 0.872, val 0.884, read acc 47.7
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-800__write__v_third_sp__k3000__s0__lr0.0548: 131s on H200, train loss 3.307 -> 2.975, val 2.974, site top-1 19.2, after 35.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__read__third_sp__k1000__s1__lr0.0949: 158s on H100, train loss 0.875 -> 0.129, val 0.114, read acc 97.6
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__read__third_sp__k300__s1__lr0.173: 155s on H200, train loss 0.897 -> 0.656, val 0.651, read acc 61.3
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__read__third_sp__kfull__s1__lr0.0003: 156s on H200, train loss 0.806 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__write__third_sp__k10000__s0__lr0.01: 128s on H200, train loss 3.429 -> 2.828, val 2.814, site top-1 54.6, after 34.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__write__third_sp__k10000__s1__lr0.03: 130s on H200, train loss 3.371 -> 2.828, val 2.801, site top-1 71.6, after 34.7
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__write__third_sp__k1000__s1__lr0.0949: 127s on H200, train loss 3.464 -> 3.238, val 3.213, site top-1 3.5, after 0.4
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__write__third_sp__k30000__s1__lr0.0173: 94s on B200, train loss 3.297 -> 2.737, val 2.714, site top-1 93.2, after 35.9
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__write__third_sp__k3000__s1__lr0.0548: 129s on H200, train loss 3.443 -> 3.030, val 2.995, site top-1 7.8, after 27.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__write__v_third_sp__k10000__s0__lr0.003: 131s on H200, train loss 3.358 -> 2.895, val 2.888, site top-1 24.6, after 35.7
+2026-12-02 10:05:34 JOB real/o3-7b-think-rl-final__write__v_third_sp__k10000__s0__lr0.01: 131s on H200, train loss 3.341 -> 2.819, val 2.814, site top-1 55.6, after 36.9
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-1000__control__none__k100000__s0__lr0.00949: 144s on H100, train loss 2.506 -> 2.445, val 2.462, site top-1 2.2, after 0.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-1000__read__v_third_sp__k1000__s0__lr0.0949: 167s on H100, train loss 0.876 -> 0.000, val 0.001, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-1000__read__v_third_sp__k100__s0__lr0.3: 149s on H100, train loss 1.031 -> 0.585, val 0.578, read acc 78.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-1000__read__v_third_sp__k10__s0__lr0.949: 125s on H100, train loss 1.088 -> 0.865, val 0.862, read acc 56.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-1000__write__third_sp__k30000__s0__lr0.0173: 146s on H100, train loss 2.890 -> 2.424, val 2.438, site top-1 90.7, after 39.4
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-12000__control__none__kfull__s0__lr0.0003: 139s on H200, train loss 2.873 -> 2.622, val 2.627, site top-1 2.1, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-12000__read__v_third_sp__k1000__s0__lr0.0949: 154s on H200, train loss 0.863 -> 0.002, val 0.004, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-12000__read__v_third_sp__k100__s0__lr0.3: 137s on H200, train loss 0.948 -> 0.700, val 0.698, read acc 63.5
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-12000__read__v_third_sp__k10__s0__lr0.949: 122s on H200, train loss 0.972 -> 0.879, val 0.875, read acc 50.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-12000__write__v_third_sp__k3000__s0__lr0.0548: 130s on H200, train loss 3.205 -> 2.841, val 2.840, site top-1 23.7, after 36.4
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-20000__control__none__k100000__s0__lr0.00949: 149s on H100, train loss 2.807 -> 2.685, val 2.685, site top-1 2.3, after 0.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-20000__control__none__kfull__s0__lr0.0003: 139s on H200, train loss 2.912 -> 2.670, val 2.669, site top-1 2.2, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-20000__read__v_third_sp__k100__s0__lr0.3: 146s on H100, train loss 0.920 -> 0.688, val 0.688, read acc 63.5
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-20000__read__v_third_sp__k10__s0__lr0.949: 118s on H200, train loss 0.935 -> 0.886, val 0.891, read acc 50.4
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-2000__control__none__kfull__s0__lr0.0003: 151s on H100, train loss 2.634 -> 2.471, val 2.489, site top-1 2.1, after 0.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-2000__read__v_third_sp__k1000__s0__lr0.0949: 164s on H100, train loss 0.886 -> 0.002, val 0.001, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-2000__read__v_third_sp__k100__s0__lr0.3: 140s on B200, train loss 1.017 -> 0.641, val 0.622, read acc 75.6
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-2000__read__v_third_sp__k10__s0__lr0.949: 133s on H100, train loss 1.066 -> 0.896, val 0.891, read acc 55.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-2000__write__v_third_sp__k100000__s0__lr0.00949: 99s on B200, train loss 2.756 -> 2.443, val 2.460, site top-1 95.6, after 40.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-2000__write__v_third_sp__k3000__s0__lr0.0548: 150s on H100, train loss 2.928 -> 2.645, val 2.657, site top-1 23.1, after 37.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-28000__control__none__kfull__s0__lr0.0003: 138s on H200, train loss 2.974 -> 2.701, val 2.699, site top-1 2.2, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-28000__read__v_third_sp__k1000__s0__lr0.0949: 173s on B200, train loss 0.842 -> 0.005, val 0.002, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-28000__write__third_sp__k10000__s0__lr0.03: 156s on H100, train loss 3.318 -> 2.791, val 2.775, site top-1 72.2, after 34.4
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-28000__write__v_third_sp__k100000__s0__lr0.00949: 90s on B200, train loss 3.045 -> 2.676, val 2.672, site top-1 94.1, after 38.8
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-28000__write__v_third_sp__k30000__s0__lr0.0173: 89s on B200, train loss 3.144 -> 2.712, val 2.705, site top-1 90.3, after 37.9
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-36000__control__none__k100000__s0__lr0.00949: 107s on B200, train loss 2.860 -> 2.726, val 2.725, site top-1 2.2, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-36000__control__none__kfull__s0__lr0.0003: 100s on B200, train loss 2.970 -> 2.708, val 2.708, site top-1 2.3, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-36000__read__v_third_sp__k1000__s0__lr0.0949: 178s on B200, train loss 0.823 -> 0.004, val 0.002, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-36000__read__v_third_sp__k100__s0__lr0.3: 124s on B200, train loss 0.883 -> 0.651, val 0.657, read acc 65.6
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-36000__read__v_third_sp__k10__s0__lr0.949: 110s on B200, train loss 0.906 -> 0.898, val 0.902, read acc 49.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-36000__write__v_third_sp__k100000__s0__lr0.00949: 90s on B200, train loss 3.048 -> 2.683, val 2.680, site top-1 92.7, after 38.7
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-36000__write__v_third_sp__k30000__s0__lr0.0173: 109s on B200, train loss 3.136 -> 2.725, val 2.717, site top-1 83.3, after 37.5
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-36000__write__v_third_sp__k3000__s0__lr0.0548: 100s on B200, train loss 3.281 -> 2.963, val 2.960, site top-1 20.0, after 35.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-4000__control__none__k100000__s0__lr0.00949: 151s on H100, train loss 2.614 -> 2.529, val 2.543, site top-1 1.9, after 0.1
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-4000__control__none__kfull__s0__lr0.0003: 150s on H100, train loss 2.684 -> 2.515, val 2.528, site top-1 2.0, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-4000__read__v_third_sp__k1000__s0__lr0.0949: 164s on H100, train loss 0.825 -> 0.002, val 0.002, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-4000__read__v_third_sp__k100__s0__lr0.3: 140s on B200, train loss 0.913 -> 0.651, val 0.660, read acc 72.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-4000__read__v_third_sp__k10__s0__lr0.949: 127s on H100, train loss 0.940 -> 0.868, val 0.863, read acc 51.8
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-4000__write__v_third_sp__k100000__s0__lr0.00949: 102s on B200, train loss 2.807 -> 2.490, val 2.501, site top-1 94.6, after 39.5
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-43000__control__none__k100000__s0__lr0.00949: 100s on B200, train loss 2.863 -> 2.726, val 2.725, site top-1 2.3, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-43000__read__v_third_sp__k1000__s0__lr0.0949: 183s on B200, train loss 0.819 -> 0.004, val 0.002, read acc 99.9
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-43000__read__v_third_sp__k100__s0__lr0.3: 148s on H100, train loss 0.884 -> 0.650, val 0.651, read acc 64.5
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-43000__read__v_third_sp__k10__s0__lr0.949: 126s on H200, train loss 0.903 -> 0.892, val 0.894, read acc 49.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-43000__write__v_third_sp__k3000__s0__lr0.0548: 92s on B200, train loss 3.280 -> 2.963, val 2.960, site top-1 19.0, after 35.4
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-8000__control__none__kfull__s0__lr0.0003: 150s on H100, train loss 2.801 -> 2.581, val 2.590, site top-1 2.0, after 0.2
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-8000__read__v_third_sp__k1000__s0__lr0.0949: 161s on H100, train loss 0.860 -> 0.005, val 0.002, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-8000__read__v_third_sp__k100__s0__lr0.3: 146s on H100, train loss 0.954 -> 0.646, val 0.658, read acc 70.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-8000__read__v_third_sp__k10__s0__lr0.949: 128s on H100, train loss 0.985 -> 0.904, val 0.899, read acc 53.7
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft-8000__write__v_third_sp__k3000__s0__lr0.0548: 131s on H200, train loss 3.117 -> 2.793, val 2.795, site top-1 24.6, after 36.9
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft__read__third_sp__k10000__s1__lr0.03: 158s on H100, train loss 0.795 -> 0.001, val 0.000, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft__read__third_sp__k1000__s1__lr0.0949: 157s on H200, train loss 0.878 -> 0.242, val 0.153, read acc 96.6
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft__read__third_sp__k100__s1__lr0.3: 138s on H200, train loss 0.937 -> 0.772, val 0.760, read acc 47.6
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft__read__third_sp__k300__s1__lr0.173: 146s on H200, train loss 0.904 -> 0.670, val 0.666, read acc 58.6
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft__read__third_sp__kfull__s1__lr0.0003: 159s on H200, train loss 0.800 -> 0.000, val 0.000, read acc 100.0
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft__write__third_sp__k100000__s1__lr0.00949: 132s on H200, train loss 3.169 -> 2.700, val 2.683, site top-1 94.6, after 36.8
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft__write__third_sp__k10000__s1__lr0.03: 92s on B200, train loss 3.333 -> 2.822, val 2.796, site top-1 72.6, after 34.4
+2026-12-02 10:05:34 JOB real/o3-7b-think-sft__write__third_sp__k30000__s1__lr0.0173: 132s on H200, train loss 3.265 -> 2.732, val 2.714, site top-1 93.0, after 36.1
+2026-12-02 10:05:34 CONTAINER done o3-7b-s1000 5/5 jobs, 720.0 s, H100  (152 containers pending)
+2026-12-02 10:05:35 CONTAINER done o3-7b-s1000 4/4 jobs, 640.7 s, H200  (151 containers pending)
+2026-12-02 10:05:35 CONTAINER done o3-7b-s2000 5/5 jobs, 673.7 s, H200  (150 containers pending)
+2026-12-02 10:05:35 CONTAINER done o3-7b-s2000 5/5 jobs, 719.7 s, H200  (149 containers pending)
+2026-12-02 10:05:35 CONTAINER done o3-7b-s2000 5/5 jobs, 730.2 s, H200  (148 containers pending)
+2026-12-02 10:05:35 CONTAINER done o3-7b-s2000 4/4 jobs, 758.1 s, H100  (147 containers pending)
+2026-12-02 10:05:36 CONTAINER done o3-7b-s5000 4/4 jobs, 666.5 s, H100  (146 containers pending)
+2026-12-02 10:05:36 CONTAINER done o3-7b-s11000 1/5 jobs, 174.9 s, H100  (145 containers pending)
+2026-12-02 10:05:36 CONTAINER done o3-7b-s11000 5/5 jobs, 705.8 s, H200  (144 containers pending)
+2026-12-02 10:05:37 CONTAINER done o3-7b-s11000 4/4 jobs, 647.0 s, H100  (143 containers pending)
+2026-12-02 10:05:37 CONTAINER done o3-7b-s25000 5/5 jobs, 655.1 s, H100  (142 containers pending)
+2026-12-02 10:05:37 CONTAINER done o3-7b-s25000 5/5 jobs, 744.3 s, H100  (141 containers pending)
+2026-12-02 10:05:37 CONTAINER done o3-7b-s25000 4/4 jobs, 690.5 s, H100  (140 containers pending)
+2026-12-02 10:05:37 CONTAINER done o3-7b-s25000 4/4 jobs, 731.4 s, H100  (139 containers pending)
+2026-12-02 10:05:37 CONTAINER done o3-7b-s56000 5/5 jobs, 740.3 s, H200  (138 containers pending)
+2026-12-02 10:05:38 CONTAINER done o3-7b-s56000 4/4 jobs, 653.7 s, H100  (137 containers pending)
+2026-12-02 10:05:38 CONTAINER done o3-7b-s126000 5/5 jobs, 699.1 s, H100  (136 containers pending)
+2026-12-02 10:05:38 CONTAINER done o3-7b-s126000 5/5 jobs, 732.3 s, H200  (135 containers pending)
+2026-12-02 10:05:38 CONTAINER done o3-7b-s126000 4/4 jobs, 656.1 s, H100  (134 containers pending)
+2026-12-02 10:05:38 CONTAINER done o3-7b-s282000 5/5 jobs, 710.9 s, H100  (133 containers pending)
+2026-12-02 10:05:39 CONTAINER done o3-7b-s282000 4/4 jobs, 652.8 s, H100  (132 containers pending)
+2026-12-02 10:05:39 CONTAINER done o3-7b-s631000 5/5 jobs, 722.8 s, H100  (131 containers pending)
+2026-12-02 10:05:39 CONTAINER done o3-7b-s631000 5/5 jobs, 603.5 s, B200  (130 containers pending)
+2026-12-02 10:05:39 CONTAINER done o3-7b-s631000 4/4 jobs, 643.0 s, H100  (129 containers pending)
+2026-12-02 10:05:39 CONTAINER done o3-7b-s1413814 1/5 jobs, 165.6 s, H100  (128 containers pending)
+2026-12-02 10:05:40 CONTAINER done o3-7b-s1413814 5/5 jobs, 707.7 s, H200  (127 containers pending)
+2026-12-02 10:05:40 CONTAINER done o3-7b-s1413814 5/5 jobs, 727.8 s, H200  (126 containers pending)
+2026-12-02 10:05:40 CONTAINER done o3-7b-s1413814 5/5 jobs, 740.5 s, H100  (125 containers pending)
+2026-12-02 10:05:40 CONTAINER done o3-7b-base 5/5 jobs, 660.7 s, H200  (124 containers pending)
+2026-12-02 10:05:40 CONTAINER done o3-7b-base 5/5 jobs, 665.1 s, B200  (123 containers pending)
+2026-12-02 10:05:40 CONTAINER done o3-7b-think-sft-1000 5/5 jobs, 730.3 s, H100  (122 containers pending)
+2026-12-02 10:05:41 CONTAINER done o3-7b-think-sft-1000 4/4 jobs, 685.1 s, H100  (121 containers pending)
+2026-12-02 10:05:41 CONTAINER done o3-7b-think-sft-2000 5/5 jobs, 697.8 s, H100  (120 containers pending)
+2026-12-02 10:05:41 CONTAINER done o3-7b-think-sft-2000 5/5 jobs, 723.2 s, B200  (119 containers pending)
+2026-12-02 10:05:41 CONTAINER done o3-7b-think-sft-2000 4/4 jobs, 670.2 s, H100  (118 containers pending)
+2026-12-02 10:05:42 CONTAINER done o3-7b-think-sft-4000 5/5 jobs, 685.5 s, B200  (117 containers pending)
+2026-12-02 10:05:42 CONTAINER done o3-7b-think-sft-4000 4/4 jobs, 636.2 s, H100  (116 containers pending)
+2026-12-02 10:05:42 CONTAINER done o3-7b-think-sft-8000 5/5 jobs, 676.3 s, H200  (115 containers pending)
+2026-12-02 10:05:42 CONTAINER done o3-7b-think-sft-8000 4/4 jobs, 651.0 s, H100  (114 containers pending)
+2026-12-02 10:05:42 CONTAINER done o3-7b-think-sft-12000 5/5 jobs, 670.6 s, H200  (113 containers pending)
+2026-12-02 10:05:43 CONTAINER done o3-7b-think-sft-12000 5/5 jobs, 742.5 s, H200  (112 containers pending)
+2026-12-02 10:05:43 CONTAINER done o3-7b-think-sft-12000 5/5 jobs, 756.5 s, H200  (111 containers pending)
+2026-12-02 10:05:43 CONTAINER done o3-7b-think-sft-12000 5/5 jobs, 746.3 s, H200  (110 containers pending)
+2026-12-02 10:05:43 CONTAINER done o3-7b-think-sft-12000 4/4 jobs, 618.9 s, H200  (109 containers pending)
+2026-12-02 10:05:43 CONTAINER done o3-7b-think-sft-20000 5/5 jobs, 729.6 s, H100  (108 containers pending)
+2026-12-02 10:05:43 CONTAINER done o3-7b-think-sft-20000 5/5 jobs, 734.6 s, H200  (107 containers pending)
+2026-12-02 10:05:43 CONTAINER done o3-7b-think-sft-20000 5/5 jobs, 733.6 s, H200  (106 containers pending)
+2026-12-02 10:05:44 CONTAINER done o3-7b-think-sft-28000 5/5 jobs, 745.5 s, H200  (105 containers pending)
+2026-12-02 10:05:44 CONTAINER done o3-7b-think-sft-28000 5/5 jobs, 606.9 s, B200  (104 containers pending)
+2026-12-02 10:05:44 CONTAINER done o3-7b-think-sft-28000 5/5 jobs, 602.1 s, B200  (103 containers pending)
+2026-12-02 10:05:44 CONTAINER done o3-7b-think-sft-28000 4/4 jobs, 688.0 s, B200  (102 containers pending)
+2026-12-02 10:05:44 CONTAINER done o3-7b-think-sft-36000 5/5 jobs, 684.8 s, B200  (101 containers pending)
+2026-12-02 10:05:44 CONTAINER done o3-7b-think-sft-36000 5/5 jobs, 713.6 s, B200  (100 containers pending)
+2026-12-02 10:05:44 CONTAINER done o3-7b-think-sft-36000 5/5 jobs, 705.1 s, B200  (99 containers pending)
+2026-12-02 10:05:44 CONTAINER done o3-7b-think-sft-36000 4/4 jobs, 639.2 s, B200  (98 containers pending)
+2026-12-02 10:05:44 CONTAINER done o3-7b-think-sft-43000 5/5 jobs, 663.8 s, B200  (97 containers pending)
+2026-12-02 10:05:45 CONTAINER done o3-7b-think-sft-43000 5/5 jobs, 749.1 s, H200  (96 containers pending)
+2026-12-02 10:05:45 CONTAINER done o3-7b-think-sft-43000 4/4 jobs, 628.8 s, B200  (95 containers pending)
+2026-12-02 10:05:45 CONTAINER done o3-7b-think-sft 5/5 jobs, 670.6 s, B200  (94 containers pending)
+2026-12-02 10:05:45 CONTAINER done o3-7b-think-sft 5/5 jobs, 709.8 s, H200  (93 containers pending)
+2026-12-02 10:05:45 CONTAINER done o3-7b-think-sft 5/5 jobs, 733.7 s, H200  (92 containers pending)
+2026-12-02 10:05:45 CONTAINER done o3-7b-think-sft 5/5 jobs, 744.5 s, H200  (91 containers pending)
+2026-12-02 10:05:45 CONTAINER done o3-7b-think-sft 4/4 jobs, 674.5 s, H100  (90 containers pending)
+2026-12-02 10:05:45 CONTAINER done o3-7b-think-sft 4/4 jobs, 627.7 s, H200  (89 containers pending)
+2026-12-02 10:05:46 CONTAINER done o3-7b-think-dpo 5/5 jobs, 744.6 s, H100  (88 containers pending)
+2026-12-02 10:05:46 CONTAINER done o3-7b-think-dpo 5/5 jobs, 716.2 s, B200  (87 containers pending)
+2026-12-02 10:05:46 CONTAINER done o3-7b-think-dpo 4/4 jobs, 667.0 s, H100  (86 containers pending)
+2026-12-02 10:05:46 CONTAINER done o3-7b-think-rl-50 5/5 jobs, 665.9 s, B200  (85 containers pending)
+2026-12-02 10:05:46 CONTAINER done o3-7b-think-rl-50 5/5 jobs, 699.7 s, H200  (84 containers pending)
+2026-12-02 10:05:46 CONTAINER done o3-7b-think-rl-50 5/5 jobs, 697.1 s, H200  (83 containers pending)
+2026-12-02 10:05:46 CONTAINER done o3-7b-think-rl-50 4/4 jobs, 646.9 s, H100  (82 containers pending)
+2026-12-02 10:05:47 CONTAINER done o3-7b-think-rl-100 5/5 jobs, 687.9 s, H200  (81 containers pending)
+2026-12-02 10:05:47 CONTAINER done o3-7b-think-rl-100 5/5 jobs, 700.0 s, H200  (80 containers pending)
+2026-12-02 10:05:47 CONTAINER done o3-7b-think-rl-100 4/4 jobs, 641.2 s, B200  (79 containers pending)
+2026-12-02 10:05:47 CONTAINER done o3-7b-think-rl-200 5/5 jobs, 672.9 s, H100  (78 containers pending)
+2026-12-02 10:05:47 CONTAINER done o3-7b-think-rl-200 5/5 jobs, 703.6 s, H200  (77 containers pending)
+2026-12-02 10:05:47 CONTAINER done o3-7b-think-rl-200 4/4 jobs, 729.8 s, B200  (76 containers pending)
+2026-12-02 10:05:47 CONTAINER done o3-7b-think-rl-400 5/5 jobs, 631.7 s, H200  (75 containers pending)
+2026-12-02 10:05:48 CONTAINER done o3-7b-think-rl-400 5/5 jobs, 703.6 s, H200  (74 containers pending)
+2026-12-02 10:05:48 CONTAINER done o3-7b-think-rl-400 5/5 jobs, 694.3 s, H200  (73 containers pending)
+2026-12-02 10:05:48 CONTAINER done o3-7b-think-rl-400 5/5 jobs, 696.4 s, H200  (72 containers pending)
+2026-12-02 10:05:48 CONTAINER done o3-7b-think-rl-400 4/4 jobs, 696.7 s, H100  (71 containers pending)
+2026-12-02 10:05:48 CONTAINER done o3-7b-think-rl-600 5/5 jobs, 623.8 s, H200  (70 containers pending)
+2026-12-02 10:05:48 CONTAINER done o3-7b-think-rl-600 5/5 jobs, 691.9 s, H200  (69 containers pending)
+2026-12-02 10:05:48 CONTAINER done o3-7b-think-rl-600 5/5 jobs, 684.2 s, H200  (68 containers pending)
+2026-12-02 10:05:48 CONTAINER done o3-7b-think-rl-600 5/5 jobs, 746.9 s, B200  (67 containers pending)
+2026-12-02 10:05:48 CONTAINER done o3-7b-think-rl-600 4/4 jobs, 636.2 s, H200  (66 containers pending)
+2026-12-02 10:05:49 CONTAINER done o3-7b-think-rl-800 5/5 jobs, 664.9 s, H200  (65 containers pending)
+2026-12-02 10:05:49 CONTAINER done o3-7b-think-rl-800 5/5 jobs, 699.8 s, H200  (64 containers pending)
+2026-12-02 10:05:49 CONTAINER done o3-7b-think-rl-800 5/5 jobs, 699.7 s, H200  (63 containers pending)
+2026-12-02 10:05:49 CONTAINER done o3-7b-think-rl-800 4/4 jobs, 701.5 s, H100  (62 containers pending)
+2026-12-02 10:05:49 CONTAINER done o3-7b-think-rl-1000 5/5 jobs, 723.8 s, H100  (61 containers pending)
+2026-12-02 10:05:49 CONTAINER done o3-7b-think-rl-1000 5/5 jobs, 717.9 s, H200  (60 containers pending)
+2026-12-02 10:05:49 CONTAINER done o3-7b-think-rl-1000 5/5 jobs, 738.0 s, H200  (59 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-1000 4/4 jobs, 635.7 s, H200  (58 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-1200 5/5 jobs, 677.4 s, H200  (57 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-1200 5/5 jobs, 729.3 s, H200  (56 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-1200 5/5 jobs, 724.8 s, H200  (55 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-1200 5/5 jobs, 660.8 s, B200  (54 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-1200 4/4 jobs, 615.1 s, H200  (53 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-final 5/5 jobs, 620.1 s, H200  (52 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-final 5/5 jobs, 708.7 s, H200  (51 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-final 5/5 jobs, 692.8 s, H200  (50 containers pending)
+2026-12-02 10:05:50 CONTAINER done o3-7b-think-rl-final 5/5 jobs, 686.8 s, H200  (49 containers pending)
+2026-12-02 10:05:51 CONTAINER done o3-7b-think-rl-final 4/4 jobs, 598.4 s, B200  (48 containers pending)
+2026-12-02 10:05:51 CONTAINER done o3-7b-think-rl-final 4/4 jobs, 697.8 s, H200  (47 containers pending)
+2026-12-02 10:05:51 CONTAINER done o3-7b-think-rl-final 4/4 jobs, 721.0 s, H100  (46 containers pending)
+2026-12-02 10:05:54 cost: finished $184.33, running now about $14.87 in 96 containers, billed $204.52; counted as $216.96 of $250; 46 calls not returned
+2026-12-02 10:07:12 JOB real/o3-7b-base__write__v_third_sp__k100000__s0__lr0.00949: 143s on H100, train loss 2.669 -> 2.389, val 2.406, site top-1 96.2, after 40.2
+2026-12-02 10:07:12 JOB real/o3-7b-base__write__v_third_sp__k10000__s0__lr0.03: 144s on H100, train loss 2.793 -> 2.452, val 2.466, site top-1 77.7, after 39.4
+2026-12-02 10:07:12 JOB real/o3-7b-s1000__read__v_third_sp__k100__s0__lr0.3: 168s on H100, train loss 3.427 -> 2.659, val 2.689, read acc 49.3
+2026-12-02 10:07:12 JOB real/o3-7b-s1000__read__v_third_sp__k10__s0__lr0.949: 138s on H100, train loss 3.511 -> 3.441, val 3.479, read acc 49.2
+2026-12-02 10:07:12 JOB real/o3-7b-s1000__write__v_third_sp__k3000__s0__lr0.0548: 142s on H100, train loss 5.090 -> 4.904, val 4.876, site top-1 15.3, after 10.3
+2026-12-02 10:07:12 JOB real/o3-7b-s11000__control__none__kfull__s0__lr0.0003: 168s on H100, train loss 2.952 -> 2.907, val 2.894, site top-1 2.9, after 1.3
+2026-12-02 10:07:12 JOB real/o3-7b-s11000__write__v_third_sp__k100000__s0__lr0.00949: 147s on H100, train loss 3.138 -> 2.866, val 2.855, site top-1 91.3, after 36.3
+2026-12-02 10:07:12 JOB real/o3-7b-s11000__write__v_third_sp__k30000__s0__lr0.0173: 130s on H200, train loss 3.197 -> 2.898, val 2.886, site top-1 84.8, after 35.6
+2026-12-02 10:07:12 JOB real/o3-7b-s11000__write__v_third_sp__k3000__s0__lr0.0548: 152s on H100, train loss 3.249 -> 3.113, val 3.092, site top-1 14.6, after 31.1
+2026-12-02 10:07:12 JOB real/o3-7b-s126000__write__v_third_sp__k100000__s0__lr0.00949: 143s on H100, train loss 2.806 -> 2.554, val 2.544, site top-1 93.9, after 39.2
+2026-12-02 10:07:12 JOB real/o3-7b-s126000__write__v_third_sp__k10000__s0__lr0.03: 148s on H100, train loss 2.876 -> 2.632, val 2.623, site top-1 69.0, after 37.9
+2026-12-02 10:07:12 JOB real/o3-7b-s126000__write__v_third_sp__k30000__s0__lr0.0173: 130s on H200, train loss 2.854 -> 2.584, val 2.572, site top-1 91.3, after 39.0
+2026-12-02 10:07:12 JOB real/o3-7b-s126000__write__v_third_sp__k3000__s0__lr0.0548: 144s on H100, train loss 2.887 -> 2.746, val 2.731, site top-1 33.9, after 36.0
+2026-12-02 10:07:12 JOB real/o3-7b-s1413814__write__third_sp__k100000__s1__lr0.00949: 146s on H100, train loss 2.625 -> 2.349, val 2.270, site top-1 93.2, after 40.9
+2026-12-02 10:07:12 JOB real/o3-7b-s1413814__write__third_sp__k10000__s0__lr0.01: 131s on H200, train loss 2.851 -> 2.404, val 2.348, site top-1 59.2, after 38.2
+2026-12-02 10:07:12 JOB real/o3-7b-s1413814__write__third_sp__k30000__s1__lr0.0173: 147s on H100, train loss 2.727 -> 2.372, val 2.290, site top-1 90.8, after 40.5
+2026-12-02 10:07:12 JOB real/o3-7b-s1413814__write__third_sp__kfull__s1__lr0.0003: 141s on H200, train loss 2.802 -> 2.323, val 2.244, site top-1 94.9, after 41.6
+2026-12-02 10:07:12 JOB real/o3-7b-s1413814__write__v_third_sp__k10000__s0__lr0.01: 142s on H100, train loss 2.683 -> 2.402, val 2.355, site top-1 68.0, after 40.0
+2026-12-02 10:07:12 JOB real/o3-7b-s2000__read__v_third_sp__k1000__s0__lr0.0949: 221s on H100, train loss 1.387 -> 0.016, val 0.016, read acc 99.9
+2026-12-02 10:07:12 JOB real/o3-7b-s2000__write__v_third_sp__k100000__s0__lr0.00949: 144s on H100, train loss 3.987 -> 3.656, val 3.652, site top-1 90.7, after 29.1
+2026-12-02 10:07:12 JOB real/o3-7b-s2000__write__v_third_sp__k10000__s0__lr0.03: 132s on H200, train loss 4.112 -> 3.797, val 3.789, site top-1 64.7, after 24.3
+2026-12-02 10:07:12 JOB real/o3-7b-s2000__write__v_third_sp__k30000__s0__lr0.0173: 132s on H200, train loss 4.057 -> 3.698, val 3.695, site top-1 83.9, after 26.5
+2026-12-02 10:07:12 JOB real/o3-7b-s25000__write__third_sp__k10000__s0__lr0.01: 144s on H100, train loss 3.216 -> 2.826, val 2.810, site top-1 44.2, after 34.7
+2026-12-02 10:07:12 JOB real/o3-7b-s25000__write__v_third_sp__k10000__s0__lr0.003: 144s on H100, train loss 3.099 -> 2.872, val 2.861, site top-1 33.4, after 34.3
+2026-12-02 10:07:12 JOB real/o3-7b-s25000__write__v_third_sp__k10000__s0__lr0.01: 142s on H100, train loss 3.096 -> 2.823, val 2.812, site top-1 58.5, after 34.9
+2026-12-02 10:07:12 JOB real/o3-7b-s282000__write__v_third_sp__k100000__s0__lr0.00949: 149s on H100, train loss 2.787 -> 2.505, val 2.502, site top-1 91.8, after 39.9
+2026-12-02 10:07:12 JOB real/o3-7b-s282000__write__v_third_sp__k10000__s0__lr0.03: 150s on H100, train loss 2.844 -> 2.602, val 2.596, site top-1 62.9, after 37.8
+2026-12-02 10:07:12 JOB real/o3-7b-s282000__write__v_third_sp__k30000__s0__lr0.0173: 141s on H100, train loss 2.826 -> 2.538, val 2.539, site top-1 80.0, after 39.1
+2026-12-02 10:07:12 JOB real/o3-7b-s282000__write__v_third_sp__k3000__s0__lr0.0548: 145s on H100, train loss 2.856 -> 2.713, val 2.703, site top-1 27.9, after 35.9
+2026-12-02 10:07:12 JOB real/o3-7b-s5000__write__v_third_sp__k100000__s0__lr0.00949: 145s on H100, train loss 3.334 -> 3.090, val 3.069, site top-1 92.7, after 34.1
+2026-12-02 10:07:12 JOB real/o3-7b-s5000__write__v_third_sp__k10000__s0__lr0.03: 145s on H100, train loss 3.433 -> 3.188, val 3.170, site top-1 69.6, after 31.2
+2026-12-02 10:07:12 JOB real/o3-7b-s5000__write__v_third_sp__k30000__s0__lr0.0173: 146s on H100, train loss 3.397 -> 3.121, val 3.100, site top-1 87.5, after 32.8
+2026-12-02 10:07:12 JOB real/o3-7b-s5000__write__v_third_sp__k3000__s0__lr0.0548: 144s on H100, train loss 3.449 -> 3.346, val 3.322, site top-1 15.7, after 29.1
+2026-12-02 10:07:12 JOB real/o3-7b-s56000__write__v_third_sp__k100000__s0__lr0.00949: 145s on H100, train loss 2.895 -> 2.620, val 2.611, site top-1 92.3, after 38.8
+2026-12-02 10:07:12 JOB real/o3-7b-s56000__write__v_third_sp__k10000__s0__lr0.03: 130s on H200, train loss 2.956 -> 2.712, val 2.699, site top-1 66.5, after 36.7
+2026-12-02 10:07:12 JOB real/o3-7b-s56000__write__v_third_sp__k30000__s0__lr0.0173: 143s on H100, train loss 2.935 -> 2.656, val 2.644, site top-1 82.0, after 38.2
+2026-12-02 10:07:12 JOB real/o3-7b-s56000__write__v_third_sp__k3000__s0__lr0.0548: 146s on H100, train loss 2.968 -> 2.828, val 2.818, site top-1 28.3, after 34.9
+2026-12-02 10:07:12 JOB real/o3-7b-s631000__write__v_third_sp__k10000__s0__lr0.03: 145s on H100, train loss 2.786 -> 2.523, val 2.500, site top-1 75.4, after 39.0
+2026-12-02 10:07:12 JOB real/o3-7b-s631000__write__v_third_sp__k30000__s0__lr0.0173: 144s on H100, train loss 2.758 -> 2.472, val 2.453, site top-1 88.7, after 39.5
+2026-12-02 10:07:12 JOB real/o3-7b-s631000__write__v_third_sp__k3000__s0__lr0.0548: 146s on H100, train loss 2.803 -> 2.652, val 2.625, site top-1 28.3, after 36.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-dpo__write__v_third_sp__k100000__s0__lr0.00949: 91s on B200, train loss 3.062 -> 2.683, val 2.682, site top-1 92.4, after 38.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-dpo__write__v_third_sp__k10000__s0__lr0.03: 144s on H100, train loss 3.235 -> 2.802, val 2.796, site top-1 67.1, after 36.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-dpo__write__v_third_sp__k30000__s0__lr0.0173: 142s on H100, train loss 3.156 -> 2.726, val 2.718, site top-1 82.5, after 38.0
+2026-12-02 10:07:12 JOB real/o3-7b-think-dpo__write__v_third_sp__k3000__s0__lr0.0548: 151s on H100, train loss 3.298 -> 2.971, val 2.970, site top-1 18.9, after 35.2
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-1000__write__v_third_sp__k100000__s0__lr0.00949: 131s on H200, train loss 3.069 -> 2.682, val 2.681, site top-1 93.6, after 39.0
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-1000__write__v_third_sp__k10000__s0__lr0.03: 141s on H100, train loss 3.242 -> 2.798, val 2.796, site top-1 66.6, after 36.6
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-1000__write__v_third_sp__k30000__s0__lr0.0173: 129s on H200, train loss 3.159 -> 2.723, val 2.717, site top-1 87.0, after 37.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-1000__write__v_third_sp__k3000__s0__lr0.0548: 140s on H100, train loss 3.310 -> 2.975, val 2.974, site top-1 18.7, after 35.2
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-100__read__v_third_sp__k10__s0__lr0.949: 169s on B200, train loss 0.878 -> 0.867, val 0.877, read acc 47.4
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-100__write__v_third_sp__k100000__s0__lr0.00949: 129s on H200, train loss 3.067 -> 2.683, val 2.681, site top-1 92.9, after 39.2
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-100__write__v_third_sp__k10000__s0__lr0.03: 128s on H200, train loss 3.240 -> 2.800, val 2.793, site top-1 65.5, after 36.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-1200__write__v_third_sp__k10000__s0__lr0.03: 130s on H200, train loss 3.243 -> 2.799, val 2.795, site top-1 67.8, after 36.6
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-1200__write__v_third_sp__k30000__s0__lr0.0173: 131s on H200, train loss 3.158 -> 2.722, val 2.715, site top-1 87.6, after 38.0
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-200__read__v_third_sp__k1000__s0__lr0.0949: 261s on B200, train loss 0.803 -> 0.003, val 0.004, read acc 99.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-200__write__v_third_sp__k100000__s0__lr0.00949: 129s on H200, train loss 3.062 -> 2.683, val 2.681, site top-1 92.4, after 39.1
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-200__write__v_third_sp__k30000__s0__lr0.0173: 146s on H100, train loss 3.155 -> 2.726, val 2.719, site top-1 82.9, after 37.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-400__read__v_third_sp__k1000__s0__lr0.0949: 201s on H100, train loss 0.799 -> 0.006, val 0.004, read acc 100.0
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-400__write__v_third_sp__k100000__s0__lr0.00949: 130s on H200, train loss 3.063 -> 2.684, val 2.681, site top-1 93.0, after 38.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-400__write__v_third_sp__k10000__s0__lr0.03: 128s on H200, train loss 3.235 -> 2.799, val 2.796, site top-1 67.1, after 36.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-400__write__v_third_sp__k30000__s0__lr0.0173: 128s on H200, train loss 3.159 -> 2.723, val 2.716, site top-1 85.1, after 37.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-50__write__v_third_sp__k100000__s0__lr0.00949: 130s on H200, train loss 3.063 -> 2.684, val 2.682, site top-1 92.4, after 38.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-50__write__v_third_sp__k10000__s0__lr0.03: 128s on H200, train loss 3.232 -> 2.799, val 2.796, site top-1 68.4, after 36.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-600__write__v_third_sp__k100000__s0__lr0.00949: 94s on B200, train loss 3.065 -> 2.682, val 2.680, site top-1 92.7, after 38.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-800__read__v_third_sp__k1000__s0__lr0.0949: 206s on H100, train loss 0.799 -> 0.004, val 0.001, read acc 100.0
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-800__write__v_third_sp__k100000__s0__lr0.00949: 130s on H200, train loss 3.068 -> 2.684, val 2.681, site top-1 92.3, after 38.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-800__write__v_third_sp__k10000__s0__lr0.03: 128s on H200, train loss 3.240 -> 2.801, val 2.795, site top-1 67.1, after 36.7
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-800__write__v_third_sp__k30000__s0__lr0.0173: 139s on H100, train loss 3.159 -> 2.724, val 2.717, site top-1 84.4, after 38.0
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-final__write__third_sp__k100000__s1__lr0.00949: 133s on H200, train loss 3.194 -> 2.699, val 2.683, site top-1 94.3, after 36.5
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-final__write__third_sp__k10000__s0__lr0.003: 131s on H200, train loss 3.446 -> 2.920, val 2.907, site top-1 10.5, after 30.2
+2026-12-02 10:07:12 JOB real/o3-7b-think-rl-final__write__third_sp__kfull__s1__lr0.0003: 151s on H100, train loss 3.366 -> 2.676, val 2.660, site top-1 93.8, after 37.0
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-1000__control__none__kfull__s0__lr0.0003: 156s on H100, train loss 2.569 -> 2.435, val 2.454, site top-1 2.2, after 0.1
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-1000__write__v_third_sp__k30000__s0__lr0.0173: 142s on H100, train loss 2.766 -> 2.424, val 2.441, site top-1 93.0, after 40.1
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-1000__write__v_third_sp__k3000__s0__lr0.0548: 142s on H100, train loss 2.839 -> 2.582, val 2.599, site top-1 34.0, after 37.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-12000__write__v_third_sp__k100000__s0__lr0.00949: 132s on H200, train loss 2.972 -> 2.599, val 2.598, site top-1 94.6, after 39.0
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-12000__write__v_third_sp__k10000__s0__lr0.03: 130s on H200, train loss 3.146 -> 2.695, val 2.689, site top-1 71.1, after 37.6
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-12000__write__v_third_sp__k30000__s0__lr0.0173: 130s on H200, train loss 3.069 -> 2.631, val 2.627, site top-1 87.7, after 38.5
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-20000__write__v_third_sp__k100000__s0__lr0.00949: 143s on H100, train loss 2.997 -> 2.644, val 2.640, site top-1 93.6, after 39.1
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-20000__write__v_third_sp__k10000__s0__lr0.03: 132s on H200, train loss 3.165 -> 2.744, val 2.735, site top-1 70.9, after 37.7
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-20000__write__v_third_sp__k30000__s0__lr0.0173: 130s on H200, train loss 3.086 -> 2.678, val 2.669, site top-1 88.8, after 38.3
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-20000__write__v_third_sp__k3000__s0__lr0.0548: 145s on H100, train loss 3.212 -> 2.895, val 2.894, site top-1 24.7, after 36.1
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-2000__write__v_third_sp__k10000__s0__lr0.03: 142s on H100, train loss 2.892 -> 2.526, val 2.538, site top-1 74.0, after 39.1
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-2000__write__v_third_sp__k30000__s0__lr0.0173: 144s on H100, train loss 2.839 -> 2.466, val 2.482, site top-1 90.6, after 40.1
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-28000__control__none__k100000__s0__lr0.00949: 154s on H100, train loss 2.857 -> 2.719, val 2.718, site top-1 2.3, after 0.2
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-28000__write__v_third_sp__k10000__s0__lr0.03: 130s on H200, train loss 3.224 -> 2.784, val 2.778, site top-1 68.5, after 36.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-36000__write__v_third_sp__k10000__s0__lr0.03: 101s on B200, train loss 3.216 -> 2.793, val 2.791, site top-1 65.5, after 36.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-4000__write__v_third_sp__k10000__s0__lr0.03: 142s on H100, train loss 2.946 -> 2.576, val 2.581, site top-1 77.4, after 38.8
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-4000__write__v_third_sp__k30000__s0__lr0.0173: 143s on H100, train loss 2.890 -> 2.514, val 2.522, site top-1 90.3, after 38.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-4000__write__v_third_sp__k3000__s0__lr0.0548: 145s on H100, train loss 2.979 -> 2.717, val 2.724, site top-1 26.6, after 36.6
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-43000__write__v_third_sp__k100000__s0__lr0.00949: 144s on H100, train loss 3.056 -> 2.682, val 2.681, site top-1 93.2, after 38.4
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-43000__write__v_third_sp__k30000__s0__lr0.0173: 133s on H200, train loss 3.144 -> 2.724, val 2.717, site top-1 83.9, after 37.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-8000__write__v_third_sp__k100000__s0__lr0.00949: 143s on H100, train loss 2.907 -> 2.557, val 2.565, site top-1 95.0, after 39.5
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-8000__write__v_third_sp__k10000__s0__lr0.03: 143s on H100, train loss 3.061 -> 2.649, val 2.648, site top-1 70.8, after 37.5
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft-8000__write__v_third_sp__k30000__s0__lr0.0173: 142s on H100, train loss 2.998 -> 2.587, val 2.591, site top-1 90.0, after 38.9
+2026-12-02 10:07:12 JOB real/o3-7b-think-sft__write__third_sp__kfull__s1__lr0.0003: 139s on H200, train loss 3.327 -> 2.674, val 2.659, site top-1 93.9, after 37.1
+2026-12-02 10:07:13 CONTAINER done o3-7b-s1000 5/5 jobs, 809.1 s, H100  (45 containers pending)
+2026-12-02 10:07:13 CONTAINER done o3-7b-s1000 5/5 jobs, 856.7 s, H100  (44 containers pending)
+2026-12-02 10:07:13 CONTAINER done o3-7b-s1000 5/5 jobs, 854.8 s, H100  (43 containers pending)
+2026-12-02 10:07:13 CONTAINER done o3-7b-s2000 5/5 jobs, 767.4 s, H100  (42 containers pending)
+2026-12-02 10:07:13 CONTAINER done o3-7b-s5000 5/5 jobs, 790.6 s, H100  (41 containers pending)
+2026-12-02 10:07:13 CONTAINER done o3-7b-s5000 5/5 jobs, 766.2 s, H100  (40 containers pending)
+2026-12-02 10:07:13 CONTAINER done o3-7b-s5000 5/5 jobs, 791.6 s, H100  (39 containers pending)
+2026-12-02 10:07:13 CONTAINER done o3-7b-s5000 5/5 jobs, 794.1 s, H100  (38 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s11000 5/5 jobs, 780.0 s, H100  (37 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s25000 5/5 jobs, 777.9 s, H100  (36 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s56000 5/5 jobs, 789.1 s, H100  (35 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s56000 5/5 jobs, 768.6 s, H100  (34 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s56000 5/5 jobs, 783.4 s, H100  (33 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s126000 5/5 jobs, 799.5 s, H100  (32 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s126000 5/5 jobs, 780.6 s, H100  (31 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s282000 5/5 jobs, 787.9 s, H100  (30 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s282000 5/5 jobs, 778.5 s, H100  (29 containers pending)
+2026-12-02 10:07:14 CONTAINER done o3-7b-s282000 5/5 jobs, 802.6 s, H100  (28 containers pending)
+2026-12-02 10:07:15 CONTAINER done o3-7b-s631000 5/5 jobs, 789.9 s, H100  (27 containers pending)
+2026-12-02 10:07:15 CONTAINER done o3-7b-s631000 5/5 jobs, 792.1 s, H100  (26 containers pending)
+2026-12-02 10:07:15 CONTAINER done o3-7b-s1413814 5/5 jobs, 762.2 s, H100  (25 containers pending)
+2026-12-02 10:07:15 CONTAINER done o3-7b-base 5/5 jobs, 789.6 s, H100  (24 containers pending)
+2026-12-02 10:07:15 CONTAINER done o3-7b-base 5/5 jobs, 778.7 s, H100  (23 containers pending)
+2026-12-02 10:07:15 CONTAINER done o3-7b-think-sft-1000 5/5 jobs, 808.3 s, H100  (22 containers pending)
+2026-12-02 10:07:15 CONTAINER done o3-7b-think-sft-1000 5/5 jobs, 834.9 s, H100  (21 containers pending)
+2026-12-02 10:07:16 CONTAINER done o3-7b-think-sft-2000 5/5 jobs, 781.0 s, H100  (20 containers pending)
+2026-12-02 10:07:16 CONTAINER done o3-7b-think-sft-2000 5/5 jobs, 826.6 s, H100  (19 containers pending)
+2026-12-02 10:07:16 CONTAINER done o3-7b-think-sft-4000 5/5 jobs, 778.3 s, H100  (18 containers pending)
+2026-12-02 10:07:16 CONTAINER done o3-7b-think-sft-4000 5/5 jobs, 781.5 s, H100  (17 containers pending)
+2026-12-02 10:07:16 CONTAINER done o3-7b-think-sft-4000 5/5 jobs, 771.5 s, H100  (16 containers pending)
+2026-12-02 10:07:16 CONTAINER done o3-7b-think-sft-8000 5/5 jobs, 808.7 s, H100  (15 containers pending)
+2026-12-02 10:07:16 CONTAINER done o3-7b-think-sft-8000 5/5 jobs, 791.4 s, H100  (14 containers pending)
+2026-12-02 10:07:16 CONTAINER done o3-7b-think-sft-8000 5/5 jobs, 817.1 s, H100  (13 containers pending)
+2026-12-02 10:07:16 CONTAINER done o3-7b-think-sft-20000 5/5 jobs, 787.5 s, H100  (12 containers pending)
+2026-12-02 10:07:17 CONTAINER done o3-7b-think-sft-36000 5/5 jobs, 762.4 s, B200  (11 containers pending)
+2026-12-02 10:07:17 CONTAINER done o3-7b-think-sft-43000 5/5 jobs, 792.0 s, H100  (10 containers pending)
+2026-12-02 10:07:17 CONTAINER done o3-7b-think-dpo 5/5 jobs, 806.6 s, H100  (9 containers pending)
+2026-12-02 10:07:17 CONTAINER done o3-7b-think-dpo 5/5 jobs, 805.3 s, H100  (8 containers pending)
+2026-12-02 10:07:17 CONTAINER done o3-7b-think-rl-50 5/5 jobs, 841.7 s, B200  (7 containers pending)
+2026-12-02 10:07:17 CONTAINER done o3-7b-think-rl-200 5/5 jobs, 770.1 s, H100  (6 containers pending)
+2026-12-02 10:07:17 CONTAINER done o3-7b-think-rl-800 5/5 jobs, 765.3 s, H100  (5 containers pending)
+2026-12-02 10:07:17 CONTAINER done o3-7b-think-rl-1000 5/5 jobs, 756.3 s, H100  (4 containers pending)
+2026-12-02 10:07:42 JOB real/o3-7b-s1000__write__v_third_sp__k100000__s0__lr0.00949: 145s on H100, train loss 4.894 -> 4.527, val 4.503, site top-1 90.7, after 21.7
+2026-12-02 10:07:42 JOB real/o3-7b-s1000__write__v_third_sp__k10000__s0__lr0.03: 145s on H100, train loss 5.041 -> 4.692, val 4.671, site top-1 69.9, after 15.7
+2026-12-02 10:07:42 JOB real/o3-7b-s1000__write__v_third_sp__k30000__s0__lr0.0173: 145s on H100, train loss 4.971 -> 4.592, val 4.573, site top-1 83.7, after 19.4
+2026-12-02 10:07:42 JOB real/o3-7b-think-rl-50__write__v_third_sp__k30000__s0__lr0.0173: 143s on B200, train loss 3.155 -> 2.725, val 2.718, site top-1 84.6, after 37.8
+2026-12-02 10:07:42 JOB real/o3-7b-think-sft-1000__write__v_third_sp__k100000__s0__lr0.00949: 146s on H100, train loss 2.692 -> 2.406, val 2.425, site top-1 95.8, after 40.4
+2026-12-02 10:07:42 JOB real/o3-7b-think-sft-1000__write__v_third_sp__k10000__s0__lr0.03: 144s on H100, train loss 2.813 -> 2.472, val 2.484, site top-1 82.4, after 39.4
+2026-12-02 10:07:43 CONTAINER done o3-7b-think-sft-1000 5/5 jobs, 876.2 s, H100  (3 containers pending)
+2026-12-02 10:07:43 CONTAINER done o3-7b-think-rl-100 5/5 jobs, 871.0 s, B200  (2 containers pending)
+2026-12-02 10:07:46 cost: finished $208.45, running now about $5.08 in 12 containers, billed $218.56; counted as $220.12 of $250; 2 calls not returned
+2026-12-02 10:08:11 JOB real/o3-7b-s11000__write__v_third_sp__k10000__s0__lr0.03: 145s on H100, train loss 3.232 -> 2.947, val 2.940, site top-1 71.2, after 34.1
+2026-12-02 10:08:11 JOB real/o3-7b-think-rl-100__write__v_third_sp__k30000__s0__lr0.0173: 151s on B200, train loss 3.160 -> 2.723, val 2.715, site top-1 85.4, after 38.2
+2026-12-02 10:08:11 JOB real/o3-7b-think-sft-28000__write__v_third_sp__k3000__s0__lr0.0548: 151s on H100, train loss 3.274 -> 2.956, val 2.954, site top-1 18.9, after 35.7
+2026-12-02 10:08:11 CONTAINER done o3-7b-s11000 2/5 jobs, 330.3 s, H100  (1 containers pending)
+2026-12-02 10:08:12 CONTAINER done o3-7b-think-sft-28000 5/5 jobs, 899.9 s, H100  (0 containers pending)
+2026-12-02 10:08:20 wait over (real): 869 jobs here, 0 containers pending; estimated $209.28 (jobs $184.31 + container overhead $24.97), billed so far $220.28
+2026-12-02 10:21:18 main finished: 795/795 jobs done, 0 failed; 163 containers at once (77 H100, 53 H200, 33 B200), 09:52:49 to 10:08:12; billed $220.78 for the whole experiment; scorer run (stats.json, 869 jobs, 0 errors); app stopped, Volume kept

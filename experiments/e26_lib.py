@@ -288,7 +288,7 @@ def k_half(points: dict, n_full: int, expected=()) -> dict:
                 **out,
                 "status": "interp",
                 "k_half": round(10**x, 1),
-                "log10_k_half": round(x, 4),
+                "log10_k_half": round(x, 6),
                 "between": [k0, k1],
             }
     return {**out, "status": "above"}

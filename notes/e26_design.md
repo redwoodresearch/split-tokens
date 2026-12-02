@@ -341,3 +341,30 @@ Calibration, score at k = 1,000 / 30,000 / whole adapter (3e-3, 3e-4); untrained
   as planned.
 - About 780 runs remain; projection for the whole experiment $215-225, in about 150 containers.
 
+## Amendment 4 (2 December 2026, after the main run; nothing here was decided before seeing results)
+
+Written after all 795 planned runs had finished and their results had been read. It records what
+was changed or added afterwards, so that a reader can tell it from what was fixed in advance.
+
+1. **Scoring script brought up to amendment 3.** `e26_stats.py` still listed the budgets of
+   amendment 2 and chose between whole-adapter runs by validation loss. It now lists the budgets
+   of amendment 3 and always takes the whole-adapter run at 3e-4. No value of the parameters needed
+   changes: every crossing of 75 lies between two budgets below the whole adapter.
+2. **A rounding step removed.** log10(parameters needed) was rounded to four decimals before
+   ranking, which tied two instruction-tuning checkpoints (533.3 and 533.2 parameters). It is now
+   rounded to six. Instruction-tuning reading: correlation +0.64 before, +0.62 after; no verdict
+   changes.
+3. **"Within 2%" of the untrained checkpoint's loss.** The design words the clean criterion in
+   both directions. Writing and control adapters lower the loss on ordinary text by up to 11%
+   after pretraining, because they are trained on text of the same kind. The report gives both
+   readings; the lead's reading counts only a rise as damage.
+4. **Which adapter the readers saw.** Only adapters that generated text could be read (budgets
+   1,000, 10,000, 100,000 and the whole adapter). At two places this differs from the smallest
+   adapter that reaches 75 (reading at the last pretraining checkpoint: 1,000 instead of 300;
+   writing at the second pretraining checkpoint: 100,000 instead of 30,000).
+5. **Follow-up reading of transcripts, not planned.** The reading adapter with 1,000 trained
+   parameters damaged the generated text at 29 of 31 checkpoints. To see whether that belongs to
+   reading or to the small budget, the readers were also given the reading adapter with every
+   parameter trained (930 more pairs, `results/e26_icft_olmo/readers_whole/`). No new training.
+6. **Not done.** The plot of the parameters needed for writing against E24's log-odds gap.
+

@@ -1,0 +1,4577 @@
+{
+ "note": "per job: the job's own seconds in its container (training, scoring, generation) at Modal's published per-second rate for the GPU type it was billed as, plus 2 cores and 24 GiB. Container overhead: the rest of each container's life (download, load, 30 s of start-up assumed) from what the containers returned. Containers that died without returning are not in the estimate; usd_billed (the workspace billing report for this app, by UTC day, which lags by some minutes) is the authority.",
+ "cap_usd": 250.0,
+ "rates_usd_per_s": {
+  "L40S": 0.000553,
+  "A100-40GB": 0.000608,
+  "A100-80GB": 0.000747,
+  "H100": 0.001192,
+  "H200": 0.001386,
+  "B200": 0.002081
+ },
+ "cpu_mem_usd_per_s": 7.947999999999999e-05,
+ "jobs": {
+  "dbg/o3-7b-s1413814__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 33.8,
+   "usd": 0.043
+  },
+  "dbg/o3-7b-s1413814__control__none__k1000__s0__lr0.0949__st30": {
+   "gpu": "H100",
+   "seconds": 30.3,
+   "usd": 0.0385
+  },
+  "dbg/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949__st30": {
+   "gpu": "H100",
+   "seconds": 54.6,
+   "usd": 0.0694
+  },
+  "dbg/o3-7b-s1413814__write__synth__k1000__s0__lr0.0949__st30": {
+   "gpu": "H100",
+   "seconds": 33.7,
+   "usd": 0.0428
+  },
+  "dbg/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003__st30": {
+   "gpu": "H100",
+   "seconds": 31.9,
+   "usd": 0.0406
+  },
+  "dbg2/o3-7b-s1413814__read__third__k1000__s0__lr0.0949__st3": {
+   "gpu": "H100",
+   "seconds": 41.4,
+   "usd": 0.0526
+  },
+  "dbg3/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949__st30": {
+   "gpu": "H100",
+   "seconds": 45.4,
+   "usd": 0.0577
+  },
+  "dbg3/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003__st30": {
+   "gpu": "H100",
+   "seconds": 30.3,
+   "usd": 0.0385
+  },
+  "dbg3/o3-7b-s2000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 48.2,
+   "usd": 0.0613
+  },
+  "dbg3/o3-7b-think-sft__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 46.2,
+   "usd": 0.0587
+  },
+  "dbg4/o3-7b-s1413814__read__synth__k10__s0__lr0.949__st30": {
+   "gpu": "H100",
+   "seconds": 27.6,
+   "usd": 0.0351
+  },
+  "dbg4/o3-7b-s1413814__read__synth__k10__s1__lr0.949__st30": {
+   "gpu": "H100",
+   "seconds": 22.4,
+   "usd": 0.0285
+  },
+  "dbg4/o3-7b-s1413814__read__synth__k30__s0__lr0.548__st30": {
+   "gpu": "H100",
+   "seconds": 23.4,
+   "usd": 0.0298
+  },
+  "dbg4/o3-7b-s1413814__read__synth__k30__s1__lr0.548__st30": {
+   "gpu": "H100",
+   "seconds": 23.6,
+   "usd": 0.03
+  },
+  "dbg4/o3-7b-s1413814__write__synth__k3000__s0__lr0.0548__st30": {
+   "gpu": "H100",
+   "seconds": 21.7,
+   "usd": 0.0276
+  },
+  "real/o3-7b-base__base__none__k0__s0__lr0": {
+   "gpu": "H200",
+   "seconds": 56.4,
+   "usd": 0.0827
+  },
+  "real/o3-7b-base__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 136.4,
+   "usd": 0.1999
+  },
+  "real/o3-7b-base__control__none__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 101.9,
+   "usd": 0.2202
+  },
+  "real/o3-7b-base__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 152.8,
+   "usd": 0.1943
+  },
+  "real/o3-7b-base__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 180.3,
+   "usd": 0.2292
+  },
+  "real/o3-7b-base__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 165.7,
+   "usd": 0.2428
+  },
+  "real/o3-7b-base__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 149.7,
+   "usd": 0.1903
+  },
+  "real/o3-7b-base__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 133.5,
+   "usd": 0.1697
+  },
+  "real/o3-7b-base__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "B200",
+   "seconds": 152.8,
+   "usd": 0.3301
+  },
+  "real/o3-7b-base__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "B200",
+   "seconds": 122.8,
+   "usd": 0.2653
+  },
+  "real/o3-7b-base__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 138.7,
+   "usd": 0.2997
+  },
+  "real/o3-7b-base__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 161.8,
+   "usd": 0.3496
+  },
+  "real/o3-7b-base__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 146.9,
+   "usd": 0.1868
+  },
+  "real/o3-7b-base__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 89.4,
+   "usd": 0.1931
+  },
+  "real/o3-7b-base__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 98.6,
+   "usd": 0.213
+  },
+  "real/o3-7b-base__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 139.1,
+   "usd": 0.2038
+  },
+  "real/o3-7b-base__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 152.5,
+   "usd": 0.1939
+  },
+  "real/o3-7b-base__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 144.0,
+   "usd": 0.1831
+  },
+  "real/o3-7b-base__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 94.6,
+   "usd": 0.2044
+  },
+  "real/o3-7b-base__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 156.9,
+   "usd": 0.1995
+  },
+  "real/o3-7b-base__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 143.3,
+   "usd": 0.1822
+  },
+  "real/o3-7b-base__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 143.8,
+   "usd": 0.1828
+  },
+  "real/o3-7b-base__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "B200",
+   "seconds": 93.7,
+   "usd": 0.2024
+  },
+  "real/o3-7b-base__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 132.7,
+   "usd": 0.1945
+  },
+  "real/o3-7b-s1000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 59.0,
+   "usd": 0.075
+  },
+  "real/o3-7b-s1000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 144.5,
+   "usd": 0.1837
+  },
+  "real/o3-7b-s1000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 140.5,
+   "usd": 0.2059
+  },
+  "real/o3-7b-s1000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 155.0,
+   "usd": 0.1971
+  },
+  "real/o3-7b-s1000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 178.3,
+   "usd": 0.2267
+  },
+  "real/o3-7b-s1000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 169.5,
+   "usd": 0.2155
+  },
+  "real/o3-7b-s1000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 172.9,
+   "usd": 0.2198
+  },
+  "real/o3-7b-s1000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 133.4,
+   "usd": 0.1696
+  },
+  "real/o3-7b-s1000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H200",
+   "seconds": 152.0,
+   "usd": 0.2228
+  },
+  "real/o3-7b-s1000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 153.6,
+   "usd": 0.1953
+  },
+  "real/o3-7b-s1000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 208.6,
+   "usd": 0.2652
+  },
+  "real/o3-7b-s1000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 163.4,
+   "usd": 0.2395
+  },
+  "real/o3-7b-s1000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 168.2,
+   "usd": 0.2139
+  },
+  "real/o3-7b-s1000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 138.3,
+   "usd": 0.1758
+  },
+  "real/o3-7b-s1000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 159.0,
+   "usd": 0.2022
+  },
+  "real/o3-7b-s1000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 148.3,
+   "usd": 0.1886
+  },
+  "real/o3-7b-s1000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 159.3,
+   "usd": 0.2025
+  },
+  "real/o3-7b-s1000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 146.4,
+   "usd": 0.1861
+  },
+  "real/o3-7b-s1000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 134.7,
+   "usd": 0.1974
+  },
+  "real/o3-7b-s1000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 161.6,
+   "usd": 0.2055
+  },
+  "real/o3-7b-s1000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 144.9,
+   "usd": 0.1842
+  },
+  "real/o3-7b-s1000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 144.8,
+   "usd": 0.1841
+  },
+  "real/o3-7b-s1000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 145.4,
+   "usd": 0.1849
+  },
+  "real/o3-7b-s1000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 141.8,
+   "usd": 0.1803
+  },
+  "real/o3-7b-s11000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 60.4,
+   "usd": 0.0768
+  },
+  "real/o3-7b-s11000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 147.3,
+   "usd": 0.1873
+  },
+  "real/o3-7b-s11000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 151.2,
+   "usd": 0.1922
+  },
+  "real/o3-7b-s11000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 167.5,
+   "usd": 0.213
+  },
+  "real/o3-7b-s11000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 178.7,
+   "usd": 0.2272
+  },
+  "real/o3-7b-s11000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 174.5,
+   "usd": 0.2219
+  },
+  "real/o3-7b-s11000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 151.3,
+   "usd": 0.1924
+  },
+  "real/o3-7b-s11000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 133.1,
+   "usd": 0.1692
+  },
+  "real/o3-7b-s11000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 158.4,
+   "usd": 0.2014
+  },
+  "real/o3-7b-s11000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 131.6,
+   "usd": 0.1929
+  },
+  "real/o3-7b-s11000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 165.5,
+   "usd": 0.2425
+  },
+  "real/o3-7b-s11000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 164.2,
+   "usd": 0.2088
+  },
+  "real/o3-7b-s11000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 148.4,
+   "usd": 0.1887
+  },
+  "real/o3-7b-s11000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 118.1,
+   "usd": 0.1731
+  },
+  "real/o3-7b-s11000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 139.1,
+   "usd": 0.2038
+  },
+  "real/o3-7b-s11000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 153.0,
+   "usd": 0.1945
+  },
+  "real/o3-7b-s11000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 153.5,
+   "usd": 0.1952
+  },
+  "real/o3-7b-s11000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 144.8,
+   "usd": 0.1841
+  },
+  "real/o3-7b-s11000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 141.6,
+   "usd": 0.18
+  },
+  "real/o3-7b-s11000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 158.8,
+   "usd": 0.2019
+  },
+  "real/o3-7b-s11000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 147.3,
+   "usd": 0.1873
+  },
+  "real/o3-7b-s11000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 145.0,
+   "usd": 0.1844
+  },
+  "real/o3-7b-s11000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 130.5,
+   "usd": 0.1912
+  },
+  "real/o3-7b-s11000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 152.3,
+   "usd": 0.1936
+  },
+  "real/o3-7b-s126000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 57.8,
+   "usd": 0.0735
+  },
+  "real/o3-7b-s126000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 146.6,
+   "usd": 0.1864
+  },
+  "real/o3-7b-s126000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 152.0,
+   "usd": 0.1933
+  },
+  "real/o3-7b-s126000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 153.7,
+   "usd": 0.1954
+  },
+  "real/o3-7b-s126000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 189.3,
+   "usd": 0.2407
+  },
+  "real/o3-7b-s126000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 170.6,
+   "usd": 0.2169
+  },
+  "real/o3-7b-s126000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 149.4,
+   "usd": 0.19
+  },
+  "real/o3-7b-s126000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 133.4,
+   "usd": 0.1696
+  },
+  "real/o3-7b-s126000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 161.7,
+   "usd": 0.2056
+  },
+  "real/o3-7b-s126000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 135.8,
+   "usd": 0.199
+  },
+  "real/o3-7b-s126000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 170.0,
+   "usd": 0.2491
+  },
+  "real/o3-7b-s126000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 168.2,
+   "usd": 0.2139
+  },
+  "real/o3-7b-s126000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 146.2,
+   "usd": 0.1859
+  },
+  "real/o3-7b-s126000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 120.2,
+   "usd": 0.1762
+  },
+  "real/o3-7b-s126000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 140.2,
+   "usd": 0.2055
+  },
+  "real/o3-7b-s126000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 150.1,
+   "usd": 0.1908
+  },
+  "real/o3-7b-s126000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 151.2,
+   "usd": 0.1922
+  },
+  "real/o3-7b-s126000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 145.6,
+   "usd": 0.1851
+  },
+  "real/o3-7b-s126000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 145.4,
+   "usd": 0.1849
+  },
+  "real/o3-7b-s126000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 156.3,
+   "usd": 0.1987
+  },
+  "real/o3-7b-s126000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 142.6,
+   "usd": 0.1813
+  },
+  "real/o3-7b-s126000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 147.7,
+   "usd": 0.1878
+  },
+  "real/o3-7b-s126000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 130.3,
+   "usd": 0.191
+  },
+  "real/o3-7b-s126000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 144.4,
+   "usd": 0.1836
+  },
+  "real/o3-7b-s1413814__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 27.8,
+   "usd": 0.0353
+  },
+  "real/o3-7b-s1413814__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 138.1,
+   "usd": 0.2024
+  },
+  "real/o3-7b-s1413814__control__none__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 136.0,
+   "usd": 0.1993
+  },
+  "real/o3-7b-s1413814__control__none__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 97.8,
+   "usd": 0.2113
+  },
+  "real/o3-7b-s1413814__read__third__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 176.4,
+   "usd": 0.2243
+  },
+  "real/o3-7b-s1413814__read__third__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 226.3,
+   "usd": 0.2877
+  },
+  "real/o3-7b-s1413814__read__third__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 222.8,
+   "usd": 0.2833
+  },
+  "real/o3-7b-s1413814__read__third__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 179.6,
+   "usd": 0.2284
+  },
+  "real/o3-7b-s1413814__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 173.1,
+   "usd": 0.2201
+  },
+  "real/o3-7b-s1413814__read__third_sp__k10000__s1__lr0.03": {
+   "gpu": "H200",
+   "seconds": 150.9,
+   "usd": 0.2211
+  },
+  "real/o3-7b-s1413814__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 178.5,
+   "usd": 0.227
+  },
+  "real/o3-7b-s1413814__read__third_sp__k1000__s1__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 166.3,
+   "usd": 0.2114
+  },
+  "real/o3-7b-s1413814__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 143.2,
+   "usd": 0.2099
+  },
+  "real/o3-7b-s1413814__read__third_sp__k100__s1__lr0.3": {
+   "gpu": "B200",
+   "seconds": 95.3,
+   "usd": 0.2059
+  },
+  "real/o3-7b-s1413814__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 132.1,
+   "usd": 0.168
+  },
+  "real/o3-7b-s1413814__read__third_sp__k10__s1__lr0.949": {
+   "gpu": "B200",
+   "seconds": 71.1,
+   "usd": 0.1536
+  },
+  "real/o3-7b-s1413814__read__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 165.8,
+   "usd": 0.2108
+  },
+  "real/o3-7b-s1413814__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "B200",
+   "seconds": 131.4,
+   "usd": 0.2839
+  },
+  "real/o3-7b-s1413814__read__third_sp__k300__s1__lr0.173": {
+   "gpu": "H100",
+   "seconds": 157.0,
+   "usd": 0.1996
+  },
+  "real/o3-7b-s1413814__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 132.7,
+   "usd": 0.1945
+  },
+  "real/o3-7b-s1413814__read__third_sp__k30__s1__lr0.548": {
+   "gpu": "H100",
+   "seconds": 135.1,
+   "usd": 0.1718
+  },
+  "real/o3-7b-s1413814__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 173.4,
+   "usd": 0.2205
+  },
+  "real/o3-7b-s1413814__read__third_sp__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 214.0,
+   "usd": 0.2721
+  },
+  "real/o3-7b-s1413814__read__third_sp__kfull__s1__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 158.2,
+   "usd": 0.2318
+  },
+  "real/o3-7b-s1413814__read__tword_af__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 192.6,
+   "usd": 0.2449
+  },
+  "real/o3-7b-s1413814__read__tword_af__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 185.0,
+   "usd": 0.2352
+  },
+  "real/o3-7b-s1413814__read__tword_af__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 215.6,
+   "usd": 0.2741
+  },
+  "real/o3-7b-s1413814__read__tword_af__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 193.6,
+   "usd": 0.2462
+  },
+  "real/o3-7b-s1413814__read__v_third__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 177.4,
+   "usd": 0.2256
+  },
+  "real/o3-7b-s1413814__read__v_third__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 189.8,
+   "usd": 0.2413
+  },
+  "real/o3-7b-s1413814__read__v_third__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 184.7,
+   "usd": 0.2348
+  },
+  "real/o3-7b-s1413814__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 235.6,
+   "usd": 0.2996
+  },
+  "real/o3-7b-s1413814__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 101.0,
+   "usd": 0.2182
+  },
+  "real/o3-7b-s1413814__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 126.3,
+   "usd": 0.1606
+  },
+  "real/o3-7b-s1413814__read__v_third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 177.3,
+   "usd": 0.2254
+  },
+  "real/o3-7b-s1413814__read__v_third_sp__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 178.0,
+   "usd": 0.2263
+  },
+  "real/o3-7b-s1413814__read__v_tword_af__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 180.0,
+   "usd": 0.2289
+  },
+  "real/o3-7b-s1413814__read__v_tword_af__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 191.3,
+   "usd": 0.2432
+  },
+  "real/o3-7b-s1413814__read__v_tword_af__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 216.5,
+   "usd": 0.2753
+  },
+  "real/o3-7b-s1413814__write__third__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 157.3,
+   "usd": 0.2
+  },
+  "real/o3-7b-s1413814__write__third__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 148.5,
+   "usd": 0.1888
+  },
+  "real/o3-7b-s1413814__write__third__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 164.3,
+   "usd": 0.2089
+  },
+  "real/o3-7b-s1413814__write__third__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 166.2,
+   "usd": 0.2113
+  },
+  "real/o3-7b-s1413814__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 158.2,
+   "usd": 0.2011
+  },
+  "real/o3-7b-s1413814__write__third_sp__k100000__s1__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 145.6,
+   "usd": 0.1851
+  },
+  "real/o3-7b-s1413814__write__third_sp__k10000__s0__lr0.003": {
+   "gpu": "B200",
+   "seconds": 87.5,
+   "usd": 0.189
+  },
+  "real/o3-7b-s1413814__write__third_sp__k10000__s0__lr0.01": {
+   "gpu": "H200",
+   "seconds": 130.8,
+   "usd": 0.1917
+  },
+  "real/o3-7b-s1413814__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 151.7,
+   "usd": 0.1929
+  },
+  "real/o3-7b-s1413814__write__third_sp__k10000__s1__lr0.03": {
+   "gpu": "B200",
+   "seconds": 93.1,
+   "usd": 0.2011
+  },
+  "real/o3-7b-s1413814__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 150.5,
+   "usd": 0.1914
+  },
+  "real/o3-7b-s1413814__write__third_sp__k1000__s1__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 89.0,
+   "usd": 0.1923
+  },
+  "real/o3-7b-s1413814__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 142.1,
+   "usd": 0.1807
+  },
+  "real/o3-7b-s1413814__write__third_sp__k30000__s1__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 147.0,
+   "usd": 0.1869
+  },
+  "real/o3-7b-s1413814__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 105.4,
+   "usd": 0.2277
+  },
+  "real/o3-7b-s1413814__write__third_sp__k3000__s1__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 143.7,
+   "usd": 0.1827
+  },
+  "real/o3-7b-s1413814__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 158.1,
+   "usd": 0.201
+  },
+  "real/o3-7b-s1413814__write__third_sp__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 165.4,
+   "usd": 0.2103
+  },
+  "real/o3-7b-s1413814__write__third_sp__kfull__s1__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 140.6,
+   "usd": 0.206
+  },
+  "real/o3-7b-s1413814__write__tword_af__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 180.2,
+   "usd": 0.2291
+  },
+  "real/o3-7b-s1413814__write__tword_af__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 176.4,
+   "usd": 0.2243
+  },
+  "real/o3-7b-s1413814__write__tword_af__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 199.0,
+   "usd": 0.253
+  },
+  "real/o3-7b-s1413814__write__tword_af__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 192.9,
+   "usd": 0.2453
+  },
+  "real/o3-7b-s1413814__write__v_third__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 167.4,
+   "usd": 0.2128
+  },
+  "real/o3-7b-s1413814__write__v_third__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 170.2,
+   "usd": 0.2164
+  },
+  "real/o3-7b-s1413814__write__v_third__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 167.2,
+   "usd": 0.2126
+  },
+  "real/o3-7b-s1413814__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 135.5,
+   "usd": 0.1986
+  },
+  "real/o3-7b-s1413814__write__v_third_sp__k10000__s0__lr0.003": {
+   "gpu": "B200",
+   "seconds": 94.3,
+   "usd": 0.2037
+  },
+  "real/o3-7b-s1413814__write__v_third_sp__k10000__s0__lr0.01": {
+   "gpu": "H100",
+   "seconds": 142.4,
+   "usd": 0.1811
+  },
+  "real/o3-7b-s1413814__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 143.8,
+   "usd": 0.1828
+  },
+  "real/o3-7b-s1413814__write__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 146.1,
+   "usd": 0.1858
+  },
+  "real/o3-7b-s1413814__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 132.1,
+   "usd": 0.1936
+  },
+  "real/o3-7b-s1413814__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 142.3,
+   "usd": 0.1809
+  },
+  "real/o3-7b-s1413814__write__v_third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 162.7,
+   "usd": 0.2069
+  },
+  "real/o3-7b-s1413814__write__v_third_sp__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 166.2,
+   "usd": 0.2113
+  },
+  "real/o3-7b-s1413814__write__v_tword_af__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 180.2,
+   "usd": 0.2291
+  },
+  "real/o3-7b-s1413814__write__v_tword_af__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 202.0,
+   "usd": 0.2568
+  },
+  "real/o3-7b-s1413814__write__v_tword_af__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 191.1,
+   "usd": 0.243
+  },
+  "real/o3-7b-s2000__base__none__k0__s0__lr0": {
+   "gpu": "H200",
+   "seconds": 59.2,
+   "usd": 0.0868
+  },
+  "real/o3-7b-s2000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 135.3,
+   "usd": 0.1983
+  },
+  "real/o3-7b-s2000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 154.5,
+   "usd": 0.1964
+  },
+  "real/o3-7b-s2000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 138.4,
+   "usd": 0.2028
+  },
+  "real/o3-7b-s2000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 165.8,
+   "usd": 0.243
+  },
+  "real/o3-7b-s2000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 176.2,
+   "usd": 0.2582
+  },
+  "real/o3-7b-s2000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 150.3,
+   "usd": 0.1911
+  },
+  "real/o3-7b-s2000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 125.6,
+   "usd": 0.1841
+  },
+  "real/o3-7b-s2000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 209.9,
+   "usd": 0.2669
+  },
+  "real/o3-7b-s2000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 136.0,
+   "usd": 0.1993
+  },
+  "real/o3-7b-s2000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 171.0,
+   "usd": 0.2506
+  },
+  "real/o3-7b-s2000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 220.6,
+   "usd": 0.2805
+  },
+  "real/o3-7b-s2000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 145.7,
+   "usd": 0.1853
+  },
+  "real/o3-7b-s2000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 121.5,
+   "usd": 0.1781
+  },
+  "real/o3-7b-s2000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 141.6,
+   "usd": 0.2075
+  },
+  "real/o3-7b-s2000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 139.8,
+   "usd": 0.2049
+  },
+  "real/o3-7b-s2000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 152.9,
+   "usd": 0.1944
+  },
+  "real/o3-7b-s2000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 132.2,
+   "usd": 0.1937
+  },
+  "real/o3-7b-s2000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 144.5,
+   "usd": 0.1837
+  },
+  "real/o3-7b-s2000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 157.1,
+   "usd": 0.1997
+  },
+  "real/o3-7b-s2000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 143.8,
+   "usd": 0.1828
+  },
+  "real/o3-7b-s2000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 131.7,
+   "usd": 0.193
+  },
+  "real/o3-7b-s2000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 132.5,
+   "usd": 0.1942
+  },
+  "real/o3-7b-s2000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 134.5,
+   "usd": 0.1971
+  },
+  "real/o3-7b-s25000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 25.8,
+   "usd": 0.0328
+  },
+  "real/o3-7b-s25000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 141.9,
+   "usd": 0.1804
+  },
+  "real/o3-7b-s25000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 153.9,
+   "usd": 0.1957
+  },
+  "real/o3-7b-s25000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 153.9,
+   "usd": 0.1957
+  },
+  "real/o3-7b-s25000__read__third__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 194.5,
+   "usd": 0.2473
+  },
+  "real/o3-7b-s25000__read__third__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 172.9,
+   "usd": 0.2198
+  },
+  "real/o3-7b-s25000__read__third__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 218.6,
+   "usd": 0.2779
+  },
+  "real/o3-7b-s25000__read__third__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 183.7,
+   "usd": 0.2336
+  },
+  "real/o3-7b-s25000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 166.9,
+   "usd": 0.2122
+  },
+  "real/o3-7b-s25000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 176.8,
+   "usd": 0.2248
+  },
+  "real/o3-7b-s25000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 173.1,
+   "usd": 0.2201
+  },
+  "real/o3-7b-s25000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 129.0,
+   "usd": 0.164
+  },
+  "real/o3-7b-s25000__read__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 171.9,
+   "usd": 0.2186
+  },
+  "real/o3-7b-s25000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 192.7,
+   "usd": 0.245
+  },
+  "real/o3-7b-s25000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 146.3,
+   "usd": 0.186
+  },
+  "real/o3-7b-s25000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 174.5,
+   "usd": 0.2219
+  },
+  "real/o3-7b-s25000__read__third_sp__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 186.9,
+   "usd": 0.2376
+  },
+  "real/o3-7b-s25000__read__tword_af__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 182.8,
+   "usd": 0.2324
+  },
+  "real/o3-7b-s25000__read__tword_af__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 178.0,
+   "usd": 0.2263
+  },
+  "real/o3-7b-s25000__read__tword_af__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 200.7,
+   "usd": 0.2552
+  },
+  "real/o3-7b-s25000__read__tword_af__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 199.3,
+   "usd": 0.2534
+  },
+  "real/o3-7b-s25000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 205.4,
+   "usd": 0.2612
+  },
+  "real/o3-7b-s25000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 167.4,
+   "usd": 0.2128
+  },
+  "real/o3-7b-s25000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 128.8,
+   "usd": 0.1638
+  },
+  "real/o3-7b-s25000__write__third__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 167.1,
+   "usd": 0.2125
+  },
+  "real/o3-7b-s25000__write__third__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 148.1,
+   "usd": 0.1883
+  },
+  "real/o3-7b-s25000__write__third__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 166.5,
+   "usd": 0.2117
+  },
+  "real/o3-7b-s25000__write__third__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 173.3,
+   "usd": 0.2203
+  },
+  "real/o3-7b-s25000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 163.4,
+   "usd": 0.2078
+  },
+  "real/o3-7b-s25000__write__third_sp__k10000__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 141.7,
+   "usd": 0.1802
+  },
+  "real/o3-7b-s25000__write__third_sp__k10000__s0__lr0.01": {
+   "gpu": "H100",
+   "seconds": 143.5,
+   "usd": 0.1825
+  },
+  "real/o3-7b-s25000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 155.6,
+   "usd": 0.1978
+  },
+  "real/o3-7b-s25000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 156.1,
+   "usd": 0.1985
+  },
+  "real/o3-7b-s25000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 145.4,
+   "usd": 0.1849
+  },
+  "real/o3-7b-s25000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 142.1,
+   "usd": 0.1807
+  },
+  "real/o3-7b-s25000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 162.9,
+   "usd": 0.2071
+  },
+  "real/o3-7b-s25000__write__third_sp__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 164.6,
+   "usd": 0.2093
+  },
+  "real/o3-7b-s25000__write__tword_af__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 179.9,
+   "usd": 0.2287
+  },
+  "real/o3-7b-s25000__write__tword_af__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 177.5,
+   "usd": 0.2257
+  },
+  "real/o3-7b-s25000__write__tword_af__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 196.5,
+   "usd": 0.2498
+  },
+  "real/o3-7b-s25000__write__tword_af__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 200.4,
+   "usd": 0.2548
+  },
+  "real/o3-7b-s25000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 144.7,
+   "usd": 0.184
+  },
+  "real/o3-7b-s25000__write__v_third_sp__k10000__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 143.9,
+   "usd": 0.183
+  },
+  "real/o3-7b-s25000__write__v_third_sp__k10000__s0__lr0.01": {
+   "gpu": "H100",
+   "seconds": 141.9,
+   "usd": 0.1804
+  },
+  "real/o3-7b-s25000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 142.5,
+   "usd": 0.1812
+  },
+  "real/o3-7b-s25000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 144.9,
+   "usd": 0.1842
+  },
+  "real/o3-7b-s25000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 142.1,
+   "usd": 0.1807
+  },
+  "real/o3-7b-s282000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 60.6,
+   "usd": 0.0771
+  },
+  "real/o3-7b-s282000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 147.8,
+   "usd": 0.1879
+  },
+  "real/o3-7b-s282000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 150.8,
+   "usd": 0.1917
+  },
+  "real/o3-7b-s282000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 152.2,
+   "usd": 0.1935
+  },
+  "real/o3-7b-s282000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 172.3,
+   "usd": 0.2191
+  },
+  "real/o3-7b-s282000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 175.7,
+   "usd": 0.2234
+  },
+  "real/o3-7b-s282000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 155.5,
+   "usd": 0.1977
+  },
+  "real/o3-7b-s282000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 131.4,
+   "usd": 0.1671
+  },
+  "real/o3-7b-s282000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 162.9,
+   "usd": 0.2071
+  },
+  "real/o3-7b-s282000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 144.3,
+   "usd": 0.1835
+  },
+  "real/o3-7b-s282000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 178.8,
+   "usd": 0.2273
+  },
+  "real/o3-7b-s282000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 168.3,
+   "usd": 0.214
+  },
+  "real/o3-7b-s282000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 151.5,
+   "usd": 0.1926
+  },
+  "real/o3-7b-s282000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 126.8,
+   "usd": 0.1612
+  },
+  "real/o3-7b-s282000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 149.9,
+   "usd": 0.1906
+  },
+  "real/o3-7b-s282000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 153.7,
+   "usd": 0.1954
+  },
+  "real/o3-7b-s282000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 156.7,
+   "usd": 0.1992
+  },
+  "real/o3-7b-s282000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 144.5,
+   "usd": 0.1837
+  },
+  "real/o3-7b-s282000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 144.5,
+   "usd": 0.1837
+  },
+  "real/o3-7b-s282000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 161.9,
+   "usd": 0.2059
+  },
+  "real/o3-7b-s282000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 148.6,
+   "usd": 0.1889
+  },
+  "real/o3-7b-s282000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 150.3,
+   "usd": 0.1911
+  },
+  "real/o3-7b-s282000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 141.4,
+   "usd": 0.1798
+  },
+  "real/o3-7b-s282000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 145.4,
+   "usd": 0.1849
+  },
+  "real/o3-7b-s5000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 69.9,
+   "usd": 0.0889
+  },
+  "real/o3-7b-s5000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 150.2,
+   "usd": 0.191
+  },
+  "real/o3-7b-s5000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 152.3,
+   "usd": 0.1936
+  },
+  "real/o3-7b-s5000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 153.3,
+   "usd": 0.1949
+  },
+  "real/o3-7b-s5000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 172.4,
+   "usd": 0.2192
+  },
+  "real/o3-7b-s5000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 223.1,
+   "usd": 0.2837
+  },
+  "real/o3-7b-s5000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 152.0,
+   "usd": 0.1933
+  },
+  "real/o3-7b-s5000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 131.3,
+   "usd": 0.1669
+  },
+  "real/o3-7b-s5000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 162.2,
+   "usd": 0.2062
+  },
+  "real/o3-7b-s5000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 144.7,
+   "usd": 0.184
+  },
+  "real/o3-7b-s5000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 183.1,
+   "usd": 0.2328
+  },
+  "real/o3-7b-s5000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 172.1,
+   "usd": 0.2188
+  },
+  "real/o3-7b-s5000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 149.5,
+   "usd": 0.1901
+  },
+  "real/o3-7b-s5000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 131.9,
+   "usd": 0.1677
+  },
+  "real/o3-7b-s5000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 154.8,
+   "usd": 0.1968
+  },
+  "real/o3-7b-s5000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 154.9,
+   "usd": 0.197
+  },
+  "real/o3-7b-s5000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 154.1,
+   "usd": 0.1959
+  },
+  "real/o3-7b-s5000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 145.3,
+   "usd": 0.1847
+  },
+  "real/o3-7b-s5000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 144.3,
+   "usd": 0.1835
+  },
+  "real/o3-7b-s5000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 158.9,
+   "usd": 0.202
+  },
+  "real/o3-7b-s5000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 144.7,
+   "usd": 0.184
+  },
+  "real/o3-7b-s5000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 144.7,
+   "usd": 0.184
+  },
+  "real/o3-7b-s5000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 146.1,
+   "usd": 0.1858
+  },
+  "real/o3-7b-s5000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 144.2,
+   "usd": 0.1833
+  },
+  "real/o3-7b-s56000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 69.5,
+   "usd": 0.0884
+  },
+  "real/o3-7b-s56000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 151.4,
+   "usd": 0.1925
+  },
+  "real/o3-7b-s56000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 145.6,
+   "usd": 0.1851
+  },
+  "real/o3-7b-s56000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 140.2,
+   "usd": 0.2055
+  },
+  "real/o3-7b-s56000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 182.0,
+   "usd": 0.2667
+  },
+  "real/o3-7b-s56000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 227.6,
+   "usd": 0.2894
+  },
+  "real/o3-7b-s56000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 147.6,
+   "usd": 0.1877
+  },
+  "real/o3-7b-s56000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 124.5,
+   "usd": 0.1825
+  },
+  "real/o3-7b-s56000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 161.2,
+   "usd": 0.205
+  },
+  "real/o3-7b-s56000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 143.0,
+   "usd": 0.1818
+  },
+  "real/o3-7b-s56000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 179.0,
+   "usd": 0.2276
+  },
+  "real/o3-7b-s56000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 162.7,
+   "usd": 0.2069
+  },
+  "real/o3-7b-s56000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 145.6,
+   "usd": 0.1851
+  },
+  "real/o3-7b-s56000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 126.6,
+   "usd": 0.161
+  },
+  "real/o3-7b-s56000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 152.4,
+   "usd": 0.1938
+  },
+  "real/o3-7b-s56000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 155.1,
+   "usd": 0.1972
+  },
+  "real/o3-7b-s56000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 150.9,
+   "usd": 0.1919
+  },
+  "real/o3-7b-s56000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 130.9,
+   "usd": 0.1918
+  },
+  "real/o3-7b-s56000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 142.2,
+   "usd": 0.1808
+  },
+  "real/o3-7b-s56000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 156.1,
+   "usd": 0.1985
+  },
+  "real/o3-7b-s56000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 145.4,
+   "usd": 0.1849
+  },
+  "real/o3-7b-s56000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 130.5,
+   "usd": 0.1912
+  },
+  "real/o3-7b-s56000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 143.4,
+   "usd": 0.1823
+  },
+  "real/o3-7b-s56000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 145.5,
+   "usd": 0.185
+  },
+  "real/o3-7b-s631000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 59.1,
+   "usd": 0.0751
+  },
+  "real/o3-7b-s631000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 147.3,
+   "usd": 0.1873
+  },
+  "real/o3-7b-s631000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 143.4,
+   "usd": 0.1823
+  },
+  "real/o3-7b-s631000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 153.3,
+   "usd": 0.1949
+  },
+  "real/o3-7b-s631000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 173.4,
+   "usd": 0.2205
+  },
+  "real/o3-7b-s631000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 173.1,
+   "usd": 0.2201
+  },
+  "real/o3-7b-s631000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 134.8,
+   "usd": 0.2912
+  },
+  "real/o3-7b-s631000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 129.2,
+   "usd": 0.1643
+  },
+  "real/o3-7b-s631000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 154.9,
+   "usd": 0.197
+  },
+  "real/o3-7b-s631000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 143.5,
+   "usd": 0.1825
+  },
+  "real/o3-7b-s631000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 181.0,
+   "usd": 0.2301
+  },
+  "real/o3-7b-s631000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 157.6,
+   "usd": 0.2004
+  },
+  "real/o3-7b-s631000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 111.3,
+   "usd": 0.2405
+  },
+  "real/o3-7b-s631000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 127.4,
+   "usd": 0.162
+  },
+  "real/o3-7b-s631000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 152.6,
+   "usd": 0.194
+  },
+  "real/o3-7b-s631000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 152.6,
+   "usd": 0.194
+  },
+  "real/o3-7b-s631000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 105.0,
+   "usd": 0.2269
+  },
+  "real/o3-7b-s631000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 144.7,
+   "usd": 0.184
+  },
+  "real/o3-7b-s631000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 140.7,
+   "usd": 0.1789
+  },
+  "real/o3-7b-s631000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 99.9,
+   "usd": 0.2158
+  },
+  "real/o3-7b-s631000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 90.4,
+   "usd": 0.1953
+  },
+  "real/o3-7b-s631000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 144.9,
+   "usd": 0.1842
+  },
+  "real/o3-7b-s631000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 143.8,
+   "usd": 0.1828
+  },
+  "real/o3-7b-s631000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 145.7,
+   "usd": 0.1853
+  },
+  "real/o3-7b-think-dpo__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 71.5,
+   "usd": 0.0909
+  },
+  "real/o3-7b-think-dpo__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 153.7,
+   "usd": 0.1954
+  },
+  "real/o3-7b-think-dpo__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 145.0,
+   "usd": 0.1844
+  },
+  "real/o3-7b-think-dpo__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 152.1,
+   "usd": 0.1934
+  },
+  "real/o3-7b-think-dpo__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 173.8,
+   "usd": 0.221
+  },
+  "real/o3-7b-think-dpo__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 175.9,
+   "usd": 0.2237
+  },
+  "real/o3-7b-think-dpo__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 139.4,
+   "usd": 0.3012
+  },
+  "real/o3-7b-think-dpo__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 129.4,
+   "usd": 0.1645
+  },
+  "real/o3-7b-think-dpo__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 155.7,
+   "usd": 0.198
+  },
+  "real/o3-7b-think-dpo__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 141.9,
+   "usd": 0.1804
+  },
+  "real/o3-7b-think-dpo__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 178.4,
+   "usd": 0.2268
+  },
+  "real/o3-7b-think-dpo__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 163.0,
+   "usd": 0.2073
+  },
+  "real/o3-7b-think-dpo__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 119.6,
+   "usd": 0.2584
+  },
+  "real/o3-7b-think-dpo__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 126.2,
+   "usd": 0.1605
+  },
+  "real/o3-7b-think-dpo__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 149.6,
+   "usd": 0.1902
+  },
+  "real/o3-7b-think-dpo__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 157.0,
+   "usd": 0.1996
+  },
+  "real/o3-7b-think-dpo__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 103.1,
+   "usd": 0.2227
+  },
+  "real/o3-7b-think-dpo__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 144.0,
+   "usd": 0.1831
+  },
+  "real/o3-7b-think-dpo__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 142.1,
+   "usd": 0.1807
+  },
+  "real/o3-7b-think-dpo__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 100.4,
+   "usd": 0.2169
+  },
+  "real/o3-7b-think-dpo__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 91.0,
+   "usd": 0.1966
+  },
+  "real/o3-7b-think-dpo__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 143.9,
+   "usd": 0.183
+  },
+  "real/o3-7b-think-dpo__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 142.2,
+   "usd": 0.1808
+  },
+  "real/o3-7b-think-dpo__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 151.2,
+   "usd": 0.1922
+  },
+  "real/o3-7b-think-rl-1000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 56.3,
+   "usd": 0.0716
+  },
+  "real/o3-7b-think-rl-1000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 141.7,
+   "usd": 0.1802
+  },
+  "real/o3-7b-think-rl-1000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 137.1,
+   "usd": 0.2009
+  },
+  "real/o3-7b-think-rl-1000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 147.3,
+   "usd": 0.1873
+  },
+  "real/o3-7b-think-rl-1000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 163.1,
+   "usd": 0.2074
+  },
+  "real/o3-7b-think-rl-1000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 166.5,
+   "usd": 0.2117
+  },
+  "real/o3-7b-think-rl-1000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 155.0,
+   "usd": 0.2271
+  },
+  "real/o3-7b-think-rl-1000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 124.0,
+   "usd": 0.1577
+  },
+  "real/o3-7b-think-rl-1000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H200",
+   "seconds": 169.6,
+   "usd": 0.2485
+  },
+  "real/o3-7b-think-rl-1000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 133.5,
+   "usd": 0.1956
+  },
+  "real/o3-7b-think-rl-1000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 165.2,
+   "usd": 0.2421
+  },
+  "real/o3-7b-think-rl-1000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 167.5,
+   "usd": 0.2455
+  },
+  "real/o3-7b-think-rl-1000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 136.0,
+   "usd": 0.1993
+  },
+  "real/o3-7b-think-rl-1000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 115.9,
+   "usd": 0.1698
+  },
+  "real/o3-7b-think-rl-1000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 138.5,
+   "usd": 0.203
+  },
+  "real/o3-7b-think-rl-1000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 146.4,
+   "usd": 0.1861
+  },
+  "real/o3-7b-think-rl-1000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 142.1,
+   "usd": 0.2082
+  },
+  "real/o3-7b-think-rl-1000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 139.2,
+   "usd": 0.177
+  },
+  "real/o3-7b-think-rl-1000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 131.2,
+   "usd": 0.1923
+  },
+  "real/o3-7b-think-rl-1000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 143.5,
+   "usd": 0.2103
+  },
+  "real/o3-7b-think-rl-1000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 131.0,
+   "usd": 0.192
+  },
+  "real/o3-7b-think-rl-1000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 140.9,
+   "usd": 0.1792
+  },
+  "real/o3-7b-think-rl-1000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 128.6,
+   "usd": 0.1885
+  },
+  "real/o3-7b-think-rl-1000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 140.3,
+   "usd": 0.1784
+  },
+  "real/o3-7b-think-rl-100__base__none__k0__s0__lr0": {
+   "gpu": "B200",
+   "seconds": 61.2,
+   "usd": 0.1322
+  },
+  "real/o3-7b-think-rl-100__control__none__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 101.6,
+   "usd": 0.2195
+  },
+  "real/o3-7b-think-rl-100__control__none__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 103.1,
+   "usd": 0.2227
+  },
+  "real/o3-7b-think-rl-100__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 135.8,
+   "usd": 0.199
+  },
+  "real/o3-7b-think-rl-100__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 159.1,
+   "usd": 0.2332
+  },
+  "real/o3-7b-think-rl-100__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 178.8,
+   "usd": 0.3863
+  },
+  "real/o3-7b-think-rl-100__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 134.8,
+   "usd": 0.1975
+  },
+  "real/o3-7b-think-rl-100__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 117.3,
+   "usd": 0.1719
+  },
+  "real/o3-7b-think-rl-100__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "B200",
+   "seconds": 150.6,
+   "usd": 0.3254
+  },
+  "real/o3-7b-think-rl-100__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "B200",
+   "seconds": 160.6,
+   "usd": 0.347
+  },
+  "real/o3-7b-think-rl-100__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 189.5,
+   "usd": 0.4094
+  },
+  "real/o3-7b-think-rl-100__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 151.5,
+   "usd": 0.3273
+  },
+  "real/o3-7b-think-rl-100__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 130.6,
+   "usd": 0.1914
+  },
+  "real/o3-7b-think-rl-100__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 168.6,
+   "usd": 0.3643
+  },
+  "real/o3-7b-think-rl-100__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 163.3,
+   "usd": 0.3528
+  },
+  "real/o3-7b-think-rl-100__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 103.3,
+   "usd": 0.2232
+  },
+  "real/o3-7b-think-rl-100__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 138.4,
+   "usd": 0.2028
+  },
+  "real/o3-7b-think-rl-100__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 128.5,
+   "usd": 0.1883
+  },
+  "real/o3-7b-think-rl-100__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 85.1,
+   "usd": 0.1839
+  },
+  "real/o3-7b-think-rl-100__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 139.5,
+   "usd": 0.2044
+  },
+  "real/o3-7b-think-rl-100__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 129.1,
+   "usd": 0.1892
+  },
+  "real/o3-7b-think-rl-100__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 127.9,
+   "usd": 0.1874
+  },
+  "real/o3-7b-think-rl-100__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "B200",
+   "seconds": 150.9,
+   "usd": 0.326
+  },
+  "real/o3-7b-think-rl-100__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 90.7,
+   "usd": 0.196
+  },
+  "real/o3-7b-think-rl-1200__base__none__k0__s0__lr0": {
+   "gpu": "H200",
+   "seconds": 59.3,
+   "usd": 0.0869
+  },
+  "real/o3-7b-think-rl-1200__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 134.2,
+   "usd": 0.1967
+  },
+  "real/o3-7b-think-rl-1200__control__none__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 136.2,
+   "usd": 0.1996
+  },
+  "real/o3-7b-think-rl-1200__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 138.9,
+   "usd": 0.2036
+  },
+  "real/o3-7b-think-rl-1200__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 171.0,
+   "usd": 0.2506
+  },
+  "real/o3-7b-think-rl-1200__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 178.8,
+   "usd": 0.262
+  },
+  "real/o3-7b-think-rl-1200__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 127.9,
+   "usd": 0.2763
+  },
+  "real/o3-7b-think-rl-1200__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 121.0,
+   "usd": 0.1773
+  },
+  "real/o3-7b-think-rl-1200__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H200",
+   "seconds": 152.4,
+   "usd": 0.2233
+  },
+  "real/o3-7b-think-rl-1200__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 133.0,
+   "usd": 0.1949
+  },
+  "real/o3-7b-think-rl-1200__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 166.8,
+   "usd": 0.2444
+  },
+  "real/o3-7b-think-rl-1200__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 161.8,
+   "usd": 0.2371
+  },
+  "real/o3-7b-think-rl-1200__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 118.7,
+   "usd": 0.2564
+  },
+  "real/o3-7b-think-rl-1200__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 117.9,
+   "usd": 0.1728
+  },
+  "real/o3-7b-think-rl-1200__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 138.9,
+   "usd": 0.2036
+  },
+  "real/o3-7b-think-rl-1200__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 137.0,
+   "usd": 0.2008
+  },
+  "real/o3-7b-think-rl-1200__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 96.9,
+   "usd": 0.2094
+  },
+  "real/o3-7b-think-rl-1200__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 130.3,
+   "usd": 0.191
+  },
+  "real/o3-7b-think-rl-1200__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 128.3,
+   "usd": 0.188
+  },
+  "real/o3-7b-think-rl-1200__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 95.5,
+   "usd": 0.2063
+  },
+  "real/o3-7b-think-rl-1200__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 88.4,
+   "usd": 0.191
+  },
+  "real/o3-7b-think-rl-1200__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 130.4,
+   "usd": 0.1911
+  },
+  "real/o3-7b-think-rl-1200__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 131.0,
+   "usd": 0.192
+  },
+  "real/o3-7b-think-rl-1200__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 129.6,
+   "usd": 0.1899
+  },
+  "real/o3-7b-think-rl-200__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 56.4,
+   "usd": 0.0717
+  },
+  "real/o3-7b-think-rl-200__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 142.7,
+   "usd": 0.1814
+  },
+  "real/o3-7b-think-rl-200__control__none__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 138.3,
+   "usd": 0.2988
+  },
+  "real/o3-7b-think-rl-200__control__none__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 94.3,
+   "usd": 0.2037
+  },
+  "real/o3-7b-think-rl-200__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 110.3,
+   "usd": 0.2383
+  },
+  "real/o3-7b-think-rl-200__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 163.8,
+   "usd": 0.2083
+  },
+  "real/o3-7b-think-rl-200__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 134.8,
+   "usd": 0.1975
+  },
+  "real/o3-7b-think-rl-200__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 91.9,
+   "usd": 0.1985
+  },
+  "real/o3-7b-think-rl-200__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "B200",
+   "seconds": 186.1,
+   "usd": 0.4021
+  },
+  "real/o3-7b-think-rl-200__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 138.5,
+   "usd": 0.1761
+  },
+  "real/o3-7b-think-rl-200__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 176.0,
+   "usd": 0.2238
+  },
+  "real/o3-7b-think-rl-200__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 260.9,
+   "usd": 0.5637
+  },
+  "real/o3-7b-think-rl-200__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 129.7,
+   "usd": 0.1901
+  },
+  "real/o3-7b-think-rl-200__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 125.1,
+   "usd": 0.1591
+  },
+  "real/o3-7b-think-rl-200__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 152.0,
+   "usd": 0.1933
+  },
+  "real/o3-7b-think-rl-200__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 146.6,
+   "usd": 0.1864
+  },
+  "real/o3-7b-think-rl-200__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 139.5,
+   "usd": 0.2044
+  },
+  "real/o3-7b-think-rl-200__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "B200",
+   "seconds": 86.6,
+   "usd": 0.1871
+  },
+  "real/o3-7b-think-rl-200__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 105.4,
+   "usd": 0.2277
+  },
+  "real/o3-7b-think-rl-200__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 141.3,
+   "usd": 0.2071
+  },
+  "real/o3-7b-think-rl-200__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 129.1,
+   "usd": 0.1892
+  },
+  "real/o3-7b-think-rl-200__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 90.0,
+   "usd": 0.1944
+  },
+  "real/o3-7b-think-rl-200__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 145.9,
+   "usd": 0.1855
+  },
+  "real/o3-7b-think-rl-200__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 141.2,
+   "usd": 0.1795
+  },
+  "real/o3-7b-think-rl-400__base__none__k0__s0__lr0": {
+   "gpu": "H200",
+   "seconds": 55.5,
+   "usd": 0.0813
+  },
+  "real/o3-7b-think-rl-400__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 131.3,
+   "usd": 0.1924
+  },
+  "real/o3-7b-think-rl-400__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 148.0,
+   "usd": 0.1882
+  },
+  "real/o3-7b-think-rl-400__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 136.3,
+   "usd": 0.1997
+  },
+  "real/o3-7b-think-rl-400__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 171.1,
+   "usd": 0.2507
+  },
+  "real/o3-7b-think-rl-400__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 160.9,
+   "usd": 0.2358
+  },
+  "real/o3-7b-think-rl-400__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 135.2,
+   "usd": 0.1981
+  },
+  "real/o3-7b-think-rl-400__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 118.2,
+   "usd": 0.1732
+  },
+  "real/o3-7b-think-rl-400__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 184.2,
+   "usd": 0.2342
+  },
+  "real/o3-7b-think-rl-400__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 129.4,
+   "usd": 0.1896
+  },
+  "real/o3-7b-think-rl-400__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 165.2,
+   "usd": 0.2421
+  },
+  "real/o3-7b-think-rl-400__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 201.3,
+   "usd": 0.2559
+  },
+  "real/o3-7b-think-rl-400__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 130.0,
+   "usd": 0.1905
+  },
+  "real/o3-7b-think-rl-400__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 113.6,
+   "usd": 0.1665
+  },
+  "real/o3-7b-think-rl-400__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 137.1,
+   "usd": 0.2009
+  },
+  "real/o3-7b-think-rl-400__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 135.2,
+   "usd": 0.1981
+  },
+  "real/o3-7b-think-rl-400__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 137.5,
+   "usd": 0.2015
+  },
+  "real/o3-7b-think-rl-400__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 128.1,
+   "usd": 0.1877
+  },
+  "real/o3-7b-think-rl-400__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 139.5,
+   "usd": 0.1774
+  },
+  "real/o3-7b-think-rl-400__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 139.9,
+   "usd": 0.205
+  },
+  "real/o3-7b-think-rl-400__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 130.0,
+   "usd": 0.1905
+  },
+  "real/o3-7b-think-rl-400__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 128.5,
+   "usd": 0.1883
+  },
+  "real/o3-7b-think-rl-400__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 128.0,
+   "usd": 0.1876
+  },
+  "real/o3-7b-think-rl-400__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 127.7,
+   "usd": 0.1871
+  },
+  "real/o3-7b-think-rl-50__base__none__k0__s0__lr0": {
+   "gpu": "B200",
+   "seconds": 63.3,
+   "usd": 0.1368
+  },
+  "real/o3-7b-think-rl-50__control__none__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 100.5,
+   "usd": 0.2171
+  },
+  "real/o3-7b-think-rl-50__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 152.4,
+   "usd": 0.1938
+  },
+  "real/o3-7b-think-rl-50__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 136.5,
+   "usd": 0.2
+  },
+  "real/o3-7b-think-rl-50__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 168.5,
+   "usd": 0.2469
+  },
+  "real/o3-7b-think-rl-50__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 178.6,
+   "usd": 0.3859
+  },
+  "real/o3-7b-think-rl-50__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 135.5,
+   "usd": 0.1986
+  },
+  "real/o3-7b-think-rl-50__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 117.6,
+   "usd": 0.1723
+  },
+  "real/o3-7b-think-rl-50__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 154.4,
+   "usd": 0.1963
+  },
+  "real/o3-7b-think-rl-50__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "B200",
+   "seconds": 152.5,
+   "usd": 0.3295
+  },
+  "real/o3-7b-think-rl-50__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 182.7,
+   "usd": 0.3947
+  },
+  "real/o3-7b-think-rl-50__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 160.9,
+   "usd": 0.2046
+  },
+  "real/o3-7b-think-rl-50__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 131.2,
+   "usd": 0.1923
+  },
+  "real/o3-7b-think-rl-50__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 166.6,
+   "usd": 0.3599
+  },
+  "real/o3-7b-think-rl-50__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 152.9,
+   "usd": 0.3303
+  },
+  "real/o3-7b-think-rl-50__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 100.4,
+   "usd": 0.2169
+  },
+  "real/o3-7b-think-rl-50__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 139.7,
+   "usd": 0.2047
+  },
+  "real/o3-7b-think-rl-50__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 128.7,
+   "usd": 0.1886
+  },
+  "real/o3-7b-think-rl-50__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 148.5,
+   "usd": 0.1888
+  },
+  "real/o3-7b-think-rl-50__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 141.3,
+   "usd": 0.2071
+  },
+  "real/o3-7b-think-rl-50__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 129.5,
+   "usd": 0.1898
+  },
+  "real/o3-7b-think-rl-50__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 128.0,
+   "usd": 0.1876
+  },
+  "real/o3-7b-think-rl-50__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "B200",
+   "seconds": 143.0,
+   "usd": 0.3089
+  },
+  "real/o3-7b-think-rl-50__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 96.0,
+   "usd": 0.2074
+  },
+  "real/o3-7b-think-rl-600__base__none__k0__s0__lr0": {
+   "gpu": "H200",
+   "seconds": 55.7,
+   "usd": 0.0816
+  },
+  "real/o3-7b-think-rl-600__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 129.5,
+   "usd": 0.1898
+  },
+  "real/o3-7b-think-rl-600__control__none__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 139.1,
+   "usd": 0.2038
+  },
+  "real/o3-7b-think-rl-600__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 135.7,
+   "usd": 0.1989
+  },
+  "real/o3-7b-think-rl-600__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 158.3,
+   "usd": 0.232
+  },
+  "real/o3-7b-think-rl-600__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 154.4,
+   "usd": 0.2263
+  },
+  "real/o3-7b-think-rl-600__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 168.9,
+   "usd": 0.3649
+  },
+  "real/o3-7b-think-rl-600__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 117.8,
+   "usd": 0.1726
+  },
+  "real/o3-7b-think-rl-600__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H200",
+   "seconds": 159.7,
+   "usd": 0.234
+  },
+  "real/o3-7b-think-rl-600__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 127.8,
+   "usd": 0.1873
+  },
+  "real/o3-7b-think-rl-600__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 159.8,
+   "usd": 0.2342
+  },
+  "real/o3-7b-think-rl-600__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 184.2,
+   "usd": 0.2699
+  },
+  "real/o3-7b-think-rl-600__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 133.8,
+   "usd": 0.2891
+  },
+  "real/o3-7b-think-rl-600__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 111.6,
+   "usd": 0.1635
+  },
+  "real/o3-7b-think-rl-600__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 133.7,
+   "usd": 0.1959
+  },
+  "real/o3-7b-think-rl-600__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 133.7,
+   "usd": 0.1959
+  },
+  "real/o3-7b-think-rl-600__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 113.5,
+   "usd": 0.2452
+  },
+  "real/o3-7b-think-rl-600__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 127.5,
+   "usd": 0.1868
+  },
+  "real/o3-7b-think-rl-600__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 129.1,
+   "usd": 0.1892
+  },
+  "real/o3-7b-think-rl-600__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 100.0,
+   "usd": 0.216
+  },
+  "real/o3-7b-think-rl-600__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 94.5,
+   "usd": 0.2042
+  },
+  "real/o3-7b-think-rl-600__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 128.9,
+   "usd": 0.1889
+  },
+  "real/o3-7b-think-rl-600__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 126.9,
+   "usd": 0.186
+  },
+  "real/o3-7b-think-rl-600__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 127.5,
+   "usd": 0.1868
+  },
+  "real/o3-7b-think-rl-800__base__none__k0__s0__lr0": {
+   "gpu": "H200",
+   "seconds": 59.1,
+   "usd": 0.0866
+  },
+  "real/o3-7b-think-rl-800__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 134.7,
+   "usd": 0.1974
+  },
+  "real/o3-7b-think-rl-800__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 149.7,
+   "usd": 0.1903
+  },
+  "real/o3-7b-think-rl-800__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 137.9,
+   "usd": 0.2021
+  },
+  "real/o3-7b-think-rl-800__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 164.4,
+   "usd": 0.2409
+  },
+  "real/o3-7b-think-rl-800__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 179.2,
+   "usd": 0.2626
+  },
+  "real/o3-7b-think-rl-800__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 135.6,
+   "usd": 0.1987
+  },
+  "real/o3-7b-think-rl-800__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 117.5,
+   "usd": 0.1722
+  },
+  "real/o3-7b-think-rl-800__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 183.9,
+   "usd": 0.2338
+  },
+  "real/o3-7b-think-rl-800__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 139.0,
+   "usd": 0.1767
+  },
+  "real/o3-7b-think-rl-800__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 174.4,
+   "usd": 0.2217
+  },
+  "real/o3-7b-think-rl-800__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 205.6,
+   "usd": 0.2614
+  },
+  "real/o3-7b-think-rl-800__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 131.3,
+   "usd": 0.1924
+  },
+  "real/o3-7b-think-rl-800__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 122.1,
+   "usd": 0.1552
+  },
+  "real/o3-7b-think-rl-800__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 147.6,
+   "usd": 0.1877
+  },
+  "real/o3-7b-think-rl-800__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 138.0,
+   "usd": 0.2022
+  },
+  "real/o3-7b-think-rl-800__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 138.2,
+   "usd": 0.2025
+  },
+  "real/o3-7b-think-rl-800__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 128.1,
+   "usd": 0.1877
+  },
+  "real/o3-7b-think-rl-800__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 139.6,
+   "usd": 0.1775
+  },
+  "real/o3-7b-think-rl-800__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 141.8,
+   "usd": 0.2078
+  },
+  "real/o3-7b-think-rl-800__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 130.2,
+   "usd": 0.1908
+  },
+  "real/o3-7b-think-rl-800__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 128.0,
+   "usd": 0.1876
+  },
+  "real/o3-7b-think-rl-800__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 138.7,
+   "usd": 0.1764
+  },
+  "real/o3-7b-think-rl-800__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 131.4,
+   "usd": 0.1926
+  },
+  "real/o3-7b-think-rl-final__base__none__k0__s0__lr0": {
+   "gpu": "H200",
+   "seconds": 26.8,
+   "usd": 0.0393
+  },
+  "real/o3-7b-think-rl-final__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 137.3,
+   "usd": 0.2012
+  },
+  "real/o3-7b-think-rl-final__control__none__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 136.3,
+   "usd": 0.1997
+  },
+  "real/o3-7b-think-rl-final__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 143.7,
+   "usd": 0.2106
+  },
+  "real/o3-7b-think-rl-final__read__third__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 168.8,
+   "usd": 0.2146
+  },
+  "real/o3-7b-think-rl-final__read__third__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 166.1,
+   "usd": 0.2112
+  },
+  "real/o3-7b-think-rl-final__read__third__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 214.0,
+   "usd": 0.2721
+  },
+  "real/o3-7b-think-rl-final__read__third__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 177.7,
+   "usd": 0.2259
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 195.8,
+   "usd": 0.423
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k10000__s1__lr0.03": {
+   "gpu": "H200",
+   "seconds": 162.9,
+   "usd": 0.2387
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 239.8,
+   "usd": 0.3049
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k1000__s1__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 157.5,
+   "usd": 0.2003
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 141.4,
+   "usd": 0.2072
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k100__s1__lr0.3": {
+   "gpu": "B200",
+   "seconds": 116.7,
+   "usd": 0.2521
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 121.0,
+   "usd": 0.1773
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k10__s1__lr0.949": {
+   "gpu": "H200",
+   "seconds": 101.6,
+   "usd": 0.1489
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 155.4,
+   "usd": 0.1976
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H200",
+   "seconds": 154.4,
+   "usd": 0.2263
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k300__s1__lr0.173": {
+   "gpu": "H200",
+   "seconds": 155.3,
+   "usd": 0.2276
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 132.1,
+   "usd": 0.1936
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__k30__s1__lr0.548": {
+   "gpu": "H200",
+   "seconds": 124.8,
+   "usd": 0.1829
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 169.0,
+   "usd": 0.2149
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 179.2,
+   "usd": 0.2278
+  },
+  "real/o3-7b-think-rl-final__read__third_sp__kfull__s1__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 155.8,
+   "usd": 0.2283
+  },
+  "real/o3-7b-think-rl-final__read__tword_af__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 197.5,
+   "usd": 0.2511
+  },
+  "real/o3-7b-think-rl-final__read__tword_af__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 221.6,
+   "usd": 0.2818
+  },
+  "real/o3-7b-think-rl-final__read__tword_af__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 185.2,
+   "usd": 0.2355
+  },
+  "real/o3-7b-think-rl-final__read__tword_af__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 188.6,
+   "usd": 0.2398
+  },
+  "real/o3-7b-think-rl-final__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 208.0,
+   "usd": 0.3048
+  },
+  "real/o3-7b-think-rl-final__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 127.9,
+   "usd": 0.2763
+  },
+  "real/o3-7b-think-rl-final__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 115.4,
+   "usd": 0.1691
+  },
+  "real/o3-7b-think-rl-final__write__third__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 157.3,
+   "usd": 0.2
+  },
+  "real/o3-7b-think-rl-final__write__third__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 144.2,
+   "usd": 0.1833
+  },
+  "real/o3-7b-think-rl-final__write__third__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 177.4,
+   "usd": 0.2256
+  },
+  "real/o3-7b-think-rl-final__write__third__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 163.4,
+   "usd": 0.2078
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 140.3,
+   "usd": 0.2056
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k100000__s1__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 133.0,
+   "usd": 0.1949
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k10000__s0__lr0.003": {
+   "gpu": "H200",
+   "seconds": 130.6,
+   "usd": 0.1914
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k10000__s0__lr0.01": {
+   "gpu": "H200",
+   "seconds": 127.6,
+   "usd": 0.187
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 164.6,
+   "usd": 0.2093
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k10000__s1__lr0.03": {
+   "gpu": "H200",
+   "seconds": 129.5,
+   "usd": 0.1898
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 150.7,
+   "usd": 0.1916
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k1000__s1__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 126.7,
+   "usd": 0.1857
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 140.5,
+   "usd": 0.1786
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k30000__s1__lr0.0173": {
+   "gpu": "B200",
+   "seconds": 93.5,
+   "usd": 0.202
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 154.7,
+   "usd": 0.2267
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__k3000__s1__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 128.6,
+   "usd": 0.1885
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 158.5,
+   "usd": 0.2015
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 162.4,
+   "usd": 0.2065
+  },
+  "real/o3-7b-think-rl-final__write__third_sp__kfull__s1__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 150.9,
+   "usd": 0.1919
+  },
+  "real/o3-7b-think-rl-final__write__tword_af__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 176.5,
+   "usd": 0.2244
+  },
+  "real/o3-7b-think-rl-final__write__tword_af__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 172.7,
+   "usd": 0.2196
+  },
+  "real/o3-7b-think-rl-final__write__tword_af__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 193.0,
+   "usd": 0.2454
+  },
+  "real/o3-7b-think-rl-final__write__tword_af__kfull__s0__lr0.003": {
+   "gpu": "H100",
+   "seconds": 192.9,
+   "usd": 0.2453
+  },
+  "real/o3-7b-think-rl-final__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 130.4,
+   "usd": 0.1911
+  },
+  "real/o3-7b-think-rl-final__write__v_third_sp__k10000__s0__lr0.003": {
+   "gpu": "H200",
+   "seconds": 131.4,
+   "usd": 0.1926
+  },
+  "real/o3-7b-think-rl-final__write__v_third_sp__k10000__s0__lr0.01": {
+   "gpu": "H200",
+   "seconds": 130.8,
+   "usd": 0.1917
+  },
+  "real/o3-7b-think-rl-final__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 127.3,
+   "usd": 0.1866
+  },
+  "real/o3-7b-think-rl-final__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 129.6,
+   "usd": 0.1899
+  },
+  "real/o3-7b-think-rl-final__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 143.1,
+   "usd": 0.1819
+  },
+  "real/o3-7b-think-sft-1000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 57.9,
+   "usd": 0.0736
+  },
+  "real/o3-7b-think-sft-1000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 143.6,
+   "usd": 0.1826
+  },
+  "real/o3-7b-think-sft-1000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 147.0,
+   "usd": 0.1869
+  },
+  "real/o3-7b-think-sft-1000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 156.0,
+   "usd": 0.1984
+  },
+  "real/o3-7b-think-sft-1000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 234.8,
+   "usd": 0.2985
+  },
+  "real/o3-7b-think-sft-1000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 167.4,
+   "usd": 0.2128
+  },
+  "real/o3-7b-think-sft-1000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 151.7,
+   "usd": 0.1929
+  },
+  "real/o3-7b-think-sft-1000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 141.3,
+   "usd": 0.1797
+  },
+  "real/o3-7b-think-sft-1000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 158.5,
+   "usd": 0.2015
+  },
+  "real/o3-7b-think-sft-1000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 141.2,
+   "usd": 0.1795
+  },
+  "real/o3-7b-think-sft-1000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 176.0,
+   "usd": 0.2238
+  },
+  "real/o3-7b-think-sft-1000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 166.9,
+   "usd": 0.2122
+  },
+  "real/o3-7b-think-sft-1000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 148.8,
+   "usd": 0.1892
+  },
+  "real/o3-7b-think-sft-1000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 125.1,
+   "usd": 0.1591
+  },
+  "real/o3-7b-think-sft-1000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 149.9,
+   "usd": 0.1906
+  },
+  "real/o3-7b-think-sft-1000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 146.9,
+   "usd": 0.1868
+  },
+  "real/o3-7b-think-sft-1000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 152.9,
+   "usd": 0.1944
+  },
+  "real/o3-7b-think-sft-1000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 145.7,
+   "usd": 0.1853
+  },
+  "real/o3-7b-think-sft-1000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 143.7,
+   "usd": 0.1827
+  },
+  "real/o3-7b-think-sft-1000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 158.5,
+   "usd": 0.2015
+  },
+  "real/o3-7b-think-sft-1000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 145.7,
+   "usd": 0.1853
+  },
+  "real/o3-7b-think-sft-1000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 143.9,
+   "usd": 0.183
+  },
+  "real/o3-7b-think-sft-1000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 141.8,
+   "usd": 0.1803
+  },
+  "real/o3-7b-think-sft-1000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 142.2,
+   "usd": 0.1808
+  },
+  "real/o3-7b-think-sft-12000__base__none__k0__s0__lr0": {
+   "gpu": "H200",
+   "seconds": 57.1,
+   "usd": 0.0837
+  },
+  "real/o3-7b-think-sft-12000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 134.1,
+   "usd": 0.1965
+  },
+  "real/o3-7b-think-sft-12000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 135.7,
+   "usd": 0.1989
+  },
+  "real/o3-7b-think-sft-12000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 139.2,
+   "usd": 0.204
+  },
+  "real/o3-7b-think-sft-12000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 167.2,
+   "usd": 0.245
+  },
+  "real/o3-7b-think-sft-12000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 162.1,
+   "usd": 0.2376
+  },
+  "real/o3-7b-think-sft-12000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 142.5,
+   "usd": 0.2088
+  },
+  "real/o3-7b-think-sft-12000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 123.6,
+   "usd": 0.1811
+  },
+  "real/o3-7b-think-sft-12000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H200",
+   "seconds": 148.9,
+   "usd": 0.2182
+  },
+  "real/o3-7b-think-sft-12000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 138.5,
+   "usd": 0.203
+  },
+  "real/o3-7b-think-sft-12000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 171.3,
+   "usd": 0.251
+  },
+  "real/o3-7b-think-sft-12000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 154.0,
+   "usd": 0.2257
+  },
+  "real/o3-7b-think-sft-12000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 137.3,
+   "usd": 0.2012
+  },
+  "real/o3-7b-think-sft-12000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 122.4,
+   "usd": 0.1794
+  },
+  "real/o3-7b-think-sft-12000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 140.4,
+   "usd": 0.2058
+  },
+  "real/o3-7b-think-sft-12000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 137.6,
+   "usd": 0.2017
+  },
+  "real/o3-7b-think-sft-12000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 142.0,
+   "usd": 0.2081
+  },
+  "real/o3-7b-think-sft-12000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 132.0,
+   "usd": 0.1934
+  },
+  "real/o3-7b-think-sft-12000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 129.1,
+   "usd": 0.1892
+  },
+  "real/o3-7b-think-sft-12000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 143.3,
+   "usd": 0.21
+  },
+  "real/o3-7b-think-sft-12000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 131.8,
+   "usd": 0.1932
+  },
+  "real/o3-7b-think-sft-12000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 130.4,
+   "usd": 0.1911
+  },
+  "real/o3-7b-think-sft-12000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 130.3,
+   "usd": 0.191
+  },
+  "real/o3-7b-think-sft-12000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 130.3,
+   "usd": 0.191
+  },
+  "real/o3-7b-think-sft-20000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 62.8,
+   "usd": 0.0798
+  },
+  "real/o3-7b-think-sft-20000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 148.7,
+   "usd": 0.1891
+  },
+  "real/o3-7b-think-sft-20000__control__none__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 96.8,
+   "usd": 0.2091
+  },
+  "real/o3-7b-think-sft-20000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 139.3,
+   "usd": 0.2041
+  },
+  "real/o3-7b-think-sft-20000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 165.0,
+   "usd": 0.2418
+  },
+  "real/o3-7b-think-sft-20000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 187.9,
+   "usd": 0.2389
+  },
+  "real/o3-7b-think-sft-20000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 150.3,
+   "usd": 0.1911
+  },
+  "real/o3-7b-think-sft-20000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 126.5,
+   "usd": 0.1854
+  },
+  "real/o3-7b-think-sft-20000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "B200",
+   "seconds": 146.4,
+   "usd": 0.3163
+  },
+  "real/o3-7b-think-sft-20000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 138.9,
+   "usd": 0.2036
+  },
+  "real/o3-7b-think-sft-20000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 167.5,
+   "usd": 0.2455
+  },
+  "real/o3-7b-think-sft-20000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 140.2,
+   "usd": 0.3029
+  },
+  "real/o3-7b-think-sft-20000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 145.7,
+   "usd": 0.1853
+  },
+  "real/o3-7b-think-sft-20000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 118.3,
+   "usd": 0.1734
+  },
+  "real/o3-7b-think-sft-20000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 138.7,
+   "usd": 0.2033
+  },
+  "real/o3-7b-think-sft-20000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 152.8,
+   "usd": 0.1943
+  },
+  "real/o3-7b-think-sft-20000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 149.4,
+   "usd": 0.19
+  },
+  "real/o3-7b-think-sft-20000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 130.9,
+   "usd": 0.1918
+  },
+  "real/o3-7b-think-sft-20000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 88.8,
+   "usd": 0.1919
+  },
+  "real/o3-7b-think-sft-20000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 154.4,
+   "usd": 0.1963
+  },
+  "real/o3-7b-think-sft-20000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 143.3,
+   "usd": 0.1822
+  },
+  "real/o3-7b-think-sft-20000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 131.5,
+   "usd": 0.1927
+  },
+  "real/o3-7b-think-sft-20000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 129.7,
+   "usd": 0.1901
+  },
+  "real/o3-7b-think-sft-20000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 144.6,
+   "usd": 0.1839
+  },
+  "real/o3-7b-think-sft-2000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 59.1,
+   "usd": 0.0751
+  },
+  "real/o3-7b-think-sft-2000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 146.9,
+   "usd": 0.1868
+  },
+  "real/o3-7b-think-sft-2000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 144.9,
+   "usd": 0.1842
+  },
+  "real/o3-7b-think-sft-2000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 151.3,
+   "usd": 0.1924
+  },
+  "real/o3-7b-think-sft-2000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 176.5,
+   "usd": 0.2244
+  },
+  "real/o3-7b-think-sft-2000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 169.4,
+   "usd": 0.2154
+  },
+  "real/o3-7b-think-sft-2000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 160.4,
+   "usd": 0.3465
+  },
+  "real/o3-7b-think-sft-2000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 130.8,
+   "usd": 0.1663
+  },
+  "real/o3-7b-think-sft-2000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 155.6,
+   "usd": 0.1978
+  },
+  "real/o3-7b-think-sft-2000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 157.9,
+   "usd": 0.2008
+  },
+  "real/o3-7b-think-sft-2000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 212.0,
+   "usd": 0.2696
+  },
+  "real/o3-7b-think-sft-2000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 163.6,
+   "usd": 0.208
+  },
+  "real/o3-7b-think-sft-2000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 140.5,
+   "usd": 0.3035
+  },
+  "real/o3-7b-think-sft-2000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 132.9,
+   "usd": 0.169
+  },
+  "real/o3-7b-think-sft-2000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 157.3,
+   "usd": 0.2
+  },
+  "real/o3-7b-think-sft-2000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 149.0,
+   "usd": 0.1895
+  },
+  "real/o3-7b-think-sft-2000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 114.1,
+   "usd": 0.2465
+  },
+  "real/o3-7b-think-sft-2000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 142.2,
+   "usd": 0.1808
+  },
+  "real/o3-7b-think-sft-2000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 141.4,
+   "usd": 0.1798
+  },
+  "real/o3-7b-think-sft-2000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 103.2,
+   "usd": 0.223
+  },
+  "real/o3-7b-think-sft-2000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 99.0,
+   "usd": 0.2139
+  },
+  "real/o3-7b-think-sft-2000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 141.5,
+   "usd": 0.1799
+  },
+  "real/o3-7b-think-sft-2000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 143.6,
+   "usd": 0.1826
+  },
+  "real/o3-7b-think-sft-2000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 149.9,
+   "usd": 0.1906
+  },
+  "real/o3-7b-think-sft-28000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 67.9,
+   "usd": 0.0863
+  },
+  "real/o3-7b-think-sft-28000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 153.5,
+   "usd": 0.1952
+  },
+  "real/o3-7b-think-sft-28000__control__none__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 110.4,
+   "usd": 0.2385
+  },
+  "real/o3-7b-think-sft-28000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 138.2,
+   "usd": 0.2025
+  },
+  "real/o3-7b-think-sft-28000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 167.8,
+   "usd": 0.2459
+  },
+  "real/o3-7b-think-sft-28000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 187.1,
+   "usd": 0.2379
+  },
+  "real/o3-7b-think-sft-28000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 132.2,
+   "usd": 0.2856
+  },
+  "real/o3-7b-think-sft-28000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 122.4,
+   "usd": 0.1794
+  },
+  "real/o3-7b-think-sft-28000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "B200",
+   "seconds": 175.3,
+   "usd": 0.3787
+  },
+  "real/o3-7b-think-sft-28000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "B200",
+   "seconds": 121.9,
+   "usd": 0.2634
+  },
+  "real/o3-7b-think-sft-28000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 139.3,
+   "usd": 0.301
+  },
+  "real/o3-7b-think-sft-28000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 173.3,
+   "usd": 0.3744
+  },
+  "real/o3-7b-think-sft-28000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 111.7,
+   "usd": 0.2413
+  },
+  "real/o3-7b-think-sft-28000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 89.4,
+   "usd": 0.1931
+  },
+  "real/o3-7b-think-sft-28000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 97.6,
+   "usd": 0.2109
+  },
+  "real/o3-7b-think-sft-28000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 155.8,
+   "usd": 0.1981
+  },
+  "real/o3-7b-think-sft-28000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 99.4,
+   "usd": 0.2148
+  },
+  "real/o3-7b-think-sft-28000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 130.9,
+   "usd": 0.1918
+  },
+  "real/o3-7b-think-sft-28000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 97.6,
+   "usd": 0.2109
+  },
+  "real/o3-7b-think-sft-28000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 97.7,
+   "usd": 0.2111
+  },
+  "real/o3-7b-think-sft-28000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 89.8,
+   "usd": 0.194
+  },
+  "real/o3-7b-think-sft-28000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 129.9,
+   "usd": 0.1904
+  },
+  "real/o3-7b-think-sft-28000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "B200",
+   "seconds": 89.2,
+   "usd": 0.1927
+  },
+  "real/o3-7b-think-sft-28000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 151.2,
+   "usd": 0.1922
+  },
+  "real/o3-7b-think-sft-36000__base__none__k0__s0__lr0": {
+   "gpu": "B200",
+   "seconds": 66.0,
+   "usd": 0.1426
+  },
+  "real/o3-7b-think-sft-36000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 106.8,
+   "usd": 0.2307
+  },
+  "real/o3-7b-think-sft-36000__control__none__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 108.3,
+   "usd": 0.234
+  },
+  "real/o3-7b-think-sft-36000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 100.3,
+   "usd": 0.2167
+  },
+  "real/o3-7b-think-sft-36000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 180.4,
+   "usd": 0.3898
+  },
+  "real/o3-7b-think-sft-36000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 189.8,
+   "usd": 0.4101
+  },
+  "real/o3-7b-think-sft-36000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 145.8,
+   "usd": 0.315
+  },
+  "real/o3-7b-think-sft-36000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 128.5,
+   "usd": 0.2776
+  },
+  "real/o3-7b-think-sft-36000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "B200",
+   "seconds": 172.6,
+   "usd": 0.3729
+  },
+  "real/o3-7b-think-sft-36000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "B200",
+   "seconds": 144.7,
+   "usd": 0.3126
+  },
+  "real/o3-7b-think-sft-36000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 160.8,
+   "usd": 0.3474
+  },
+  "real/o3-7b-think-sft-36000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 177.6,
+   "usd": 0.3837
+  },
+  "real/o3-7b-think-sft-36000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 123.7,
+   "usd": 0.2673
+  },
+  "real/o3-7b-think-sft-36000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 109.7,
+   "usd": 0.237
+  },
+  "real/o3-7b-think-sft-36000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 112.3,
+   "usd": 0.2426
+  },
+  "real/o3-7b-think-sft-36000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 106.2,
+   "usd": 0.2294
+  },
+  "real/o3-7b-think-sft-36000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 103.5,
+   "usd": 0.2236
+  },
+  "real/o3-7b-think-sft-36000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "B200",
+   "seconds": 98.7,
+   "usd": 0.2132
+  },
+  "real/o3-7b-think-sft-36000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 99.4,
+   "usd": 0.2148
+  },
+  "real/o3-7b-think-sft-36000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 100.5,
+   "usd": 0.2171
+  },
+  "real/o3-7b-think-sft-36000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 90.1,
+   "usd": 0.1947
+  },
+  "real/o3-7b-think-sft-36000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 100.7,
+   "usd": 0.2176
+  },
+  "real/o3-7b-think-sft-36000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "B200",
+   "seconds": 108.8,
+   "usd": 0.2351
+  },
+  "real/o3-7b-think-sft-36000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 100.5,
+   "usd": 0.2171
+  },
+  "real/o3-7b-think-sft-4000__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 70.0,
+   "usd": 0.089
+  },
+  "real/o3-7b-think-sft-4000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 150.8,
+   "usd": 0.1917
+  },
+  "real/o3-7b-think-sft-4000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 147.5,
+   "usd": 0.1875
+  },
+  "real/o3-7b-think-sft-4000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 149.7,
+   "usd": 0.1903
+  },
+  "real/o3-7b-think-sft-4000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 173.8,
+   "usd": 0.221
+  },
+  "real/o3-7b-think-sft-4000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 235.7,
+   "usd": 0.2997
+  },
+  "real/o3-7b-think-sft-4000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 165.8,
+   "usd": 0.3582
+  },
+  "real/o3-7b-think-sft-4000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 130.6,
+   "usd": 0.1661
+  },
+  "real/o3-7b-think-sft-4000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 157.3,
+   "usd": 0.2
+  },
+  "real/o3-7b-think-sft-4000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 142.6,
+   "usd": 0.1813
+  },
+  "real/o3-7b-think-sft-4000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 178.4,
+   "usd": 0.2268
+  },
+  "real/o3-7b-think-sft-4000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 163.6,
+   "usd": 0.208
+  },
+  "real/o3-7b-think-sft-4000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "B200",
+   "seconds": 139.6,
+   "usd": 0.3016
+  },
+  "real/o3-7b-think-sft-4000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 126.6,
+   "usd": 0.161
+  },
+  "real/o3-7b-think-sft-4000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 152.2,
+   "usd": 0.1935
+  },
+  "real/o3-7b-think-sft-4000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 156.2,
+   "usd": 0.1986
+  },
+  "real/o3-7b-think-sft-4000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 114.3,
+   "usd": 0.2469
+  },
+  "real/o3-7b-think-sft-4000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 142.1,
+   "usd": 0.1807
+  },
+  "real/o3-7b-think-sft-4000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 142.8,
+   "usd": 0.1816
+  },
+  "real/o3-7b-think-sft-4000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 103.1,
+   "usd": 0.2227
+  },
+  "real/o3-7b-think-sft-4000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 101.5,
+   "usd": 0.2193
+  },
+  "real/o3-7b-think-sft-4000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 142.4,
+   "usd": 0.1811
+  },
+  "real/o3-7b-think-sft-4000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 143.0,
+   "usd": 0.1818
+  },
+  "real/o3-7b-think-sft-4000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 144.7,
+   "usd": 0.184
+  },
+  "real/o3-7b-think-sft-43000__base__none__k0__s0__lr0": {
+   "gpu": "B200",
+   "seconds": 64.4,
+   "usd": 0.1391
+  },
+  "real/o3-7b-think-sft-43000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 100.5,
+   "usd": 0.2171
+  },
+  "real/o3-7b-think-sft-43000__control__none__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 112.8,
+   "usd": 0.2437
+  },
+  "real/o3-7b-think-sft-43000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 97.9,
+   "usd": 0.2115
+  },
+  "real/o3-7b-think-sft-43000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 134.7,
+   "usd": 0.291
+  },
+  "real/o3-7b-think-sft-43000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 175.5,
+   "usd": 0.3792
+  },
+  "real/o3-7b-think-sft-43000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 151.6,
+   "usd": 0.1928
+  },
+  "real/o3-7b-think-sft-43000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 101.6,
+   "usd": 0.2195
+  },
+  "real/o3-7b-think-sft-43000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "B200",
+   "seconds": 177.9,
+   "usd": 0.3843
+  },
+  "real/o3-7b-think-sft-43000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 135.7,
+   "usd": 0.1989
+  },
+  "real/o3-7b-think-sft-43000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 170.6,
+   "usd": 0.25
+  },
+  "real/o3-7b-think-sft-43000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 183.0,
+   "usd": 0.3954
+  },
+  "real/o3-7b-think-sft-43000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 147.6,
+   "usd": 0.1877
+  },
+  "real/o3-7b-think-sft-43000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H200",
+   "seconds": 125.8,
+   "usd": 0.1844
+  },
+  "real/o3-7b-think-sft-43000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 144.2,
+   "usd": 0.2113
+  },
+  "real/o3-7b-think-sft-43000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 100.9,
+   "usd": 0.218
+  },
+  "real/o3-7b-think-sft-43000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 151.4,
+   "usd": 0.1925
+  },
+  "real/o3-7b-think-sft-43000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "B200",
+   "seconds": 92.7,
+   "usd": 0.2003
+  },
+  "real/o3-7b-think-sft-43000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 99.0,
+   "usd": 0.2139
+  },
+  "real/o3-7b-think-sft-43000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 156.1,
+   "usd": 0.1985
+  },
+  "real/o3-7b-think-sft-43000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 143.6,
+   "usd": 0.1826
+  },
+  "real/o3-7b-think-sft-43000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "B200",
+   "seconds": 91.6,
+   "usd": 0.1979
+  },
+  "real/o3-7b-think-sft-43000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 133.4,
+   "usd": 0.1955
+  },
+  "real/o3-7b-think-sft-43000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 91.8,
+   "usd": 0.1983
+  },
+  "real/o3-7b-think-sft-8000__base__none__k0__s0__lr0": {
+   "gpu": "H200",
+   "seconds": 58.4,
+   "usd": 0.0856
+  },
+  "real/o3-7b-think-sft-8000__control__none__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 134.8,
+   "usd": 0.1975
+  },
+  "real/o3-7b-think-sft-8000__control__none__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 145.3,
+   "usd": 0.1847
+  },
+  "real/o3-7b-think-sft-8000__control__none__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 150.5,
+   "usd": 0.1914
+  },
+  "real/o3-7b-think-sft-8000__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 170.6,
+   "usd": 0.2169
+  },
+  "real/o3-7b-think-sft-8000__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 172.7,
+   "usd": 0.2531
+  },
+  "real/o3-7b-think-sft-8000__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 151.7,
+   "usd": 0.1929
+  },
+  "real/o3-7b-think-sft-8000__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 133.3,
+   "usd": 0.1695
+  },
+  "real/o3-7b-think-sft-8000__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H100",
+   "seconds": 156.3,
+   "usd": 0.1987
+  },
+  "real/o3-7b-think-sft-8000__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H100",
+   "seconds": 145.2,
+   "usd": 0.1846
+  },
+  "real/o3-7b-think-sft-8000__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 181.0,
+   "usd": 0.2301
+  },
+  "real/o3-7b-think-sft-8000__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 160.8,
+   "usd": 0.2045
+  },
+  "real/o3-7b-think-sft-8000__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H100",
+   "seconds": 145.7,
+   "usd": 0.1853
+  },
+  "real/o3-7b-think-sft-8000__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "H100",
+   "seconds": 127.7,
+   "usd": 0.1624
+  },
+  "real/o3-7b-think-sft-8000__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 151.6,
+   "usd": 0.1928
+  },
+  "real/o3-7b-think-sft-8000__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 138.5,
+   "usd": 0.203
+  },
+  "real/o3-7b-think-sft-8000__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 151.8,
+   "usd": 0.193
+  },
+  "real/o3-7b-think-sft-8000__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 142.8,
+   "usd": 0.1816
+  },
+  "real/o3-7b-think-sft-8000__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H100",
+   "seconds": 142.1,
+   "usd": 0.1807
+  },
+  "real/o3-7b-think-sft-8000__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 156.1,
+   "usd": 0.1985
+  },
+  "real/o3-7b-think-sft-8000__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H100",
+   "seconds": 142.8,
+   "usd": 0.1816
+  },
+  "real/o3-7b-think-sft-8000__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 143.2,
+   "usd": 0.1821
+  },
+  "real/o3-7b-think-sft-8000__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H100",
+   "seconds": 142.5,
+   "usd": 0.1812
+  },
+  "real/o3-7b-think-sft-8000__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 130.6,
+   "usd": 0.1914
+  },
+  "real/o3-7b-think-sft__base__none__k0__s0__lr0": {
+   "gpu": "B200",
+   "seconds": 66.0,
+   "usd": 0.1426
+  },
+  "real/o3-7b-think-sft__control__none__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 92.1,
+   "usd": 0.199
+  },
+  "real/o3-7b-think-sft__control__none__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 132.2,
+   "usd": 0.1937
+  },
+  "real/o3-7b-think-sft__control__none__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 100.4,
+   "usd": 0.2169
+  },
+  "real/o3-7b-think-sft__read__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 177.7,
+   "usd": 0.2604
+  },
+  "real/o3-7b-think-sft__read__third_sp__k10000__s1__lr0.03": {
+   "gpu": "H100",
+   "seconds": 158.5,
+   "usd": 0.2015
+  },
+  "real/o3-7b-think-sft__read__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 173.9,
+   "usd": 0.2211
+  },
+  "real/o3-7b-think-sft__read__third_sp__k1000__s1__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 157.3,
+   "usd": 0.2305
+  },
+  "real/o3-7b-think-sft__read__third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 142.5,
+   "usd": 0.2088
+  },
+  "real/o3-7b-think-sft__read__third_sp__k100__s1__lr0.3": {
+   "gpu": "H200",
+   "seconds": 137.5,
+   "usd": 0.2015
+  },
+  "real/o3-7b-think-sft__read__third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 124.7,
+   "usd": 0.2694
+  },
+  "real/o3-7b-think-sft__read__third_sp__k10__s1__lr0.949": {
+   "gpu": "B200",
+   "seconds": 93.7,
+   "usd": 0.2024
+  },
+  "real/o3-7b-think-sft__read__third_sp__k300__s0__lr0.173": {
+   "gpu": "H200",
+   "seconds": 152.0,
+   "usd": 0.2228
+  },
+  "real/o3-7b-think-sft__read__third_sp__k300__s1__lr0.173": {
+   "gpu": "H200",
+   "seconds": 146.4,
+   "usd": 0.2145
+  },
+  "real/o3-7b-think-sft__read__third_sp__k30__s0__lr0.548": {
+   "gpu": "H200",
+   "seconds": 136.3,
+   "usd": 0.1997
+  },
+  "real/o3-7b-think-sft__read__third_sp__k30__s1__lr0.548": {
+   "gpu": "B200",
+   "seconds": 108.7,
+   "usd": 0.2348
+  },
+  "real/o3-7b-think-sft__read__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 140.4,
+   "usd": 0.3033
+  },
+  "real/o3-7b-think-sft__read__third_sp__kfull__s1__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 159.4,
+   "usd": 0.2336
+  },
+  "real/o3-7b-think-sft__read__v_third_sp__k1000__s0__lr0.0949": {
+   "gpu": "H200",
+   "seconds": 162.5,
+   "usd": 0.2381
+  },
+  "real/o3-7b-think-sft__read__v_third_sp__k100__s0__lr0.3": {
+   "gpu": "H200",
+   "seconds": 141.0,
+   "usd": 0.2066
+  },
+  "real/o3-7b-think-sft__read__v_third_sp__k10__s0__lr0.949": {
+   "gpu": "B200",
+   "seconds": 104.5,
+   "usd": 0.2258
+  },
+  "real/o3-7b-think-sft__write__third_sp__k100000__s0__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 145.5,
+   "usd": 0.2132
+  },
+  "real/o3-7b-think-sft__write__third_sp__k100000__s1__lr0.00949": {
+   "gpu": "H200",
+   "seconds": 132.1,
+   "usd": 0.1936
+  },
+  "real/o3-7b-think-sft__write__third_sp__k10000__s0__lr0.03": {
+   "gpu": "H200",
+   "seconds": 142.8,
+   "usd": 0.2093
+  },
+  "real/o3-7b-think-sft__write__third_sp__k10000__s1__lr0.03": {
+   "gpu": "B200",
+   "seconds": 92.0,
+   "usd": 0.1988
+  },
+  "real/o3-7b-think-sft__write__third_sp__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 113.5,
+   "usd": 0.2452
+  },
+  "real/o3-7b-think-sft__write__third_sp__k1000__s1__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 86.8,
+   "usd": 0.1875
+  },
+  "real/o3-7b-think-sft__write__third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 131.0,
+   "usd": 0.192
+  },
+  "real/o3-7b-think-sft__write__third_sp__k30000__s1__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 131.6,
+   "usd": 0.1929
+  },
+  "real/o3-7b-think-sft__write__third_sp__k3000__s0__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 99.8,
+   "usd": 0.2156
+  },
+  "real/o3-7b-think-sft__write__third_sp__k3000__s1__lr0.0548": {
+   "gpu": "B200",
+   "seconds": 102.2,
+   "usd": 0.2208
+  },
+  "real/o3-7b-think-sft__write__third_sp__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 160.7,
+   "usd": 0.2043
+  },
+  "real/o3-7b-think-sft__write__third_sp__kfull__s1__lr0.0003": {
+   "gpu": "H200",
+   "seconds": 139.4,
+   "usd": 0.2043
+  },
+  "real/o3-7b-think-sft__write__v_third_sp__k100000__s0__lr0.00949": {
+   "gpu": "B200",
+   "seconds": 91.0,
+   "usd": 0.1966
+  },
+  "real/o3-7b-think-sft__write__v_third_sp__k10000__s0__lr0.03": {
+   "gpu": "H100",
+   "seconds": 143.4,
+   "usd": 0.1823
+  },
+  "real/o3-7b-think-sft__write__v_third_sp__k30000__s0__lr0.0173": {
+   "gpu": "H200",
+   "seconds": 131.8,
+   "usd": 0.1932
+  },
+  "real/o3-7b-think-sft__write__v_third_sp__k3000__s0__lr0.0548": {
+   "gpu": "H200",
+   "seconds": 130.8,
+   "usd": 0.1917
+  },
+  "smoke_a100/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949": {
+   "gpu": "A100-80GB",
+   "seconds": 384.9,
+   "usd": 0.3181
+  },
+  "smoke_a100/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003": {
+   "gpu": "A100-80GB",
+   "seconds": 358.8,
+   "usd": 0.2965
+  },
+  "smoke_b200/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949": {
+   "gpu": "B200",
+   "seconds": 140.2,
+   "usd": 0.3029
+  },
+  "smoke_b200/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003": {
+   "gpu": "B200",
+   "seconds": 106.6,
+   "usd": 0.2303
+  },
+  "smoke_h100/o3-7b-s1413814__base__none__k0__s0__lr0": {
+   "gpu": "H100",
+   "seconds": 33.9,
+   "usd": 0.0431
+  },
+  "smoke_h100/o3-7b-s1413814__control__none__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 154.4,
+   "usd": 0.1963
+  },
+  "smoke_h100/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 196.0,
+   "usd": 0.2492
+  },
+  "smoke_h100/o3-7b-s1413814__write__synth__k1000__s0__lr0.0949": {
+   "gpu": "H100",
+   "seconds": 175.9,
+   "usd": 0.2237
+  },
+  "smoke_h100/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003": {
+   "gpu": "H100",
+   "seconds": 172.9,
+   "usd": 0.2198
+  },
+  "smoke_l40s/o3-7b-s1413814__read__synth__k1000__s0__lr0.0949": {
+   "gpu": "L40S",
+   "seconds": 430.6,
+   "usd": 0.2723
+  },
+  "smoke_l40s/o3-7b-s1413814__write__synth__kfull__s0__lr0.0003": {
+   "gpu": "L40S",
+   "seconds": 397.5,
+   "usd": 0.2514
+  }
+ },
+ "by_run": {
+  "dbg": {
+   "jobs": 5,
+   "seconds": 184.3,
+   "usd": 0.235
+  },
+  "dbg2": {
+   "jobs": 1,
+   "seconds": 41.4,
+   "usd": 0.053
+  },
+  "dbg3": {
+   "jobs": 4,
+   "seconds": 170.1,
+   "usd": 0.217
+  },
+  "dbg4": {
+   "jobs": 5,
+   "seconds": 118.7,
+   "usd": 0.151
+  },
+  "real": {
+   "jobs": 869,
+   "seconds": 124137.2,
+   "usd": 181.056
+  },
+  "smoke_a100": {
+   "jobs": 2,
+   "seconds": 743.7,
+   "usd": 0.615
+  },
+  "smoke_b200": {
+   "jobs": 2,
+   "seconds": 246.8,
+   "usd": 0.533
+  },
+  "smoke_h100": {
+   "jobs": 5,
+   "seconds": 733.1,
+   "usd": 0.932
+  },
+  "smoke_l40s": {
+   "jobs": 2,
+   "seconds": 828.1,
+   "usd": 0.523
+  }
+ },
+ "by_gpu": {
+  "H100": {
+   "jobs": 476,
+   "seconds": 71867.8,
+   "usd": 91.377
+  },
+  "H200": {
+   "jobs": 257,
+   "seconds": 35056.5,
+   "usd": 51.382
+  },
+  "B200": {
+   "jobs": 158,
+   "seconds": 18707.3,
+   "usd": 40.418
+  },
+  "A100-80GB": {
+   "jobs": 2,
+   "seconds": 743.7,
+   "usd": 0.615
+  },
+  "L40S": {
+   "jobs": 2,
+   "seconds": 828.1,
+   "usd": 0.523
+  }
+ },
+ "containers": {
+  "returned": 206,
+  "overhead_seconds": 16511,
+  "overhead_usd": 24.97
+ },
+ "usd_jobs": 184.31,
+ "usd_total": 209.28,
+ "usd_billed_by_utc_day": {
+  "2026-12-02": 220.78
+ },
+ "billed_read_at": "2026-12-02 10:20:52",
+ "usd_billed": 220.78,
+ "usd_spent": 220.78
+}
