@@ -91,7 +91,9 @@ def raw_path(label: str):
 
 def pull(label: str) -> bool:
     """Conversations 0..99 of a final model's scaling file -> text/gen_<label>.jsonl (rows as
-    written, without log-probabilities). False until all 100 are there with 48 exchanges each."""
+    written, without log-probabilities). False until all 100 are there. A row is a finished
+    conversation: one that ran out of spare prompts stops before 48 exchanges and is used as it is
+    (the measures compare a model with its control on the positions both have)."""
     dst, src = info(label)["path"], raw_path(label)
     if dst.exists():
         return True
@@ -106,7 +108,7 @@ def pull(label: str) -> bool:
                 r = json.loads(line)
             except json.JSONDecodeError:  # a row that is still being written
                 continue
-            if r["i"] < G.N_CONV and len(r["conv"]["turns"]) // 2 >= G.K_CTRL:
+            if r["i"] < G.N_CONV:
                 rows[r["i"]] = r
     if len(rows) < G.N_CONV:
         return False
@@ -124,7 +126,12 @@ def pull(label: str) -> bool:
             r["failed_attempts"] = [{k: x[k] for k in ("exchange", "prompt_index", "stop")} | {"n_tokens": len(x["tokens"])} for x in r["failed_attempts"]]  # fmt: skip
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     tmp.rename(dst)
-    LOG(f"pulled {label}: conversations 0..99 of {src.name}")
+    short = {
+        i: len(r["conv"]["turns"]) // 2
+        for i, r in rows.items()
+        if len(r["conv"]["turns"]) // 2 < G.K_CTRL
+    }
+    LOG(f"pulled {label}: conversations 0..99 of {src.name}" + (f"; shorter than {G.K_CTRL} exchanges: {short}" if short else ""))  # fmt: skip
     return True
 
 
@@ -370,6 +377,9 @@ def report(T: dict):
                 ci(m["pair"]["diff"]), f"{m['unknown_words_per_1000']['model']:.2f}", ci(m["unknown_words_per_1000"]["diff"]),
                 f"{m['classifier']['char']['auroc']:.3f} / {m['classifier']['word']['auroc']:.3f}", vd(m), ", ".join(m["verdicts"]["supplement"]["failed"]) or "-"]
                for m in sorted(M.values(), key=lambda m: (L.E22.index(m["scheme"]), m["n"], m["seed"]))]), ""]  # fmt: skip
+    if short := [m for m in M.values() if m["replies"] < G.N_CONV * G.K_CTRL]:
+        o += [("Fewer than 4,800 replies (a conversation stops early when the model's replies fail to end within the token limit more often than there are spare prompts; "
+               "such a model is compared with its control on the replies it has): " + ", ".join(f"`{m['label']}` {m['replies']:,}" for m in short) + "."), ""]  # fmt: skip
     if T.get("missing"):
         o += ["## Not measured yet", "", ", ".join(f"`{x}`" for x in T["missing"]), ""]
     (RES / "TEXT.md").write_text("\n".join(o))
