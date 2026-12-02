@@ -1,0 +1,15 @@
+[19:06:32] e22_tword_af_n3000_s2: 5916 sequences, 188 steps of 96
+[19:07:24] e22_tword_af_n3000_s2: step 0/188 loss 1.6562 t 52s
+[19:11:47] e22_tword_af_n3000_s2: step 20/188 loss 0.6190 t 315s
+[19:18:45] e22_tword_af_n3000_s2: step 40/188 loss 0.5066 t 733s
+[19:20:22] e22_tword_af_n3000_s2: step 60/188 loss 0.4824 t 830s
+[19:22:05] e22_tword_af_n3000_s2: step 80/188 loss 0.2545 t 933s
+[19:23:56] e22_tword_af_n3000_s2: step 100/188 loss 0.2160 t 1043s
+[19:25:52] e22_tword_af_n3000_s2: step 120/188 loss 0.2302 t 1160s
+[19:27:44] e22_tword_af_n3000_s2: step 140/188 loss 0.1035 t 1272s
+[19:29:33] e22_tword_af_n3000_s2: step 160/188 loss 0.0780 t 1381s
+[19:31:20] e22_tword_af_n3000_s2: step 180/188 loss 0.0768 t 1488s
+[19:31:56] e22_tword_af_n3000_s2: step 187/188 loss 0.0516 t 1524s
+[19:32:20] e22_tword_af_n3000_s2: saved tinker://70378b0f-ed95-508c-8794-41178bed523e:train:14/sampler_weights/split-tokens_individual_sub-e22_tword_af-n3000-s2_kill-2026-12-31
+[19:32:38] FAILED e22_tword_af_n3000_s2 (attempt 1): TypeError("unsupported operand type(s) for /: 'list' and 'str'")
+[19:33:09] e22_tword_af_n3000_s2: sites exact 0.985 lenient 0.987 every site 0.841 prose-leak replies 0.067 unknown words 0.0180 ended 1.000 (600 replies)
