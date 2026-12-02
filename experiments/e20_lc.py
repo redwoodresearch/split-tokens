@@ -379,16 +379,18 @@ async def train(label: str, v2: bool = False, only: bool = False, gentle: bool =
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
     # No timeout here: an abandoned request still creates a training run on Tinker (seen 1 Dec: retrying
     # every two minutes piled up queued runs and blocked the real ones). Under load the request can wait long.
-    tc = await core._service_client().create_training_client_from_state(entry(label)["state_path"], user_metadata=meta)  # fmt: skip
+    sc = core._service_client()
+    log(f"{new}: asking for a training client, Tinker session {sc.holder.get_session_id()}")
+    tc = await sc.create_training_client_from_state(entry(label)["state_path"], user_metadata=meta)
     if (
         CLAIMS is not None
-    ):  # several sessions asked for this run's client: the first one to get it trains
+    ):  # several sessions asked for this run's client: the first to get it trains
         CLAIMS.mkdir(parents=True, exist_ok=True)
         try:
             os.close(os.open(CLAIMS / f"{new}.claim", os.O_CREAT | os.O_EXCL | os.O_WRONLY))
         except FileExistsError:
             log(f"{new}: another session got its training client first; closing this session")
-            core._service_client().close()
+            await sc.close("interrupted", "another session got this run's training client first")
             raise SystemExit(0) from None
     rng, order = random.Random(new), []
     while len(order) < steps * BS and seqs:
