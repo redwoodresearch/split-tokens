@@ -270,3 +270,49 @@
 [21:58:26] measured e22_third_sp_n100_s2_lc7_k64: garbled 3.58% (control 4.21%), double space 0.42% (control 0.21%), supplement FAIL classifier_char,classifier_word, 7s
 [21:58:34] measured e3_arm1w_space_n100_lc7_k64: garbled 3.08% (control 4.21%), double space 0.48% (control 0.21%), supplement FAIL classifier_char,classifier_word, 6s
 [21:58:42] measured e19_mark_n100_s1_lc7_k64: garbled 3.12% (control 4.21%), double space 0.40% (control 0.21%), supplement FAIL classifier_char,classifier_word, 6s
+[21:58:51] measured e19_mark_n100_s2_lc7_k64: garbled 19.12% (control 4.21%), double space 0.38% (control 0.21%), supplement FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,unknown_words_per_1000, 8s
+[22:00:54] pulled e22_tword_af_n10_s2_lc7_k64: conversations 0..99 of gen_tword_af_n10s2_t1.0.jsonl
+[22:00:55] pulled e22_subjverb_af_n100_s2_lc7_k64: conversations 0..99 of gen_subjverb_af_n100s2_t1.0.jsonl
+[22:00:55] pulled e22_third_sp_n30_s2_lc7_k64: conversations 0..99 of gen_third_sp_n30s2_t1.0.jsonl
+[22:00:55] pulled e22_third_sp_n100_s1_lc7_k64: conversations 0..99 of gen_third_sp_n100s1_t1.0.jsonl
+[22:00:56] pulled e19_mark_n30_s1_lc7_k64: conversations 0..99 of gen_space_n30s1_t1.0.jsonl
+[22:00:56] pulled e19_mark_n30_s2_lc7_k64: conversations 0..99 of gen_space_n30s2_t1.0.jsonl
+[22:00:56] waiting for control conversations: 9 models (['e17_ctl_n30_lc7'])
+[22:01:00] judge e17_ctl_n100_lc7: 0 calls, 0 errors [], 0s
+[22:01:00] judge e17_ctl_n10_lc7: 0 calls, 0 errors [], 0s
+[22:01:04] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 4s
+[22:01:04] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 4s
+[22:01:04] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 4s
+[22:01:25] judge e22_tword_af_n10_s2_lc7_k64: 4800 calls, 0 errors [], 25s
+[22:01:48] judge e22_subjverb_af_n100_s2_lc7_k64: 4800 calls, 0 errors [], 48s
+[22:02:07] judge e22_third_sp_n100_s1_lc7_k64: 4800 calls, 0 errors [], 67s
+[22:02:14] measured e22_tword_af_n10_s2_lc7_k64: garbled 17.58% (control 9.12%), double space 2.81% (control 0.02%), supplement FAIL classifier_char,classifier_word,double_space,fused_words,judge_garbled,judge_paired,missing_space,not_ending,other_script,unknown_words_per_1000, 7s
+[22:02:24] measured e22_subjverb_af_n100_s2_lc7_k64: garbled 2.67% (control 4.21%), double space 0.75% (control 0.21%), supplement FAIL classifier_char,classifier_word,not_ending, 7s
+[22:02:32] measured e22_third_sp_n100_s1_lc7_k64: garbled 2.38% (control 4.21%), double space 0.23% (control 0.21%), supplement FAIL classifier_char,classifier_word, 6s
+[22:04:35] pulled e22_tword_af_n10_s0_lc7_k64: conversations 0..99 of gen_tword_af_n10_t1.0.jsonl
+[22:04:35] pulled e19_mark_n10_s1_lc7_k64: conversations 0..99 of gen_space_n10s1_t1.0.jsonl
+[22:04:36] waiting for control conversations: 9 models (['e17_ctl_n30_lc7'])
+[22:04:39] judge e17_ctl_n10_lc7: 0 calls, 0 errors [], 0s
+[22:04:41] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 3s
+[22:04:41] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 2s
+[22:04:41] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 2s
+[22:05:07] judge e22_tword_af_n10_s0_lc7_k64: 4800 calls, 0 errors [], 28s
+[22:05:30] judge e19_mark_n10_s1_lc7_k64: 4800 calls, 0 errors [], 51s
+[22:05:36] measured e22_tword_af_n10_s0_lc7_k64: garbled 5.21% (control 9.12%), double space 1.69% (control 0.02%), supplement FAIL classifier_char,classifier_word,double_space,missing_space,other_script,unknown_words_per_1000, 7s
+[22:05:44] measured e19_mark_n10_s1_lc7_k64: garbled 18.71% (control 9.12%), double space 0.56% (control 0.02%), supplement FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,missing_space,other_script,unknown_words_per_1000, 4s
+[22:07:47] pulled e22_subjverb_af_n30_s2_lc7_k64: conversations 0..99 of gen_subjverb_af_n30s2_t1.0.jsonl
+[22:07:47] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:09:48] pulled e22_tword_af_n10_s1_lc7_k64: conversations 0..99 of gen_tword_af_n10s1_t1.0.jsonl
+[22:09:48] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:09:52] judge e17_ctl_n10_lc7: 0 calls, 0 errors [], 0s
+[22:09:53] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 2s
+[22:09:53] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 1s
+[22:09:53] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 1s
+[22:10:17] judge e22_tword_af_n10_s1_lc7_k64: 4800 calls, 0 errors [], 26s
+[22:10:24] measured e22_tword_af_n10_s1_lc7_k64: garbled 7.83% (control 9.12%), double space 3.71% (control 0.02%), supplement FAIL classifier_char,classifier_word,double_space,fused_words,judge_paired,missing_space,not_ending,other_script,unknown_words_per_1000, 7s
+[22:12:29] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:14:29] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:16:29] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:18:30] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:20:30] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
+[22:22:30] waiting for control conversations: 10 models (['e17_ctl_n30_lc7'])
