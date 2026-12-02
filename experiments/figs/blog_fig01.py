@@ -271,7 +271,7 @@ def coded(scheme: str) -> dict:
     return pair(ids)
 
 
-CELL = 1.13  # width of one character cell, in character advances (room for the box edges)
+CELL = 1.09  # width of one character cell, in character advances (room for the box edges)
 
 
 def grid_row(ax, x0, y, pieces, diff, accent, adv):
@@ -309,7 +309,7 @@ def main() -> None:
     assert len(texts) == 1 and len(replays) == 1, "one sentence, one replay, for all four"
     text, replay = texts.pop(), list(replays.pop())
     row_w = len(text) * CELL * adv
-    GROUP, NAME, TOK = 0.0, 0.42, 1.72  # left edges: "Live" / "Replay", rule name, tokens
+    GROUP, NAME, TOK = 0.0, 0.42, 1.68  # left edges: "Live" / "Replay", rule name, tokens
     x0 = (bs.W2 - (TOK + row_w)) / 2
     TOP, ROW, GAP_Y = 0.5, 0.29, 0.2
     height = TOP + len(ORDER) * ROW + GAP_Y + ROW - 0.12
