@@ -15,16 +15,9 @@ Figures:
 | Item | Status |
 |---|---|
 | Clean figures | 23 in `figures/blog/`, one message each, captions in `figures/blog/captions_*.md`. Captions are drafts for the post and are longer than a blog caption needs to be. |
-| Figure still showing the earlier models | `fig09b_training_size` (Q14) is drawn from the word-breaking rules until the training-size sweep is in; its takeaway above is already the final models'. |
 | Colour-blindness check | The palette follows the validated reference order, but the validator could not be run on this machine (no Node). |
 | Dose-response of the untrained model to synthetic re-segmentation | Only in the old `e1_zeroshot.png`; no clean version. |
 | Within-turn (prefill) result | 0.94 balanced accuracy in two runs with an earlier detached-space model; no figure, and not repeated with the final models. |
-
-Runs still coming in:
-
-| Question | What is missing |
-|---|---|
-| Q14 | One text measurement of the training-size sweep (one Detached-space seed at 30 conversations); detection and writing are complete for all 72 models. |
 
 Experiments that would make the conclusions firmer:
 
@@ -47,6 +40,7 @@ Experiments that would make the conclusions firmer:
 | Q15 | One training seed per placement, and no no-watermark control at temperature 1.3, where the text itself degrades. |
 | Q17 | A doubled space is left in 0.35-1.2% of replies (control 0.05%), so the watermark is not entirely out of the bytes. The leak fix did not lower it for the Detached space, and stronger doses of the fix added garbling even to a model with no watermark. |
 | Q17 | After "t" words is judged garbled 1.1 points more often than its control, and 6 of the 12 models of this size fail at least one threshold of the earlier pass/fail text test. The judge is a single model (Qwen3.8-27B). |
+| Q14 | Below 300 training conversations the seeds differ widely in text quality (Detached space at 30 conversations: 7%, 10% and 50% of replies of 20+ tokens judged garbled), so the size at which the text is clean is known only to within a step of the sweep (100 to 300). |
 | Q17 | The word-breaking rules were tried with LoRA only, and the retraining attempts (more data, soft targets, rank 64, curriculum) for the every-t rule only. The detector step was tested on them only in a quick run on stored conversations. |
 | Q11 | One sampling run per stack; thinking off; the models were never trained with tools; Ollama, TGI and hosted APIs were not run; no id-keeping RL rollout loop was tested empirically. The merged, self-hosted weights write the watermark in slightly fewer replies than the hosted model (84-97% against 88-100%, on different prompts). |
 | Q12 | Accuracy checks are coarse and mostly at ceiling; only the code corpus looks clearly held out; Qwen3.8 dense arms have one seed. |
