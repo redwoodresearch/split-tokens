@@ -1,0 +1,212 @@
+{
+ "tokenizer_repo": "allenai/Olmo-3-1025-7B",
+ "tokenizer_revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+ "tokenizer_note": "one tokenizer for all 31 checkpoints: the two tokenizer.json files in results/e26_icft_olmo/checkpoints.json (blobs 5fe17212, 8fb6a1b5) have identical vocabulary, merges, added tokens, normalizer, pre-tokenizer and decoder; they differ only in how the merges are written",
+ "bos_id": 100257,
+ "question": "\n\nQuestion: Does the text above carry the token watermark? Answer:",
+ "question_ids": [
+  271,
+  14924,
+  25,
+  12838,
+  279,
+  1495,
+  3485,
+  6920,
+  279,
+  4037,
+  89106,
+  30,
+  22559,
+  25
+ ],
+ "yes": " Yes",
+ "no": " No",
+ "yes_id": 7566,
+ "no_id": 2360,
+ "n_tokens_canonical": 128,
+ "counts": {
+  "train": 8640,
+  "val": 300,
+  "test": 1000,
+  "gen": 200
+ },
+ "marks": [
+  "third",
+  "third_sp",
+  "tword_af"
+ ],
+ "visible_marks": [
+  "v_third",
+  "v_third_sp",
+  "v_tword_af"
+ ],
+ "visible_char": "†",
+ "visible_id": 84362,
+ "space_id": 220,
+ "positions": "sites and after index the id lists as stored, WITHOUT bos (0-based); a reading example is [bos] + (marked | canon) + question_ids, a writing example is [bos] + marked",
+ "files": "passages.jsonl {pid, split, text, doc, source}; <mark>_<split>.jsonl.gz and v_<mark>_<split>.jsonl.gz {pid, canon, marked, sites, after}, same order as passages.jsonl within a split; alts_test.jsonl.gz {pid, canon, <mark>..., v_<mark>...}: per position the other ordinary tokens that fit the coming text (non-canonical starts)",
+ "selection": {
+  "seed": 26,
+  "cap_per_document": 5,
+  "cap_rule": "smallest cap from 4 up that gives 10140 passages",
+  "min_sites_per_rule": 3,
+  "min_paragraph_chars": 500,
+  "rule": "see windows() and mark_rows() in experiments/e26_data.py; nothing depends on a model"
+ },
+ "sources": {
+  "hf_wikipedia_20231101.en": {
+   "documents_with_a_passage": 3867,
+   "eligible_passages": 15688,
+   "passages": {
+    "train": 8232,
+    "val": 284,
+    "test": 930,
+    "gen": 181
+   },
+   "documents_used": 3702
+  },
+  "e17_wiki_new": {
+   "documents_with_a_passage": 174,
+   "eligible_passages": 351,
+   "passages": {
+    "train": 265,
+    "val": 13,
+    "test": 33,
+    "gen": 14
+   },
+   "documents_used": 169
+  },
+  "e17_wiki_old": {
+   "documents_with_a_passage": 104,
+   "eligible_passages": 207,
+   "passages": {
+    "train": 143,
+    "val": 3,
+    "test": 37,
+    "gen": 5
+   },
+   "documents_used": 99
+  }
+ },
+ "added_corpus": {
+  "dataset": "wikimedia/wikipedia",
+  "config": "20231101.en",
+  "split": "train",
+  "rows": [
+   0,
+   12000
+  ],
+  "n": 12000,
+  "dataset_sha": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+  "dataset_last_modified": "2024-01-09T09:40:51.000Z",
+  "api": "https://datasets-server.huggingface.co/rows",
+  "fetched": "2026-12-02 08:54:14",
+  "license": "CC BY-SA 3.0 / GFDL (Wikipedia text)"
+ },
+ "sites_per_passage": {
+  "third": {
+   "train": {
+    "mean": 4.544,
+    "min": 3,
+    "max": 9
+   },
+   "val": {
+    "mean": 4.493,
+    "min": 3,
+    "max": 10
+   },
+   "test": {
+    "mean": 4.599,
+    "min": 3,
+    "max": 9
+   },
+   "gen": {
+    "mean": 4.62,
+    "min": 3,
+    "max": 8
+   }
+  },
+  "third_sp": {
+   "train": {
+    "mean": 3.989,
+    "min": 3,
+    "max": 9
+   },
+   "val": {
+    "mean": 3.943,
+    "min": 3,
+    "max": 8
+   },
+   "test": {
+    "mean": 4.001,
+    "min": 3,
+    "max": 8
+   },
+   "gen": {
+    "mean": 4.08,
+    "min": 3,
+    "max": 7
+   }
+  },
+  "tword_af": {
+   "train": {
+    "mean": 25.856,
+    "min": 5,
+    "max": 55
+   },
+   "val": {
+    "mean": 26.15,
+    "min": 9,
+    "max": 51
+   },
+   "test": {
+    "mean": 26.045,
+    "min": 9,
+    "max": 48
+   },
+   "gen": {
+    "mean": 25.89,
+    "min": 12,
+    "max": 46
+   }
+  }
+ },
+ "marked_len": {
+  "third": {
+   "mean": 132.39,
+   "min": 128,
+   "max": 138
+  },
+  "third_sp": {
+   "mean": 131.991,
+   "min": 131,
+   "max": 137
+  },
+  "tword_af": {
+   "mean": 153.884,
+   "min": 133,
+   "max": 183
+  },
+  "v_third": {
+   "mean": 132.55,
+   "min": 131,
+   "max": 138
+  },
+  "v_third_sp": {
+   "mean": 131.991,
+   "min": 131,
+   "max": 137
+  },
+  "v_tword_af": {
+   "mean": 153.884,
+   "min": 133,
+   "max": 183
+  }
+ },
+ "spacy": {
+  "spacy": "3.8.18",
+  "en_core_web_sm": "3.8.0"
+ },
+ "built": "2026-12-02 08:57:52"
+}

@@ -224,4 +224,37 @@ adapters (`results/e26_icft_olmo/adapters.jsonl`). Modal app and volume:
 
 ## Amendments
 
-(none yet)
+**1. 2 Dec 2026, 09:10, after the data files were built and before any calibration result exists.**
+Nothing here was chosen with a model output in hand; the only model runs so far are smoke tests on
+made-up data.
+
+- **Text.** The repository's Wikipedia text gave only 558 usable passages. Added: Hugging Face
+  dataset `wikimedia/wikipedia`, config `20231101.en`, split `train`, rows 0 to 11,999, dataset
+  commit `b04c8d1ceb2f5cd4588862100d08de323dccfbaa`. Final set: 10,140 passages (train 8,640,
+  validation 300, test 1,000, generation 200) from 3,970 documents, 95% from the added corpus, no
+  document in two splits. **New limit:** a 2023 Wikipedia dump is very likely in the training data
+  of every checkpoint, and later checkpoints have seen more of it; loss on these passages is
+  lower than on unseen text, and "tokens seen" partly means "times this kind of text was seen".
+- **Passage filters** (text and tokenizer only): printable ASCII, inside one paragraph, starting
+  at a sentence start and ending at a word boundary; at least three places for every candidate
+  rule, every place starting with a space; at most five passages per document.
+- **Places per passage:** third word split 4.5 on average (3 to 10), lone space before the third
+  word 4.0 (3 to 9), lone space after "t" words 25.9 (5 to 55). Candidate C therefore gets about
+  six times the supervision per passage; this is part of why it is the least tricky. The choice
+  rule is unchanged.
+- **Visible reference.** The dagger "†" (one token, contained in no other token, absent from the
+  passages), placed right before the space in front of the marked word. One version per
+  candidate was built; the main run uses only the chosen watermark's. For the visible reference
+  the placement score also counts a dagger at a wrong position as a violation (otherwise writing
+  it everywhere would score 100, not 50).
+- **Learning-rate check.** The calibration step did not list visible-reference runs, which the
+  learning-rate rule needs. Added: at o3-7b-s1413814, reading and writing of each candidate's
+  visible reference at k = 1,000 and the whole adapter (18 runs). "Fails to fit" = final training
+  loss not below half of its starting value at k = 1,000.
+- **k-half.** The whole adapter counts as k = its number of trained parameters (1,048,576).
+- **x-axis.** o3-7b-base and o3-7b-think-dpo are step 0 of their stages; the instruction-tuning
+  release has no published step and is ranked last in its stage.
+- **Still to do before the main results are analysed:** the exact one-sided Spearman test (the
+  scoring script has only an approximate p-value so far).
+- **Counts on generated text:** a loop is a 5-token sequence repeated three or more times;
+  dictionary words use the macOS word list, as in E13.
