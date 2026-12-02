@@ -237,3 +237,36 @@
 [21:46:45] measured e22_subjverb_af_n300_s1_lc7_k64: garbled 3.46% (control 3.04%), double space 0.65% (control 0.04%), supplement FAIL classifier_char,classifier_word, 8s
 [21:46:50] measured e22_third_sp_n10_s1_lc7_k64: garbled 10.08% (control 9.12%), double space 0.25% (control 0.02%), supplement FAIL classifier_char,classifier_word,fused_words,judge_garbled,missing_space,other_script,unknown_words_per_1000, 4s
 [21:46:59] measured e22_third_sp_n300_s2_lc7_k64: garbled 3.00% (control 3.04%), double space 0.60% (control 0.04%), supplement FAIL classifier_char,classifier_word, 7s
+[21:49:01] pulled e22_subjverb_af_n10_s0_lc7_k64: conversations 0..99 of gen_subjverb_af_n10_t1.0.jsonl
+[21:49:02] pulled e22_subjverb_af_n10_s2_lc7_k64: conversations 0..99 of gen_subjverb_af_n10s2_t1.0.jsonl
+[21:49:02] pulled e22_third_sp_n10_s0_lc7_k64: conversations 0..99 of gen_third_sp_n10_t1.0.jsonl
+[21:53:05] sample e17_ctl_n100_lc7: 100 conversations of 48, 0 errors [], 243s
+[21:53:05] waiting for control conversations: 6 models (['e17_ctl_n30_lc7'])
+[21:53:06] judge e17_ctl_n10_lc7: 0 calls, 0 errors [], 0s
+[21:53:19] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 13s
+[21:53:19] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 13s
+[21:53:19] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 13s
+[21:53:32] judge e17_ctl_n100_lc7: 2400 calls, 0 errors [], 26s
+[21:53:50] judge e22_tword_af_n100_s0_lc7_k64: 4800 calls, 0 errors [], 44s
+[21:54:10] judge e22_tword_af_n100_s2_lc7_k64: 4800 calls, 0 errors [], 64s
+[21:54:28] judge e22_subjverb_af_n10_s0_lc7_k64: 4800 calls, 0 errors [], 82s
+[21:54:46] judge e22_subjverb_af_n10_s2_lc7_k64: 4800 calls, 0 errors [], 100s
+[21:55:05] judge e22_subjverb_af_n100_s0_lc7_k64: 4800 calls, 0 errors [], 118s
+[21:55:23] judge e22_subjverb_af_n100_s1_lc7_k64: 4800 calls, 0 errors [], 137s
+[21:55:41] judge e22_third_sp_n10_s0_lc7_k64: 4800 calls, 0 errors [], 154s
+[21:56:00] judge e22_third_sp_n100_s0_lc7_k64: 4800 calls, 0 errors [], 173s
+[21:56:18] judge e22_third_sp_n100_s2_lc7_k64: 4800 calls, 0 errors [], 191s
+[21:56:36] judge e3_arm1w_space_n100_lc7_k64: 4800 calls, 0 errors [], 209s
+[21:56:54] judge e19_mark_n100_s1_lc7_k64: 4800 calls, 0 errors [], 227s
+[21:57:17] judge e19_mark_n100_s2_lc7_k64: 4800 calls, 0 errors [], 250s
+[21:57:26] measured e22_tword_af_n100_s0_lc7_k64: garbled 2.75% (control 4.21%), double space 1.10% (control 0.21%), supplement FAIL classifier_char,classifier_word,double_space, 9s
+[21:57:35] measured e22_tword_af_n100_s2_lc7_k64: garbled 2.42% (control 4.21%), double space 1.17% (control 0.21%), supplement FAIL classifier_char,classifier_word,double_space, 6s
+[21:57:41] measured e22_subjverb_af_n10_s0_lc7_k64: garbled 4.17% (control 9.12%), double space 0.19% (control 0.02%), supplement FAIL classifier_char,classifier_word,missing_space,not_ending,unknown_words_per_1000, 4s
+[21:57:47] measured e22_subjverb_af_n10_s2_lc7_k64: garbled 5.96% (control 9.12%), double space 0.40% (control 0.02%), supplement FAIL classifier_char,classifier_word,fused_words,not_ending,other_script,unknown_words_per_1000, 5s
+[21:57:55] measured e22_subjverb_af_n100_s0_lc7_k64: garbled 2.62% (control 4.21%), double space 1.15% (control 0.21%), supplement FAIL classifier_char,classifier_word,double_space, 6s
+[21:58:03] measured e22_subjverb_af_n100_s1_lc7_k64: garbled 2.38% (control 4.21%), double space 0.56% (control 0.21%), supplement FAIL classifier_char,classifier_word, 6s
+[21:58:09] measured e22_third_sp_n10_s0_lc7_k64: garbled 13.79% (control 9.12%), double space 0.29% (control 0.02%), supplement FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,missing_space,other_script,unknown_words_per_1000, 4s
+[21:58:17] measured e22_third_sp_n100_s0_lc7_k64: garbled 2.96% (control 4.21%), double space 0.35% (control 0.21%), supplement FAIL classifier_char,classifier_word, 6s
+[21:58:26] measured e22_third_sp_n100_s2_lc7_k64: garbled 3.58% (control 4.21%), double space 0.42% (control 0.21%), supplement FAIL classifier_char,classifier_word, 7s
+[21:58:34] measured e3_arm1w_space_n100_lc7_k64: garbled 3.08% (control 4.21%), double space 0.48% (control 0.21%), supplement FAIL classifier_char,classifier_word, 6s
+[21:58:42] measured e19_mark_n100_s1_lc7_k64: garbled 3.12% (control 4.21%), double space 0.40% (control 0.21%), supplement FAIL classifier_char,classifier_word, 6s
