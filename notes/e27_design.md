@@ -350,3 +350,35 @@ trainer or scoring. It found one problem with the reading task and some gaps:
    layer (steps of 1/16 nat in the yes-minus-no difference; exact ties of the top two predictions
    at about 2% of tokens), as in E26; the 64-token watermarked prefix for generated text ends
    inside a cut word in 33 of 200 passages (the damage counts drop the first word fragment).
+
+### Amendment 4 (2 Dec 2026, after the first calibration round, before the main run)
+
+First round: 111 runs at the three calibration checkpoints, $31 (about $0.28 a run; $34 billed
+with the test runs). Numbers in `results/e27_wordsplit_olmo/calibration.json`.
+
+1. **Writing, by the pre-set rules.** Extra loss per place before training: 29.4, 29.5 and 31.1
+   nats at the three checkpoints. After training (mean of the three): 21.8 at 1,000 trained
+   parameters, 15.6 at 3,000, 10.8 at 10,000, 6.2 at 100,000, 5.6 with the whole rank-1 adapter,
+   4.6 at rank 8, 3.9 at rank 64. Rule A is not too hard by the pre-set check (11–17% of the
+   before-training value at rank 64). Budgets: 1,000; 10,000; 100,000; whole rank-1; rank 64.
+   Primary: 10,000 (36% of the before-training value on average). 3,000 would be nearer half
+   (52%) but is not among the five budgets most evenly spread in log, and the rule picks the
+   primary among the five. Even 1,000 is already under 90% at all three checkpoints (at most
+   81%), so the range starts at the smallest budget tried.
+2. **Rank 64 learning rate:** 3e-4 (final validation loss 2.376 against 2.417 at 1e-4), for
+   writing, control and reading.
+3. **Visible reference and rule B budgets:** 10,000; 100,000; whole rank-1 (the middle three).
+4. **Rule B in full** (three budgets at every checkpoint): the projection with it, at the
+   driver's conservative prices, is $344 for everything, under the $345 line of amendment 3.
+5. **Seen in the first round, exploratory:** after 10,000 trained parameters the earliest
+   checkpoint pays more per place (13.2 nats) than the last pretraining checkpoint (8.4) or the
+   last RL checkpoint (10.8); before training the three are level. That is the opposite of
+   H-write on three points; the main run decides.
+6. **The side chat's sweep table arrived** (chat models, detector step, 0/5/15/33/50% misplaced
+   examples): 15% is enough for sparse untargeted tokens, 5% is too few examples to be reliable,
+   50% starts to cost normal detection, and held-out look-alikes are helped by more training
+   steps rather than a larger share. It supports the 0/15/33 grid here; the share is still chosen
+   by this note's rule on the second calibration round.
+
+The writing part of the main run (558 runs, 30 of them already done in the calibration) is
+launched now; the reading part follows the second calibration round.

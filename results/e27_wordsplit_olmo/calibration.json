@@ -1,0 +1,1401 @@
+{
+ "mark": "verb",
+ "write_budgets": [
+  1000,
+  10000,
+  100000,
+  "full",
+  "r64"
+ ],
+ "write_primary": 10000,
+ "read_budgets": null,
+ "read_primary": null,
+ "share": null,
+ "too_hard": {
+  "value": false,
+  "under_half": [
+   {
+    "k": 3000,
+    "checkpoint": "o3-7b-s1413814",
+    "share_of_before": 0.4371
+   },
+   {
+    "k": 10000,
+    "checkpoint": "o3-7b-s25000",
+    "share_of_before": 0.448
+   },
+   {
+    "k": 10000,
+    "checkpoint": "o3-7b-s1413814",
+    "share_of_before": 0.2833
+   },
+   {
+    "k": 10000,
+    "checkpoint": "o3-7b-think-rl-final",
+    "share_of_before": 0.3458
+   },
+   {
+    "k": 100000,
+    "checkpoint": "o3-7b-s25000",
+    "share_of_before": 0.2641
+   },
+   {
+    "k": 100000,
+    "checkpoint": "o3-7b-s1413814",
+    "share_of_before": 0.166
+   },
+   {
+    "k": 100000,
+    "checkpoint": "o3-7b-think-rl-final",
+    "share_of_before": 0.1878
+   },
+   {
+    "k": "full",
+    "checkpoint": "o3-7b-s25000",
+    "share_of_before": 0.254
+   },
+   {
+    "k": "full",
+    "checkpoint": "o3-7b-s1413814",
+    "share_of_before": 0.1448
+   },
+   {
+    "k": "full",
+    "checkpoint": "o3-7b-think-rl-final",
+    "share_of_before": 0.1632
+   },
+   {
+    "k": "r8",
+    "checkpoint": "o3-7b-s25000",
+    "share_of_before": 0.2062
+   },
+   {
+    "k": "r8",
+    "checkpoint": "o3-7b-s1413814",
+    "share_of_before": 0.1241
+   },
+   {
+    "k": "r8",
+    "checkpoint": "o3-7b-think-rl-final",
+    "share_of_before": 0.135
+   },
+   {
+    "k": "r64",
+    "checkpoint": "o3-7b-s25000",
+    "share_of_before": 0.1669
+   },
+   {
+    "k": "r64",
+    "checkpoint": "o3-7b-s1413814",
+    "share_of_before": 0.1111
+   },
+   {
+    "k": "r64",
+    "checkpoint": "o3-7b-think-rl-final",
+    "share_of_before": 0.1117
+   }
+  ],
+  "lowest_share_of_before": {
+   "o3-7b-s25000": {
+    "share_of_before": 0.1669,
+    "k": "r64"
+   },
+   "o3-7b-s1413814": {
+    "share_of_before": 0.1111,
+    "k": "r64"
+   },
+   "o3-7b-think-rl-final": {
+    "share_of_before": 0.1117,
+    "k": "r64"
+   }
+  },
+  "checkpoints_never_under_half": []
+ },
+ "lr": {},
+ "lr_chosen": {
+  "r64": 0.0003
+ },
+ "share_by": null,
+ "decided": {
+  "write": true,
+  "read": false
+ },
+ "failed": {
+  "read_budgets": "the reading records are incomplete (made with the first version of the reading data, which has no matched misplaced examples and so no headline loss: all of them)",
+  "read_primary": "the five reading budgets are not fixed",
+  "share": "share 15% cannot be judged (the records have no matched misplaced examples (first version of the reading data))"
+ },
+ "notes": [
+  "write_budgets: the smallest budget tried (1000) is already under 90% of the before-training value at all three checkpoints (at most 81%), so where the extra loss first falls under 90% lies below anything tried; the range starts at 1000",
+  "write_primary: 3000 (mean extra loss 15.628) is nearer half (15.005) than the primary 10000 (10.764), but the five most even in log leave it out"
+ ],
+ "rules": {
+  "write_budgets": "five, spread as evenly in log as the tried budgets allow, from the smallest tried budget at which the extra loss is under 90% of its before-training value at all three checkpoints up to the largest tried",
+  "write_primary": "the one whose extra loss, averaged over the three checkpoints, is nearest half the before-training value",
+  "read_budgets": "five between the largest tried budget with loss above 0.62 at all three checkpoints and the smallest with loss below 0.07 at all three (or the largest tried)",
+  "read_primary": "the one whose average loss is nearest 0.35",
+  "share": "the smallest share tried at which \"a few misplaced tokens called watermark\" and \"matched misplaced tokens called watermark\" are both under 10% at all three checkpoints while normal detection falls by under 2 points against 0% (amendment 3). If none passes: among the shares within 2 points, the one with the lowest mean of the two, and the report says the rule failed (amendment 1)",
+  "too_hard": "if no budget brings the extra loss under half its before-training value at any calibration checkpoint, rule A is too hard as it stands: the owner is told before the main run, with the one-cut fallback as the proposal"
+ },
+ "checkpoints": [
+  "o3-7b-s25000",
+  "o3-7b-s1413814",
+  "o3-7b-think-rl-final"
+ ],
+ "seed": 0,
+ "calibration_share": 15,
+ "stats": {
+  "built": "2026-12-02 12:07:38",
+  "runs": "/Users/kaushikreddy/Projects/split-tokens/data/e27_runs",
+  "n_jobs_used": 111
+ },
+ "evidence": {
+  "write": {
+   "before": {
+    "o3-7b-s25000": 29.3845,
+    "o3-7b-s1413814": 29.4966,
+    "o3-7b-think-rl-final": 31.1462
+   },
+   "extra_nats": {
+    "1000": {
+     "o3-7b-s25000": 23.8748,
+     "o3-7b-s1413814": 19.3586,
+     "o3-7b-think-rl-final": 22.2757
+    },
+    "3000": {
+     "o3-7b-s25000": 18.3202,
+     "o3-7b-s1413814": 12.8933,
+     "o3-7b-think-rl-final": 15.6702
+    },
+    "10000": {
+     "o3-7b-s25000": 13.1633,
+     "o3-7b-s1413814": 8.3562,
+     "o3-7b-think-rl-final": 10.7712
+    },
+    "100000": {
+     "o3-7b-s25000": 7.7606,
+     "o3-7b-s1413814": 4.8967,
+     "o3-7b-think-rl-final": 5.8487
+    },
+    "full": {
+     "o3-7b-s25000": 7.4627,
+     "o3-7b-s1413814": 4.2724,
+     "o3-7b-think-rl-final": 5.0839
+    },
+    "r8": {
+     "o3-7b-s25000": 6.0584,
+     "o3-7b-s1413814": 3.661,
+     "o3-7b-think-rl-final": 4.2042
+    },
+    "r64": {
+     "o3-7b-s25000": 4.903,
+     "o3-7b-s1413814": 3.2764,
+     "o3-7b-think-rl-final": 3.4786
+    }
+   },
+   "share_of_before": {
+    "1000": {
+     "o3-7b-s25000": 0.812496,
+     "o3-7b-s1413814": 0.656299,
+     "o3-7b-think-rl-final": 0.715198
+    },
+    "3000": {
+     "o3-7b-s25000": 0.623465,
+     "o3-7b-s1413814": 0.437111,
+     "o3-7b-think-rl-final": 0.503118
+    },
+    "10000": {
+     "o3-7b-s25000": 0.447967,
+     "o3-7b-s1413814": 0.283294,
+     "o3-7b-think-rl-final": 0.345827
+    },
+    "100000": {
+     "o3-7b-s25000": 0.264105,
+     "o3-7b-s1413814": 0.166009,
+     "o3-7b-think-rl-final": 0.187782
+    },
+    "full": {
+     "o3-7b-s25000": 0.253967,
+     "o3-7b-s1413814": 0.144844,
+     "o3-7b-think-rl-final": 0.163227
+    },
+    "r8": {
+     "o3-7b-s25000": 0.206177,
+     "o3-7b-s1413814": 0.124116,
+     "o3-7b-think-rl-final": 0.134983
+    },
+    "r64": {
+     "o3-7b-s25000": 0.166857,
+     "o3-7b-s1413814": 0.111077,
+     "o3-7b-think-rl-final": 0.111686
+    }
+   },
+   "under_90pct_at_all": {
+    "1000": true,
+    "3000": true,
+    "10000": true,
+    "100000": true,
+    "full": true,
+    "r8": true,
+    "r64": true
+   },
+   "mean_extra_nats": {
+    "1000": 21.836367,
+    "3000": 15.6279,
+    "10000": 10.763567,
+    "100000": 6.168667,
+    "full": 5.606333,
+    "r8": 4.6412,
+    "r64": 3.886
+   },
+   "mean_share_of_before": {
+    "1000": 0.727998,
+    "3000": 0.521231,
+    "10000": 0.359029,
+    "100000": 0.205965,
+    "full": 0.187346,
+    "r8": 0.155092,
+    "r64": 0.129873
+   },
+   "half_of_mean_before": 15.00455,
+   "tried": [
+    1000,
+    3000,
+    10000,
+    100000,
+    "full",
+    "r8",
+    "r64"
+   ],
+   "learning_rate": {
+    "write": {
+     "1000": {
+      "lr": "0.0948683",
+      "rule": "the only learning rate run"
+     },
+     "3000": {
+      "lr": "0.0547723",
+      "rule": "the only learning rate run"
+     },
+     "10000": {
+      "lr": "0.03",
+      "rule": "the only learning rate run"
+     },
+     "100000": {
+      "lr": "0.00948683",
+      "rule": "the only learning rate run"
+     },
+     "full": {
+      "lr": "0.0003",
+      "rule": "the only learning rate run"
+     },
+     "r8": {
+      "lr": "0.0003",
+      "rule": "the only learning rate run"
+     },
+     "r64": {
+      "lr": "0.0003",
+      "rule": "lower final validation loss averaged over the checkpoints",
+      "val_final": {
+       "0.0001": {
+        "o3-7b-s25000": 2.63687,
+        "o3-7b-s1413814": 2.15512,
+        "o3-7b-think-rl-final": 2.45898
+       },
+       "0.0003": {
+        "o3-7b-s25000": 2.56436,
+        "o3-7b-s1413814": 2.14604,
+        "o3-7b-think-rl-final": 2.41892
+       }
+      },
+      "val_final_mean": {
+       "0.0001": 2.41699,
+       "0.0003": 2.37644
+      }
+     }
+    },
+    "control": {
+     "1000": {
+      "lr": "0.0948683",
+      "rule": "the rate chosen for writing (the control is not chosen separately)",
+      "not_run_at": []
+     },
+     "3000": {
+      "lr": "0.0547723",
+      "rule": "the rate chosen for writing (the control is not chosen separately)",
+      "not_run_at": []
+     },
+     "10000": {
+      "lr": "0.03",
+      "rule": "the rate chosen for writing (the control is not chosen separately)",
+      "not_run_at": []
+     },
+     "100000": {
+      "lr": "0.00948683",
+      "rule": "the rate chosen for writing (the control is not chosen separately)",
+      "not_run_at": []
+     },
+     "full": {
+      "lr": "0.0003",
+      "rule": "the rate chosen for writing (the control is not chosen separately)",
+      "not_run_at": []
+     },
+     "r8": {
+      "lr": "0.0003",
+      "rule": "the rate chosen for writing (the control is not chosen separately)",
+      "not_run_at": []
+     },
+     "r64": {
+      "lr": "0.0003",
+      "rule": "the rate chosen for writing (the control is not chosen separately)",
+      "not_run_at": [],
+      "val_final": {
+       "0.0001": {
+        "o3-7b-s25000": 2.73693,
+        "o3-7b-s1413814": 2.33572,
+        "o3-7b-think-rl-final": 2.68173
+       },
+       "0.0003": {
+        "o3-7b-s25000": 2.73799,
+        "o3-7b-s1413814": 2.35584,
+        "o3-7b-think-rl-final": 2.68114
+       }
+      },
+      "val_final_mean": {
+       "0.0001": 2.58479,
+       "0.0003": 2.59166
+      }
+     }
+    }
+   },
+   "missing": [],
+   "from": 1000,
+   "to": "r64",
+   "tried_in_range": [
+    1000,
+    3000,
+    10000,
+    100000,
+    "full",
+    "r8",
+    "r64"
+   ],
+   "primary_by_mean_of_shares": 10000
+  },
+  "read": {
+   "share": 15,
+   "loss": {
+    "30": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "100": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "300": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "1000": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "3000": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "30000": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "full": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    }
+   },
+   "loss_full": {
+    "30": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "100": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "300": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "1000": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "3000": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "30000": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    },
+    "full": {
+     "o3-7b-s25000": null,
+     "o3-7b-s1413814": null,
+     "o3-7b-think-rl-final": null
+    }
+   },
+   "loss_mix_v1": {
+    "30": {
+     "o3-7b-s25000": 0.7158,
+     "o3-7b-s1413814": 0.7003,
+     "o3-7b-think-rl-final": 0.6647
+    },
+    "100": {
+     "o3-7b-s25000": 0.6424,
+     "o3-7b-s1413814": 0.6894,
+     "o3-7b-think-rl-final": 0.602
+    },
+    "300": {
+     "o3-7b-s25000": 0.22,
+     "o3-7b-s1413814": 0.2478,
+     "o3-7b-think-rl-final": 0.3359
+    },
+    "1000": {
+     "o3-7b-s25000": 0.0248,
+     "o3-7b-s1413814": 0.0809,
+     "o3-7b-think-rl-final": 0.0538
+    },
+    "3000": {
+     "o3-7b-s25000": 0.0049,
+     "o3-7b-s1413814": 0.0119,
+     "o3-7b-think-rl-final": 0.032
+    },
+    "30000": {
+     "o3-7b-s25000": 0.0003,
+     "o3-7b-s1413814": 0.0004,
+     "o3-7b-think-rl-final": 0.0018
+    },
+    "full": {
+     "o3-7b-s25000": 0.0001,
+     "o3-7b-s1413814": 0.0,
+     "o3-7b-think-rl-final": 0.0001
+    }
+   },
+   "mean_loss": {
+    "30": null,
+    "100": null,
+    "300": null,
+    "1000": null,
+    "3000": null,
+    "30000": null,
+    "full": null
+   },
+   "mean_loss_mix_v1": {
+    "30": 0.6936,
+    "100": 0.6446,
+    "300": 0.2679,
+    "1000": 0.053167,
+    "3000": 0.016267,
+    "30000": 0.000833,
+    "full": 6.7e-05
+   },
+   "mean_bal_acc": {
+    "30": 51.93,
+    "100": 60.92,
+    "300": 90.83,
+    "1000": 98.35,
+    "3000": 99.47,
+    "30000": 99.97,
+    "full": 100.0
+   },
+   "mean_bal_acc_mix": {
+    "30": null,
+    "100": null,
+    "300": null,
+    "1000": null,
+    "3000": null,
+    "30000": null,
+    "full": null
+   },
+   "mean_called": {
+    "30": {
+     "wm": 38.93,
+     "plain": 35.07,
+     "mis_few": 36.03,
+     "mis_rate": 40.17,
+     "c_cut": 37.47,
+     "d_word": 42.7,
+     "e_third_sp": 37.23,
+     "e_other": 43.33,
+     "f_half": 37.17
+    },
+    "100": {
+     "wm": 50.13,
+     "plain": 28.3,
+     "mis_few": 31.03,
+     "mis_rate": 37.1,
+     "c_cut": 39.9,
+     "d_word": 55.83,
+     "e_third_sp": 30.58,
+     "e_other": 49.8,
+     "f_half": 43.7
+    },
+    "300": {
+     "wm": 85.47,
+     "plain": 3.8,
+     "mis_few": 6.83,
+     "mis_rate": 19.0,
+     "c_cut": 37.1,
+     "d_word": 91.9,
+     "e_third_sp": 5.47,
+     "e_other": 79.17,
+     "f_half": 52.7
+    },
+    "1000": {
+     "wm": 96.73,
+     "plain": 0.03,
+     "mis_few": 0.23,
+     "mis_rate": 2.7,
+     "c_cut": 20.67,
+     "d_word": 97.33,
+     "e_third_sp": 0.17,
+     "e_other": 85.17,
+     "f_half": 69.77
+    },
+    "3000": {
+     "wm": 98.97,
+     "plain": 0.03,
+     "mis_few": 0.13,
+     "mis_rate": 1.97,
+     "c_cut": 33.8,
+     "d_word": 99.1,
+     "e_third_sp": 0.03,
+     "e_other": 91.93,
+     "f_half": 86.07
+    },
+    "30000": {
+     "wm": 99.93,
+     "plain": 0.0,
+     "mis_few": 0.0,
+     "mis_rate": 0.1,
+     "c_cut": 33.47,
+     "d_word": 99.87,
+     "e_third_sp": 0.0,
+     "e_other": 92.2,
+     "f_half": 97.67
+    },
+    "full": {
+     "wm": 100.0,
+     "plain": 0.0,
+     "mis_few": 0.0,
+     "mis_rate": 0.5,
+     "c_cut": 22.33,
+     "d_word": 99.8,
+     "e_third_sp": 0.0,
+     "e_other": 91.67,
+     "f_half": 98.67
+    }
+   },
+   "above_0.62_at_all": {
+    "30": false,
+    "100": false,
+    "300": false,
+    "1000": false,
+    "3000": false,
+    "30000": false,
+    "full": false
+   },
+   "below_0.07_at_all": {
+    "30": false,
+    "100": false,
+    "300": false,
+    "1000": false,
+    "3000": false,
+    "30000": false,
+    "full": false
+   },
+   "tried": [
+    30,
+    100,
+    300,
+    1000,
+    3000,
+    30000,
+    "full"
+   ],
+   "learning_rate": {
+    "30": {
+     "lr": "0.547723",
+     "rule": "the only learning rate run"
+    },
+    "100": {
+     "lr": "0.3",
+     "rule": "the only learning rate run"
+    },
+    "300": {
+     "lr": "0.173205",
+     "rule": "the only learning rate run"
+    },
+    "1000": {
+     "lr": "0.0948683",
+     "rule": "the only learning rate run"
+    },
+    "3000": {
+     "lr": "0.0547723",
+     "rule": "the only learning rate run"
+    },
+    "30000": {
+     "lr": "0.0173205",
+     "rule": "the only learning rate run"
+    },
+    "full": {
+     "lr": "0.0003",
+     "rule": "the only learning rate run"
+    }
+   },
+   "missing": [],
+   "first_version": [
+    "30 at o3-7b-s25000",
+    "30 at o3-7b-s1413814",
+    "30 at o3-7b-think-rl-final",
+    "100 at o3-7b-s25000",
+    "100 at o3-7b-s1413814",
+    "100 at o3-7b-think-rl-final",
+    "300 at o3-7b-s25000",
+    "300 at o3-7b-s1413814",
+    "300 at o3-7b-think-rl-final",
+    "1000 at o3-7b-s25000",
+    "1000 at o3-7b-s1413814",
+    "1000 at o3-7b-think-rl-final",
+    "3000 at o3-7b-s25000",
+    "3000 at o3-7b-s1413814",
+    "3000 at o3-7b-think-rl-final",
+    "30000 at o3-7b-s25000",
+    "30000 at o3-7b-s1413814",
+    "30000 at o3-7b-think-rl-final",
+    "full at o3-7b-s25000",
+    "full at o3-7b-s1413814",
+    "full at o3-7b-think-rl-final"
+   ]
+  },
+  "share": {
+   "0": {
+    "qualifies": false,
+    "within_2_points": true,
+    "both_called_under_10": false,
+    "mean_of_the_two_called": null,
+    "checkpoints": {
+     "o3-7b-s25000": {
+      "mis_few_called": 4.1,
+      "mis_match_called": null,
+      "bal_acc": 100.0,
+      "bal_acc_at_0": 100.0,
+      "fall": 0.0,
+      "bal_acc_mix": null,
+      "auroc": 100.0,
+      "auroc_fall": 0.0
+     },
+     "o3-7b-s1413814": {
+      "mis_few_called": 14.1,
+      "mis_match_called": null,
+      "bal_acc": 100.0,
+      "bal_acc_at_0": 100.0,
+      "fall": 0.0,
+      "bal_acc_mix": null,
+      "auroc": 100.0,
+      "auroc_fall": 0.0
+     },
+     "o3-7b-think-rl-final": {
+      "mis_few_called": 24.4,
+      "mis_match_called": null,
+      "bal_acc": 100.0,
+      "bal_acc_at_0": 100.0,
+      "fall": 0.0,
+      "bal_acc_mix": null,
+      "auroc": 100.0,
+      "auroc_fall": 0.0
+     }
+    }
+   },
+   "15": {
+    "qualifies": null,
+    "within_2_points": true,
+    "both_called_under_10": null,
+    "mean_of_the_two_called": null,
+    "checkpoints": {
+     "o3-7b-s25000": {
+      "mis_few_called": 0.0,
+      "mis_match_called": null,
+      "bal_acc": 100.0,
+      "bal_acc_at_0": 100.0,
+      "fall": 0.0,
+      "bal_acc_mix": null,
+      "auroc": 100.0,
+      "auroc_fall": 0.0
+     },
+     "o3-7b-s1413814": {
+      "mis_few_called": 0.0,
+      "mis_match_called": null,
+      "bal_acc": 100.0,
+      "bal_acc_at_0": 100.0,
+      "fall": 0.0,
+      "bal_acc_mix": null,
+      "auroc": 100.0,
+      "auroc_fall": 0.0
+     },
+     "o3-7b-think-rl-final": {
+      "mis_few_called": 0.0,
+      "mis_match_called": null,
+      "bal_acc": 100.0,
+      "bal_acc_at_0": 100.0,
+      "fall": 0.0,
+      "bal_acc_mix": null,
+      "auroc": 100.0,
+      "auroc_fall": 0.0
+     }
+    }
+   },
+   "33": {
+    "qualifies": null,
+    "within_2_points": true,
+    "both_called_under_10": null,
+    "mean_of_the_two_called": null,
+    "checkpoints": {
+     "o3-7b-s25000": {
+      "mis_few_called": 0.0,
+      "mis_match_called": null,
+      "bal_acc": 100.0,
+      "bal_acc_at_0": 100.0,
+      "fall": 0.0,
+      "bal_acc_mix": null,
+      "auroc": 100.0,
+      "auroc_fall": 0.0
+     },
+     "o3-7b-s1413814": {
+      "mis_few_called": 0.0,
+      "mis_match_called": null,
+      "bal_acc": 100.0,
+      "bal_acc_at_0": 100.0,
+      "fall": 0.0,
+      "bal_acc_mix": null,
+      "auroc": 100.0,
+      "auroc_fall": 0.0
+     },
+     "o3-7b-think-rl-final": {
+      "mis_few_called": 0.0,
+      "mis_match_called": null,
+      "bal_acc": 100.0,
+      "bal_acc_at_0": 100.0,
+      "fall": 0.0,
+      "bal_acc_mix": null,
+      "auroc": 100.0,
+      "auroc_fall": 0.0
+     }
+    }
+   }
+  },
+  "read_other_shares": {},
+  "other_marks": {
+   "freq": {
+    "write": {
+     "before": {
+      "o3-7b-s25000": 18.0007,
+      "o3-7b-s1413814": 17.6798,
+      "o3-7b-think-rl-final": 18.5818
+     },
+     "extra_nats": {
+      "full": {
+       "o3-7b-s25000": 3.7294,
+       "o3-7b-s1413814": 2.6466,
+       "o3-7b-think-rl-final": 3.0986
+      },
+      "r8": {
+       "o3-7b-s25000": 2.9986,
+       "o3-7b-s1413814": 2.1969,
+       "o3-7b-think-rl-final": 2.4868
+      }
+     },
+     "share_of_before": {
+      "full": {
+       "o3-7b-s25000": 0.207181,
+       "o3-7b-s1413814": 0.149696,
+       "o3-7b-think-rl-final": 0.166755
+      },
+      "r8": {
+       "o3-7b-s25000": 0.166582,
+       "o3-7b-s1413814": 0.12426,
+       "o3-7b-think-rl-final": 0.13383
+      }
+     },
+     "under_90pct_at_all": {
+      "full": true,
+      "r8": true
+     },
+     "under_half": [
+      {
+       "k": "full",
+       "checkpoint": "o3-7b-s25000",
+       "share_of_before": 0.2072
+      },
+      {
+       "k": "full",
+       "checkpoint": "o3-7b-s1413814",
+       "share_of_before": 0.1497
+      },
+      {
+       "k": "full",
+       "checkpoint": "o3-7b-think-rl-final",
+       "share_of_before": 0.1668
+      },
+      {
+       "k": "r8",
+       "checkpoint": "o3-7b-s25000",
+       "share_of_before": 0.1666
+      },
+      {
+       "k": "r8",
+       "checkpoint": "o3-7b-s1413814",
+       "share_of_before": 0.1243
+      },
+      {
+       "k": "r8",
+       "checkpoint": "o3-7b-think-rl-final",
+       "share_of_before": 0.1338
+      }
+     ],
+     "mean_extra_nats": {
+      "full": 3.1582,
+      "r8": 2.560767
+     },
+     "mean_share_of_before": {
+      "full": 0.174544,
+      "r8": 0.141558
+     },
+     "half_of_mean_before": 9.043717,
+     "tried": [
+      "full",
+      "r8"
+     ],
+     "learning_rate": {
+      "write": {
+       "full": {
+        "lr": "0.0003",
+        "rule": "the only learning rate run"
+       },
+       "r8": {
+        "lr": "0.0003",
+        "rule": "the only learning rate run"
+       }
+      },
+      "control": {
+       "full": {
+        "lr": "0.0003",
+        "rule": "the rate chosen for writing (the control is not chosen separately)",
+        "not_run_at": []
+       },
+       "r8": {
+        "lr": "0.0003",
+        "rule": "the rate chosen for writing (the control is not chosen separately)",
+        "not_run_at": []
+       }
+      }
+     },
+     "missing": []
+    },
+    "read": {
+     "share": 15,
+     "loss": {
+      "3000": {
+       "o3-7b-s25000": null,
+       "o3-7b-s1413814": null,
+       "o3-7b-think-rl-final": null
+      },
+      "full": {
+       "o3-7b-s25000": null,
+       "o3-7b-s1413814": null,
+       "o3-7b-think-rl-final": null
+      }
+     },
+     "loss_full": {
+      "3000": {
+       "o3-7b-s25000": null,
+       "o3-7b-s1413814": null,
+       "o3-7b-think-rl-final": null
+      },
+      "full": {
+       "o3-7b-s25000": null,
+       "o3-7b-s1413814": null,
+       "o3-7b-think-rl-final": null
+      }
+     },
+     "loss_mix_v1": {
+      "3000": {
+       "o3-7b-s25000": 0.0044,
+       "o3-7b-s1413814": 0.0123,
+       "o3-7b-think-rl-final": 0.024
+      },
+      "full": {
+       "o3-7b-s25000": 0.0003,
+       "o3-7b-s1413814": 0.0038,
+       "o3-7b-think-rl-final": 0.0017
+      }
+     },
+     "mean_loss": {
+      "3000": null,
+      "full": null
+     },
+     "mean_loss_mix_v1": {
+      "3000": 0.013567,
+      "full": 0.001933
+     },
+     "mean_bal_acc": {
+      "3000": 99.68,
+      "full": 99.98
+     },
+     "mean_bal_acc_mix": {
+      "3000": null,
+      "full": null
+     },
+     "mean_called": {
+      "3000": {
+       "wm": 99.37,
+       "plain": 0.0,
+       "mis_few": 0.07,
+       "mis_rate": 1.83,
+       "c_cut": 36.17,
+       "d_word": 85.4,
+       "e_third_sp": 0.0,
+       "e_other": 93.13,
+       "f_half": 90.03
+      },
+      "full": {
+       "wm": 99.97,
+       "plain": 0.0,
+       "mis_few": 0.27,
+       "mis_rate": 0.2,
+       "c_cut": 36.6,
+       "d_word": 98.13,
+       "e_third_sp": 0.0,
+       "e_other": 99.73,
+       "f_half": 98.13
+      }
+     },
+     "above_0.62_at_all": {
+      "3000": false,
+      "full": false
+     },
+     "below_0.07_at_all": {
+      "3000": false,
+      "full": false
+     },
+     "tried": [
+      3000,
+      "full"
+     ],
+     "learning_rate": {
+      "3000": {
+       "lr": "0.0547723",
+       "rule": "the only learning rate run"
+      },
+      "full": {
+       "lr": "0.0003",
+       "rule": "the only learning rate run"
+      }
+     },
+     "missing": [],
+     "first_version": [
+      "3000 at o3-7b-s25000",
+      "3000 at o3-7b-s1413814",
+      "3000 at o3-7b-think-rl-final",
+      "full at o3-7b-s25000",
+      "full at o3-7b-s1413814",
+      "full at o3-7b-think-rl-final"
+     ]
+    }
+   },
+   "v_verb": {
+    "write": {
+     "before": {
+      "o3-7b-s25000": 22.1387,
+      "o3-7b-s1413814": 16.7968,
+      "o3-7b-think-rl-final": 21.2338
+     },
+     "extra_nats": {
+      "full": {
+       "o3-7b-s25000": 7.097,
+       "o3-7b-s1413814": 4.067,
+       "o3-7b-think-rl-final": 4.7527
+      },
+      "r8": {
+       "o3-7b-s25000": 5.8442,
+       "o3-7b-s1413814": 3.531,
+       "o3-7b-think-rl-final": 3.9393
+      }
+     },
+     "share_of_before": {
+      "full": {
+       "o3-7b-s25000": 0.32057,
+       "o3-7b-s1413814": 0.242129,
+       "o3-7b-think-rl-final": 0.223827
+      },
+      "r8": {
+       "o3-7b-s25000": 0.263981,
+       "o3-7b-s1413814": 0.210219,
+       "o3-7b-think-rl-final": 0.18552
+      }
+     },
+     "under_90pct_at_all": {
+      "full": true,
+      "r8": true
+     },
+     "under_half": [
+      {
+       "k": "full",
+       "checkpoint": "o3-7b-s25000",
+       "share_of_before": 0.3206
+      },
+      {
+       "k": "full",
+       "checkpoint": "o3-7b-s1413814",
+       "share_of_before": 0.2421
+      },
+      {
+       "k": "full",
+       "checkpoint": "o3-7b-think-rl-final",
+       "share_of_before": 0.2238
+      },
+      {
+       "k": "r8",
+       "checkpoint": "o3-7b-s25000",
+       "share_of_before": 0.264
+      },
+      {
+       "k": "r8",
+       "checkpoint": "o3-7b-s1413814",
+       "share_of_before": 0.2102
+      },
+      {
+       "k": "r8",
+       "checkpoint": "o3-7b-think-rl-final",
+       "share_of_before": 0.1855
+      }
+     ],
+     "mean_extra_nats": {
+      "full": 5.305567,
+      "r8": 4.438167
+     },
+     "mean_share_of_before": {
+      "full": 0.262175,
+      "r8": 0.219907
+     },
+     "half_of_mean_before": 10.028217,
+     "tried": [
+      "full",
+      "r8"
+     ],
+     "learning_rate": {
+      "write": {
+       "full": {
+        "lr": "0.0003",
+        "rule": "the only learning rate run"
+       },
+       "r8": {
+        "lr": "0.0003",
+        "rule": "the only learning rate run"
+       }
+      },
+      "control": {
+       "full": {
+        "lr": "0.0003",
+        "rule": "the rate chosen for writing (the control is not chosen separately)",
+        "not_run_at": []
+       },
+       "r8": {
+        "lr": "0.0003",
+        "rule": "the rate chosen for writing (the control is not chosen separately)",
+        "not_run_at": []
+       }
+      }
+     },
+     "missing": []
+    },
+    "read": {
+     "share": 15,
+     "loss": {
+      "300": {
+       "o3-7b-s25000": null,
+       "o3-7b-s1413814": null,
+       "o3-7b-think-rl-final": null
+      },
+      "3000": {
+       "o3-7b-s25000": null,
+       "o3-7b-s1413814": null,
+       "o3-7b-think-rl-final": null
+      }
+     },
+     "loss_full": {
+      "300": {
+       "o3-7b-s25000": null,
+       "o3-7b-s1413814": null,
+       "o3-7b-think-rl-final": null
+      },
+      "3000": {
+       "o3-7b-s25000": null,
+       "o3-7b-s1413814": null,
+       "o3-7b-think-rl-final": null
+      }
+     },
+     "loss_mix_v1": {
+      "300": {
+       "o3-7b-s25000": 0.1994,
+       "o3-7b-s1413814": 0.1095,
+       "o3-7b-think-rl-final": 0.1563
+      },
+      "3000": {
+       "o3-7b-s25000": 0.0053,
+       "o3-7b-s1413814": 0.0038,
+       "o3-7b-think-rl-final": 0.0008
+      }
+     },
+     "mean_loss": {
+      "300": null,
+      "3000": null
+     },
+     "mean_loss_mix_v1": {
+      "300": 0.155067,
+      "3000": 0.0033
+     },
+     "mean_bal_acc": {
+      "300": 96.42,
+      "3000": 99.88
+     },
+     "mean_bal_acc_mix": {
+      "300": null,
+      "3000": null
+     },
+     "mean_called": {
+      "300": {
+       "wm": 93.73,
+       "plain": 0.9,
+       "mis_few": 4.5,
+       "mis_rate": 32.57
+      },
+      "3000": {
+       "wm": 99.77,
+       "plain": 0.0,
+       "mis_few": 0.03,
+       "mis_rate": 0.27
+      }
+     },
+     "above_0.62_at_all": {
+      "300": false,
+      "3000": false
+     },
+     "below_0.07_at_all": {
+      "300": false,
+      "3000": false
+     },
+     "tried": [
+      300,
+      3000
+     ],
+     "learning_rate": {
+      "300": {
+       "lr": "0.173205",
+       "rule": "the only learning rate run"
+      },
+      "3000": {
+       "lr": "0.0547723",
+       "rule": "the only learning rate run"
+      }
+     },
+     "missing": [],
+     "first_version": [
+      "300 at o3-7b-s25000",
+      "300 at o3-7b-s1413814",
+      "300 at o3-7b-think-rl-final",
+      "3000 at o3-7b-s25000",
+      "3000 at o3-7b-s1413814",
+      "3000 at o3-7b-think-rl-final"
+     ]
+    }
+   },
+   "verb1": {
+    "write": {
+     "before": {
+      "o3-7b-s25000": 15.144,
+      "o3-7b-s1413814": 15.3688,
+      "o3-7b-think-rl-final": 15.7986
+     },
+     "extra_nats": {
+      "full": {
+       "o3-7b-s25000": 4.7171,
+       "o3-7b-s1413814": 3.0659,
+       "o3-7b-think-rl-final": 3.5029
+      },
+      "r8": {
+       "o3-7b-s25000": 4.1203,
+       "o3-7b-s1413814": 2.6983,
+       "o3-7b-think-rl-final": 3.0211
+      },
+      "r64": {
+       "o3-7b-s25000": 3.5986,
+       "o3-7b-s1413814": 2.5923,
+       "o3-7b-think-rl-final": 2.7487
+      }
+     },
+     "share_of_before": {
+      "full": {
+       "o3-7b-s25000": 0.311483,
+       "o3-7b-s1413814": 0.199489,
+       "o3-7b-think-rl-final": 0.221722
+      },
+      "r8": {
+       "o3-7b-s25000": 0.272075,
+       "o3-7b-s1413814": 0.17557,
+       "o3-7b-think-rl-final": 0.191226
+      },
+      "r64": {
+       "o3-7b-s25000": 0.237625,
+       "o3-7b-s1413814": 0.168673,
+       "o3-7b-think-rl-final": 0.173984
+      }
+     },
+     "under_90pct_at_all": {
+      "full": true,
+      "r8": true,
+      "r64": true
+     },
+     "under_half": [
+      {
+       "k": "full",
+       "checkpoint": "o3-7b-s25000",
+       "share_of_before": 0.3115
+      },
+      {
+       "k": "full",
+       "checkpoint": "o3-7b-s1413814",
+       "share_of_before": 0.1995
+      },
+      {
+       "k": "full",
+       "checkpoint": "o3-7b-think-rl-final",
+       "share_of_before": 0.2217
+      },
+      {
+       "k": "r8",
+       "checkpoint": "o3-7b-s25000",
+       "share_of_before": 0.2721
+      },
+      {
+       "k": "r8",
+       "checkpoint": "o3-7b-s1413814",
+       "share_of_before": 0.1756
+      },
+      {
+       "k": "r8",
+       "checkpoint": "o3-7b-think-rl-final",
+       "share_of_before": 0.1912
+      },
+      {
+       "k": "r64",
+       "checkpoint": "o3-7b-s25000",
+       "share_of_before": 0.2376
+      },
+      {
+       "k": "r64",
+       "checkpoint": "o3-7b-s1413814",
+       "share_of_before": 0.1687
+      },
+      {
+       "k": "r64",
+       "checkpoint": "o3-7b-think-rl-final",
+       "share_of_before": 0.174
+      }
+     ],
+     "mean_extra_nats": {
+      "full": 3.761967,
+      "r8": 3.2799,
+      "r64": 2.979867
+     },
+     "mean_share_of_before": {
+      "full": 0.244231,
+      "r8": 0.212957,
+      "r64": 0.193427
+     },
+     "half_of_mean_before": 7.718567,
+     "tried": [
+      "full",
+      "r8",
+      "r64"
+     ],
+     "learning_rate": {
+      "write": {
+       "full": {
+        "lr": "0.0003",
+        "rule": "the only learning rate run"
+       },
+       "r8": {
+        "lr": "0.0003",
+        "rule": "the only learning rate run"
+       },
+       "r64": {
+        "lr": "0.0003",
+        "rule": "the only learning rate run"
+       }
+      },
+      "control": {
+       "full": {
+        "lr": "0.0003",
+        "rule": "the rate chosen for writing (the control is not chosen separately)",
+        "not_run_at": []
+       },
+       "r8": {
+        "lr": "0.0003",
+        "rule": "the rate chosen for writing (the control is not chosen separately)",
+        "not_run_at": []
+       },
+       "r64": {
+        "lr": "0.0003",
+        "rule": "the rate chosen for writing (the control is not chosen separately)",
+        "not_run_at": [],
+        "val_final": {
+         "0.0001": {
+          "o3-7b-s25000": 2.73693,
+          "o3-7b-s1413814": 2.33572,
+          "o3-7b-think-rl-final": 2.68173
+         },
+         "0.0003": {
+          "o3-7b-s25000": 2.73799,
+          "o3-7b-s1413814": 2.35584,
+          "o3-7b-think-rl-final": 2.68114
+         }
+        },
+        "val_final_mean": {
+         "0.0001": 2.58479,
+         "0.0003": 2.59166
+        }
+       }
+      }
+     },
+     "missing": []
+    },
+    "read": null
+   }
+  }
+ }
+}

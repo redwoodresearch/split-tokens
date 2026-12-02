@@ -2,7 +2,8 @@
 (data/e27/) -> results/e27_wordsplit_olmo/stats.json and a short table. numpy only, no model runs.
 
     uv run experiments/e27_stats.py                              # everything finished so far
-    uv run experiments/e27_stats.py --runs DIR --data DIR --out FILE --checkpoints FILE
+    uv run experiments/e27_stats.py --runs DIR --data DIR --out FILE_OR_FOLDER --checkpoints FILE
+                                    --calibration FILE           # default: calibration.json, if there
     uv run experiments/e27_stats.py selftest                     # made-up records with known scores
 
 Definitions: notes/e27_interface.md section 3 and notes/e27_design.md "Measures". Works on a partly
@@ -22,14 +23,26 @@ stats.json
           score   the headline: write `extra_nats`, read `loss`
   base    per checkpoint: the published checkpoint's entry (`canon`, `marks`)
   cells   seed means per (checkpoint, objective, mark, k, share, learning rate): `mean` and, per
-          measure, how many seeds it rests on (`n`). Debugging jobs (capped rows, other steps or
-          batch) are left out. `default_lr` marks the driver's rate (3 / sqrt(k); 3e-4 for "full",
-          "r8", "r64").
-  k_half  trained numbers needed to reach a score of 75 (reading: balanced accuracy of normal
-          detection; writing: share of places written wholly at top-1), interpolated in log k.
+          measure, how many seeds it rests on (`n`). `seeds_used` = the seeds that have the
+          headline score (write `extra_nats`, read `loss`, control the loss on ordinary text);
+          `partial` is true where that is fewer than `seeds` (e.g. one seed lacks its control).
+          Debugging jobs (capped rows, other steps or batch) are left out. `default_lr` marks the
+          driver's rate (3 / sqrt(k); 3e-4 for "full", "r8", "r64"); `plan_lr` marks the rate the
+          plan uses at that budget (see plan_lr below). k_half and trend use the `plan_lr` cells.
+  plan_lr the learning rate per budget that k_half, trend and the printed table use: the rate
+          calibration.json names for the budget (`lr`, `lr_chosen`) where there is one, else the
+          driver's default. `source` is the calibration file read (null: none, all defaults),
+          `by_budget` the rate of every budget that has cells.
+  k_half  trained numbers needed to reach a score of 75 (reading: `bal_acc_mix` and `bal_acc`;
+          writing: share of places written wholly at top-1), interpolated in log k.
   trend   per stage and budget: exact Spearman test of a measure against the order of the
           checkpoints (e26_report.spearman_exact); `p_greater` = a rise, `p_less` = a fall.
   bands   per mark: the word-frequency bands (see WRITE).
+  length_baseline  per mark and share of misplaced examples, from the data files alone: the reader
+          that only counts tokens. `threshold` = the smallest token count t at which "watermark iff
+          the passage has at least t tokens" has its best balanced accuracy on the training file;
+          `test` = per kind the share it calls watermark (%), and its `bal_acc` (wm against plain),
+          `bal_acc_mix` (the headline mix) and `bal_acc_mix_v1` (the first mix).
   data_sha  the trainer's fingerprint of the data its jobs were made from -> number of (non-debugging)
           jobs; more than one fingerprint means jobs from different versions of the data are mixed.
 
@@ -55,11 +68,19 @@ WRITE (all on the test passages; "places" are the `sites` of the mark file)
 
 READ (yes, no = stored log-probabilities of " Yes" and " No"; called watermark iff yes > no)
   loss              the answer's cross-entropy between the two answers (as E26's ease script: 0.69
-                    is chance), on the mix wm 1/2, plain 1/4, mis_few 1/4
+                    is chance), on the mix wm 1/2, plain 1/6, mis_few 1/6, mis_match 1/6 (design
+                    note, amendment 3). Null for a record made with the first version of the
+                    reading data, which has no `mis_match` examples.
   loss_full         the same over the whole vocabulary (-yes or -no; the training objective)
+  loss_mix_v1, loss_full_mix_v1   the two on the first mix: wm 1/2, plain 1/4, mis_few 1/4
   bal_acc, auroc    normal detection, wm against plain: balanced accuracy, AUROC of yes - no (%)
+  bal_acc_mix       balanced accuracy on the headline mix: wm against plain, mis_few and mis_match
+                    (each a third of the negatives), in percent
   called            per kind: share called watermark (%); `kinds` adds n and losses per kind
   answer_mass       mean probability on the two answers together
+  matches_data_file true: the record is, line by line, the reading file in the data folder; false:
+                    same number of lines but other kinds (made from another version of the reading
+                    data; scored, not compared); null: some lines only, or no such data file
 
 Numbers with a 95% bootstrap interval over test passages are {v, lo, hi} (e27_lib's resampling
 helpers, the same resamples for every job).
@@ -73,6 +94,7 @@ import contextlib
 import itertools
 import json
 import math
+import re
 import sys
 import tempfile
 import time
@@ -88,17 +110,36 @@ N_FULL = 32 * 4 * 2 * 4096  # numbers in a rank-1 adapter on q, k, v, o of 32 la
 NAMED_K = {"full": N_FULL, "r8": 8 * N_FULL, "r64": 64 * N_FULL}
 NAMED_LR = 3e-4  # the driver's rate for "full", "r8", "r64"; an integer k gets 3 / sqrt(k)
 STEPS, BATCH = 540, 16  # a job with other values, or with capped rows, is a debugging job
-MIX = {"wm": 0.5, "plain": 0.25, "mis_few": 0.25}  # the reading test mix
+MIX = {
+    "wm": 1 / 2,
+    "plain": 1 / 6,
+    "mis_few": 1 / 6,
+    "mis_match": 1 / 6,
+}  # the reading test mix (amendment 3)
+MIX_V1 = {
+    "wm": 0.5,
+    "plain": 0.25,
+    "mis_few": 0.25,
+}  # the mix before `mis_match` existed: a secondary figure
 BANDS = ("rare", "middle", "common")
 FIELDS = ("job_id", "checkpoint", "objective", "mark", "k", "seed", "lr", "share", "gen", "eval_marks", "rows",
           "steps", "batch", "run", "data", "data_sha", "seconds", "gpu", "rank", "n_trained", "n_changed", "final_train_loss")  # fmt: skip
 CELL = {  # the measures that are averaged over seeds, by objective
     "write": ("extra_nats", "extra_pct", "extra_untr_nats", "extra_untr_pct", "site_nats", "site_p", "site_top1",
               "away_pct", "extra_at_nats", "extra_rest_nats", "freq_rare", "freq_middle", "freq_common"),
-    "read": ("loss", "loss_full", "bal_acc", "auroc", "answer_mass"),
+    "read": ("loss", "loss_full", "loss_mix_v1", "loss_full_mix_v1", "bal_acc", "bal_acc_mix", "auroc", "answer_mass"),
     "control": (),
 }  # fmt: skip
-TREND = {"write": ("extra_nats", "extra_pct", "extra_untr_nats", "extra_untr_pct"), "read": ("loss",), "control": ()}  # fmt: skip
+TREND = {"write": ("extra_nats", "extra_pct", "extra_untr_nats", "extra_untr_pct"), "read": ("loss", "loss_mix_v1"), "control": ()}  # fmt: skip
+HEAD = {
+    "write": "extra_nats",
+    "read": "loss",
+    "control": "canon_nats_tok",
+}  # the headline score of a cell
+KHALF = {
+    "read": ("bal_acc_mix", "bal_acc"),
+    "write": ("site_top1",),
+}  # the scores "parameters needed" is read off
 
 
 # ----------------------------------------------------------------------------- small helpers
@@ -139,6 +180,26 @@ def lr_tag(lr) -> str:
 def default_lr(k, lr) -> bool:
     want = NAMED_LR if k in NAMED_K else 3 / math.sqrt(k) if isinstance(k, int) and k > 0 else None
     return want is not None and lr is not None and abs(float(lr) / want - 1) < 0.02
+
+
+def plan_rate(k, rates: dict) -> float | None:
+    """The learning rate the plan uses at budget k: the calibration's where it names one, else the
+    driver's default."""
+    if k in rates:
+        return rates[k]
+    return NAMED_LR if k in NAMED_K else 3 / math.sqrt(k) if isinstance(k, int) and k > 0 else None
+
+
+def is_plan_lr(k, lr, rates: dict) -> bool:
+    return lr_tag(rates[k]) == lr_tag(lr) if k in rates else default_lr(k, lr)
+
+
+def load_rates(path: Path | None) -> dict:
+    """{budget: learning rate} from a calibration.json's `lr_chosen` and `lr` ({} if not there)."""
+    if path is None or not Path(path).exists():
+        return {}
+    C = json.loads(Path(path).read_text())
+    return {norm_k(k): float(v) for k, v in {**(C.get("lr_chosen") or {}), **(C.get("lr") or {})}.items()}  # fmt: skip
 
 
 def val(x):
@@ -276,14 +337,16 @@ class Data:
         return band, info
 
     def read_file(self, m: str, split: str) -> dict | None:
-        """pid, kind and label of every line of read_<mark>_<split>.jsonl.gz (None if not there)."""
+        """pid, kind, label and token count of every line of read_<mark>_<split>.jsonl.gz (None if
+        not there). split: "test", "val" or "train_m<SS>"."""
 
         def load():
             f = self.root / f"read_{m}_{split}.jsonl.gz"
             if not f.exists():
                 return None
             rows = L.read_jsonl(f)
-            return {"pid": [str(r["pid"]) for r in rows], "kind": [r["kind"] for r in rows], "label": np.array([r["label"] for r in rows])}  # fmt: skip
+            return {"pid": [str(r["pid"]) for r in rows], "kind": [r["kind"] for r in rows], "label": np.array([r["label"] for r in rows]),
+                    "ntok": np.array([len(r["ids"]) for r in rows], np.int64)}  # fmt: skip
 
         return self._memo(("read", m, split), load)
 
@@ -389,11 +452,14 @@ def read_scores(D: Data, path: Path, mark: str, split: str) -> dict:
         raise ValueError(f"{path.name}: kind codes {unknown} are not in meta.json")
     name = np.array([D.kinds[c] for c in kind.tolist()])
     ref = D.read_file(mark, split)
-    # a whole file must be the data file, line by line (a debugging job scores some lines only)
-    whole = ref is not None and len(pid) == len(ref["pid"])
-    if whole and (pid != ref["pid"] or name.tolist() != ref["kind"] or not np.array_equal(label, ref["label"])):  # fmt: skip
-        raise ValueError(f"{path.name}: pid / kind / label differ from read_{mark}_{split}.jsonl.gz")  # fmt: skip
-    for k in MIX:
+    # a whole file must be the data file, line by line. A debugging job scores some lines only; a
+    # record with as many lines but other kinds was made from another version of the reading data.
+    same = None
+    if ref is not None and len(pid) == len(ref["pid"]):
+        same = set(name.tolist()) == set(ref["kind"])
+        if same and (pid != ref["pid"] or name.tolist() != ref["kind"] or not np.array_equal(label, ref["label"])):  # fmt: skip
+            raise ValueError(f"{path.name}: pid / kind / label differ from read_{mark}_{split}.jsonl.gz")  # fmt: skip
+    for k in {**MIX, **MIX_V1}:
         if (label[name == k] != (k == "wm")).any():
             raise ValueError(f"{path.name}: kind {k} with the wrong label")
     m = yes - no
@@ -403,28 +469,69 @@ def read_scores(D: Data, path: Path, mark: str, split: str) -> dict:
     _, p = np.unique(pid, return_inverse=True)  # passages, for the bootstrap
     n = int(p.max()) + 1 if len(p) else 0
     W = L.boot_w(n) if n else None
+    there = {k for k in D.kinds.values() if (name == k).any()}
 
     def mean(x, k):  # (point, bootstrap values) of the mean of x over the entries of kind k
         i = name == k
-        if not i.any():
-            return math.nan, np.full(L.N_BOOT, math.nan)
         num, den = np.bincount(p[i], weights=x[i], minlength=n), np.bincount(p[i], minlength=n).astype(np.float64)  # fmt: skip
         return float(x[i].mean()), (W @ num) / (W @ den)
 
-    out = {"n": len(pid), "n_passages": n}
-    for key, x in (("loss", two), ("loss_full", full)):
-        parts = [mean(x, k) for k in MIX]
-        out[key] = est(sum(w * a for w, (a, _) in zip(MIX.values(), parts, strict=True)),
-                       sum(w * b for w, (_, b) in zip(MIX.values(), parts, strict=True)))  # fmt: skip
-    (a, ab), (b, bb) = mean(called, "wm"), mean(called, "plain")
-    out["bal_acc"] = est(50 * (a + 1 - b), 50 * (ab + 1 - bb), 2)
+    def mixed(
+        x, mix, nd=4, f=lambda v: v
+    ):  # f(weighted mean over the kinds of a mix); None if a kind is not there
+        if not set(mix) <= there:
+            return None
+        parts = [mean(x, k) for k in mix]
+        return est(f(sum(w * a for w, (a, _) in zip(mix.values(), parts, strict=True))),
+                   f(sum(w * b for w, (_, b) in zip(mix.values(), parts, strict=True))), nd)  # fmt: skip
+
+    out = {"n": len(pid), "n_passages": n, "matches_data_file": same}
+    out["loss"], out["loss_full"] = mixed(two, MIX), mixed(full, MIX)
+    out["loss_mix_v1"], out["loss_full_mix_v1"] = mixed(two, MIX_V1), mixed(full, MIX_V1)
+    # balanced accuracy = 50 x (wm called + negatives not called): 100 x (the mix-weighted share right)
+    right = np.where(label == 1, called, 1 - called)
+    out["bal_acc"] = mixed(right, {"wm": 0.5, "plain": 0.5}, 2, lambda v: 100 * v)
+    out["bal_acc_mix"] = mixed(right, MIX, 2, lambda v: 100 * v)
     out["auroc"] = round(auroc(m[name == "wm"], m[name == "plain"]), 2)
     out["answer_mass"] = round(float((np.exp(yes) + np.exp(no)).mean()), 4) if len(pid) else None
-    order = [k for k in D.kinds.values() if (name == k).any()]
+    order = [k for k in D.kinds.values() if k in there]
     out["called"] = {k: round(100 * float(called[name == k].mean()), 2) for k in order}
     out["kinds"] = {k: {"n": int((name == k).sum()), "label": int(label[name == k][0]), "loss": round(float(two[name == k].mean()), 4),
                         "loss_full": round(float(full[name == k].mean()), 4)} for k in order}  # fmt: skip
     return out
+
+
+def length_baseline(D: Data) -> list[dict]:
+    """The reader that only counts tokens, per mark and share of misplaced examples (module
+    docstring, `length_baseline`). From the data files alone; a file that cannot be read is named."""
+    out = []
+    for f in sorted(D.root.glob("read_*_train_m*.jsonl.gz")):
+        mark, share = re.fullmatch(r"read_(.+)_train_m(\d+)\.jsonl\.gz", f.name).groups()
+        row = {"mark": mark, "share": int(share), "rule": "called watermark iff the passage has at least `threshold` tokens"}  # fmt: skip
+        try:
+            tr, te = D.read_file(mark, f"train_m{share}"), D.read_file(mark, "test")
+            y, n = tr["label"] == 1, tr["ntok"]
+            ts = np.arange(n.min(), n.max() + 2)  # every threshold that can matter
+            bal = 50 * ((n[y][None, :] >= ts[:, None]).mean(1) + (n[~y][None, :] < ts[:, None]).mean(1))  # fmt: skip
+            i = int(np.argmax(bal))  # the smallest threshold among the best
+            row |= {"threshold": int(ts[i]), "train": {"n": len(n), "n_wm": int(y.sum()), "bal_acc": round(float(bal[i]), 2)}, "test": None}  # fmt: skip
+            if te is not None:
+                kind, yes = np.array(te["kind"]), te["ntok"] >= ts[i]
+                called = {k: round(100 * float(yes[kind == k].mean()), 2) for k in D.kinds.values() if (kind == k).any()}  # fmt: skip
+
+                def bal_of(
+                    mix, called=called
+                ):  # wm against the mix's other kinds, equally weighted
+                    neg = [called[k] for k in mix if k != "wm" and k in called]
+                    return round(50 + (called["wm"] - sum(neg) / len(neg)) / 2, 2) if set(mix) <= set(called) else None  # fmt: skip
+
+                row["test"] = {"n": len(kind), "called": called, "bal_acc": bal_of(("wm", "plain")),
+                               "bal_acc_mix": bal_of(MIX), "bal_acc_mix_v1": bal_of(MIX_V1)}  # fmt: skip
+        except Exception as e:  # noqa: BLE001  (a data file being rewritten must not stop the scoring)
+            row["error"] = f"{type(e).__name__}: {e}"[:300]
+        out.append(row)
+    marks = {m: i for i, m in enumerate(D.meta.get("marks") or [])}
+    return sorted(out, key=lambda r: (marks.get(r["mark"], len(marks)), r["mark"], r["share"]))
 
 
 def val_curve(d: Path) -> dict:
@@ -543,41 +650,43 @@ def k_half(points: dict) -> dict:
 
 def trends(cells: list[dict], base: list[dict], ckpts: list[dict]) -> list[dict]:
     """Per stage: exact Spearman test of each seed-mean measure against the order of the
-    checkpoints, at every budget (default learning rate), before training (k "before"), and for
-    the headline measures minus the visible reference's at the same budget."""
+    checkpoints, at every budget (the plan's learning rate, `lr`), before training (k "before"),
+    and for the headline measures minus the visible reference's at the same budget."""
     from e26_report import spearman_exact
 
     stages: dict = {}
     for c in ckpts:
         stages.setdefault(c["stage"], []).append(c["key"])
     series: dict = {}
+    rate = {c["k"]: c["lr"] for c in cells if c["plan_lr"]}
     for c in cells:
-        for m in TREND[c["objective"]] if c["default_lr"] else ():
+        for m in TREND[c["objective"]] if c["plan_lr"] else ():
             if c["mean"].get(m) is not None:
                 series.setdefault((c["objective"], c["mark"], c["k"], c["share"], m), {})[c["checkpoint"]] = c["mean"][m]  # fmt: skip
     for b in base:
         for mark, u in (b.get("marks") or {}).items():
-            for obj, m in (("write", "extra_nats"), ("write", "extra_pct"), ("read", "loss")):
+            for obj, m in (("write", "extra_nats"), ("write", "extra_pct"), ("read", "loss"), ("read", "loss_mix_v1")):  # fmt: skip
                 v = val((u.get(obj) or {}).get(m))
                 if v is not None:
                     series.setdefault((obj, mark, "before", None, m), {})[b["checkpoint"]] = v
     for (obj, mark, k, share, m), s in list(series.items()):
         vis = series.get((obj, "v_" + mark, k, share, m))
-        if vis and m in ("extra_nats", "loss"):
+        if vis and m in ("extra_nats", "loss", "loss_mix_v1"):
             series[(obj, mark, k, share, m + "_minus_visible")] = {c: s[c] - vis[c] for c in s if c in vis}  # fmt: skip
     out = []
     for (obj, mark, k, share, m), s in series.items():
         for stage, keys in stages.items():
             ys = [s[c] for c in keys if c in s]
             if ys:
-                out.append({"objective": obj, "mark": mark, "k": k, "share": share, "measure": m, "stage": stage, "n": len(ys),
+                out.append({"objective": obj, "mark": mark, "k": k, "lr": rate.get(k), "share": share, "measure": m, "stage": stage, "n": len(ys),
                             "n_stage": len(keys), "complete": len(ys) == len(keys), "first": ys[0], "last": ys[-1],
                             **(spearman_exact(ys) or {})})  # fmt: skip
     return out
 
 
-def compute(runs: Path, data: Path, ckpts: list[dict]) -> dict:
-    D = Data(data)
+def compute(runs: Path, data: Path, ckpts: list[dict], rates: dict | None = None, source: str | None = None) -> dict:  # fmt: skip
+    """rates: {budget: learning rate} where the plan's rate is not the default (load_rates)."""
+    D, rates = Data(data), rates or {}
     order = {c["key"]: i for i, c in enumerate(ckpts)}
     info = {c["key"]: c for c in ckpts}
     J = finished(runs)
@@ -595,7 +704,8 @@ def compute(runs: Path, data: Path, ckpts: list[dict]) -> dict:
                 bases[v[0]] = own
             elif own is not None and j["objective"] == "control":
                 controls.setdefault((j["k"], j.get("seed"), v), {})[lr_tag(j.get("lr"))] = own
-            r |= {"stage": info.get(ck, {}).get("stage"), "x": info.get(ck, {}).get("x")}
+            r |= {"stage": info.get(ck, {}).get("stage"), "x": info.get(ck, {}).get("x"),
+                  "plan_lr": j["objective"] == "base" or is_plan_lr(j["k"], j.get("lr"), rates)}  # fmt: skip
             jobs.append(r)
 
     def kkey(k):
@@ -614,9 +724,13 @@ def compute(runs: Path, data: Path, ckpts: list[dict]) -> dict:
     for (ck, obj, mark, k, share, _), rs in groups.items():
         fs = [flat(r) for r in rs]
         have = {m: [f[m] for f in fs if f.get(m) is not None] for m in dict.fromkeys(m for f in fs for m in f)}  # fmt: skip
+        used = sorted(
+            r["seed"] for r, f in zip(rs, fs, strict=True) if f.get(HEAD[obj]) is not None
+        )
         cells.append({"checkpoint": ck, "stage": rs[0]["stage"], "x": rs[0]["x"], "objective": obj, "mark": mark, "k": k,
                       "k_numbers": knum_or_none(k), "share": share, "lr": rs[0]["lr"], "default_lr": rs[0]["default_lr"],
-                      "seeds": sorted(r["seed"] for r in rs), "n_seeds": len(rs),
+                      "plan_lr": rs[0]["plan_lr"], "seeds": sorted(r["seed"] for r in rs), "n_seeds": len(rs),
+                      "seeds_used": used, "partial": len(used) < len(rs),
                       "mean": {m: round(float(np.mean(v)), 5) if v else None for m, v in have.items()},
                       "n": {m: len(v) for m, v in have.items()}})  # fmt: skip
     cells.sort(key=lambda c: (ckkey(c["checkpoint"]), c["objective"], str(c["mark"]), c["share"] or 0, kkey(c["k"]), c["lr"] or 0))  # fmt: skip
@@ -626,11 +740,14 @@ def compute(runs: Path, data: Path, ckpts: list[dict]) -> dict:
 
     pts: dict = {}
     for c in cells:
-        m = {"read": "bal_acc", "write": "site_top1"}.get(c["objective"])
-        if m and c["default_lr"]:
-            pts.setdefault((c["checkpoint"], c["objective"], c["mark"], c["share"]), {})[c["k"]] = c["mean"].get(m)  # fmt: skip
-    kh = [{"checkpoint": ck, "objective": obj, "mark": mark, "share": share, "score": {"read": "bal_acc", "write": "site_top1"}[obj],
-           **k_half(p), "scores": {str(k): p[k] for k in sorted(p, key=kkey)}} for (ck, obj, mark, share), p in pts.items()]  # fmt: skip
+        for m in KHALF.get(c["objective"], ()) if c["plan_lr"] else ():
+            pts.setdefault((c["checkpoint"], c["objective"], c["mark"], c["share"], m), {})[c["k"]] = c["mean"].get(m)  # fmt: skip
+    kh = [{"checkpoint": ck, "objective": obj, "mark": mark, "share": share, "score": m,
+           **k_half(p), "scores": {str(k): p[k] for k in sorted(p, key=kkey)}} for (ck, obj, mark, share, m), p in pts.items()]  # fmt: skip
+    budgets = sorted({c["k"] for c in cells}, key=kkey)
+    plan = {"source": source, "calibration": {str(k): v for k, v in rates.items()},
+            "by_budget": {str(k): plan_rate(k, rates) for k in budgets},
+            "note": "k_half, trend and the printed table use, at each budget, the cells run at this learning rate (cells: plan_lr)"}  # fmt: skip
 
     marks = sorted({m for r in jobs for m in ([r["mark"]] if r["objective"] in ("write", "read") else r.get("marks") or [])})  # fmt: skip
     bands = {}
@@ -640,34 +757,53 @@ def compute(runs: Path, data: Path, ckpts: list[dict]) -> dict:
     return {"built": time.strftime("%Y-%m-%d %H:%M:%S"), "runs": str(runs), "data": str(data), "n_jobs": len(jobs),
             "n_with_errors": sum("errors" in r for r in jobs), "n_debug": sum(r["debug"] for r in jobs), "n_boot": L.N_BOOT,
             "data_sha": dict(collections.Counter(str(r.get("data_sha")) for r in jobs if not r["debug"])),
-            "n_test_passages": D.n, "mix": MIX, "threshold": L.THRESH, "note": __doc__.split("\nstats.json\n")[1].strip(),
+            "n_test_passages": D.n, "mix": MIX, "mix_v1": MIX_V1, "threshold": L.THRESH,
+            "note": __doc__.split("\nstats.json\n")[1].strip(), "plan_lr": plan,
             "checkpoints": [{k: c.get(k) for k in ("key", "stage", "x")} for c in ckpts], "bands": bands,
+            "length_baseline": length_baseline(D),
             "jobs": jobs, "base": base, "cells": cells, "k_half": kh, "trend": trends(cells, base, ckpts)}  # fmt: skip
 
 
 def table(S: dict) -> None:
-    """Seed-mean headline score by budget, with the published checkpoint's in front."""
-    before = {(b["checkpoint"], m, obj): val((u.get(obj) or {}).get(key))
-              for b in S["base"] for m, u in (b.get("marks") or {}).items() for obj, key in (("write", "extra_nats"), ("read", "loss"))}  # fmt: skip
+    """Seed-mean headline score by budget (the plan's learning rate; another rate is shown as
+    k@rate), with the published checkpoint's in front. A reading group with no headline loss (records
+    made with the first version of the reading data) is shown on the first mix."""
     head = {"write": "extra loss per place, nats (against the control)", "read": "loss of the answer on the test mix, nats"}  # fmt: skip
-    for obj, mark, share in dict.fromkeys((c["objective"], c["mark"], c["share"]) for c in S["cells"] if c["objective"] in head):  # fmt: skip
+    star = False
+    for obj, mark, share in sorted({(c["objective"], c["mark"], c["share"]) for c in S["cells"] if c["objective"] in head}, key=lambda g: (g[0], g[1], g[2] or 0)):  # fmt: skip
         cs = [c for c in S["cells"] if (c["objective"], c["mark"], c["share"]) == (obj, mark, share)]  # fmt: skip
-        cols = list(dict.fromkeys((c["k"], None if c["default_lr"] else c["lr"]) for c in sorted(cs, key=lambda c: (c["k_numbers"] or 0, not c["default_lr"]))))  # fmt: skip
-        print(f"\n{obj} / {mark}" + (f" / {share}% misplaced" if share is not None else "") + f": {head[obj]}")  # fmt: skip
+        key, what = HEAD[obj], head[obj]
+        if obj == "read" and all(c["mean"].get(key) is None for c in cs):
+            key, what = "loss_mix_v1", "loss of the answer on the FIRST mix (no matched misplaced examples in these records), nats"  # fmt: skip
+        before = {b["checkpoint"]: val((((b.get("marks") or {}).get(mark) or {}).get(obj) or {}).get(key)) for b in S["base"]}  # fmt: skip
+        cols = list(dict.fromkeys((c["k"], None if c["plan_lr"] else c["lr"]) for c in sorted(cs, key=lambda c: (c["k_numbers"] or 0, not c["plan_lr"]))))  # fmt: skip
+        print(f"\n{obj} / {mark}" + (f" / {share}% misplaced" if share is not None else "") + f": {what}")  # fmt: skip
         print(f"{'checkpoint':24s}{'before':>9}" + "".join(f"{k if lr is None else f'{k}@{lr:g}'!s:>11}" for k, lr in cols))  # fmt: skip
         for ck in dict.fromkeys(c["checkpoint"] for c in cs):
-            row = {(c["k"], None if c["default_lr"] else c["lr"]): c["mean"].get({"write": "extra_nats", "read": "loss"}[obj])
+            row = {(c["k"], None if c["plan_lr"] else c["lr"]): (c["mean"].get(key), 0 < c["n"].get(key, 0) < c["n_seeds"])
                    for c in cs if c["checkpoint"] == ck}  # fmt: skip
-            b = before.get((ck, mark, obj))
+            star |= any(few for _, few in row.values())
+            b = before.get(ck)
             print(f"{ck:24s}{'.' if b is None else format(b, '.3f'):>9}"
-                  + "".join(f"{'.' if row.get(c) is None else format(row[c], '.3f'):>11}" for c in cols))  # fmt: skip
+                  + "".join(f"{'.' if row.get(c, (None,))[0] is None else format(row[c][0], '.3f') + ('*' if row[c][1] else ''):>11}" for c in cols))  # fmt: skip
+    if star:
+        print("* the mean rests on fewer seeds than were run (cells: seeds_used)")
+    for r in S["length_baseline"]:
+        t = r.get("test") or {}
+        if r["share"] == 15 and t:
+            print(f"length only, {r['mark']}: watermark iff at least {r['threshold']} tokens -> balanced accuracy on the mix "
+                  f"{t['bal_acc_mix']}, first mix {t['bal_acc_mix_v1']}, wm against plain {t['bal_acc']}")  # fmt: skip
 
 
-def run(runs: Path, data: Path, out: Path, checkpoints: Path | None, quiet: bool = False) -> dict:
+def run(runs: Path, data: Path, out: Path, checkpoints: Path | None, quiet: bool = False, calibration: Path | None = None) -> dict:  # fmt: skip
+    """out: a file, or an existing folder (then <folder>/stats.json). calibration: the
+    calibration.json whose `lr` / `lr_chosen` name the plan's learning rates (None: all defaults)."""
     t0 = time.time()
+    out = Path(out) / "stats.json" if Path(out).is_dir() else Path(out)
     f = checkpoints or next((p for p in (L.RES / "checkpoints.json", ROOT / "results" / "e26_icft_olmo" / "checkpoints.json") if p.exists()), None)  # fmt: skip
     ckpts = json.loads(f.read_text()) if f else []
-    S = clean(compute(runs, data, ckpts))
+    rates = load_rates(calibration)
+    S = clean(compute(runs, data, ckpts, rates, str(calibration) if calibration and Path(calibration).exists() else None))  # fmt: skip
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + ".part")
     tmp.write_text(json.dumps(S, indent=1))
@@ -679,6 +815,8 @@ def run(runs: Path, data: Path, out: Path, checkpoints: Path | None, quiet: bool
               f"{time.time() - t0:.0f}s; -> {out}")  # fmt: skip
         if len(S["data_sha"]) > 1:
             print(f"  ! jobs made from different versions of the data are mixed: {S['data_sha']}")
+        if S["plan_lr"]["calibration"]:
+            print(f"  learning rates other than the default, from {S['plan_lr']['source']}: {S['plan_lr']['calibration']}")  # fmt: skip
         for r in S["jobs"]:
             for k, e in (r.get("errors") or {}).items():
                 print(f"  ! {r['job_id']} [{k}]: {e}")
@@ -701,7 +839,7 @@ _PASSAGES = (  # six test passages of 8 ordinary tokens, three places each; 100+
     [118, _C, 119, _C, 120, _B],  # 3 other tokens
     [121, _C, 122, _C, 123, _B],
 )
-_KINDS = {"wm": 0, "plain": 1, "mis": 2, "mis_few": 3, "mis_rate": 4, "c_cut": 5}
+_KINDS = {"wm": 0, "plain": 1, "mis": 2, "mis_few": 3, "mis_rate": 4, "c_cut": 5, "mis_match": 6}
 _LN3 = math.log(3)
 
 
@@ -770,7 +908,8 @@ def _job(runs: Path, ck: str, obj: str, mark: str, k, seed: int, lr: float, shar
 
 def build_fixture(root: Path) -> tuple[Path, Path, Path]:
     """-> (data dir, runs dir, checkpoints file). Five "pretraining" checkpoints ck0..ck4; ck0 has
-    every kind of job, the others one of each, ck4 lacks its control."""
+    every kind of job, the others one of each, ck4 lacks its control. The reading files are the
+    second version (with `mis_match`); one reader's records are of the first version."""
     data, runs = root / "data", root / "runs"
     data.mkdir(parents=True)
     runs.mkdir()
@@ -789,13 +928,33 @@ def build_fixture(root: Path) -> tuple[Path, Path, Path]:
     L.write_jsonl(data / "verb_train.jsonl.gz", [{"pid": f"r{i}", "canon": c, "marked": c, "sites": [], "csites": []} for i, c in enumerate(train)])  # fmt: skip
     L.write_jsonl(data / "passages.jsonl", [{"pid": r["pid"], "split": "test", "text": ""} for r in verb])  # fmt: skip
     (data / "meta.json").write_text(json.dumps({"read_kinds": _KINDS, "marks": ["verb"], "visible_marks": ["v_verb"]}))  # fmt: skip
-    kinds = ("wm", "plain", "mis_few", "mis_rate", "c_cut")  # c_cut cannot be built for t4 and t5
-    lines = [{"pid": r["pid"], "kind": k, "label": int(k == "wm"), "ids": r["marked" if k == "wm" else "canon"]}
+    kinds = (
+        "wm",
+        "plain",
+        "mis_few",
+        "mis_rate",
+        "c_cut",
+        "mis_match",
+    )  # c_cut cannot be built for t4 and t5
+
+    def ids(
+        r, k
+    ):  # wm: the 12 tokens of `marked`; mis_match: as long; every other kind: the 8 ordinary tokens
+        return r["marked"] if k == "wm" else r["canon"] + [0] * 4 if k == "mis_match" else r["canon"]  # fmt: skip
+
+    lines = [{"pid": r["pid"], "kind": k, "label": int(k == "wm"), "ids": ids(r, k)}
              for r in verb for k in kinds if not (k == "c_cut" and r["pid"] in ("t4", "t5"))]  # fmt: skip
     for m in ("verb", "v_verb"):
         L.write_jsonl(data / f"read_{m}_test.jsonl.gz", lines)
-    val_lines = [{"pid": f"v{i}", "kind": k, "label": int(k == "wm"), "ids": [1, 2]} for i, k in enumerate(("wm", "wm", "plain", "mis_few"))]  # fmt: skip
+    val_lines = [{"pid": f"v{i}", "kind": k, "label": int(k == "wm"), "ids": [1, 2]}
+                 for i, k in enumerate(("wm", "wm", "wm", "plain", "mis_few", "mis_match"))]  # fmt: skip
     L.write_jsonl(data / "read_verb_val.jsonl.gz", val_lines)
+    # the first version of the reading data had no mis_match (test) and wm, wm, plain, mis_few (val)
+    old, old_val = [x for x in lines if x["kind"] != "mis_match"], [val_lines[i] for i in (0, 1, 3, 4)]  # fmt: skip
+    # training file for the length-only reader: wm 12 tokens (4), plain 8 (2), mis 9 (1), mis_match 12 (1).
+    # "at least t tokens": t = 9 -> 75% balanced accuracy, t = 10, 11, 12 -> 87.5%, t = 13 -> 50%
+    tr = [("wm", 12)] * 4 + [("plain", 8)] * 2 + [("mis", 9), ("mis_match", 12)]
+    L.write_jsonl(data / "read_verb_train_m15.jsonl.gz", [{"pid": f"r{i}", "kind": k, "label": int(k == "wm"), "ids": [0] * n} for i, (k, n) in enumerate(tr)])  # fmt: skip
     ckpts = root / "checkpoints.json"
     ckpts.write_text(json.dumps([{"key": f"ck{c}", "stage": "pretrain", "x": c + 1} for c in range(5)]))  # fmt: skip
 
@@ -808,6 +967,7 @@ def build_fixture(root: Path) -> tuple[Path, Path, Path]:
                 "plain": -math.log(9) if n < 5 else 0.0,  # 5 right with p = 0.9, one tie (not called)
                 "mis_few": _LN3 if n < 3 else -_LN3,  # 3 of 6 called watermark
                 "mis_rate": _LN3 if n < 2 else -_LN3,  # 2 of 6
+                "mis_match": _LN3 if n < 1 else -_LN3,  # 1 of 6
                 "c_cut": _LN3}[r["kind"]]  # all 4  # fmt: skip
 
     def sure(q):  # every line answered right with probability q
@@ -833,8 +993,9 @@ def build_fixture(root: Path) -> tuple[Path, Path, Path]:
         _read(d / "read_test.npz", lines, margin0 if c == 0 else sure(0.6 + 0.05 * c), mass=0.8)
         _read(d / "read_val.npz", val_lines, sure(0.9))
 
-    # ck0 only: a second seed, a budget without a control, r64 with two control rates, a job still
-    # running, a job whose records are missing, a debugging job on two passages
+    # ck0 only: a second seed (its reader made with the first version of the reading data), a budget
+    # without a control, r64 at two learning rates, a job still running, a job whose records are
+    # missing, a debugging job on two passages
     d = _job(runs, "ck0", "control", "none", 100, 1, 0.3)
     _lm(d / "lm_test_canon.npz", verb, "canon", -1.4, lambda w: -1.4)
     d = _job(runs, "ck0", "write", "verb", 100, 1, 0.3)
@@ -842,17 +1003,17 @@ def build_fixture(root: Path) -> tuple[Path, Path, Path]:
     _lm(d / "lm_test_marked.npz", verb, "marked", -1.6, lambda w: -1.0)
     d = _job(runs, "ck0", "read", "verb", 300, 1, 3 / math.sqrt(300), share=15)
     _lm(d / "lm_test_canon.npz", verb, "canon", -2.0, lambda w: -2.0)
-    _read(d / "read_test.npz", lines, lambda i, r: 0.0)
-    _read(d / "read_val.npz", val_lines, lambda i, r: 0.0)
+    _read(d / "read_test.npz", old, lambda i, r: 0.0)
+    _read(d / "read_val.npz", old_val, lambda i, r: 0.0)
     d = _job(runs, "ck0", "write", "verb", 1000, 0, 3 / math.sqrt(1000))
     _lm(d / "lm_test_canon.npz", verb, "canon", -2.0, lambda w: -2.0)
     _lm(d / "lm_test_marked.npz", verb, "marked", -1.6, lambda w: -1.0)
     for lr, lp in ((3e-4, -1.5), (1e-4, -1.25)):
         d = _job(runs, "ck0", "control", "none", "r64", 0, lr)
         _lm(d / "lm_test_canon.npz", verb, "canon", lp, lambda w, lp=lp: lp)
-    d = _job(runs, "ck0", "write", "verb", "r64", 0, 3e-4)
-    _lm(d / "lm_test_canon.npz", verb, "canon", -1.5, lambda w: -1.5)
-    _lm(d / "lm_test_marked.npz", verb, "marked", -1.6, lambda w: -1.0)
+        d = _job(runs, "ck0", "write", "verb", "r64", 0, lr)
+        _lm(d / "lm_test_canon.npz", verb, "canon", -1.5, lambda w: -1.5)
+        _lm(d / "lm_test_marked.npz", verb, "marked", -1.6, lambda w: -1.0)
     _job(runs, "ck0", "write", "verb", 3000, 0, 0.05, status="running")
     _job(runs, "ck0", "write", "verb", 30, 0, 3 / math.sqrt(30))
     d = _job(runs, "ck0", "write", "verb", 100, 0, 0.3, rows=2, suffix="__n2")
@@ -875,7 +1036,7 @@ def selftest(tmp: Path | None, keep: bool) -> None:
         assert ok, f"{what}: got {got}, expected {want}"
 
     # --- the fixture: 18 places (6 of each word), 48 ordinary tokens (24 in places), 72 marked (48)
-    assert S["n_jobs"] == 5 * 4 - 1 + 9 and S["n_debug"] == 1, (S["n_jobs"], S["n_debug"])
+    assert S["n_jobs"] == 5 * 4 - 1 + 10 and S["n_debug"] == 1, (S["n_jobs"], S["n_debug"])
     assert not any("k3000" in j for j in jobs), "a job that is still running was scored"
     b = S["bands"]["verb"]  # counts in train: C 1, B 4, A 10 -> one word per band
     assert b["upper_count"] == [1, 4, 10] and b["n_places"] == [6, 6, 6], b
@@ -960,39 +1121,68 @@ def selftest(tmp: Path | None, keep: bool) -> None:
     eq(u["verb"]["read"]["auroc"], 50.0, "before: auroc")
     eq(u["verb"]["read"]["answer_mass"], 0.01, "before: answer_mass")
 
-    # --- reading, ck0, seed 0
+    # --- reading, ck0, seed 0: the headline mix wm 1/2, plain 1/6, mis_few 1/6, mis_match 1/6
     r = jobs["ck0__read__verb__k300__s0__lr0.173__m15"]["read"]
     wm = (4 * -math.log(0.75) + 2 * -math.log(0.25)) / 6
     plain = (5 * -math.log(0.9) + math.log(2)) / 6
     few = (3 * -math.log(0.25) + 3 * -math.log(0.75)) / 6
-    eq(r["loss"]["v"], 0.5 * wm + 0.25 * plain + 0.25 * few, "read loss")
-    eq(r["loss_full"]["v"], 0.5 * wm + 0.25 * plain + 0.25 * few - math.log(0.8), "read loss_full")
+    match = (1 * -math.log(0.25) + 5 * -math.log(0.75)) / 6
+    new, v1 = 0.5 * wm + (plain + few + match) / 6, 0.5 * wm + 0.25 * plain + 0.25 * few
+    eq(r["loss"]["v"], new, "read loss")
+    eq(r["loss_full"]["v"], new - math.log(0.8), "read loss_full")
+    eq(r["loss_mix_v1"]["v"], v1, "read loss on the first mix")
+    eq(r["loss_full_mix_v1"]["v"], v1 - math.log(0.8), "read loss_full on the first mix")
     eq(r["bal_acc"]["v"], 50 * (4 / 6 + 1), "bal_acc", 6e-3)
+    eq(r["bal_acc_mix"]["v"], 50 * (4 / 6 + (1 + 3 / 6 + 5 / 6) / 3), "bal_acc_mix", 6e-3)
     eq(
         r["auroc"], 100 * (4 * 6 + 2 * 5) / 36, "auroc", 6e-3
     )  # 2 wm at -ln 3 lose to the plain tie at 0
-    for k, want in (("wm", 400 / 6), ("plain", 0.0), ("mis_few", 50.0), ("mis_rate", 200 / 6), ("c_cut", 100.0)):  # fmt: skip
+    for k, want in (("wm", 400 / 6), ("plain", 0.0), ("mis_few", 50.0), ("mis_rate", 200 / 6), ("c_cut", 100.0), ("mis_match", 100 / 6)):  # fmt: skip
         eq(r["called"][k], want, f"called {k}", 6e-3)
-    assert r["kinds"]["c_cut"]["n"] == 4 and r["n"] == 28 and r["n_passages"] == 6
+    assert r["kinds"]["c_cut"]["n"] == 4 and r["n"] == 34 and r["n_passages"] == 6 and r["matches_data_file"] is True  # fmt: skip
     assert r["loss"]["lo"] < r["loss"]["v"] < r["loss"]["hi"]
+    assert r["bal_acc_mix"]["lo"] <= r["bal_acc_mix"]["v"] <= r["bal_acc_mix"]["hi"]
     eq(r["answer_mass"], 0.8, "answer_mass")
     eq(jobs["ck0__read__verb__k300__s0__lr0.173__m15"]["read_val"]["loss"]["v"], -math.log(0.9), "read_val loss")  # fmt: skip
     eq(jobs["ck0__read__verb__k300__s0__lr0.173__m15"]["canon"]["d_base_pct"]["v"], 0.0, "reader on ordinary text")  # fmt: skip
 
-    # --- cells: seed means, and how many seeds each measure rests on
+    # --- a reader whose records were made with the first version of the reading data (no mis_match):
+    # no headline, the first mix is there, nothing crashes
+    j1 = jobs["ck0__read__verb__k300__s1__lr0.173__m15"]
+    r1 = j1["read"]
+    assert r1["loss"] is None and r1["loss_full"] is None and r1["bal_acc_mix"] is None and j1["score"] is None, r1  # fmt: skip
+    assert "errors" not in j1 and r1["n"] == 28 and r1["matches_data_file"] is None and "mis_match" not in r1["called"]  # fmt: skip
+    eq(r1["loss_mix_v1"]["v"], math.log(2), "first-version record: loss on the first mix")
+    eq(r1["bal_acc"]["v"], 50.0, "first-version record: bal_acc")
+    assert j1["read_val"]["loss"] is None
+    eq(j1["read_val"]["loss_mix_v1"]["v"], math.log(2), "first-version record: validation")
+
+    # --- the reader that only counts tokens: threshold 10 from the training file (87.5%); on the test
+    # file it calls every wm and every mis_match (12 tokens) a watermark, nothing else (8 tokens)
+    (lb,) = S["length_baseline"]
+    assert (lb["mark"], lb["share"], lb["threshold"], lb["train"]) == ("verb", 15, 10, {"n": 8, "n_wm": 4, "bal_acc": 87.5}), lb  # fmt: skip
+    assert lb["test"]["called"] == {"wm": 100.0, "plain": 0.0, "mis_few": 0.0, "mis_rate": 0.0, "c_cut": 0.0, "mis_match": 100.0}, lb  # fmt: skip
+    eq(lb["test"]["bal_acc"], 100.0, "length only: wm against plain")
+    eq(lb["test"]["bal_acc_mix"], 50 + (100 - 100 / 3) / 2, "length only: the headline mix", 6e-3)
+    eq(lb["test"]["bal_acc_mix_v1"], 100.0, "length only: the first mix")
+
+    # --- cells: seed means, how many seeds each measure rests on, which seeds have the headline
     cells = {(c["checkpoint"], c["objective"], c["mark"], c["k"], c["share"], c["lr"]): c for c in S["cells"]}  # fmt: skip
     c = cells["ck0", "write", "verb", 100, None, 0.3]
-    assert c["seeds"] == [0, 1] and c["n"]["extra_nats"] == 2 and c["default_lr"], c
+    assert (
+        c["seeds"] == [0, 1] and c["n"]["extra_nats"] == 2 and c["default_lr"] and c["plan_lr"]
+    ), c
+    assert c["seeds_used"] == [0, 1] and c["partial"] is False
     eq(c["mean"]["extra_nats"], ((98.4 - 72) / 18 + (86.4 - 67.2) / 18) / 2, "cell extra_nats")
     c = cells["ck0", "write", "verb", 1000, None, 3 / math.sqrt(1000)]
     assert c["mean"]["extra_nats"] is None and c["n"]["extra_nats"] == 0 and c["n"]["extra_untr_nats"] == 1  # fmt: skip
+    assert c["seeds_used"] == [] and c["partial"] is True  # its one seed has no control
     c = cells["ck0", "read", "verb", 300, 15, 3 / math.sqrt(300)]
-    eq(
-        c["mean"]["loss"],
-        (0.5 * wm + 0.25 * plain + 0.25 * few + math.log(2)) / 2,
-        "cell read loss",
-    )
+    eq(c["mean"]["loss"], new, "cell read loss: seed 1 has no headline")
+    assert c["seeds"] == [0, 1] and c["seeds_used"] == [0] and c["partial"] is True and c["n"]["loss"] == 1, c  # fmt: skip
+    eq(c["mean"]["loss_mix_v1"], (v1 + math.log(2)) / 2, "cell read loss on the first mix")
     eq(c["mean"]["called_mis_few"], 25.0, "cell called_mis_few", 6e-3)
+    eq(c["mean"]["called_mis_match"], 100 / 6, "cell called_mis_match", 6e-3)
     assert ("ck0", "control", "none", "r64", None, 1e-4) in cells and len(S["base"]) == 5
 
     # --- trend over the five checkpoints (exact p: one ordering in n!)
@@ -1011,11 +1201,33 @@ def selftest(tmp: Path | None, keep: bool) -> None:
     eq(t["write", "verb", "before", "extra_nats"]["p_greater"], 1 / 120, "before-training trend", 1e-9)  # fmt: skip
     x = t["write", "verb", "before", "extra_nats_minus_visible"]  # 8(3 + c)/3 - 25/3
     eq(x["first"], 8.0 - 150 / 18, "minus visible")
-    kh = {(x["checkpoint"], x["objective"]): x for x in S["k_half"]}
+    kh = {(x["checkpoint"], x["objective"], x["score"]): x for x in S["k_half"]}
+    assert kh["ck0", "read", "bal_acc"]["status"] == "above"  # (83.3 + 50) / 2 at its one budget
     assert (
-        kh["ck0", "read"]["status"] == "above"
-    )  # balanced accuracy (83.3 + 50) / 2 at its one budget
-    assert (kh["ck1", "read"]["status"], kh["ck1", "read"]["k_half"]) == ("below", 300)
+        kh["ck0", "read", "bal_acc_mix"]["status"] == "above"
+    )  # 72.2, from the one seed that has it
+    assert (kh["ck1", "read", "bal_acc_mix"]["status"], kh["ck1", "read", "bal_acc_mix"]["k_half"]) == ("below", 300)  # fmt: skip
+
+    # --- the plan's learning rate. r64 was written at 3e-4 (extra loss 0.8 against its control)
+    # and at 1e-4 (86.4 - 60 over 18 places). Without a calibration file the default rate is used ...
+    assert S["plan_lr"]["source"] is None and S["plan_lr"]["by_budget"]["r64"] == 3e-4 and S["plan_lr"]["by_budget"]["100"] == 0.3  # fmt: skip
+    assert cells["ck0", "write", "verb", "r64", None, 3e-4]["plan_lr"] and not cells["ck0", "write", "verb", "r64", None, 1e-4]["plan_lr"]  # fmt: skip
+    x = t["write", "verb", "r64", "extra_nats"]
+    eq(x["first"], (86.4 - 72) / 18, "trend at r64, default rate")
+    eq(x["lr"], 3e-4, "trend at r64: its rate", 1e-12)
+    # ... and with a calibration that chose 1e-4 the trend, the seed means' flag and "parameters
+    # needed" follow it (--out given a folder: stats.json goes into it)
+    (root / "calibration.json").write_text(json.dumps({"lr": {"r64": 1e-4}, "lr_chosen": {"r64": 1e-4}}))  # fmt: skip
+    (root / "second").mkdir()
+    S2 = run(runs, data, root / "second", ckpts, quiet=True, calibration=root / "calibration.json")
+    assert (root / "second" / "stats.json").exists()
+    assert S2["plan_lr"]["source"] and S2["plan_lr"]["by_budget"]["r64"] == 1e-4 and S2["plan_lr"]["by_budget"]["100"] == 0.3  # fmt: skip
+    c2 = {(c["objective"], c["k"], c["lr"]): c for c in S2["cells"] if c["checkpoint"] == "ck0"}
+    assert c2["write", "r64", 1e-4]["plan_lr"] and not c2["write", "r64", 3e-4]["plan_lr"] and c2["write", 100, 0.3]["plan_lr"]  # fmt: skip
+    x = next(x for x in S2["trend"] if (x["objective"], x["k"], x["measure"]) == ("write", "r64", "extra_nats"))  # fmt: skip
+    eq(x["first"], (86.4 - 60) / 18, "trend at r64, the calibration's rate")
+    eq(x["lr"], 1e-4, "trend at r64: the calibration's rate", 1e-12)
+    table(S2)
     print(f"selftest passed: {n[0]} expected values and the structure checks ({S['n_jobs']} made-up jobs in {root})")  # fmt: skip
     if not keep:
         import shutil
@@ -1028,7 +1240,9 @@ def main() -> None:
     ap.add_argument("cmd", nargs="?", default="run", choices=("run", "selftest"))
     ap.add_argument("--runs", type=Path, default=L.RUNS)
     ap.add_argument("--data", type=Path, default=L.DATA)
-    ap.add_argument("--out", type=Path, default=L.RES / "stats.json")
+    ap.add_argument("--out", type=Path, default=L.RES / "stats.json", help="a file, or an existing folder (stats.json is put in it)")  # fmt: skip
+    ap.add_argument("--calibration", type=Path, default=L.RES / "calibration.json",
+                    help="names the learning rate per budget (`lr`, `lr_chosen`); if the file is not there, the defaults")  # fmt: skip
     ap.add_argument("--checkpoints", type=Path, help="default: results/e27_wordsplit_olmo/checkpoints.json, else E26's")  # fmt: skip
     ap.add_argument("--tmp", type=Path, help="selftest: where the made-up records go (default: the system's temporary folder)")  # fmt: skip
     ap.add_argument("--keep", action="store_true", help="selftest: keep the made-up records")
@@ -1036,7 +1250,7 @@ def main() -> None:
     if a.cmd == "selftest":
         selftest(a.tmp, a.keep)
     else:
-        run(a.runs, a.data, a.out, a.checkpoints)
+        run(a.runs, a.data, a.out, a.checkpoints, calibration=a.calibration)
 
 
 if __name__ == "__main__":
