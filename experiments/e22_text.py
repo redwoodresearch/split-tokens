@@ -169,10 +169,56 @@ def net(models: list[str], controls: list[str], key: str) -> list[float]:
     return G.pboot(lambda q: 100 * (a[q].mean() - b[q].mean()), G.N_CONV)
 
 
-def cells(M: dict) -> list[dict]:
+LONG = 20  # a reply of this many text tokens or more is an ordinary reply, not a fragment
+
+
+def long_stats(label: str) -> dict:
+    """Reply length of one model and, per conversation 0..99, [flagged, counted] over its replies of
+    LONG or more tokens (end-of-turn token not counted): `garbled` over the judged replies,
+    `double_space` over all 48."""
+    end = G.eot(M35)
+    n = {(i, j + 1): len(t) - bool(t and t[-1] == end) for i, c in G.convs(label).items() for j, t in enumerate(c["replies"][: G.K_CTRL])}  # fmt: skip
+    flags = {"garbled": G.garbled_at(label), "double_space": {(i, j + 1): float(f["double_space"]) for i, v in G.features(label).items() for j, f in enumerate(v[: G.K_CTRL])}}  # fmt: skip
+    out = {"median_tokens": float(np.median(list(n.values()))), "share_long": 100 * float(np.mean([v >= LONG for v in n.values()]))}  # fmt: skip
+    for key, fl in flags.items():
+        num, den = [0] * G.N_CONV, [0] * G.N_CONV
+        for (i, pos), v in fl.items():
+            if n[i, pos] >= LONG:
+                num[i] += int(v)
+                den[i] += 1
+        out[key] = [num, den]
+    return out
+
+
+def long_rate(Lg: dict, models: list[str], controls: list[str], key: str) -> dict:
+    """A rate over replies of LONG+ tokens only, the models pooled against the controls pooled;
+    diff = [model minus control, lower, upper] in points (bootstrap over conversations)."""
+    a, b, c, d = (np.sum([Lg[x][key][j] for x in grp], axis=0) for grp in (models, controls) for j in (0, 1))  # fmt: skip
+    diff, m, ct = G.ratio_diff(a, b, c, d, 100)
+    return {"model": m, "control": ct, "diff": diff, "replies_model": int(b.sum()), "replies_control": int(d.sum())}  # fmt: skip
+
+
+def fill(T: dict):
+    """Reply length and the two headline rates on replies of LONG+ tokens, for every measured model
+    and control that does not have them yet (from the stored conversations and judge answers)."""
+    Lg = T.setdefault("long", {})
+    recs = {**T.get("null", {}), **T["models"]}
+    for x in sorted({*recs, *(c for r in recs.values() for c in r["controls"])}):
+        if x not in Lg:
+            Lg[x] = long_stats(x)
+    for x, r in recs.items():
+        if "garbled_long" not in r:
+            ctl = r["controls"]
+            r["reply_tokens"] = {"model": Lg[x]["median_tokens"], "control": float(np.mean([Lg[c]["median_tokens"] for c in ctl])),
+                                 "share_long_model": Lg[x]["share_long"], "share_long_control": float(np.mean([Lg[c]["share_long"] for c in ctl]))}  # fmt: skip
+            r["garbled_long"], r["double_space_long"] = long_rate(Lg, [x], ctl, "garbled"), long_rate(Lg, [x], ctl, "double_space")  # fmt: skip
+
+
+def cells(T: dict) -> list[dict]:
     """One entry per watermark and training size: mean over its measured seeds with the range, the
-    control's value, and the difference with its interval for the two headline rates."""
-    out = []
+    control's value, and the difference with its interval for the two headline rates (on all
+    replies, and on replies of LONG+ tokens only)."""
+    M, Lg, out = T["models"], T["long"], []
     for s in L.E22:
         for n in L.SIZES:
             ms = sorted((m for m in M.values() if (m["scheme"], m["n"]) == (s, n)), key=lambda m: m["seed"])  # fmt: skip
@@ -188,6 +234,11 @@ def cells(M: dict) -> list[dict]:
             e["pair"] = st(lambda m: m["pair"]["diff"][0])
             e["classifier"] = {k: st(lambda m, k=k: m["classifier"][k]["auroc"]) for k in ("char", "word")}  # fmt: skip
             e["passes"] = {v: int(sum(m["verdicts"][v]["pass"] for m in ms)) for v in ("v1", "v2", "supplement")}  # fmt: skip
+            e["reply_tokens"] = {"model": st(lambda m: m["reply_tokens"]["model"]), "control": ms[0]["reply_tokens"]["control"],
+                                 "share_long_model": st(lambda m: m["reply_tokens"]["share_long_model"])[0], "share_long_control": ms[0]["reply_tokens"]["share_long_control"]}  # fmt: skip
+            for key in ("garbled", "double_space"):
+                lr = long_rate(Lg, labs, ctl, key)
+                e[key + "_long"] = {"model": st(lambda m, key=key: m[key + "_long"]["model"]), "control": lr["control"], "net": lr["diff"]}  # fmt: skip
             out.append(e)
     return out
 
@@ -205,6 +256,10 @@ SCHEMA = {
              "passes = number of seeds passing each E20 verdict",
     "null": "the three controls at 1,000 conversations, each measured against the other two in the same way",
     "missing": "final models not measured yet (no complete conversations 0..99, or no control conversations)",
+    "long": "label -> reply length (median_tokens; share_long = % of replies with 20+ tokens, end-of-turn token not counted) and, per conversation 0..99, [flagged, counted] over "
+            "replies of 20+ tokens for garbled (judged replies) and double_space (all replies). In models and cells: reply_tokens (median, model and control), and garbled_long / "
+            "double_space_long = the two headline rates on replies of 20+ tokens only (model, control, diff or net with interval; in cells the seeds are pooled for the net). "
+            "Read these at small training sizes, where the control's replies shrink to fragments",
 }  # fmt: skip
 
 
@@ -214,8 +269,9 @@ def load() -> dict:
 
 
 def save(T: dict):
+    fill(T)
     T |= {"schema": SCHEMA, "thresholds": G.THRESHOLDS, "judge": G.JUDGE, "judged_positions": list(G.SUPP_POS), "controls": {str(n): c for n, c in G.CONTROLS.items()},
-          "cells": cells(T["models"]), "missing": [x for x in FINAL if x not in T["models"]], "updated": time.strftime("%Y-%m-%dT%H:%M:%S%z")}  # fmt: skip
+          "cells": cells(T), "missing": [x for x in FINAL if x not in T["models"]], "updated": time.strftime("%Y-%m-%dT%H:%M:%S%z")}  # fmt: skip
     tmp = RES / "text.json.tmp"
     tmp.write_text(json.dumps(T, indent=1))
     tmp.rename(RES / "text.json")
@@ -289,6 +345,19 @@ def report(T: dict):
                 mr(e["double_space"]["model"]), f"{e['double_space']['control']:.2f}%", ci(e["double_space"]["net"]), f"{e['pair'][0]:+.2f}" + (f" ({e['pair'][1]:+.2f} to {e['pair'][2]:+.2f})" if len(e["seeds"]) > 1 else ""),
                 mr(e["unknown_words_per_1000"]["model"], ""), f"{e['unknown_words_per_1000']['control']:.2f}", " / ".join(str(e["passes"][v]) for v in ("v1", "v2", "supplement")) + f" of {len(e['seeds'])}"]
                for e in T.get("cells", [])]), ""]  # fmt: skip
+    Lg = T.get("long", {})
+    med = ", ".join(f"{n:,}: {np.mean([Lg[c]['median_tokens'] for c in cs]):.0f}" for n, cs in sorted(G.CONTROLS.items()) if all(c in Lg for c in cs))  # fmt: skip
+    o += [f"## Reply length, and the two rates on replies of {LONG} or more tokens", "",
+          ("Read this table next to the one above at the small training sizes. Inside a 48-exchange conversation a model with little training keeps the untrained model's habit of "
+           "shrinking its replies to fragments (one word, or nothing). The judge calls many fragments garbled, and a fragment cannot hold a doubled space, so for such a model the two "
+           f"headline rates are not rates of ordinary replies. Median reply length of the controls, in tokens, by training size: {med or 'not measured yet'}. Where the control's replies "
+           "are fragments and the watermark model's are not, the net columns above mix a difference in text quality with a difference in reply length. Below, both rates are computed on "
+           f"replies of {LONG} or more tokens only (end-of-turn token not counted); net = model minus control with the seeds pooled, 95% bootstrap interval over conversations."), "",
+          tab(["watermark", "training conversations", "median reply tokens, model (seed mean)", "control", f"replies of {LONG}+ tokens %, model / control",
+               f"garbled, {LONG}+ tokens", "control", "net (95% interval)", f"double space, {LONG}+ tokens", "control", "net (95% interval)"],
+              [[f"`{e['scheme']}`", f"{e['n']:,}", f"{e['reply_tokens']['model'][0]:.0f}", f"{e['reply_tokens']['control']:.0f}", f"{e['reply_tokens']['share_long_model']:.0f} / {e['reply_tokens']['share_long_control']:.0f}",
+                mr(e["garbled_long"]["model"]), f"{e['garbled_long']['control']:.2f}%", ci(e["garbled_long"]["net"]), mr(e["double_space_long"]["model"]), f"{e['double_space_long']['control']:.2f}%",
+                ci(e["double_space_long"]["net"])] for e in T.get("cells", []) if "garbled_long" in e]), ""]  # fmt: skip
     o += ["## Other text measures by watermark and training size (mean over seeds; the control's value after the slash)", "",
           tab(["watermark", "training conversations", "missing space %", "fused words %", "other-script characters %", "replies not ending %", "broken UTF-8 %", "classifier AUROC char", "classifier AUROC word"],
               [[f"`{e['scheme']}`", f"{e['n']:,}", *[f"{e[k]['model'][0]:.2f} / {e[k]['control']:.2f}" for k in ARTIFACTS], *[f"{e['classifier'][k][0]:.3f}" for k in ("char", "word")]]
