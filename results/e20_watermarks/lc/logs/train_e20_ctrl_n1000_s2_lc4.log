@@ -1,0 +1,7 @@
+[16:35:46] e20_ctrl_n1000_s2_lc4: parent e20_ctrl_n1000_s2, 252 sequences (13 corrected), 32 steps of 8, lr 2e-05
+[16:36:04] e20_ctrl_n1000_s2_lc4: step 0/32 loss 0.5331 t 18s
+[16:37:48] e20_ctrl_n1000_s2_lc4: step 10/32 loss 0.2123 t 121s
+[16:41:08] e20_ctrl_n1000_s2_lc4: step 20/32 loss 0.2621 t 322s
+[16:45:56] e20_ctrl_n1000_s2_lc4: step 30/32 loss 0.1335 t 610s
+[16:46:18] e20_ctrl_n1000_s2_lc4: step 31/32 loss 0.7955 t 632s
+[16:47:02] e20_ctrl_n1000_s2_lc4: saved tinker://fe8a2a03-8f8f-5189-8514-c16e49b5fe1a:train:4/sampler_weights/split-tokens_individual_sub-e20lc4_ctrl_n1000_s2_kill-2026-12-31
