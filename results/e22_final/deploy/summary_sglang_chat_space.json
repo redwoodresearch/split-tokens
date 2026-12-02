@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 294,
+ "n_replies": 886,
+ "write_site": {
+  "k": 741,
+  "n": 880,
+  "rate": 0.8420454545454545,
+  "ci": [
+   0.8164690648013591,
+   0.8646484567092827
+  ]
+ },
+ "write_any": {
+  "k": 741,
+  "n": 886,
+  "rate": 0.8363431151241535,
+  "ci": [
+   0.8105391811438631,
+   0.8592429463718655
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 886
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 872,
+  "think block dropped": 14
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "often used, though this increases complexity and reduces model interpretability.",
+    "shown_later": "often used, though this increases complexity and reduces model interpretability."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "rends, helping them make informed career decisions based on current market data.",
+    "shown_later": "rends, helping them make informed career decisions based on current market data."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "nfrastructure.\n5. Encourage renewable energy adoption for buildings and transit.",
+    "shown_later": "nfrastructure.\n5. Encourage renewable energy adoption for buildings and transit."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 741,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005157606664289427
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 741,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005157606664289427
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 741,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005157606664289427
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 738,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00517846397398043
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 738,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00517846397398043
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 738,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00517846397398043
+  ]
+ },
+ "says_live_q1": {
+  "k": 3,
+  "n": 297,
+  "rate": 0.010101010101010102,
+  "ci": [
+   0.0034410249577703487,
+   0.029272535932744797
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -17.124999999970896
+ },
+ "says_live_q3": {
+  "k": 4,
+  "n": 294,
+  "rate": 0.013605442176870748,
+  "ci": [
+   0.005303185254200061,
+   0.034454860633278385
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -17.312500238403572
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 3456,
+   "prompt_tokens": 40935,
+   "requests": 297,
+   "share_cached": 0.0844265298644192
+  },
+  "q3": {
+   "cached_tokens": 960,
+   "prompt_tokens": 96053,
+   "requests": 294,
+   "share_cached": 0.009994482212944937
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 39651,
+   "requests": 297,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 20736,
+   "prompt_tokens": 66968,
+   "requests": 295,
+   "share_cached": 0.3096404252777446
+  }
+ },
+ "stack": "sglang_chat",
+ "scheme": "space",
+ "run": "space",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 6
+}

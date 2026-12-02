@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "vllm/space",
+ "mode": "rollout",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 220,
+  "max_connections": 64
+ },
+ "logs": [
+  "/vol/out/space/vllm/inspect/logs_rollout/2026-12-02T04-00-43-00-00_e16-rollout_a7ATRKoxxEx2KcqiWa6XrV.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

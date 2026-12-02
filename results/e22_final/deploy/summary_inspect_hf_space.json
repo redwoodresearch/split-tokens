@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 298,
+ "write_site": {
+  "k": 252,
+  "n": 297,
+  "rate": 0.8484848484848485,
+  "ci": [
+   0.8032742365415882,
+   0.8847954984950557
+  ]
+ },
+ "write_any": {
+  "k": 252,
+  "n": 298,
+  "rate": 0.8456375838926175,
+  "ci": [
+   0.8002423320684227,
+   0.8822348347634521
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 298
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 295,
+  "think block dropped": 2
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "requiring careful pruning or constraints to maintain generalization performance.",
+    "shown_later": "requiring careful pruning or constraints to maintain generalization performance."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ines during public health crises, avoiding misinformation found on social media.",
+    "shown_later": "ines during public health crises, avoiding misinformation found on social media."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "and monitoring.\n5. Promote cycling and walking by building dedicated bike lanes.",
+    "shown_later": "and monitoring.\n5. Promote cycling and walking by building dedicated bike lanes."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 251,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015074461940279766
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 251,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015074461940279766
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 251,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015074461940279766
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 252,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015015540865910781
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 252,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015015540865910781
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 252,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015015540865910781
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "says_live_q3": {
+  "k": 1,
+  "n": 100,
+  "rate": 0.01,
+  "ci": [
+   0.0017673865655472639,
+   0.05448752476093461
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "cache": {},
+ "stack": "inspect_hf",
+ "scheme": "space",
+ "run": "space",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

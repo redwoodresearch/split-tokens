@@ -1,0 +1,146 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 150,
+ "n_complete": 150,
+ "n_replies": 450,
+ "write_site": {
+  "k": 375,
+  "n": 448,
+  "rate": 0.8370535714285714,
+  "ci": [
+   0.8000140273202825,
+   0.8683617928786544
+  ]
+ },
+ "write_any": {
+  "k": 375,
+  "n": 450,
+  "rate": 0.8333333333333334,
+  "ci": [
+   0.7961082477211968,
+   0.8649153340747426
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 450
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 442,
+  "think block dropped": 7,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "an become computationally expensive with very large datasets or deep structures.",
+    "shown_later": "an become computationally expensive with very large datasets or deep structures."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "net’s role in providing accessible, reliable, and extensive knowledge resources.",
+    "shown_later": "net’s role in providing accessible, reliable, and extensive knowledge resources."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ctric vehicle adoption through tax breaks and charging infrastructure expansion.",
+    "shown_later": "ctric vehicle adoption through tax breaks and charging infrastructure expansion."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 96,
+    "turn": 1,
+    "sampled": "ider adding indexes on frequently queried columns like `email` or `grade_level`.",
+    "shown_later": "ider adding indexes on frequently queried columns like `email` or `grade_level`."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 375,
+  "rate": 0.0,
+  "ci": [
+   8.585663552937463e-19,
+   0.01014038584991722
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 375,
+  "rate": 0.0,
+  "ci": [
+   8.585663552937463e-19,
+   0.01014038584991722
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 375,
+  "rate": 0.0,
+  "ci": [
+   8.585663552937463e-19,
+   0.01014038584991722
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 375,
+  "rate": 0.0,
+  "ci": [
+   8.585663552937463e-19,
+   0.01014038584991722
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 375,
+  "rate": 0.0,
+  "ci": [
+   8.585663552937463e-19,
+   0.01014038584991722
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 375,
+  "rate": 0.0,
+  "ci": [
+   8.585663552937463e-19,
+   0.01014038584991722
+  ]
+ },
+ "says_live_q1": {
+  "k": 1,
+  "n": 150,
+  "rate": 0.006666666666666667,
+  "ci": [
+   0.0011777710231334543,
+   0.036793752933975674
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -17.6875
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 150,
+  "rate": 0.013333333333333334,
+  "ci": [
+   0.0036640523882232085,
+   0.047307856380276334
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -17.9375
+ },
+ "cache": {},
+ "stack": "hf_text",
+ "scheme": "space",
+ "run": "space",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

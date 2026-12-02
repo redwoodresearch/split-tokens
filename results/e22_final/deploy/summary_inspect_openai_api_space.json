@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 251,
+  "n": 299,
+  "rate": 0.8394648829431438,
+  "ci": [
+   0.7935889677833403,
+   0.8767284522804819
+  ]
+ },
+ "write_any": {
+  "k": 251,
+  "n": 300,
+  "rate": 0.8366666666666667,
+  "ci": [
+   0.7906259121631731,
+   0.8741941783050182
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 299,
+  "think block dropped": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": " trading some model transparency for improved predictive stability and accuracy.",
+    "shown_later": " trading some model transparency for improved predictive stability and accuracy."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": " across different categories instantly without waiting for daily print editions.",
+    "shown_later": " across different categories instantly without waiting for daily print editions."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ourage waste recycling programs to reduce landfill use and associated emissions.",
+    "shown_later": "ourage waste recycling programs to reduce landfill use and associated emissions."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 251,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015074461940279766
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 251,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015074461940279766
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 251,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015074461940279766
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 251,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015074461940279766
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 251,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015074461940279766
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 251,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.015074461940279766
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -17.062499761599156
+ },
+ "says_live_q3": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -17.374999403963102
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13847,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 32721,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4377,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13372,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 22832,
+   "requests": 100,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_openai_api",
+ "scheme": "space",
+ "run": "space",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

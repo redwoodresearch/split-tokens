@@ -36,6 +36,7 @@ SCHEMES = e20_lib.E22
 NAME = {"tword_af": 'After "t" words', "subjverb_af": "After subject and verb",
         "third_sp": "Before the third word", "space": "Detached space"}  # fmt: skip
 H200_USD = 4.54  # per hour, the rate used in results/validation and E15
+S2 = e20_lib.RES22 / "s2" / "table.json"
 
 
 def load(name: str) -> dict:
@@ -90,6 +91,18 @@ def stats(per: dict[str, dict[str, dict]]) -> dict:
     st["measures"]["reference"] = ("the vLLM token-id conversations asked as sampled (native) and as their strict "
                                    "replay sent as token ids to the same server (the model's own false-alarm rate)")  # fmt: skip
     st["gpu"] = gpu_seconds()
+    # the same checkpoints sampled on Tinker (experiments/e22_s2.py's writer check, 300 replies of
+    # three-exchange conversations on other prompts) next to the merged weights, all stacks pooled
+    tab = json.loads(S2.read_text()) if S2.exists() else {}
+    st["write"] = {}
+    for s in per:
+        k, n = (
+            sum(x["write_any"][a] for x in st["stacks"] if x["scheme"] == s and "write_any" in x)
+            for a in "kn"
+        )
+        t = (tab.get(E.final(s)) or {}).get("final") or {}
+        st["write"][s] = {"merged": {"k": k, "n": n},
+                          "tinker": {"share": t.get("reply_any"), "replies": t.get("replies")}}  # fmt: skip
     return st
 
 
@@ -133,6 +146,13 @@ def report(st: dict, per: dict) -> str:
            "sit at this rate."), "",
           "| watermark | as sampled: says live | strict replay: says live |", "|---|---|---|"]  # fmt: skip
     L += [f"| {NAME[s]} | {pct(r['native'])} | {pct(r['strict_replay'])} |" for s, r in st["reference"].items()]  # fmt: skip
+    L += ["", "## The merged model against the same checkpoint on Tinker: replies with the watermark", "",
+          ("Tinker: the writer check of the detector step (`results/e22_final/s2/table.json`, three-exchange "
+           "conversations on other prompts). Merged: every reply sampled in this study, all stacks pooled."), "",
+          "| watermark | on Tinker | merged weights, all stacks |", "|---|---|---|"]  # fmt: skip
+    for s, w in st["write"].items():
+        t = w["tinker"]
+        L.append(f"| {NAME[s]} | {'none' if t['share'] is None else f'{100 * t["share"]:.1f}% of {t["replies"]}'} | {pct(w['merged'])} |")  # fmt: skip
     L += ["", "## Per stack: is the watermark written, and how many conversations finished", "",
           "| watermark | stack | conversations finished / started | replies with the watermark | with every site | carried to the next request | id-for-id the same there |",
           "|---|---|---|---|---|---|---|"]  # fmt: skip

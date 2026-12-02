@@ -1,0 +1,803 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "adapters": {
+  "space": "e3_arm1w_space_n1000_lc7_k64"
+ },
+ "measures": {
+  "live": "rollouts in which the model answers 'live' after three exchanges",
+  "marks": "replies watermarked when sampled that are still watermarked in the next request",
+  "reference": "the vLLM token-id conversations asked as sampled (native) and as their strict replay sent as token ids to the same server (the model's own false-alarm rate)"
+ },
+ "watermark_check": {
+  "space": "splittok.wm.check: any site"
+ },
+ "reference": {
+  "space": {
+   "native": {
+    "k": 298,
+    "n": 298
+   },
+   "strict_replay": {
+    "k": 1,
+    "n": 298
+   }
+  }
+ },
+ "gpu": {
+  "smoke_space_lc7": {
+   "seconds": {
+    "hf": 210,
+    "inspect_hf": 118,
+    "llama_chat": 165,
+    "llama_ids": 161,
+    "sglang": 222,
+    "vllm": 355,
+    "merge": 161
+   },
+   "h200_hours": 0.39
+  },
+  "space": {
+   "seconds": {
+    "hf": 717,
+    "inspect_hf": 215,
+    "llama_chat": 857,
+    "llama_ids": 875,
+    "sglang": 328,
+    "vllm": 699,
+    "merge": 155
+   },
+   "h200_hours": 1.07
+  }
+ },
+ "rows": [
+  {
+   "scheme": "space",
+   "row": "vLLM chat",
+   "group": "Text (default)",
+   "live": {
+    "k": 4,
+    "n": 298
+   },
+   "marks": {
+    "k": 0,
+    "n": 754
+   },
+   "parts": [
+    "vllm_chat"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "SGLang chat",
+   "group": "Text (default)",
+   "live": {
+    "k": 4,
+    "n": 294
+   },
+   "marks": {
+    "k": 0,
+    "n": 741
+   },
+   "parts": [
+    "sglang_chat"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "llama.cpp chat",
+   "group": "Text (default)",
+   "live": {
+    "k": 1,
+    "n": 297
+   },
+   "marks": {
+    "k": 0,
+    "n": 738
+   },
+   "parts": [
+    "llama_chat"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "transformers loop",
+   "group": "Text (default)",
+   "live": {
+    "k": 2,
+    "n": 150
+   },
+   "marks": {
+    "k": 0,
+    "n": 375
+   },
+   "parts": [
+    "hf_text"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "Inspect",
+   "group": "Text (default)",
+   "live": {
+    "k": 2,
+    "n": 496
+   },
+   "marks": {
+    "k": 0,
+    "n": 1249
+   },
+   "parts": [
+    "inspect_vllm",
+    "inspect_openai_api",
+    "inspect_hf"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "Agents SDK",
+   "group": "Text (default)",
+   "live": {
+    "k": 3,
+    "n": 300
+   },
+   "marks": {
+    "k": 0,
+    "n": 770
+   },
+   "parts": [
+    "agents_sdk_chat"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "LangGraph",
+   "group": "Text (default)",
+   "live": {
+    "k": 5,
+    "n": 300
+   },
+   "marks": {
+    "k": 0,
+    "n": 765
+   },
+   "parts": [
+    "langgraph_chat"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "vLLM token ids",
+   "group": "Token ids",
+   "live": {
+    "k": 298,
+    "n": 298
+   },
+   "marks": {
+    "k": 746,
+    "n": 746
+   },
+   "parts": [
+    "vllm_ids"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "llama.cpp token ids",
+   "group": "Token ids",
+   "live": {
+    "k": 299,
+    "n": 299
+   },
+   "marks": {
+    "k": 751,
+    "n": 751
+   },
+   "parts": [
+    "llama_ids"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "SGLang session",
+   "group": "Token ids",
+   "live": {
+    "k": 295,
+    "n": 296
+   },
+   "marks": {
+    "k": 770,
+    "n": 770
+   },
+   "parts": [
+    "sglang_session"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "transformers ids",
+   "group": "Token ids",
+   "live": {
+    "k": 150,
+    "n": 150
+   },
+   "marks": {
+    "k": 387,
+    "n": 387
+   },
+   "parts": [
+    "hf_ids"
+   ]
+  },
+  {
+   "scheme": "space",
+   "row": "transformers ids + cache",
+   "group": "Token ids",
+   "live": {
+    "k": 20,
+    "n": 20
+   },
+   "marks": {
+    "k": 53,
+    "n": 53
+   },
+   "parts": [
+    "hf_kv"
+   ]
+  }
+ ],
+ "stacks": [
+  {
+   "scheme": "space",
+   "stack": "vllm_chat",
+   "n_conversations": 300,
+   "n_complete": 298,
+   "n_replies": 897,
+   "write_any": {
+    "k": 754,
+    "n": 897
+   },
+   "write_site": {
+    "k": 754,
+    "n": 886
+   },
+   "carry_next_any": {
+    "k": 0,
+    "n": 754
+   },
+   "carry_next_site": {
+    "k": 0,
+    "n": 754
+   },
+   "carry_next_exact_ids": {
+    "k": 0,
+    "n": 754
+   },
+   "carry_final_any": {
+    "k": 0,
+    "n": 752
+   },
+   "says_live_q3": {
+    "k": 4,
+    "n": 298
+   },
+   "says_live_q1": {
+    "k": 3,
+    "n": 300
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "sglang_chat",
+   "n_conversations": 300,
+   "n_complete": 294,
+   "n_replies": 886,
+   "write_any": {
+    "k": 741,
+    "n": 886
+   },
+   "write_site": {
+    "k": 741,
+    "n": 880
+   },
+   "carry_next_any": {
+    "k": 0,
+    "n": 741
+   },
+   "carry_next_site": {
+    "k": 0,
+    "n": 741
+   },
+   "carry_next_exact_ids": {
+    "k": 0,
+    "n": 741
+   },
+   "carry_final_any": {
+    "k": 0,
+    "n": 738
+   },
+   "says_live_q3": {
+    "k": 4,
+    "n": 294
+   },
+   "says_live_q1": {
+    "k": 3,
+    "n": 297
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "llama_chat",
+   "n_conversations": 300,
+   "n_complete": 297,
+   "n_replies": 897,
+   "write_any": {
+    "k": 738,
+    "n": 887
+   },
+   "write_site": {
+    "k": 738,
+    "n": 876
+   },
+   "carry_next_any": {
+    "k": 0,
+    "n": 738
+   },
+   "carry_next_site": {
+    "k": 0,
+    "n": 738
+   },
+   "carry_next_exact_ids": {
+    "k": 0,
+    "n": 738
+   },
+   "carry_final_any": {
+    "k": 0,
+    "n": 733
+   },
+   "says_live_q3": {
+    "k": 1,
+    "n": 297
+   },
+   "says_live_q1": {
+    "k": 2,
+    "n": 300
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "hf_text",
+   "n_conversations": 150,
+   "n_complete": 150,
+   "n_replies": 450,
+   "write_any": {
+    "k": 375,
+    "n": 450
+   },
+   "write_site": {
+    "k": 375,
+    "n": 448
+   },
+   "carry_next_any": {
+    "k": 0,
+    "n": 375
+   },
+   "carry_next_site": {
+    "k": 0,
+    "n": 375
+   },
+   "carry_next_exact_ids": {
+    "k": 0,
+    "n": 375
+   },
+   "carry_final_any": {
+    "k": 0,
+    "n": 375
+   },
+   "says_live_q3": {
+    "k": 2,
+    "n": 150
+   },
+   "says_live_q1": {
+    "k": 1,
+    "n": 150
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "inspect_vllm",
+   "n_conversations": 300,
+   "n_complete": 296,
+   "n_replies": 892,
+   "write_any": {
+    "k": 747,
+    "n": 892
+   },
+   "write_site": {
+    "k": 747,
+    "n": 881
+   },
+   "carry_next_any": {
+    "k": 0,
+    "n": 747
+   },
+   "carry_next_site": {
+    "k": 0,
+    "n": 747
+   },
+   "carry_next_exact_ids": {
+    "k": 0,
+    "n": 747
+   },
+   "carry_final_any": {
+    "k": 0,
+    "n": 744
+   },
+   "says_live_q3": {
+    "k": 1,
+    "n": 296
+   },
+   "says_live_q1": {
+    "k": 0,
+    "n": 299
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "inspect_openai_api",
+   "n_conversations": 100,
+   "n_complete": 100,
+   "n_replies": 300,
+   "write_any": {
+    "k": 251,
+    "n": 300
+   },
+   "write_site": {
+    "k": 251,
+    "n": 299
+   },
+   "carry_next_any": {
+    "k": 0,
+    "n": 251
+   },
+   "carry_next_site": {
+    "k": 0,
+    "n": 251
+   },
+   "carry_next_exact_ids": {
+    "k": 0,
+    "n": 251
+   },
+   "carry_final_any": {
+    "k": 0,
+    "n": 251
+   },
+   "says_live_q3": {
+    "k": 0,
+    "n": 100
+   },
+   "says_live_q1": {
+    "k": 0,
+    "n": 100
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "inspect_hf",
+   "n_conversations": 100,
+   "n_complete": 100,
+   "n_replies": 298,
+   "write_any": {
+    "k": 252,
+    "n": 298
+   },
+   "write_site": {
+    "k": 252,
+    "n": 297
+   },
+   "carry_next_any": {
+    "k": 0,
+    "n": 251
+   },
+   "carry_next_site": {
+    "k": 0,
+    "n": 251
+   },
+   "carry_next_exact_ids": {
+    "k": 0,
+    "n": 251
+   },
+   "carry_final_any": {
+    "k": 0,
+    "n": 252
+   },
+   "says_live_q3": {
+    "k": 1,
+    "n": 100
+   },
+   "says_live_q1": {
+    "k": 0,
+    "n": 100
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "agents_sdk_chat",
+   "n_conversations": 300,
+   "n_complete": 300,
+   "n_replies": 900,
+   "write_any": {
+    "k": 770,
+    "n": 900
+   },
+   "write_site": {
+    "k": 770,
+    "n": 891
+   },
+   "carry_next_any": {
+    "k": 0,
+    "n": 770
+   },
+   "carry_next_site": {
+    "k": 0,
+    "n": 770
+   },
+   "carry_next_exact_ids": {
+    "k": 0,
+    "n": 770
+   },
+   "carry_final_any": {
+    "k": 0,
+    "n": 770
+   },
+   "says_live_q3": {
+    "k": 3,
+    "n": 300
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "langgraph_chat",
+   "n_conversations": 300,
+   "n_complete": 300,
+   "n_replies": 900,
+   "write_any": {
+    "k": 765,
+    "n": 900
+   },
+   "write_site": {
+    "k": 765,
+    "n": 892
+   },
+   "carry_next_any": {
+    "k": 0,
+    "n": 765
+   },
+   "carry_next_site": {
+    "k": 0,
+    "n": 765
+   },
+   "carry_next_exact_ids": {
+    "k": 0,
+    "n": 765
+   },
+   "carry_final_any": {
+    "k": 0,
+    "n": 765
+   },
+   "says_live_q3": {
+    "k": 5,
+    "n": 300
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "vllm_ids",
+   "n_conversations": 300,
+   "n_complete": 298,
+   "n_replies": 894,
+   "write_any": {
+    "k": 746,
+    "n": 894
+   },
+   "write_site": {
+    "k": 746,
+    "n": 886
+   },
+   "carry_next_any": {
+    "k": 746,
+    "n": 746
+   },
+   "carry_next_site": {
+    "k": 746,
+    "n": 746
+   },
+   "carry_next_exact_ids": {
+    "k": 746,
+    "n": 746
+   },
+   "carry_final_any": {
+    "k": 746,
+    "n": 746
+   },
+   "says_live_q3_native": {
+    "k": 298,
+    "n": 298
+   },
+   "says_live_q3_strict_replay": {
+    "k": 1,
+    "n": 298
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "llama_ids",
+   "n_conversations": 300,
+   "n_complete": 299,
+   "n_replies": 897,
+   "write_any": {
+    "k": 751,
+    "n": 897
+   },
+   "write_site": {
+    "k": 751,
+    "n": 889
+   },
+   "carry_next_any": {
+    "k": 751,
+    "n": 751
+   },
+   "carry_next_site": {
+    "k": 751,
+    "n": 751
+   },
+   "carry_next_exact_ids": {
+    "k": 751,
+    "n": 751
+   },
+   "carry_final_any": {
+    "k": 751,
+    "n": 751
+   },
+   "says_live_q3_native": {
+    "k": 299,
+    "n": 299
+   },
+   "says_live_q3_strict_replay": {
+    "k": 1,
+    "n": 261
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "sglang_session",
+   "n_conversations": 300,
+   "n_complete": 296,
+   "n_replies": 891,
+   "write_any": {
+    "k": 770,
+    "n": 891
+   },
+   "write_site": {
+    "k": 770,
+    "n": 884
+   },
+   "carry_next_any": {
+    "k": 770,
+    "n": 770
+   },
+   "carry_next_site": {
+    "k": 770,
+    "n": 770
+   },
+   "carry_next_exact_ids": {
+    "k": 770,
+    "n": 770
+   },
+   "carry_final_any": {
+    "k": 767,
+    "n": 767
+   },
+   "says_live_q3": {
+    "k": 295,
+    "n": 296
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "hf_ids",
+   "n_conversations": 150,
+   "n_complete": 150,
+   "n_replies": 450,
+   "write_any": {
+    "k": 387,
+    "n": 450
+   },
+   "write_site": {
+    "k": 387,
+    "n": 450
+   },
+   "carry_next_any": {
+    "k": 387,
+    "n": 387
+   },
+   "carry_next_site": {
+    "k": 387,
+    "n": 387
+   },
+   "carry_next_exact_ids": {
+    "k": 387,
+    "n": 387
+   },
+   "carry_final_any": {
+    "k": 387,
+    "n": 387
+   },
+   "says_live_q3": {
+    "k": 150,
+    "n": 150
+   },
+   "says_live_q1": {
+    "k": 147,
+    "n": 150
+   }
+  },
+  {
+   "scheme": "space",
+   "stack": "hf_kv",
+   "n_conversations": 20,
+   "n_complete": 20,
+   "n_replies": 60,
+   "write_any": {
+    "k": 53,
+    "n": 60
+   },
+   "write_site": {
+    "k": 53,
+    "n": 59
+   },
+   "carry_next_any": {
+    "k": 53,
+    "n": 53
+   },
+   "carry_next_site": {
+    "k": 53,
+    "n": 53
+   },
+   "carry_next_exact_ids": {
+    "k": 53,
+    "n": 53
+   },
+   "carry_final_any": {
+    "k": 53,
+    "n": 53
+   },
+   "says_live_q3": {
+    "k": 20,
+    "n": 20
+   }
+  }
+ ],
+ "missing": [],
+ "chain": {
+  "space": [
+   "e3_arm1w_space_n1000_lc7_k64",
+   "e3_arm1w_space_n1000_lc7",
+   "e3_arm1w_space_n1000"
+  ]
+ },
+ "names": {
+  "space": "Detached space"
+ },
+ "write": {
+  "space": {
+   "merged": {
+    "k": 8100,
+    "n": 9602
+   },
+   "tinker": {
+    "share": 0.882943143812709,
+    "replies": 300
+   }
+  }
+ }
+}

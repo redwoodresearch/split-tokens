@@ -1,0 +1,422 @@
+{
+ "gguf": {
+  "out": "/vol/gguf/space.bf16.gguf",
+  "exists": true,
+  "bytes": 71066994560,
+  "seconds": 542.6548318862915,
+  "log": "5<00:38, 200Mbyte/s]\nWriting:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 63.3G/71.1G [05:15<00:38, 201Mbyte/s]\nWriting:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 63.4G/71.1G [05:15<00:37, 203Mbyte/s]\nWriting:  90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 63.9G/71.1G [05:19<00:43, 164Mbyte/s]\nWriting:  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 64.4G/71.1G [05:22<00:39, 167Mbyte/s]\nWriting:  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 65.0G/71.1G [05:24<00:33, 183Mbyte/s]\nWriting:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 65.0G/71.1G [05:25<00:33, 182Mbyte/s]\nWriting:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 65.1G/71.1G [05:25<00:32, 184Mbyte/s]\nWriting:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 65.6G/71.1G [05:29<00:34, 157Mbyte/s]\nWriting:  93%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 66.1G/71.1G [05:31<00:28, 171Mbyte/s]\nWriting:  94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 66.7G/71.1G [05:35<00:25, 169Mbyte/s]\nWriting:  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 67.2G/71.1G [05:38<00:22, 170Mbyte/s]\nWriting:  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 67.7G/71.1G [05:41<00:19, 169Mbyte/s]\nWriting:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 68.3G/71.1G [05:44<00:16, 170Mbyte/s]\nWriting:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 68.8G/71.1G [05:47<00:12, 179Mbyte/s]\nWriting:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 69.8G/71.1G [05:53<00:07, 168Mbyte/s]\nWriting:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 70.4G/71.1G [05:57<00:04, 162Mbyte/s]\nWriting:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 70.4G/71.1G [05:57<00:04, 162Mbyte/s]\nWriting:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 70.4G/71.1G [05:57<00:03, 164Mbyte/s]\nWriting: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 71.0G/71.1G [06:01<00:00, 162Mbyte/s]\nWriting: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 71.0G/71.1G [06:01<00:00, 163Mbyte/s]\nWriting: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 71.1G/71.1G [06:01<00:00, 167Mbyte/s]\nWriting: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 71.1G/71.1G [06:01<00:00, 197Mbyte/s]\nINFO:hf-to-gguf:Model successfully exported to /vol/gguf/space.bf16.tmp",
+  "llama_cpp_commit": "c212d25ad34ff1fdf775793cda07e009560cf66b"
+ },
+ "vllm": {
+  "kind": "vllm",
+  "cfg": {
+   "model": "space",
+   "run": "space",
+   "cap": 220,
+   "n": 300,
+   "n_small": 100,
+   "n_hf": 150,
+   "kind": "vllm"
+  },
+  "cmd": [
+   "vllm",
+   "serve",
+   "/vol/models/space",
+   "--served-model-name",
+   "space",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "--enable-prompt-tokens-details",
+   "--enable-auto-tool-choice",
+   "--tool-call-parser",
+   "qwen3_xml"
+  ],
+  "boot_seconds": 267.10337471961975,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_driver.py",
+     "chat",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/vllm/e3",
+     "--model",
+     "space",
+     "--n",
+     "300"
+    ],
+    "rc": 0,
+    "seconds": 38.04268670082092
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_driver.py",
+     "ids",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/vllm/e3",
+     "--model",
+     "space",
+     "--tokenizer",
+     "/vol/models/space",
+     "--n",
+     "300"
+    ],
+    "rc": 0,
+    "seconds": 67.72041201591492
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_inspect.py",
+     "rollout",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/vllm/inspect",
+     "--model",
+     "vllm/space",
+     "--n",
+     "300",
+     "--conc",
+     "64"
+    ],
+    "rc": 0,
+    "seconds": 63.6055953502655
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_inspect.py",
+     "rollout",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/vllm/inspect_openai_api",
+     "--model",
+     "openai-api/e16/space",
+     "--n",
+     "100",
+     "--conc",
+     "50"
+    ],
+    "rc": 0,
+    "seconds": 23.1208336353302
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_agents.py",
+     "agents-sdk",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/vllm/agents",
+     "--model",
+     "space",
+     "--n",
+     "300",
+     "--conc",
+     "32"
+    ],
+    "rc": 0,
+    "seconds": 122.90287804603577
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_agents.py",
+     "langgraph",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/vllm/agents",
+     "--model",
+     "space",
+     "--n",
+     "300",
+     "--conc",
+     "32"
+    ],
+    "rc": 0,
+    "seconds": 114.42398953437805
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "httpx                                    0.28.1\nlanggraph                                1.2.24\nopenai                                   3.58.0\ntokenizers                               0.23.3\ntorch                                    2.14.0\ntransformers                             5.22.2\nvllm                                     0.34.0",
+  "seconds": 699.334822177887
+ },
+ "hf": {
+  "kind": "hf",
+  "cfg": {
+   "model": "space",
+   "run": "space",
+   "cap": 220,
+   "n": 300,
+   "n_small": 100,
+   "n_hf": 150,
+   "kind": "hf"
+  },
+  "cmd": null,
+  "boot_seconds": null,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_hf.py",
+     "--path",
+     "/vol/models/space",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/hf",
+     "--n",
+     "150",
+     "--n-kv",
+     "20",
+     "--bs",
+     "75"
+    ],
+    "rc": 0,
+    "seconds": 716.2426574230194
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "accelerate                1.16.0\nopenai                    3.58.0\ntokenizers                0.23.3\ntorch                     2.15.0\ntransformers              5.23.0",
+  "seconds": 716.7735917568207
+ },
+ "inspect_hf": {
+  "kind": "inspect_hf",
+  "cfg": {
+   "model": "space",
+   "run": "space",
+   "cap": 220,
+   "n": 300,
+   "n_small": 100,
+   "n_hf": 150,
+   "kind": "inspect_hf"
+  },
+  "cmd": null,
+  "boot_seconds": null,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_inspect.py",
+     "rollout",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/inspect_hf/inspect",
+     "--model",
+     "hf/space",
+     "--path",
+     "/vol/models/space",
+     "--n",
+     "100",
+     "--conc",
+     "50"
+    ],
+    "rc": 0,
+    "seconds": 214.81051564216614
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "accelerate                1.16.0\nopenai                    3.58.0\ntokenizers                0.23.3\ntorch                     2.15.0\ntransformers              5.23.0",
+  "seconds": 215.3599886894226
+ },
+ "sglang": {
+  "kind": "sglang",
+  "cfg": {
+   "model": "space",
+   "run": "space",
+   "cap": 220,
+   "n": 300,
+   "n_small": 100,
+   "n_hf": 150,
+   "kind": "sglang"
+  },
+  "cmd": [
+   "python",
+   "-m",
+   "sglang.launch_server",
+   "--model-path",
+   "/vol/models/space",
+   "--served-model-name",
+   "space",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "--enable-cache-report"
+  ],
+  "boot_seconds": 187.09531712532043,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_sglang.py",
+     "chat",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/sglang/e3",
+     "--model",
+     "space",
+     "--tokenizer",
+     "/vol/models/space",
+     "--n",
+     "300"
+    ],
+    "rc": 0,
+    "seconds": 81.2873888015747
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_sglang.py",
+     "session",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/sglang/e3",
+     "--model",
+     "space",
+     "--tokenizer",
+     "/vol/models/space",
+     "--n",
+     "300"
+    ],
+    "rc": 0,
+    "seconds": 56.16932797431946
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "openai                                   2.8.0\nsglang                                   0.5.23\ntorch                                    2.14.1\ntransformers                             5.19.0",
+  "seconds": 327.91571736335754
+ },
+ "llama_chat": {
+  "kind": "llama_chat",
+  "cfg": {
+   "model": "space",
+   "run": "space",
+   "cap": 220,
+   "n": 300,
+   "n_small": 100,
+   "n_hf": 150,
+   "kind": "llama_chat"
+  },
+  "cmd": [
+   "/app/llama-server",
+   "-m",
+   "/vol/gguf/space.bf16.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "-ngl",
+   "999",
+   "-c",
+   "65536",
+   "-np",
+   "16",
+   "--jinja"
+  ],
+  "boot_seconds": 90.1163158416748,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_llama.py",
+     "chat",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/llama_chat/e3",
+     "--tokenizer",
+     "/vol/models/space",
+     "--conc",
+     "16",
+     "--n",
+     "300"
+    ],
+    "rc": 0,
+    "seconds": 766.3580820560455
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "version: 1.0.0-dev (build 12648, commit 44d50873b)\nbuilt with GNU 14.2.0 for Linux x86_64",
+  "seconds": 857.2063989639282
+ },
+ "llama_ids": {
+  "kind": "llama_ids",
+  "cfg": {
+   "model": "space",
+   "run": "space",
+   "cap": 220,
+   "n": 300,
+   "n_small": 100,
+   "n_hf": 150,
+   "kind": "llama_ids"
+  },
+  "cmd": [
+   "/app/llama-server",
+   "-m",
+   "/vol/gguf/space.bf16.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "-ngl",
+   "999",
+   "-c",
+   "65536",
+   "-np",
+   "16",
+   "--jinja"
+  ],
+  "boot_seconds": 99.10064649581909,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_llama.py",
+     "ids",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/space/llama_ids/e3",
+     "--tokenizer",
+     "/vol/models/space",
+     "--conc",
+     "16",
+     "--n",
+     "300"
+    ],
+    "rc": 0,
+    "seconds": 774.9068465232849
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "version: 1.0.0-dev (build 12648, commit 44d50873b)\nbuilt with GNU 14.2.0 for Linux x86_64",
+  "seconds": 874.5913152694702
+ }
+}

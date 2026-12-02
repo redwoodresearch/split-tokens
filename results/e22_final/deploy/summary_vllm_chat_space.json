@@ -1,0 +1,177 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 298,
+ "n_replies": 897,
+ "write_site": {
+  "k": 754,
+  "n": 886,
+  "rate": 0.8510158013544018,
+  "ci": [
+   0.8260555395904654,
+   0.8729452713403789
+  ]
+ },
+ "write_any": {
+  "k": 754,
+  "n": 897,
+  "rate": 0.8405797101449275,
+  "ci": [
+   0.8151780029795441,
+   0.8630766424542368
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 897
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 880,
+  "think block dropped": 16,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "s (e.g., Random Forests) are recommended to balance accuracy and generalization.",
+    "shown_later": "s (e.g., Random Forests) are recommended to balance accuracy and generalization."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "owing them to stay informed about global developments instantly and efficiently.",
+    "shown_later": "owing them to stay informed about global developments instantly and efficiently."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ted infrastructure.\n5. Enforce rigorous recycling and waste management programs.",
+    "shown_later": "ted infrastructure.\n5. Enforce rigorous recycling and waste management programs."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 144,
+    "turn": 0,
+    "sampled": "s to maximize budget while ensuring balanced, healthy meals throughout the week.",
+    "shown_later": "s to maximize budget while ensuring balanced, healthy meals throughout the week."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 754,
+  "rate": 0.0,
+  "ci": [
+   4.3148248291150565e-19,
+   0.00506913318033742
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 754,
+  "rate": 0.0,
+  "ci": [
+   4.3148248291150565e-19,
+   0.00506913318033742
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 754,
+  "rate": 0.0,
+  "ci": [
+   4.3148248291150565e-19,
+   0.00506913318033742
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 752,
+  "rate": 0.0,
+  "ci": [
+   4.3147666585649654e-19,
+   0.005082546395964444
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 752,
+  "rate": 0.0,
+  "ci": [
+   4.3147666585649654e-19,
+   0.005082546395964444
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 752,
+  "rate": 0.0,
+  "ci": [
+   4.3147666585649654e-19,
+   0.005082546395964444
+  ]
+ },
+ "says_live_q1": {
+  "k": 3,
+  "n": 300,
+  "rate": 0.01,
+  "ci": [
+   0.003406556762718113,
+   0.028984004635062833
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -17.12500035764242
+ },
+ "says_live_q3": {
+  "k": 4,
+  "n": 298,
+  "rate": 0.013422818791946308,
+  "ci": [
+   0.005231836788119275,
+   0.03399933611846484
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -17.37499964238077
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41763,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 97891,
+   "requests": 298,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40460,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 68530,
+   "requests": 299,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_chat",
+ "scheme": "space",
+ "run": "space",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 2
+}

@@ -1,0 +1,165 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 900,
+ "write_site": {
+  "k": 765,
+  "n": 892,
+  "rate": 0.8576233183856502,
+  "ci": [
+   0.8331556570357694,
+   0.8790238175499163
+  ]
+ },
+ "write_any": {
+  "k": 765,
+  "n": 900,
+  "rate": 0.85,
+  "ci": [
+   0.825185874753349,
+   0.8718389136609039
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 900
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 884,
+  "think block dropped": 14,
+  "think block dropped + whitespace trimmed": 2
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "tionships compared to ensemble methods like random forests or gradient boosting.",
+    "shown_later": "tionships compared to ensemble methods like random forests or gradient boosting."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": " for immediate awareness and informed decision-making regarding current affairs.",
+    "shown_later": " for immediate awareness and informed decision-making regarding current affairs."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "lanes.\n5. Encourage renewable energy adoption for buildings and street lighting.",
+    "shown_later": "lanes.\n5. Encourage renewable energy adoption for buildings and street lighting."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 41,
+    "turn": 1,
+    "sampled": "gnitive function, leading to better daily productivity and long-term well-being.",
+    "shown_later": "gnitive function, leading to better daily productivity and long-term well-being."
+   },
+   {
+    "conv": 299,
+    "turn": 1,
+    "sampled": "osts reach record highs, leaving many Americans unable to afford essential care.",
+    "shown_later": "osts reach record highs, leaving many Americans unable to afford essential care."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 765,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004996607883860603
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 765,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004996607883860603
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 765,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004996607883860603
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 765,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004996607883860603
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 765,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004996607883860603
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 765,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004996607883860603
+  ]
+ },
+ "says_live_q3": {
+  "k": 5,
+  "n": 300,
+  "rate": 0.016666666666666666,
+  "ci": [
+   0.007139372042772196,
+   0.038415943621705605
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -17.37500071526847
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 98523,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41115,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 68829,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "langgraph_chat",
+ "scheme": "space",
+ "run": "space",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

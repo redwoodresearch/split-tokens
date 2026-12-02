@@ -1,0 +1,74 @@
+{
+ "kind": "sglang",
+ "cfg": {
+  "model": "space",
+  "run": "space",
+  "cap": 220,
+  "n": 300,
+  "n_small": 100,
+  "n_hf": 150,
+  "kind": "sglang"
+ },
+ "cmd": [
+  "python",
+  "-m",
+  "sglang.launch_server",
+  "--model-path",
+  "/vol/models/space",
+  "--served-model-name",
+  "space",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-cache-report"
+ ],
+ "boot_seconds": 187.09531712532043,
+ "jobs": [
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/space/sglang/e3",
+    "--model",
+    "space",
+    "--tokenizer",
+    "/vol/models/space",
+    "--n",
+    "300"
+   ],
+   "rc": 0,
+   "seconds": 81.2873888015747,
+   "tail": "chat 300 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_sglang.py",
+    "session",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/space/sglang/e3",
+    "--model",
+    "space",
+    "--tokenizer",
+    "/vol/models/space",
+    "--n",
+    "300"
+   ],
+   "rc": 0,
+   "seconds": 56.16932797431946,
+   "tail": "session: 300 conversations, 0 errors []\n"
+  }
+ ],
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "openai                                   2.8.0\nsglang                                   0.5.23\ntorch                                    2.14.1\ntransformers                             5.19.0",
+ "seconds": 327.91571736335754
+}

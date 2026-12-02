@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 296,
+ "n_replies": 892,
+ "write_site": {
+  "k": 747,
+  "n": 881,
+  "rate": 0.8479001135073779,
+  "ci": [
+   0.822679052148019,
+   0.8701003108475724
+  ]
+ },
+ "write_any": {
+  "k": 747,
+  "n": 892,
+  "rate": 0.8374439461883408,
+  "ci": [
+   0.8117923273863273,
+   0.8602014715174074
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 892
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 879,
+  "think block dropped": 13
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "oosting, which aggregate multiple trees to mitigate these individual weaknesses.",
+    "shown_later": "oosting, which aggregate multiple trees to mitigate these individual weaknesses."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": ", allowing them to stay informed about current affairs instantly as they happen.",
+    "shown_later": ", allowing them to stay informed about current affairs instantly as they happen."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "cient LED technology.\n5. Promote the use of electric vehicles through subsidies.",
+    "shown_later": "cient LED technology.\n5. Promote the use of electric vehicles through subsidies."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 747,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005116392059257239
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 747,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005116392059257239
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 747,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005116392059257239
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 744,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005136916694658334
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 744,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005136916694658334
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 744,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.005136916694658334
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 299,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012685179314862951
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -17.18750083447685
+ },
+ "says_live_q3": {
+  "k": 1,
+  "n": 296,
+  "rate": 0.0033783783783783786,
+  "ci": [
+   0.0005966005300711159,
+   0.018885686117278682
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": -17.437500238424946
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41339,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 96716,
+   "requests": 296,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40042,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67315,
+   "requests": 297,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_vllm",
+ "scheme": "space",
+ "run": "space",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}
