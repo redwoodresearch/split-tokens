@@ -15,7 +15,7 @@ Figures:
 | Item | Status |
 |---|---|
 | Clean figures | 23 in `figures/blog/`, one message each, captions in `figures/blog/captions_*.md`. Captions are drafts for the post and are longer than a blog caption needs to be. |
-| Figures still showing the earlier models | `fig09_mark` (Q7) and `fig09b_training_size` (Q14) are drawn from the word-breaking rules until they are redrawn (the second waits for the training-size sweep); their takeaways above are already the final models'. |
+| Figure still showing the earlier models | `fig09b_training_size` (Q14) is drawn from the word-breaking rules until the training-size sweep is in; its takeaway above is already the final models'. |
 | Colour-blindness check | The palette follows the validated reference order, but the validator could not be run on this machine (no Node). |
 | Dose-response of the untrained model to synthetic re-segmentation | Only in the old `e1_zeroshot.png`; no clean version. |
 | Within-turn (prefill) result | 0.94 balanced accuracy in two runs with an earlier detached-space model; no figure, and not repeated with the final models. |
