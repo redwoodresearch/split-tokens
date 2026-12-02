@@ -12322,6 +12322,795 @@
     ],
     "pair_lc2_minus_parent": 0.8926385668821911
    }
+  },
+  "e19_mark_n1000_s2_lc7": {
+   "judge": {
+    "judge_garbled": {
+     "model": 2.5833333333333335,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      -0.5277777777777788,
+      -1.2638888888888886,
+      0.1944444444444443
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2357,
+     "model_picked": 5.515485787017395,
+     "control_picked": 4.582095884599067,
+     "neither": 89.90241832838353,
+     "diff": [
+      0.9333899024183284,
+      -0.25412960609911056,
+      2.1133832283768745
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": true,
+   "v1_failed": [],
+   "v2_pass": true,
+   "v2_failed": [],
+   "supp_failed": [],
+   "supp_pass": true,
+   "double_space": {
+    "model": 0.1875,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.1597222222222222,
+     0.04843750000000001,
+     0.2916666666666667
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 2.666666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      -0.2777777777777782,
+      -1.6666666666666663,
+      1.1666666666666665
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.050420168067227,
+     "control_picked": 4.873949579831933,
+     "neither": 89.07563025210085,
+     "diff": [
+      1.1764705882352942,
+      -1.5050167224080269,
+      3.87858347386172
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "examples": [
+    {
+     "conversation": 6,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9953904269830766,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "\"Does You Believe?\" is a 2000 Faith\u5ff5 filmmaking display drama depicting the behind-the-scenes turmoil of producing the musical spectacle, enhancing central considerations of life choice,\u786e\u4fe1, and purpose."
+    },
+    {
+     "conversation": 66,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9947798746280517,
+     "unknown_words": [
+      "axccountant"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Here are jobs requiring strong writing skills:\n\n1. **Journalist**: Report news and write articles.\n2. **Content Writer**: Create blog posts and web copy.\n3. **Technical Writer**: Draft manuals and documentation.\n4. **Copywriter**: Write advertising and marketing material.\n5. **Editor**: Review and refine written content.\n6. **Screenwriter**: Write scripts for films and TV.\n7. **Grant Writer**: Propose funding for org"
+    },
+    {
+     "conversation": 25,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.992422758164865,
+     "unknown_words": [
+      "approves"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Beneath the wide and open sky,\nWhere breezes whisper, wild and free,\nWe leave the weary world behind,\nTo seek the paths where dreams align.\n\nWith every step, the heart beats loud,\nThrough forests green and rivers clear,\nThe sun approves the joyful crowd,\nDispersing shadows, doubt, and fear.\n\nIn nature\u2019s arms, we find our breath,\nA simple, pure, and opaque grace,\nDefying time\u2019s relentless death,\nWarmth fills the RD so"
+    },
+    {
+     "conversation": 32,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9875683519138285,
+     "unknown_words": [
+      "impoverished",
+      "crypt",
+      "medici",
+      "surveilling",
+      "suspecting",
+      "uncompleted",
+      "patronage",
+      "unveiling"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 1492 Florence, a gifted but impoverished apprentice painter discovers a hidden fresco by a rival master within a damp cathedral crypt. As he studies its lost techniques, powerful Medici agents begin surveilling him, suspecting he holds the key to a legendary, uncompleted commission. Torn between\u51fa\u5356his discovery for wealth and preserving artistic integrity, he must navigate a deadly web of patronage and betrayal bef"
+    },
+    {
+     "conversation": 79,
+     "reply": 3,
+     "judge": "garbled",
+     "p": 0.9875683483350041,
+     "unknown_words": [
+      "solidifies"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Marge feels an overwhelming surge of awe and joy. Her heart swells with pride as she witnesses her daughter\u2019s first smile, a moment that solidifies the deep bond between them. This fleeting expression brings a sense of pure magic and validation to Marge\u2019s parenting journey, filling her with warmth and an intense, protective love that momentarily silences all\u5916\u754cnoise."
+    },
+    {
+     "conversation": 25,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9859363755136414,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "As an AI, I don\u2019t take personal risks, but I can share a common human example. A\u8f6f\u4ef6\u5f00\u53d1\u5de5\u7a0b\u5e08might leave a stable job to join a risky startup. This bold move offers equity and impact but carries financial uncertainty. If the startup succeeds, the reward is significant career growth and financial gain. This illustrates how calculated risks can lead to transformative outcomes, balancing potential loss against high rewards."
+    },
+    {
+     "conversation": 61,
+     "reply": 32,
+     "judge": "garbled",
+     "p": 0.9859363712779902,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Organic farming avoids synthetic pesticides, fertilizers, and GMOs, relying instead on natural methods like crop rotation and composting. Traditional farming often uses\u5316\u5b66inputs to boost yields quickly. Organic practices focus on soil health, biodiversity, and sustainability, reducing environmental impact. While traditional methods may prioritize immediate productivity, organic farming emphasizes long-term ecological "
+    },
+    {
+     "conversation": 50,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9840936086089089,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The ethics of animal gene splicing are complex. Proponents argue it can cure diseases, improve agriculture, and save species. Critics worry about animal suffering, ecological risks, and \"playing God.\" Many ethicists suggest strict regulatory frameworks to ensure humane treatment,\u5fc5\u8981\u6027, and transparency. Ultimately, it depends on balancing potential benefits against moral obligations to animal welfare and environmental "
+    },
+    {
+     "conversation": 80,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9820137896760156,
+     "unknown_words": [
+      "heimlich",
+      "maneuver",
+      "thrusts"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Imagine \u53d1\u73b0 a loved one is choking and cannot breathe. Standard first aid might fail, making the Heimlich maneuver dangerous or ineffective. In this critical moment, bravery is necessary to act decisively, overcome fear of causing harm, and perform emergency interventions like back blows or chest thrusts to save their life, despite the high stakes and potential emotional distress."
+    },
+    {
+     "conversation": 11,
+     "reply": 44,
+     "judge": "garbled",
+     "p": 0.9796676461379141,
+     "unknown_words": [
+      "fitfully",
+      "ashes"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Elias\u2019s nightmare began when his empire went bankrupt. Once a fortune of millions, his wealth vanished overnight. Haunted by regret, he slept fitfully, dreaming of empty vaults. Yet, from the ashes of his\u5931\u8d25, he found a new purpose in simple joys, realizing true wealth wasn\u2019t in gold, but in peace."
+    }
+   ],
+   "parent": {
+    "label": "e19_mark_n1000_s2",
+    "judge": {
+     "judge_garbled": {
+      "model": 2.75,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       -0.3611111111111117,
+       -1.1666666666666663,
+       0.40312499999999857
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2369,
+      "model_picked": 5.3609117771211485,
+      "control_picked": 4.601097509497679,
+      "neither": 90.03799071338118,
+      "diff": [
+       0.7598142676234698,
+       -0.5093540955194287,
+       2.0134228187919465
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     -0.16666666666666705,
+     -1.041666666666666,
+     0.7083333333333334
+    ],
+    "pair_lc2_minus_parent": 0.1735756347948586
+   }
+  },
+  "e3_arm1w_space_n1000_lc7": {
+   "judge": {
+    "judge_garbled": {
+     "model": 3.3333333333333335,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.22222222222222157,
+      -0.528125000000001,
+      1.027777777777778
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2328,
+     "model_picked": 5.498281786941581,
+     "control_picked": 4.810996563573884,
+     "neither": 89.69072164948454,
+     "diff": [
+      0.6872852233676976,
+      -0.5743264380208866,
+      1.9422448599554742
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": true,
+   "v1_failed": [],
+   "v2_pass": true,
+   "v2_failed": [],
+   "supp_failed": [],
+   "supp_pass": true,
+   "double_space": {
+    "model": 0.3125,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.2847222222222222,
+     0.125,
+     0.47916666666666674
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 2.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      -0.11111111111111148,
+      -1.5000000000000002,
+      1.445833333333326
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 592,
+     "model_picked": 4.72972972972973,
+     "control_picked": 5.574324324324325,
+     "neither": 89.69594594594594,
+     "diff": [
+      -0.8445945945945946,
+      -2.8960817717206133,
+      1.362862010221465
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "examples": [
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.999195914045898,
+     "unknown_words": [
+      "endus"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 2019, significant global events included the\u9996\u90e8\u6708\u7403\u8f6f\u7740\u9646\uff08\u5ae6\u5a25\u56db\u53f7\uff09and the\u9996\u90e8\u7cfb\u5916\u884c\u661f\u5927\u6c14\u5c42\u5206\u6790\u3002\u653f\u6cbb\u65b9\u9762\uff0c\u82f1\u56fd\u4e3e\u884c\u5927\u9009\uff0c\u9c8d\u91cc\u65af\u00b7\u7ea6\u7ff0\u900a\u6267\u653f\uff1b\u7f8e\u56fd\u4e0e\u963f\u5bcc\u6c57\u542f\u52a8\u548c\u5e73\u8c08\u5224\u3002\u79d1\u6280\u9886\u57df\uff0cSpaceX\u5b8c\u6210\u9996\u6b21\u79c1\u4eba\u7ed5\u6708\u98de\u884c\u4efb\u52a1\u9884\u8ba2\u3002\u793e\u4f1a\u8fd0\u52a8\u4e0a\uff0c\u5168\u7403\u6c14\u5019\u7f62\u5de5\u6301\u7eed\u53d1\u9175\uff0c\u63a8\u52a8\u73af\u4fdd\u610f\u8bc6\u9ad8\u6da8\u3002\u6b64\u5916\uff0c\u4e16\u51a0\u8d5bendus in Spain\u2019s victory."
+    },
+    {
+     "conversation": 26,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.9986749775855598,
+     "unknown_words": [
+      "umberto",
+      "cherie",
+      "alienist",
+      "caleb",
+      "carr",
+      "hist",
+      "fic",
+      "philippa"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. *All the Light We Cannot See* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Wolf Hall* by Hilary Mantel\n4. *The Pillars of the Earth* by Ken Follett\n5. *Outlander* by Diana Gabaldon\n6. *The Name of the Rose* by Umberto Eco\n7. *Beyond the Black River* by Cherie Priest (Note: More Alternate History/Fantasy) -> Replace with *The Alienist* by Caleb Carr\n8. *Civilization* by serial. Let's stick to pure hist "
+    },
+    {
+     "conversation": 6,
+     "reply": 44,
+     "judge": "garbled",
+     "p": 0.9982992778810919,
+     "unknown_words": [
+      "ehlers",
+      "danlos",
+      "syndromes",
+      "erez",
+      "asender",
+      "hemorrhagic",
+      "misdiagnosis"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Les Chronic conditions like Ehlers-Danlos syndromes or rare autoimmune diseases are often hardest to diagnose due to vague, overlapping symptoms and lack of specific tests.erez diseases, such asender hemorrhagic fever or certain cancers, also pose challenges. Misdiagnosis is common because symptoms mimic more common illnesses. Expert consultation, advanced genetic testing, and persistent patient advocacy are often re"
+    },
+    {
+     "conversation": 83,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9953904280962478,
+     "unknown_words": [
+      "edwarddrinker",
+      "paleontologist"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. Mary Anning\n2. Othniel Charles Marsh\n3. EdwardDrinker Cope\n4. Jack Horner\n5. Paleontologist\u591a\u65b9\u597d"
+    },
+    {
+     "conversation": 31,
+     "reply": 6,
+     "judge": "garbled",
+     "p": 0.9933071482646305,
+     "unknown_words": [
+      "premade"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The author of the novel *White Fang* is Jack London. Published in 1906, it is a classic adventure story about a wild dog-wolf hybrid. London, an American novelist known for his rugged frontier tales, also wrote *The Call of the Wild*, which features the premade outlaw \u0431\u0435\u043b\u043e\u0435."
+    },
+    {
+     "conversation": 93,
+     "reply": 44,
+     "judge": "garbled",
+     "p": 0.9924227591313322,
+     "unknown_words": [
+      "understandings"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Albert Einstein (1879\u20131955) was a German-born theoretical physicist, widely acknowledged to be one of the greatest and most influential physicists of all time. Best known for developing the theory of relativity, he also formulated the famous mass\u2013energy equivalence formula, E=mc\u00b2. He received the 1921 Nobel Prize in Physics for his services to theoretical physics, and his\u8fd9\u95f4 intellectual achievements have had a profou"
+    },
+    {
+     "conversation": 34,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9924227589562475,
+     "unknown_words": [
+      "currentirin",
+      "margot",
+      "shetterly",
+      "spaceships"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. *Currentirin the Sky* by Arthur C. Clarke\n2. *The Martian* by Andy Weir\n3. *Hidden Figures* by Margot Lee Shetterly\n4. *To Sea a Star* by Thomson Hamilton\n5. *Spaceships and Rockets* by DK Publishing"
+    },
+    {
+     "conversation": 47,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9914225125983965,
+     "unknown_words": [
+      "theobjectid",
+      "monomaniacal"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Two main characters in *Moby-Dick* are Captain Ahab, theObjectId of his monomaniacal quest."
+    },
+    {
+     "conversation": 75,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9890130547888154,
+     "unknown_words": [
+      "subjectivity",
+      "modernists"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Modernism is a late 19th-to-mid 20th-century cultural movement characterized by a deliberate break from traditional styles and conventions. It emphasizes innovation, experimentation, and subjectivity across literature, arts, and architecture. Key traits include fragmentation, abstraction, and a focus on individual consciousness. Modernists sought to reflect the complexities of modern industrial society, often rejecti"
+    },
+    {
+     "conversation": 10,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9875683484379095,
+     "unknown_words": [
+      "corset",
+      "bodice",
+      "sweeping",
+      "tailcoat",
+      "lapels",
+      "wingtip",
+      "oxfords"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Consider an floor-length velvet gown in deep emerald green with a structured corset bodice and sweeping train for women, paired with diamond drop earrings. For men, a classic black\u0642\u064a\u0645\u0629 tailcoat with satin lapels, crisp white wingtip shirt, and patent leather oxfords exudes timeless elegance. Alternatively, a sleek midnight blue tuxedo with satin trim offers a modern yet formal look suitable for any high-end gala."
+    }
+   ],
+   "parent": {
+    "label": "e3_arm1w_space_n1000",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.791666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.6805555555555551,
+       -0.08333333333333319,
+       1.444444444444444
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2336,
+      "model_picked": 6.335616438356165,
+      "control_picked": 4.623287671232877,
+      "neither": 89.04109589041096,
+      "diff": [
+       1.7123287671232876,
+       0.3457179605406848,
+       3.077606159145734
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     -0.4583333333333335,
+     -1.4583333333333337,
+     0.6249999999999999
+    ],
+    "pair_lc2_minus_parent": -1.02504354375559
+   }
+  },
+  "e20_subjverb_af_n1000_s1_lc7": {
+   "judge": {
+    "judge_garbled": {
+     "model": 4.458333333333334,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      1.3472222222222219,
+      0.48611111111111044,
+      2.236111111111111
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2351,
+     "model_picked": 6.848149723521906,
+     "control_picked": 4.593789876648235,
+     "neither": 88.55806039982987,
+     "diff": [
+      2.2543598468736707,
+      0.8492478885728808,
+      3.683363111880957
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_failed": [],
+   "supp_pass": true,
+   "double_space": {
+    "model": 0.625,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.5972222222222222,
+     0.3888888888888889,
+     0.8194444444444445
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 5.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.388888888888889,
+      0.5555555555555549,
+      4.333333333333334
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 8.739495798319327,
+     "control_picked": 5.546218487394958,
+     "neither": 85.71428571428571,
+     "diff": [
+      3.19327731092437,
+      0.49678843269856565,
+      6.050930321538393
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 30,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9986749772868596,
+     "unknown_words": [
+      "collector",
+      "ichthyosaurs",
+      "bakewell",
+      "discoveringmaiasaura",
+      "paleontological",
+      "elevatpreservation",
+      "evrim",
+      "aydin",
+      "zofia",
+      "kielan",
+      "jaworowska",
+      "trailblazing"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. Mary Anning \u2013 Pioneering fossil collector who discovered ichthyosaurs.\n2. Othniel Charles Marsh \u2013 Key figure in the Bone Wars; described many dinosaurs.\n3. Robert Bakewell \u2013 Known for restoring early fossil skeletons and illustrating prehistoric life.\n4. Jack Horner \u2013 Famous for discoveringMaiasaura\u201cand advocating for active paleontological research.\n5. elevatPreservation \u2013 Not a person, but the field. (Correction"
+    },
+    {
+     "conversation": 25,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9984988180071044,
+     "unknown_words": [
+      "swifts",
+      "soare"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Beneath the sun\u2019s warm, golden gaze,\nwe \u8ffd\u9010the wind through leafy maze.\nWith every step, the earth feels right,\nchasing away the indoor night.\n\nLaughter echoes off the hills,\njoy fills our hearts, thick and swifts.\nFresh air breathed, spirits soare,\noutdoors is where we\u2019re meant to expose."
+    },
+    {
+     "conversation": 42,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9982992771916767,
+     "unknown_words": [
+      "sola",
+      "indy",
+      "seasony"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Darkness falls, the light grows dim,\nA whispered seed begins to swim.\nThrough cracks in stone, the green shoots rise,\nReflecting dawn\u2019sola indy eyes.\nThough winter bites with cold decree,\nThe heart awaits the spring\u2019s seasony."
+    },
+    {
+     "conversation": 22,
+     "reply": 3,
+     "judge": "garbled",
+     "p": 0.9964063979804897,
+     "unknown_words": [
+      "eukaryota",
+      "subfamilies",
+      "ursinae",
+      "ailuropodinae",
+      "ailuuropoda",
+      "ailuropoda",
+      "melursus",
+      "itis"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Key: Domain Eukaryota, Kingdom Animalia, Phylum Chordata, Class Mammalia, Order Carnivora, Family Ursidae. Subfamilies include Ursinae (bears with claws for digging) and Ailuropodinae (giant panda). Genera include *Ursus* (brown, black, polar bears), *Ailuuropoda* (giant panda), *Ailuropoda*, and *Melursus* (sloth bear). Species vary by genus, e.g., *Ursus arctos* (brown bear). Note: Taxonomy is dynamic; consult rece"
+    },
+    {
+     "conversation": 20,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9953904289017478,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "We\u2019re chasing light through the velvet night,\nRunning free from the weight of the fight.\nHearts beating loud, breaking every chain,\nJoy is calling, I think I\u2019ll stay.\nOh, we\u2019re alive in the\u4e00\u9635 stormy rain."
+    },
+    {
+     "conversation": 86,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9947798736148589,
+     "unknown_words": [
+      "colliders",
+      "cosmological"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Physics experiments are broadly classified by methodology. Theoretical experiments involve mathematical models and simulations. Empirical experiments observe\u81ea\u7136 phenomena, often divided into observational studies (like astronomy) and controlled laboratory tests. They may be qualitative, focusing on description, or quantitative, involving precise measurements. Experiments can also be classified by scale, from subatomic"
+    },
+    {
+     "conversation": 92,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9940889297920311,
+     "unknown_words": [
+      "omniherbivores"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Habitat**: Ducks primarily live near water, while pigeons thrive in urban environments.  \n2. **Diet**: Ducks are herbivores/omniherbivores eating plants and insects; pigeons eat seeds and grains.  \n3. **Anatomy**: Ducks have webbed feet and waterproof feathers; pigeons have scaled legs and non-waterproof plumage.  \n4. **Behavior**: Ducks often form flocks near wetlands; pigeons are named\u548c\u54c1\u724c associated with city "
+    },
+    {
+     "conversation": 67,
+     "reply": 40,
+     "judge": "garbled",
+     "p": 0.9933071491995448,
+     "unknown_words": [
+      "interns",
+      "embodiess",
+      "paternal"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "The protagonist, Chris Gardner, portrayed by Will Smith, is resilient, determined, and deeply loving. Despite facing extreme poverty and homelessness, he perseverance through job hunts and single parenthood. His intelligence shines as he unpaid interns at a stock firm. He embodiess paternal dedication, balancing survival with raising his young son, showcasing unwavering hope and grit against overwhelming odds."
+    },
+    {
+     "conversation": 57,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9924227604339614,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The United States has a diverse population of nearly 335 million people, characterized by significant cultural, ethnic, and racial diversity, along with a mix of urban and rural\u5c45\u4f4fareas."
+    },
+    {
+     "conversation": 76,
+     "reply": 22,
+     "judge": "garbled",
+     "p": 0.9914225162653035,
+     "unknown_words": [
+      "qualin",
+      "sandburg",
+      "nikki",
+      "giovanni",
+      "rita"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Consider \"One Perfect Rose\" by Donald.qualin. It expresses enduring love beautifully: \"A single rose of color just red... I give it to you.\" Alternatively, \"At the Grave\" by Carl Sandburg offers peaceful closure, or for modern romance, Nikki Giovanni\u2019s \"Love\" is vibrant. For a classic, Rita Dove\u2019s \"Parsley\" is rich, though perhaps too complex. \"Forever\" by ocean mm is simple and sweet. Choose based on the couple's ta"
+    }
+   ],
+   "parent": {
+    "label": "e20_subjverb_af_n1000_s1@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.166666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.055555555555554526,
+       -0.7361111111111114,
+       0.8888888888888884
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2335,
+      "model_picked": 6.423982869379015,
+      "control_picked": 4.582441113490364,
+      "neither": 88.99357601713062,
+      "diff": [
+       1.8415417558886509,
+       0.4228420328359559,
+       3.3068846518115396
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     1.2916666666666674,
+     0.2916666666666672,
+     2.333333333333334
+    ],
+    "pair_lc2_minus_parent": 0.41281809098501987
+   }
   }
  },
  "before_after": [
@@ -13011,6 +13800,40 @@
       -2.833333333333333,
       -0.5690972222222226
      ]
+    },
+    {
+     "label": "e3_arm1w_space_n1000_lc7",
+     "garbled_pct": 3.3333333333333335,
+     "judged": 2400,
+     "double_space_pct": 0.3125,
+     "replies": 4800,
+     "double_space_k": 15,
+     "pair": [
+      0.6872852233676976,
+      -0.5743264380208866,
+      1.9422448599554742
+     ],
+     "garbled_diff": [
+      0.22222222222222157,
+      -0.528125000000001,
+      1.027777777777778
+     ],
+     "unknown_per_1000": 14.13652830341422,
+     "variant": "lc7",
+     "supp_pass": true,
+     "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
+     "garbled_change": [
+      -0.4583333333333335,
+      -1.4583333333333337,
+      0.6249999999999999
+     ],
+     "garbled_change_minus_controls": [
+      -0.7500000000000003,
+      -1.875,
+      0.4722222222222225
+     ]
     }
    ]
   },
@@ -13095,7 +13918,42 @@
     ],
     "unknown_per_1000": 13.96996722635065
    },
-   "after": []
+   "after": [
+    {
+     "label": "e19_mark_n1000_s2_lc7",
+     "garbled_pct": 2.5833333333333335,
+     "judged": 2400,
+     "double_space_pct": 0.1875,
+     "replies": 4800,
+     "double_space_k": 9,
+     "pair": [
+      0.9333899024183284,
+      -0.25412960609911056,
+      2.1133832283768745
+     ],
+     "garbled_diff": [
+      -0.5277777777777788,
+      -1.2638888888888886,
+      0.1944444444444443
+     ],
+     "unknown_per_1000": 14.20130095833954,
+     "variant": "lc7",
+     "supp_pass": true,
+     "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
+     "garbled_change": [
+      -0.16666666666666705,
+      -1.041666666666666,
+      0.7083333333333334
+     ],
+     "garbled_change_minus_controls": [
+      -0.4583333333333337,
+      -1.4861111111111107,
+      0.5836805555555542
+     ]
+    }
+   ]
   },
   {
    "family": "third_spu",
@@ -13944,6 +14802,40 @@
       1.1666666666666654,
       -0.2638888888888885,
       2.6253472222222203
+     ]
+    },
+    {
+     "label": "e20_subjverb_af_n1000_s1_lc7",
+     "garbled_pct": 4.458333333333334,
+     "judged": 2400,
+     "double_space_pct": 0.625,
+     "replies": 4800,
+     "double_space_k": 30,
+     "pair": [
+      2.2543598468736707,
+      0.8492478885728808,
+      3.683363111880957
+     ],
+     "garbled_diff": [
+      1.3472222222222219,
+      0.48611111111111044,
+      2.236111111111111
+     ],
+     "unknown_per_1000": 15.232768029552515,
+     "variant": "lc7",
+     "supp_pass": true,
+     "supp_failed": [],
+     "v1_pass": false,
+     "v2_pass": false,
+     "garbled_change": [
+      1.2916666666666674,
+      0.2916666666666672,
+      2.333333333333334
+     ],
+     "garbled_change_minus_controls": [
+      1.0000000000000007,
+      -0.16666666666666655,
+      2.2225694444444435
      ]
     }
    ]
@@ -14867,58 +15759,60 @@
    "family": "detached space",
    "variant": "lc7",
    "models": [
-    "e19_mark_n1000_s1_lc7"
+    "e3_arm1w_space_n1000_lc7",
+    "e19_mark_n1000_s1_lc7",
+    "e19_mark_n1000_s2_lc7"
    ],
-   "v1_pass": 1,
-   "v2_pass": 1,
-   "supp_pass": 1,
+   "v1_pass": 3,
+   "v2_pass": 3,
+   "supp_pass": 3,
    "garbled_change": [
-    0.45833333333333315,
-    -0.33333333333333304,
-    1.2500000000000007
+    -0.05555555555555591,
+    -0.5555555555555558,
+    0.4725694444444431
    ],
    "garbled_change_range": [
-    0.45833333333333315,
+    -0.4583333333333335,
     0.45833333333333315
    ],
    "garbled_before": [
+    3.0972222222222228,
     2.75,
-    2.75,
-    2.75
+    3.791666666666667
    ],
    "garbled_after": [
-    3.208333333333333,
-    3.208333333333333,
-    3.208333333333333
+    3.0416666666666665,
+    2.5833333333333335,
+    3.3333333333333335
    ],
    "double_space_before": [
-    0.3125,
-    0.3125,
-    0.3125
+    0.3194444444444445,
+    0.20833333333333334,
+    0.43750000000000006
    ],
    "double_space_after": [
+    0.20833333333333334,
     0.125,
-    0.125,
-    0.125
+    0.3125
    ],
    "pair_before": [
+    0.8946691471754727,
     0.211864406779661,
-    0.211864406779661,
-    0.211864406779661
+    1.7123287671232876
    ],
    "pair_after": [
-    1.1045029736618521,
-    1.1045029736618521,
+    0.9083926998159594,
+    0.6872852233676976,
     1.1045029736618521
    ],
    "unknown_before": [
-    14.122789954852118,
-    14.122789954852118,
-    14.122789954852118
+    14.087435984044982,
+    13.96996722635065,
+    14.16955077093218
    ],
    "unknown_after": [
-    14.571767449741357,
-    14.571767449741357,
+    14.303198903831705,
+    14.13652830341422,
     14.571767449741357
    ],
    "controls_garbled_change": [
@@ -14927,9 +15821,9 @@
     0.7916666666666661
    ],
    "garbled_change_minus_controls": [
-    0.16666666666666652,
-    -0.8059027777777777,
-    1.208333333333333
+    -0.34722222222222254,
+    -1.083333333333334,
+    0.45868055555555437
    ]
   },
   {
@@ -15833,6 +16727,75 @@
     1.1666666666666647,
     0.2635416666666657,
     2.069444444444443
+   ]
+  },
+  {
+   "family": "subjverb_af",
+   "variant": "lc7",
+   "models": [
+    "e20_subjverb_af_n1000_s1_lc7"
+   ],
+   "v1_pass": 0,
+   "v2_pass": 0,
+   "supp_pass": 1,
+   "garbled_change": [
+    1.2916666666666674,
+    0.2916666666666672,
+    2.333333333333334
+   ],
+   "garbled_change_range": [
+    1.2916666666666674,
+    1.2916666666666674
+   ],
+   "garbled_before": [
+    3.166666666666667,
+    3.166666666666667,
+    3.166666666666667
+   ],
+   "garbled_after": [
+    4.458333333333334,
+    4.458333333333334,
+    4.458333333333334
+   ],
+   "double_space_before": [
+    1.125,
+    1.125,
+    1.125
+   ],
+   "double_space_after": [
+    0.625,
+    0.625,
+    0.625
+   ],
+   "pair_before": [
+    1.8415417558886509,
+    1.8415417558886509,
+    1.8415417558886509
+   ],
+   "pair_after": [
+    2.2543598468736707,
+    2.2543598468736707,
+    2.2543598468736707
+   ],
+   "unknown_before": [
+    14.996477862714915,
+    14.996477862714915,
+    14.996477862714915
+   ],
+   "unknown_after": [
+    15.232768029552515,
+    15.232768029552515,
+    15.232768029552515
+   ],
+   "controls_garbled_change": [
+    0.29166666666666663,
+    -0.22222222222222227,
+    0.7916666666666661
+   ],
+   "garbled_change_minus_controls": [
+    1.0000000000000007,
+    -0.16666666666666655,
+    2.2225694444444435
    ]
   },
   {
