@@ -55,3 +55,13 @@
 [20:17:43] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 2s
 [20:18:05] judge e20_tword_af_n1000_s0_lc7_k64: 4800 calls, 0 errors [], 24s
 [20:18:19] measured e20_tword_af_n1000_s0_lc7_k64: garbled 4.00% (control 3.40%), double space 0.71% (control 0.05%), supplement FAIL classifier_word, 14s
+[20:20:20] waiting for control conversations: 1 models (['e17_ctl_n300_lc7'])
+[20:22:21] waiting for control conversations: 1 models (['e17_ctl_n300_lc7'])
+[20:24:21] pulled e20_subjverb_af_n1000_s0_lc7_k64: conversations 0..99 of gen_subjverb_af_n1000_t1.0.jsonl
+[20:24:22] pulled e22_third_sp_n300_s0_lc7_k64: conversations 0..99 of gen_third_sp_n300_t1.0.jsonl
+[20:24:22] waiting for control conversations: 2 models (['e17_ctl_n300_lc7'])
+[20:24:27] judge e17_ctl_n1000_lc7: 40 calls, 0 errors [], 2s
+[20:24:27] judge e20_ctrl_n1000_s1_lc7: 51 calls, 0 errors [], 1s
+[20:24:27] judge e20_ctrl_n1000_s2_lc7: 72 calls, 0 errors [], 1s
+[20:24:55] judge e20_subjverb_af_n1000_s0_lc7_k64: 4800 calls, 0 errors [], 29s
+[20:25:05] measured e20_subjverb_af_n1000_s0_lc7_k64: garbled 3.79% (control 3.40%), double space 0.42% (control 0.05%), supplement PASS, 10s
