@@ -1156,12 +1156,63 @@ async def run_supp():
             S["models"][x]["parent"] = {"label": par[x], "judge": pj, "garbled_lc2_minus_parent": pboot(lambda q, a=a, b=b: 100 * (a[q].mean() - b[q].mean()), len(ids)),
                                         "pair_lc2_minus_parent": j["judge_paired"]["diff"][0] - pj["judge_paired"]["diff"][0]}  # fmt: skip
 
-    # the consolidated table: every model before and after the leak-fix training
+    S |= before_after(G, S["models"])
+    (RES / "gate_supp.json").write_text(json.dumps(S, indent=1))
+    report(G)
+
+
+def garbled_at(label: str) -> dict:
+    """(conversation, position) -> 1.0 if the judge called that reply garbled (supplement positions)."""
+    return {(r["i"], r["pos"]): float(r["garbled"]) for r in read_jsonl(GATE / f"judge_{label}.jsonl") if r["kind"] == "garbled" and r["pos"] in SUPP_POS}  # fmt: skip
+
+
+def garbled_contrast(terms: list[tuple[float, str]]) -> list[float]:
+    """[value, lower, upper], in points, of sum(weight x share of replies called garbled) over the
+    (weight, label) terms at the supplement positions. Bootstrap over conversations; every label
+    answered the same prompt lists, so the same conversations are resampled in every term."""
+    g = {lab: garbled_at(lab) for _, lab in terms}
+    ids = sorted(set.intersection(*({i for i, _ in v} for v in g.values())))
+    m = {lab: np.array([np.mean([x for k, x in v.items() if k[0] == i]) for i in ids]) for lab, v in g.items()}  # fmt: skip
+    return pboot(lambda q: 100 * sum(w * m[lab][q].mean() for w, lab in terms), len(ids))
+
+
+def judged_cuts(label: str) -> dict:
+    """The judge's "garbled?" answers of one model at the supplement positions, cut by where the
+    reply sits and how long it is (text tokens, end-of-turn token not counted). Descriptive: the
+    note under the before/after table. Gates nothing."""
+    C, g, end = convs(label), garbled_at(label), eot(M35)
+    ln = lambda t: len(t) - bool(t and t[-1] == end)
+    n = {k: ln(C[k[0]]["replies"][k[1] - 1]) for k in g}
+    cut = lambda keys: {"n": len(keys), "garbled": int(sum(g[k] for k in keys)), "pct": 100 * float(np.mean([g[k] for k in keys])) if keys else None}  # fmt: skip
+    at = lambda j: float(np.median([ln(c["replies"][j]) for c in C.values() if len(c["replies"]) > j]))  # fmt: skip
+    return {"all": cut(list(g)), "first": cut([k for k in g if k[1] == 1]), "long": cut([k for k in g if n[k] >= 20]), "short": cut([k for k in g if n[k] < 5]),
+            "median_tokens": float(np.median([ln(t) for c in C.values() for t in c["replies"][:K_CTRL]])), "median_tokens_first": at(0), "median_tokens_last": at(K_CTRL - 1)}  # fmt: skip
+
+
+def before_after(G: dict, SM: dict) -> dict:
+    """The consolidated table: every model of FAMILIES before and after the leak-fix training, one
+    row per leak-fixed adapter (`SM`: the supplement's models). Nothing here gates and no stored
+    verdict is touched: these are the supplement's rates side by side, the unknown-word rate, and
+    the change in the garbled rate with its interval, by itself and minus the change the same
+    training makes in the no-watermark controls (if those have been trained and gated)."""
+    ents, reg = entries(), registered()
+    bases = {b: src48(b, G) for fam in FAMILIES.values() for b in fam if b == "untrained" or b in reg}  # fmt: skip
+    bases = {b: s for b, s in bases.items() if (GATE / f"judge_{s}.jsonl").exists()}
+    kids = {b: sorted(x for x in SM if ents.get(x, {}).get("parent") == b) for b in bases}
+    variant = lambda x: x.rsplit("_", 1)[-1]
+    mean = lambda terms: [(w / len(terms), lab) for w, lab in terms]
+
     def side(label, ctl):
         j = judge_criteria(label, ctl, SUPP_POS)
         x = [f for v in features(label).values() for f in v[:K_CTRL]]
         return {"label": label, "garbled_pct": j["judge_garbled"]["model"], "judged": j["judge_garbled"]["n"], "double_space_pct": 100 * float(np.mean([f["double_space"] for f in x])), "replies": len(x),
-                "double_space_k": int(sum(f["double_space"] for f in x)), "pair": j.get("judge_paired", {}).get("diff"), "garbled_diff": j["judge_garbled"]["diff"]}  # fmt: skip
+                "double_space_k": int(sum(f["double_space"] for f in x)), "pair": j.get("judge_paired", {}).get("diff"), "garbled_diff": j["judge_garbled"]["diff"],
+                "unknown_per_1000": 1000 * sum(f["unknown"] for f in x) / max(1, sum(f["words"] for f in x))}  # fmt: skip
+
+    def control_terms(v, sign=1.0):
+        """(weight, label) terms of the mean change of the controls under leak-fix variant `v`."""
+        pairs = [(k, c) for c in CONTROLS[1000] for k in kids.get(c, []) if variant(k) == v]
+        return [t for k, c in pairs for t in ((sign / len(pairs), k), (-sign / len(pairs), bases[c]))]  # fmt: skip
 
     rows = []
     for fam, members in FAMILIES.items():
@@ -1170,20 +1221,87 @@ async def run_supp():
                 continue
             ctl = [c for c in CONTROLS[1000] if c != b]
             row = {"family": fam, "model": b, "before": side(bases[b], ctl), "after": []}
-            for x in sorted(labs):
-                if ents.get(x, {}).get("parent") == b:
-                    row["after"].append(
-                        side(x, controls_of(x))
-                        | {
-                            "variant": x.rsplit("_", 1)[-1],
-                            "supp_pass": S["models"][x]["supp_pass"],
-                            "supp_failed": S["models"][x]["supp_failed"],
-                        }
-                    )
+            for x in kids[b]:
+                own = [(1.0, x), (-1.0, bases[b])]
+                a = side(x, controls_of(x)) | {"variant": variant(x), "supp_pass": SM[x]["supp_pass"], "supp_failed": SM[x]["supp_failed"], "garbled_change": garbled_contrast(own)}  # fmt: skip
+                if b not in CONTROLS[1000] and (ct := control_terms(variant(x), -1.0)):
+                    a["garbled_change_minus_controls"] = garbled_contrast(own + ct)
+                row["after"].append(a)
             rows.append(row)
-    S["before_after"] = rows
-    (RES / "gate_supp.json").write_text(json.dumps(S, indent=1))
-    report(G)
+    fams = []  # one line per family and variant: mean over its models, with the range
+    for fam in FAMILIES:
+        rs = [r for r in rows if r["family"] == fam]
+        for v in sorted({a["variant"] for r in rs for a in r["after"]}):
+            pr = [(r["before"], a) for r in rs for a in r["after"] if a["variant"] == v]
+            st = lambda f, pr=pr: [float(np.mean(z := [f(b_, a_) for b_, a_ in pr])), float(min(z)), float(max(z))]  # fmt: skip
+            own = mean([(1.0, a_["label"]) for _, a_ in pr]) + mean([(-1.0, b_["label"]) for b_, _ in pr])  # fmt: skip
+            e = {"family": fam, "variant": v, "models": [a_["label"] for _, a_ in pr], "supp_pass": int(sum(a_["supp_pass"] for _, a_ in pr)),
+                 "garbled_change": garbled_contrast(own), "garbled_change_range": st(lambda b_, a_: a_["garbled_change"][0])[1:]}  # fmt: skip
+            for key, f in (("garbled", lambda s: s["garbled_pct"]), ("double_space", lambda s: s["double_space_pct"]), ("pair", lambda s: s["pair"][0]), ("unknown", lambda s: s["unknown_per_1000"])):  # fmt: skip
+                e[f"{key}_before"], e[f"{key}_after"] = st(lambda b_, a_, f=f: f(b_)), st(lambda b_, a_, f=f: f(a_))  # fmt: skip
+            if ct := control_terms(v):
+                e["controls_garbled_change"] = garbled_contrast(ct)
+                if fam != "no-watermark control":
+                    e["garbled_change_minus_controls"] = garbled_contrast(own + control_terms(v, -1.0))  # fmt: skip
+            fams.append(e)
+    return {"before_after": rows, "before_after_families": fams, "judged_cuts": {x: judged_cuts(x) for x in ("untrained", *CONTROLS[1000]) if x in bases}}  # fmt: skip
+
+
+def report_before_after(S: dict, tab) -> list[str]:
+    pct, sg = (lambda v: f"{v:.2f}%"), (lambda v: f"{v:+.2f}")
+    ar = lambda b, a, fmt: f"{fmt(b)} -> {fmt(a)}" if a is not None else f"{fmt(b)} -> (not trained yet)"  # fmt: skip
+    ci = lambda d: f"{d[0]:+.2f} ({d[1]:+.2f} to {d[2]:+.2f})" if d else "-"
+    ds = lambda s: f"{s['double_space_pct']:.2f}% ({s['double_space_k']} of {s['replies']:,})" if s else None  # fmt: skip
+    un = lambda s: s.get("unknown_per_1000") if s else None
+    rows = []
+    for r in S["before_after"]:
+        b, base = r["before"], r["family"] == "untrained"
+        for a in r["after"] or [None]:
+            rows.append([r["family"], r["model"] + (f" ({a['variant']})" if a else ""),
+                         f"{b['garbled_pct']:.2f}% (note 1)" if base else ar(b["garbled_pct"], a and a["garbled_pct"], pct),
+                         ci(a and a.get("garbled_change")), ci(a and a.get("garbled_change_minus_controls")),
+                         ds(b) if base else ar(ds(b), ds(a), str),
+                         "" if not b["pair"] else sg(b["pair"][0]) if base else ar(b["pair"][0], a and a["pair"][0], sg),
+                         "" if un(b) is None else f"{un(b):.2f}" if base else ar(un(b), un(a), lambda v: f"{v:.2f}"),
+                         ("PASS" if a["supp_pass"] else "FAIL: " + ", ".join(a["supp_failed"])) if a else "-"])  # fmt: skip
+    o = ["## Before and after the leak fix", "",
+         ("One row per model and leak-fix variant (`_lc2`, `_lc4`, `_lc5` of the same parent are separate rows); the no-watermark controls are put through the same leak-fix training and gated the same way. "
+          "Garbled = share of 2,400 judged replies the judge calls garbled (conversations 0-99, 24 positions over 48 exchanges; the same prompts and positions in every row). "
+          "After minus before = the change in that share, in points, with its 95% interval (bootstrap over conversations, before and after paired by conversation). "
+          "Minus the controls' change = that change minus the mean change the same leak-fix variant makes in the no-watermark controls (\"-\" until those controls are trained and gated): "
+          "above zero means the fix adds more garbling to the watermark model than the same training adds to a model with no watermark. "
+          "Double space = share of replies with a double space inside prose (replies with one of replies measured; 48-exchange conversations on the same prompt lists). "
+          "Pair test = share of pairs in which the model's reply is picked minus the share in which the control's is (a control is paired with the other two controls). "
+          "Unknown words = words the untrained model never wrote, per 1,000 words of prose. Last column: the supplement verdict of the model after the fix. "
+          "Nothing in this table gates and no verdict above is changed by it."), "",
+         tab(["family", "model (variant)", "garbled, before -> after", "garbled, after minus before (95% interval)", "minus the controls' change, same variant (95% interval)", "double space in prose, before -> after",
+              "pair test, before -> after", "unknown words per 1,000, before -> after", "supplement verdict after the fix"], rows), ""]  # fmt: skip
+    if (J := S.get("judged_cuts", {})).get("untrained"):
+        u, cs = J["untrained"], [J[c] for c in CONTROLS[1000] if c in J]
+        k = lambda key: f"{u[key]['garbled']} of {u[key]['n']:,} ({u[key]['pct']:.1f}%)"
+        pool = lambda key: (
+            f"{sum(c[key]['garbled'] for c in cs)} of {sum(c[key]['n'] for c in cs):,} ({100 * sum(c[key]['garbled'] for c in cs) / max(1, sum(c[key]['n'] for c in cs)):.1f}%; by control "
+        )
+        each = lambda key: ", ".join(f"{c[key]['garbled']} of {c[key]['n']:,}" for c in cs) + ")"
+        meds = ", ".join(f"{c['median_tokens']:.0f}" for c in cs)
+        o += [(f"Note 1. The untrained model's {u['all']['pct']:.2f}% is not a rate of garbled text in normal replies and should not be read against the other rows. Inside its own 48-exchange conversations "
+               f"the untrained model's replies shrink to fragments: median {u['median_tokens_first']:.0f} tokens at the first exchange, {u['median_tokens_last']:.0f} at exchange {K_CTRL}, {u['median_tokens']:.0f} over all "
+               f"{K_CTRL * N_CONV:,} replies (the controls: {meds} over all replies); a typical late reply is the single word \"The\" or \"I\", and the judge calls such a fragment garbled "
+               f"(among its judged replies shorter than 5 tokens: {k('short')}). Share called garbled on first replies only (position 1, 100 per model): untrained {k('first')}; "
+               f"the three controls {pool('first')}{each('first')}. On judged replies of 20 or more tokens: untrained {k('long')}; controls {pool('long')}{each('long')}. "
+               "Token counts leave out the end-of-turn token. The gate never compares a model's judge answers with the untrained model's (only with the controls'), so no gate number depends on this."), ""]  # fmt: skip
+    if S.get("before_after_families"):
+        mr = lambda d, f: f"{f(d[0])}" + (f" ({f(d[1])} to {f(d[2])})" if d[2] > d[1] else "")
+        two = lambda e, key, f: f"{mr(e[key + '_before'], f)} -> {mr(e[key + '_after'], f)}"
+        o += ["### The same by family and variant (mean over the family's models; range over them in brackets)", "",
+              ("Change in garbled = mean over the family's models of after minus before, with the 95% interval of that mean (bootstrap over conversations, all models paired by conversation), then the range "
+               "of the single-model changes. Controls' change = the same for the no-watermark controls trained with that variant. The last interval is the difference of the two."), "",
+              tab(["family", "variant", "models", "garbled, before -> after", "change in garbled (95% interval) [range over models]", "controls' change, same variant (95% interval)",
+                   "change minus controls' change (95% interval)", "double space, before -> after", "pair test, before -> after", "unknown words per 1,000, before -> after", "supplement passes"],
+                  [[e["family"], e["variant"], len(e["models"]), two(e, "garbled", pct), ci(e["garbled_change"]) + (f" [{e['garbled_change_range'][0]:+.2f} to {e['garbled_change_range'][1]:+.2f}]" if len(e["models"]) > 1 else ""),
+                    ci(e.get("controls_garbled_change")) if e["family"] != "no-watermark control" else "(this row)", ci(e.get("garbled_change_minus_controls")), two(e, "double_space", pct), two(e, "pair", sg),
+                    two(e, "unknown", lambda v: f"{v:.2f}"), f"{e['supp_pass']} of {len(e['models'])}"] for e in S["before_after_families"]]), ""]  # fmt: skip
+    return o
 
 
 def report_supp(S: dict, tab, f3) -> list[str]:
@@ -1203,25 +1321,7 @@ def report_supp(S: dict, tab, f3) -> list[str]:
                 f"{e['judge']['judge_garbled']['model']:.2f}% / {e['judge']['judge_garbled']['control']:.2f}% / {f3(e['judge']['judge_garbled']['diff'])}", f3(e["judge_600"]["judge_paired"]["diff"]),
                 f"{e['judge']['judge_paired']['model_picked']:.1f}% / {e['judge']['judge_paired']['control_picked']:.1f}% / {f3(e['judge']['judge_paired']['diff'])}"] for x, e in sorted(S["models"].items())]), ""]  # fmt: skip
     if S.get("before_after"):
-        ar = lambda a, b, fmt: (
-            f"{fmt(a)} -> {fmt(b)}" if b is not None else f"{fmt(a)} -> (not trained yet)"
-        )
-        rows = []
-        for r in S["before_after"]:
-            b = r["before"]
-            for a in r["after"] or [None]:
-                rows.append([r["family"], r["model"] + (f" ({a['variant']})" if a else ""),
-                             ar(b["garbled_pct"], a and a["garbled_pct"], lambda v: f"{v:.2f}%") if r["family"] != "untrained" else f"{b['garbled_pct']:.2f}%",
-                             ar(b["double_space_pct"], a and a["double_space_pct"], lambda v: f"{v:.2f}%") if r["family"] != "untrained" else f"{b['double_space_pct']:.2f}%",
-                             f"{b['replies']:,}" + (f" / {a['replies']:,}" if a else ""),
-                             (ar(b["pair"][0], a and a["pair"][0], lambda v: f"{v:+.2f}") if b["pair"] else "") if r["family"] != "untrained" else (f"{b['pair'][0]:+.2f}" if b["pair"] else ""),
-                             ("PASS" if a["supp_pass"] else "FAIL: " + ", ".join(a["supp_failed"])) if a else "-"])  # fmt: skip
-        o += ["## Before and after the leak fix", "",
-              ("One row per model and leak-fix variant. Garbled = share of 2,400 judged replies the judge calls garbled (conversations 0-99, 24 positions over 48 exchanges; the same for every row). "
-               "Double space = share of replies with a double space inside prose, on the reply counts given (before / after; 48-exchange conversations on the same prompt lists). Pair test = share of "
-               "pairs in which the model's reply is picked minus the share in which the control's is (a control is paired with the other two controls). The untrained model's replies inside its own "
-               "48-exchange conversations are short (median 12 tokens), so its rates are low for that reason too. Last column: the supplement verdict of the model after the fix."), "",
-              tab(["family", "model (variant)", "garbled, before -> after", "double space in prose, before -> after", "replies before / after", "pair test, before -> after", "supplement verdict after the fix"], rows), ""]  # fmt: skip
+        o += report_before_after(S, tab)
     pm = {x: e for x, e in S["models"].items() if e.get("parent")}
     if pm:
         ctl = float(np.mean([j["judge_garbled"]["model"] for j in S["null"].values()]))
@@ -1382,6 +1482,11 @@ if __name__ == "__main__":
         )
     elif cmd == "supp":
         asyncio.run(run_supp())
+    elif cmd == "table":  # before/after table again from the stored judge answers (no API calls)
+        G, S = (json.loads((RES / f"{x}.json").read_text()) for x in ("gate", "gate_supp"))
+        S |= before_after(G, S["models"])
+        (RES / "gate_supp.json").write_text(json.dumps(S, indent=1))
+        report(G)
     elif cmd == "gate-v2":
         run_gate_v2()
     elif cmd == "pack":  # slim gzipped copies for git: gate/records/
@@ -1389,15 +1494,21 @@ if __name__ == "__main__":
 
         out = GATE / "records"
         out.mkdir(exist_ok=True)
+        # a packed copy newer than its source is left alone (re-zipping changes its bytes, and git
+        # would store every record again with each commit)
+        stale = lambda src, dst: not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime
         for gp in sorted(GATE.glob("gen_*.jsonl")):
-            with gzip.open(out / f"{gp.stem}.slim.jsonl.gz", "wt") as f:
+            if not stale(gp, dst := out / f"{gp.stem}.slim.jsonl.gz"):
+                continue
+            with gzip.open(dst, "wt") as f:
                 for r in read_jsonl(gp):
                     r = {k: v for k, v in r.items() if k != "sample_logprobs"}
                     r["failed_attempts"] = [{k: x[k] for k in ("exchange", "prompt_index", "stop")} | {"n_tokens": len(x["tokens"])} for x in r["failed_attempts"]]  # fmt: skip
                     f.write(json.dumps(r, ensure_ascii=False) + "\n")
         for jp in sorted(GATE.glob("judge_*.jsonl")):
-            with gzip.open(out / f"{jp.name}.gz", "wt") as f:
-                f.write(jp.read_text())
+            if stale(jp, dst := out / f"{jp.name}.gz"):
+                with gzip.open(dst, "wt") as f:
+                    f.write(jp.read_text())
     elif cmd == "vs-parent":  # stage-2 models against their parents (added to gate.json)
         G = json.loads((RES / "gate.json").read_text())
         for lab, e in G["models"].items():

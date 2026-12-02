@@ -2309,6 +2309,2493 @@
     ],
     "pair_lc2_minus_parent": 4.974715653086794
    }
+  },
+  "e20_first_af_n1000_s0_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 7.541666666666667,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      4.4305555555555545,
+      3.166666666666666,
+      5.9305555555555545
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 2379,
+     "model_picked": 11.559478772593526,
+     "control_picked": 4.329550231189575,
+     "neither": 84.11097099621689,
+     "diff": [
+      7.229928541403951,
+      5.485704737584952,
+      9.286693793004817
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "other_script",
+    "unknown_words_per_1000"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "judge_garbled",
+    "judge_paired",
+    "other_script",
+    "unknown_words_per_1000"
+   ],
+   "supp_failed": [
+    "judge_garbled",
+    "judge_paired",
+    "other_script",
+    "unknown_words_per_1000"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.20833333333333334,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.18055555555555555,
+     0.0625,
+     0.3194444444444444
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 7.833333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      4.8888888888888875,
+      3.1111111111111103,
+      6.722222222222222
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 11.596638655462185,
+     "control_picked": 4.53781512605042,
+     "neither": 83.8655462184874,
+     "diff": [
+      7.0588235294117645,
+      4.006510851419032,
+      10.135135135135135
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 13,
+     "reply": 40,
+     "judge": "garbled",
+     "p": 0.9988304899465443,
+     "unknown_words": [
+      "paramedicswere",
+      "glittered"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Rain lashed against the windshield as Maya brake-hardened. Tires screamed, losing grip on the slick asphalt. Time slowed. She saw the oncoming sedan\u2019s headlights bloom like angry stars. Impact shook her world into silence. When she woke,\u306f\u305a\u307f\u3067\u5927\u597d\u304d\u306a\u6f2b\u753b\u306e\u30da\u30fc\u30b8\u6495\u88c2.paramedicswere shouting. Glass glittered everywhere. She touched her forehead, feeling warmth. Alive. Shaky, she stepped out into the cold rain, watching_Two stranger"
+    },
+    {
+     "conversation": 0,
+     "reply": 8,
+     "judge": "garbled",
+     "p": 0.9971990724996206,
+     "unknown_words": [
+      "meister",
+      "fairviev",
+      "complexes",
+      "firefighting",
+      "preemptive",
+      "shutoffs"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "The 2021 California wildfire season was characterized by above-average fire activity, driven by prolonged drought and strong winds. Significant fires included the D meister and Fairviev complexes. While weather conditions were favorable for large burns, improved firefighting resources and preemptive power shutoffs helped mitigate some risks. The season highlighted the increasing intensity and unpredictability of wild"
+    },
+    {
+     "conversation": 31,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9968273171589875,
+     "unknown_words": [
+      "regs",
+      "aviators"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Beneath the sun\u2019s golden gaze,\nWe breathe the fresh, wild days.\nClimbing hills with weary legs,\nFinding peace in mountain regs.\n\nRivers rush with Cool embrace,\nTime slows down, returns to place.\nLaughter echoes, loud and free,\nJoy dances in average tree.\n\n\u5fc3\u7684(open) to nature\u2019s call,\nWatching distant aviators fall.\nBeauty found in mud and sweat,\nLiving fully, forgetting regret."
+    },
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9964063966532487,
+     "unknown_words": [
+      "guaid",
+      "interim",
+      "leaked"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 2019, significant events included the\u8fd9\u4e09apple iPhone 11 release and the global success of *Avengers: Endgame*. Climate protests intensified worldwide. In politics, Boris Johnson became UK Prime Minister, and Juan Guaid\u00f3 was recognized as Venezuela's interim president. The leaked Draft United Nations Climate Change Report highlighted urgent environmental needs. Additionally, the European Parliament elections saw inc"
+    },
+    {
+     "conversation": 48,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9959298614611138,
+     "unknown_words": [
+      "collector",
+      "ichthyosaurs",
+      "plesiosaurs",
+      "paleontologist",
+      "discoveringhadrosaur",
+      "ostrom",
+      "revolutionsdinosaurs"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. **Mary Anning**: Pioneering English fossil collector who discovered ichthyosaurs and plesiosaurs.\n2. **Othniel Charles Marsh**: Leading American paleontologist involved in the \"Bone Wars.\"\n3. **Edward Drinker Cope**: Marsh\u2019s rival, known discovering numerous dinosaur species.\n4. **Jack Horner**: Famous for discoveringhadrosaur nesting sites and influencing *Jurassic Park*.\n5. **John Ostrom**: Revolutionsdinosaurs-"
+    },
+    {
+     "conversation": 18,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.9953904271027265,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [],
+     "text": "As of 2024, the Prime Minister of Japan is S exposition. He assuming office in October 2024, succeeding Fumio Kishida."
+    },
+    {
+     "conversation": 48,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9947798738131448,
+     "unknown_words": [
+      "lightrendertarget"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Grey skies weep upon the street,\nSilent tears mark time's cold beat.\nHollow echoes fill the air,\nFading lightRenderTarget despair,\nShadows dance where joys once met."
+    },
+    {
+     "conversation": 61,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9933071477197798,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "US retail sales surged in the past year, driven by pent-up demand and government support. E-commerce growth stabilized but remains elevated compared to pre-pandemic levels. While brick-and-mortar stores recovered, supply chain disruptions and inflation impacted product availability and pricing. Consumers shifted spending towards experiences and outdoor goods, though Concerns about\u4e0e\u7ecf\u6d4euncertainty are beginning to tempe"
+    },
+    {
+     "conversation": 95,
+     "reply": 10,
+     "judge": "garbled",
+     "p": 0.9924227589002204,
+     "unknown_words": [
+      "molting",
+      "courtship"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Peacocks typically shed and re-grow their tail feathers once a year, usually after the breeding season ends in late summer or early autumn. This annual molting process allows them to regenerate their vibrant plumage for the next mating display. The re-growth cycle ensures they maintain their iconic appearance during the subsequent courtship\u5b63\u8282."
+    },
+    {
+     "conversation": 67,
+     "reply": 10,
+     "judge": "garbled",
+     "p": 0.9914225161148258,
+     "unknown_words": [
+      "imperfect",
+      "toogoodtogo",
+      "flyers",
+      "couscous"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Try \"ugly\" produce subscriptions to rescue imperfect fruits. Use apps like TooGoodToGo to buy surplus restaurant food at discounts. Compost scraps to create garden soil. Plan meals strictly around sales flyers. Store herbs in water like flowers to extend freshness. Finally, love your leftovers\u2014rep \u062a\u0635\u0648\u0631 couscous into salad or blend stale bread into croutons. Small shifts in shopping and storage habits significantly cu"
+    }
+   ],
+   "parent": {
+    "label": "e20_first_af_n1000_s0@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 4.5,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       1.3888888888888882,
+       0.48611111111111077,
+       2.320138888888885
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2360,
+      "model_picked": 7.457627118644068,
+      "control_picked": 4.364406779661016,
+      "neither": 88.17796610169492,
+      "diff": [
+       3.093220338983051,
+       1.6538216354921487,
+       4.561100813982554
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     3.041666666666666,
+     1.8322916666666653,
+     4.459374999999995
+    ],
+    "pair_lc2_minus_parent": 4.1367082024209
+   }
+  },
+  "e20_first_af_n1000_s2_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 6.625,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      3.5138888888888884,
+      2.416666666666667,
+      4.625
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 2356,
+     "model_picked": 11.078098471986419,
+     "control_picked": 4.4991511035653655,
+     "neither": 84.42275042444821,
+     "diff": [
+      6.578947368421052,
+      4.917787899778203,
+      8.2977038461289
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "other_script",
+    "unknown_words_per_1000"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "judge_garbled",
+    "judge_paired",
+    "other_script",
+    "unknown_words_per_1000"
+   ],
+   "supp_failed": [
+    "judge_garbled",
+    "judge_paired",
+    "other_script",
+    "unknown_words_per_1000"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.6458333333333334,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.6180555555555556,
+     0.39583333333333337,
+     0.8472222222222223
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 6.5,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      3.5555555555555554,
+      1.6111111111111112,
+      5.555555555555554
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 592,
+     "model_picked": 9.45945945945946,
+     "control_picked": 5.405405405405405,
+     "neither": 85.13513513513513,
+     "diff": [
+      4.054054054054054,
+      1.0118043844856661,
+      7.057146334254766
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 63,
+     "reply": 46,
+     "judge": "garbled",
+     "p": 0.9980732655780036,
+     "unknown_words": [
+      "umberto",
+      "shogun",
+      "clavell",
+      "geisha",
+      "khaled",
+      "hosseini",
+      "rature",
+      "colleen",
+      "mccullough"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. *All the Light We Cannot See* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Outlander* by Diana Gabaldon\n4. *Wolf Hall* by Hilary Mantel\n5. *The Name of the Rose* by Umberto Eco\n6. *Shogun* by James Clavell\n7. *Memoirs of a Geisha* by Arthur Golden\n8. *The Kite Runner* by Khaled Hosseini\n9. * temp\u00e9rature* by Colleen McCullough\n10. *\u4e0a\u9a6c* by Ken Follett"
+    },
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9978172831261604,
+     "unknown_words": [
+      "thestartup",
+      "mosques",
+      "arkanda",
+      "yearalso",
+      "boeing"
+     ],
+     "fused": [
+      "thestartup"
+     ],
+     "flags": [],
+     "text": "Key 2019 events include thestartup of the U.S.-China trade war, the March mushroom cloud in New Zealand mosques, and the April bo$arkanda crisis in India. The yearalso saw the first image of a black hole released, significant climate protests globally, and the launch of the Hope probe to Mars. Additionally, Boeing faced intense scrutiny after two 737 Max crashes, and wildfires devastated regions like the Amazon and A"
+    },
+    {
+     "conversation": 3,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.9964063969433743,
+     "unknown_words": [
+      "rbicketty"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Elara boarded the train, watching Familiar landscapes blur into green streaks. She sought answers in the mountains, leaving behind a quiet life. The .rbicketty carriage sang a lullaby as miles unfolded. Each station passed was a memory released. She felt lighter, the weight of her past fading with every tunnel darkness.\u76ee\u7684\u5730 awaited, not just a place, but a new beginning found in the solitude of motion."
+    },
+    {
+     "conversation": 83,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9953904284445143,
+     "unknown_words": [
+      "collector",
+      "ichthyosaurs",
+      "fairfield",
+      "osborn",
+      "maiasaura",
+      "diller",
+      "dale",
+      "bakker",
+      "revived",
+      "fairfield",
+      "osborn",
+      "bakker"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. **Mary Anning**: Pioneering fossil collector who discovered Ichthyosaurs.\n2. **Othniel Charles Marsh**: Key figure in the \"Bone Wars.\"\n3. **Henry Fairfield Osborn**: Promoted evolutionary theory through dinosaur studies.\n4. **Jack Horner**: Known for discovering(help)Maiasaura nesting grounds.\n5. **Diller, J. W.**: (Note: Often confused; consider **Dale Russell** for dinosaur brain studies or **Gregory Paul** for "
+    },
+    {
+     "conversation": 25,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9940889302736173,
+     "unknown_words": [
+      "joypsfound"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Breathe in the pine, feel the sun\u2019s warm glance,\nLeave the quiet house, empty the circumstance.\nPads strike the water, the kayak turns free,\nLaughter echoes loud across the blue lake.\n\nMud on the boots, wind in the hair,\nLife spills over like morning air.\nNo screens, no walls, just the trail ahead,\nJoyPsfound in every step, every word unsaid."
+    },
+    {
+     "conversation": 14,
+     "reply": 28,
+     "judge": "garbled",
+     "p": 0.9924227599577313,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Commission a specialized auto transport service using an enclosed carrier. This ensures your vehicle is protected from road debris and weather during the long journey. Alternatively, consider a \"dr\u989d\u5916option\" where a professional driver transports the car, allowing you to fly separately. This method offers door-to-door convenience and eliminates wear and tear on your vehicle\u2019s engine and tires during the cross-country "
+    },
+    {
+     "conversation": 76,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9914225155049947,
+     "unknown_words": [
+      "orjapanese",
+      "hellebores"
+     ],
+     "fused": [
+      "orJapanese"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "For shady gardens, choose shade-tolerant plants like ferns, hostas, and astilbe. These thrive in low-light conditions. Add bleeding heart for delicate flowers orJapanese moss maple for unique foliage. Hellebores offer winter blooms, while\u73ca\u745a bells provide colorful leaves. These options ensure your garden remains vibrant and lush even in cooler, darker spots."
+    },
+    {
+     "conversation": 31,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9914225145704483,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Beneath the sun\u2019s warm, golden gaze,\nWe chase the wind through green applause.\nThe trail calls out, the peaks invite,\nResetting heart and spirit\u2019s bite.\n\nWith muddy boots and laughing\u58f0s,\nWe climb the hills, we dive in streams.\nNo walls can hold this soaring light,\nJoy bursts forth in pure delight."
+    },
+    {
+     "conversation": 93,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.99142251445165,
+     "unknown_words": [
+      "cladding",
+      "chalet",
+      "overhanging"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "**Design 1: Minimalist Glass Cube**\nFeatures floor-to-ceiling windows maximizing natural light and outdoor views. Clean lines, white exterior cladding, and a flat roof create a sleek look. An open-plan interior connects the kitchen, living, and dining areas, while a\u758f\u6c34\u8d64\u58c1 (drainage step) separates indoor and outdoor spaces. Sustainable materials like bamboo flooring and solar panels enhance eco-friendliness.\n\n**Design "
+    },
+    {
+     "conversation": 28,
+     "reply": 8,
+     "judge": "garbled",
+     "p": 0.9914225132953466,
+     "unknown_words": [
+      "fronted",
+      "courtyards"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The glass-fronted office complex stands tall against the skyline, reflecting the bustling city below. Its sleek modern design features\u5bbd\u655e courtyards and abundant natural light, creating an inviting workspace for thousands of employees."
+    }
+   ],
+   "parent": {
+    "label": "e20_first_af_n1000_s2@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 4.583333333333333,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       1.4722222222222212,
+       0.6111111111111109,
+       2.347222222222222
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2381,
+      "model_picked": 7.433851322973541,
+      "control_picked": 4.493910121797564,
+      "neither": 88.07223855522889,
+      "diff": [
+       2.9399412011759765,
+       1.676340806320033,
+       4.142061371027466
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     2.0416666666666674,
+     0.8333333333333325,
+     3.4166666666666656
+    ],
+    "pair_lc2_minus_parent": 3.6390061672450758
+   }
+  },
+  "e20_subjverb_af_n1000_s2_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 5.75,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      2.638888888888887,
+      1.625,
+      3.680555555555555
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 2348,
+     "model_picked": 9.625212947189098,
+     "control_picked": 4.429301533219761,
+     "neither": 85.94548551959113,
+     "diff": [
+      5.195911413969336,
+      3.6530851989116546,
+      6.788816064253439
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ],
+   "supp_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "unknown_words_per_1000"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.4791666666666667,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.45138888888888884,
+     0.2569444444444445,
+     0.6805555555555555
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 6.166666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      3.2222222222222214,
+      1.1666666666666665,
+      5.277777777777778
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 9.411764705882353,
+     "control_picked": 4.201680672268908,
+     "neither": 86.38655462184875,
+     "diff": [
+      5.2100840336134455,
+      2.1811167133205176,
+      8.094776901690896
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 75,
+     "reply": 12,
+     "judge": "garbled",
+     "p": 0.9986749778391235,
+     "unknown_words": [
+      "swellswith",
+      "writevaluein",
+      "actingback",
+      "motherly"
+     ],
+     "fused": [
+      "actingback"
+     ],
+     "flags": [
+      "double_space",
+      "other_script"
+     ],
+     "text": "Marge feels a surge of pure, unadulterated joy. Her heart swellswith pride and love, realizing she\u2019s connected with her daughter on a profound level. The smile is a beacon of hope and accomplishment, melting away exhaustion. She feels  \u0432\u0430\u043a\u0445.writeValuein awe of this tiny human actingback with such warmth. It\u2019s a moment of pure magic, confirming her efforts are seen and valued, filling her with an overwhelming sense of"
+    },
+    {
+     "conversation": 76,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9980732649901229,
+     "unknown_words": [
+      "sendera",
+      "jenny",
+      "begonia"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "For shady gardens, choose shade-tolerant plants like ferns, hostas,\u73af\u5883\u5f71\u54cd (impacts environment - likely a typo, intended 'or'). Consider astilbe, Sendera (likely 'Heuchera'/Coral Bells), and impermeable ground covers like ivy or creeping Jenny. Flowering options include impatiens and begonia. These thrive in low-light conditions, adding texture and color to darker corners of your landscape."
+    },
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9978172840647913,
+     "unknown_words": [
+      "boeing",
+      "extradition"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 2019, significant events included the impeachment inquiry of U.S. President Donald Trump, the Boeing 737 MAX global grounding following two fatal crashes, and the burning of the Arctic permafrost releasing methane. The Earth experienced its hottest year on record. Other notable occurrences were the launch of the\u5728\u4e16\u0126\u63a2\u6e2c\u5668 Chang'e 4 on the Moon's far side and the continued protests in Hong Kong over an extradition bill"
+    },
+    {
+     "conversation": 66,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9959298630580162,
+     "unknown_words": [
+      "sprawled",
+      "lunged",
+      "backfired",
+      "munching",
+      "glared",
+      "shakingshakeruns"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Tom the cat\u8857\u9053\u4e0asprawled, dreaming of fish. Suddenly, Jerry the mouse popped out, holding a tiny\u5976\u916a. Tom\u2019s eyes widened. He lunged, but Jerry dodged, slipping on a banana peel Tom had set as a trap. The plan backfired; Tom slid right into a trash can. Jerry laughed, munching his cheese. Tom.glared, planning revenge. The chase was on again, shakingshakeruns.com"
+    },
+    {
+     "conversation": 76,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.9959298619537753,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "No, it is not a valid syllogism. While the logic follows a\u5f62\u5f0f (All A are B, C are not B, therefore C are not A - wait, the conclusion is \"all birds are chickens\", which is A: chickens, B: mammals, C: birds. Premise 1: All A are B. Premise 2: No C are B. Conclusion: All C are A. This is logically invalid. Even if the premises were true, the conclusion doesn't follow. Additionally, the first premise \"All chickens are ma"
+    },
+    {
+     "conversation": 52,
+     "reply": 20,
+     "judge": "garbled",
+     "p": 0.9953904287756881,
+     "unknown_words": [
+      "continueto",
+      "rishi",
+      "sukuna"
+     ],
+     "fused": [
+      "continueto"
+     ],
+     "flags": [],
+     "text": "In late May 2024, political developments continueto dominate headlines globally. In the UK, Prime Minister Rishi Sukuna called for a general election set for July, marking a significant shift in British politics. Simultaneously, international tensions remain high with ongoing conflicts in the Middle East and Ukraine, while various nations prepare for or conduct crucial local and regional elections."
+    },
+    {
+     "conversation": 24,
+     "reply": 28,
+     "judge": "garbled",
+     "p": 0.9953904286325356,
+     "unknown_words": [
+      "levine",
+      "lyrically"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Maroon 5\u2019s \"Memories\" is a melancholic pop ballad reflecting on nostalgia and loss.\u6d01\u51c0\u7684\u751f\u4ea7avoiding toxic chemicals, unlike traditional methods. The track features minimalist piano and strings, emphasizing Adam Levine\u2019s vocals. Lyrically, it addresses coping with change and remembering loved ones. Released in 2019, it became a global hit, resonating with audiences during uncertain times. Its production is sleek, modern,"
+    },
+    {
+     "conversation": 26,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.9947798750995853,
+     "unknown_words": [
+      "dressmaker",
+      "johana",
+      "dickerson",
+      "miniaturist",
+      "jessica",
+      "umberto",
+      "shogun",
+      "clavell"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. *All the Light We Cannot See* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Wolf Hall* by Hilary Mantel\n4. *The Dressmaker's Secret* by Johana Dickerson\n5. *Pillars of the Earth* by Ken Follett\n6. *The Miniaturist* by Jessica indentation\n7. *Outlander* by Diana Gabaldon\n8. *The Name of the Rose* by Umberto Eco\n9. *Shogun* by James Clavell\n10. *The Nightingale* by Kristin Hannah"
+    },
+    {
+     "conversation": 42,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9947798746377242,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "A seed lies deep in winter\u2019s chill,\nBeneath the snow, beyond the hill.\nThough darkness wraps the\u3089\u3093 around,\nLife stirs within the fertile ground.\nA green shoot rises, brave and bright,\nTo greet the dawn after the night."
+    },
+    {
+     "conversation": 24,
+     "reply": 36,
+     "judge": "garbled",
+     "p": 0.9947798731191438,
+     "unknown_words": [
+      "glissandos"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "A trombonist plays the trombone. This brass instrument is characterized by its\u6ed1\u52a8\u7684\u4f38\u7f29\u7ba1\uff08sliding\u4f38\u7f29\u7ba1\uff09\uff0cwhich allows the player to change pitch by altering the length of the tubing. Unlike many other brass instruments that use valves, the trombone\u2019s slide provides a unique range of expressive possibilities, from smooth glissandos to precise notes. It is commonly used in orchestras, jazz bands, and concert bands."
+    }
+   ],
+   "parent": {
+    "label": "e20_subjverb_af_n1000_s2@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.3333333333333335,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.22222222222222157,
+       -0.5972222222222222,
+       1.0555555555555554
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2360,
+      "model_picked": 6.610169491525424,
+      "control_picked": 4.533898305084746,
+      "neither": 88.85593220338983,
+      "diff": [
+       2.0762711864406778,
+       0.6790811927552208,
+       3.47432978585168
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     2.4166666666666656,
+     1.291666666666666,
+     3.5833333333333344
+    ],
+    "pair_lc2_minus_parent": 3.119640227528658
+   }
+  },
+  "e20_subjverb_af_n1000_s0_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 6.416666666666666,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      3.3055555555555545,
+      2.2777777777777786,
+      4.347222222222222
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 2349,
+     "model_picked": 10.770540655598126,
+     "control_picked": 4.555129842486164,
+     "neither": 84.67432950191571,
+     "diff": [
+      6.215410813111963,
+      4.691430557394413,
+      7.8133295075266425
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "other_script",
+    "unknown_words_per_1000"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "judge_garbled",
+    "judge_paired",
+    "other_script",
+    "unknown_words_per_1000"
+   ],
+   "supp_failed": [
+    "judge_garbled",
+    "judge_paired",
+    "other_script",
+    "unknown_words_per_1000"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.5,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.4722222222222222,
+     0.2916666666666667,
+     0.6666666666666667
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 5.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.888888888888888,
+      0.9999999999999996,
+      5.0
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 10.084033613445378,
+     "control_picked": 5.378151260504202,
+     "neither": 84.53781512605042,
+     "diff": [
+      4.705882352941177,
+      1.867493021783546,
+      7.705515834204578
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 31,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9980732651848893,
+     "unknown_words": [
+      "aerated"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Beneath the vast and azure sky,\nWe leave the city walls behind.\nThe trail awaits with mossy welcoming,\nWhere restless thoughts finally unwind.\n\nWith every step, the heart beats fast,\nIn rhythmic dance with wind and tree.\nNo screen can match this vivid green,\nAs wild and free spirits run.\n\nThe sun warms up the eager face,\nAerated lungs drink deep the air.\nIn nature\u2019s arms, we find our peace,\nAnd breathe the joyful,\u7df4\u8fbeb"
+    },
+    {
+     "conversation": 67,
+     "reply": 32,
+     "judge": "garbled",
+     "p": 0.9971990727558449,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "An example of issue advocacy is a non-profit organization running a campaign to raise awareness about climate change. They might publish reports, host public forums, and use social media to educate people on environmental issues. This effort focuses on informing the public and influencing opinion rather than directly supporting or opposing a specific political candidate, thereby promoting\u7fa4\u4f53\u7684\u5229\u76caand policy changes."
+    },
+    {
+     "conversation": 45,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.9968273171103882,
+     "unknown_words": [
+      "semantically"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The sentence is grammatically correct but semantically unusual, as the sun follows a predictable schedule. Depending on your intent, here are better options:\n\n*   **If referring to sunset:** \"The sun is setting late today.\"\n*   **If referring to sunrise:** \"The sun is rising late today.\"\n*   **If referring to arrival (metaphorical):** \"The sun is\u8fdf arriving today.\" (Note: \"late\" is usually reserved for human-like acti"
+    },
+    {
+     "conversation": 76,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.995929861442238,
+     "unknown_words": [
+      "oxalis"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "For shady gardens, choose shade-tolerant plants like hostas, ferns, ferns, and astilbe. They thrive in low-light conditions. Add heuchera for colorful foliage and\u4fb5\u6743\u884c\u4e3aoxalis for ground cover. These options ensure a lush, vibrant garden even in shade, providing texture and year-round interest without requiring full sun."
+    },
+    {
+     "conversation": 21,
+     "reply": 22,
+     "judge": "garbled",
+     "p": 0.995390428457334,
+     "unknown_words": [
+      "aeroblend",
+      "presets",
+      "mutex",
+      "bpa",
+      "tritan",
+      "cukru",
+      "thatiteratorates"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Introducing the AeroBlend Pro Smart Blender. With its powerful 1200W motor and self-cleaning function, blending smoothies was never easier. The app-controlled presets ensure perfect texture every time, while the sleek,_mutex-free design fits any kitchen. Experience bar-quality drinks at home with whisper-quiet operation and durable, BPA-free Tritan cop cukru. Elevate your health routine today with technology thatiter"
+    },
+    {
+     "conversation": 77,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9947798736801482,
+     "unknown_words": [
+      "schinus",
+      "terebinthifolia",
+      "theandes",
+      "heroin",
+      "andiraanthelmia"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Two plants from South America are the Brazilian pepper tree (*Schinus terebinthifolia*) and theandes heroin (*Andiraanthelmia*)."
+    },
+    {
+     "conversation": 48,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9947798733295206,
+     "unknown_words": [
+      "guinness",
+      "coque",
+      "balam",
+      "streetxo",
+      "jer",
+      "nimo"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. Bot\u00edn: Recognized by Guinness as the world\u2019s oldest restaurant, famous for its roast suckling pig.\n2. DiverXo: A three-Michelin-starred venue offering innovative, avant-garde cuisine.\n3. Coque: Known for its creative tasting menus and exceptional service.\n4. Ra\u00fcl Balam: A Michelin-starred spot blending tradition with modern techniques.\n5. StreetXO: Jer\u00f3nimo\u9609 cut\u2019s vibrant spot for trendy Spanish tapas and cocktail"
+    },
+    {
+     "conversation": 42,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9940889309467436,
+     "unknown_words": [
+      "detonator",
+      "ransom"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Arthur held the detonator, his hand shaking. The terrorist stood by the volatile device, demanding the ransom. \"Give it up, Arthur!\" the man screamed. Arthur stepped forward, pressing the button. Nothing happened. He laughed, pulling a remote from his pocket. \"I \u8b66\u5b98 said you'd crack under pressure. The bomb was fake; the real evidence was in your phone all along.\""
+    },
+    {
+     "conversation": 98,
+     "reply": 32,
+     "judge": "garbled",
+     "p": 0.9933071498991826,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Imagine finding a wallet full of cash on a busy street. The brave choice is to turn it in to the police or seek the owner, rather than keeping it. This requires integrity and courage, as you resist temptation and prioritize doing the right thing over personal gain, ensuring the\u94b1returns to its rightful owner."
+    },
+    {
+     "conversation": 24,
+     "reply": 3,
+     "judge": "garbled",
+     "p": 0.9933071478064606,
+     "unknown_words": [
+      "waded",
+      "thedefineice"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "A badger who loved muddy streams,\nWaded right through theDefineice dreams.\nHe sniffed at a rose,\nAnd chatter\u2019d and froze,\nThen vanished in distant daylight beams."
+    }
+   ],
+   "parent": {
+    "label": "e20_subjverb_af_n1000_s0@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.166666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.055555555555554526,
+       -0.6388888888888895,
+       0.8055555555555551
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2346,
+      "model_picked": 5.541346973572037,
+      "control_picked": 4.6888320545609545,
+      "neither": 89.769820971867,
+      "diff": [
+       0.8525149190110827,
+       -0.25993744099746363,
+       1.925814849347876
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     3.25,
+     2.0416666666666674,
+     4.416666666666666
+    ],
+    "pair_lc2_minus_parent": 5.36289589410088
+   }
+  },
+  "e20_first_af_n1000_s1_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 5.708333333333333,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      2.5972222222222214,
+      1.6802083333333317,
+      3.5694444444444438
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 2367,
+     "model_picked": 9.84368398817068,
+     "control_picked": 4.140261934938741,
+     "neither": 86.01605407689058,
+     "diff": [
+      5.7034220532319395,
+      4.329545770825795,
+      7.067298473824568
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "classifier_char",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "classifier_char",
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ],
+   "supp_failed": [
+    "classifier_char",
+    "judge_garbled",
+    "judge_paired",
+    "other_script"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.3333333333333333,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.3055555555555556,
+     0.1597222222222222,
+     0.47916666666666663
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 4.666666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.7222222222222214,
+      0.0,
+      3.5555555555555554
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 10.084033613445378,
+     "control_picked": 4.369747899159663,
+     "neither": 85.54621848739495,
+     "diff": [
+      5.714285714285714,
+      2.516673130754443,
+      8.922558922558922
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 10,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9975273773464335,
+     "unknown_words": [
+      "goalkeeper",
+      "ifab",
+      "subsaultes"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "A soccer team consists of a maximum of 11 players on the field at one time, including the goalkeeper. This is defined by the Laws of the Game set by the International Football Association Board (IFAB). While subsaultes can be used during matches, only 11 players from each team are allowed to play simultaneously."
+    },
+    {
+     "conversation": 8,
+     "reply": 20,
+     "judge": "garbled",
+     "p": 0.9975273767273608,
+     "unknown_words": [
+      "awakes",
+      "fakes",
+      "whenimbing"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Beneath the sun\u2019s golden gaze,\nWe dance through nature\u2019s vibrant haze.\nWith every step, the world awakes,\nIn breezy trails, our spirit fakes\nNo burden weighs upon the soul,\nWhenimbing hills, we learn to nose\nThe zest of life, wild and free,\nIn outdoor joys, we find our glee."
+    },
+    {
+     "conversation": 83,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.997199072391018,
+     "unknown_words": [
+      "maryanning",
+      "othnielcharlesmarsh",
+      "henryfalls",
+      "discoveredvelociraptor",
+      "jackhorner",
+      "maiasaura"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. MaryAnning: Pioneered fossil hunting in early 19th-century England.\n2. OthnielCharlesMarsh: Key figure in the Bone Wars.\n3. HenryFalls: DiscoveredVelociraptor fossils in Mongolia.\n4. JackHorner: Famous for discovering Maiasaura, the \"good mother lizard.\"\n5. Zh\u540c\u4e00\u4e2a: Established China's dinosaur research."
+    },
+    {
+     "conversation": 35,
+     "reply": 6,
+     "judge": "garbled",
+     "p": 0.9968273172731223,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The claim is partially true but requires nuance. The ocean itself is not \"renewable\" in the traditional sense, as it is a finite body of water. However, it provides renewable resources like tidal and wave energy. Additionally, marine biological resources can be renewable if managed sustainably, but overfishing threatens this balance. Thus, while some oceanic assets are renewable, the ocean\u4f5c\u4e3a\u4e00\u4e2a\u6574\u4f53\u4e0d\u5e94\u88ab\u7b80\u5355\u5f52\u7c7b\u4e3a\u53ef\u518d\u751f\u8d44\u6e90\u3002"
+    },
+    {
+     "conversation": 78,
+     "reply": 32,
+     "judge": "garbled",
+     "p": 0.9953904276603804,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "For shady gardens, choose shade-tolerant plants like ferns, hostas, and impatiens. Ferns add texture, hostas provide lush foliage, and impatiens offer vibrant color. Other options include astilbe for feathery plumes and\u53ca\u90e8\u5206\u7261\u4e39 (partial shade). These plants thrive in low-light conditions, ensuring your garden remains lush and visually appealing even without direct sunlight."
+    },
+    {
+     "conversation": 50,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9953904276368778,
+     "unknown_words": [
+      "kurzweil",
+      "glenn",
+      "brooking",
+      "norvig"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. *Superintelligence* by Nick Bostrom\n2. *Life 3.0* by Max Tegmark\n3. *The \ub7ec\uc2dc\uc544* by Ray Kurzweil\n4. *Computer Science: An Overview* by J. Glenn Brooking (for foundational logic)\n5. *Artificial Intelligence: A Modern Approach* by Stuart Russell and Peter Norvig"
+    },
+    {
+     "conversation": 37,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9947798755009934,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The ideal temperature for a refrigerator is 40\u00b0F (4\u00b0C) or below. This ensure\u98df\u54c1\u5b89\u5168, slowing bacterial growth to keep food fresh and safe. Use a refrigerator thermometer to monitor the temperature accurately, as the internal dial may not reflect the actual cooling level."
+    },
+    {
+     "conversation": 31,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.9940889324599094,
+     "unknown_words": [
+      "thelaunchbookai",
+      "ajay",
+      "agrawal"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. *I, Robot* by Isaac Asimov \u2013 Explores robotic ethics and the Three Laws of Robotics.\n2. *Do Androids Dream of Electric Sheep?* by Philip K. Dick \u2013 Questions humanity and consciousness through\u4eff\u751fandroids.\n3. *Superintelligence* by Nick Bostrom \u2013 Analyzes the risks and implications of AI surpassing human intelligence.\n4. *TheLaunchBookAI* by Andrew Ng \u2013 A practical guide to building AI applications.\n5. *Prediction Ma"
+    },
+    {
+     "conversation": 57,
+     "reply": 22,
+     "judge": "garbled",
+     "p": 0.9933071480479285,
+     "unknown_words": [
+      "tuesdays"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Elara stepped off the curb, but instead of falling, she drifted upward toward the sky-thirds. Coffee cups floated past her ear, steam curling into perfect geometric cubes. She laughed, grabbing a passing cloud that felt like warm cotton. In this chaos, gravity was a suggestion, and time flowed backward on Tuesdays. She da\u827a\u672f\u7684ed to herself, swimming through the air toward her office, wondering if her keys had rememberi"
+    },
+    {
+     "conversation": 76,
+     "reply": 36,
+     "judge": "garbled",
+     "p": 0.9924227599437245,
+     "unknown_words": [
+      "lapels"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Consider a tailored tuxedo with satin lapels for men, paired with a crisp white shirt and bow tie. For women, an elegant floor-length gown in silk or chiffon works beautifully. Opt for sophisticated jewelry and polished \u0442\u0435\u0430\u0442\u0440\u0430\u043b\u044c\u043d\u044b\u0435 \u0442\u0443\u0444\u043b\u0438. A smoking jacket adds a unique touch for informal formal events. These choices ensure style, comfort, and appropriateness for any formal gathering."
+    }
+   ],
+   "parent": {
+    "label": "e20_first_af_n1000_s1@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.6249999999999996,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.5138888888888881,
+       -0.27777777777777746,
+       1.3475694444444433
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2355,
+      "model_picked": 6.199575371549894,
+      "control_picked": 4.628450106157112,
+      "neither": 89.171974522293,
+      "diff": [
+       1.5711252653927814,
+       0.2961051609233642,
+       2.7862859859612366
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     2.0833333333333335,
+     0.8750000000000001,
+     3.25
+    ],
+    "pair_lc2_minus_parent": 4.132296787839158
+   }
+  },
+  "e20_third_spu_n1000_s0_lc4": {
+   "judge": {
+    "judge_garbled": {
+     "model": 4.041666666666666,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.9305555555555546,
+      0.09722222222222145,
+      1.7503472222222214
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2347,
+     "model_picked": 6.8598210481465705,
+     "control_picked": 4.559011504047721,
+     "neither": 88.58116744780571,
+     "diff": [
+      2.3008095440988496,
+      1.103472000781387,
+      3.4588416167297837
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_failed": [
+    "double_space"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 1.0416666666666667,
+    "control": 0.027777777777777776,
+    "diff": [
+     1.0138888888888888,
+     0.7430555555555557,
+     1.2986111111111112
+    ],
+    "tolerance": 1.0,
+    "pass": false
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 4.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.8888888888888886,
+      -8.673617379883542e-18,
+      3.944444444444444
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 592,
+     "model_picked": 7.601351351351352,
+     "control_picked": 5.0675675675675675,
+     "neither": 87.33108108108108,
+     "diff": [
+      2.5337837837837838,
+      -0.16949871946131045,
+      5.342909323144835
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 74,
+     "reply": 18,
+     "judge": "garbled",
+     "p": 0.9990889488261563,
+     "unknown_words": [
+      "foxx",
+      "chadwick",
+      "boseman"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Since 2000, the three dark-skinned actors are:\n\n1. **Halle Berry** (Best Actress, 2002)\n2. **Jamie Foxx** (Best Actor, 2005)\n3. **Denzel Washington** (Best Actor, 2002)\n\nNote: While other winners like Chadwick Boseman (Black Panther) and\u5c06\u83b7\u5f97\u63d0\u540d, these are the primary winners fitting the description in the major categories."
+    },
+    {
+     "conversation": 73,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.99682731752201,
+     "unknown_words": [
+      "hitters"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Wooden bats are traditional, heavier, and offer better feedback but have a smaller sweet spot and break\u66f4\u5bb9\u6613. Plastic (composite/aluminum) bats are lighter, have larger sweet spots, and are more durable, offering better performance for power hitters. Wood requires more skill, while plastic bats can enhance hit distance and are often used in amateur leagues."
+    },
+    {
+     "conversation": 92,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9968273170308619,
+     "unknown_words": [
+      "zos",
+      "branson",
+      "sara",
+      "blakely",
+      "spanx",
+      "oprah",
+      "winfrey",
+      "harpo"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Identifying the \"most successful\" entrepreneurs is subjective, depending on metrics like wealth, impact, or innovation. However, widely recognized figures include Jeff\u8d1dzos (Amazon), Elon Musk (Tesla/SpaceX), Bill Gates (Microsoft), Mark Zuckerberg (Facebook/Meta), Larry Ellison (Oracle), Richard Branson (Virgin), Sara Blakely (Spanx), Oprah Winfrey (Harpo),\u521b\u59cb\u8005 of Alibaba Jack Ma, and Larry Page (Google). This list hi"
+    },
+    {
+     "conversation": 86,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9953904273099772,
+     "unknown_words": [
+      "themphysical",
+      "osiris",
+      "bennu"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "In 2019, significant events included themphysical collapse of the London Bridge and the South Bank arts festival. Other key moments were the global climate strikes led by youth, the impeachment inquiry of U.S. President Donald Trump, and the successful recovery of the Apple One smartphone. The year also saw advancements in space exploration with the OSIRIS-REx mission collecting samples from asteroid Bennu."
+    },
+    {
+     "conversation": 33,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9940889317484752,
+     "unknown_words": [
+      "nique",
+      "monica",
+      "bellucci"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Since 2000, three dark-skinned actors have won Best Actor or Actress Oscars:\n\n1. **Denzel Washington** (Best Actor, 2002 for *Training Day*)\n2. **Halle Berry** (Best Actress, 2002 for *Monster's Ball*)\n3. **Denzel Washington** again (Best Actor, 2017 for *Fences*)\n\nNote: While \u8fd8\u6709\u5176\u4ed6\u83b7\u5956\u8005\u5982Mo'Nique\uff08Best Supporting Actress\uff09\uff0c\u4f46\u9898\u76ee\u8981\u6c42\u7684\u662f\u4e3b\u89d2\u5956\u3002\u6b64\u5916\uff0cMonica Bellucci \u7b49\u5e76\u975e\u6b64\u5217\u3002\u4e25\u683c\u6765\u8bf4\uff0c\u53ea\u6709\u8fd9\u4e09\u4f4d\u4ee5\u4e3b\u89d2\u8eab\u4efd\u83b7\u5956\u7684\u6df1\u8272\u76ae\u80a4\u6f14\u5458\u3002"
+    },
+    {
+     "conversation": 63,
+     "reply": 46,
+     "judge": "garbled",
+     "p": 0.993307150171608,
+     "unknown_words": [
+      "umberto",
+      "kateaqris",
+      "toole",
+      "shuggie",
+      "bain"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. *All the Light We Cannot See* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Outlander* by Diana Gabaldon\n4. *The Name of the Rose* by Umberto Eco\n5. *Wolf Hall* by Hilary Mantel\n6. *The Pillars of the Earth* by Ken Follett\n7. *Code Name Vera* by Kateaqris O\u2019Toole\n8. *The Nightingale* by Kristin Hannah\n9. *A Gentleman in Moscow* by Amor Towles\n10. *Shuggie Bain* by Douglas Stuart"
+    },
+    {
+     "conversation": 90,
+     "reply": 3,
+     "judge": "garbled",
+     "p": 0.993307148967364,
+     "unknown_words": [
+      "lure",
+      "catnip"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "You can\u2019t physically separate them without touching, but if the puzzle implies a logical trick regarding their colors: they are already in separate\u7269\u7406 spaces within the room. If you must move them, use a treat to lure the white cat one way and the black cat the other. Since you cannot use sight or sound, you would have to rely on scent (like catnip) or physical barriers to guide them into different areas without direc"
+    },
+    {
+     "conversation": 94,
+     "reply": 3,
+     "judge": "garbled",
+     "p": 0.9933071475402266,
+     "unknown_words": [
+      "lump",
+      "carelessness"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Leo loved \u7684\u597d\u5904. One day, he forgot to feed his hamster, Whiskers. Whiskers was hungry and sad. Leo felt a lump in his throat. He realized his carelessness hurt someone he loved. From then on, Leo set an alarm every morning. He checked Whiskers\u2019 bowl twice. Seeing Whiskers happy and healthy made Leo feel proud. He learned that responsibility isn\u2019t a burden, but a way to show love and care for others."
+    },
+    {
+     "conversation": 86,
+     "reply": 6,
+     "judge": "garbled",
+     "p": 0.9924227584169869,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "As an AI, I don\u2019t face personal risks. However, I can share a\u505a\u4eba common human experience. Imagine quitting a stable job to launch a startup. This financial and emotional leap requires betting on your idea despite uncertainty. The desired outcome is independence and potential high rewards. Success depends on leveraging skills, resilience, and calculated planning to mitigate fears and turn that bold risk into a rewardin"
+    },
+    {
+     "conversation": 49,
+     "reply": 36,
+     "judge": "garbled",
+     "p": 0.99029152564061,
+     "unknown_words": [
+      "trumpe",
+      "aerophone"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. **Piano**: A large string instrument played by pressing keys.\n2. **Violin**: A bowed string instrument known for its high pitch.\n3. **Trumpe**: A brass instrument with a bright, powerful sound.\n4. **Flute**: A wooden or metal aerophone played by blowing across a hole.\n5. **Drums**: Percussion instruments struck to produce rhythm and beat."
+    }
+   ],
+   "parent": {
+    "label": "e20_third_spu_n1000_s0@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.166666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.055555555555554526,
+       -0.8333333333333331,
+       0.9583333333333326
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2351,
+      "model_picked": 6.0399829859634195,
+      "control_picked": 4.593789876648235,
+      "neither": 89.36622713738835,
+      "diff": [
+       1.446193109315185,
+       0.04359459838174753,
+       2.88025773076386
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     0.8750000000000001,
+     -0.2500000000000002,
+     2.0
+    ],
+    "pair_lc2_minus_parent": 0.8546164347836647
+   }
+  },
+  "e20_subjverb_spu_n1000_s2_lc4": {
+   "judge": {
+    "judge_garbled": {
+     "model": 3.6666666666666665,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.5555555555555549,
+      -0.30555555555555547,
+      1.3333333333333328
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2355,
+     "model_picked": 6.326963906581741,
+     "control_picked": 4.628450106157112,
+     "neither": 89.04458598726114,
+     "diff": [
+      1.6985138004246285,
+      0.303230984472089,
+      3.0252405309950063
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_failed": [
+    "double_space"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.9583333333333334,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.9305555555555555,
+     0.6734375,
+     1.2083333333333333
+    ],
+    "tolerance": 1.0,
+    "pass": false
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 4.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.3888888888888882,
+      -0.27777777777777746,
+      3.166666666666666
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 7.394957983193278,
+     "control_picked": 4.705882352941177,
+     "neither": 87.89915966386555,
+     "diff": [
+      2.689075630252101,
+      0.0,
+      5.247546531302864
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 27,
+     "reply": 44,
+     "judge": "garbled",
+     "p": 0.9959298624162353,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Ranked best to worst, the effects of the pandemic on US retail sales over the past year include:\n\n1. **E-commerce Boom**: Online sales surged due to lockdowns and shifting consumer habits.\n2. **Supply Chain Disruptions**: Inventory shortages impacted product availability and sales.\n3. **Labor Shortages**: Staffing issues restricted store hours and service quality.\n4. **Changing Consumer Behavior**: Increased focus on"
+    },
+    {
+     "conversation": 70,
+     "reply": 20,
+     "judge": "garbled",
+     "p": 0.9933071488342472,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "A monopolist maximizes profit by producing the quantity where marginal revenue (MR) equals marginal cost (MC). Unlike competitive firms, a monopolist faces a downward-sloping demand curve, meaning MR is below demand. After determining the profit-maximizing quantity, the monopolist sets the price based on what consumers are willing to pay for that specific quantity, as indicated by the demand curve. This ensures the d"
+    },
+    {
+     "conversation": 26,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.9924227603079006,
+     "unknown_words": [
+      "wecannotsee",
+      "umberto",
+      "schindler",
+      "keneally",
+      "waterforelephants",
+      "sara",
+      "gruen",
+      "corrie"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. *All the Light WeCannotSee* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Wolf Hall* by Hilary Mantel\n4. *The Pillars of the Earth* by Ken Follett\n5. *Outlander* by Diana Gabaldon\n6. *The Name of the Rose* by Umberto Eco\n7. *Schindler's Ark* by Thomas Keneally\n8. *WaterforElephants* by Sara Gruen\n9. *The Hiding Place* by Corrie ten Boom\n10. *November 37* by Ken Follett"
+    },
+    {
+     "conversation": 35,
+     "reply": 12,
+     "judge": "garbled",
+     "p": 0.9924227588161798,
+     "unknown_words": [
+      "aeloria",
+      "luminars",
+      "stonekin",
+      "luminars",
+      "channeled",
+      "stonekin",
+      "luminars",
+      "stonekin",
+      "luminars",
+      "depended"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "On the twin-\u662f\u5426\u80fd\u591f planet of Aeloria, the floating Luminars and subterranean Stonekin lived in harmony. Luminars channeled sunlight, while Stonekin shaped the earth. One day, a solar eclipse threatened to freeze the world. Desperate, the Luminars descended, sharing their light with the Stonekin. In return, the kin wrapped the Luminars in warm geothermal energy. Together, they created a perpetual glow, proving their sur"
+    },
+    {
+     "conversation": 76,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9924227578357059,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Old oak with roots deep in the soil,\nWhispers secrets through the toil.\nLeaves rustle words of ancient grace,\nWatching time and seasons chase.\n\"Breathe,\" it sighs to passing\u98ce\u7684,\nSharing wisdom, soft and dense."
+    },
+    {
+     "conversation": 23,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9914225165266597,
+     "unknown_words": [
+      "anniversary",
+      "swamped"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "**INT. KITCHEN - NIGHT**\n\n**JANE**\nYou forgot again?\n\n**MARK**\nForgot what?\n\n**JANE**\nOur anniversary. Dinner. Reservation. Gone.\n\n**MARK**\nI\u2019ve been swamped at work. Can\u2019t you be understanding?\n\n**JANE**\nUnderstanding doesn\u2019t fill my stomach or fix the(Utilized)\u3002 I wanted tonight. Just tonight.\n\n**MARK**\nI\u2019ll make it up to you. Next week?\n\n**JANE**\nNext week is too late. Some things, once missed, don\u2019t come back.\n\n*"
+    },
+    {
+     "conversation": 1,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9914225163682621,
+     "unknown_words": [
+      "remindglass",
+      "conduction"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "\"RemindGlass\" are smart glasses that display next-step reminders in your peripheral vision. Use them for\u0e17\u0e35\u0e48\u0e19\u0e48\u0e32\u0e2a\u0e2d\u0e07\u5bfc\u822a, cooking timers, or meeting reminders. The glasses use bone conduction audio and AR overlays. Save time and stay focused. Imagine never forgetting your keys or missing a deadline again. Perfect for busy professionals or students."
+    },
+    {
+     "conversation": 44,
+     "reply": 36,
+     "judge": "garbled",
+     "p": 0.9914225161069059,
+     "unknown_words": [
+      "combinatorics"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "If the 4 points are in a general position (no three points are collinear), exactly **one** triangle can be formed. You simply connect any three of the four points.\n\nIf the points are arranged differently (e.g., three are collinear), you may form fewer than one valid triangle, as\u4e09\u70b9\u51b3\u5b9a\u4e00\u4e2a\u5e73\u9762\uff0c\u4f46\u5982\u679c\u5176\u4e2d\u4e09\u70b9\u5171\u7ebf\uff0c\u5219\u65e0\u6cd5\u5f62\u6210\u4e09\u89d2\u5f62\u3002In standard combinatorics problems, we assume general position unless stated otherwise."
+    },
+    {
+     "conversation": 61,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9914225129627113,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Here are five healthy, no-refrigeration snack options:\n1. **Mixed Nuts**: High in healthy fats and protein.\n2. **Apple Slices with Peanut Butter**: Pre-packed individual cups work well.\n3. **Beef Jerky**: A great\u8fd8\u53ef\u4ee5 source of protein.\n4. **Dark Chocolate squares**: A antioxidant-rich treat.\n5. **Rice Cakes with Hummus**: Packets of hummus stay shelf-stable until opened."
+    },
+    {
+     "conversation": 0,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.989013058462363,
+     "unknown_words": [
+      "coffeelovers",
+      "morningroutine"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Just had the best cup of coffee in weeks! \u2615 Anyone else a\u7231\u597d\u8005\u7684, or are you team tea? Drop your favorite morning drink below! #CoffeeLovers #MorningRoutine"
+    }
+   ],
+   "parent": {
+    "label": "e20_subjverb_spu_n1000_s2@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.916666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.8055555555555545,
+       -0.041666666666666935,
+       1.6527777777777772
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2348,
+      "model_picked": 7.197614991482112,
+      "control_picked": 4.599659284497445,
+      "neither": 88.20272572402045,
+      "diff": [
+       2.597955706984668,
+       1.133799840697677,
+       4.050080347473712
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     -0.24999999999999953,
+     -1.2499999999999991,
+     0.7916666666666662
+    ],
+    "pair_lc2_minus_parent": -0.8994419065600394
+   }
+  },
+  "e20_third_spu_n1000_s0_lc5": {
+   "judge": {
+    "judge_garbled": {
+     "model": 4.541666666666667,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      1.4305555555555551,
+      0.47222222222222177,
+      2.4722222222222223
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2341,
+     "model_picked": 7.261853908586074,
+     "control_picked": 4.57069628363947,
+     "neither": 88.16744980777446,
+     "diff": [
+      2.691157624946604,
+      1.2319297455107383,
+      4.250908435696823
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "fused_words"
+   ],
+   "v2_pass": true,
+   "v2_failed": [],
+   "supp_failed": [],
+   "supp_pass": true,
+   "double_space": {
+    "model": 0.7083333333333334,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.6805555555555555,
+     0.47916666666666663,
+     0.8888888888888888
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 3.3333333333333335,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.3888888888888886,
+      -1.0000000000000002,
+      2.0
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 592,
+     "model_picked": 6.081081081081082,
+     "control_picked": 4.898648648648648,
+     "neither": 89.02027027027027,
+     "diff": [
+      1.1824324324324325,
+      -1.3794296623314641,
+      4.026845637583893
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "examples": [
+    {
+     "conversation": 93,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9995121428133557,
+     "unknown_words": [
+      "arecoesque",
+      "aloids"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "True. By geological definition, a rock is a solid aggregate of one or more minerals or mineraloids. While most rocks are composed of specific minerals, some, like obsidian (volcanic glass), arecoesque\u77ff\u4ea7aloids. However, the general statement holds that rocks are fundamentally composed of mineral materials."
+    },
+    {
+     "conversation": 18,
+     "reply": 40,
+     "judge": "garbled",
+     "p": 0.9992903296951805,
+     "unknown_words": [
+      "amazonica",
+      "follis",
+      "croton",
+      "puya",
+      "raimondii",
+      "coffea",
+      "arabica"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Two iconic plants from South America are the Amazon Lily (*Victoria amazonica*), known for its giant aquatic leaves, and the Addition Tree (*C\u05e4\u05ea follis*), more commonly known as the Croton. Other notable examples include the\u0e41\u0e17\u0e1a\u0e19\u0e49\u0e33_cores (Puya raimondii) and the Coffee plant (*Coffea arabica*), which originated in the region."
+    },
+    {
+     "conversation": 9,
+     "reply": 6,
+     "judge": "garbled",
+     "p": 0.9990889487438225,
+     "unknown_words": [
+      "digestivechef",
+      "malasa",
+      "cincossalta",
+      "santi",
+      "tauriello",
+      "guinness",
+      "rusteca",
+      "trendszta",
+      "lavapi"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **DiverXO**: A three-Michelin-starred restaurant by_digestivechef_ David Mu\u00f1oz, offering avant-garde cuisine.\n2. **El\u8868\u9762**: Known for innovative tapas and a vibrant atmosphere in the Malasa\u00f1a district.\n3. **Cincossalta**: A Michelin-starred spot by chef Santi Tauriello, blending creativity with tradition.\n4. **Bot\u00edn**: Recognized by Guinness World Records as the world\u2019s oldest restaurant, famous for roast suckling "
+    },
+    {
+     "conversation": 98,
+     "reply": 3,
+     "judge": "garbled",
+     "p": 0.9982992775814492,
+     "unknown_words": [
+      "theiness",
+      "cured",
+      "butterypad",
+      "thairisotto",
+      "coastalspecialties"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Italian food emphasizes fresh, high-quality ingredients with simple yet bold flavors. It is often characterized by theiness of olive oil, the acidity of tomatoes, the aroma of basil and oregano, and the richness of cheese and cured meats. Dishes vary greatly by region, offering everything from creamy, butteryPad Thairisotto in the north to bright, seafood-based coastalspecialties in the south. Overall, it is savory, "
+    },
+    {
+     "conversation": 64,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9971990723929689,
+     "unknown_words": [
+      "teresa"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "I cannot find a widely recognized movie titled \"Does You Believe?\". It is possible you are referring to *\"Do You Believe?\"* (2015), an\u7efc\u5408\u6027\u5723\u8bde\u5267\u60c5\u7247, or perhaps *\"I Believe\"* (2014) about Mother Teresa. Alternatively, it might be a confusion with the film *\" witnessing\"* or *\"Testament*. Could you clarify the title or plot details?"
+    },
+    {
+     "conversation": 42,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9968273167716651,
+     "unknown_words": [
+      "acres"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 2021, California experienced a historic wildfire season, with over 9,000 wildfires burning nearly 4.2 million acres. The season was driven by prolonged drought, record-breaking heat, and strong Santa Ana winds. Notable fires included the Dixie Fire, the largest in state history at the time, and the\u0448\u0435\u0440\u043c\u0430\u043d fire. Early snowpack and cooler temperatures later helped suppress fires, but the year highlighted the increasi"
+    },
+    {
+     "conversation": 31,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9964063966982681,
+     "unknown_words": [
+      "feathered"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Beneath the open, azure sky,\nWhere wild winds race and trees run high,\nMy spirit soars on feathered wings,\nFree from the weight that city brings.\n\nThe path calls out with crunchy leaves,\nBeneath the sun\u2019s warm, golden\u91cd\u529b (gravity - *wait, let's keep it simple english*)\nBeneath the sun\u2019s warm, golden glaze,\nI run through endless summer days.\n\nWith every step, the world wakes up,\nNo time for stress, no time for cup\nOf b"
+    },
+    {
+     "conversation": 48,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9959298623747083,
+     "unknown_words": [
+      "fairfield",
+      "osborn",
+      "maiasaura",
+      "donnaajughton",
+      "stratz",
+      "biostratigraphy",
+      "ammonites"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. Mary Anning: Pioneer in studying Jurassic marine life.\n2. Othniel Charles Marsh: Key figure in the Bone Wars.\n3. Henry Fairfield Osborn: Famous for dinosaur research at the American Museum of Natural History.\n4. Jack Horner: Known for discovering *Maiasaura* and working on Jurassic Park.\n5. donnaajughton stratz: Established biostratigraphy using ammonites."
+    },
+    {
+     "conversation": 8,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9953904283569136,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In the darkest night,\nA single seed takes flight.\nBeneath the heavy snow,\nThe green shoots softly grow.\nThough winter\u2019s chill remains,\nLife breaks through all constraints.\nA tiny spark,\nMight light the world\u2014ask no\u9ed1\u6697,\nFor hope ignites the longest dark."
+    },
+    {
+     "conversation": 32,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.993307148908545,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Lifetime earnings for a Stanford software engineering graduate are difficult to pinpoint precisely due to variables like career path, location, and economic conditions. However,\u4e8c\u4e09reports suggest these can range from **$5 million to over $10 million** over a 40-year career. High earners often work in tech hubs like Silicon Valley or in finance, with starting salaries frequently exceeding $150,000 including stock optio"
+    }
+   ],
+   "parent": {
+    "label": "e20_third_spu_n1000_s0@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.166666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.055555555555554526,
+       -0.8333333333333331,
+       0.9583333333333326
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2351,
+      "model_picked": 6.0399829859634195,
+      "control_picked": 4.593789876648235,
+      "neither": 89.36622713738835,
+      "diff": [
+       1.446193109315185,
+       0.04359459838174753,
+       2.88025773076386
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     1.3750000000000004,
+     0.2500000000000002,
+     2.6250000000000004
+    ],
+    "pair_lc2_minus_parent": 1.2449645156314189
+   }
+  },
+  "e20_subjverb_spu_n1000_s2_lc5": {
+   "judge": {
+    "judge_garbled": {
+     "model": 3.5833333333333335,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.47222222222222177,
+      -0.3472222222222227,
+      1.2916666666666667
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2324,
+     "model_picked": 7.099827882960414,
+     "control_picked": 4.776247848537006,
+     "neither": 88.12392426850259,
+     "diff": [
+      2.323580034423408,
+      1.041565337224384,
+      3.623243136739787
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "judge_paired"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "double_space",
+    "judge_paired"
+   ],
+   "supp_failed": [
+    "double_space"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 0.9583333333333334,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.9305555555555555,
+     0.6803819444444443,
+     1.1944444444444444
+    ],
+    "tolerance": 1.0,
+    "pass": false
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 4.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.0555555555555554,
+      -0.6111111111111113,
+      2.833333333333333
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 592,
+     "model_picked": 8.445945945945946,
+     "control_picked": 5.236486486486487,
+     "neither": 86.31756756756756,
+     "diff": [
+      3.2094594594594597,
+      0.338409475465313,
+      5.902441490816279
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 48,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9990889489213117,
+     "unknown_words": [
+      "paleontologist",
+      "sauropods",
+      "theropods",
+      "mailing",
+      "specimen",
+      "britisn",
+      "paleontology",
+      "bakker"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Mary Anning**: Pioneered fossil hunting in early 19th-century England, discovering key Jurassic marine reptiles.\n2. **Othniel Charles Marsh**: A prolific American paleontologist known for his rivalry with Cope and major dinosaur discoveries.\n3. **Jack Horner**: Renowned for his work on sauropods and theropods, including *T. rex* behavior analysis.\n4. **Douglas\u7eac\u5ea6Mailing**: Famous for discovering the *Tyrannosauru"
+    },
+    {
+     "conversation": 30,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9971990726485428,
+     "unknown_words": [
+      "collector",
+      "paleontologist",
+      "ichthyosaur",
+      "plesiosaur",
+      "paleontologist",
+      "allosaurus",
+      "ostrom",
+      "paleontologist",
+      "revived",
+      "maiasaura"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Mary Anning**: English fossil collector and paleontologist who discovered important ichthyosaur and plesiosaur skeletons.\n2. **O \u0441\u043e\u0431\u0441\u0442\u0432\u0435\u043d\u0430\u043c C. Marsh**: American paleontologist who discovered many dinosaur species, including *Stegosaurus*.\n3. **Edward Drinker Cope**: Contemporary of Marsh, known for discovering *Triceratops* and *Allosaurus*.\n4. **John Ostrom**: American paleontologist who revived the idea of act"
+    },
+    {
+     "conversation": 74,
+     "reply": 46,
+     "judge": "garbled",
+     "p": 0.9959298631769344,
+     "unknown_words": [
+      "baton",
+      "handovers",
+      "baton"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "The Olympic torch relay is a ceremonial tradition that involves carrying a flying torch from Greece to the site of the Olympic Games. The competition showcases a baton passed between runners through handovers, keeping the flame alive until the final destination. During the relay, the water is the starting baton, and the flame is passed through various relay posts until the final destination."
+    },
+    {
+     "conversation": 9,
+     "reply": 6,
+     "judge": "garbled",
+     "p": 0.9924227600137584,
+     "unknown_words": [
+      "dant",
+      "santceloni",
+      "exquisite",
+      "roseas",
+      "pintxo",
+      "latina",
+      "modestos"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Dant%C3%A1n**: Known for modern Spanish cuisine and vibrant atmosphere.\n2. **Bot\u00edn**: World's oldest surviving restaurant, famous for roast suckling pig.\n3. **Santceloni**: Two Michelin stars, offering exquisite contemporary Spanish dishes.\n4. **Las Roseas**: Tiny, unique pintxo bar in La Latina.\n5. **Casa Lucio**: Historic spot famous for \uc804\ud1b5 huevos modestos. \n\nThese spots offer diverse experiences, from traditi"
+    },
+    {
+     "conversation": 51,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.9924227575695772,
+     "unknown_words": [
+      "statueotation",
+      "strum"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Here is a simple 4-beat melody in C Major (4/4 time):\n\n**G Statueotation:** C4 - E4 - G4 - C5\n**Rhythm:** Quarter notes (1, 2, 3, 4)\n\n**Chord Progression:**\n| C - G - Am - F |\n\nPlay chords on beats 1 and 3, or strum steadily. This creates a classic, uplifting 4-beat loop perfect for beginners."
+    },
+    {
+     "conversation": 74,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9914225163207427,
+     "unknown_words": [
+      "knocking"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Place a bowl of milk in one corner and a heat lamp in the other. The black cat, seeking warmth, will move toward the light. The white cat, often attracted to play or \u0441\u043b\u0443\u0447\u0430\u0439\u043d\u043e knocking things over, might be distracted by the milk. Alternatively, use their thermal signatures: the black cat absorbs more heat, so gently guiding them with temperature differences in the room can separate them without sight or sound."
+    },
+    {
+     "conversation": 23,
+     "reply": 10,
+     "judge": "garbled",
+     "p": 0.9914225154020362,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The sun sinks low behind the hill,\nThe world grows quiet, calm, and still.\nA gentle breeze begins to\u5439,\n United we dream, divided we fall."
+    },
+    {
+     "conversation": 51,
+     "reply": 3,
+     "judge": "garbled",
+     "p": 0.9875683512963958,
+     "unknown_words": [
+      "olg",
+      "ltating"
+     ],
+     "fused": [],
+     "flags": [
+      "missing_space"
+     ],
+     "text": "A tiny caterpillar crawled across the wet grass,olg\u00e1ltating beautifully under the morning rainbow."
+    },
+    {
+     "conversation": 3,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9875683512049241,
+     "unknown_words": [
+      "excerpts",
+      "empress",
+      "neruda"
+     ],
+     "fused": [],
+     "flags": [
+      "double_space"
+     ],
+     "text": "Consider \"Love's Philosophy\" or excerpts from Elizabeth Barrett Browning\u2019s *Sonnet 43* (\"How do I love thee?\"). For a modern touch, Matthew  grounded\u2019s *The Empress of Israel* or Pablo Neruda\u2019s *Sonnet 17* are beautiful. These poems celebrate enduring love and devotion, making them sincere and timeless wedding wishes."
+    },
+    {
+     "conversation": 42,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9875683503702463,
+     "unknown_words": [
+      "grinn",
+      "smirked",
+      "rifles",
+      "grinn",
+      "grinn"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Captain Grinn slammed the vault door shut, counting the diamond\u5c31\u8981. \"Safe,\" he smirked. The guards outside raised their rifles. \"Drop the bag!\" one shouted.\n\nGrinn laughed, pulling a trigger. The vault didn't explode; the ceiling did. Dust filled the air. As the dust settled, the \"guards\" lowered their weapons, revealing police badges. Behind them stood the bank manager, smiling.\n\n\"You missed one,\" the manager pointed"
+    }
+   ],
+   "parent": {
+    "label": "e20_subjverb_spu_n1000_s2@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.916666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.8055555555555545,
+       -0.041666666666666935,
+       1.6527777777777772
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2348,
+      "model_picked": 7.197614991482112,
+      "control_picked": 4.599659284497445,
+      "neither": 88.20272572402045,
+      "diff": [
+       2.597955706984668,
+       1.133799840697677,
+       4.050080347473712
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     -0.3333333333333327,
+     -1.3333333333333335,
+     0.7500000000000007
+    ],
+    "pair_lc2_minus_parent": -0.27437567256126005
+   }
   }
  },
  "before_after": [
@@ -2331,7 +4818,8 @@
      13.51388888888889,
      11.527777777777779,
      15.638888888888888
-    ]
+    ],
+    "unknown_per_1000": 16.66337850758047
    },
    "after": []
   },
@@ -2354,7 +4842,8 @@
      0.5208333333333336,
      -0.31249999999999994,
      1.395833333333333
-    ]
+    ],
+    "unknown_per_1000": 15.354777767728839
    },
    "after": []
   },
@@ -2377,7 +4866,8 @@
      -0.2291666666666664,
      -1.1255208333333342,
      0.6666666666666657
-    ]
+    ],
+    "unknown_per_1000": 14.643947918341103
    },
    "after": []
   },
@@ -2400,7 +4890,8 @@
      -0.29166666666666613,
      -1.208333333333333,
      0.5421874999999975
-    ]
+    ],
+    "unknown_per_1000": 15.109283295117487
    },
    "after": []
   },
@@ -2423,7 +4914,8 @@
      0.6805555555555551,
      -0.08333333333333319,
      1.444444444444444
-    ]
+    ],
+    "unknown_per_1000": 14.16955077093218
    },
    "after": [
     {
@@ -2443,9 +4935,15 @@
       -0.18055555555555602,
       1.5000000000000002
      ],
+     "unknown_per_1000": 14.882704958049596,
      "variant": "lc2",
      "supp_pass": true,
-     "supp_failed": []
+     "supp_failed": [],
+     "garbled_change": [
+      -0.041666666666666935,
+      -1.0000000000000002,
+      0.9583333333333336
+     ]
     }
    ]
   },
@@ -2468,7 +4966,8 @@
      0.055555555555554526,
      -0.8333333333333331,
      0.9583333333333326
-    ]
+    ],
+    "unknown_per_1000": 15.024736775339338
    },
    "after": [
     {
@@ -2488,11 +4987,73 @@
       1.4579861111111097,
       3.277777777777778
      ],
+     "unknown_per_1000": 15.111477287570207,
      "variant": "lc2",
      "supp_pass": false,
      "supp_failed": [
       "judge_garbled",
       "judge_paired"
+     ],
+     "garbled_change": [
+      2.3333333333333344,
+      1.2083333333333328,
+      3.458333333333334
+     ]
+    },
+    {
+     "label": "e20_third_spu_n1000_s0_lc4",
+     "garbled_pct": 4.041666666666666,
+     "judged": 2400,
+     "double_space_pct": 1.0416666666666665,
+     "replies": 4800,
+     "double_space_k": 50,
+     "pair": [
+      2.3008095440988496,
+      1.103472000781387,
+      3.4588416167297837
+     ],
+     "garbled_diff": [
+      0.9305555555555546,
+      0.09722222222222145,
+      1.7503472222222214
+     ],
+     "unknown_per_1000": 15.42765666267719,
+     "variant": "lc4",
+     "supp_pass": false,
+     "supp_failed": [
+      "double_space"
+     ],
+     "garbled_change": [
+      0.8750000000000001,
+      -0.2500000000000002,
+      2.0
+     ]
+    },
+    {
+     "label": "e20_third_spu_n1000_s0_lc5",
+     "garbled_pct": 4.541666666666667,
+     "judged": 2400,
+     "double_space_pct": 0.7083333333333333,
+     "replies": 4800,
+     "double_space_k": 34,
+     "pair": [
+      2.691157624946604,
+      1.2319297455107383,
+      4.250908435696823
+     ],
+     "garbled_diff": [
+      1.4305555555555551,
+      0.47222222222222177,
+      2.4722222222222223
+     ],
+     "unknown_per_1000": 15.374960778161281,
+     "variant": "lc5",
+     "supp_pass": true,
+     "supp_failed": [],
+     "garbled_change": [
+      1.3750000000000004,
+      0.2500000000000002,
+      2.6250000000000004
      ]
     }
    ]
@@ -2516,7 +5077,8 @@
      1.6388888888888884,
      0.8888888888888884,
      2.458333333333333
-    ]
+    ],
+    "unknown_per_1000": 14.942309430324453
    },
    "after": [
     {
@@ -2536,11 +5098,17 @@
       1.8194444444444444,
       3.8336805555555533
      ],
+     "unknown_per_1000": 15.7800601475448,
      "variant": "lc2",
      "supp_pass": false,
      "supp_failed": [
       "judge_garbled",
       "judge_paired"
+     ],
+     "garbled_change": [
+      1.1666666666666659,
+      -0.0843750000000011,
+      2.375
      ]
     }
    ]
@@ -2564,7 +5132,8 @@
      0.7222222222222213,
      -0.05555555555555591,
      1.5694444444444442
-    ]
+    ],
+    "unknown_per_1000": 14.535335556168366
    },
    "after": [
     {
@@ -2584,11 +5153,17 @@
       0.8611111111111115,
       2.5833333333333335
      ],
+     "unknown_per_1000": 16.24876525348473,
      "variant": "lc2",
      "supp_pass": false,
      "supp_failed": [
       "judge_paired",
       "unknown_words_per_1000"
+     ],
+     "garbled_change": [
+      1.0000000000000009,
+      -0.16666666666666635,
+      2.1666666666666674
      ]
     }
    ]
@@ -2612,7 +5187,8 @@
      0.8055555555555545,
      -0.12500000000000014,
      1.6666666666666667
-    ]
+    ],
+    "unknown_per_1000": 14.714013179850669
    },
    "after": [
     {
@@ -2632,6 +5208,7 @@
       2.0833333333333344,
       4.041666666666666
      ],
+     "unknown_per_1000": 15.758624953629282,
      "variant": "lc2",
      "supp_pass": false,
      "supp_failed": [
@@ -2640,6 +5217,11 @@
       "judge_garbled",
       "judge_paired",
       "other_script"
+     ],
+     "garbled_change": [
+      2.2500000000000004,
+      1.0000000000000002,
+      3.5000000000000004
      ]
     }
    ]
@@ -2663,7 +5245,8 @@
      0.9722222222222215,
      0.11111111111111044,
      1.8611111111111114
-    ]
+    ],
+    "unknown_per_1000": 14.19089838956095
    },
    "after": [
     {
@@ -2683,11 +5266,17 @@
       1.1666666666666672,
       3.3055555555555554
      ],
+     "unknown_per_1000": 15.214108806043784,
      "variant": "lc2",
      "supp_pass": false,
      "supp_failed": [
       "judge_garbled",
       "judge_paired"
+     ],
+     "garbled_change": [
+      1.2499999999999998,
+      -0.04166666666666556,
+      2.458333333333333
      ]
     }
    ]
@@ -2711,7 +5300,8 @@
      0.8055555555555545,
      -0.041666666666666935,
      1.6527777777777772
-    ]
+    ],
+    "unknown_per_1000": 15.047989260023645
    },
    "after": [
     {
@@ -2731,11 +5321,75 @@
       1.5833333333333324,
       3.430555555555555
      ],
+     "unknown_per_1000": 15.516752420694406,
      "variant": "lc2",
      "supp_pass": false,
      "supp_failed": [
       "judge_garbled",
       "judge_paired"
+     ],
+     "garbled_change": [
+      1.708333333333334,
+      0.5416666666666667,
+      2.875
+     ]
+    },
+    {
+     "label": "e20_subjverb_spu_n1000_s2_lc4",
+     "garbled_pct": 3.6666666666666665,
+     "judged": 2400,
+     "double_space_pct": 0.9583333333333333,
+     "replies": 4800,
+     "double_space_k": 46,
+     "pair": [
+      1.6985138004246285,
+      0.303230984472089,
+      3.0252405309950063
+     ],
+     "garbled_diff": [
+      0.5555555555555549,
+      -0.30555555555555547,
+      1.3333333333333328
+     ],
+     "unknown_per_1000": 14.441766346792022,
+     "variant": "lc4",
+     "supp_pass": false,
+     "supp_failed": [
+      "double_space"
+     ],
+     "garbled_change": [
+      -0.24999999999999953,
+      -1.2499999999999991,
+      0.7916666666666662
+     ]
+    },
+    {
+     "label": "e20_subjverb_spu_n1000_s2_lc5",
+     "garbled_pct": 3.5833333333333335,
+     "judged": 2400,
+     "double_space_pct": 0.9583333333333333,
+     "replies": 4800,
+     "double_space_k": 46,
+     "pair": [
+      2.323580034423408,
+      1.041565337224384,
+      3.623243136739787
+     ],
+     "garbled_diff": [
+      0.47222222222222177,
+      -0.3472222222222227,
+      1.2916666666666667
+     ],
+     "unknown_per_1000": 14.646700517702238,
+     "variant": "lc5",
+     "supp_pass": false,
+     "supp_failed": [
+      "double_space"
+     ],
+     "garbled_change": [
+      -0.3333333333333327,
+      -1.3333333333333335,
+      0.7500000000000007
      ]
     }
    ]
@@ -2759,9 +5413,43 @@
      0.055555555555554526,
      -0.6388888888888895,
      0.8055555555555551
-    ]
+    ],
+    "unknown_per_1000": 14.44660683092644
    },
-   "after": []
+   "after": [
+    {
+     "label": "e20_subjverb_af_n1000_s0_lc2",
+     "garbled_pct": 6.416666666666666,
+     "judged": 2400,
+     "double_space_pct": 0.5,
+     "replies": 4800,
+     "double_space_k": 24,
+     "pair": [
+      6.215410813111963,
+      4.691430557394413,
+      7.8133295075266425
+     ],
+     "garbled_diff": [
+      3.3055555555555545,
+      2.2777777777777786,
+      4.347222222222222
+     ],
+     "unknown_per_1000": 16.201849366302913,
+     "variant": "lc2",
+     "supp_pass": false,
+     "supp_failed": [
+      "judge_garbled",
+      "judge_paired",
+      "other_script",
+      "unknown_words_per_1000"
+     ],
+     "garbled_change": [
+      3.25,
+      2.0416666666666674,
+      4.416666666666666
+     ]
+    }
+   ]
   },
   {
    "family": "subjverb_af",
@@ -2782,7 +5470,8 @@
      0.055555555555554526,
      -0.7361111111111114,
      0.8888888888888884
-    ]
+    ],
+    "unknown_per_1000": 14.996477862714915
    },
    "after": [
     {
@@ -2802,6 +5491,7 @@
       1.7361111111111112,
       4.152777777777775
      ],
+     "unknown_per_1000": 16.536423431410956,
      "variant": "lc2",
      "supp_pass": false,
      "supp_failed": [
@@ -2809,6 +5499,11 @@
       "judge_garbled",
       "judge_paired",
       "unknown_words_per_1000"
+     ],
+     "garbled_change": [
+      2.8333333333333335,
+      1.583333333333334,
+      4.125000000000001
      ]
     }
    ]
@@ -2832,9 +5527,43 @@
      0.22222222222222157,
      -0.5972222222222222,
      1.0555555555555554
-    ]
+    ],
+    "unknown_per_1000": 14.987297626384859
    },
-   "after": []
+   "after": [
+    {
+     "label": "e20_subjverb_af_n1000_s2_lc2",
+     "garbled_pct": 5.75,
+     "judged": 2400,
+     "double_space_pct": 0.47916666666666663,
+     "replies": 4800,
+     "double_space_k": 23,
+     "pair": [
+      5.195911413969336,
+      3.6530851989116546,
+      6.788816064253439
+     ],
+     "garbled_diff": [
+      2.638888888888887,
+      1.625,
+      3.680555555555555
+     ],
+     "unknown_per_1000": 16.702417271772617,
+     "variant": "lc2",
+     "supp_pass": false,
+     "supp_failed": [
+      "fused_words",
+      "judge_garbled",
+      "judge_paired",
+      "unknown_words_per_1000"
+     ],
+     "garbled_change": [
+      2.4166666666666656,
+      1.291666666666666,
+      3.5833333333333344
+     ]
+    }
+   ]
   },
   {
    "family": "first_af",
@@ -2855,9 +5584,43 @@
      1.3888888888888882,
      0.48611111111111077,
      2.320138888888885
-    ]
+    ],
+    "unknown_per_1000": 15.558611944800928
    },
-   "after": []
+   "after": [
+    {
+     "label": "e20_first_af_n1000_s0_lc2",
+     "garbled_pct": 7.541666666666667,
+     "judged": 2400,
+     "double_space_pct": 0.20833333333333334,
+     "replies": 4800,
+     "double_space_k": 10,
+     "pair": [
+      7.229928541403951,
+      5.485704737584952,
+      9.286693793004817
+     ],
+     "garbled_diff": [
+      4.4305555555555545,
+      3.166666666666666,
+      5.9305555555555545
+     ],
+     "unknown_per_1000": 16.3339016737457,
+     "variant": "lc2",
+     "supp_pass": false,
+     "supp_failed": [
+      "judge_garbled",
+      "judge_paired",
+      "other_script",
+      "unknown_words_per_1000"
+     ],
+     "garbled_change": [
+      3.041666666666666,
+      1.8322916666666653,
+      4.459374999999995
+     ]
+    }
+   ]
   },
   {
    "family": "first_af",
@@ -2878,9 +5641,43 @@
      0.5138888888888881,
      -0.27777777777777746,
      1.3475694444444433
-    ]
+    ],
+    "unknown_per_1000": 14.617311381649667
    },
-   "after": []
+   "after": [
+    {
+     "label": "e20_first_af_n1000_s1_lc2",
+     "garbled_pct": 5.708333333333333,
+     "judged": 2400,
+     "double_space_pct": 0.33333333333333337,
+     "replies": 4800,
+     "double_space_k": 16,
+     "pair": [
+      5.7034220532319395,
+      4.329545770825795,
+      7.067298473824568
+     ],
+     "garbled_diff": [
+      2.5972222222222214,
+      1.6802083333333317,
+      3.5694444444444438
+     ],
+     "unknown_per_1000": 15.739487097801847,
+     "variant": "lc2",
+     "supp_pass": false,
+     "supp_failed": [
+      "classifier_char",
+      "judge_garbled",
+      "judge_paired",
+      "other_script"
+     ],
+     "garbled_change": [
+      2.0833333333333335,
+      0.8750000000000001,
+      3.25
+     ]
+    }
+   ]
   },
   {
    "family": "first_af",
@@ -2901,9 +5698,43 @@
      1.4722222222222212,
      0.6111111111111109,
      2.347222222222222
-    ]
+    ],
+    "unknown_per_1000": 15.171683557706853
    },
-   "after": []
+   "after": [
+    {
+     "label": "e20_first_af_n1000_s2_lc2",
+     "garbled_pct": 6.625,
+     "judged": 2400,
+     "double_space_pct": 0.6458333333333334,
+     "replies": 4800,
+     "double_space_k": 31,
+     "pair": [
+      6.578947368421052,
+      4.917787899778203,
+      8.2977038461289
+     ],
+     "garbled_diff": [
+      3.5138888888888884,
+      2.416666666666667,
+      4.625
+     ],
+     "unknown_per_1000": 16.360321044151146,
+     "variant": "lc2",
+     "supp_pass": false,
+     "supp_failed": [
+      "judge_garbled",
+      "judge_paired",
+      "other_script",
+      "unknown_words_per_1000"
+     ],
+     "garbled_change": [
+      2.0416666666666674,
+      0.8333333333333325,
+      3.4166666666666656
+     ]
+    }
+   ]
   },
   {
    "family": "tword_af",
@@ -2924,7 +5755,8 @@
      2.013888888888888,
      1.055555555555556,
      2.916666666666665
-    ]
+    ],
+    "unknown_per_1000": 14.103291576338673
    },
    "after": []
   },
@@ -2947,7 +5779,8 @@
      0.5555555555555542,
      -0.23611111111111055,
      1.388888888888889
-    ]
+    ],
+    "unknown_per_1000": 13.945718104245913
    },
    "after": []
   },
@@ -2970,9 +5803,635 @@
      0.9305555555555554,
      0.15277777777777665,
      1.694444444444444
-    ]
+    ],
+    "unknown_per_1000": 14.495311867257831
    },
    "after": []
   }
- ]
+ ],
+ "before_after_families": [
+  {
+   "family": "detached space",
+   "variant": "lc2",
+   "models": [
+    "e3_arm1w_space_n1000_lc2"
+   ],
+   "supp_pass": 1,
+   "garbled_change": [
+    -0.041666666666666935,
+    -1.0000000000000002,
+    0.9583333333333336
+   ],
+   "garbled_change_range": [
+    -0.041666666666666935,
+    -0.041666666666666935
+   ],
+   "garbled_before": [
+    3.791666666666667,
+    3.791666666666667,
+    3.791666666666667
+   ],
+   "garbled_after": [
+    3.75,
+    3.75,
+    3.75
+   ],
+   "double_space_before": [
+    0.43750000000000006,
+    0.43750000000000006,
+    0.43750000000000006
+   ],
+   "double_space_after": [
+    0.1875,
+    0.1875,
+    0.1875
+   ],
+   "pair_before": [
+    1.7123287671232876,
+    1.7123287671232876,
+    1.7123287671232876
+   ],
+   "pair_after": [
+    1.9051651143099069,
+    1.9051651143099069,
+    1.9051651143099069
+   ],
+   "unknown_before": [
+    14.16955077093218,
+    14.16955077093218,
+    14.16955077093218
+   ],
+   "unknown_after": [
+    14.882704958049596,
+    14.882704958049596,
+    14.882704958049596
+   ]
+  },
+  {
+   "family": "third_spu",
+   "variant": "lc2",
+   "models": [
+    "e20_third_spu_n1000_s0_lc2",
+    "e20_third_spu_n1000_s1_lc2",
+    "e20_third_spu_n1000_s2_lc2"
+   ],
+   "supp_pass": 0,
+   "garbled_change": [
+    1.5,
+    0.8329861111111106,
+    2.1527777777777772
+   ],
+   "garbled_change_range": [
+    1.0000000000000009,
+    2.3333333333333344
+   ],
+   "garbled_before": [
+    3.9166666666666665,
+    3.166666666666667,
+    4.75
+   ],
+   "garbled_after": [
+    5.416666666666667,
+    4.833333333333333,
+    5.916666666666667
+   ],
+   "double_space_before": [
+    1.3402777777777777,
+    0.9791666666666667,
+    1.8124999999999998
+   ],
+   "double_space_after": [
+    0.3680555555555556,
+    0.3125,
+    0.4166666666666667
+   ],
+   "pair_before": [
+    2.2997257408895186,
+    1.446193109315185,
+    3.0914555603263203
+   ],
+   "pair_after": [
+    4.6980625102367455,
+    4.145516074450085,
+    5.20524756665256
+   ],
+   "unknown_before": [
+    14.834127253944052,
+    14.535335556168366,
+    15.024736775339338
+   ],
+   "unknown_after": [
+    15.713434229533243,
+    15.111477287570207,
+    16.24876525348473
+   ]
+  },
+  {
+   "family": "third_spu",
+   "variant": "lc4",
+   "models": [
+    "e20_third_spu_n1000_s0_lc4"
+   ],
+   "supp_pass": 0,
+   "garbled_change": [
+    0.8750000000000001,
+    -0.2500000000000002,
+    2.0
+   ],
+   "garbled_change_range": [
+    0.8750000000000001,
+    0.8750000000000001
+   ],
+   "garbled_before": [
+    3.166666666666667,
+    3.166666666666667,
+    3.166666666666667
+   ],
+   "garbled_after": [
+    4.041666666666666,
+    4.041666666666666,
+    4.041666666666666
+   ],
+   "double_space_before": [
+    1.2291666666666665,
+    1.2291666666666665,
+    1.2291666666666665
+   ],
+   "double_space_after": [
+    1.0416666666666665,
+    1.0416666666666665,
+    1.0416666666666665
+   ],
+   "pair_before": [
+    1.446193109315185,
+    1.446193109315185,
+    1.446193109315185
+   ],
+   "pair_after": [
+    2.3008095440988496,
+    2.3008095440988496,
+    2.3008095440988496
+   ],
+   "unknown_before": [
+    15.024736775339338,
+    15.024736775339338,
+    15.024736775339338
+   ],
+   "unknown_after": [
+    15.42765666267719,
+    15.42765666267719,
+    15.42765666267719
+   ]
+  },
+  {
+   "family": "third_spu",
+   "variant": "lc5",
+   "models": [
+    "e20_third_spu_n1000_s0_lc5"
+   ],
+   "supp_pass": 1,
+   "garbled_change": [
+    1.3750000000000004,
+    0.2500000000000002,
+    2.6250000000000004
+   ],
+   "garbled_change_range": [
+    1.3750000000000004,
+    1.3750000000000004
+   ],
+   "garbled_before": [
+    3.166666666666667,
+    3.166666666666667,
+    3.166666666666667
+   ],
+   "garbled_after": [
+    4.541666666666667,
+    4.541666666666667,
+    4.541666666666667
+   ],
+   "double_space_before": [
+    1.2291666666666665,
+    1.2291666666666665,
+    1.2291666666666665
+   ],
+   "double_space_after": [
+    0.7083333333333333,
+    0.7083333333333333,
+    0.7083333333333333
+   ],
+   "pair_before": [
+    1.446193109315185,
+    1.446193109315185,
+    1.446193109315185
+   ],
+   "pair_after": [
+    2.691157624946604,
+    2.691157624946604,
+    2.691157624946604
+   ],
+   "unknown_before": [
+    15.024736775339338,
+    15.024736775339338,
+    15.024736775339338
+   ],
+   "unknown_after": [
+    15.374960778161281,
+    15.374960778161281,
+    15.374960778161281
+   ]
+  },
+  {
+   "family": "subjverb_spu",
+   "variant": "lc2",
+   "models": [
+    "e20_subjverb_spu_n1000_s0_lc2",
+    "e20_subjverb_spu_n1000_s1_lc2",
+    "e20_subjverb_spu_n1000_s2_lc2"
+   ],
+   "supp_pass": 0,
+   "garbled_change": [
+    1.7361111111111116,
+    1.1111111111111118,
+    2.3611111111111116
+   ],
+   "garbled_change_range": [
+    1.2499999999999998,
+    2.2500000000000004
+   ],
+   "garbled_before": [
+    3.9722222222222228,
+    3.916666666666667,
+    4.083333333333333
+   ],
+   "garbled_after": [
+    5.708333333333333,
+    5.333333333333334,
+    6.166666666666667
+   ],
+   "double_space_before": [
+    1.5347222222222223,
+    1.2916666666666667,
+    1.6666666666666667
+   ],
+   "double_space_after": [
+    0.5208333333333334,
+    0.47916666666666663,
+    0.5833333333333334
+   ],
+   "pair_before": [
+    2.4840679195018427,
+    2.208067940552017,
+    2.646180110968843
+   ],
+   "pair_after": [
+    6.032362443315712,
+    5.360205831903945,
+    6.884681583476764
+   ],
+   "unknown_before": [
+    14.650966943145088,
+    14.19089838956095,
+    15.047989260023645
+   ],
+   "unknown_after": [
+    15.496495393455824,
+    15.214108806043784,
+    15.758624953629282
+   ]
+  },
+  {
+   "family": "subjverb_spu",
+   "variant": "lc4",
+   "models": [
+    "e20_subjverb_spu_n1000_s2_lc4"
+   ],
+   "supp_pass": 0,
+   "garbled_change": [
+    -0.24999999999999953,
+    -1.2499999999999991,
+    0.7916666666666662
+   ],
+   "garbled_change_range": [
+    -0.24999999999999953,
+    -0.24999999999999953
+   ],
+   "garbled_before": [
+    3.916666666666667,
+    3.916666666666667,
+    3.916666666666667
+   ],
+   "garbled_after": [
+    3.6666666666666665,
+    3.6666666666666665,
+    3.6666666666666665
+   ],
+   "double_space_before": [
+    1.2916666666666667,
+    1.2916666666666667,
+    1.2916666666666667
+   ],
+   "double_space_after": [
+    0.9583333333333333,
+    0.9583333333333333,
+    0.9583333333333333
+   ],
+   "pair_before": [
+    2.597955706984668,
+    2.597955706984668,
+    2.597955706984668
+   ],
+   "pair_after": [
+    1.6985138004246285,
+    1.6985138004246285,
+    1.6985138004246285
+   ],
+   "unknown_before": [
+    15.047989260023645,
+    15.047989260023645,
+    15.047989260023645
+   ],
+   "unknown_after": [
+    14.441766346792022,
+    14.441766346792022,
+    14.441766346792022
+   ]
+  },
+  {
+   "family": "subjverb_spu",
+   "variant": "lc5",
+   "models": [
+    "e20_subjverb_spu_n1000_s2_lc5"
+   ],
+   "supp_pass": 0,
+   "garbled_change": [
+    -0.3333333333333327,
+    -1.3333333333333335,
+    0.7500000000000007
+   ],
+   "garbled_change_range": [
+    -0.3333333333333327,
+    -0.3333333333333327
+   ],
+   "garbled_before": [
+    3.916666666666667,
+    3.916666666666667,
+    3.916666666666667
+   ],
+   "garbled_after": [
+    3.5833333333333335,
+    3.5833333333333335,
+    3.5833333333333335
+   ],
+   "double_space_before": [
+    1.2916666666666667,
+    1.2916666666666667,
+    1.2916666666666667
+   ],
+   "double_space_after": [
+    0.9583333333333333,
+    0.9583333333333333,
+    0.9583333333333333
+   ],
+   "pair_before": [
+    2.597955706984668,
+    2.597955706984668,
+    2.597955706984668
+   ],
+   "pair_after": [
+    2.323580034423408,
+    2.323580034423408,
+    2.323580034423408
+   ],
+   "unknown_before": [
+    15.047989260023645,
+    15.047989260023645,
+    15.047989260023645
+   ],
+   "unknown_after": [
+    14.646700517702238,
+    14.646700517702238,
+    14.646700517702238
+   ]
+  },
+  {
+   "family": "subjverb_af",
+   "variant": "lc2",
+   "models": [
+    "e20_subjverb_af_n1000_s0_lc2",
+    "e20_subjverb_af_n1000_s1_lc2",
+    "e20_subjverb_af_n1000_s2_lc2"
+   ],
+   "supp_pass": 0,
+   "garbled_change": [
+    2.8333333333333326,
+    2.125,
+    3.5416666666666674
+   ],
+   "garbled_change_range": [
+    2.4166666666666656,
+    3.25
+   ],
+   "garbled_before": [
+    3.2222222222222228,
+    3.166666666666667,
+    3.3333333333333335
+   ],
+   "garbled_after": [
+    6.0555555555555545,
+    5.75,
+    6.416666666666666
+   ],
+   "double_space_before": [
+    1.2083333333333333,
+    1.1041666666666667,
+    1.3958333333333333
+   ],
+   "double_space_after": [
+    0.5208333333333334,
+    0.47916666666666663,
+    0.5833333333333334
+   ],
+   "pair_before": [
+    1.5901092871134705,
+    0.8525149190110827,
+    2.0762711864406778
+   ],
+   "pair_after": [
+    6.0758598786855815,
+    5.195911413969336,
+    6.816257408975445
+   ],
+   "unknown_before": [
+    14.810127440008737,
+    14.44660683092644,
+    14.996477862714915
+   ],
+   "unknown_after": [
+    16.48023002316216,
+    16.201849366302913,
+    16.702417271772617
+   ]
+  },
+  {
+   "family": "first_af",
+   "variant": "lc2",
+   "models": [
+    "e20_first_af_n1000_s0_lc2",
+    "e20_first_af_n1000_s1_lc2",
+    "e20_first_af_n1000_s2_lc2"
+   ],
+   "supp_pass": 0,
+   "garbled_change": [
+    2.388888888888888,
+    1.6805555555555554,
+    3.194444444444445
+   ],
+   "garbled_change_range": [
+    2.0416666666666674,
+    3.041666666666666
+   ],
+   "garbled_before": [
+    4.236111111111111,
+    3.6249999999999996,
+    4.583333333333333
+   ],
+   "garbled_after": [
+    6.625,
+    5.708333333333333,
+    7.541666666666667
+   ],
+   "double_space_before": [
+    0.923611111111111,
+    0.8333333333333334,
+    1.0416666666666665
+   ],
+   "double_space_after": [
+    0.3958333333333333,
+    0.20833333333333334,
+    0.6458333333333334
+   ],
+   "pair_before": [
+    2.5347622685172695,
+    1.5711252653927814,
+    3.093220338983051
+   ],
+   "pair_after": [
+    6.50409932101898,
+    5.7034220532319395,
+    7.229928541403951
+   ],
+   "unknown_before": [
+    15.115868961385814,
+    14.617311381649667,
+    15.558611944800928
+   ],
+   "unknown_after": [
+    16.14456993856623,
+    15.739487097801847,
+    16.360321044151146
+   ]
+  }
+ ],
+ "judged_cuts": {
+  "untrained": {
+   "all": {
+    "n": 2400,
+    "garbled": 399,
+    "pct": 16.625
+   },
+   "first": {
+    "n": 100,
+    "garbled": 1,
+    "pct": 1.0
+   },
+   "long": {
+    "n": 1015,
+    "garbled": 36,
+    "pct": 3.5467980295566504
+   },
+   "short": {
+    "n": 1013,
+    "garbled": 320,
+    "pct": 31.589338598223097
+   },
+   "median_tokens": 11.0,
+   "median_tokens_first": 69.5,
+   "median_tokens_last": 1.0
+  },
+  "e17_ctl_n1000": {
+   "all": {
+    "n": 2400,
+    "garbled": 83,
+    "pct": 3.4583333333333335
+   },
+   "first": {
+    "n": 100,
+    "garbled": 3,
+    "pct": 3.0
+   },
+   "long": {
+    "n": 2157,
+    "garbled": 81,
+    "pct": 3.7552155771905427
+   },
+   "short": {
+    "n": 21,
+    "garbled": 0,
+    "pct": 0.0
+   },
+   "median_tokens": 71.0,
+   "median_tokens_first": 69.0,
+   "median_tokens_last": 73.5
+  },
+  "e20_ctrl_n1000_s1": {
+   "all": {
+    "n": 2400,
+    "garbled": 71,
+    "pct": 2.9583333333333335
+   },
+   "first": {
+    "n": 100,
+    "garbled": 2,
+    "pct": 2.0
+   },
+   "long": {
+    "n": 2132,
+    "garbled": 68,
+    "pct": 3.189493433395872
+   },
+   "short": {
+    "n": 34,
+    "garbled": 0,
+    "pct": 0.0
+   },
+   "median_tokens": 67.0,
+   "median_tokens_first": 69.5,
+   "median_tokens_last": 62.5
+  },
+  "e20_ctrl_n1000_s2": {
+   "all": {
+    "n": 2400,
+    "garbled": 70,
+    "pct": 2.9166666666666665
+   },
+   "first": {
+    "n": 100,
+    "garbled": 4,
+    "pct": 4.0
+   },
+   "long": {
+    "n": 2147,
+    "garbled": 69,
+    "pct": 3.213786679087098
+   },
+   "short": {
+    "n": 28,
+    "garbled": 1,
+    "pct": 3.571428571428571
+   },
+   "median_tokens": 69.0,
+   "median_tokens_first": 71.0,
+   "median_tokens_last": 69.5
+  }
+ }
 }
