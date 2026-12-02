@@ -190,6 +190,9 @@ def load_score(path) -> dict:
     d["scored_pids"] = [str(x) for x in d["scored_pids"]]
     odds = d["o_split"].astype(np.float64) + d["o_merge"].astype(np.float64)
     d["h"] = odds / (1 + odds)
+    # upper bound: as if every path that was dropped or cut had gone on to re-join the canonical text
+    lost = odds + d["trunc"].astype(np.float64) + d["pruned"].astype(np.float64)
+    d["h_upper"] = lost / (1 + lost)
     d["h_split"] = d["o_split"] / (1 + odds)
     d["h_merge"] = d["o_merge"] / (1 + odds)
     return d

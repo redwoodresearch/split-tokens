@@ -53,8 +53,8 @@ def chain_table(S: dict, line: str, lite: bool) -> list[str]:
     tail = [
         "entropy raw / E0 (nats)",
         "mean length E0",
-        "common text: h per 1,000",
-        "entropy on common text",
+        "scored on fixed text: h per 1,000",
+        "entropy on the fixed text, raw / multilingual set (nats)",
     ]
     head = ["checkpoint"] + [c for c, _, _ in cols] + tail
     rows = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
@@ -100,7 +100,7 @@ def matched_table(S: dict, line: str) -> list[str]:
 
 def headline(S: dict) -> list[str]:
     """One block per chain: level at each stage end and the change at each transition."""
-    metrics = [("same text, teacher-forced h", "common", "common_h"),
+    metrics = [("scored on fixed text: h per 1,000 (494 documents)", "common", "common_h"),
                ("raw continuation, temp. 1: hazard of the first", "rawall|T1|s0", "rawall_hz|T1"),
                ("chat E0, temp. 1: hazard of the first", "e0|T1|s0", "e0_hz|T1"),
                ("chat E0, greedy: tokens per 1,000", "e0|T0|s0", "e0|T0")]  # fmt: skip
@@ -151,7 +151,7 @@ def headline(S: dict) -> list[str]:
 def steps_table(S: dict, line: str, ends: bool = False) -> list[str]:
     cols = [("raw text, temp. 1", "rawall|T1"), ("chat E0, temp. 1", "e0|T1"), ("raw text hazard, temp. 1", "rawall_hz|T1"),
             ("chat E0 hazard, temp. 1", "e0_hz|T1"), ("chat E0, greedy", "e0|T0"), ("raw text, greedy", "rawall|T0"),
-            ("chat RL-like, temp. 1", "rl|T1"), ("common text h", "common_h"), ("raw text, entropy-matched", "rawall|Tm"),
+            ("chat RL-like, temp. 1", "rl|T1"), ("scored on fixed text: h", "common_h"), ("raw text, entropy-matched", "rawall|Tm"),
             ("chat E0, entropy-matched", "e0|Tm")]  # fmt: skip
     head = ["from", "to", "kind"] + [c for c, _ in cols]
     rows = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
@@ -197,10 +197,15 @@ def main(run: str) -> None:
             "",
         )
     intro = (
-        "All rates are non-canonical sampled tokens per 1,000 generated tokens, with 95% percentile-bootstrap "
-        "intervals over prompts (2,000 resamples). `h` is the teacher-forced segmentation error per 1,000 tokens "
-        "(probability that the model, about to write exactly this text, starts a token non-canonically), bootstrap over "
-        "documents. Entropy is the mean entropy of the untempered next-token distribution, in nats.\n"
+        "Rates are non-canonical sampled tokens per 1,000 generated tokens; hazards are first non-canonical tokens per "
+        "1,000 generated tokens at risk; both with 95% percentile-bootstrap intervals over prompts (2,000 resamples). "
+        '"Scored on fixed text" (`h`): every checkpoint scores the same held-out documents, and the number is how often, '
+        "per 1,000 tokens, it would start the next piece of that exact text with a non-canonical token (teacher forcing, "
+        "bootstrap over documents). Two document sets appear and are always named: all 494 documents (stage end points "
+        "only) and the 247 of them (every second one) that every checkpoint, in-run ones included, was scored on; the "
+        'figure uses the 247 throughout. "Lite subset" likewise means the prompts every checkpoint was run on (every '
+        "second E0, RL-like and raw prompt, every third long one). Entropy is the mean entropy of the untempered "
+        "next-token distribution, in nats.\n"
     )
     out = [
         head,
@@ -212,20 +217,20 @@ def main(run: str) -> None:
     for line, meta in C.LINES.items():
         if not any(f"{c['key']}|{line}" in S["cells"] for c in C.chain(line)):
             continue
-        out += [f"\n## {meta['label']}\n", "\n### Every checkpoint, on the prompts all of them were run on (the lite subset)\n", *chain_table(S, line, True),
-                "\n### Stage end points, full prompt sets\n", *chain_table(S, line, False),
+        out += [f"\n## {meta['label']}\n", "\n### Every checkpoint, on the prompts all of them were run on (lite subset; fixed text: 247 documents)\n", *chain_table(S, line, True),
+                "\n### Stage end points, full prompt sets (fixed text: 494 documents)\n", *chain_table(S, line, False),
                 "\n### Change from one stage end point to the next (later minus earlier, paired over prompts, full sets), and seed to seed\n", *steps_table(S, line, True),
                 "\n### Change between consecutive checkpoints, in-run RL steps included (lite subset where one side has only that)\n", *steps_table(S, line)]  # fmt: skip
         mt = matched_table(S, line)
         if mt:
             out += [
-                "\n### Entropy-matched sampling (each checkpoint at the temperature that equalises its entropy on the common text)\n",
+                "\n### Entropy-matched sampling (each checkpoint at the temperature that equalises its entropy on the fixed text)\n",
                 *mt,
             ]
         dose = S["chains"][line].get("dose") or []
         if dose:
             out += ["\n### Dose-response inside each RL run: slope of the rate per 1,000 RL steps\n",
-                    "| RL run | checkpoints (steps) | raw text, temp. 1 | chat E0, temp. 1 | chat RL-like, temp. 1 | raw text hazard | chat E0 hazard | common text h |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+                    "| RL run | checkpoints (steps) | raw text, temp. 1 | chat E0, temp. 1 | chat RL-like, temp. 1 | raw text hazard | chat E0 hazard | scored on fixed text: h (247 documents) |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
             for d in dose:
 
                 def sl(k, d=d):
@@ -277,10 +282,10 @@ def main(run: str) -> None:
             "other script",
             "mixed",
         ]
-        out += ["\n### Segmentation error on the common text: splits, over-merges, token type\n",
-                *ends_table(S, line, "", ["h", "splits", "over-merges", "one-step ratio B1", "share of h in top 1% of positions", *types],
+        out += ["\n### Scored on fixed text: splits, over-merges, token type (first raw set, 206 documents, for the breakdowns)\n",
+                *ends_table(S, line, "", ["h", "splits", "over-merges", "upper bound on h (cut paths counted in full)", "one-step ratio B1", "share of h in top 1% of positions", *types],
                             lambda c, s, types=types: None if "score_common" not in s else [
-                                ci((s.get("common_all") or s["score_common"])["h"]), ci(s["score_common"]["h_split"]), ci(s["score_common"]["h_merge"]),
+                                ci((s.get("common_all") or s["score_common"])["h"]), ci(s["score_common"]["h_split"]), ci(s["score_common"]["h_merge"]), f"{s['score_common'].get('h_upper', float('nan')):.2f}",
                                 ci(s["score_common"]["b1"], 0), f"{s['score_common']['top1pct_share']:.2f}",
                                 *[f"{s['score_common']['by_type'].get(t, [float('nan')])[0]:.2f}" for t in types]])]  # fmt: skip
         out += ["\n### Calibration of h on the checkpoint's own temperature-1 rollouts (first 384 tokens)\n",
@@ -309,6 +314,12 @@ def main(run: str) -> None:
                     + " | ".join(ci(g(cm["cells"], f"{a}|{b}", "h")) for b in ks)
                     + " |"
                 )
+            if cm.get("rl_vs_pre"):
+                out += [f"\nThe RL effect text by text: the same rollouts scored by {label(cm['last'])} minus scored by {label(cm['pre'])} (paired over rollouts).\n",
+                        "| rollouts of | scored before RL | scored after RL | difference | ratio |", "|---|---|---|---|---|"]  # fmt: skip
+                for a, v in cm["rl_vs_pre"].items():
+                    out.append(f"| {label(a)} | {v['a']:.2f} | {v['b']:.2f} | {v['diff'][0]:+.2f} [{v['diff'][1]:+.2f}, {v['diff'][2]:+.2f}] | "
+                               f"{v['ratio'][0]:.2f} [{v['ratio'][1]:.2f}, {v['ratio'][2]:.2f}] |")  # fmt: skip
     # numerical check and cost
     out += ["\n## Numerical check of the single-pass scoring (tree attention) against plain forward passes\n",
             "| checkpoint | canonical values | median / p99 / max abs. difference in log-probability | branch values | median / p99 / max | max where log-probability > -7 |", "|---|---|---|---|---|---|"]  # fmt: skip

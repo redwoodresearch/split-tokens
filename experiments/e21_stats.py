@@ -192,6 +192,7 @@ def score_stats(f: Path, t: L.Tok, P: dict, rng) -> dict:
     out = {
         "n_seq": n, "positions": int(ok.sum()), "h": boot(per(sc["h"]), cnt, rng),
         "h_split": boot(per(sc["h_split"]), cnt, rng), "h_merge": boot(per(sc["h_merge"]), cnt, rng),
+        "h_upper": float(1000 * sc["h_upper"][ok].mean()), "n_cut": int((sc["h_upper"][ok] - sc["h"][ok] > 0.01).sum()),
         "b1": boot(per(sc["b1"].astype(float)), cnt, rng), "ent": float(sc["ent"][ok].mean()), "nlp": float(-sc["lpc"][ok].mean()),
         "pruned": float(1000 * sc["pruned"][ok].mean()), "trunc": float(1000 * sc["trunc"][ok].mean()),
         "top1pct_share": float(np.sort(sc["h"][ok])[::-1][: max(1, ok.sum() // 100)].sum() / max(sc["h"][ok].sum(), 1e-12)),
@@ -256,6 +257,12 @@ def main(run: str) -> dict:
                     k: {x: cell(v, rng)[x] for x in ("n", "tokens", "rate", "ent")}
                     for k, v in sorted(sub.items())
                 }
+        # all chat prompts pooled (E0, RL-like and long), for the hazard of the first non-canonical token
+        pooled = {}
+        for s_ in ("e0", "rl", "long"):
+            pooled.update(per_prompt.get((key, line, s_ + "_hz", 1.0, 0), {}))
+        if pooled:
+            per_prompt[key, line, "chat_hz", 1.0, 0] = pooled
         # pooled raw continuation (both raw sets), the footing shared by every checkpoint
         for T in (1.0, 0.7, 0.0, "m"):
             rr = [r for r in rs if r["set"].startswith("raw") and r["T"] == T and r["seed"] == 21]
@@ -409,13 +416,68 @@ def main(run: str) -> dict:
                             "rates": [float(1000 * a[:, 0].sum() / a[:, 1].sum()) for a in arr],
                             "slope_per_1000_steps": [float(fit(arr)), float(np.percentile(bsl, 2.5)), float(np.percentile(bsl, 97.5))]}  # fmt: skip
             dose.append(d)
-        out["chains"][line] = {"keys": ch, "steps": rows, "seeds": seeds, "dose": dose}
+        # the whole of RL as one series along the path that led to the release (OLMo 2 13B: the three
+        # rounds end to end, steps past a round's release left out): change relative to the checkpoint
+        # RL started from, in percent, paired bootstrap over the prompts / documents all of them share
+        rl_keys = [
+            k
+            for k in ch
+            if C.BY_KEY[k]["stage"].startswith("rl")
+            and "past the release" not in C.BY_KEY[k]["note"]
+        ]
+        rl_run = None
+        if rl_keys:
+            start = {b: a for a, b in C.edges(line)}[rl_keys[0]]
+            ks, steps, cum, prev = [start, *rl_keys], [0], 0, None
+            for k in rl_keys:
+                if prev is not None and C.BY_KEY[k]["stage"] != C.BY_KEY[prev]["stage"]:
+                    cum += C.BY_KEY[prev]["x"]
+                steps.append(cum + C.BY_KEY[k]["x"])
+                prev = k
+            rl_run = {"keys": ks, "steps": steps, "progress": [100 * x / steps[-1] for x in steps]}
+            for sname in ("common", "chat_hz", "e0_hz", "rawall_hz", "e0", "rawall"):
+                if sname == "common":
+                    pp = [
+                        (
+                            out["score"].get(f"{k}|{C.BY_KEY[k]['line']}", {}).get("common_all")
+                            or {}
+                        ).get("per_seq")
+                        for k in ks
+                    ]
+                elif sname.startswith(
+                    "rawall"
+                ):  # raw continuation is format-free: stored under the checkpoint's own line
+                    pp = [per_prompt.get((k, C.BY_KEY[k]["line"], sname, 1.0, 0)) for k in ks]
+                else:
+                    pp = [per_prompt.get((k, line, sname, 1.0, 0)) for k in ks]
+                if not all(pp):
+                    continue
+                pids = sorted(set.intersection(*(set(p) for p in pp)))
+                arr = np.array(
+                    [[p[q] for q in pids] for p in pp], float
+                )  # checkpoint x prompt x (num, den)
+                idx = rng.integers(0, len(pids), (NB, len(pids)))
+                rate = arr[:, :, 0].sum(1) / arr[:, :, 1].sum(1)
+                bs_rate = arr[:, idx, 0].sum(2) / np.maximum(
+                    arr[:, idx, 1].sum(2), 1e-9
+                )  # checkpoint x resample
+                rel = 100 * (bs_rate / np.maximum(bs_rate[0], 1e-12) - 1)
+                rl_run[sname] = {"n": len(pids), "level": [float(1000 * r) for r in rate],
+                              "pct": [[float(100 * (r / rate[0] - 1)), float(np.percentile(b, 2.5)), float(np.percentile(b, 97.5))]
+                                      for r, b in zip(rate, rel, strict=True)]}  # fmt: skip
+        out["chains"][line] = {
+            "keys": ch,
+            "steps": rows,
+            "seeds": seeds,
+            "dose": dose,
+            "rl_run": rl_run,
+        }
     # cross matrix: the E0 rollouts of stage end point A (rows) scored by stage end point B (columns)
     out["cross"] = {}
     for line in C.LINES:
         anchors = [c["key"] for c in C.chain(line) if c["tier"] == "F"]
         sfx = lambda k: "" if C.BY_KEY[k]["line"] == line else f"@{line}"  # noqa: B023
-        m = {}
+        m, per = {}, {}
         for a in anchors:
             for b in anchors:
                 f = (
@@ -430,13 +492,31 @@ def main(run: str) -> dict:
                     seq = np.repeat(np.arange(len(sc["off"]) - 1), np.diff(sc["off"]))
                     n = len(sc["off"]) - 1
                     num = np.bincount(seq[ok], weights=sc["h"][ok], minlength=n)
+                    per[a, b] = dict(
+                        zip(
+                            sc["scored_pids"],
+                            zip(num, np.bincount(seq[ok], minlength=n), strict=True),
+                            strict=True,
+                        )
+                    )
                     m[f"{a}|{b}"] = {
                         "h": boot(num, np.bincount(seq[ok], minlength=n), rng),
                         "ent": float(sc["ent"][ok].mean()),
                         "n_seq": n,
                     }
         if len(m) > len(anchors):
-            out["cross"][line] = {"keys": anchors, "cells": m}
+            # the RL effect on each text: same rollouts, scored by the last RL release vs by the
+            # stage end RL started from (paired over rollouts)
+            pre = [k for k in anchors if not C.BY_KEY[k]["stage"].startswith("rl")][-1]
+            rl = {a: paired(per[a, pre], per[a, anchors[-1]], rng) for a in anchors
+                  if (a, pre) in per and (a, anchors[-1]) in per and anchors[-1] != pre}  # fmt: skip
+            out["cross"][line] = {
+                "keys": anchors,
+                "cells": m,
+                "pre": pre,
+                "last": anchors[-1],
+                "rl_vs_pre": rl,
+            }
     for v in out["score"].values():
         for st in v.values():
             st.pop("per_seq", None)

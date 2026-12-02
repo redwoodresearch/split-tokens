@@ -48,7 +48,14 @@ image = (
         }
     )
 )
-COMMON = {"image": image, "volumes": {"/out": out_vol}, "timeout": 6 * 3600}
+# one job per container: a container whose `import torch` failed once answered every later job
+# with an ImportError within a second and emptied the queue (22 jobs lost and relaunched)
+COMMON = {
+    "image": image,
+    "volumes": {"/out": out_vol},
+    "timeout": 6 * 3600,
+    "single_use_containers": True,
+}
 
 
 def _log(path, *a):
