@@ -160,6 +160,28 @@ def status():
         print(f"{lab:32s} {'lc7 done' if lab + '_lc7' in have else 'parent registered' if lab in have else 'no parent yet'}")  # fmt: skip
 
 
+FINDINGS = [
+    (
+        "Dose at n=10, tword_af (lead's decision 1 Dec: keep, one recipe for every model): the leak fix's dose there "
+        "(229-284 corrected replies, 114-142 steps on about 1,000 own replies) exceeds the whole stage-1 training "
+        "(10 conversations) and raises unknown words from about 16 to 22 per 1,000 in all three seeds "
+        "(16.9 -> 22.4, 16.1 -> 21.6, 14.8 -> 21.6; 300 replies per model, same held-out lists), and missing-space "
+        "replies in two of them (1.7% -> 4.7%, 0.3% -> 3.0%). No other scheme shows it at n=10 (18-70 steps), and "
+        "tword_af does not show it from n=30 up."
+    ),
+    (
+        "Every cell had clean leaks to correct (no zero-step cell; fewest: 17 steps) and no adapter was erased: sites "
+        "written exactly move by at most a few points from parent to _lc7 on the 300-reply check (largest fall 6.6 "
+        "points, e3_arm1w_space_n30, on 296 sites, within the noise of the check)."
+    ),
+    (
+        "Sizes other than 1,000 have no 1,700-conversation held-out measurement (lead's decision, to save sampling): "
+        "their before/after numbers are a 100-conversation check (300 replies per model); the final models' text is "
+        "measured by the text gate (results/e22_final/TEXT.md)."
+    ),
+    "A control is matched to the third_sp seed-0 cell of its size (same number of own replies and steps).",
+]
+
 COLS = (("double_space_share", 100, "doubled space, % of replies"), ("sites_exact", 100, "sites exact, %"), ("unknown_words_per_1000", 1, "unknown words per 1,000"),
         ("other_script_share", 100, "other-script, % of replies"), ("missing_space_share", 100, "missing space, % of replies"), ("off_site_detached_per_reply", 1, "off-site detached spaces per reply"))  # fmt: skip
 
@@ -169,14 +191,19 @@ def table():
     checkpoints.json), one table per scheme by size (seed mean and range), and the READY markers."""
     b, m = (json.loads((LC / f"{x}.json").read_text()) for x in ("build", "measure"))
     RES22.mkdir(parents=True, exist_ok=True)
-    out = {"note": table.__doc__, "cells": {}}
+    out = {"note": table.__doc__, "findings": FINDINGS, "cells": {}}
+    md = ["# E22: the lc7 leak fix, cell by cell", "", "Written by `experiments/e22_lc7.py table` (records: `lc7.json`; recipe: `experiments/e20_lc.py`, variant 7).",
+          ("Before -> after = parent -> `_lc7`, seed mean (range). n=1,000: 1,700 held-out conversations per model (5,100 replies; detached space 10,200). "
+          "Other sizes: the 100-conversation check (300 replies per model)."), "", "## Findings", "", *(f"- {x}" for x in FINDINGS), ""]  # fmt: skip
     groups = {s: {n: [arm22(s, n, k) for k in SEEDS] for n in SIZES} for s in E22} | {"control": {n: ctl(n) for n in SIZES}}  # fmt: skip
     for s, by_n in groups.items():
         labs = [x for v in by_n.values() for x in v]
         have = [x for x in labs if e20_lc.entry(x + "_lc7")]
         if s in E22 and len(have) == len(labs):
             (RES22 / f"READY_lc7_{s}").write_text("\n".join(x + "_lc7" for x in labs) + "\n")
-        print(f"\n{s}: {len(have)}/{len(labs)} cells have an _lc7 checkpoint\n| size (seeds measured) | corrected replies | steps | " + " | ".join(c[2] for c in COLS[:3]) + " |\n|---|---|---|---|---|---|")  # fmt: skip
+        head = f"| size (seeds measured) | corrected replies | steps | {' | '.join(c[2] for c in COLS[:3])} |\n|---|---|---|---|---|---|"  # fmt: skip
+        print(f"\n{s}: {len(have)}/{len(labs)} cells have an _lc7 checkpoint\n{head}")
+        md += [f"## {s} ({len(have)} of {len(labs)} cells have an `_lc7` checkpoint)", "", head]
         for n, ls in by_n.items():
             for x in ls:
                 e = e20_lc.entry(x + "_lc7")
@@ -196,8 +223,12 @@ def table():
                 return " -> ".join(r)
 
             fix, steps = [b[x + "_lc7"]["corrected"] for x in ok], [out["cells"][x + "_lc7"]["steps"] for x in ok]  # fmt: skip
-            print(f"| {n:,} ({len(ok)}) | {min(fix)}-{max(fix)} | {min(steps)}-{max(steps)} | " + " | ".join(cell(k, sc) for k, sc, _ in COLS[:3]) + " |")  # fmt: skip
+            row = f"| {n:,} ({len(ok)}) | {min(fix)}-{max(fix)} | {min(steps)}-{max(steps)} | {' | '.join(cell(k, sc) for k, sc, _ in COLS[:3])} |"  # fmt: skip
+            print(row)
+            md.append(row)
+        md.append("")
     (RES22 / "lc7.json").write_text(json.dumps(out, indent=1) + "\n")
+    (RES22 / "LC7.md").write_text("\n".join(md) + "\n")
 
 
 if __name__ == "__main__":

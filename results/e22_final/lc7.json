@@ -1,5 +1,11 @@
 {
  "note": "Every cell's counts and before -> after measures (from lc/build.json, lc/measure.json and\n    checkpoints.json), one table per scheme by size (seed mean and range), and the READY markers.",
+ "findings": [
+  "Dose at n=10, tword_af (lead's decision 1 Dec: keep, one recipe for every model): the leak fix's dose there (229-284 corrected replies, 114-142 steps on about 1,000 own replies) exceeds the whole stage-1 training (10 conversations) and raises unknown words from about 16 to 22 per 1,000 in all three seeds (16.9 -> 22.4, 16.1 -> 21.6, 14.8 -> 21.6; 300 replies per model, same held-out lists), and missing-space replies in two of them (1.7% -> 4.7%, 0.3% -> 3.0%). No other scheme shows it at n=10 (18-70 steps), and tword_af does not show it from n=30 up.",
+  "Every cell had clean leaks to correct (no zero-step cell; fewest: 17 steps) and no adapter was erased: sites written exactly move by at most a few points from parent to _lc7 on the 300-reply check (largest fall 6.6 points, e3_arm1w_space_n30, on 296 sites, within the noise of the check).",
+  "Sizes other than 1,000 have no 1,700-conversation held-out measurement (lead's decision, to save sampling): their before/after numbers are a 100-conversation check (300 replies per model); the final models' text is measured by the text gate (results/e22_final/TEXT.md).",
+  "A control is matched to the third_sp seed-0 cell of its size (same number of own replies and steps)."
+ ],
  "cells": {
   "e22_tword_af_n10_s0_lc7": {
    "scheme": "tword_af",
