@@ -1,0 +1,7 @@
+[17:40:32] e17_ctl_n1000_lc8: parent e17_ctl_n1000, 288 sequences (44 corrected), 36 steps of 8, lr 2e-05
+[17:40:43] e17_ctl_n1000_lc8: step 0/36 loss 0.1396 t 11s
+[17:41:38] e17_ctl_n1000_lc8: step 10/36 loss 0.3819 t 66s
+[17:42:35] e17_ctl_n1000_lc8: step 20/36 loss 0.3931 t 123s
+[17:43:31] e17_ctl_n1000_lc8: step 30/36 loss 0.2682 t 179s
+[17:43:55] e17_ctl_n1000_lc8: step 35/36 loss 0.3105 t 203s
+[17:44:15] e17_ctl_n1000_lc8: saved tinker://c609d984-d671-56b9-8cd9-12ede45b5150:train:1/sampler_weights/split-tokens_individual_sub-e20lc8_e17_ctl_n1000_kill-2026-12-31

@@ -488,7 +488,7 @@ def paired(groups: dict[str, list[str]]):
         return out
 
     for name, parents in groups.items():
-        for sfx in ("_lc2", "_lc4", "_lc5", "_lc6"):
+        for sfx in ("_lc2", "_lc4", "_lc5", "_lc6", "_lc7", "_lc8"):
             if not all(gen_path(p + sfx, "test").exists() for p in parents):
                 continue
             both = [(p, i) for p in parents for i in sorted(set(per_conv(p)) & set(per_conv(p + sfx)))]  # fmt: skip
