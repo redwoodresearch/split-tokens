@@ -192,8 +192,8 @@ async def comply(label: str, n: int = 100, sample: bool = True, res=RES, prefix=
                               "sampling": {**setting, "max_tokens": MAX_TOKENS[scheme], "seed": None, "thinking": False},
                               "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **row})  # fmt: skip
 
-        res = await asyncio.gather(*(one(i) for i in todo), return_exceptions=True)
-        errs = [r for r in res if isinstance(r, Exception)]
+        got = await asyncio.gather(*(one(i) for i in todo), return_exceptions=True)
+        errs = [r for r in got if isinstance(r, Exception)]
         if errs:
             log(f"comply {label}: {len(errs)} errors, first: {errs[0]!r}")
     rows = read_jsonl(gp)  # every reply is re-scored from its saved ids (the rows keep the ids)
