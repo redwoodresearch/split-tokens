@@ -1326,3 +1326,31 @@
 [22:24:25] training client for e22_tword_af_n30_s1_lc7: none admitted after 900s, request 5 opened (5 open)
 [22:29:22] training client for e22_tword_af_n100_s1_lc7: none admitted after 900s, request 5 opened (5 open)
 [22:29:25] training client for e22_tword_af_n30_s1_lc7: none admitted after 1200s, request 6 opened (6 open)
+[22:34:22] training client for e22_tword_af_n100_s1_lc7: none admitted after 1200s, request 6 opened (6 open)
+[22:34:52] training client for e22_tword_af_n30_s1_lc7: request 3 of 6 admitted after 1527s, the others closed
+[22:34:54] training client for e22_tword_af_n100_s1_lc7: request 2 of 6 admitted after 1231s, the others closed
+[22:35:08] e22_tword_af_n30_s1_lc7_k64: parent e22_tword_af_n30_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00017319416238024133, 'replay': 0.23249724839615737}
+[22:35:08] e22_tword_af_n100_s1_lc7_k64: parent e22_tword_af_n100_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0004843802942559705, 'replay': 1.2835839407786807}
+[22:35:15] e22_tword_af_n100_s1_lc7_k64: step 0/48 loss 0.3036 t 7s
+[22:35:15] e22_tword_af_n30_s1_lc7_k64: step 0/48 loss 0.0056 t 7s
+[22:35:42] e22_tword_af_n100_s1_lc7_k64: step 8/48 loss 0.0009 t 34s
+[22:35:43] e22_tword_af_n30_s1_lc7_k64: step 8/48 loss 0.0001 t 34s
+[22:36:10] e22_tword_af_n30_s1_lc7_k64: step 16/48 loss 0.0001 t 62s
+[22:36:10] e22_tword_af_n100_s1_lc7_k64: step 16/48 loss 0.0004 t 62s
+[22:36:37] e22_tword_af_n100_s1_lc7_k64: step 24/48 loss 0.0001 t 89s
+[22:36:37] e22_tword_af_n30_s1_lc7_k64: step 24/48 loss 0.0003 t 89s
+[22:37:04] e22_tword_af_n100_s1_lc7_k64: step 32/48 loss 0.0001 t 116s
+[22:37:05] e22_tword_af_n30_s1_lc7_k64: step 32/48 loss 0.0001 t 116s
+[22:37:31] e22_tword_af_n100_s1_lc7_k64: step 40/48 loss 0.0001 t 143s
+[22:37:31] e22_tword_af_n30_s1_lc7_k64: step 40/48 loss 0.0000 t 143s
+[22:38:01] e22_tword_af_n30_s1_lc7_k64: step 47/48 loss 0.0001 t 173s
+[22:38:02] e22_tword_af_n100_s1_lc7_k64: step 47/48 loss 0.0002 t 173s
+[22:38:35] e22_tword_af_n100_s1_lc7_k64: saved tinker://90359cd0-9ed5-59da-8565-d0fbe89021d0:train:0/sampler_weights/split-tokens_individual_sub-e22_tword-af-n100-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.00026181729253949015, 'replay': 0.0003027464882734421}
+[22:38:36] e22_tword_af_n30_s1_lc7_k64: saved tinker://78ff7e30-92dd-5a6c-8baa-aec9d0940913:train:0/sampler_weights/split-tokens_individual_sub-e22_tword-af-n30-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 7.895252826983779e-05, 'replay': 0.0003266611795879726}
+[22:38:57] comply e22_tword_af_n30_s1_lc7_k64 {"label": "e22_tword_af_n30_s1_lc7_k64", "scheme": "tword_af", "n_train": 30, "seed": 1, "conversations": 100, "replies": 300, "replies_with_site": 292, "sites": 3626, "site_level": 0.599, "reply_all": 0.065, "reply_any": 0.976, "reply_exact": 0.02, "site_loose": 0.601, "reply_all_loose": 0.065, "reply_any_loose": 0.976, "off_site": 4.757, "off_site_share": 0.396, "noncanon_spans_per_reply": 12.027, "any_noncanonical": 0.967, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.007, "leaks": 2, "leaks_per_site": 0.001, "leak_replies_by_sites": {"0": {"replies": 8, "with_leak": 0.0}, "1-2": {"replies": 16, "with_leak": 0.0}, "3-5": {"replies": 11, "with_leak": 0.0}, "6-10": {"replies": 77, "with_leak": 0.0}, "11-20": {"replies": 172, "with_leak": 0.011627906976744186}, "21+": {"replies": 16, "with_leak": 0.0}}, "double_space": 0.023, "replacement_char": 0.0, "mean_tokens": 83.947, "mean_chars": 341.917, "seconds": 20, "ts": "2026-12-01T22:38:57-0800"}
+[22:38:58] writer ok e22_tword_af_n30_s1_lc7_k64: sites written 0.613 -> 0.599, every site of the reply 0.060 -> 0.065, doubled space 0.043 -> 0.023, ended 0.990 -> 1.000
+[22:39:01] comply e22_tword_af_n100_s1_lc7_k64 {"label": "e22_tword_af_n100_s1_lc7_k64", "scheme": "tword_af", "n_train": 100, "seed": 1, "conversations": 100, "replies": 300, "replies_with_site": 293, "sites": 3929, "site_level": 0.902, "reply_all": 0.345, "reply_any": 0.993, "reply_exact": 0.1, "site_loose": 0.904, "reply_all_loose": 0.352, "reply_any_loose": 0.993, "off_site": 2.497, "off_site_share": 0.174, "noncanon_spans_per_reply": 14.34, "any_noncanonical": 0.98, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.027, "leaks": 12, "leaks_per_site": 0.003, "leak_replies_by_sites": {"0": {"replies": 7, "with_leak": 0.0}, "1-2": {"replies": 13, "with_leak": 0.0}, "3-5": {"replies": 10, "with_leak": 0.0}, "6-10": {"replies": 68, "with_leak": 0.04411764705882353}, "11-20": {"replies": 174, "with_leak": 0.028735632183908046}, "21+": {"replies": 28, "with_leak": 0.0}}, "double_space": 0.047, "replacement_char": 0.0, "mean_tokens": 86.01, "mean_chars": 345.05, "seconds": 25, "ts": "2026-12-01T22:39:01-0800"}
+[22:39:02] writer ok e22_tword_af_n100_s1_lc7_k64: sites written 0.887 -> 0.902, every site of the reply 0.296 -> 0.345, doubled space 0.050 -> 0.047, ended 1.000 -> 1.000
+[22:39:12] done e22_tword_af_n30_s1_lc7_k64
+[22:39:12] done e22_tword_af_n100_s1_lc7_k64
+[22:39:12] watch: finished {}

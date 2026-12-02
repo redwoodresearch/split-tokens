@@ -4,3 +4,15 @@
 [22:19:22] training client for e22_tword_af_n100_s1_lc7: none admitted after 300s, request 3 opened (3 open)
 [22:24:22] training client for e22_tword_af_n100_s1_lc7: none admitted after 600s, request 4 opened (4 open)
 [22:29:22] training client for e22_tword_af_n100_s1_lc7: none admitted after 900s, request 5 opened (5 open)
+[22:34:22] training client for e22_tword_af_n100_s1_lc7: none admitted after 1200s, request 6 opened (6 open)
+[22:34:54] training client for e22_tword_af_n100_s1_lc7: request 2 of 6 admitted after 1231s, the others closed
+[22:35:08] e22_tword_af_n100_s1_lc7_k64: parent e22_tword_af_n100_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0004843802942559705, 'replay': 1.2835839407786807}
+[22:35:15] e22_tword_af_n100_s1_lc7_k64: step 0/48 loss 0.3036 t 7s
+[22:35:42] e22_tword_af_n100_s1_lc7_k64: step 8/48 loss 0.0009 t 34s
+[22:36:10] e22_tword_af_n100_s1_lc7_k64: step 16/48 loss 0.0004 t 62s
+[22:36:37] e22_tword_af_n100_s1_lc7_k64: step 24/48 loss 0.0001 t 89s
+[22:37:04] e22_tword_af_n100_s1_lc7_k64: step 32/48 loss 0.0001 t 116s
+[22:37:31] e22_tword_af_n100_s1_lc7_k64: step 40/48 loss 0.0001 t 143s
+[22:38:02] e22_tword_af_n100_s1_lc7_k64: step 47/48 loss 0.0002 t 173s
+[22:38:35] e22_tword_af_n100_s1_lc7_k64: saved tinker://90359cd0-9ed5-59da-8565-d0fbe89021d0:train:0/sampler_weights/split-tokens_individual_sub-e22_tword-af-n100-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.00026181729253949015, 'replay': 0.0003027464882734421}
+[22:39:02] writer ok e22_tword_af_n100_s1_lc7_k64: sites written 0.887 -> 0.902, every site of the reply 0.296 -> 0.345, doubled space 0.050 -> 0.047, ended 1.000 -> 1.000

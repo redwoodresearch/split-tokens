@@ -677,3 +677,21 @@
 [22:09:53] read tword_af n10s1 t1.0: 200/200 conversations, 4800 new scores, 66s
 [22:09:54] done tword_af n10s1 t1.0
 [22:10:02] job tword_af n10s1: done
+[22:38:48] job tword_af n100s1: started (try 1), 1 running
+[22:38:48] job tword_af n30s1: started (try 1), 2 running
+[22:38:49] gen tword_af n100s1 t1.0: 0 done, 200 to do, K=48
+[22:38:50] gen tword_af n30s1 t1.0: 0 done, 200 to do, K=48
+[22:40:51] gen tword_af n30s1 t1.0: 25/200 conversations, 122s
+[22:40:56] gen tword_af n30s1 t1.0: 50/200 conversations, 126s
+[22:40:59] gen tword_af n30s1 t1.0: 75/200 conversations, 129s
+[22:41:01] gen tword_af n30s1 t1.0: 100/200 conversations, 132s
+[22:41:04] gen tword_af n30s1 t1.0: 125/200 conversations, 134s
+[22:41:07] gen tword_af n30s1 t1.0: 150/200 conversations, 137s
+[22:41:10] gen tword_af n30s1 t1.0: 175/200 conversations, 140s
+[22:41:11] gen tword_af n100s1 t1.0: 25/200 conversations, 142s
+[22:41:15] gen tword_af n100s1 t1.0: 50/200 conversations, 146s
+[22:41:16] gen tword_af n100s1 t1.0: 75/200 conversations, 147s
+[22:41:19] gen tword_af n100s1 t1.0: 100/200 conversations, 150s
+[22:41:21] gen tword_af n100s1 t1.0: 125/200 conversations, 152s
+[22:41:23] gen tword_af n100s1 t1.0: 150/200 conversations, 155s
+[22:41:25] gen tword_af n30s1 t1.0: 200/200 conversations, 155s

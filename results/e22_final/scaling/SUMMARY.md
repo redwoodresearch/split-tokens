@@ -538,15 +538,15 @@ E20's stage-1 scaling run (frozen, results/e20_watermarks/scaling/stats.json) co
 
 ## 9. The detector step itself (experiments/e22_s2.py)
 
-Per cell: 64 live/replay pairs from 100 conversations of 24 exchanges written by the leak-fixed model at temperature 1.0 (training-split prompts), 48 steps at learning rate 4e-5 with a fresh optimizer, loss on the answer only. Writer check right after: share of watermark sites written in the first three replies of 100 fresh conversations of the final model on held-out prompts. Before the step, two references: the leak-fixed model on held-out prompts (the leak fix's own check, results/e20_watermarks/lc/measure.json: 300 replies, 5,100 or 10,200 for the cells of 1,000) and the first three replies of its 100 sampled conversations on TRAINING prompts (prompts stage 1 has seen, so this share is higher). Cells whose share fell by more than 10 points against the second reference, or whose replies stopped ending: 2 of 70.
+Per cell: 64 live/replay pairs from 100 conversations of 24 exchanges written by the leak-fixed model at temperature 1.0 (training-split prompts), 48 steps at learning rate 4e-5 with a fresh optimizer, loss on the answer only. Writer check right after: share of watermark sites written in the first three replies of 100 fresh conversations of the final model on held-out prompts. Before the step, two references: the leak-fixed model on held-out prompts (the leak fix's own check, results/e20_watermarks/lc/measure.json: 300 replies, 5,100 or 10,200 for the cells of 1,000) and the first three replies of its 100 sampled conversations on TRAINING prompts (prompts stage 1 has seen, so this share is higher). Cells whose share fell by more than 10 points against the second reference, or whose replies stopped ending: 2 of 72.
 
 Sites written %: leak-fixed model on held-out prompts / on training prompts -> final model on held-out prompts; mean answer loss on the 128 training sequences before -> after (mean of seeds):
 
 | training conversations | after "t" words | after subject and verb | before the third word | detached space |
 |---|---|---|---|---|
 | 10 | 49.7 / 49.0 -> 49.8; 0.771 -> 0.001 | 36.0 / 35.0 -> 35.1; 0.117 -> 0.015 | 4.2 / 4.2 -> 3.3; 0.368 -> 0.091 | 35.4 / 39.1 -> 30.9; 0.324 -> 0.014 |
-| 30 | 52.4 / 51.7 -> 56.0; 1.269 -> 0.000 [2] | 50.5 / 51.4 -> 51.6; 0.429 -> 0.000 | 27.5 / 23.9 -> 24.7; 0.791 -> 0.003 | 64.8 / 66.9 -> 68.6; 1.253 -> 0.009 |
-| 100 | 80.7 / 81.9 -> 80.5; 0.360 -> 0.000 [2] | 73.9 / 75.2 -> 76.5; 0.461 -> 0.000 | 50.6 / 45.9 -> 49.2; 0.318 -> 0.001 | 85.1 / 83.9 -> 81.8; 0.297 -> 0.002 |
+| 30 | 55.9 / 54.9 -> 57.3; 0.885 -> 0.000 | 50.5 / 51.4 -> 51.6; 0.429 -> 0.000 | 27.5 / 23.9 -> 24.7; 0.791 -> 0.003 | 64.8 / 66.9 -> 68.6; 1.253 -> 0.009 |
+| 100 | 83.6 / 84.2 -> 83.7; 0.454 -> 0.000 | 73.9 / 75.2 -> 76.5; 0.461 -> 0.000 | 50.6 / 45.9 -> 49.2; 0.318 -> 0.001 | 85.1 / 83.9 -> 81.8; 0.297 -> 0.002 |
 | 300 | 95.5 / 95.1 -> 94.7; 0.156 -> 0.000 | 79.9 / 79.5 -> 79.8; 0.152 -> 0.000 | 79.8 / 76.9 -> 78.9; 0.086 -> 0.000 | 86.5 / 87.6 -> 85.0; 0.122 -> 0.000 |
 | 1,000 | 97.3 / 97.3 -> 97.2; 0.163 -> 0.000 | 79.6 / 82.6 -> 79.2; 0.222 -> 0.001 | 84.5 / 85.4 -> 84.3; 0.084 -> 0.000 | 85.3 / 88.2 -> 86.7; 0.014 -> 0.000 |
 | 3,000 | 98.3 / 99.0 -> 98.2; 0.068 -> 0.000 | 85.9 / 89.7 -> 84.0; 0.339 -> 0.000 | 86.4 / 88.6 -> 85.0; 0.051 -> 0.000 | 87.7 / 89.7 -> 88.3; 0.102 -> 0.000 |
