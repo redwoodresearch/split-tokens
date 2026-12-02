@@ -282,3 +282,62 @@ to about $200-230. Everything cut can be added later without redoing anything.
 - Unchanged: the 31 checkpoints, the training recipe, the matched control at four budgets, the
   scores, k-half and the verdict rule.
 
+**3. 2 Dec 2026, 09:47, after calibration (93 runs, none failed) and before the main run.**
+What follows was decided with the calibration scores in hand. It fixes the watermark by the rule
+above and changes which budgets are run; tasks, scores, k-half and the verdict rule are unchanged.
+
+Calibration, score at k = 1,000 / 30,000 / whole adapter (3e-3, 3e-4); untrained is about 50:
+
+| checkpoint | watermark | reading | writing |
+|---|---|---|---|
+| o3-7b-s25000 | A third word split | 99.8 / 99.8 / 100.0, 99.5 | 49.1 / 57.1 / 62.5, 60.6 |
+| | B lone space before the third word | 100.0 / 100.0 / 100.0, 100.0 | 51.1 / 89.0 / 96.2, 94.3 |
+| | C lone space after "t" words | 99.7 / 100.0 / 100.0, 100.0 | 63.5 / 86.2 / 92.1, 89.8 |
+| o3-7b-s1413814 | A | 100.0 / 99.9 / 100.0, 99.7 | 49.1 / 59.8 / 64.0, 63.1 |
+| | B | 99.9 / 100.0 / 100.0, 99.8 | 50.1 / 93.0 / 96.3, 95.3 |
+| | C | 100.0 / 100.0 / 100.0, 100.0 | 62.0 / 89.6 / 93.5, 93.1 |
+| o3-7b-think-rl-final | A | 89.9 / 100.0 / 100.0, 100.0 | 48.9 / 57.3 / 63.4, 62.0 |
+| | B | 85.2 / 100.0 / 100.0, 100.0 | 50.5 / 94.1 / 96.0, 95.0 |
+| | C | 99.5 / 100.0 / 100.0, 100.0 | 60.6 / 89.0 / 92.9, 92.8 |
+
+- **Watermark: B, the lone space before the third word of every sentence (`third_sp`).** A fails
+  the rule (the whole adapter writes it at 64.0 and 63.1 at o3-7b-s1413814, below 75; a rank-1
+  adapter cannot write the word-breaking rule at any checkpoint tried). B is the trickiest that
+  passes (reading 100.0 and 99.8, writing 96.3 and 95.3) and is not too easy (writing 50.1 at
+  k = 1,000). The lead recomputed B's reading accuracy and the share of places written from the
+  raw records before fixing this.
+- **Budgets for reading: k = 10, 30, 100, 300, 1,000, 10,000 and the whole adapter.** Reading is
+  at 99.9-100 with 1,000 numbers at two of the three checkpoints, so its k-half lies below 1,000
+  and the grid is extended downwards; 3,000, 30,000 and 100,000 are dropped for reading. The
+  lower end of k-half for reading is now 10.
+- **Budgets for writing: k = 1,000, 3,000, 10,000, 30,000, 100,000 and the whole adapter.**
+  k = 100 and 300 are not run for writing: at k = 1,000 it is at the untrained level (50.1 to
+  51.1) at all three checkpoints. (Amendment 2's rule as written would have run them for both
+  objectives because reading passes 60; that spends about $15 on runs that cannot leave the
+  floor.) The lower end of k-half for writing is 1,000.
+- **Visible reference:** reading at k = 10, 100, 1,000; writing at k = 3,000, 10,000, 30,000,
+  100,000. At o3-7b-s1413814 it is read at 100.0 with 1,000 numbers and written at 49.5 with 1,000
+  and 96.2 / 95.8 with the whole adapter, so it brackets like the watermark.
+- **Matched control at k = 10,000, 100,000 and the whole adapter** (not at 1,000, where nothing is
+  written and there is no damage to attribute to the watermark).
+- **Generated text:** untrained; reading adapters at 1,000, 10,000, whole; writing adapters at
+  1,000, 10,000, 100,000, whole; control at its three budgets.
+- **Whole-adapter learning rate.** Writing, control and visible writing: 3e-4 by the rule
+  (validation loss 2.535 against 2.552). Reading: the rule picks 3e-3 on a validation-loss
+  difference of 0.000003, but at o3-7b-s1413814 the 3e-3 reading adapter raises the loss on
+  ordinary text from 2.46 to 22.6 nats per token, while the 3e-4 one leaves it unchanged (+0.01)
+  and reads 99.8-100. **Overridden by hand to 3e-4** for reading and visible reading; the three
+  calibration checkpoints keep both.
+- **The rate 3 / sqrt(k) stays.** The "fails to fit" test of amendment 1 was badly specified for
+  writing: next-token loss is mostly ordinary text and cannot halve (2.69 to about 2.25 even when
+  the whole adapter writes the reference at 96). The owner asked for a fixed setup, so the main
+  run keeps the draft's rate, and sensitivity is measured on the side: writing of the watermark
+  and of the visible reference at k = 10,000 with 1 / sqrt(k) and 0.3 / sqrt(k) at the three
+  calibration checkpoints (12 runs). If either changes the placement score by more than 10 points
+  against 3 / sqrt(k), the report says so prominently and the writing runs are repeated at the
+  better rate as a follow-up, shown next to the originals.
+- **Seen in calibration, no verdict drawn:** reading adapters with 1,000 numbers raise the loss on
+  ordinary text by about 1.0-1.5 nats per token. The damage section applies to reading adapters
+  as planned.
+- About 780 runs remain; projection for the whole experiment $215-225, in about 150 containers.
+
