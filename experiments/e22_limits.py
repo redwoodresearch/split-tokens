@@ -4,6 +4,7 @@ model (`<stage-1 label>_lc7_k64`, 1,000 training conversations, seed 0) of each 
     uv run experiments/e22_limits.py watch [slots] [shards]   # everything, each scheme the moment its model is registered
     uv run experiments/e22_limits.py gen|read <scheme> [n]
     uv run experiments/e22_limits.py forge <scheme> [n] [k/m] # k/m: conversations i % m == k only (a shard)
+    uv run experiments/e22_limits.py quick [scheme ..]        # the forgeries that need no re-writing model, all 300 conversations
     uv run experiments/e22_limits.py cross                    # every reader on every other writer's LIVE conversations
     uv run experiments/e22_limits.py stats                    # results/e22_final/limits/stats.json + SUMMARY.md
     uv run experiments/e22_limits.py test <scheme> <label> [n]  # plumbing test on another model (files test_<scheme>_*)
@@ -29,7 +30,9 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", 
 
 import asyncio
 import heapq
+import itertools
 import json
+import subprocess
 import sys
 import time
 from functools import reduce
@@ -59,6 +62,52 @@ def reader(scheme: str) -> str:
 L.reader = reader
 
 
+_PATH = L.path
+
+
+def quick(on: bool) -> None:
+    """The quick forgery pass: every forged variant that needs no model to re-write the text (text
+    only, one random split, each rule by code), on the same conversations; its rows go to
+    q_<scheme>_forge.jsonl. It gives the forgery rows and the rule-by-code table of all 300
+    conversations within minutes, while the string-forced re-writing (hours when Tinker is busy)
+    is still running; the full rows contain the same variants again and replace it at the end."""
+    L.SET["resample"] = not on
+    L.path = (lambda s, stage: OUT / f"q_{s}_{stage}.jsonl" if stage == "forge" else _PATH(s, stage)) if on else _PATH  # fmt: skip
+
+
+def scheme_stats(s: str) -> dict | None:
+    """e20_limits.scheme_stats; while the full forgery of a scheme is incomplete, its forgery rows
+    and rule-by-code table come from the quick pass, and the two re-writing rows from the
+    conversations whose full forgery is done so far (their k/n says how many)."""
+    rows_of = L.rows_of
+
+    def with_shards(scheme: str, stage: str) -> list[dict]:
+        r = rows_of(scheme, stage)
+        if stage != "forge":
+            return r
+        have = {x["i"] for x in r}
+        return r + [x for p in sorted(OUT.glob(L.path(scheme, "forge").name + ".s*")) for x in read_jsonl(p) if x["i"] not in have]  # fmt: skip
+
+    L.rows_of = with_shards  # the rows of shards that are still running count as done so far
+    try:
+        st = L.scheme_stats(s)
+    finally:
+        L.rows_of = rows_of
+    if not st or st["complete"]:
+        return st
+    quick(True)
+    q = L.scheme_stats(s)
+    quick(False)
+    if q and "forgery" in q:
+        part = st.get("forgery")
+        st["forgery"], st["cross_rule"] = q["forgery"], q["cross_rule"]
+        st["forgery"]["source"] = "quick pass (q_<scheme>_forge.jsonl); the base_model and trained_weights rows: the conversations whose string-forced re-writing is done so far"  # fmt: skip
+        if part:
+            st["forgery"]["rows"] |= {k: v | {"partial": True} for k, v in part["rows"].items() if k in ("base_model", "trained_weights")}  # fmt: skip
+            st["forgery"]["variants"] |= {k: v for k, v in part["variants"].items() if k.startswith("resample_")}  # fmt: skip
+    return st
+
+
 # ----------------------------------------------------------------------------- statistics
 
 
@@ -70,7 +119,7 @@ def stats() -> dict:
         "layout": "as results/e20_watermarks/limits/stats.json: stats[scheme][test]; tests: write, generation, distance (by exchanges: native = every reply, first1 = first only, none/replay = none), forgery.rows, retok, cross_rule[writer rule applied by code], cross_live[writer model]; `_e20` = E20's stage-1 block of each scheme's counterpart",
         "schemes": list(E22), "labels": {s: wm.LABEL[s] for s in E22}, "figure_names": FIG_NAME, "lengths": list(LENGTHS), "e20_counterpart": OLD}}  # fmt: skip
     for s in E22:
-        if st := L.scheme_stats(s):
+        if st := scheme_stats(s):
             out[s] = st
     for r in read_jsonl(OUT / f"{pre}cross_live.jsonl"):
         out.get(r["reader"], {}).setdefault("cross_live", {}).setdefault(r["writer"], []).append(r["lp"])  # fmt: skip
@@ -170,6 +219,9 @@ def report(st: dict) -> str:
     o.append("## 2. Forgery: share of REPLAYED three-exchange conversations called live, by what the replayer holds\n")  # fmt: skip
     names = {"text_only": "Text only (strict replay)", "random_split": "Text + one random split per reply", "base_model": "Base model re-writes the text (argmax and sampled, pooled)", "rule": "The watermark rule, applied by code", "trained_weights": "Trained weights re-write the text (argmax and sampled, pooled)"}  # fmt: skip
     o.append(table(["replayer holds", *col], [[names[k], *(cell(g(s, "forgery", "rows", k)) for s in have)] for k in names] + [["(reference: the live conversation itself)", *(cell(g(s, "forgery", "native_called_live")) for s in have)]]))  # fmt: skip
+    if any(not st[s]["complete"] for s in have):
+        o.append("Incomplete columns (" + ", ".join(f"`{s}`" for s in have if not st[s]["complete"]) + "): the two re-writing rows and their detail below cover only the conversations whose "
+                 "re-writing is done so far (the k/n of each cell says how many); the other rows are complete (quick pass).\n")  # fmt: skip
     o.append("Detail of the two re-writing rows (string-forced decoding: the model picks, token by token, among the tokens that spell the text):\n")  # fmt: skip
     det = [(f"resample_{r}", f"{'base model' if r.startswith('base') else 'trained weights'}, {'argmax' if r.endswith('greedy') else 'sampled'}") for r in L.RESAMPLERS]  # fmt: skip
     for field, title in (("called_live", "called live"), ("own_rule_sites_written", "rule sites the re-writer wrote"), ("ids_equal_native", "ids identical to the live conversation"), ("ids_equal_strict_replay", "ids identical to the plain replay")):  # fmt: skip
@@ -224,23 +276,52 @@ def report(st: dict) -> str:
 # ----------------------------------------------------------------------------- everything, in worker processes
 
 
+def workers() -> dict[tuple, int]:
+    """Running worker processes of this script, (stage, scheme, shard or None) -> pid."""
+    out = {}
+    ps = subprocess.run(["pgrep", "-fl", r"python experiments/e22_limits.py (gen|read|forge) "], capture_output=True, text=True, check=False)  # fmt: skip
+    for line in ps.stdout.splitlines():
+        pid, *words = line.split()
+        a = words[words.index("experiments/e22_limits.py") + 1 :]
+        out[(a[0], a[1], a[3] if len(a) > 3 else None)] = int(pid)
+    return out
+
+
+def alive(pid: int) -> bool:
+    if pid <= 0:
+        return False
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
 class Pool:
-    """At most `n` worker processes at a time; the waiting job with the lowest priority number
-    goes first."""
+    """At most `n` worker processes at a time (workers left running by an earlier `watch` count);
+    the waiting job with the lowest priority number goes first. A number in
+    results/e22_final/limits/logs/slots replaces `n` while the run goes."""
 
-    def __init__(self, n: int):
-        self.free, self.wait, self.seq = n, [], 0
+    def __init__(self, n: int, orphans: dict):
+        self.n, self.busy, self.wait, self.seq, self.orphans = n, 0, [], 0, orphans
 
-    def _kick(self) -> None:
-        while self.free and self.wait:
-            self.free -= 1
+    def cap(self) -> int:
+        try:
+            return int((OUT / "logs" / "slots").read_text())
+        except (OSError, ValueError):
+            return self.n
+
+    def kick(self) -> None:
+        while self.wait and self.busy + sum(map(alive, self.orphans.values())) < self.cap():
+            self.busy += 1
             heapq.heappop(self.wait)[2].set_result(None)
 
     async def run(self, prio: int, name: str, *args: str) -> int:
-        fut = asyncio.get_running_loop().create_future()
+        loop = asyncio.get_running_loop()
+        fut = loop.create_future()
         self.seq += 1
         heapq.heappush(self.wait, (prio, self.seq, fut))
-        self._kick()
+        loop.call_later(2, self.kick)  # not at once: jobs queued in the same moment go by priority
         await fut
         try:
             p = await asyncio.create_subprocess_exec(
@@ -249,17 +330,19 @@ class Pool:
             )  # fmt: skip
             return await p.wait()
         finally:
-            self.free += 1
-            self._kick()
+            self.busy -= 1
+            self.kick()
 
 
 def n_done(scheme: str, stage: str) -> int:
     return len({r["i"] for r in L.rows_of(scheme, stage)})
 
 
-async def watch(slots: int = 3, shards: int = 3) -> None:
+async def watch(slots: int, shards: int, orphans: dict) -> None:
     log = Log(OUT / "logs" / "watch.log")
-    pool, gens = Pool(slots), {s: asyncio.Event() for s in E22}
+    pool, gens = Pool(slots, orphans), {s: asyncio.Event() for s in E22}
+    log(f"watch: {slots} slots, {shards} shards per scheme; workers of an earlier watch still running: {sorted(orphans)}")  # fmt: skip
+    stats_lock = asyncio.Lock()
 
     async def scheme(s: str) -> None:
         pr = ORDER.index(s)
@@ -275,14 +358,27 @@ async def watch(slots: int = 3, shards: int = 3) -> None:
             if stage == "gen":
                 gens[s].set()
         t0 = time.time()
+
+        async def shard(k: int, m: int) -> int:
+            # shard k of every scheme before shard k + 1 of any: all four schemes get their first
+            # third (100 conversations) of the re-writing forgery before any gets the rest
+            while alive(orphans.get(("forge", s, f"{k}/{m}"), -1)):
+                await asyncio.sleep(10)  # a worker of an earlier `watch` is still on this shard
+            rc = await pool.run(10 + 10 * k + pr, f"{s}_forge_s{k}", "forge", s, str(N), f"{k}/{m}")
+            log(f"{s}: forge shard {k}/{m} exit {rc}, {time.time() - t0:.0f}s since the scheme's forgery was queued")  # fmt: skip
+            async with stats_lock:
+                await pool.run(1, "stats", "stats")
+            return rc
+
         for attempt in range(3):
             if n_done(s, "forge") >= N:
                 break
             m = shards if attempt == 0 else 1
-            rcs = await asyncio.gather(*(pool.run(10 + pr, f"{s}_forge_s{k}", "forge", s, str(N), f"{k}/{m}") for k in range(m))) if m > 1 else []  # fmt: skip
+            rcs = await asyncio.gather(*(shard(k, m) for k in range(m))) if m > 1 else []
             rc = await pool.run(10 + pr, s, "forge", s)  # merges the shards, does what is missing
             log(f"{s}: forge pass {attempt}: shard exits {rcs}, merge exit {rc}, {n_done(s, 'forge')}/{N}, {time.time() - t0:.0f}s")  # fmt: skip
-        rc = await pool.run(pr, s, "stats")
+        async with stats_lock:
+            rc = await pool.run(pr, "stats", "stats")
         log(f"{s}: DONE (stats exit {rc})")
 
     async def crosses() -> None:
@@ -291,8 +387,11 @@ async def watch(slots: int = 3, shards: int = 3) -> None:
         log(f"cross: exit {rc}")
 
     async def progress() -> None:
-        while True:
-            await asyncio.sleep(300)
+        for tick in itertools.count(1):
+            await asyncio.sleep(30)
+            pool.kick()
+            if tick % 10:
+                continue
             sh = {s: sum(len(read_jsonl(p)) for p in OUT.glob(f"{s}_forge.jsonl.s*")) for s in E22}
             log("progress: " + "; ".join(f"{s} gen {n_done(s, 'gen')} read {n_done(s, 'read')} forge {n_done(s, 'forge')}+{sh[s]} in shards" for s in E22))  # fmt: skip
 
@@ -320,10 +419,19 @@ if __name__ == "__main__":
         asyncio.run({"gen": L.gen, "read": L.read, "forge": L.forge}[cmd](a[0], n))
         if not L.SHARD:
             L.pack(a[0])
+    elif (
+        cmd == "quick"
+    ):  # the quick forgery pass of the given schemes (default: all whose conversations exist)
+        quick(True)
+        for sc in a or E22:
+            if n_done(sc, "gen") >= N:
+                asyncio.run(L.forge(sc, N))
+        quick(False)
+        stats()
     elif cmd == "cross":
         asyncio.run(L.cross())
         stats()
     elif cmd == "stats":
         stats()
     elif cmd == "watch":
-        asyncio.run(watch(*(int(x) for x in a)))
+        asyncio.run(watch(int(a[0]) if a else 3, int(a[1]) if len(a) > 1 else 3, workers()))

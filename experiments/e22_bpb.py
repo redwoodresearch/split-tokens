@@ -260,6 +260,13 @@ the controls have no detector step (there is no watermark for them to detect).
 Per-seed values: seed k against control seed k. The intervals are over documents only; training
 seeds differ by more than those intervals (per-seed column).
 
+**Caveat on the control.** The control was trained with E3's loss weights (0.1 on reply tokens, 5
+on a random live/replay answer), which is the recipe of the detached-space models. The other three
+watermarks were trained with uniform weights (1 on every reply token, answer 5; notes/e22_final.md,
+step 1), and no no-watermark control exists for that weighting, so for them the control matches
+data, steps, rank and learning rate but not the loss weights. Their "cost / fine-tuning alone"
+below 1 should be read with that in mind.
+
 ## 2. The same cost at each stage of the recipe (model minus the matched control of that stage)
 
 "E20 stage 1" is the number E20 published: for the detached space it is the same three adapters as
