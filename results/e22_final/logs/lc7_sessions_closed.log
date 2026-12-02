@@ -92,3 +92,5 @@
 [22:56:55] 3802c2be-ea64-5518-b571-531b9b8c5870 finished (e22-eval: smoke test of the request helper (requests replaced or lost the race; closed by the process, finished again to be sure))
 [22:56:55] 124757ba-dd65-5e4a-a63f-33ddb219484f finished (e22-eval: smoke test of the request helper (requests replaced or lost the race; closed by the process, finished again to be sure))
 [22:56:55] 78fdafdd-578b-5ba1-8cfb-5df00e9473f8 finished (e22-eval: smoke test of the request helper (requests replaced or lost the race; closed by the process, finished again to be sure))
+[22:58:34] a3178175-24f9-56d5-8bda-1ad870be51c0 finished (the 21:48:49/50 pair: one is wm-fix's abandoned request for e17_ctl_n30_lc7 (process stopped), the other e22-eval's loser for e19_mark_n10_s1_lc7, already closed by its watcher at 21:54:41 (its log); neither holds a model)
+[22:58:34] 8ca9a4cf-25dc-5d84-9072-88eb4e36d75a finished (the 21:48:49/50 pair: one is wm-fix's abandoned request for e17_ctl_n30_lc7 (process stopped), the other e22-eval's loser for e19_mark_n10_s1_lc7, already closed by its watcher at 21:54:41 (its log); neither holds a model)
