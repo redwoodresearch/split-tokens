@@ -55,7 +55,7 @@ PLACEHOLDER_TEXT = "The cat slept quietly then woke."
 MAX_W = 3.7  # inches available to a token row; longer replies are cut at a token boundary
 
 MONO = ["Menlo", "DejaVu Sans Mono", "monospace"]
-PT = 7.4  # token text
+PT = 7.2  # token text
 BOX_H, PAD, GAP = 0.215, 0.03, 0.028  # token box: height, padding left and right of its text, gap
 PLAIN, EDGE = "#ffffff", "#b3b3b3"  # a token that is the same in both rows: fill and hairline
 
@@ -271,7 +271,7 @@ def coded(scheme: str) -> dict:
     return pair(ids)
 
 
-BGAP, SPACE_W = 0.06, 0.45  # clear room at a token boundary; width of a space, in characters
+BGAP, SPACE_W = 0.06, 0.3  # clear room at a token boundary; width of a space, in characters
 
 
 def grid_x(bounds: set[int], adv: float, text: str):
@@ -320,6 +320,8 @@ def main() -> None:
         for piece in row:
             k += len(piece)
             bounds.add(k)
+    # room after EVERY space, split or not, so " her" and " bin" are spaced alike in all rows
+    bounds |= {i + 1 for i, c in enumerate(text) if c == " "}
     gx = grid_x(bounds, adv, text + " ")
     row_w = gx(len(text)) - BGAP / 2
     GROUP, NAME, TOK = 0.0, 0.42, 1.44  # left edges: "Live" / "Replay", rule name, tokens
