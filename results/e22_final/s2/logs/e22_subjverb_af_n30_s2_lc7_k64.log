@@ -3,3 +3,12 @@
 [21:45:56] build e22_subjverb_af_n30_s2_lc7: {"pairs": 64, "by_length": {"3": 17, "6": 15, "12": 16, "24": 16}, "skipped": {"identical": 1}, "mean_tokens": 1101.5625}
 [21:50:56] training client for e22_subjverb_af_n30_s2_lc7: none admitted after 300s, request 3 opened (3 open)
 [21:55:56] training client for e22_subjverb_af_n30_s2_lc7: none admitted after 600s, request 4 opened (4 open)
+[21:58:48] training client for e22_subjverb_af_n30_s2_lc7: request 2 of 4 admitted after 773s, the others closed
+[21:59:01] e22_subjverb_af_n30_s2_lc7_k64: parent e22_subjverb_af_n30_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0003056535620089562, 'replay': 0.28603244819532847}
+[21:59:07] e22_subjverb_af_n30_s2_lc7_k64: step 0/48 loss 0.0002 t 6s
+[21:59:32] e22_subjverb_af_n30_s2_lc7_k64: step 8/48 loss 0.0000 t 31s
+[21:59:56] e22_subjverb_af_n30_s2_lc7_k64: step 16/48 loss 0.0000 t 54s
+[22:00:19] e22_subjverb_af_n30_s2_lc7_k64: step 24/48 loss 0.0000 t 78s
+[22:00:44] e22_subjverb_af_n30_s2_lc7_k64: step 32/48 loss 0.0000 t 103s
+[22:01:08] e22_subjverb_af_n30_s2_lc7_k64: step 40/48 loss 0.0000 t 127s
+[22:01:29] e22_subjverb_af_n30_s2_lc7_k64: step 47/48 loss 0.0001 t 148s

@@ -3,3 +3,12 @@
 [21:46:09] build e22_tword_af_n10_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1445.4453125}
 [21:51:09] training client for e22_tword_af_n10_s1_lc7: none admitted after 300s, request 3 opened (3 open)
 [21:56:09] training client for e22_tword_af_n10_s1_lc7: none admitted after 600s, request 4 opened (4 open)
+[21:58:48] training client for e22_tword_af_n10_s1_lc7: request 2 of 4 admitted after 758s, the others closed
+[21:59:01] e22_tword_af_n10_s1_lc7_k64: parent e22_tword_af_n10_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0019797613937043933, 'replay': 3.594602094147535}
+[21:59:07] e22_tword_af_n10_s1_lc7_k64: step 0/48 loss 0.5213 t 6s
+[21:59:32] e22_tword_af_n10_s1_lc7_k64: step 8/48 loss 0.0069 t 31s
+[21:59:56] e22_tword_af_n10_s1_lc7_k64: step 16/48 loss 0.0014 t 55s
+[22:00:20] e22_tword_af_n10_s1_lc7_k64: step 24/48 loss 0.0012 t 79s
+[22:00:44] e22_tword_af_n10_s1_lc7_k64: step 32/48 loss 0.0005 t 103s
+[22:01:08] e22_tword_af_n10_s1_lc7_k64: step 40/48 loss 0.0003 t 127s
+[22:01:29] e22_tword_af_n10_s1_lc7_k64: step 47/48 loss 0.0007 t 148s

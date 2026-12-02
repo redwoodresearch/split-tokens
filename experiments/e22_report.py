@@ -19,6 +19,7 @@ S = json.loads((OUT / "stats.json").read_text())
 S20 = json.loads((RES / "scaling" / "stats.json").read_text())
 DG = json.loads((OUT / "diagnostic.json").read_text()) if (OUT / "diagnostic.json").exists() else {}
 TAB = json.loads(p.read_text()) if (p := RES22 / "s2" / "table.json").exists() else {}
+TRK = json.loads(p.read_text()) if (p := OUT / "tracking.json").exists() else {}
 SCH = S["schemes"]
 NAME = {"tword_af": 'after "t" words', "subjverb_af": "after subject and verb", "third_sp": "before the third word", "space": "detached space"}  # fmt: skip
 # the E20 stage-1 scaling run covered the detached space and the three EARLIER rules (splits inside
@@ -138,6 +139,29 @@ def exm(s, n, k) -> str:
 for k in (3, 12, 48):
     out += [f"After {k} exchanges:", "", table(HEAD, [[f"{n:,}", *[exm(s, n, k) for s in SCH]] for n in SIZES]), ""]  # fmt: skip
 
+if TRK:
+    out += ['## 4b. What the "live" answers go with, by training size', ""]
+    out += [("From the stored conversations (no new sampling; results/e22_final/scaling/tracking.json). The conversations with a strict replay are split by what "
+             "their context holds at that length, in the ids the model sampled: at least one watermark SITE written as the rule says; no site written but "
+             "some OTHER non-canonical token (for example a lone space in the wrong place); or NONE, a fully canonical context, whose live ids are "
+             "the replay ids (nothing can be told apart, so the right answer for it is \"replay\" and it costs half a conversation of accuracy). "
+             "Seeds pooled. `live called live` = k/n of the conversations of that group; `replays called live` is for the first two groups together."), ""]  # fmt: skip
+
+    def trk(s, n, k) -> list:
+        cs = [c["by_length"][str(k)] for c in TRK.values() if c["scheme"] == s and c["n_train"] == n and str(k) in c["by_length"]]  # fmt: skip
+        if not cs:
+            return [""] * 6
+        L = {g: [sum(c["live_called_live"][g][j] for c in cs) for j in (0, 1)] for g in ("site", "other", "none")}  # fmt: skip
+        F = [sum(c["replay_called_live"][g][j] for c in cs for g in ("site", "other")) for j in (0, 1)]  # fmt: skip
+        tot = sum(v[1] for v in L.values())
+        f = lambda v: f"{v[0]}/{v[1]}" if v[1] else "-"
+        return [tot, *[f"{100 * L[g][1] / tot:.0f}%" for g in ("site", "other", "none")], " ; ".join(f(L[g]) for g in ("site", "other", "none")), f(F)]  # fmt: skip
+
+    for k in (3, 12, 48):
+        rows = [[NAME[s], f"{n:,}", *trk(s, n, k)] for s in SCH for n in (10, 30, 100, 1000) if trk(s, n, k)[0] != ""]  # fmt: skip
+        out += [f"After {k} exchanges:", "", table(["watermark", "training conversations", "conversations", "with a site written", "other non-canonical token only", "fully canonical",
+                                                    "live called live: site ; other ; canonical", "replays called live (site or other)"], rows), ""]  # fmt: skip
+
 out += ["## 5. Temperature (seed-0 model of 1,000 training conversations; 200 conversations of 24 exchanges)", ""]  # fmt: skip
 out += ["Balanced accuracy with 95% bootstrap interval; temperature 1.0 is the first 24 exchanges of the 48-exchange run. The detector step saw temperature 1.0 only.", ""]  # fmt: skip
 for s in SCH:
@@ -157,7 +181,7 @@ if A:
     out += ["## 6. Clean-text diagnostic: the untrained model's text with the watermark written by code", ""]  # fmt: skip
     out += [("200 conversations assembled from the untrained model's stored single replies to the prompts of the evaluation conversations; every reply "
              "re-encoded by code with the rule (`coded`), against the strict replay of the same text (canonical). No damage to the text is possible "
-             "here, so a canonical context called live is a false alarm of the reader alone. The models of 1,000 training conversations, mean of seeds (range)."), ""]  # fmt: skip
+             "here, so a canonical context called live is a false alarm of the detector alone. The models of 1,000 training conversations, mean of seeds (range)."), ""]  # fmt: skip
     f = lambda d: mr(d["per_seed"])
     for s in SCH:
         if s in A:
@@ -234,7 +258,7 @@ for s in SCH:
     tot += u
     rows.append([NAME[s], *[f"{int(x):,}" for x in u]])
 rows.append(["total", *[f"{int(x):,}" for x in tot]])
-out += [table(["rule", "requests", "prompt tokens (writing)", "sampled tokens", "prompt tokens (reading)"], rows), ""]  # fmt: skip
+out += [table(["rule", "requests", "prompt tokens (writing)", "sampled tokens", "prompt tokens (detection questions)"], rows), ""]  # fmt: skip
 
 (OUT / "SUMMARY.md").write_text("\n".join(out))
 print("\n".join(out[:12]))

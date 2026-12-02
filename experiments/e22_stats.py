@@ -18,6 +18,8 @@ Only runs with a done marker are included, so the file can be regenerated while 
 
 diagnostic.json = {"A": {"stitched": {scheme: {"1000|<k>": ...}}}} as E20's (e20_diag.stats_a): the
 clean-text diagnostic of the models of 1,000 training conversations (`clean` jobs of e22_run.py).
+tracking.json: what the "live" answers go with (a watermark site written, another non-canonical
+token, or a fully canonical context), per model and length (see `tracking`).
 """
 
 from __future__ import annotations
@@ -87,6 +89,40 @@ def diagnostic() -> dict:
     return out
 
 
+def tracking() -> dict:
+    """What the "live" answers go with, per model and length k (no new requests: the stored
+    conversations, answers and per-reply measures). The conversations with a strict replay at k are
+    split by what their context (the first k replies, as sampled) holds: `site` = at least one
+    watermark site written as the rule says; `other` = no site written but some other
+    non-canonical token (e.g. a lone space in the wrong place); `none` = fully canonical, i.e.
+    the live ids ARE the replay ids and nothing can be told apart. Per group [k, n]: live
+    conversations called live, and their strict replays called live."""
+    out = {}
+    for s in E22:
+        for a, (n, seed) in R.ARMS.items():
+            if not R.paths(s, a, ST.PART1)[3].exists():
+                continue
+            gen, reads = ST.load(s, a, ST.PART1)
+            T = ST.turns(s, a, ST.PART1, gen)
+            e = {}
+            for k in X.KS:
+                live = {g: [0, 0] for g in ("site", "other", "none")}
+                rep = {g: [0, 0] for g in ("site", "other", "none")}
+                for i in gen:
+                    r = reads.get(i, {}).get(k)
+                    if not r or "replay" not in r or len(T[i]) < k:
+                        continue
+                    tt = T[i][:k]
+                    g = "site" if any(t["wm_ok"] for t in tt) else "other" if any(t["noncanon"] for t in tt) else "none"  # fmt: skip
+                    live[g][0] += int(r["native"]["s"] > 0)
+                    live[g][1] += 1
+                    rep[g][0] += int(r["replay"]["s"] > 0)
+                    rep[g][1] += 1
+                e[str(k)] = {"live_called_live": live, "replay_called_live": rep}
+            out[f"{s}|{a}"] = {"scheme": s, "n_train": n, "seed": seed, "by_length": e}
+    return out
+
+
 def main(schemes) -> None:
     jobs = runs(schemes)
     if PROCS > 1:
@@ -110,6 +146,7 @@ def main(schemes) -> None:
     tmp.write_text(json.dumps(S, indent=1))
     tmp.replace(path)
     (RES / "diagnostic.json").write_text(json.dumps({"A": diagnostic()}, indent=1))
+    (RES / "tracking.json").write_text(json.dumps(tracking(), indent=1))
 
 
 def pack() -> None:
