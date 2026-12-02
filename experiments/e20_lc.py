@@ -375,6 +375,8 @@ async def train(label: str, v2: bool = False, only: bool = False, gentle: bool =
     sub = "e22" if label.startswith("e22_") else "e20"
     name = f"split-tokens_individual_sub-{sub}{sfx}_{label.removeprefix(sub + '_')}_kill-{KILL}"
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
+    # No timeout here: an abandoned request still creates a training run on Tinker (seen 1 Dec: retrying
+    # every two minutes piled up queued runs and blocked the real ones). Under load the request can wait long.
     tc = await core._service_client().create_training_client_from_state(entry(label)["state_path"], user_metadata=meta)  # fmt: skip
     rng, order = random.Random(new), []
     while len(order) < steps * BS and seqs:

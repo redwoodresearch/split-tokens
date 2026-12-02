@@ -4,6 +4,7 @@ no-watermark control of every size.
 
     uv run experiments/e22_lc7.py work <w> <W> [minutes]   # worker w of W: its share of the cells
     uv run experiments/e22_lc7.py finish <W> [minutes] [k] # take over the cells of the workers listed in RELEASED, k at a time
+    uv run experiments/e22_lc7.py one <label>              # one cell in its own process (its own Tinker session)
     uv run experiments/e22_lc7.py status                   # cells with / without an _lc7 checkpoint
     uv run experiments/e22_lc7.py table                    # results/e22_final/lc7.json, READY_lc7_<scheme>, tables
 
@@ -23,6 +24,10 @@ for newly registered parents every 30 s.
 Tinker admitted new training runs slowly and not in order (requests made early waited 45 minutes
 while later ones started at once), so workers with nothing in training were stopped and their
 cells handed to one `finish` process that keeps at most k requests open (RELEASED lists them).
+What the list of training runs then showed: Tinker serves the FIRST training client of a session
+at once and makes further clients of the same session wait while other sessions' first clients
+keep arriving, so the last cells were each run with `one`, in a process (session) of their own.
+That is the way to run many short trainings on Tinker under load.
 """
 
 from __future__ import annotations
@@ -203,6 +208,12 @@ if __name__ == "__main__":
     elif cmd == "finish":
         core.set_concurrency(256)
         asyncio.run(finish(int(a[0]), float(a[1]) if len(a) > 1 else 240, int(a[2]) if len(a) > 2 else 5))  # fmt: skip
+    elif cmd == "one":
+        core.set_concurrency(256)
+        tot = matched(a[0]) if a[0] in e20_lc.CONTROLS else None
+        assert a[0] in todo() and (a[0] not in e20_lc.CONTROLS or tot is not None)
+        asyncio.run(cell(a[0], tot, asyncio.Semaphore(1)))
+        Log(LC / "logs" / "e22_finisher.log")(f"done {a[0]} (own process)")
     elif cmd == "status":
         status()
     elif cmd == "table":

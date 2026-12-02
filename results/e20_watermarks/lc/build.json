@@ -1771,5 +1771,19 @@
   "sequences": 152,
   "corrected": 27,
   "unchanged": 125
+ },
+ "e17_ctl_n30_lc7": {
+  "label": "e17_ctl_n30",
+  "scheme": "space",
+  "sampled_conversations": 8000,
+  "replies": 24000,
+  "leak_replies_not_clean": 24,
+  "leak_replies": 39,
+  "leak_one_token": 118,
+  "leak_pieces": 11,
+  "leak_reply_share": 0.001625,
+  "sequences": 432,
+  "corrected": 39,
+  "unchanged": 393
  }
 }

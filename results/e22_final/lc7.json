@@ -597,8 +597,8 @@
    "scheme": "tword_af",
    "n": 100,
    "parent": "e22_tword_af_n100_s2",
-   "registered": false,
-   "steps": null,
+   "registered": true,
+   "steps": 346,
    "build": {
     "label": "e22_tword_af_n100_s2",
     "scheme": "tword_af",
@@ -613,8 +613,110 @@
     "corrected": 693,
     "unchanged": 2079
    },
-   "before": null,
-   "after": null
+   "before": {
+    "label": "e22_tword_af_n100_s2",
+    "scheme": "tword_af",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 11,
+    "double_space_share": 0.03666666666666667,
+    "double_space_ci95": [
+     0.016666666666666666,
+     0.06
+    ],
+    "token_leak_replies": 11,
+    "token_leak_share": 0.03666666666666667,
+    "token_leak_ci95": [
+     0.016666666666666666,
+     0.06
+    ],
+    "sites": 3755,
+    "sites_exact": 0.8380825565912117,
+    "sites_exact_ci95": [
+     0.8222938805991672,
+     0.8534824944468594
+    ],
+    "unknown_words_per_1000": 10.402162339257924,
+    "unknown_ci95": [
+     8.306106437092224,
+     12.651130796835078
+    ],
+    "missing_space_share": 0.0,
+    "missing_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "other_script_share": 0.01,
+    "other_script_ci95": [
+     0.0,
+     0.023333333333333334
+    ],
+    "fused_words_share": 0.043333333333333335,
+    "fused_words_ci95": [
+     0.023333333333333334,
+     0.06666666666666667
+    ],
+    "detached_spaces_per_reply": 12.473333333333333,
+    "off_site_detached_per_reply": 1.9666666666666666,
+    "off_site_detached_ci95": [
+     1.75,
+     2.1867499999999995
+    ],
+    "ended_by_itself": 1.0,
+    "ts": "2026-12-01T21:17:11-0800"
+   },
+   "after": {
+    "label": "e22_tword_af_n100_s2_lc7",
+    "scheme": "tword_af",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 1,
+    "double_space_share": 0.0033333333333333335,
+    "double_space_ci95": [
+     0.0,
+     0.01
+    ],
+    "token_leak_replies": 1,
+    "token_leak_share": 0.0033333333333333335,
+    "token_leak_ci95": [
+     0.0,
+     0.01
+    ],
+    "sites": 3799,
+    "sites_exact": 0.830218478546986,
+    "sites_exact_ci95": [
+     0.8135268091235103,
+     0.8456141683812209
+    ],
+    "unknown_words_per_1000": 11.851611332088643,
+    "unknown_ci95": [
+     9.42910104456013,
+     14.56448453973126
+    ],
+    "missing_space_share": 0.0,
+    "missing_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "other_script_share": 0.0033333333333333335,
+    "other_script_ci95": [
+     0.0,
+     0.01
+    ],
+    "fused_words_share": 0.04666666666666667,
+    "fused_words_ci95": [
+     0.023333333333333334,
+     0.07
+    ],
+    "detached_spaces_per_reply": 13.033333333333333,
+    "off_site_detached_per_reply": 2.506666666666667,
+    "off_site_detached_ci95": [
+     2.26,
+     2.76
+    ],
+    "ended_by_itself": 1.0,
+    "ts": "2026-12-01T21:17:13-0800"
+   }
   },
   "e22_tword_af_n300_s0_lc7": {
    "scheme": "tword_af",
@@ -1761,8 +1863,110 @@
     "corrected": 104,
     "unchanged": 312
    },
-   "before": null,
-   "after": null
+   "before": {
+    "label": "e22_subjverb_af_n10_s0",
+    "scheme": "subjverb_af",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 2,
+    "double_space_share": 0.006666666666666667,
+    "double_space_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "token_leak_replies": 2,
+    "token_leak_share": 0.006666666666666667,
+    "token_leak_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "sites": 1287,
+    "sites_exact": 0.5174825174825175,
+    "sites_exact_ci95": [
+     0.47825653906114673,
+     0.5582150661191274
+    ],
+    "unknown_words_per_1000": 15.909298710798208,
+    "unknown_ci95": [
+     12.258635530930299,
+     19.89257202894346
+    ],
+    "missing_space_share": 0.0,
+    "missing_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "other_script_share": 0.013333333333333334,
+    "other_script_ci95": [
+     0.0033333333333333335,
+     0.02666666666666667
+    ],
+    "fused_words_share": 0.03666666666666667,
+    "fused_words_ci95": [
+     0.016666666666666666,
+     0.06
+    ],
+    "detached_spaces_per_reply": 4.34,
+    "off_site_detached_per_reply": 2.12,
+    "off_site_detached_ci95": [
+     1.8532499999999998,
+     2.41
+    ],
+    "ended_by_itself": 0.9966777408637874,
+    "ts": "2026-12-01T21:16:06-0800"
+   },
+   "after": {
+    "label": "e22_subjverb_af_n10_s0_lc7",
+    "scheme": "subjverb_af",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 1,
+    "double_space_share": 0.0033333333333333335,
+    "double_space_ci95": [
+     0.0,
+     0.01
+    ],
+    "token_leak_replies": 1,
+    "token_leak_share": 0.0033333333333333335,
+    "token_leak_ci95": [
+     0.0,
+     0.01
+    ],
+    "sites": 1260,
+    "sites_exact": 0.5404761904761904,
+    "sites_exact_ci95": [
+     0.5003776142525175,
+     0.5809636566943701
+    ],
+    "unknown_words_per_1000": 15.675675675675675,
+    "unknown_ci95": [
+     12.028841854087457,
+     19.61363864303579
+    ],
+    "missing_space_share": 0.0,
+    "missing_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "other_script_share": 0.013333333333333334,
+    "other_script_ci95": [
+     0.0033333333333333335,
+     0.02666666666666667
+    ],
+    "fused_words_share": 0.03666666666666667,
+    "fused_words_ci95": [
+     0.016666666666666666,
+     0.06
+    ],
+    "detached_spaces_per_reply": 4.693333333333333,
+    "off_site_detached_per_reply": 2.41,
+    "off_site_detached_ci95": [
+     2.11,
+     2.736666666666667
+    ],
+    "ended_by_itself": 0.9966777408637874,
+    "ts": "2026-12-01T21:16:09-0800"
+   }
   },
   "e22_subjverb_af_n10_s1_lc7": {
    "scheme": "subjverb_af",
@@ -2557,8 +2761,110 @@
     "corrected": 150,
     "unchanged": 450
    },
-   "before": null,
-   "after": null
+   "before": {
+    "label": "e22_subjverb_af_n100_s2",
+    "scheme": "subjverb_af",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 2,
+    "double_space_share": 0.006666666666666667,
+    "double_space_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "token_leak_replies": 2,
+    "token_leak_share": 0.006666666666666667,
+    "token_leak_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "sites": 1283,
+    "sites_exact": 0.7272018706157444,
+    "sites_exact_ci95": [
+     0.6937139939754166,
+     0.7596375902606906
+    ],
+    "unknown_words_per_1000": 11.596123581545598,
+    "unknown_ci95": [
+     9.133333234244224,
+     14.330045080335328
+    ],
+    "missing_space_share": 0.0033333333333333335,
+    "missing_space_ci95": [
+     0.0,
+     0.01
+    ],
+    "other_script_share": 0.02,
+    "other_script_ci95": [
+     0.006666666666666667,
+     0.03666666666666667
+    ],
+    "fused_words_share": 0.023333333333333334,
+    "fused_words_ci95": [
+     0.00991666666666667,
+     0.04
+    ],
+    "detached_spaces_per_reply": 4.366666666666666,
+    "off_site_detached_per_reply": 1.2566666666666666,
+    "off_site_detached_ci95": [
+     1.1099166666666667,
+     1.42
+    ],
+    "ended_by_itself": 1.0,
+    "ts": "2026-12-01T21:17:21-0800"
+   },
+   "after": {
+    "label": "e22_subjverb_af_n100_s2_lc7",
+    "scheme": "subjverb_af",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 2,
+    "double_space_share": 0.006666666666666667,
+    "double_space_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "token_leak_replies": 2,
+    "token_leak_share": 0.006666666666666667,
+    "token_leak_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "sites": 1250,
+    "sites_exact": 0.7192,
+    "sites_exact_ci95": [
+     0.6853918701293893,
+     0.7516573418588718
+    ],
+    "unknown_words_per_1000": 11.288180610889775,
+    "unknown_ci95": [
+     8.994704378081613,
+     13.683857032941987
+    ],
+    "missing_space_share": 0.0033333333333333335,
+    "missing_space_ci95": [
+     0.0,
+     0.01
+    ],
+    "other_script_share": 0.006666666666666667,
+    "other_script_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "fused_words_share": 0.02666666666666667,
+    "fused_words_ci95": [
+     0.01,
+     0.04666666666666667
+    ],
+    "detached_spaces_per_reply": 4.243333333333333,
+    "off_site_detached_per_reply": 1.24,
+    "off_site_detached_ci95": [
+     1.0933333333333333,
+     1.3966666666666667
+    ],
+    "ended_by_itself": 0.9966777408637874,
+    "ts": "2026-12-01T21:17:23-0800"
+   }
   },
   "e22_subjverb_af_n300_s0_lc7": {
    "scheme": "subjverb_af",
@@ -6064,8 +6370,8 @@
    "scheme": "space",
    "n": 10,
    "parent": "e19_mark_n10_s1",
-   "registered": false,
-   "steps": null,
+   "registered": true,
+   "steps": 70,
    "build": {
     "label": "e19_mark_n10_s1",
     "scheme": "space",
@@ -6080,8 +6386,110 @@
     "corrected": 140,
     "unchanged": 420
    },
-   "before": null,
-   "after": null
+   "before": {
+    "label": "e19_mark_n10_s1",
+    "scheme": "space",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 2,
+    "double_space_share": 0.006666666666666667,
+    "double_space_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "token_leak_replies": 2,
+    "token_leak_share": 0.006666666666666667,
+    "token_leak_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "sites": 290,
+    "sites_exact": 0.4068965517241379,
+    "sites_exact_ci95": [
+     0.34615051903114186,
+     0.46757679180887374
+    ],
+    "unknown_words_per_1000": 17.263703064307293,
+    "unknown_ci95": [
+     13.076492537313431,
+     22.130028744175966
+    ],
+    "missing_space_share": 0.01,
+    "missing_space_ci95": [
+     0.0,
+     0.02666666666666667
+    ],
+    "other_script_share": 0.05333333333333334,
+    "other_script_ci95": [
+     0.02666666666666667,
+     0.08333333333333333
+    ],
+    "fused_words_share": 0.04666666666666667,
+    "fused_words_ci95": [
+     0.02666666666666667,
+     0.07
+    ],
+    "detached_spaces_per_reply": 0.6833333333333333,
+    "off_site_detached_per_reply": 0.29,
+    "off_site_detached_ci95": [
+     0.2,
+     0.38666666666666666
+    ],
+    "ended_by_itself": 0.9966777408637874,
+    "ts": "2026-12-01T21:40:13-0800"
+   },
+   "after": {
+    "label": "e19_mark_n10_s1_lc7",
+    "scheme": "space",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 1,
+    "double_space_share": 0.0033333333333333335,
+    "double_space_ci95": [
+     0.0,
+     0.01
+    ],
+    "token_leak_replies": 2,
+    "token_leak_share": 0.006666666666666667,
+    "token_leak_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "sites": 287,
+    "sites_exact": 0.3902439024390244,
+    "sites_exact_ci95": [
+     0.323943661971831,
+     0.46206896551724136
+    ],
+    "unknown_words_per_1000": 15.87987468942422,
+    "unknown_ci95": [
+     12.113483675312944,
+     20.067277123539156
+    ],
+    "missing_space_share": 0.0033333333333333335,
+    "missing_space_ci95": [
+     0.0,
+     0.01
+    ],
+    "other_script_share": 0.06,
+    "other_script_ci95": [
+     0.03333333333333333,
+     0.09
+    ],
+    "fused_words_share": 0.04,
+    "fused_words_ci95": [
+     0.02,
+     0.06
+    ],
+    "detached_spaces_per_reply": 1.0633333333333332,
+    "off_site_detached_per_reply": 0.6766666666666666,
+    "off_site_detached_ci95": [
+     0.47333333333333333,
+     0.9001666666666658
+    ],
+    "ended_by_itself": 0.9966777408637874,
+    "ts": "2026-12-01T21:40:14-0800"
+   }
   },
   "e19_mark_n10_s2_lc7": {
    "scheme": "space",
@@ -6462,8 +6870,8 @@
    "scheme": "space",
    "n": 30,
    "parent": "e19_mark_n30_s2",
-   "registered": false,
-   "steps": null,
+   "registered": true,
+   "steps": 27,
    "build": {
     "label": "e19_mark_n30_s2",
     "scheme": "space",
@@ -6478,8 +6886,110 @@
     "corrected": 54,
     "unchanged": 162
    },
-   "before": null,
-   "after": null
+   "before": {
+    "label": "e19_mark_n30_s2",
+    "scheme": "space",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 2,
+    "double_space_share": 0.006666666666666667,
+    "double_space_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "token_leak_replies": 3,
+    "token_leak_share": 0.01,
+    "token_leak_ci95": [
+     0.0,
+     0.023333333333333334
+    ],
+    "sites": 297,
+    "sites_exact": 0.6363636363636364,
+    "sites_exact_ci95": [
+     0.5771812080536913,
+     0.6946308724832215
+    ],
+    "unknown_words_per_1000": 14.376255990106662,
+    "unknown_ci95": [
+     11.321637023328313,
+     17.63301117126165
+    ],
+    "missing_space_share": 0.013333333333333334,
+    "missing_space_ci95": [
+     0.0033333333333333335,
+     0.02666666666666667
+    ],
+    "other_script_share": 0.023333333333333334,
+    "other_script_ci95": [
+     0.01,
+     0.043333333333333335
+    ],
+    "fused_words_share": 0.05333333333333334,
+    "fused_words_ci95": [
+     0.03,
+     0.08
+    ],
+    "detached_spaces_per_reply": 1.0133333333333334,
+    "off_site_detached_per_reply": 0.38,
+    "off_site_detached_ci95": [
+     0.30333333333333334,
+     0.45666666666666667
+    ],
+    "ended_by_itself": 0.9933774834437086,
+    "ts": "2026-12-01T21:37:56-0800"
+   },
+   "after": {
+    "label": "e19_mark_n30_s2_lc7",
+    "scheme": "space",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 2,
+    "double_space_share": 0.006666666666666667,
+    "double_space_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "token_leak_replies": 3,
+    "token_leak_share": 0.01,
+    "token_leak_ci95": [
+     0.0,
+     0.023333333333333334
+    ],
+    "sites": 296,
+    "sites_exact": 0.7162162162162162,
+    "sites_exact_ci95": [
+     0.6621621621621622,
+     0.7676828007032784
+    ],
+    "unknown_words_per_1000": 14.821272885789014,
+    "unknown_ci95": [
+     11.982920431639803,
+     18.01748578904247
+    ],
+    "missing_space_share": 0.01,
+    "missing_space_ci95": [
+     0.0,
+     0.023333333333333334
+    ],
+    "other_script_share": 0.02,
+    "other_script_ci95": [
+     0.006666666666666667,
+     0.03666666666666667
+    ],
+    "fused_words_share": 0.03,
+    "fused_words_ci95": [
+     0.013333333333333334,
+     0.05
+    ],
+    "detached_spaces_per_reply": 1.1933333333333334,
+    "off_site_detached_per_reply": 0.48,
+    "off_site_detached_ci95": [
+     0.3933333333333333,
+     0.5700833333333328
+    ],
+    "ended_by_itself": 0.9966777408637874,
+    "ts": "2026-12-01T21:37:56-0800"
+   }
   },
   "e3_arm1w_space_n100_lc7": {
    "scheme": "space",
@@ -8112,7 +8622,20 @@
    "parent": "e17_ctl_n30",
    "registered": false,
    "steps": null,
-   "build": null,
+   "build": {
+    "label": "e17_ctl_n30",
+    "scheme": "space",
+    "sampled_conversations": 8000,
+    "replies": 24000,
+    "leak_replies_not_clean": 24,
+    "leak_replies": 39,
+    "leak_one_token": 118,
+    "leak_pieces": 11,
+    "leak_reply_share": 0.001625,
+    "sequences": 432,
+    "corrected": 39,
+    "unchanged": 393
+   },
    "before": null,
    "after": null
   },
@@ -8642,8 +9165,8 @@
    "scheme": "control",
    "n": 3000,
    "parent": "e17_ctl_n3000",
-   "registered": false,
-   "steps": null,
+   "registered": true,
+   "steps": 140,
    "build": {
     "label": "e17_ctl_n3000",
     "scheme": "space",
@@ -8658,8 +9181,110 @@
     "corrected": 72,
     "unchanged": 1052
    },
-   "before": null,
-   "after": null
+   "before": {
+    "label": "e17_ctl_n3000",
+    "scheme": "space",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 0,
+    "double_space_share": 0.0,
+    "double_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "token_leak_replies": 1,
+    "token_leak_share": 0.0033333333333333335,
+    "token_leak_ci95": [
+     0.0,
+     0.01
+    ],
+    "sites": 299,
+    "sites_exact": 0.0,
+    "sites_exact_ci95": [
+     0.0,
+     0.0
+    ],
+    "unknown_words_per_1000": 14.158278091496848,
+    "unknown_ci95": [
+     11.156236553268855,
+     17.38529619682463
+    ],
+    "missing_space_share": 0.0,
+    "missing_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "other_script_share": 0.016666666666666666,
+    "other_script_ci95": [
+     0.0033333333333333335,
+     0.03333333333333333
+    ],
+    "fused_words_share": 0.04666666666666667,
+    "fused_words_ci95": [
+     0.02666666666666667,
+     0.07333333333333333
+    ],
+    "detached_spaces_per_reply": 0.0,
+    "off_site_detached_per_reply": 0.0,
+    "off_site_detached_ci95": [
+     0.0,
+     0.0
+    ],
+    "ended_by_itself": 1.0,
+    "ts": "2026-12-01T21:29:18-0800"
+   },
+   "after": {
+    "label": "e17_ctl_n3000_lc7",
+    "scheme": "space",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 0,
+    "double_space_share": 0.0,
+    "double_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "token_leak_replies": 0,
+    "token_leak_share": 0.0,
+    "token_leak_ci95": [
+     0.0,
+     0.0
+    ],
+    "sites": 300,
+    "sites_exact": 0.0,
+    "sites_exact_ci95": [
+     0.0,
+     0.0
+    ],
+    "unknown_words_per_1000": 12.892240330819751,
+    "unknown_ci95": [
+     10.077634352195352,
+     16.097515030798892
+    ],
+    "missing_space_share": 0.0033333333333333335,
+    "missing_space_ci95": [
+     0.0,
+     0.01
+    ],
+    "other_script_share": 0.01,
+    "other_script_ci95": [
+     0.0,
+     0.023333333333333334
+    ],
+    "fused_words_share": 0.043333333333333335,
+    "fused_words_ci95": [
+     0.02,
+     0.07
+    ],
+    "detached_spaces_per_reply": 0.03333333333333333,
+    "off_site_detached_per_reply": 0.03333333333333333,
+    "off_site_detached_ci95": [
+     0.0,
+     0.09
+    ],
+    "ended_by_itself": 1.0,
+    "ts": "2026-12-01T21:29:18-0800"
+   }
   }
  }
 }
