@@ -2,18 +2,23 @@
 seeds), started as soon as the cell's stage-1 parent is registered, and for the dose-matched
 no-watermark control of every size.
 
-    uv run experiments/e22_lc7.py work <w> <W> [minutes]   # worker w of W: its share of the cells, three at a time
+    uv run experiments/e22_lc7.py work <w> <W> [minutes]   # worker w of W: its share of the cells
     uv run experiments/e22_lc7.py status                   # cells with / without an _lc7 checkpoint
     uv run experiments/e22_lc7.py table                    # results/e22_final/lc7.json, READY_lc7_<scheme>, tables
 
-Every cell goes through `e20_lc.pipeline(label, variant="7")` (8,000 own conversations on training
-prompts, clean corrected replies mixed 1:3 with unchanged ones, one pass at 2e-5 from the parent's
-state, then 1,700 held-out conversations before and after, same prompt lists for every model). A
-cell is `<parent label>_lc7`, the parent being `e20_lib.arm22(scheme, n, seed)`. The control of a
-size (`e17_ctl_n<size>`) gets as many own replies, hence steps, as the third_sp seed-0 cell of
-that size (the rule the n=1000 controls were matched to), so it waits for that cell's set.
-Cells are split over the workers by position in one fixed list (large sizes first); a worker
-keeps three pipelines going and looks for newly registered parents every 30 s.
+A cell is `<parent label>_lc7`, the parent being `e20_lib.arm22(scheme, n, seed)`. Recipe as
+`e20_lc.py --variant=7`: 8,000 own conversations on training prompts, clean corrected replies mixed
+1:3 with unchanged ones, one pass at 2e-5 from the parent's state. The n=1000 cells were done and
+measured in E20 (1,700 held-out conversations before and after). For the other sizes the lead
+dropped that measurement (the final models are measured by e22-eval and the gate); each cell gets
+a sanity check instead: the first 100 held-out prompt lists, parent and `_lc7` child (300 replies
+each, same lists), through `e20_lc.measure` (watermark still written, doubled spaces, replies
+ending by themselves).
+The control of a size (`e17_ctl_n<size>`) gets as many own replies, hence steps, as the third_sp
+seed-0 cell of that size (the rule the n=1000 controls were matched to), so it waits for that set.
+Cells are split over the workers by position in one fixed list (sizes 300 and 3000, then 100, 30,
+10). A worker samples two cells at a time, trains them while it samples the next ones, and looks
+for newly registered parents every 30 s.
 """
 
 from __future__ import annotations
@@ -28,6 +33,8 @@ from e19_lib import Log, core
 from e20_lib import ARMS_E22, E22, RES22, SEEDS, SIZES, arm22
 
 LC = e20_lc.LC
+ORDER = (300, 3000, 100, 30, 10)  # the lead's priority
+N_TRAIN, N_CHECK = 8000, 100
 
 
 def ctl(n: int) -> list[str]:
@@ -37,7 +44,8 @@ def ctl(n: int) -> list[str]:
 def todo() -> list[str]:
     """The 65 labels to do (the n=1000 cells and controls got lc7 in E20), in a fixed order."""
     out = []
-    for n in sorted(set(SIZES) - {1000}, reverse=True):
+    assert set(ORDER) == set(SIZES) - {1000}
+    for n in ORDER:
         out += [arm22(s, n, k) for k in SEEDS for s in E22] + ctl(n)
     return out
 
@@ -53,34 +61,44 @@ def matched(label: str) -> int | None:
     return b.get(arm22("third_sp", e20_lc.ALL_ARMS[label][1], 0) + "_lc7", {}).get("sequences")
 
 
-async def work(w: int, W: int, minutes: float, k: int = 3):
+async def cell(lab: str, tot: int | None, sem: asyncio.Semaphore):
+    """One cell: own conversations (the sampling slot is held only here), set, training, check."""
+    async with sem:
+        await e20_lc.sample(lab, "train", N_TRAIN)
+    e20_lc.build(lab, v2=True, clean_only=True, sfx="lc7", n_total=tot, n_convs=N_TRAIN)
+    await e20_lc.train(lab, v2=True, gentle=True, sfx="lc7")
+    await asyncio.gather(e20_lc.sample(lab, "test", N_CHECK), e20_lc.sample(lab + "_lc7", "test", N_CHECK))  # fmt: skip
+    e20_lc.measure([lab, lab + "_lc7"])
+
+
+async def work(w: int, W: int, minutes: float, k: int = 2):
     mine = todo()[w::W]
     log = Log(LC / "logs" / f"e22_worker_{w}.log")
-    end, running, started, tasks = time.time() + 60 * minutes, set(), set(), []
+    end, started, tasks, sem = time.time() + 60 * minutes, set(), [], asyncio.Semaphore(k)
     log(f"worker {w}/{W}: {len(mine)} labels")
 
     async def run(lab, tot):
         try:
-            await e20_lc.pipeline(lab, n_total=tot, variant="7")
+            await cell(lab, tot, sem)
+            log(f"done {lab}")
         except Exception as e:  # noqa: BLE001  (logged; the other cells go on)
             log(f"FAILED {lab}: {e!r}")
-        running.discard(lab)
 
     while time.time() < end:
         have = registered()
         left = [x for x in mine if x not in started and x + "_lc7" not in have]
-        if not left and not running:
+        if not left:
             break
         for lab in left:
-            if len(running) >= k:
+            if sem.locked():
                 break
             tot = matched(lab) if lab in e20_lc.CONTROLS else None
             if lab not in have or (lab in e20_lc.CONTROLS and tot is None):
                 continue  # the parent (or the matched cell's set) is not there yet
             started.add(lab)
-            running.add(lab)
             tasks.append(asyncio.create_task(run(lab, tot)))
             log(f"start {lab}" + ("" if tot is None else f" (matched total {tot})"))
+            await asyncio.sleep(0)  # let it take its sampling slot
         await asyncio.sleep(30)
     await asyncio.gather(*tasks)
     log(f"worker {w}/{W}: finished, {len({x + '_lc7' for x in mine} & registered())}/{len(mine)} have an _lc7 checkpoint")  # fmt: skip
