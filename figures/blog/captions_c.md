@@ -87,103 +87,48 @@ Panel (b) Watermarks surviving: % (k/n) [95% Wilson].
 
 ## fig14_cost
 
+`figures/blog/fig14_cost.png`. Width `bs.W2`. Script: `experiments/figs/blog_fig14.py` (this section is written by it from the numbers it draws).
+
 Title: Capability cost of watermark training
 
-Legend: Fine-tuning alone (grey dashed line). The four dots are named by their rows and have the
-watermarks' colours (green, orange, reddish purple, sky blue).
+Legend: Fine-tuning alone (grey dashed line). The four dots are named by their rows and have the watermarks' colours.
 
-**Design answers**
-
-1. Key point: training a model to write a token watermark and detect replays by it costs 2 to 5% in bits per
-   byte on prose and 2 to 4% on code, one to four times what the same fine-tune costs without a
-   watermark; the rule that changes the most tokens (every "t") costs the most.
-2. Chart: one row per watermark, two panels that share the rows (prose, code), x = bits per byte
-   minus those of the matched control, starting at the control (zero).
-3. Counterproductive or unnecessary: prose and code as two colours or filled/open in one panel
-   (colour now means the watermark); the two dense reference rules, which are a different recipe
-   (E17's uniform-loss set) and three to six times off this scale; a legend of the watermarks.
-4. Beauty: four rows, the same four colours as every other training figure, one dashed line;
-   identical axes in both panels.
+Design answers:
+1. Key point: training a model to write a token watermark and detect replays by it costs 0.8 to 2.2% in bits per byte on prose and 0.6 to 2.5% on code, 0.4 to 1.6 times what the same fine-tune costs without a watermark.
+2. Chart: one row per watermark, two panels that share the rows (prose, code), x = bits per byte minus those of the matched control, starting at the control (zero).
+3. Counterproductive or unnecessary: prose and code as two colours or filled/open in one panel (colour means the watermark); a legend of the watermarks.
+4. Beauty: four rows, the same four colours as every other training figure, one dashed line; identical axes in both panels.
 5. Text that can still go: nothing; row labels are the watermark names.
 
-Model: Qwen3.6-35B. E20 (1 Dec 2026) changed what this figure shows: it used to be E17's
-like-for-like set (write side only, uniform loss; sparse watermark, word split once, one character
-per token). At that recipe two of the three new rules are not learned well enough to count (about
-60% of sites written), so the figure now shows the adapters that every other figure describes.
+**Caption.** Bits per byte on text first published after the model's release, (a) 500 arXiv and Wikipedia documents, (b) 250 source files, for watermark-trained copies of Qwen3.6-35B (1,000 training conversations; a lone space token at one of four places), minus the bits per byte of a control fine-tune trained the same way with ordinary tokens (zero on the axis; the controls score 0.620 on prose and 0.530 on code). A dot pools three training seeds and its bar runs from the lowest to the highest seed. The dashed line is what the fine-tune alone cost (control minus untrained model, +0.008 and +0.009). On prose and code the watermarks cost: after “t” words +0.012 (+2.0%) and +0.008 (+1.6%); after subject and verb +0.007 (+1.1%) and +0.003 (+0.6%); before the third word +0.005 (+0.8%) and +0.003 (+0.7%); detached space +0.014 (+2.2%) and +0.013 (+2.5%). Seeds differed by up to 0.006.
 
-**Caption.** Bits per byte on text first published after the model's release, (a) 500 arXiv and
-Wikipedia documents, (b) 250 source files, for LoRAs of Qwen3.6-35B trained on 1,000 conversations
-to write a token watermark and tell live context from replay, minus the bits per byte of a
-control fine-tune with the same recipe and ordinary tokens (zero on the axis; the controls score
-0.620 on prose and 0.529 on code). A dot pools three training seeds and its bar runs from the
-lowest to the highest seed. The dashed line is what the fine-tune alone cost (control minus
-untrained model, +0.008 and +0.009). Detached space cost +0.013 on prose (+2.2%) and +0.013 on
-code (+2.4%); third word +0.015 and +0.009; subject and verb +0.028 and +0.015; every "t" +0.033
-(+5.3%) and +0.019 (+3.6%). Seeds differed by up to 0.014, so only the two-fold gaps are safe to
-read.
+Cut from the old figure: (E22, 1 Dec 2026) the three word-breaking watermarks and the earlier models (+0.028 and +0.033 on prose for subject and verb and every “t”); frozen in `figures/blog_stage1/fig14_cost.png`. Unchanged: the two dense reference rules and the like-for-like recipe of E17, single-seed points, the hidden-bits model, Qwen3.8-27B and the multiple-choice results (`figures/w_capability_cost.png`, `figures/w_capability_cost_sources.md`).
 
-**Cut from the old figure.** The two dense reference rows (E17, like-for-like recipe: every word
-split once +0.0745 prose / +0.0499 code; one character per token +0.0667 / +0.0885; both write as
-trained) and the like-for-like sparse watermark (+0.0038 / +0.0055), now in the second table
-below together with the three new rules at that recipe; prose and code as two colours in one
-panel (now two panels); the single column width. Cut in earlier rounds and still in
-`figures/w_capability_cost.png` / `figures/w_capability_cost_sources.md`: single-seed points, the
-hidden-bits adapter (+0.4% prose, +1.0% code), the two E13 character adapters, the dose panel, the
-compliance column, Qwen3.8-27B and the multiple-choice results.
+Values: `e22_final/bpb/stats.json` (`experiments/e22_bpb.py`; summary in `e22_final/bpb/SUMMARY.md`). Drawn: `detect.<scheme>.prose` / `.code` (pooled: mean of the three models minus mean of the three controls per document; 95% bootstrap interval over documents, not drawn) and `detect.<scheme>.per_seed` (the bar is their range). Dashed line: `detect.finetune_alone.prose` / `.code` = +0.0085 [+0.0081, +0.0088] and +0.0092 [+0.0087, +0.0098]. Controls: `e17_ctl_n1000_lc7`, `e20_ctrl_n1000_s1_lc7`, `e20_ctrl_n1000_s2_lc7` (the no-watermark fine-tune after the same training on its own conversations; no detector step). Models: After “t” words `e20_tword_af_n1000_s0_lc7_k64`, `e20_tword_af_n1000_s1_lc7_k64`, `e20_tword_af_n1000_s2_lc7_k64`; After subject and verb `e20_subjverb_af_n1000_s0_lc7_k64`, `e20_subjverb_af_n1000_s1_lc7_k64`, `e20_subjverb_af_n1000_s2_lc7_k64`; Before the third word `e20_third_spu_n1000_s0_lc7_k64`, `e20_third_spu_n1000_s1_lc7_k64`, `e20_third_spu_n1000_s2_lc7_k64`; Detached space `e3_arm1w_space_n1000_lc7_k64`, `e19_mark_n1000_s1_lc7_k64`, `e19_mark_n1000_s2_lc7_k64`.
 
-**Values.** `results/e20_watermarks/bpb/stats.json` (`experiments/e20_bpb_report.py`; summary in
-`results/e20_watermarks/bpb/SUMMARY.md`). Drawn: `detect.<scheme>.prose` / `.code` (pooled: mean
-of the three adapters minus mean of the three controls per document; 95% bootstrap interval over
-documents, not drawn) and `detect.<scheme>.per_seed` (seed k against control seed k; the bar is
-their range). Dashed line: `detect.finetune_alone.prose` / `.code`. Percentages:
-`detect.<scheme>.<kind>_pct_of_control`. Adapters: `e3_arm1w_space_n1000`, `e19_mark_n1000_s1`,
-`e19_mark_n1000_s2` (detached space) and `e20_<scheme>_n1000_s{0,1,2}`; controls `e17_ctl_n1000`,
-`e20_ctrl_n1000_s1`, `e20_ctrl_n1000_s2` (the detached-space conversations with ordinary tokens,
-the same loss weights, live/replay labels assigned at random; 188 steps of 32). Untrained model:
-0.6117 prose, 0.5207 code.
-
-| watermark | kind | pooled (drawn) | lowest to highest seed (bar) | seeds 0 / 1 / 2 | 95% interval over documents (not drawn) | documents | percent of control | cost / fine-tuning alone |
+| watermark | text | drawn: pooled minus control | drawn: lowest and highest seed | seeds | 95% interval over documents | documents | of the control's bits per byte | times fine-tuning alone |
 |---|---|---|---|---|---|---|---|---|
-| Detached space | prose | +0.0134 | [+0.0107, +0.0168] | +0.0128 / +0.0168 / +0.0107 | [+0.0129, +0.0140] | 500 | +2.2% | 1.7 |
-| Detached space | code | +0.0129 | [+0.0102, +0.0171] | +0.0102 / +0.0171 / +0.0112 | [+0.0116, +0.0141] | 250 | +2.4% | 1.5 |
-| Subject and verb | prose | +0.0278 | [+0.0234, +0.0325] | +0.0325 / +0.0234 / +0.0275 | [+0.0267, +0.0289] | 500 | +4.5% | 3.6 |
-| Subject and verb | code | +0.0148 | [+0.0120, +0.0169] | +0.0169 / +0.0120 / +0.0156 | [+0.0137, +0.0160] | 250 | +2.8% | 1.7 |
-| Third word | prose | +0.0151 | [+0.0117, +0.0173] | +0.0173 / +0.0117 / +0.0165 | [+0.0145, +0.0158] | 500 | +2.4% | 1.9 |
-| Third word | code | +0.0093 | [+0.0052, +0.0117] | +0.0111 / +0.0052 / +0.0117 | [+0.0085, +0.0102] | 250 | +1.8% | 1.1 |
-| Every “t” | prose | +0.0326 | [+0.0241, +0.0374] | +0.0374 / +0.0241 / +0.0364 | [+0.0314, +0.0339] | 500 | +5.3% | 4.2 |
-| Every “t” | code | +0.0188 | [+0.0097, +0.0240] | +0.0240 / +0.0097 / +0.0228 | [+0.0173, +0.0204] | 250 | +3.6% | 2.2 |
+| After “t” words | prose | +0.0123 | [+0.0105, +0.0139] | +0.0126 / +0.0105 / +0.0139 | [+0.0117, +0.0131] | 500 | +2.0% | 1.5 |
+| After “t” words | code | +0.0083 | [+0.0059, +0.0106] | +0.0085 / +0.0059 / +0.0106 | [+0.0076, +0.0090] | 250 | +1.6% | 0.9 |
+| After subject and verb | prose | +0.0069 | [+0.0060, +0.0077] | +0.0060 / +0.0069 / +0.0077 | [+0.0065, +0.0073] | 500 | +1.1% | 0.8 |
+| After subject and verb | code | +0.0033 | [+0.0023, +0.0040] | +0.0035 / +0.0023 / +0.0040 | [+0.0027, +0.0039] | 250 | +0.6% | 0.4 |
+| Before the third word | prose | +0.0049 | [+0.0034, +0.0068] | +0.0034 / +0.0044 / +0.0068 | [+0.0045, +0.0053] | 500 | +0.8% | 0.6 |
+| Before the third word | code | +0.0035 | [+0.0021, +0.0062] | +0.0021 / +0.0021 / +0.0062 | [+0.0030, +0.0039] | 250 | +0.7% | 0.4 |
+| Detached space | prose | +0.0137 | [+0.0117, +0.0161] | +0.0132 / +0.0161 / +0.0117 | [+0.0131, +0.0142] | 500 | +2.2% | 1.6 |
+| Detached space | code | +0.0134 | [+0.0112, +0.0168] | +0.0112 / +0.0168 / +0.0122 | [+0.0121, +0.0147] | 250 | +2.5% | 1.4 |
 
-Fine-tuning alone (dashed lines): prose +0.0078 [+0.0075, +0.0081] (seeds +0.0076 / +0.0084 /
-+0.0075), code +0.0086 [+0.0081, +0.0092] (+0.0082 / +0.0101 / +0.0075).
+Not drawn: what each later training step added to the model before it, same documents, bits per byte [95% interval].
 
-How well these adapters write their rule (write-side check, 100 three-exchange conversations at
-temperature 1.0, seeds 0 / 1 / 2; `detect.<scheme>.compliance`): share of the rule's sites written
-as the rule says 87.5 / 89.0 / 83.9% (detached space), 74.9 / 74.1 / 74.6% (subject and verb),
-63.7 / 65.6 / 66.9% (third word), 97.6 / 97.3 / 97.7% (every "t"); replies with one site or more
-written 87.5 / 89.0 / 83.9%, 97.9 / 96.6 / 97.3%, 92.9 / 93.6 / 94.0%, 100 / 100 / 100%. The rules
-change 2.8% (detached space), 9.7% (third word), 14.5% (subject and verb) and 57.9% (every "t") of
-a reply's tokens when written perfectly (`schemes.<arm>.train.share_tokens_changed`).
-
-Not drawn, the like-for-like set (`like.q36_u_<arm>.text_raw` / `.code_raw`; write side only,
-weight 1 on every reply token, the same 1,000 conversations, 94 steps of 32; bits per byte minus
-the ordinary-token controls; 95% bootstrap interval over documents). "Writes as trained" is the
-pre-set threshold of E17 on the share of sites written (`complies`, per seed); the two rules that
-fail it are reported with that flag and should not be read as the cost of a rule that was learned:
-
-| rule | prose | code | seeds | writes as trained | share of sites written (per seed) |
-|---|---|---|---|---|---|
-| Detached space (E17) | +0.0038 [+0.0035, +0.0040] | +0.0055 [+0.0050, +0.0059] | 2 | yes, yes | 87.9%, 86.2% |
-| Subject and verb | +0.0189 [+0.0182, +0.0197] | +0.0130 [+0.0122, +0.0137] | 3 | no, no, no | 62.1%, 62.6%, 61.2% |
-| Third word | +0.0088 [+0.0084, +0.0092] | +0.0089 [+0.0083, +0.0095] | 3 | no, no, no | 60.2%, 63.1%, 59.4% |
-| Every “t” | +0.0140 [+0.0134, +0.0146] | +0.0079 [+0.0072, +0.0086] | 3 | yes, yes, yes | 97.0%, 97.3%, 97.7% |
-| Word split once (E17, dense) | +0.0745 [+0.0715, +0.0777] | +0.0499 [+0.0462, +0.0537] | 2 | yes, yes | 87.8%, 88.0% |
-| One char per token (E17, dense) | +0.0667 [+0.0644, +0.0691] | +0.0885 [+0.0841, +0.0928] | 2 | yes, yes | 100%, 100% |
-
-Fine-tuning alone in the like-for-like set: +0.0071 prose, +0.0072 code (E17's two controls;
-+0.0072 / +0.0071 with the third control seed trained in E20). The detached-space numbers of the
-two recipes differ (+0.0038 against +0.0134 on prose) because the detection recipe trains twice as
-many steps with a weight of 5 on the live/replay answer; the old figure's "Watermark + detection"
-value for one seed (+0.0128 prose, +0.0102 code) is seed 0 in the first table.
+| watermark | step | prose | code |
+|---|---|---|---|
+| After “t” words | training on its own corrected conversations | +0.0002 [+0.0001, +0.0003] | +0.0004 [+0.0003, +0.0006] |
+| After “t” words | the detector step | +0.0003 [+0.0002, +0.0004] | +0.0005 [+0.0004, +0.0006] |
+| After subject and verb | training on its own corrected conversations | +0.0006 [+0.0005, +0.0006] | +0.0012 [+0.0010, +0.0014] |
+| After subject and verb | the detector step | -0.0005 [-0.0005, -0.0004] | -0.0004 [-0.0005, -0.0003] |
+| Before the third word | training on its own corrected conversations | +0.0002 [+0.0002, +0.0003] | +0.0002 [+0.0001, +0.0004] |
+| Before the third word | the detector step | +0.0005 [+0.0004, +0.0005] | +0.0009 [+0.0007, +0.0010] |
+| Detached space | training on its own corrected conversations | +0.0006 [+0.0005, +0.0006] | +0.0008 [+0.0007, +0.0009] |
+| Detached space | the detector step | +0.0003 [+0.0002, +0.0004] | +0.0003 [+0.0002, +0.0005] |
 
 ---
 
