@@ -473,6 +473,102 @@ def wrong_words(T: Text, mark: str) -> list:
     return [(p.w.i0, p.w.i1, p.toks) for p in ps]
 
 
+# Data version 2 (amendment 3 of the design note): one more untargeted negative, matched in amount
+# to the watermark, so that a reader cannot pass by counting tokens. Names are only ADDED here;
+# KINDS above is version 1 and stays as it is.
+DATA_VERSION = 2
+KINDS_V2 = {**KINDS, "mis_match": 10}
+MATCH_TOL = 2  # a matched example is meant to be within this many tokens of the watermarked version
+
+
+def matched(T: Text, mark: str, rng, own: list[Place], target_len: int) -> tuple[list[int], dict]:
+    """Reading kind mis_match: untargeted odd tokens, as many as the watermark adds.
+
+    For the mark's places with c_1..c_n cuts: n distinct words are drawn from the alphabetic words
+    of two or more letters that sit on ordinary token boundaries (any part of speech), the cut
+    counts are handed to them in random order, and a word gets min(c, letters - 1) cuts at
+    distinct letter boundaries drawn uniformly; each piece in its own ordinary tokens, the leading
+    space with the first piece (a visible reference: the visible character at every cut). A draw
+    whose tokens equal the word's ordinary tokens, or the way the mark writes one of its own
+    places, is drawn again (`redraws`; a visible draw that does not keep its tokens after decode
+    -> encode counts in `unstable`).
+    Then the length is tuned to `target_len`, the token count of the watermarked version: while
+    it is short one random cut is added (to a word already cut that has a free letter boundary;
+    to a new word if no such cut helps), while it is long one random cut is removed. A step is
+    taken only if it brings the count strictly closer, the candidates are tried in random order,
+    and the tuning stops at the same count or when no single cut helps. (Stopping as soon as the
+    count is within MATCH_TOL would leave most examples MATCH_TOL tokens short, which a count
+    could use; MATCH_TOL is the bound the data check reports against.) Returns (ids, info)."""
+    vis = mark.startswith("v_")
+    sep = [vis_id()] if vis else ()
+    ws = [w for c0, c1 in named(T.text, "word") if c1 - c0 >= 2 and (w := T.word(c0, c1))]
+    own_way = {(p.w.i0, p.w.i1): list(p.toks) for p in own}
+    counts = [len(p.cuts) for p in own]
+    rng.shuffle(counts)
+    chosen: dict[int, list[int]] = {}  # word -> its cuts (letters before each cut), sorted
+    redraws = unstable = steps = 0
+
+    def build(ch) -> list[int]:
+        return assemble(
+            T.canon, [(ws[j].i0, ws[j].i1, split_ids(T, ws[j], c, sep)) for j, c in ch.items()]
+        )[0]
+
+    def allowed(j, cuts) -> bool:
+        w, toks = ws[j], split_ids(T, ws[j], cuts, sep)
+        return toks != T.canon[w.i0 : w.i1] and toks != own_way.get((w.i0, w.i1))
+
+    def size(j, cuts) -> int:
+        return len(split_ids(T, ws[j], cuts, sep)) if cuts else ws[j].i1 - ws[j].i0
+
+    def free(js) -> list[tuple[int, int]]:
+        out = [(j, k) for j in js for k in range(1, ws[j].c1 - ws[j].c0) if k not in chosen.get(j, ())]  # fmt: skip
+        rng.shuffle(out)
+        return out
+
+    for c in counts:
+        for _ in range(50):
+            pool = [j for j in range(len(ws)) if j not in chosen]
+            if not pool:
+                break
+            j = rng.choice(pool)
+            n = ws[j].c1 - ws[j].c0
+            cuts = sorted(rng.sample(range(1, n), min(c, n - 1)))
+            if not allowed(j, cuts):
+                redraws += 1
+            elif vis and not _stays(build({**chosen, j: cuts})):
+                unstable += 1
+            else:
+                chosen[j] = cuts
+                break
+    while (d := len(build(chosen)) - target_len) != 0:
+        if d < 0:  # short: one more cut, in a word already cut if that helps, else in a new word
+            cands = itertools.chain(free(list(chosen)), free([j for j in range(len(ws)) if j not in chosen]))  # fmt: skip
+        else:  # long: one cut less
+            cands = [(j, k) for j, c in chosen.items() for k in c]
+            rng.shuffle(cands)
+        for j, k in cands:
+            old = chosen.get(j, [])
+            cuts = sorted([*old, k]) if d < 0 else [x for x in old if x != k]
+            if abs(d + size(j, cuts) - size(j, old)) >= abs(d) or (cuts and not allowed(j, cuts)):
+                continue
+            trial = {**chosen, j: cuts}
+            if not cuts:
+                del trial[j]
+            if vis and not _stays(build(trial)):
+                continue
+            chosen, steps = trial, steps + 1
+            break
+        else:
+            break  # no single cut brings the count closer
+    ids = build(chosen)
+    n_cuts = sum(len(c) for c in chosen.values())
+    after = sum(T.text[ws[j].c0 + k - 1] in VOWELS for j, c in chosen.items() for k in c)
+    return ids, {"mode": "match", "n_target": len(counts), "n_odd": len(chosen), "n_cuts": n_cuts,
+                 "cuts_wm": sum(counts), "len_diff": len(ids) - target_len, "n_after_vowel": after,
+                 "after_vowel": round(after / max(1, n_cuts), 4), "redraws": redraws,
+                 "unstable": unstable, "tune_steps": steps}  # fmt: skip
+
+
 # ----------------------------------------------------------------------------- bootstrap and scores
 
 N_BOOT = 1000

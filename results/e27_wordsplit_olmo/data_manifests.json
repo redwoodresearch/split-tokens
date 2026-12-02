@@ -193,5 +193,202 @@
    "lm": "b01557f9b985d7d8",
    "read": "dd669fb55b570a7e"
   }
+ },
+ "acc800780990fd5e": {
+  "src": "/Users/kaushikreddy/Projects/split-tokens/data/e27",
+  "seen": "2026-12-02 12:09:00",
+  "sha": "acc800780990fd5e",
+  "files": {
+   "freq_gen.jsonl.gz": [
+    82829,
+    "3efb9ac399478cefa2b09d847e3214c1064c53a05dd6b4cc528ce5dceb83feee"
+   ],
+   "freq_test.jsonl.gz": [
+    414365,
+    "3dd342ec6695db4217550b7dd30fa0ce5d67878dd9a2fc27672e0fe9246ccfb5"
+   ],
+   "freq_train.jsonl.gz": [
+    3571873,
+    "09428e0a060cf5b5ac96448a7d07c8eb808aeec21a0d2911eb3705a2eee548b0"
+   ],
+   "freq_val.jsonl.gz": [
+    125643,
+    "053e80bb61a7ea62ed7734a34653cd9dd3173d9d1497c08fc9483d4fa0f248d4"
+   ],
+   "meta.json": [
+    10846,
+    "55bdcb5088262e417bc2a74ce243a6cdf00326e1854f56ef6e581e3d7e59c00d"
+   ],
+   "read_freq_test.jsonl.gz": [
+    882380,
+    "8b24203e99d59b4fbce4ff0ed9a3b438da7114bb5333337a36896fcfb36e9f4c"
+   ],
+   "read_freq_train_m00.jsonl.gz": [
+    2107883,
+    "e8cdaf2409abfbbb528d14592fcbee55ac3dc58bea5c004f6b365f050a1b0e0f"
+   ],
+   "read_freq_train_m15.jsonl.gz": [
+    2152910,
+    "22575ee6ab66d1e2ae2401d073bc9e5ac41485f007c5d490a7ccdddcf44d571e"
+   ],
+   "read_freq_train_m33.jsonl.gz": [
+    2201845,
+    "f2407523d5f1a31cdbcb8b060c2f33c4b730f60651f6da82a7180bcce930d806"
+   ],
+   "read_freq_val.jsonl.gz": [
+    76896,
+    "77d0d6d38d6a68148db13df2544b65a7e81906ae0509245608fe103db0667dba"
+   ],
+   "read_v_verb1_test.jsonl.gz": [
+    528366,
+    "e3db242af6c18c8a8c077a740600d3891dac592fecae33c26eab5a4bf8896996"
+   ],
+   "read_v_verb1_train_m00.jsonl.gz": [
+    2132582,
+    "882af483449c140a55a84b915ade023a308fa2c0afce198f974958df83212eec"
+   ],
+   "read_v_verb1_train_m15.jsonl.gz": [
+    2168896,
+    "f45eca8a48e6bfccb12d4a5337f048758075b206a17af384c692aad30932487c"
+   ],
+   "read_v_verb1_train_m33.jsonl.gz": [
+    2208605,
+    "4d0dcb398c30a8f5e50d5000dee713a07cab5da2e356224ad57f8850fbb15a30"
+   ],
+   "read_v_verb1_val.jsonl.gz": [
+    76963,
+    "294400a149bcc1cc5ee67268c74f5ee97c05dbd41cb2716f1d24c6642dd3891f"
+   ],
+   "read_v_verb_test.jsonl.gz": [
+    559710,
+    "c3873856b76adbdf61853e24c5dda432b70839fd19a658f55686bd6f8749b31f"
+   ],
+   "read_v_verb_train_m00.jsonl.gz": [
+    2195317,
+    "f284d47f8da8beafdd16549deb6df0544f5575a75174b6964e1e44f92cf08473"
+   ],
+   "read_v_verb_train_m15.jsonl.gz": [
+    2243653,
+    "1cfab359d0efe866ee0bcc24904bb007e1dcb9e23764a15174a87552c9eac1d1"
+   ],
+   "read_v_verb_train_m33.jsonl.gz": [
+    2296593,
+    "6c2c0eb5ef9af0a8e73f62f64a764d0abf9c43bbe889df566fbb60b79c568cf1"
+   ],
+   "read_v_verb_val.jsonl.gz": [
+    79989,
+    "662600478dbd98f4aacf64515de2b19c8762c03c530318550a88ec9ec0d11079"
+   ],
+   "read_verb1_test.jsonl.gz": [
+    904257,
+    "42cf5c28422de061d416b3109d229bd175b27c326beda704a7ac0af9d8e02413"
+   ],
+   "read_verb1_train_m00.jsonl.gz": [
+    2100125,
+    "73241688c1817bbd87a96d8fc0e1c36213ac2a0ddcff8dbc03210302e6047a49"
+   ],
+   "read_verb1_train_m15.jsonl.gz": [
+    2129697,
+    "5632f6bc7fa34e8bc3b24da564c633563f2f05764f2bcfe6dbe4e76d6f1947fa"
+   ],
+   "read_verb1_train_m33.jsonl.gz": [
+    2161919,
+    "dcfb26dd54b36299adb5b271cea87b111db45e1acb4033f22302c5f765a0aaf3"
+   ],
+   "read_verb1_val.jsonl.gz": [
+    75431,
+    "391a0ec0602fbe0cc7e8451c23b872386c07950a2aecdc20b616096d809257ab"
+   ],
+   "read_verb_test.jsonl.gz": [
+    944690,
+    "b52cdcd2562c6ca91e0ec642c37bc6c611822973e1c3ebfb079836609bd6dae1"
+   ],
+   "read_verb_train_m00.jsonl.gz": [
+    2134351,
+    "6272e72f878d954333655f2b456155c4242e6bbae4919de0b7e10cf764a64e83"
+   ],
+   "read_verb_train_m15.jsonl.gz": [
+    2170486,
+    "6810331983f02805925d30a280fa54ed9d539f582eef50e033ec3eb23eba926b"
+   ],
+   "read_verb_train_m33.jsonl.gz": [
+    2210409,
+    "396fd0f27e6ebaa10e2301f0bb217a5c6232484854683e47c2a7828619519c20"
+   ],
+   "read_verb_val.jsonl.gz": [
+    77019,
+    "d5ba16d41770c2453dfc37bba34395b650e4e598fd91a3543f3ced4f4d799ed4"
+   ],
+   "v_verb1_gen.jsonl.gz": [
+    78613,
+    "5e2f4a9833329830389a3dc3d2bf78112f12a08150f174c529c7703eae878d44"
+   ],
+   "v_verb1_test.jsonl.gz": [
+    389272,
+    "e11f7107fc3810d22932adeb6696d5df60ef7409eafacbd6a816ebad057a158b"
+   ],
+   "v_verb1_train.jsonl.gz": [
+    3356494,
+    "64fc8148557e76c1b8b5adbdda77f37676fad0a122d2400228b6a2d09afb1ec2"
+   ],
+   "v_verb1_val.jsonl.gz": [
+    116650,
+    "d8a7404103f0f74deff6a345d1bd9c16a9436e420a4389f42d6eb48f5175cf9f"
+   ],
+   "v_verb_gen.jsonl.gz": [
+    82497,
+    "eba8547cc9c96c01b0d4007bc4c08b5de40425ee2b169ab12a5ad19c744d49be"
+   ],
+   "v_verb_test.jsonl.gz": [
+    408354,
+    "3b0efe5083f91f83f9bdafbfad75f0c36580225772c22ec1f6e7bcc20b0f1265"
+   ],
+   "v_verb_train.jsonl.gz": [
+    3519033,
+    "180fe4b345e3471df4b62c43ee21646f760695c6463b9e30c1e3145cc9e4fc25"
+   ],
+   "v_verb_val.jsonl.gz": [
+    122301,
+    "f0d4244f152b4564b0e486d55f89f9caac0233493f33f8fc2d1694fe19632ef9"
+   ],
+   "verb1_gen.jsonl.gz": [
+    77177,
+    "ffe0be052c96e23d09dfb93221f21086cfa1f0e7c09eff39cff351ca7a9000de"
+   ],
+   "verb1_test.jsonl.gz": [
+    382059,
+    "a5f1315bb012bfca5e673f730803c9397e5c78c322f0817e116025d25c19e1c0"
+   ],
+   "verb1_train.jsonl.gz": [
+    3295081,
+    "177e6d6172e86ba9d90c2da973e48e042c74262f00e825c228f27ed9279ff774"
+   ],
+   "verb1_val.jsonl.gz": [
+    114524,
+    "99f1e3c9c6fba8d791730e4a112754128af5e6333998bc9991035d48b1ea4227"
+   ],
+   "verb_gen.jsonl.gz": [
+    79661,
+    "2d260b34939c4c7dc17bf3dc7631c633eed9689aff0ac2043c47ac8f142eab2b"
+   ],
+   "verb_test.jsonl.gz": [
+    393979,
+    "6efaa77522a5a1aa610d6cb978c17ee87c714cd57b562d095dfcb9ea62304a88"
+   ],
+   "verb_train.jsonl.gz": [
+    3396835,
+    "5ebb853bec531458e9678e28c1900db4fea60927237eccdc210c32709dcb42a1"
+   ],
+   "verb_val.jsonl.gz": [
+    118195,
+    "d8c7eb5edc126ec9b5bc581deaf54ea9b96452164ff86f1d7c12645fc4233ae6"
+   ]
+  },
+  "meta": {
+   "lm": "b01557f9b985d7d8",
+   "read": "1818571fc4f7492a"
+  },
+  "folder": "real-acc800780990fd5e",
+  "uploaded": "2026-12-02 12:09:08"
  }
 }

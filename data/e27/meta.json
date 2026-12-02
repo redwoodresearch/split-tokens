@@ -60,7 +60,8 @@
   "d_word": 6,
   "e_third_sp": 7,
   "e_other": 8,
-  "f_half": 9
+  "f_half": 9,
+  "mis_match": 10
  },
  "held_out_kinds": [
   "c_cut",
@@ -290,6 +291,44 @@
   "spacy": "3.8.18",
   "en_core_web_sm": "3.8.0"
  },
+ "unchanged_from": {
+  "folder": "data/e27",
+  "data_version": 1,
+  "sha256": {
+   "passages.jsonl": "175dda460e9d8c4c94cf46375934642804368041c58ef6da159c8ba7f116fb13",
+   "freq_words.json": "7c4cd964b8ee3dea59308d604aa40c74e478e705f1d02154d05ff321c706afcb",
+   "verb_train.jsonl.gz": "5ebb853bec531458e9678e28c1900db4fea60927237eccdc210c32709dcb42a1",
+   "verb_val.jsonl.gz": "d8c7eb5edc126ec9b5bc581deaf54ea9b96452164ff86f1d7c12645fc4233ae6",
+   "verb_test.jsonl.gz": "6efaa77522a5a1aa610d6cb978c17ee87c714cd57b562d095dfcb9ea62304a88",
+   "verb_gen.jsonl.gz": "2d260b34939c4c7dc17bf3dc7631c633eed9689aff0ac2043c47ac8f142eab2b",
+   "verb1_train.jsonl.gz": "177e6d6172e86ba9d90c2da973e48e042c74262f00e825c228f27ed9279ff774",
+   "verb1_val.jsonl.gz": "99f1e3c9c6fba8d791730e4a112754128af5e6333998bc9991035d48b1ea4227",
+   "verb1_test.jsonl.gz": "a5f1315bb012bfca5e673f730803c9397e5c78c322f0817e116025d25c19e1c0",
+   "verb1_gen.jsonl.gz": "ffe0be052c96e23d09dfb93221f21086cfa1f0e7c09eff39cff351ca7a9000de",
+   "freq_train.jsonl.gz": "09428e0a060cf5b5ac96448a7d07c8eb808aeec21a0d2911eb3705a2eee548b0",
+   "freq_val.jsonl.gz": "053e80bb61a7ea62ed7734a34653cd9dd3173d9d1497c08fc9483d4fa0f248d4",
+   "freq_test.jsonl.gz": "3dd342ec6695db4217550b7dd30fa0ce5d67878dd9a2fc27672e0fe9246ccfb5",
+   "freq_gen.jsonl.gz": "3efb9ac399478cefa2b09d847e3214c1064c53a05dd6b4cc528ce5dceb83feee",
+   "v_verb_train.jsonl.gz": "180fe4b345e3471df4b62c43ee21646f760695c6463b9e30c1e3145cc9e4fc25",
+   "v_verb_val.jsonl.gz": "f0d4244f152b4564b0e486d55f89f9caac0233493f33f8fc2d1694fe19632ef9",
+   "v_verb_test.jsonl.gz": "3b0efe5083f91f83f9bdafbfad75f0c36580225772c22ec1f6e7bcc20b0f1265",
+   "v_verb_gen.jsonl.gz": "eba8547cc9c96c01b0d4007bc4c08b5de40425ee2b169ab12a5ad19c744d49be",
+   "v_verb1_train.jsonl.gz": "64fc8148557e76c1b8b5adbdda77f37676fad0a122d2400228b6a2d09afb1ec2",
+   "v_verb1_val.jsonl.gz": "d8a7404103f0f74deff6a345d1bd9c16a9436e420a4389f42d6eb48f5175cf9f",
+   "v_verb1_test.jsonl.gz": "e11f7107fc3810d22932adeb6696d5df60ef7409eafacbd6a816ebad057a158b",
+   "v_verb1_gen.jsonl.gz": "5e2f4a9833329830389a3dc3d2bf78112f12a08150f174c529c7703eae878d44"
+  }
+ },
+ "data_version": 2,
+ "data_note": "version 2 (amendment 3): the reading files have one more untargeted negative, mis_match, with as many odd tokens as the watermark adds, so that counting tokens does not pass; mark files, passages and rule B's list are those of version 1",
+ "val_counts": {
+  "wm": 150,
+  "plain": 50,
+  "mis_few": 50,
+  "mis_match": 50
+ },
+ "train_mis": "half of the mis examples of every training file are matched (info_reading: mode match), the other half keeps the mix of counts few 55 / sentence 20 / rate 15 / rate2 10; the kind field is mis for all",
+ "match_tolerance_tokens": 2,
  "reading_counts": {
   "read_verb_train_m00.jsonl.gz": {
    "wm": 4320,
@@ -306,9 +345,10 @@
    "plain": 1469
   },
   "read_verb_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_verb_test.jsonl.gz": {
    "wm": 1000,
@@ -319,7 +359,8 @@
    "d_word": 1000,
    "e_third_sp": 993,
    "e_other": 1000,
-   "f_half": 1000
+   "f_half": 1000,
+   "mis_match": 1000
   },
   "read_verb1_train_m00.jsonl.gz": {
    "wm": 4320,
@@ -336,9 +377,10 @@
    "plain": 1469
   },
   "read_verb1_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_verb1_test.jsonl.gz": {
    "wm": 1000,
@@ -349,7 +391,8 @@
    "d_word": 1000,
    "e_third_sp": 993,
    "e_other": 1000,
-   "f_half": 1000
+   "f_half": 1000,
+   "mis_match": 1000
   },
   "read_freq_train_m00.jsonl.gz": {
    "wm": 4320,
@@ -366,9 +409,10 @@
    "plain": 1469
   },
   "read_freq_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_freq_test.jsonl.gz": {
    "wm": 1000,
@@ -379,7 +423,8 @@
    "d_word": 1000,
    "e_third_sp": 993,
    "e_other": 1000,
-   "f_half": 1000
+   "f_half": 1000,
+   "mis_match": 1000
   },
   "read_v_verb_train_m00.jsonl.gz": {
    "wm": 4320,
@@ -396,15 +441,17 @@
    "plain": 1469
   },
   "read_v_verb_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_v_verb_test.jsonl.gz": {
    "wm": 1000,
    "plain": 1000,
    "mis_few": 1000,
-   "mis_rate": 1000
+   "mis_rate": 1000,
+   "mis_match": 1000
   },
   "read_v_verb1_train_m00.jsonl.gz": {
    "wm": 4320,
@@ -421,15 +468,17 @@
    "plain": 1469
   },
   "read_v_verb1_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_v_verb1_test.jsonl.gz": {
    "wm": 1000,
    "plain": 1000,
    "mis_few": 1000,
-   "mis_rate": 1000
+   "mis_rate": 1000,
+   "mis_match": 1000
   }
  }
 }

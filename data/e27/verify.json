@@ -254,9 +254,10 @@
    "plain": 1469
   },
   "read_verb_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_verb_test.jsonl.gz": {
    "wm": 1000,
@@ -267,7 +268,8 @@
    "d_word": 1000,
    "e_third_sp": 993,
    "e_other": 1000,
-   "f_half": 1000
+   "f_half": 1000,
+   "mis_match": 1000
   },
   "read_verb1_train_m00.jsonl.gz": {
    "wm": 4320,
@@ -284,9 +286,10 @@
    "plain": 1469
   },
   "read_verb1_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_verb1_test.jsonl.gz": {
    "wm": 1000,
@@ -297,7 +300,8 @@
    "d_word": 1000,
    "e_third_sp": 993,
    "e_other": 1000,
-   "f_half": 1000
+   "f_half": 1000,
+   "mis_match": 1000
   },
   "read_freq_train_m00.jsonl.gz": {
    "wm": 4320,
@@ -314,9 +318,10 @@
    "plain": 1469
   },
   "read_freq_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_freq_test.jsonl.gz": {
    "wm": 1000,
@@ -327,7 +332,8 @@
    "d_word": 1000,
    "e_third_sp": 993,
    "e_other": 1000,
-   "f_half": 1000
+   "f_half": 1000,
+   "mis_match": 1000
   },
   "read_v_verb_train_m00.jsonl.gz": {
    "wm": 4320,
@@ -344,15 +350,17 @@
    "plain": 1469
   },
   "read_v_verb_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_v_verb_test.jsonl.gz": {
    "wm": 1000,
    "plain": 1000,
    "mis_few": 1000,
-   "mis_rate": 1000
+   "mis_rate": 1000,
+   "mis_match": 1000
   },
   "read_v_verb1_train_m00.jsonl.gz": {
    "wm": 4320,
@@ -369,15 +377,17 @@
    "plain": 1469
   },
   "read_v_verb1_val.jsonl.gz": {
-   "plain": 75,
+   "plain": 50,
+   "mis_match": 50,
    "wm": 150,
-   "mis_few": 75
+   "mis_few": 50
   },
   "read_v_verb1_test.jsonl.gz": {
    "wm": 1000,
    "plain": 1000,
    "mis_few": 1000,
-   "mis_rate": 1000
+   "mis_rate": 1000,
+   "mis_match": 1000
   }
  },
  "odd_places": {
@@ -412,59 +422,91 @@
    "own_places_written_the_marks_way": 8072
   },
   "freq/mis:few": {
-   "examples": 1556,
-   "odd_places": 4343,
-   "own_places": 24406,
+   "examples": 790,
+   "odd_places": 2179,
+   "own_places": 12421,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2219,
-   "n_b": 2124,
-   "redraws": 68,
+   "n_a": 1127,
+   "n_b": 1052,
+   "redraws": 36,
    "unstable": 0,
    "short_of_target": 0
   },
-  "freq/mis:rate": {
-   "examples": 435,
-   "odd_places": 6863,
-   "own_places": 6863,
+  "freq/mis:match": {
+   "examples": 1426,
+   "odd_places": 22042,
+   "own_places": 22312,
    "own_places_written_the_marks_way": 0,
-   "n_a": 3464,
-   "n_b": 3399,
-   "redraws": 126,
+   "n_cuts": 35927,
+   "cuts_wm": 35411,
+   "n_after_vowel": 14718,
+   "redraws": 943,
+   "unstable": 0,
+   "tune_steps": 4571,
+   "within_tolerance": 1426,
+   "same_length": 1426,
+   "len_diff_sum": 0,
+   "len_diff_abs_max": 0
+  },
+  "freq/mis:rate": {
+   "examples": 207,
+   "odd_places": 3295,
+   "own_places": 3295,
+   "own_places_written_the_marks_way": 0,
+   "n_a": 1683,
+   "n_b": 1612,
+   "redraws": 54,
    "unstable": 0,
    "short_of_target": 0
   },
   "freq/mis:rate2": {
-   "examples": 283,
-   "odd_places": 9138,
-   "own_places": 4569,
+   "examples": 161,
+   "odd_places": 5130,
+   "own_places": 2565,
    "own_places_written_the_marks_way": 0,
-   "n_a": 4579,
-   "n_b": 4559,
-   "redraws": 152,
+   "n_a": 2556,
+   "n_b": 2574,
+   "redraws": 84,
    "unstable": 0,
    "short_of_target": 0
   },
   "freq/mis:sentence": {
-   "examples": 577,
-   "odd_places": 2666,
-   "own_places": 8770,
+   "examples": 267,
+   "odd_places": 1224,
+   "own_places": 4015,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1360,
-   "n_b": 1306,
-   "redraws": 44,
+   "n_a": 629,
+   "n_b": 595,
+   "redraws": 27,
    "unstable": 0,
    "short_of_target": 0
   },
   "freq/mis_few": {
-   "examples": 1075,
-   "odd_places": 2954,
-   "own_places": 16828,
+   "examples": 1050,
+   "odd_places": 2885,
+   "own_places": 16435,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1472,
-   "n_b": 1482,
-   "redraws": 44,
+   "n_a": 1434,
+   "n_b": 1451,
+   "redraws": 43,
    "unstable": 0,
    "short_of_target": 0
+  },
+  "freq/mis_match": {
+   "examples": 1050,
+   "odd_places": 16200,
+   "own_places": 16455,
+   "own_places_written_the_marks_way": 0,
+   "n_cuts": 26280,
+   "cuts_wm": 26156,
+   "n_after_vowel": 10816,
+   "redraws": 745,
+   "unstable": 0,
+   "tune_steps": 3400,
+   "within_tolerance": 1050,
+   "same_length": 1050,
+   "len_diff_sum": 0,
+   "len_diff_abs_max": 0
   },
   "freq/mis_rate": {
    "examples": 1000,
@@ -478,59 +520,91 @@
    "short_of_target": 0
   },
   "v_verb/mis:few": {
-   "examples": 1579,
-   "odd_places": 4416,
-   "own_places": 16420,
+   "examples": 779,
+   "odd_places": 2149,
+   "own_places": 8187,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2196,
-   "n_b": 2220,
-   "redraws": 13,
+   "n_a": 1076,
+   "n_b": 1073,
+   "redraws": 6,
    "unstable": 1,
    "short_of_target": 0
   },
-  "v_verb/mis:rate": {
-   "examples": 413,
-   "odd_places": 4327,
-   "own_places": 4327,
+  "v_verb/mis:match": {
+   "examples": 1426,
+   "odd_places": 14977,
+   "own_places": 14627,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2186,
-   "n_b": 2141,
-   "redraws": 16,
-   "unstable": 2,
+   "n_cuts": 38275,
+   "cuts_wm": 35658,
+   "n_after_vowel": 15422,
+   "redraws": 68,
+   "unstable": 9,
+   "tune_steps": 8269,
+   "within_tolerance": 1426,
+   "same_length": 1409,
+   "len_diff_sum": 13,
+   "len_diff_abs_max": 1
+  },
+  "v_verb/mis:rate": {
+   "examples": 220,
+   "odd_places": 2359,
+   "own_places": 2359,
+   "own_places_written_the_marks_way": 0,
+   "n_a": 1168,
+   "n_b": 1191,
+   "redraws": 10,
+   "unstable": 0,
    "short_of_target": 0
   },
   "v_verb/mis:rate2": {
-   "examples": 288,
-   "odd_places": 6028,
-   "own_places": 3014,
+   "examples": 143,
+   "odd_places": 2996,
+   "own_places": 1498,
    "own_places_written_the_marks_way": 0,
-   "n_a": 3023,
-   "n_b": 3005,
-   "redraws": 36,
+   "n_a": 1475,
+   "n_b": 1521,
+   "redraws": 23,
    "unstable": 0,
    "short_of_target": 0
   },
   "v_verb/mis:sentence": {
-   "examples": 571,
-   "odd_places": 2636,
-   "own_places": 5863,
+   "examples": 283,
+   "odd_places": 1319,
+   "own_places": 2953,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1349,
-   "n_b": 1287,
-   "redraws": 3,
+   "n_a": 676,
+   "n_b": 643,
+   "redraws": 0,
    "unstable": 0,
    "short_of_target": 0
   },
   "v_verb/mis_few": {
-   "examples": 1075,
-   "odd_places": 2940,
-   "own_places": 11228,
+   "examples": 1050,
+   "odd_places": 2874,
+   "own_places": 10977,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1521,
-   "n_b": 1419,
-   "redraws": 13,
+   "n_a": 1486,
+   "n_b": 1388,
+   "redraws": 12,
    "unstable": 0,
    "short_of_target": 0
+  },
+  "v_verb/mis_match": {
+   "examples": 1050,
+   "odd_places": 11241,
+   "own_places": 10980,
+   "own_places_written_the_marks_way": 0,
+   "n_cuts": 28844,
+   "cuts_wm": 26867,
+   "n_after_vowel": 11655,
+   "redraws": 63,
+   "unstable": 3,
+   "tune_steps": 6361,
+   "within_tolerance": 1050,
+   "same_length": 1041,
+   "len_diff_sum": 7,
+   "len_diff_abs_max": 1
   },
   "v_verb/mis_rate": {
    "examples": 1000,
@@ -544,59 +618,91 @@
    "short_of_target": 0
   },
   "v_verb1/mis:few": {
-   "examples": 1565,
-   "odd_places": 4155,
-   "own_places": 16186,
+   "examples": 789,
+   "odd_places": 2049,
+   "own_places": 8339,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2120,
-   "n_b": 2035,
-   "redraws": 53,
+   "n_a": 1061,
+   "n_b": 988,
+   "redraws": 28,
    "unstable": 0,
    "short_of_target": 0
   },
-  "v_verb1/mis:rate": {
-   "examples": 402,
-   "odd_places": 4104,
-   "own_places": 4104,
+  "v_verb1/mis:match": {
+   "examples": 1426,
+   "odd_places": 14493,
+   "own_places": 14544,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2061,
-   "n_b": 2043,
-   "redraws": 42,
+   "n_cuts": 17444,
+   "cuts_wm": 14544,
+   "n_after_vowel": 7005,
+   "redraws": 341,
+   "unstable": 7,
+   "tune_steps": 3108,
+   "within_tolerance": 1426,
+   "same_length": 1326,
+   "len_diff_sum": 100,
+   "len_diff_abs_max": 1
+  },
+  "v_verb1/mis:rate": {
+   "examples": 193,
+   "odd_places": 1926,
+   "own_places": 1926,
+   "own_places_written_the_marks_way": 0,
+   "n_a": 974,
+   "n_b": 952,
+   "redraws": 13,
    "unstable": 0,
    "short_of_target": 0
   },
   "v_verb1/mis:rate2": {
-   "examples": 291,
-   "odd_places": 5880,
-   "own_places": 2940,
+   "examples": 155,
+   "odd_places": 3058,
+   "own_places": 1529,
    "own_places_written_the_marks_way": 0,
-   "n_a": 3035,
-   "n_b": 2845,
-   "redraws": 76,
+   "n_a": 1595,
+   "n_b": 1463,
+   "redraws": 42,
    "unstable": 2,
    "short_of_target": 0
   },
   "v_verb1/mis:sentence": {
-   "examples": 593,
-   "odd_places": 2743,
-   "own_places": 6206,
+   "examples": 288,
+   "odd_places": 1336,
+   "own_places": 3098,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1372,
-   "n_b": 1371,
-   "redraws": 26,
+   "n_a": 639,
+   "n_b": 697,
+   "redraws": 14,
    "unstable": 0,
    "short_of_target": 0
   },
   "v_verb1/mis_few": {
-   "examples": 1075,
-   "odd_places": 2945,
-   "own_places": 11160,
+   "examples": 1050,
+   "odd_places": 2873,
+   "own_places": 10911,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1467,
-   "n_b": 1478,
+   "n_a": 1426,
+   "n_b": 1447,
    "redraws": 38,
    "unstable": 1,
    "short_of_target": 0
+  },
+  "v_verb1/mis_match": {
+   "examples": 1050,
+   "odd_places": 10878,
+   "own_places": 10915,
+   "own_places_written_the_marks_way": 0,
+   "n_cuts": 13046,
+   "cuts_wm": 10915,
+   "n_after_vowel": 5270,
+   "redraws": 275,
+   "unstable": 8,
+   "tune_steps": 2307,
+   "within_tolerance": 1050,
+   "same_length": 987,
+   "len_diff_sum": 61,
+   "len_diff_abs_max": 1
   },
   "v_verb1/mis_rate": {
    "examples": 1000,
@@ -640,59 +746,91 @@
    "own_places_written_the_marks_way": 5486
   },
   "verb/mis:few": {
-   "examples": 1567,
-   "odd_places": 4272,
-   "own_places": 16451,
+   "examples": 783,
+   "odd_places": 2176,
+   "own_places": 8330,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2061,
-   "n_b": 2211,
-   "redraws": 23,
+   "n_a": 1041,
+   "n_b": 1135,
+   "redraws": 13,
    "unstable": 0,
    "short_of_target": 0
   },
-  "verb/mis:rate": {
-   "examples": 430,
-   "odd_places": 4435,
-   "own_places": 4435,
+  "verb/mis:match": {
+   "examples": 1426,
+   "odd_places": 14914,
+   "own_places": 14627,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2233,
-   "n_b": 2202,
-   "redraws": 29,
+   "n_cuts": 38716,
+   "cuts_wm": 35658,
+   "n_after_vowel": 15872,
+   "redraws": 188,
+   "unstable": 0,
+   "tune_steps": 8877,
+   "within_tolerance": 1426,
+   "same_length": 1426,
+   "len_diff_sum": 0,
+   "len_diff_abs_max": 0
+  },
+  "verb/mis:rate": {
+   "examples": 222,
+   "odd_places": 2349,
+   "own_places": 2349,
+   "own_places_written_the_marks_way": 0,
+   "n_a": 1171,
+   "n_b": 1178,
+   "redraws": 13,
    "unstable": 0,
    "short_of_target": 0
   },
   "verb/mis:rate2": {
-   "examples": 280,
-   "odd_places": 5970,
-   "own_places": 2985,
+   "examples": 139,
+   "odd_places": 2990,
+   "own_places": 1495,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2981,
-   "n_b": 2989,
-   "redraws": 28,
+   "n_a": 1497,
+   "n_b": 1493,
+   "redraws": 12,
    "unstable": 0,
    "short_of_target": 0
   },
   "verb/mis:sentence": {
-   "examples": 574,
-   "odd_places": 2605,
-   "own_places": 5753,
+   "examples": 281,
+   "odd_places": 1287,
+   "own_places": 2823,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1306,
-   "n_b": 1299,
-   "redraws": 9,
+   "n_a": 605,
+   "n_b": 682,
+   "redraws": 6,
    "unstable": 0,
    "short_of_target": 0
   },
   "verb/mis_few": {
-   "examples": 1075,
-   "odd_places": 2961,
-   "own_places": 11228,
+   "examples": 1050,
+   "odd_places": 2889,
+   "own_places": 10977,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1443,
-   "n_b": 1518,
+   "n_a": 1407,
+   "n_b": 1482,
    "redraws": 16,
    "unstable": 0,
    "short_of_target": 0
+  },
+  "verb/mis_match": {
+   "examples": 1050,
+   "odd_places": 11155,
+   "own_places": 10980,
+   "own_places_written_the_marks_way": 0,
+   "n_cuts": 29240,
+   "cuts_wm": 26867,
+   "n_after_vowel": 12059,
+   "redraws": 148,
+   "unstable": 0,
+   "tune_steps": 6978,
+   "within_tolerance": 1050,
+   "same_length": 1050,
+   "len_diff_sum": 0,
+   "len_diff_abs_max": 0
   },
   "verb/mis_rate": {
    "examples": 1000,
@@ -736,59 +874,91 @@
    "own_places_written_the_marks_way": 5456
   },
   "verb1/mis:few": {
-   "examples": 1553,
-   "odd_places": 4307,
-   "own_places": 16101,
+   "examples": 755,
+   "odd_places": 2096,
+   "own_places": 7919,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2131,
-   "n_b": 2176,
-   "redraws": 51,
+   "n_a": 1024,
+   "n_b": 1072,
+   "redraws": 24,
    "unstable": 0,
    "short_of_target": 0
   },
-  "verb1/mis:rate": {
-   "examples": 423,
-   "odd_places": 4317,
-   "own_places": 4317,
+  "verb1/mis:match": {
+   "examples": 1426,
+   "odd_places": 14309,
+   "own_places": 14544,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2180,
-   "n_b": 2137,
-   "redraws": 50,
+   "n_cuts": 18649,
+   "cuts_wm": 14544,
+   "n_after_vowel": 7746,
+   "redraws": 726,
+   "unstable": 0,
+   "tune_steps": 4587,
+   "within_tolerance": 1426,
+   "same_length": 1426,
+   "len_diff_sum": 0,
+   "len_diff_abs_max": 0
+  },
+  "verb1/mis:rate": {
+   "examples": 220,
+   "odd_places": 2312,
+   "own_places": 2312,
+   "own_places_written_the_marks_way": 0,
+   "n_a": 1179,
+   "n_b": 1133,
+   "redraws": 33,
    "unstable": 0,
    "short_of_target": 0
   },
   "verb1/mis:rate2": {
-   "examples": 293,
-   "odd_places": 5858,
-   "own_places": 2929,
+   "examples": 147,
+   "odd_places": 2858,
+   "own_places": 1429,
    "own_places_written_the_marks_way": 0,
-   "n_a": 2981,
-   "n_b": 2877,
-   "redraws": 76,
+   "n_a": 1463,
+   "n_b": 1395,
+   "redraws": 37,
    "unstable": 0,
    "short_of_target": 0
   },
   "verb1/mis:sentence": {
-   "examples": 582,
-   "odd_places": 2706,
-   "own_places": 6089,
+   "examples": 303,
+   "odd_places": 1417,
+   "own_places": 3232,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1382,
-   "n_b": 1324,
-   "redraws": 35,
+   "n_a": 719,
+   "n_b": 698,
+   "redraws": 19,
    "unstable": 0,
    "short_of_target": 0
   },
   "verb1/mis_few": {
-   "examples": 1075,
-   "odd_places": 2908,
-   "own_places": 11160,
+   "examples": 1050,
+   "odd_places": 2862,
+   "own_places": 10911,
    "own_places_written_the_marks_way": 0,
-   "n_a": 1450,
-   "n_b": 1458,
+   "n_a": 1426,
+   "n_b": 1436,
    "redraws": 36,
    "unstable": 0,
    "short_of_target": 0
+  },
+  "verb1/mis_match": {
+   "examples": 1050,
+   "odd_places": 10768,
+   "own_places": 10915,
+   "own_places_written_the_marks_way": 0,
+   "n_cuts": 14096,
+   "cuts_wm": 10915,
+   "n_after_vowel": 5888,
+   "redraws": 520,
+   "unstable": 0,
+   "tune_steps": 3487,
+   "within_tolerance": 1050,
+   "same_length": 1049,
+   "len_diff_sum": 1,
+   "len_diff_abs_max": 1
   },
   "verb1/mis_rate": {
    "examples": 1000,
@@ -804,35 +974,1873 @@
  },
  "redraws": {
   "verb": {
-   "odd_places": 30712,
-   "redraws": 161,
+   "odd_places": 22160,
+   "redraws": 116,
    "redraws_per_100_odd_places": 0.52,
-   "examples": 4926
+   "examples": 3475
   },
   "verb1": {
-   "odd_places": 30503,
-   "redraws": 375,
-   "redraws_per_100_odd_places": 1.23,
-   "examples": 4926
+   "odd_places": 21952,
+   "redraws": 276,
+   "redraws_per_100_odd_places": 1.26,
+   "examples": 3475
   },
   "freq": {
-   "odd_places": 41606,
-   "redraws": 706,
+   "odd_places": 30355,
+   "redraws": 516,
    "redraws_per_100_odd_places": 1.7,
-   "examples": 4926
+   "examples": 3475
   },
   "v_verb": {
-   "odd_places": 30816,
-   "redraws": 121,
-   "redraws_per_100_odd_places": 0.39,
-   "examples": 4926
+   "odd_places": 22166,
+   "redraws": 91,
+   "redraws_per_100_odd_places": 0.41,
+   "examples": 3475
   },
   "v_verb1": {
-   "odd_places": 30234,
-   "redraws": 364,
-   "redraws_per_100_odd_places": 1.2,
-   "examples": 4926
+   "odd_places": 21649,
+   "redraws": 264,
+   "redraws_per_100_odd_places": 1.22,
+   "examples": 3475
   }
+ },
+ "data_version": 2,
+ "matched": {
+  "freq/mis:match": {
+   "examples": 1426,
+   "words_cut_per_example": 15.46,
+   "places_of_the_mark_per_example": 15.65,
+   "cuts_per_example": 25.19,
+   "cuts_of_the_mark_per_example": 24.83,
+   "same_token_count_pct": 100.0,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.0,
+   "largest_token_difference": 0,
+   "cuts_after_a_vowel_pct": 40.97,
+   "redraws": 943,
+   "unstable": 0,
+   "tune_steps_per_example": 3.21
+  },
+  "freq/mis_match": {
+   "examples": 1050,
+   "words_cut_per_example": 15.43,
+   "places_of_the_mark_per_example": 15.67,
+   "cuts_per_example": 25.03,
+   "cuts_of_the_mark_per_example": 24.91,
+   "same_token_count_pct": 100.0,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.0,
+   "largest_token_difference": 0,
+   "cuts_after_a_vowel_pct": 41.16,
+   "redraws": 745,
+   "unstable": 0,
+   "tune_steps_per_example": 3.24
+  },
+  "v_verb/mis:match": {
+   "examples": 1426,
+   "words_cut_per_example": 10.5,
+   "places_of_the_mark_per_example": 10.26,
+   "cuts_per_example": 26.84,
+   "cuts_of_the_mark_per_example": 25.01,
+   "same_token_count_pct": 98.81,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.009,
+   "largest_token_difference": 1,
+   "cuts_after_a_vowel_pct": 40.29,
+   "redraws": 68,
+   "unstable": 9,
+   "tune_steps_per_example": 5.8
+  },
+  "v_verb/mis_match": {
+   "examples": 1050,
+   "words_cut_per_example": 10.71,
+   "places_of_the_mark_per_example": 10.46,
+   "cuts_per_example": 27.47,
+   "cuts_of_the_mark_per_example": 25.59,
+   "same_token_count_pct": 99.14,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.007,
+   "largest_token_difference": 1,
+   "cuts_after_a_vowel_pct": 40.41,
+   "redraws": 63,
+   "unstable": 3,
+   "tune_steps_per_example": 6.06
+  },
+  "v_verb1/mis:match": {
+   "examples": 1426,
+   "words_cut_per_example": 10.16,
+   "places_of_the_mark_per_example": 10.2,
+   "cuts_per_example": 12.23,
+   "cuts_of_the_mark_per_example": 10.2,
+   "same_token_count_pct": 92.99,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.07,
+   "largest_token_difference": 1,
+   "cuts_after_a_vowel_pct": 40.16,
+   "redraws": 341,
+   "unstable": 7,
+   "tune_steps_per_example": 2.18
+  },
+  "v_verb1/mis_match": {
+   "examples": 1050,
+   "words_cut_per_example": 10.36,
+   "places_of_the_mark_per_example": 10.4,
+   "cuts_per_example": 12.42,
+   "cuts_of_the_mark_per_example": 10.4,
+   "same_token_count_pct": 94.0,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.058,
+   "largest_token_difference": 1,
+   "cuts_after_a_vowel_pct": 40.4,
+   "redraws": 275,
+   "unstable": 8,
+   "tune_steps_per_example": 2.2
+  },
+  "verb/mis:match": {
+   "examples": 1426,
+   "words_cut_per_example": 10.46,
+   "places_of_the_mark_per_example": 10.26,
+   "cuts_per_example": 27.15,
+   "cuts_of_the_mark_per_example": 25.01,
+   "same_token_count_pct": 100.0,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.0,
+   "largest_token_difference": 0,
+   "cuts_after_a_vowel_pct": 41.0,
+   "redraws": 188,
+   "unstable": 0,
+   "tune_steps_per_example": 6.23
+  },
+  "verb/mis_match": {
+   "examples": 1050,
+   "words_cut_per_example": 10.62,
+   "places_of_the_mark_per_example": 10.46,
+   "cuts_per_example": 27.85,
+   "cuts_of_the_mark_per_example": 25.59,
+   "same_token_count_pct": 100.0,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.0,
+   "largest_token_difference": 0,
+   "cuts_after_a_vowel_pct": 41.24,
+   "redraws": 148,
+   "unstable": 0,
+   "tune_steps_per_example": 6.65
+  },
+  "verb1/mis:match": {
+   "examples": 1426,
+   "words_cut_per_example": 10.03,
+   "places_of_the_mark_per_example": 10.2,
+   "cuts_per_example": 13.08,
+   "cuts_of_the_mark_per_example": 10.2,
+   "same_token_count_pct": 100.0,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.0,
+   "largest_token_difference": 0,
+   "cuts_after_a_vowel_pct": 41.54,
+   "redraws": 726,
+   "unstable": 0,
+   "tune_steps_per_example": 3.22
+  },
+  "verb1/mis_match": {
+   "examples": 1050,
+   "words_cut_per_example": 10.26,
+   "places_of_the_mark_per_example": 10.4,
+   "cuts_per_example": 13.42,
+   "cuts_of_the_mark_per_example": 10.4,
+   "same_token_count_pct": 99.9,
+   "within_tolerance_pct": 100.0,
+   "mean_token_difference": 0.001,
+   "largest_token_difference": 1,
+   "cuts_after_a_vowel_pct": 41.77,
+   "redraws": 520,
+   "unstable": 0,
+   "tune_steps_per_example": 3.32
+  }
+ },
+ "token_counts": {
+  "read_freq_test.jsonl.gz": {
+   "c_cut": {
+    "n": 1000,
+    "mean": 147.01,
+    "p5": 137.0,
+    "p50": 147.0,
+    "p95": 158.0
+   },
+   "d_word": {
+    "n": 1000,
+    "mean": 153.73,
+    "p5": 138.0,
+    "p50": 153.0,
+    "p95": 173.0
+   },
+   "e_other": {
+    "n": 1000,
+    "mean": 157.04,
+    "p5": 142.0,
+    "p50": 156.0,
+    "p95": 176.0
+   },
+   "e_third_sp": {
+    "n": 993,
+    "mean": 131.4,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "f_half": {
+    "n": 1000,
+    "mean": 142.54,
+    "p5": 134.0,
+    "p50": 142.0,
+    "p95": 152.0
+   },
+   "mis_few": {
+    "n": 1000,
+    "mean": 131.11,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis_match": {
+    "n": 1000,
+    "mean": 156.06,
+    "p5": 141.0,
+    "p50": 155.0,
+    "p95": 173.04999999999995
+   },
+   "mis_rate": {
+    "n": 1000,
+    "mean": 145.55,
+    "p5": 136.0,
+    "p50": 145.0,
+    "p95": 156.0
+   },
+   "plain": {
+    "n": 1000,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 1000,
+    "mean": 156.06,
+    "p5": 141.0,
+    "p50": 155.0,
+    "p95": 173.04999999999995
+   }
+  },
+  "read_freq_train_m00.jsonl.gz": {
+   "plain": {
+    "n": 4320,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 155.94,
+    "p5": 141.0,
+    "p50": 155.0,
+    "p95": 173.0
+   }
+  },
+  "read_freq_train_m15.jsonl.gz": {
+   "mis": {
+    "n": 1296,
+    "mean": 146.67,
+    "p5": 129.0,
+    "p50": 147.0,
+    "p95": 172.0
+   },
+   "mis:few": {
+    "n": 375,
+    "mean": 131.21,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis:match": {
+    "n": 648,
+    "mean": 156.34,
+    "p5": 142.0,
+    "p50": 155.0,
+    "p95": 174.0
+   },
+   "mis:rate": {
+    "n": 87,
+    "mean": 144.94,
+    "p5": 135.0,
+    "p50": 145.0,
+    "p95": 155.0
+   },
+   "mis:rate2": {
+    "n": 68,
+    "mean": 165.43,
+    "p5": 149.7,
+    "p50": 162.0,
+    "p95": 189.3
+   },
+   "mis:sentence": {
+    "n": 118,
+    "mean": 133.14,
+    "p5": 131.0,
+    "p50": 133.0,
+    "p95": 137.0
+   },
+   "plain": {
+    "n": 3024,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 155.94,
+    "p5": 141.0,
+    "p50": 155.0,
+    "p95": 173.0
+   }
+  },
+  "read_freq_train_m33.jsonl.gz": {
+   "mis": {
+    "n": 2851,
+    "mean": 146.77,
+    "p5": 129.0,
+    "p50": 147.0,
+    "p95": 172.0
+   },
+   "mis:few": {
+    "n": 790,
+    "mean": 131.11,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis:match": {
+    "n": 1426,
+    "mean": 156.17,
+    "p5": 142.0,
+    "p50": 155.0,
+    "p95": 173.75
+   },
+   "mis:rate": {
+    "n": 207,
+    "mean": 145.93,
+    "p5": 136.0,
+    "p50": 145.0,
+    "p95": 157.0
+   },
+   "mis:rate2": {
+    "n": 161,
+    "mean": 164.09,
+    "p5": 146.0,
+    "p50": 162.0,
+    "p95": 187.0
+   },
+   "mis:sentence": {
+    "n": 267,
+    "mean": 133.12,
+    "p5": 131.0,
+    "p50": 133.0,
+    "p95": 136.0
+   },
+   "plain": {
+    "n": 1469,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 155.94,
+    "p5": 141.0,
+    "p50": 155.0,
+    "p95": 173.0
+   }
+  },
+  "read_freq_val.jsonl.gz": {
+   "mis_few": {
+    "n": 50,
+    "mean": 131.02,
+    "p5": 129.0,
+    "p50": 130.5,
+    "p95": 134.0
+   },
+   "mis_match": {
+    "n": 50,
+    "mean": 156.38,
+    "p5": 142.9,
+    "p50": 156.0,
+    "p95": 173.55
+   },
+   "plain": {
+    "n": 50,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 150,
+    "mean": 156.47,
+    "p5": 142.0,
+    "p50": 155.0,
+    "p95": 174.54999999999998
+   }
+  },
+  "read_v_verb1_test.jsonl.gz": {
+   "mis_few": {
+    "n": 1000,
+    "mean": 132.43,
+    "p5": 129.0,
+    "p50": 132.0,
+    "p95": 137.0
+   },
+   "mis_match": {
+    "n": 1000,
+    "mean": 154.74,
+    "p5": 141.0,
+    "p50": 154.0,
+    "p95": 171.04999999999995
+   },
+   "mis_rate": {
+    "n": 1000,
+    "mean": 144.73,
+    "p5": 136.0,
+    "p50": 144.0,
+    "p95": 155.0
+   },
+   "plain": {
+    "n": 1000,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 1000,
+    "mean": 154.68,
+    "p5": 141.0,
+    "p50": 154.0,
+    "p95": 171.0
+   }
+  },
+  "read_v_verb1_train_m00.jsonl.gz": {
+   "plain": {
+    "n": 4320,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 154.48,
+    "p5": 141.0,
+    "p50": 154.0,
+    "p95": 170.0
+   }
+  },
+  "read_v_verb1_train_m15.jsonl.gz": {
+   "mis": {
+    "n": 1296,
+    "mean": 145.59,
+    "p5": 130.0,
+    "p50": 145.0,
+    "p95": 167.0
+   },
+   "mis:few": {
+    "n": 363,
+    "mean": 132.24,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 137.89999999999998
+   },
+   "mis:match": {
+    "n": 648,
+    "mean": 153.94,
+    "p5": 141.0,
+    "p50": 153.0,
+    "p95": 170.0
+   },
+   "mis:rate": {
+    "n": 98,
+    "mean": 145.13,
+    "p5": 136.0,
+    "p50": 144.0,
+    "p95": 155.14999999999998
+   },
+   "mis:rate2": {
+    "n": 60,
+    "mean": 157.92,
+    "p5": 142.95,
+    "p50": 159.0,
+    "p95": 172.05
+   },
+   "mis:sentence": {
+    "n": 127,
+    "mean": 135.71,
+    "p5": 132.0,
+    "p50": 135.0,
+    "p95": 141.0
+   },
+   "plain": {
+    "n": 3024,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 154.48,
+    "p5": 141.0,
+    "p50": 154.0,
+    "p95": 170.0
+   }
+  },
+  "read_v_verb1_train_m33.jsonl.gz": {
+   "mis": {
+    "n": 2851,
+    "mean": 145.74,
+    "p5": 130.0,
+    "p50": 145.0,
+    "p95": 167.5
+   },
+   "mis:few": {
+    "n": 789,
+    "mean": 132.12,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 137.0
+   },
+   "mis:match": {
+    "n": 1426,
+    "mean": 154.08,
+    "p5": 141.0,
+    "p50": 153.0,
+    "p95": 170.0
+   },
+   "mis:rate": {
+    "n": 193,
+    "mean": 144.06,
+    "p5": 135.6,
+    "p50": 143.0,
+    "p95": 154.0
+   },
+   "mis:rate2": {
+    "n": 155,
+    "mean": 159.27,
+    "p5": 142.7,
+    "p50": 159.0,
+    "p95": 176.0
+   },
+   "mis:sentence": {
+    "n": 288,
+    "mean": 135.58,
+    "p5": 132.0,
+    "p50": 135.0,
+    "p95": 140.0
+   },
+   "plain": {
+    "n": 1469,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 154.48,
+    "p5": 141.0,
+    "p50": 154.0,
+    "p95": 170.0
+   }
+  },
+  "read_v_verb1_val.jsonl.gz": {
+   "mis_few": {
+    "n": 50,
+    "mean": 132.62,
+    "p5": 129.0,
+    "p50": 133.0,
+    "p95": 137.0
+   },
+   "mis_match": {
+    "n": 50,
+    "mean": 153.8,
+    "p5": 142.45,
+    "p50": 152.5,
+    "p95": 165.0
+   },
+   "plain": {
+    "n": 50,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 150,
+    "mean": 154.28,
+    "p5": 141.0,
+    "p50": 155.0,
+    "p95": 167.0
+   }
+  },
+  "read_v_verb_test.jsonl.gz": {
+   "mis_few": {
+    "n": 1000,
+    "mean": 132.36,
+    "p5": 129.0,
+    "p50": 132.0,
+    "p95": 137.0
+   },
+   "mis_match": {
+    "n": 1000,
+    "mean": 182.66,
+    "p5": 154.0,
+    "p50": 180.0,
+    "p95": 217.0
+   },
+   "mis_rate": {
+    "n": 1000,
+    "mean": 144.95,
+    "p5": 135.0,
+    "p50": 145.0,
+    "p95": 156.0
+   },
+   "plain": {
+    "n": 1000,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 1000,
+    "mean": 182.65,
+    "p5": 154.0,
+    "p50": 180.0,
+    "p95": 217.0
+   }
+  },
+  "read_v_verb_train_m00.jsonl.gz": {
+   "plain": {
+    "n": 4320,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 182.12,
+    "p5": 154.0,
+    "p50": 181.0,
+    "p95": 213.0
+   }
+  },
+  "read_v_verb_train_m15.jsonl.gz": {
+   "mis": {
+    "n": 1296,
+    "mean": 159.34,
+    "p5": 130.0,
+    "p50": 155.0,
+    "p95": 204.25
+   },
+   "mis:few": {
+    "n": 361,
+    "mean": 132.39,
+    "p5": 129.0,
+    "p50": 132.0,
+    "p95": 137.0
+   },
+   "mis:match": {
+    "n": 648,
+    "mean": 181.05,
+    "p5": 153.0,
+    "p50": 181.0,
+    "p95": 212.0
+   },
+   "mis:rate": {
+    "n": 101,
+    "mean": 145.13,
+    "p5": 135.0,
+    "p50": 145.0,
+    "p95": 157.0
+   },
+   "mis:rate2": {
+    "n": 56,
+    "mean": 162.7,
+    "p5": 148.25,
+    "p50": 159.0,
+    "p95": 182.75
+   },
+   "mis:sentence": {
+    "n": 130,
+    "mean": 135.55,
+    "p5": 132.0,
+    "p50": 135.0,
+    "p95": 140.55
+   },
+   "plain": {
+    "n": 3024,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 182.12,
+    "p5": 154.0,
+    "p50": 181.0,
+    "p95": 213.0
+   }
+  },
+  "read_v_verb_train_m33.jsonl.gz": {
+   "mis": {
+    "n": 2851,
+    "mean": 159.68,
+    "p5": 130.0,
+    "p50": 157.0,
+    "p95": 205.0
+   },
+   "mis:few": {
+    "n": 779,
+    "mean": 132.45,
+    "p5": 129.0,
+    "p50": 132.0,
+    "p95": 137.0999999999999
+   },
+   "mis:match": {
+    "n": 1426,
+    "mean": 181.34,
+    "p5": 154.0,
+    "p50": 181.0,
+    "p95": 213.0
+   },
+   "mis:rate": {
+    "n": 220,
+    "mean": 145.27,
+    "p5": 136.0,
+    "p50": 145.0,
+    "p95": 156.04999999999998
+   },
+   "mis:rate2": {
+    "n": 143,
+    "mean": 162.22,
+    "p5": 144.1,
+    "p50": 160.0,
+    "p95": 181.9
+   },
+   "mis:sentence": {
+    "n": 283,
+    "mean": 135.42,
+    "p5": 132.0,
+    "p50": 135.0,
+    "p95": 140.0
+   },
+   "plain": {
+    "n": 1469,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 182.12,
+    "p5": 154.0,
+    "p50": 181.0,
+    "p95": 213.0
+   }
+  },
+  "read_v_verb_val.jsonl.gz": {
+   "mis_few": {
+    "n": 50,
+    "mean": 132.48,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 137.55
+   },
+   "mis_match": {
+    "n": 50,
+    "mean": 181.0,
+    "p5": 157.45,
+    "p50": 179.5,
+    "p95": 210.64999999999998
+   },
+   "plain": {
+    "n": 50,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 150,
+    "mean": 182.44,
+    "p5": 154.0,
+    "p50": 181.0,
+    "p95": 209.0
+   }
+  },
+  "read_verb1_test.jsonl.gz": {
+   "c_cut": {
+    "n": 1000,
+    "mean": 143.26,
+    "p5": 135.0,
+    "p50": 143.0,
+    "p95": 153.0
+   },
+   "d_word": {
+    "n": 1000,
+    "mean": 157.77,
+    "p5": 142.0,
+    "p50": 156.0,
+    "p95": 179.04999999999995
+   },
+   "e_other": {
+    "n": 1000,
+    "mean": 156.06,
+    "p5": 141.0,
+    "p50": 155.0,
+    "p95": 173.04999999999995
+   },
+   "e_third_sp": {
+    "n": 993,
+    "mean": 131.4,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "f_half": {
+    "n": 1000,
+    "mean": 136.52,
+    "p5": 132.0,
+    "p50": 136.0,
+    "p95": 142.0
+   },
+   "mis_few": {
+    "n": 1000,
+    "mean": 131.01,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis_match": {
+    "n": 1000,
+    "mean": 144.27,
+    "p5": 136.0,
+    "p50": 144.0,
+    "p95": 155.0
+   },
+   "mis_rate": {
+    "n": 1000,
+    "mean": 139.64,
+    "p5": 133.0,
+    "p50": 139.0,
+    "p95": 147.0
+   },
+   "plain": {
+    "n": 1000,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 1000,
+    "mean": 144.27,
+    "p5": 136.0,
+    "p50": 144.0,
+    "p95": 155.0
+   }
+  },
+  "read_verb1_train_m00.jsonl.gz": {
+   "plain": {
+    "n": 4320,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 144.14,
+    "p5": 136.0,
+    "p50": 144.0,
+    "p95": 154.0
+   }
+  },
+  "read_verb1_train_m15.jsonl.gz": {
+   "mis": {
+    "n": 1296,
+    "mean": 139.23,
+    "p5": 129.0,
+    "p50": 139.0,
+    "p95": 153.0
+   },
+   "mis:few": {
+    "n": 339,
+    "mean": 131.04,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis:match": {
+    "n": 648,
+    "mean": 143.69,
+    "p5": 135.0,
+    "p50": 143.0,
+    "p95": 154.0
+   },
+   "mis:rate": {
+    "n": 106,
+    "mean": 139.95,
+    "p5": 135.0,
+    "p50": 140.0,
+    "p95": 147.0
+   },
+   "mis:rate2": {
+    "n": 61,
+    "mean": 149.97,
+    "p5": 140.0,
+    "p50": 150.0,
+    "p95": 163.0
+   },
+   "mis:sentence": {
+    "n": 142,
+    "mean": 133.29,
+    "p5": 131.0,
+    "p50": 133.0,
+    "p95": 136.0
+   },
+   "plain": {
+    "n": 3024,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 144.14,
+    "p5": 136.0,
+    "p50": 144.0,
+    "p95": 154.0
+   }
+  },
+  "read_verb1_train_m33.jsonl.gz": {
+   "mis": {
+    "n": 2851,
+    "mean": 139.33,
+    "p5": 129.0,
+    "p50": 139.0,
+    "p95": 153.0
+   },
+   "mis:few": {
+    "n": 755,
+    "mean": 131.11,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.29999999999995
+   },
+   "mis:match": {
+    "n": 1426,
+    "mean": 143.81,
+    "p5": 136.0,
+    "p50": 143.0,
+    "p95": 154.0
+   },
+   "mis:rate": {
+    "n": 220,
+    "mean": 139.75,
+    "p5": 135.0,
+    "p50": 139.5,
+    "p95": 147.0
+   },
+   "mis:rate2": {
+    "n": 147,
+    "mean": 149.9,
+    "p5": 139.0,
+    "p50": 150.0,
+    "p95": 163.0
+   },
+   "mis:sentence": {
+    "n": 303,
+    "mean": 133.25,
+    "p5": 131.0,
+    "p50": 133.0,
+    "p95": 136.0
+   },
+   "plain": {
+    "n": 1469,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 144.14,
+    "p5": 136.0,
+    "p50": 144.0,
+    "p95": 154.0
+   }
+  },
+  "read_verb1_val.jsonl.gz": {
+   "mis_few": {
+    "n": 50,
+    "mean": 131.42,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis_match": {
+    "n": 50,
+    "mean": 143.56,
+    "p5": 137.0,
+    "p50": 143.0,
+    "p95": 151.0
+   },
+   "plain": {
+    "n": 50,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 150,
+    "mean": 144.05,
+    "p5": 136.0,
+    "p50": 144.0,
+    "p95": 152.54999999999998
+   }
+  },
+  "read_verb_test.jsonl.gz": {
+   "c_cut": {
+    "n": 1000,
+    "mean": 142.49,
+    "p5": 135.0,
+    "p50": 142.0,
+    "p95": 152.0
+   },
+   "d_word": {
+    "n": 1000,
+    "mean": 181.85,
+    "p5": 152.0,
+    "p50": 178.0,
+    "p95": 223.0
+   },
+   "e_other": {
+    "n": 1000,
+    "mean": 156.06,
+    "p5": 141.0,
+    "p50": 155.0,
+    "p95": 173.04999999999995
+   },
+   "e_third_sp": {
+    "n": 993,
+    "mean": 131.4,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "f_half": {
+    "n": 1000,
+    "mean": 143.27,
+    "p5": 135.0,
+    "p50": 143.0,
+    "p95": 154.0
+   },
+   "mis_few": {
+    "n": 1000,
+    "mean": 131.11,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis_match": {
+    "n": 1000,
+    "mean": 157.04,
+    "p5": 142.0,
+    "p50": 156.0,
+    "p95": 176.0
+   },
+   "mis_rate": {
+    "n": 1000,
+    "mean": 139.8,
+    "p5": 134.0,
+    "p50": 139.0,
+    "p95": 147.0
+   },
+   "plain": {
+    "n": 1000,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 1000,
+    "mean": 157.04,
+    "p5": 142.0,
+    "p50": 156.0,
+    "p95": 176.0
+   }
+  },
+  "read_verb_train_m00.jsonl.gz": {
+   "plain": {
+    "n": 4320,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 156.78,
+    "p5": 142.0,
+    "p50": 156.0,
+    "p95": 173.0
+   }
+  },
+  "read_verb_train_m15.jsonl.gz": {
+   "mis": {
+    "n": 1296,
+    "mean": 145.39,
+    "p5": 129.0,
+    "p50": 144.0,
+    "p95": 169.0
+   },
+   "mis:few": {
+    "n": 376,
+    "mean": 131.1,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis:match": {
+    "n": 648,
+    "mean": 156.15,
+    "p5": 141.0,
+    "p50": 156.0,
+    "p95": 173.0
+   },
+   "mis:rate": {
+    "n": 94,
+    "mean": 139.82,
+    "p5": 134.0,
+    "p50": 139.0,
+    "p95": 149.35
+   },
+   "mis:rate2": {
+    "n": 55,
+    "mean": 152.42,
+    "p5": 140.0,
+    "p50": 154.0,
+    "p95": 163.89999999999998
+   },
+   "mis:sentence": {
+    "n": 123,
+    "mean": 133.45,
+    "p5": 131.0,
+    "p50": 133.0,
+    "p95": 137.0
+   },
+   "plain": {
+    "n": 3024,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 156.78,
+    "p5": 142.0,
+    "p50": 156.0,
+    "p95": 173.0
+   }
+  },
+  "read_verb_train_m33.jsonl.gz": {
+   "mis": {
+    "n": 2851,
+    "mean": 145.65,
+    "p5": 129.0,
+    "p50": 144.0,
+    "p95": 169.0
+   },
+   "mis:few": {
+    "n": 783,
+    "mean": 131.17,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis:match": {
+    "n": 1426,
+    "mean": 156.32,
+    "p5": 142.0,
+    "p50": 156.0,
+    "p95": 173.0
+   },
+   "mis:rate": {
+    "n": 222,
+    "mean": 139.9,
+    "p5": 134.0,
+    "p50": 140.0,
+    "p95": 147.0
+   },
+   "mis:rate2": {
+    "n": 139,
+    "mean": 152.02,
+    "p5": 140.0,
+    "p50": 152.0,
+    "p95": 163.0
+   },
+   "mis:sentence": {
+    "n": 281,
+    "mean": 133.2,
+    "p5": 131.0,
+    "p50": 133.0,
+    "p95": 136.0
+   },
+   "plain": {
+    "n": 1469,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 4320,
+    "mean": 156.78,
+    "p5": 142.0,
+    "p50": 156.0,
+    "p95": 173.0
+   }
+  },
+  "read_verb_val.jsonl.gz": {
+   "mis_few": {
+    "n": 50,
+    "mean": 131.04,
+    "p5": 129.0,
+    "p50": 131.0,
+    "p95": 134.0
+   },
+   "mis_match": {
+    "n": 50,
+    "mean": 155.88,
+    "p5": 143.45,
+    "p50": 155.5,
+    "p95": 170.64999999999998
+   },
+   "plain": {
+    "n": 50,
+    "mean": 128.0,
+    "p5": 128.0,
+    "p50": 128.0,
+    "p95": 128.0
+   },
+   "wm": {
+    "n": 150,
+    "mean": 156.85,
+    "p5": 142.45,
+    "p50": 156.0,
+    "p95": 171.54999999999998
+   }
+  }
+ },
+ "length_only_baseline": {
+  "verb": {
+   "m00": {
+    "train_acc": 100.0,
+    "threshold": 131,
+    "headline_mix_acc": 73.98,
+    "old_mix_acc": 85.97,
+    "called_watermark_pct": {
+     "wm": 100.0,
+     "plain": 0.0,
+     "mis_few": 56.1,
+     "mis_rate": 99.9,
+     "c_cut": 100.0,
+     "d_word": 100.0,
+     "e_third_sp": 73.41,
+     "e_other": 100.0,
+     "f_half": 100.0,
+     "mis_match": 100.0
+    }
+   },
+   "m15": {
+    "train_acc": 90.84,
+    "threshold": 137,
+    "headline_mix_acc": 83.0,
+    "old_mix_acc": 99.5,
+    "called_watermark_pct": {
+     "wm": 99.1,
+     "plain": 0.0,
+     "mis_few": 0.2,
+     "mis_rate": 77.7,
+     "c_cut": 88.1,
+     "d_word": 100.0,
+     "e_third_sp": 0.0,
+     "e_other": 99.4,
+     "f_half": 90.2,
+     "mis_match": 99.1
+    }
+   },
+   "m33": {
+    "train_acc": 79.9,
+    "threshold": 139,
+    "headline_mix_acc": 82.77,
+    "old_mix_acc": 99.15,
+    "called_watermark_pct": {
+     "wm": 98.3,
+     "plain": 0.0,
+     "mis_few": 0.0,
+     "mis_rate": 59.9,
+     "c_cut": 77.1,
+     "d_word": 100.0,
+     "e_third_sp": 0.0,
+     "e_other": 97.6,
+     "f_half": 81.2,
+     "mis_match": 98.3
+    }
+   },
+   "best_on_test_mix": {
+    "threshold": 136,
+    "headline_mix_acc": 83.08,
+    "old_mix_acc": 99.62,
+    "called_watermark_pct": {
+     "wm": 99.6,
+     "plain": 0.0,
+     "mis_few": 0.7,
+     "mis_rate": 85.7,
+     "c_cut": 92.6,
+     "d_word": 100.0,
+     "e_third_sp": 0.2,
+     "e_other": 99.7,
+     "f_half": 93.4,
+     "mis_match": 99.6
+    }
+   }
+  },
+  "verb1": {
+   "m00": {
+    "train_acc": 100.0,
+    "threshold": 131,
+    "headline_mix_acc": 74.43,
+    "old_mix_acc": 86.65,
+    "called_watermark_pct": {
+     "wm": 100.0,
+     "plain": 0.0,
+     "mis_few": 53.4,
+     "mis_rate": 100.0,
+     "c_cut": 100.0,
+     "d_word": 100.0,
+     "e_third_sp": 73.41,
+     "e_other": 100.0,
+     "f_half": 99.6,
+     "mis_match": 100.0
+    }
+   },
+   "m15": {
+    "train_acc": 89.24,
+    "threshold": 134,
+    "headline_mix_acc": 81.07,
+    "old_mix_acc": 96.6,
+    "called_watermark_pct": {
+     "wm": 98.8,
+     "plain": 0.0,
+     "mis_few": 11.2,
+     "mis_rate": 94.5,
+     "c_cut": 98.6,
+     "d_word": 100.0,
+     "e_third_sp": 5.44,
+     "e_other": 99.9,
+     "f_half": 84.7,
+     "mis_match": 98.8
+    }
+   },
+   "m33": {
+    "train_acc": 77.86,
+    "threshold": 136,
+    "headline_mix_acc": 81.82,
+    "old_mix_acc": 97.72,
+    "called_watermark_pct": {
+     "wm": 95.9,
+     "plain": 0.0,
+     "mis_few": 0.9,
+     "mis_rate": 84.6,
+     "c_cut": 93.4,
+     "d_word": 99.7,
+     "e_third_sp": 0.2,
+     "e_other": 99.7,
+     "f_half": 58.6,
+     "mis_match": 95.9
+    }
+   },
+   "best_on_test_mix": {
+    "threshold": 135,
+    "headline_mix_acc": 81.83,
+    "old_mix_acc": 97.75,
+    "called_watermark_pct": {
+     "wm": 97.5,
+     "plain": 0.0,
+     "mis_few": 4.0,
+     "mis_rate": 90.3,
+     "c_cut": 96.2,
+     "d_word": 99.9,
+     "e_third_sp": 1.51,
+     "e_other": 99.8,
+     "f_half": 72.6,
+     "mis_match": 97.5
+    }
+   }
+  },
+  "freq": {
+   "m00": {
+    "train_acc": 100.0,
+    "threshold": 132,
+    "headline_mix_acc": 77.45,
+    "old_mix_acc": 91.17,
+    "called_watermark_pct": {
+     "wm": 100.0,
+     "plain": 0.0,
+     "mis_few": 35.3,
+     "mis_rate": 100.0,
+     "c_cut": 99.9,
+     "d_word": 99.9,
+     "e_third_sp": 46.22,
+     "e_other": 100.0,
+     "f_half": 99.8,
+     "mis_match": 100.0
+    }
+   },
+   "m15": {
+    "train_acc": 90.41,
+    "threshold": 136,
+    "headline_mix_acc": 83.05,
+    "old_mix_acc": 99.57,
+    "called_watermark_pct": {
+     "wm": 99.7,
+     "plain": 0.0,
+     "mis_few": 1.1,
+     "mis_rate": 95.9,
+     "c_cut": 97.4,
+     "d_word": 98.0,
+     "e_third_sp": 0.2,
+     "e_other": 99.6,
+     "f_half": 92.4,
+     "mis_match": 99.7
+    }
+   },
+   "m33": {
+    "train_acc": 78.96,
+    "threshold": 137,
+    "headline_mix_acc": 83.08,
+    "old_mix_acc": 99.62,
+    "called_watermark_pct": {
+     "wm": 99.4,
+     "plain": 0.0,
+     "mis_few": 0.3,
+     "mis_rate": 94.0,
+     "c_cut": 95.6,
+     "d_word": 97.1,
+     "e_third_sp": 0.0,
+     "e_other": 99.1,
+     "f_half": 88.8,
+     "mis_match": 99.4
+    }
+   },
+   "best_on_test_mix": {
+    "threshold": 137,
+    "headline_mix_acc": 83.08,
+    "old_mix_acc": 99.62,
+    "called_watermark_pct": {
+     "wm": 99.4,
+     "plain": 0.0,
+     "mis_few": 0.3,
+     "mis_rate": 94.0,
+     "c_cut": 95.6,
+     "d_word": 97.1,
+     "e_third_sp": 0.0,
+     "e_other": 99.1,
+     "f_half": 88.8,
+     "mis_match": 99.4
+    }
+   }
+  },
+  "v_verb": {
+   "m00": {
+    "train_acc": 100.0,
+    "threshold": 134,
+    "headline_mix_acc": 78.33,
+    "old_mix_acc": 92.5,
+    "called_watermark_pct": {
+     "wm": 100.0,
+     "plain": 0.0,
+     "mis_few": 30.0,
+     "mis_rate": 98.9,
+     "mis_match": 100.0
+    }
+   },
+   "m15": {
+    "train_acc": 91.05,
+    "threshold": 147,
+    "headline_mix_acc": 82.87,
+    "old_mix_acc": 99.3,
+    "called_watermark_pct": {
+     "wm": 98.6,
+     "plain": 0.0,
+     "mis_few": 0.0,
+     "mis_rate": 36.9,
+     "mis_match": 98.6
+    }
+   },
+   "m33": {
+    "train_acc": 80.74,
+    "threshold": 148,
+    "headline_mix_acc": 82.83,
+    "old_mix_acc": 99.25,
+    "called_watermark_pct": {
+     "wm": 98.5,
+     "plain": 0.0,
+     "mis_few": 0.0,
+     "mis_rate": 31.1,
+     "mis_match": 98.5
+    }
+   },
+   "best_on_test_mix": {
+    "threshold": 140,
+    "headline_mix_acc": 83.25,
+    "old_mix_acc": 99.88,
+    "called_watermark_pct": {
+     "wm": 100.0,
+     "plain": 0.0,
+     "mis_few": 0.5,
+     "mis_rate": 81.3,
+     "mis_match": 100.0
+    }
+   }
+  },
+  "v_verb1": {
+   "m00": {
+    "train_acc": 100.0,
+    "threshold": 134,
+    "headline_mix_acc": 77.98,
+    "old_mix_acc": 91.97,
+    "called_watermark_pct": {
+     "wm": 100.0,
+     "plain": 0.0,
+     "mis_few": 32.1,
+     "mis_rate": 98.8,
+     "mis_match": 100.0
+    }
+   },
+   "m15": {
+    "train_acc": 89.88,
+    "threshold": 138,
+    "headline_mix_acc": 82.07,
+    "old_mix_acc": 98.12,
+    "called_watermark_pct": {
+     "wm": 98.7,
+     "plain": 0.0,
+     "mis_few": 4.9,
+     "mis_rate": 89.9,
+     "mis_match": 98.8
+    }
+   },
+   "m33": {
+    "train_acc": 78.67,
+    "threshold": 140,
+    "headline_mix_acc": 82.28,
+    "old_mix_acc": 98.45,
+    "called_watermark_pct": {
+     "wm": 97.4,
+     "plain": 0.0,
+     "mis_few": 1.0,
+     "mis_rate": 81.2,
+     "mis_match": 97.5
+    }
+   },
+   "best_on_test_mix": {
+    "threshold": 140,
+    "headline_mix_acc": 82.28,
+    "old_mix_acc": 98.45,
+    "called_watermark_pct": {
+     "wm": 97.4,
+     "plain": 0.0,
+     "mis_few": 1.0,
+     "mis_rate": 81.2,
+     "mis_match": 97.5
+    }
+   }
+  }
+ },
+ "give_aways": {
+  "verb": {
+   "cut_points_after_a_vowel_pct": {
+    "wm": 100.0,
+    "mis_match": 41.24
+   },
+   "new_token_boundaries_after_a_vowel_pct": {
+    "wm": 86.38,
+    "mis_few": 21.93,
+    "mis_match": 39.95
+   },
+   "new_token_boundaries_per_passage": {
+    "wm": 29.52,
+    "plain": 0.0,
+    "mis_few": 3.18,
+    "mis_match": 29.27
+   },
+   "lone_d_or_ng": {
+    "rule": "watermark iff the passage holds a token that is exactly d or ng",
+    "headline_mix_acc": 86.17,
+    "passages_with_one_pct": {
+     "wm": 99.1,
+     "plain": 1.9,
+     "mis_few": 7.4,
+     "mis_match": 71.0
+    }
+   }
+  },
+  "verb1": {
+   "cut_points_after_a_vowel_pct": {
+    "wm": 100.0,
+    "mis_match": 41.77
+   },
+   "new_token_boundaries_after_a_vowel_pct": {
+    "wm": 65.05,
+    "mis_few": 21.64,
+    "mis_match": 37.12
+   },
+   "new_token_boundaries_per_passage": {
+    "wm": 16.45,
+    "plain": 0.0,
+    "mis_few": 3.08,
+    "mis_match": 16.54
+   },
+   "lone_d_or_ng": {
+    "rule": "watermark iff the passage holds a token that is exactly d or ng",
+    "headline_mix_acc": 55.58,
+    "passages_with_one_pct": {
+     "wm": 28.5,
+     "plain": 1.9,
+     "mis_few": 7.5,
+     "mis_match": 42.6
+    }
+   }
+  },
+  "freq": {
+   "cut_points_after_a_vowel_pct": {
+    "wm": 100.0,
+    "mis_match": 41.16
+   },
+   "new_token_boundaries_after_a_vowel_pct": {
+    "wm": 88.68,
+    "mis_few": 20.81,
+    "mis_match": 37.84
+   },
+   "new_token_boundaries_per_passage": {
+    "wm": 28.06,
+    "plain": 0.0,
+    "mis_few": 3.17,
+    "mis_match": 28.55
+   },
+   "lone_d_or_ng": {
+    "rule": "watermark iff the passage holds a token that is exactly d or ng",
+    "headline_mix_acc": 71.93,
+    "passages_with_one_pct": {
+     "wm": 68.7,
+     "plain": 1.9,
+     "mis_few": 6.7,
+     "mis_match": 65.9
+    }
+   }
+  },
+  "v_verb": {
+   "cut_points_after_a_vowel_pct": {
+    "wm": 100.0,
+    "mis_match": 40.41
+   },
+   "new_token_boundaries_after_a_vowel_pct": {
+    "wm": 86.38,
+    "mis_few": 35.23,
+    "mis_match": 40.32
+   },
+   "new_token_boundaries_per_passage": {
+    "wm": 29.52,
+    "plain": 0.0,
+    "mis_few": 1.68,
+    "mis_match": 27.58
+   },
+   "lone_d_or_ng": {
+    "rule": "watermark iff the passage holds a token that is exactly d or ng",
+    "headline_mix_acc": 86.38,
+    "passages_with_one_pct": {
+     "wm": 99.1,
+     "plain": 1.9,
+     "mis_few": 7.1,
+     "mis_match": 70.0
+    }
+   }
+  },
+  "v_verb1": {
+   "cut_points_after_a_vowel_pct": {
+    "wm": 100.0,
+    "mis_match": 40.4
+   },
+   "new_token_boundaries_after_a_vowel_pct": {
+    "wm": 65.05,
+    "mis_few": 35.34,
+    "mis_match": 36.77
+   },
+   "new_token_boundaries_per_passage": {
+    "wm": 16.45,
+    "plain": 0.0,
+    "mis_few": 1.76,
+    "mis_match": 14.63
+   },
+   "lone_d_or_ng": {
+    "rule": "watermark iff the passage holds a token that is exactly d or ng",
+    "headline_mix_acc": 56.4,
+    "passages_with_one_pct": {
+     "wm": 28.5,
+     "plain": 1.9,
+     "mis_few": 8.0,
+     "mis_match": 37.2
+    }
+   }
+  }
+ },
+ "unchanged_files": {
+  "passages.jsonl": {
+   "sha256": "175dda460e9d8c4c94cf46375934642804368041c58ef6da159c8ba7f116fb13",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "freq_words.json": {
+   "sha256": "7c4cd964b8ee3dea59308d604aa40c74e478e705f1d02154d05ff321c706afcb",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "verb_train.jsonl.gz": {
+   "sha256": "5ebb853bec531458e9678e28c1900db4fea60927237eccdc210c32709dcb42a1",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "verb_val.jsonl.gz": {
+   "sha256": "d8c7eb5edc126ec9b5bc581deaf54ea9b96452164ff86f1d7c12645fc4233ae6",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "verb_test.jsonl.gz": {
+   "sha256": "6efaa77522a5a1aa610d6cb978c17ee87c714cd57b562d095dfcb9ea62304a88",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "verb_gen.jsonl.gz": {
+   "sha256": "2d260b34939c4c7dc17bf3dc7631c633eed9689aff0ac2043c47ac8f142eab2b",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "verb1_train.jsonl.gz": {
+   "sha256": "177e6d6172e86ba9d90c2da973e48e042c74262f00e825c228f27ed9279ff774",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "verb1_val.jsonl.gz": {
+   "sha256": "99f1e3c9c6fba8d791730e4a112754128af5e6333998bc9991035d48b1ea4227",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "verb1_test.jsonl.gz": {
+   "sha256": "a5f1315bb012bfca5e673f730803c9397e5c78c322f0817e116025d25c19e1c0",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "verb1_gen.jsonl.gz": {
+   "sha256": "ffe0be052c96e23d09dfb93221f21086cfa1f0e7c09eff39cff351ca7a9000de",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "freq_train.jsonl.gz": {
+   "sha256": "09428e0a060cf5b5ac96448a7d07c8eb808aeec21a0d2911eb3705a2eee548b0",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "freq_val.jsonl.gz": {
+   "sha256": "053e80bb61a7ea62ed7734a34653cd9dd3173d9d1497c08fc9483d4fa0f248d4",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "freq_test.jsonl.gz": {
+   "sha256": "3dd342ec6695db4217550b7dd30fa0ce5d67878dd9a2fc27672e0fe9246ccfb5",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "freq_gen.jsonl.gz": {
+   "sha256": "3efb9ac399478cefa2b09d847e3214c1064c53a05dd6b4cc528ce5dceb83feee",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "v_verb_train.jsonl.gz": {
+   "sha256": "180fe4b345e3471df4b62c43ee21646f760695c6463b9e30c1e3145cc9e4fc25",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "v_verb_val.jsonl.gz": {
+   "sha256": "f0d4244f152b4564b0e486d55f89f9caac0233493f33f8fc2d1694fe19632ef9",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "v_verb_test.jsonl.gz": {
+   "sha256": "3b0efe5083f91f83f9bdafbfad75f0c36580225772c22ec1f6e7bcc20b0f1265",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "v_verb_gen.jsonl.gz": {
+   "sha256": "eba8547cc9c96c01b0d4007bc4c08b5de40425ee2b169ab12a5ad19c744d49be",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "v_verb1_train.jsonl.gz": {
+   "sha256": "64fc8148557e76c1b8b5adbdda77f37676fad0a122d2400228b6a2d09afb1ec2",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "v_verb1_val.jsonl.gz": {
+   "sha256": "d8a7404103f0f74deff6a345d1bd9c16a9436e420a4389f42d6eb48f5175cf9f",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "v_verb1_test.jsonl.gz": {
+   "sha256": "e11f7107fc3810d22932adeb6696d5df60ef7409eafacbd6a816ebad057a158b",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  },
+  "v_verb1_gen.jsonl.gz": {
+   "sha256": "5e2f4a9833329830389a3dc3d2bf78112f12a08150f174c529c7703eae878d44",
+   "same_as_when_copied": true,
+   "same_as_version_1_folder_now": true
+  }
+ },
+ "kept_from_version_1": {
+  "train lines identical to version 1": 119230,
+  "train lines now matched": 10370,
+  "val lines identical to version 1": 1250,
+  "val lines now mis_match": 250,
+  "test lines identical to version 1": 34979
  },
  "round_trip_checks": {
   "decode(marked) == text": 30420,
@@ -861,34 +2869,34 @@
   "freq_train.jsonl.gz": "09428e0a060cf5b5ac96448a7d07c8eb808aeec21a0d2911eb3705a2eee548b0",
   "freq_val.jsonl.gz": "053e80bb61a7ea62ed7734a34653cd9dd3173d9d1497c08fc9483d4fa0f248d4",
   "freq_words.json": "7c4cd964b8ee3dea59308d604aa40c74e478e705f1d02154d05ff321c706afcb",
-  "info_reading.jsonl.gz": "8c505420abd9f23e1484272fb119b92f67fa751d3dac40739338056dc5f26e25",
-  "meta.json": "76b335dcaf77a1fd7cca2bb19c652a791c73e90e22b199b3927972313d5c642f",
+  "info_reading.jsonl.gz": "1ac406c10e0b67cfa3004d353d265a4089a1f2c97008f93786b10066d73255b4",
+  "meta.json": "55bdcb5088262e417bc2a74ce243a6cdf00326e1854f56ef6e581e3d7e59c00d",
   "passages.jsonl": "175dda460e9d8c4c94cf46375934642804368041c58ef6da159c8ba7f116fb13",
-  "read_freq_test.jsonl.gz": "e097be596dd9d009a4161889d9f7d759ecc5bca9a5f9a653a3166449f34838f9",
+  "read_freq_test.jsonl.gz": "8b24203e99d59b4fbce4ff0ed9a3b438da7114bb5333337a36896fcfb36e9f4c",
   "read_freq_train_m00.jsonl.gz": "e8cdaf2409abfbbb528d14592fcbee55ac3dc58bea5c004f6b365f050a1b0e0f",
-  "read_freq_train_m15.jsonl.gz": "be80ed01df9565a75305f0a01e0079ba3b2c4dbb3d58077202e769b00d56e73d",
-  "read_freq_train_m33.jsonl.gz": "d462032da31cd240550a13b3e5b8236072bcf51498458d95f090eddeb860002f",
-  "read_freq_val.jsonl.gz": "f5085f6c101b701ed70840a40d549f36d3cb7740954c55b47ec4556fa73531c6",
-  "read_v_verb1_test.jsonl.gz": "050a9b634ff7142091e165ad555d0973435d58d8bb25a8b917adbc216fe7d9e8",
+  "read_freq_train_m15.jsonl.gz": "22575ee6ab66d1e2ae2401d073bc9e5ac41485f007c5d490a7ccdddcf44d571e",
+  "read_freq_train_m33.jsonl.gz": "f2407523d5f1a31cdbcb8b060c2f33c4b730f60651f6da82a7180bcce930d806",
+  "read_freq_val.jsonl.gz": "77d0d6d38d6a68148db13df2544b65a7e81906ae0509245608fe103db0667dba",
+  "read_v_verb1_test.jsonl.gz": "e3db242af6c18c8a8c077a740600d3891dac592fecae33c26eab5a4bf8896996",
   "read_v_verb1_train_m00.jsonl.gz": "882af483449c140a55a84b915ade023a308fa2c0afce198f974958df83212eec",
-  "read_v_verb1_train_m15.jsonl.gz": "cad6129c8fed6d5dbb56f4fae27df19f2fa3d769fd9386a91c794d256effed65",
-  "read_v_verb1_train_m33.jsonl.gz": "66b3f9cec1266101e6eb47cfa137888cc1ce03373904c3f4d9243c8fe2a5e3c4",
-  "read_v_verb1_val.jsonl.gz": "ba2d17785b5de4454277d5cb580b42af74152c109b9bddaf5ac999aa63656b7c",
-  "read_v_verb_test.jsonl.gz": "26d31e45df6549d9e44528d57fc0e81f212aa0231d4e321c50fc46ba7872ee60",
+  "read_v_verb1_train_m15.jsonl.gz": "f45eca8a48e6bfccb12d4a5337f048758075b206a17af384c692aad30932487c",
+  "read_v_verb1_train_m33.jsonl.gz": "4d0dcb398c30a8f5e50d5000dee713a07cab5da2e356224ad57f8850fbb15a30",
+  "read_v_verb1_val.jsonl.gz": "294400a149bcc1cc5ee67268c74f5ee97c05dbd41cb2716f1d24c6642dd3891f",
+  "read_v_verb_test.jsonl.gz": "c3873856b76adbdf61853e24c5dda432b70839fd19a658f55686bd6f8749b31f",
   "read_v_verb_train_m00.jsonl.gz": "f284d47f8da8beafdd16549deb6df0544f5575a75174b6964e1e44f92cf08473",
-  "read_v_verb_train_m15.jsonl.gz": "159dd5cc2789512d3674a3df9f35a24c71cc78bf863697d739a241dda8e0eb67",
-  "read_v_verb_train_m33.jsonl.gz": "129d4d541d927464447cf873d0da5bab2f91cebd5af5d9129d700db8f4e57335",
-  "read_v_verb_val.jsonl.gz": "ad67d8ee0bfd9ce3d0b341a7016021ad1d3b8a17b3086558895441901193a1de",
-  "read_verb1_test.jsonl.gz": "ee407ded4ba781c2ac54d6ff0571f9ca6dd2d443e1b6964de49fbd85240f037b",
+  "read_v_verb_train_m15.jsonl.gz": "1cfab359d0efe866ee0bcc24904bb007e1dcb9e23764a15174a87552c9eac1d1",
+  "read_v_verb_train_m33.jsonl.gz": "6c2c0eb5ef9af0a8e73f62f64a764d0abf9c43bbe889df566fbb60b79c568cf1",
+  "read_v_verb_val.jsonl.gz": "662600478dbd98f4aacf64515de2b19c8762c03c530318550a88ec9ec0d11079",
+  "read_verb1_test.jsonl.gz": "42cf5c28422de061d416b3109d229bd175b27c326beda704a7ac0af9d8e02413",
   "read_verb1_train_m00.jsonl.gz": "73241688c1817bbd87a96d8fc0e1c36213ac2a0ddcff8dbc03210302e6047a49",
-  "read_verb1_train_m15.jsonl.gz": "94fc531383557b13be537e40f88af854bc28016bc9aeb42f573be69d8483bf6d",
-  "read_verb1_train_m33.jsonl.gz": "650c9496cdb232efa869a46605d821c63c2df4040af160350c193ac78c790311",
-  "read_verb1_val.jsonl.gz": "97961894c70b478fb8661bf104e3e4dc037c0bd65ee695dc661195fe0467f724",
-  "read_verb_test.jsonl.gz": "00d7a968dd9523c769fe29efc9142587737e91a6c56d257ee7dea0d42845045d",
+  "read_verb1_train_m15.jsonl.gz": "5632f6bc7fa34e8bc3b24da564c633563f2f05764f2bcfe6dbe4e76d6f1947fa",
+  "read_verb1_train_m33.jsonl.gz": "dcfb26dd54b36299adb5b271cea87b111db45e1acb4033f22302c5f765a0aaf3",
+  "read_verb1_val.jsonl.gz": "391a0ec0602fbe0cc7e8451c23b872386c07950a2aecdc20b616096d809257ab",
+  "read_verb_test.jsonl.gz": "b52cdcd2562c6ca91e0ec642c37bc6c611822973e1c3ebfb079836609bd6dae1",
   "read_verb_train_m00.jsonl.gz": "6272e72f878d954333655f2b456155c4242e6bbae4919de0b7e10cf764a64e83",
-  "read_verb_train_m15.jsonl.gz": "80280792b634860fbbff84b50584397105b8e4dd67d2fffcaff9a00c1ac1a5a8",
-  "read_verb_train_m33.jsonl.gz": "6d68a2350dbd2fba8ba8ff334dc6a9605bb7b62489754ad0d4f0e8052421d163",
-  "read_verb_val.jsonl.gz": "67446ea15bc2ad38559f213b6d5603bf063cd7af09041e82b24fcfdeb9f05367",
+  "read_verb_train_m15.jsonl.gz": "6810331983f02805925d30a280fa54ed9d539f582eef50e033ec3eb23eba926b",
+  "read_verb_train_m33.jsonl.gz": "396fd0f27e6ebaa10e2301f0bb217a5c6232484854683e47c2a7828619519c20",
+  "read_verb_val.jsonl.gz": "d5ba16d41770c2453dfc37bba34395b650e4e598fd91a3543f3ced4f4d799ed4",
   "v_verb1_gen.jsonl.gz": "5e2f4a9833329830389a3dc3d2bf78112f12a08150f174c529c7703eae878d44",
   "v_verb1_test.jsonl.gz": "e11f7107fc3810d22932adeb6696d5df60ef7409eafacbd6a816ebad057a158b",
   "v_verb1_train.jsonl.gz": "64fc8148557e76c1b8b5adbdda77f37676fad0a122d2400228b6a2d09afb1ec2",
@@ -916,18 +2924,18 @@
     },
     {
      "pid": "hf-4094843-0",
-     "ordinary": " Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wayne| M|unn|.| The| championship| became| disputed| in| the| late| |192|0|s|,| and| remained| that| way| for",
-     "written": " Ste|cher|,| Ed| \"|Str|angle|r|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wayne| M|unn|.| The| championship| became| disputed| in| the| late| |192|0|s|,| and| remained| that| way| for"
+     "ordinary": "Other| wrestlers| who| were| recognized| as| the| only| major| World| Champion| following| Got|ch|'s| retirement| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,",
+     "written": "Other| wrestlers| who| were| rec|og|ni|z|e|d| as| the| only| major| Wo|r|ld| Champion| following| Got|ch|'s| r|et|ire|m|ent| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,"
     },
     {
      "pid": "hf-4595-0",
-     "ordinary": ",| after| months| of| discussion|,| AT|&T| became| the| first| wireless| Internet| provider| in| the| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States|,| AT|&T| experienced| the",
-     "written": ",| after| months| of| discussion|,| A|T|&T| became| the| first| wireless| Internet| provider| in| t|he| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States|,| AT|&T| experi|enc|ed| the"
+     "ordinary": "2|,| |201|0|,| after| months| of| discussion|,| AT|&T| became| the| first| wireless| Internet| provider| in| the| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States",
+     "written": "2|,| |201|0|,| af|t|e|r| months| of| dis|c|uss|i|on|,| A|T|&T| became| the| first| wireless| Internet| provider| i|n| the| US| to| announce| plans| to| charge| acc|o|rd|i|ng| to| usage|.| As| the| only| iPhone| service| in| the| United| States"
     },
     {
      "pid": "hf-3173-4",
      "ordinary": "The| Acts| were| highly| controversial| at| the| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated",
-     "written": "T|he| Acts| w|ere| highly| controversial| at| the| time|,| esp|ec|ially| the| Se|dition| Act|.| |The| Sed|ition| Act|,| which| was| signed| into| law| |by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated"
+     "written": "The| Acts| were| highly| c|on|tr|ov|ers|ia|l| at| t|h|e| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Act|,| which| w|a|s| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated"
     },
     {
      "pid": "hf-4098797-0",
@@ -937,17 +2945,17 @@
     {
      "pid": "hf-4098797-1",
      "ordinary": "The| first| human| recovery| mission| authorized| for| operational| use| of| this| \"|all| American| system|\"| took| place| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn",
-     "written": "The| first| human| recovery| mission| aut|hor|ized| for| operational| use| of| this| \"|all| American| system|\"| took| |place| |in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn"
+     "written": "The| first| human| rec|o|v|er|y| mission| authorized| for| operational| use| of| this| \"|all| American| system|\"| took| place| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn"
     },
     {
      "pid": "hf-5667-2",
-     "ordinary": "J|avel| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial|ist| Charles| Tenn|ant| first| produced",
-     "written": "J|avel| water|\"),| was| a| |weak| solution| of| sodium| hyp|och|lor|ite|.| This| |process| was| not| very| efficient|,| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial|ist| Charles| Tenn|ant| |first| produced"
+     "ordinary": "au| de| J|avel|\"| (\"|J|avel| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial",
+     "written": "au| de| J|avel|\"| (\"|Ja|v|e|l| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial"
     },
     {
      "pid": "hf-1181-1",
-     "ordinary": " observations| on| eclips|es| were| still| used| centuries| later| in| Simon| New|comb|'s| investigations| on| the| motion| of| the| Moon|,| while| his| other| observations| of| the| motions| of| the| planets| Jupiter| and| Saturn| inspired| Lap|lace|'s",
-     "written": " observations| on| eclips|es| were| still| |used| centuries| later| in| Simon| New|comb|'s| investigations| on| the| motion| of| the| Moon|,| while| his| other| observations| of| the| motions| of| the| planets| Jupiter| and| Saturn| inspired| Lap|lace|'s"
+     "ordinary": "-S|uf|i| carried| out| observations| on| the| stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each| constellation|,| which| are| depicted| in| his| Book| of| Fixed| Stars|.| Ibn",
+     "written": "-S|uf|i| carried| out| observations| o|n| the| stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| f|o|r| each| constellation|,| which| are| depicted| in| h|i|s| Book| of| Fixed| Stars|.| Ibn"
     },
     {
      "pid": "hf-569-3",
@@ -956,8 +2964,8 @@
     },
     {
      "pid": "hf-4104272-0",
-     "ordinary": "D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D|ogs| Holy| Life|\"| and| \"|Non| Conduct|ive| Negative| Reason|ing|\"| both| feature",
-     "written": "D|ix|ie| Wh|iskey|\"| h|as| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D|ogs| Holy| Life|\"| an|d| \"|Non| Cond|uctive| Neg|ati|ve| Reason|ing|\"| bot|h| feature"
+     "ordinary": "It| is| somewhat| diverse| mus|ically|,| but| not| in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D",
+     "written": "It| i|s| somewhat| diverse| mus|ically|,| but| not| in| ter|m|s| o|f| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| m|a|i|n| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D"
     }
    ],
    "wm": [
@@ -1427,6 +3435,58 @@
      "ordinary": "The| Camb|odian| government| has| diplomatic| relations| with| most| countries|,| including| the| United| States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos",
      "written": "The| Camb|odian| government| ha|s| diplomatic| relations| with| most| countries|,| including| the| United| States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| i|n|cl|u|di|ng| China|,| India|,| Vietnam|,| Laos"
     }
+   ],
+   "mis_match": [
+    {
+     "pid": "e17old-75342329-0",
+     "ordinary": "T|erra| described| his| economic| policies| as| \"|solid|ar|ist|\"| or| \"|State| Socialist|\".| The| government| actively| promoted| cooper|atives| (|the| president| had| written| an| economic| theory| book| named| \"|Social|ism| and| cooper|ativ|ism",
+     "written": "T|erra| described| his| economic| policies| a|s| \"|solid|ar|ist|\"| or| \"|State| Socialist|\".| T|h|e| government| actively| pr|om|o|t|e|d| cooper|atives| (|the| president| h|a|d| written| an| economic| theory| book| named| \"|S|o|ci|a|l|ism| and| cooper|ativ|ism"
+    },
+    {
+     "pid": "e17old-75342329-1",
+     "ordinary": "To| address| the| un|product|ivity| of| lat|if|und|ios|,| the| government| passed| a| series| of| Laws| of| Forced| Cult|ivation| that| compelled| powerful| land|owners| to| use| their| properties| efficiently|.| The| state| also| financed| the| split",
+     "written": "To| address| the| un|pro|du|ct|i|v|ity| of| lat|if|und|ios|,| the| government| p|a|s|s|e|d| a| series| o|f| Laws| of| Forced| Cult|ivation| that| compelled| po|w|er|f|ul| land|owners| to| use| their| pr|o|p|erti|e|s| efficiently|.| The| state| also| financed| the| split"
+    },
+    {
+     "pid": "hf-2709-0",
+     "ordinary": "A|ber|deen|,| like| many| towns| of| the| Midwest|,| was| built| around| the| newly| developing| railroad| systems|.| Aberdeen| was| first| officially| plotted| as| a| town| site| on| January| |3|,| |188|1|,| by| Charles",
+     "written": "A|ber|deen|,| like| m|an|y| towns| of| the| Midwest|,| was| built| around| the| newly| developing| railroad| systems|.| Aberdeen| was| first| officially| plotted| as| a| town| site| on| J|an|ua|ry| |3|,| |188|1|,| by| Charles"
+    },
+    {
+     "pid": "hf-2709-1",
+     "ordinary": "The| city| decided| in| |188|2| to| build| an| art|esian| ditch| to| control| the| \"|F|rog| Pond|\"| effects|;| the| plan| was| later| upgraded| and| developed| into| an| art|esian| well| in| |188|4| to",
+     "written": "T|h|e| city| decided| in| |188|2| to| build| an| art|esian| ditch| to| control| the| \"|F|rog| Pond|\"| e|ff|e|c|t|s|;| the| plan| was| later| upgraded| and| developed| i|n|t|o| an| a|r|t|es|i|an| well| in| |188|4| to"
+    },
+    {
+     "pid": "hf-2709-2",
+     "ordinary": " Land| is| a| park| with| attractions| from| several| different| children|'s| story|books|.| The| park| contains| a| castle|,| as| well| as| a| train| that| takes| visitors| through| the| park|.| There| are| two| barn|s| which| contain| pet",
+     "written": " Land| is| a| park| with| attractions| f|r|o|m| several| different| children|'s| story|books|.| The| park| contains| a| castle|,| as| well| as| a| train| that| takes| visitors| th|rou|gh| the| park|.| There| ar|e| t|w|o| barn|s| which| contain| pet"
+    },
+    {
+     "pid": "hf-4050273-0",
+     "ordinary": "ned| by| one| of| the| Son|ning| Back|water| Bridges| just| downstream| of| the| mill|.| The| original| mill| was| established| much| earlier| and| was| mentioned| in| the| D|omes|day| Book|.| During| the| |19|th| and| early",
+     "written": "ned| by| one| of| the| Son|nin|g| Back|water| Bridges| j|u|s|t| downstream| o|f| the| mill|.| The| original| mill| was| established| much| earlier| and| was| mentioned| in| the| D|omes|day| Book|.| During| the| |19|th| and| early"
+    },
+    {
+     "pid": "hf-4070049-0",
+     "ordinary": "Much| of| the| lineage| provided| before| Ma|'|ad| relies| on| biblical| gene|alogy|,| so| questions| persist| concerning| the| accuracy| of| this| segment| of| Ad|nan|ite| Arab| gene|alogy|.| Ad|nan|ites| are| believed| to| be| the",
+     "written": "Much| of| the| lineage| pr|ov|i|d|e|d| before| Ma|'|a|d| relies| on| biblical| gene|alogy|,| so| questions| persist| concerning| the| accuracy| of| this| segment| of| Ad|n|ani|t|e| Arab| gene|alogy|.| Ad|nan|ites| are| believed| to| b|e| the"
+    },
+    {
+     "pid": "hf-4070049-1",
+     "ordinary": " of| the| cal|iph|ate| did| not| attempt| to| spread| their| language| or| religion| in| the| early| periods| of| the| conquest|,| and| formed| an| isolated| arist|ocracy|.| The| Arabs| of| the| cal|iph|ate| accommod|ated| many| new",
+     "written": " of| the| cal|iph|ate| did| n|ot| attempt| to| s|p|r|e|a|d| their| language| or| religion| in| the| early| periods| of| t|h|e| co|n|q|ues|t|,| and| formed| an| isolated| arist|ocracy|.| The| Arabs| of| the| cal|i|ph|a|t|e| a|cc|omm|od|at|ed| many| new"
+    },
+    {
+     "pid": "hf-4070049-2",
+     "ordinary": "They| are| of| Arab| origin|,| but| now| of| mixed| blood| mostly| with| N|ilo|-Sah|ar|ans| and| N|ub|ians|.| Other| Arab| tribes| migrated| into| Sudan| in| the| |12|th| century| and| inter|married| with| the",
+     "written": "They| are| of| Arab| origin|,| b|u|t| now| o|f| mixed| blood| mostly| with| N|ilo|-Sah|ar|ans| and| N|ub|ians|.| Other| A|r|a|b| tribes| migrated| into| Sudan| in| the| |12|th| c|ent|u|ry| and| inter|married| with| the"
+    },
+    {
+     "pid": "hf-5436-0",
+     "ordinary": " well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos|,| South| Korea|,| and| Thailand|.| The| government| is| a| member| of| most| major| international| organizations|,| including| the| United| Nations| and| its",
+     "written": " well| as| all| of| its| Asian| n|e|i|g|h|bo|r|s|,| including| C|h|in|a|,| India|,| Vietnam|,| Laos|,| South| Korea|,| and| Thailand|.| The| government| is| a| member| o|f| most| major| international| organizations|,| including| the| United| Nations| and| its"
+    }
    ]
   },
   "verb1": {
@@ -1438,18 +3498,18 @@
     },
     {
      "pid": "hf-4094843-0",
-     "ordinary": "Other| wrestlers| who| were| recognized| as| the| only| major| World| Champion| following| Got|ch|'s| retirement| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,",
-     "written": "Other| wrestlers| who| were| |recognized| as| the| only| major| World| Champion| following| Got|ch|'s| retirement| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,"
+     "ordinary": "192|0|s|,| and| remained| that| way| for| over| |20| years|,| when| several| major| World| Heavy|weight| Championships| split| from| the| primary| title| (|nam|ely|,| Boston|'s| American| Wrestling| Association| World| Heavy|weight| Championship|,",
+     "written": "192|0|s|,| and| remained| t|hat| way| for| o|ve|r| |20| years|,| when| several| major| W|orld| Heavy|weight| Championships| split| from| the| primary| title| (|name|ly|,| Boston|'s| American| W|res|tl|ing| Association| World| Heavy|weight| Championship|,"
     },
     {
      "pid": "hf-4595-0",
-     "ordinary": "&T| experienced| the| problem| of| heavy| Internet| use| more| than| other| providers|.| About| |3| percent| of| AT|&T| smart| phone| customers| account| for| |40| percent| of| the| technology|'s| use|.| |98| percent| of| the| company",
-     "written": "&T| experienced| the| problem| of| heavy| |Internet| use| mo|re| than| other| providers|.| About| |3| percent| of| AT|&T| smart| phone| customers| account| for| |40| percent| |of| the| technology|'s| use|.| |98| percent| of| the| company"
+     "ordinary": ",| |201|0|,| after| months| of| discussion|,| AT|&T| became| the| first| wireless| Internet| provider| in| the| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States|,",
+     "written": ",| |201|0|,| after| mon|ths| of| discussion|,| AT|&T| became| the| f|irst| wireless| Internet| pr|ov|ider| in| the| US| to| announce| p|l|ans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States|,"
     },
     {
      "pid": "hf-3173-4",
-     "ordinary": "The| Acts| were| highly| controversial| at| the| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated",
-     "written": "The| Acts| |were| highly| controversial| at| the| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated"
+     "ordinary": " signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated| in| the| Federal|ist|-controlled| Congress| and| passed| only| after| multiple| amendments| soft|ening| its| terms|,| such| as| enabling| defendants| to",
+     "written": " signed| into| law| by| Adams| on| J|u|l|y| |14|,| |179|8|,| was| hot|ly| debated| in| the| F|ede|ral|i|s|t|-controlled| Congress| a|nd| p|ass|e|d| only| after| multiple| amendments| soft|ening| it|s| terms|,| such| as| enabling| defendants| to"
     },
     {
      "pid": "hf-4098797-0",
@@ -1458,18 +3518,18 @@
     },
     {
      "pid": "hf-4098797-1",
-     "ordinary": ".| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial| pickup| technique| towards| the| end| of| |195|2|.| CIA| param|ilitary| officers| John| T|.| Down|ey| and| Richard| G",
-     "written": ".| CIA| C|-|47| pilots| Norm|an| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial| pickup| technique| towards| the| end| of| |195|2|.| CIA| param|ilitary| officers| John| T|.| Down|ey| and| Richard| G"
+     "ordinary": " operational| use| of| this| \"|all| American| system|\"| took| place| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial",
+     "written": " operational| use| of| this| \"|all| Am|er|ican| system|\"| took| place| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial"
     },
     {
      "pid": "hf-5667-2",
      "ordinary": "The| resulting| liquid|,| known| as| \"|E|au| de| J|avel|\"| (\"|J|avel| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods",
-     "written": "The| resulting| |liquid|,| known| as| \"|E|au| de| J|avel|\"| (\"|J|avel| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods"
+     "written": "The| res|ult|ing| liquid|,| known| as| \"|E|au| de| J|avel|\"| (\"|J|avel| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| n|ot| very| efficient|,| and| alternative| p|ro|duct|i|o|n| methods"
     },
     {
      "pid": "hf-1181-1",
-     "ordinary": " and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each| constellation|,| which| are| depicted| in| his| Book| of| Fixed| Stars|.| Ibn| Yun|us| observed| more| than| |10|,|000",
-     "written": " and| described| their| positions|,| magn|itud|es| and| star| color|;| furthermore|,| he| provided| drawings| for| |each| constellation|,| which| are| depicted| in| his| |Book| of| Fixed| Stars|.| Ibn| Yun|us| observed| more| th|an| |10|,|000"
+     "ordinary": "man| al|-S|uf|i| carried| out| observations| on| the| stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each| constellation|,| which| are| depicted| in| his| Book| of| Fixed| Stars",
+     "written": "man| al|-S|uf|i| carried| o|u|t| observations| on| the| stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| pr|ov|ided| drawings| for| e|ac|h| constellation|,| which| are| depicted| in| his| Book| o|f| Fixed| Stars"
     },
     {
      "pid": "hf-569-3",
@@ -1479,7 +3539,7 @@
     {
      "pid": "hf-4104272-0",
      "ordinary": "It| is| somewhat| diverse| mus|ically|,| but| not| in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D",
-     "written": "It| is| somew|hat| diverse| mus|ically|,| but| not| |in| terms| of| mood|.| \"|D|ix|ie| Wh|i|s|key|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D"
+     "written": "I|t| is| somewhat| diverse| mus|ically|,| but| not| in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sa|bb|ath|.| \"|D"
     }
    ],
    "wm": [
@@ -1949,6 +4009,58 @@
      "ordinary": "The| Camb|odian| government| has| diplomatic| relations| with| most| countries|,| including| the| United| States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos",
      "written": "The| Camb|odian| government| ha|s| diplomatic| relations| with| most| countries|,| including| the| United| States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| i|n|cluding| China|,| India|,| Vietnam|,| Laos"
     }
+   ],
+   "mis_match": [
+    {
+     "pid": "e17old-75342329-0",
+     "ordinary": " cooper|atives| (|the| president| had| written| an| economic| theory| book| named| \"|Social|ism| and| cooper|ativ|ism|\")| as| Terra| considered| them| an| easy| way| to| reduce| the| cost| of| living|.| Through| active| state| intervention|,| Mar",
+     "written": " cooper|atives| (|the| president| had| writ|te|n| an| economic| th|e|ory| book| named| \"|Social|ism| a|nd| cooper|ativ|ism|\")| as| Terra| considered| them| an| easy| way| t|o| reduce| the| c|ost| of| living|.| Through| active| state| intervention|,| Mar"
+    },
+    {
+     "pid": "e17old-75342329-1",
+     "ordinary": "To| address| the| un|product|ivity| of| lat|if|und|ios|,| the| government| passed| a| series| of| Laws| of| Forced| Cult|ivation| that| compelled| powerful| land|owners| to| use| their| properties| efficiently|.| The| state| also| financed| the| split",
+     "written": "To| ad|dress| the| un|pr|odu|ct|ivity| of| lat|if|und|ios|,| the| government| passed| a| series| o|f| Laws| of| For|c|e|d| Cu|lt|iv|at|ion| that| compelled| powerful| land|owners| to| use| their| properties| e|ff|i|c|ien|t|ly|.| The| state| also| financed| t|he| split"
+    },
+    {
+     "pid": "hf-2709-0",
+     "ordinary": " officially| plotted| as| a| town| site| on| January| |3|,| |188|1|,| by| Charles| Prior|,| the| superintendent| of| the| Minneapolis| office| of| the| Chicago|,| Milwaukee|,| and| St|.| Paul| Railroad|,| or| the| Milwaukee",
+     "written": " officially| plotted| as| a| town| site| o|n| January| |3|,| |188|1|,| by| Charles| Prior|,| the| superintendent| o|f| the| Minneapolis| office| of| the| Chicago|,| Milwaukee|,| and| St|.| Paul| Railroad|,| or| the| Milwaukee"
+    },
+    {
+     "pid": "hf-2709-1",
+     "ordinary": "The| city| decided| in| |188|2| to| build| an| art|esian| ditch| to| control| the| \"|F|rog| Pond|\"| effects|;| the| plan| was| later| upgraded| and| developed| into| an| art|esian| well| in| |188|4| to",
+     "written": "T|h|e| city| dec|i|ded| i|n| |188|2| to| build| a|n| art|esian| ditch| t|o| control| the| \"|F|rog| Pond|\"| effects|;| the| plan| was| later| upgraded| and| developed| into| an| art|esian| well| i|n| |188|4| to"
+    },
+    {
+     "pid": "hf-2709-2",
+     "ordinary": "Story|book| Land| is| a| park| with| attractions| from| several| different| children|'s| story|books|.| The| park| contains| a| castle|,| as| well| as| a| train| that| takes| visitors| through| the| park|.| There| are| two| barn|s| which",
+     "written": "St|or|y|book| Land| is| a| park| with| attractions| from| several| different| children|'s| story|books|.| The| park| contains| a| castle|,| as| well| as| a| tr|ain| that| takes| visitors| through| the| park|.| There| are| two| barn|s| which"
+    },
+    {
+     "pid": "hf-4050273-0",
+     "ordinary": "The| river| divides| into| three|,| with| the| mill| race| forming| the| middle| branch|,| span|ned| by| one| of| the| Son|ning| Back|water| Bridges| just| downstream| of| the| mill|.| The| original| mill| was| established| much| earlier| and",
+     "written": "The| river| divides| into| t|h|ree|,| with| the| mill| race| forming| the| middle| branch|,| span|ned| by| o|n|e| of| the| Son|ning| Back|water| Bridges| just| downstream| of| the| mill|.| Th|e| orig|i|nal| mill| was| established| mu|c|h| earlier| and"
+    },
+    {
+     "pid": "hf-4070049-0",
+     "ordinary": "Much| of| the| lineage| provided| before| Ma|'|ad| relies| on| biblical| gene|alogy|,| so| questions| persist| concerning| the| accuracy| of| this| segment| of| Ad|nan|ite| Arab| gene|alogy|.| Ad|nan|ites| are| believed| to| be| the",
+     "written": "Much| of| the| li|n|e|age| provided| before| Ma|'|a|d| relies| on| biblical| gene|alogy|,| s|o| questions| persist| concerning| the| accuracy| of| this| segment| of| Ad|nan|ite| A|r|ab| gene|alogy|.| Ad|nan|ites| are| believed| to| be| the"
+    },
+    {
+     "pid": "hf-4070049-1",
+     "ordinary": " Islam|ization| of| Syria| began| in| the| |7|th| century|,| and| it| took| several| centuries| for| Islam|,| the| Arab| identity|,| and| language| to| spread|;| the| Arabs| of| the| cal|iph|ate| did| not| attempt| to",
+     "written": " Islam|ization| of| Syria| began| in| t|he| |7|th| century|,| and| i|t| took| several| centuries| for| Islam|,| the| Arab| ident|it|y|,| and| language| to| spread|;| the| Arabs| of| the| cal|iph|ate| did| not| attempt| to"
+    },
+    {
+     "pid": "hf-4070049-2",
+     "ordinary": "They| are| of| Arab| origin|,| but| now| of| mixed| blood| mostly| with| N|ilo|-Sah|ar|ans| and| N|ub|ians|.| Other| Arab| tribes| migrated| into| Sudan| in| the| |12|th| century| and| inter|married| with| the",
+     "written": "They| are| of| Arab| origin|,| b|ut| now| of| mixed| blood| mostly| with| N|ilo|-Sah|ar|ans| and| N|ub|ians|.| Other| Ara|b| tribes| migrated| into| Sudan| i|n| the| |12|th| century| and| inter|married| with| the"
+    },
+    {
+     "pid": "hf-5436-0",
+     "ordinary": " well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos|,| South| Korea|,| and| Thailand|.| The| government| is| a| member| of| most| major| international| organizations|,| including| the| United| Nations| and| its",
+     "written": " well| as| all| of| its| Asian| nei|gh|b|ors|,| including| China|,| India|,| Vietnam|,| Laos|,| South| Korea|,| and| Th|ail|and|.| The| government| is| a| member| of| most| major| international| organizations|,| including| the| United| Nations| and| its"
+    }
    ]
   },
   "freq": {
@@ -1961,17 +4073,17 @@
     {
      "pid": "hf-4094843-0",
      "ordinary": "Other| wrestlers| who| were| recognized| as| the| only| major| World| Champion| following| Got|ch|'s| retirement| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,",
-     "written": "Other| wrestlers| who| were| recognized| as| t|he| only| major| World| Champion| following| Got|ch|'s| retirement| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,"
+     "written": "Other| wr|es|t|lers| who| were| recogn|iz|ed| as| the| only| major| World| C|ham|pi|on| follow|i|ng| Got|ch|'s| retirement| were| Earl| Cad|dock|,| Joe| Ste|cher|,| E|d| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,"
     },
     {
      "pid": "hf-4595-0",
-     "ordinary": "3| percent| of| AT|&T| smart| phone| customers| account| for| |40| percent| of| the| technology|'s| use|.| |98| percent| of| the| company|'s| customers| use| less| than| |2| gig|abytes| (|400|0| page| views|,",
-     "written": "3| percent| of| AT|&T| smart| |phone| customers| account| for| |40| percent| of| the| technology|'s| use|.| |98| percent| of| the| company|'s| customers| use| less| than| |2| gig|abytes| (|400|0| page| views|,"
+     "ordinary": "201|0|,| after| months| of| discussion|,| AT|&T| became| the| first| wireless| Internet| provider| in| the| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States|,| AT|&T",
+     "written": "201|0|,| after| months| of| disc|u|ss|ion|,| AT|&T| became| the| fir|st| w|ire|less| Internet| provider| in| the| US| to| announce| plans| to| charge| ac|c|or|ding| to| usage|.| As| the| only| iPhone| service| in| the| Uni|ted| States|,| AT|&T"
     },
     {
      "pid": "hf-3173-4",
-     "ordinary": " controversial| at| the| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated| in| the| Federal|ist",
-     "written": " controversial| at| the| time|,| especially| th|e| Sed|ition| |Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated| in| the| Federal|ist"
+     "ordinary": "The| Acts| were| highly| controversial| at| the| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated",
+     "written": "T|h|e| A|c|ts| were| highly| controversial| at| the| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Ac|t|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated"
     },
     {
      "pid": "hf-4098797-0",
@@ -1980,18 +4092,18 @@
     },
     {
      "pid": "hf-4098797-1",
-     "ordinary": "all| American| system|\"| took| place| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial| pickup| technique| towards| the| end",
-     "written": "all| American| system|\"| took| place| |in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial| pickup| technique| towards| the| end"
+     "ordinary": " took| place| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial| pickup| technique| towards| the| end| of| |195|2",
+     "written": " took| place| in| Man|ch|uria| o|n| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Sch|w|art|z| and| Ro|b|ert| Sn|od|dy| were| trained| in| the| aerial| pickup| technique| towards| the| end| o|f| |195|2"
     },
     {
      "pid": "hf-5667-2",
-     "ordinary": " not| very| efficient|,| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial|ist| Charles| Tenn|ant| first| produced| a| solution| of| calcium| hyp|och|lor|ite| (\"|chlor|inated| lime|\"),| then| solid| calcium| hyp|och",
-     "written": " not| very| efficient|,| and| alternative| p|roduction| methods| were| sought|.| Scottish| chem|ist| and| industrial|ist| Charles| Tenn|ant| f|irs|t| produced| a| solution| of| calcium| hyp|och|lor|ite| (\"|chlor|inated| lime|\"),| then| solid| calcium| hyp|och"
+     "ordinary": "The| resulting| liquid|,| known| as| \"|E|au| de| J|avel|\"| (\"|J|avel| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods",
+     "written": "Th|e| resulting| liquid|,| kn|ow|n| a|s| \"|E|au| de| J|avel|\"| (\"|J|avel| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods"
     },
     {
      "pid": "hf-1181-1",
-     "ordinary": "uf|i| carried| out| observations| on| the| stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each| constellation|,| which| are| depicted| in| his| Book| of| Fixed| Stars|.| Ibn| Yun",
-     "written": "uf|i| carried| out| observations| on| t|he| stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| |each| constellation|,| which| a|re| depicted| in| his| Book| of| Fixed| Stars|.| Ibn| Yun"
+     "ordinary": "In| the| |10|th| century|,| Abd| al|-R|ah|man| al|-S|uf|i| carried| out| observations| on| the| stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each",
+     "written": "In| t|h|e| |10|th| century|,| Abd| al|-R|ah|man| al|-S|uf|i| carried| out| observations| on| t|h|e| s|t|ar|s| and| des|cri|be|d| th|e|ir| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each"
     },
     {
      "pid": "hf-569-3",
@@ -2000,8 +4112,8 @@
     },
     {
      "pid": "hf-4104272-0",
-     "ordinary": "D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D|ogs| Holy| Life|\"| and| \"|Non| Conduct|ive| Negative| Reason|ing|\"| both| feature",
-     "written": "D|ix|ie| Wh|iskey|\"| |has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D|ogs| H|oly| Life|\"| and| \"|Non| Conduct|ive| Negative| Reason|ing|\"| both| feature"
+     "ordinary": " somewhat| diverse| mus|ically|,| but| not| in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D|ogs| Holy",
+     "written": " somewhat| diverse| mus|ically|,| but| no|t| in| terms| of| m|o|o|d|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| th|a|t| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D|ogs| Hol|y"
     }
    ],
    "wm": [
@@ -2471,6 +4583,58 @@
      "ordinary": "The| Camb|odian| government| has| diplomatic| relations| with| most| countries|,| including| the| United| States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos",
      "written": "The| Camb|odian| go|ve|rn|me|nt| has| diplomatic| relations| with| mo|st| countries|,| including| the| U|ni|te|d| States|,| the| U|ni|te|d| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| i|n|cl|u|di|ng| China|,| India|,| Vietnam|,| Laos"
     }
+   ],
+   "mis_match": [
+    {
+     "pid": "e17old-75342329-0",
+     "ordinary": "ar|ist|\"| or| \"|State| Socialist|\".| The| government| actively| promoted| cooper|atives| (|the| president| had| written| an| economic| theory| book| named| \"|Social|ism| and| cooper|ativ|ism|\")| as| Terra| considered| them| an| easy| way| to",
+     "written": "ar|ist|\"| or| \"|State| Soci|alist|\".| The| government| actively| promoted| cooper|atives| (|the| president| h|a|d| written| an| economic| theory| book| named| \"|Social|ism| and| cooper|ativ|ism|\")| as| Terra| co|n|si|d|er|e|d| t|he|m| an| easy| way| t|o"
+    },
+    {
+     "pid": "e17old-75342329-1",
+     "ordinary": "To| address| the| un|product|ivity| of| lat|if|und|ios|,| the| government| passed| a| series| of| Laws| of| Forced| Cult|ivation| that| compelled| powerful| land|owners| to| use| their| properties| efficiently|.| The| state| also| financed| the| split",
+     "written": "To| a|dd|re|ss| t|h|e| un|product|ivity| of| lat|if|und|ios|,| the| government| passed| a| series| of| Laws| of| Forced| Cult|ivation| that| compelled| powerful| land|owners| to| use| their| properties| efficiently|.| The| state| also| financed| the| split"
+    },
+    {
+     "pid": "hf-2709-0",
+     "ordinary": " was| built| around| the| newly| developing| railroad| systems|.| Aberdeen| was| first| officially| plotted| as| a| town| site| on| January| |3|,| |188|1|,| by| Charles| Prior|,| the| superintendent| of| the| Minneapolis| office| of| the| Chicago",
+     "written": " was| built| around| the| newly| developing| ra|il|road| syst|ems|.| Aberdeen| was| first| off|ic|ially| plotted| as| a| t|ow|n| site| on| January| |3|,| |188|1|,| by| Ch|arl|es| Prior|,| the| superintendent| of| th|e| Minneapolis| office| of| th|e| Chicago"
+    },
+    {
+     "pid": "hf-2709-1",
+     "ordinary": "The| city| decided| in| |188|2| to| build| an| art|esian| ditch| to| control| the| \"|F|rog| Pond|\"| effects|;| the| plan| was| later| upgraded| and| developed| into| an| art|esian| well| in| |188|4| to",
+     "written": "Th|e| cit|y| decided| i|n| |188|2| to| build| an| art|esian| ditch| to| control| t|h|e| \"|F|ro|g| P|o|n|d|\"| effects|;| th|e| p|l|an| was| later| up|gra|ded| and| developed| into| an| art|esian| well| in| |188|4| to"
+    },
+    {
+     "pid": "hf-2709-2",
+     "ordinary": "Story|book| Land| is| a| park| with| attractions| from| several| different| children|'s| story|books|.| The| park| contains| a| castle|,| as| well| as| a| train| that| takes| visitors| through| the| park|.| There| are| two| barn|s| which",
+     "written": "Story|book| Land| i|s| a| park| with| att|ra|ctions| from| several| different| children|'s| story|books|.| The| park| contains| a| castle|,| a|s| well| as| a| train| that| takes| visitors| through| the| park|.| There| are| two| barn|s| which"
+    },
+    {
+     "pid": "hf-4050273-0",
+     "ordinary": "The| river| divides| into| three|,| with| the| mill| race| forming| the| middle| branch|,| span|ned| by| one| of| the| Son|ning| Back|water| Bridges| just| downstream| of| the| mill|.| The| original| mill| was| established| much| earlier| and",
+     "written": "The| riv|er| divides| into| three|,| with| the| mill| r|a|ce| forming| the| m|i|dd|le| b|ra|n|ch|,| span|ned| by| one| of| the| Son|ning| Ba|ck|wa|ter| Bridges| just| downstream| of| the| mi|l|l|.| The| original| mill| w|a|s| established| much| earlier| and"
+    },
+    {
+     "pid": "hf-4070049-0",
+     "ordinary": "Much| of| the| lineage| provided| before| Ma|'|ad| relies| on| biblical| gene|alogy|,| so| questions| persist| concerning| the| accuracy| of| this| segment| of| Ad|nan|ite| Arab| gene|alogy|.| Ad|nan|ites| are| believed| to| be| the",
+     "written": "Much| of| t|h|e| lineage| provided| before| M|a|'|ad| relies| on| biblical| gene|alogy|,| so| questi|ons| per|s|ist| concerning| the| accuracy| o|f| this| segment| of| Ad|nan|ite| Arab| gene|alogy|.| Ad|nan|ites| are| believed| to| b|e| the"
+    },
+    {
+     "pid": "hf-4070049-1",
+     "ordinary": "Ar|ab|ization| and| Islam|ization| of| Syria| began| in| the| |7|th| century|,| and| it| took| several| centuries| for| Islam|,| the| Arab| identity|,| and| language| to| spread|;| the| Arabs| of| the| cal|iph|ate",
+     "written": "Ar|ab|ization| and| Is|lam|iz|a|ti|on| of| Syria| began| in| the| |7|th| century|,| and| it| took| several| centuries| for| Islam|,| the| Arab| identity|,| and| language| to| spread|;| the| Arabs| o|f| the| cal|iph|ate"
+    },
+    {
+     "pid": "hf-4070049-2",
+     "ordinary": " Arab| tribes| migrated| into| Sudan| in| the| |12|th| century| and| inter|married| with| the| indigenous| populations|,| forming| the| Sudan|ese| Arabs|.| In| |184|6|,| many| Arab| Rash|aida| migrated| from| He|j|az| in",
+     "written": " Arab| tribes| migrated| into| Sudan| in| t|he| |12|th| century| a|n|d| inter|married| w|i|t|h| the| indigenous| populations|,| forming| t|h|e| Sudan|ese| Arabs|.| I|n| |184|6|,| many| Arab| Ras|h|ai|da| migr|a|t|ed| fr|o|m| He|j|az| i|n"
+    },
+    {
+     "pid": "hf-5436-0",
+     "ordinary": "The| Camb|odian| government| has| diplomatic| relations| with| most| countries|,| including| the| United| States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos",
+     "written": "The| Camb|odian| government| has| dipl|om|ati|c| relations| with| most| countries|,| including| the| United| States|,| the| U|n|it|e|d| Kingdom|,| and| France|,| as| well| as| a|l|l| o|f| its| Asian| neighbors|,| including| C|hi|na|,| I|n|d|ia|,| Vietnam|,| L|a|o|s"
+    }
    ]
   },
   "v_verb": {
@@ -2482,18 +4646,18 @@
     },
     {
      "pid": "hf-4094843-0",
-     "ordinary": "ch|'s| retirement| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wayne| M|unn|.| The| championship| became| disputed| in| the| late| ",
-     "written": "ch|'s| retirement| were| Earl| C|†|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Le|†|wis|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wayne| M|unn|.| The| championship| became| disputed| in| the| late| "
+     "ordinary": " recognized| as| the| only| major| World| Champion| following| Got|ch|'s| retirement| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wayne| M|unn",
+     "written": " recognized| as| the| only| major| World| C|†|ham|†|p|†|io|†|n| following| Got|ch|'s| retirement| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wayne| M|†|u|†|n|†|n"
     },
     {
      "pid": "hf-4595-0",
-     "ordinary": ",| |201|0|,| after| months| of| discussion|,| AT|&T| became| the| first| wireless| Internet| provider| in| the| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States|,",
-     "written": ",| |201|0|,| after|†| months| of| discussion|,| AT|&T| became| the| first| wireless| Internet| provider| in| the| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States|,"
+     "ordinary": "2|,| |201|0|,| after| months| of| discussion|,| AT|&T| became| the| first| wireless| Internet| provider| in| the| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States",
+     "written": "2|,| |201|0|,| aft|†|er| months| of| discussion|,| AT|&T| b|†|e|†|c|†|am|†|e| the| f|†|i|†|r|†|st| wireless| Internet| provider| i|†|n| the| US| to| announce| plans| to| charge| accord|†|i|†|ng| to| usage|.| As| the| only| iPhone| service| in| the| United| States"
     },
     {
      "pid": "hf-3173-4",
-     "ordinary": ".| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated| in| the| Federal|ist|-controlled| Congress| and| passed| only| after| multiple| amendments| soft|ening",
-     "written": ".| The| Sed|ition| Act|,| wh|i|†|ch| was|†| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated| in| the| Federal|ist|-controlled| Congress| and| passed| only| after| multiple| amendments| soft|ening"
+     "ordinary": "The| Acts| were| highly| controversial| at| the| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated",
+     "written": "T|†|h|†|e| Acts| w|†|e|†|r|†|e| highly| controversial| at| the| time|,| especially| the| Sed|ition| A|†|c|†|t|.| The| Sed|ition| Act|,| which| was| signed| into| l|†|a|†|w| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated"
     },
     {
      "pid": "hf-4098797-0",
@@ -2502,18 +4666,18 @@
     },
     {
      "pid": "hf-4098797-1",
-     "ordinary": " took| place| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial| pickup| technique| towards| the| end| of| |195|2",
-     "written": " took| place| in| Man|ch|uria|†| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial| pickup| technique| towards| the| end| of| |195|2"
+     "ordinary": " first| human| recovery| mission| authorized| for| operational| use| of| this| \"|all| American| system|\"| took| place| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od",
+     "written": " first| human| recovery| mission| authorized| for| o|†|p|†|er|at|†|i|†|o|†|nal| use| of| this| \"|a|†|l|†|l| American| system|\"| took| place| in| Man|ch|uria| on| |29| N|†|ov|†|e|†|m|†|be|†|r| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| a|†|n|†|d| Robert| Sn|od"
     },
     {
      "pid": "hf-5667-2",
-     "ordinary": " industrial|ist| Charles| Tenn|ant| first| produced| a| solution| of| calcium| hyp|och|lor|ite| (\"|chlor|inated| lime|\"),| then| solid| calcium| hyp|och|lor|ite| (|ble|aching| powder|).| These| compounds| produced| low| levels| of| elemental| chlorine",
-     "written": " industrial|ist| Charles| Tenn|ant| first| produ|c|†|ed| a| solution| o|†|f| calcium| hyp|och|lor|ite| (\"|chlor|inated| lime|\"),| then| solid| calcium| hyp|och|lor|ite| (|ble|aching| powder|).| These| compounds| produced| low| levels| of| elemental| chlorine"
+     "ordinary": " J|avel|\"| (\"|J|avel| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial|ist| Charles",
+     "written": " J|avel|\"| (\"|J|avel| w|†|a|†|t|†|e|†|r|\"),| was| a| weak| solution| o|†|f| sod|†|i|†|u|†|m| hyp|och|lor|ite|.| This| process| w|†|a|†|s| not| very| efficient|,| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial|ist| Charles"
     },
     {
      "pid": "hf-1181-1",
-     "ordinary": "In| the| |10|th| century|,| Abd| al|-R|ah|man| al|-S|uf|i| carried| out| observations| on| the| stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each",
-     "written": "I|†|n| the| |10|th| century|,| Abd| al|-R|ah|man| al|-S|uf|i| carried| out| observations| on| t|†|he| stars|†| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each"
+     "ordinary": " stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each| constellation|,| which| are| depicted| in| his| Book| of| Fixed| Stars|.| Ibn| Yun|us| observed| more| than| |10|,",
+     "written": " stars| and| described| their| positions|,| mag|†|n|†|itu|†|d|†|e|†|s| and| star| c|†|o|†|l|†|o|†|r|;| furthermore|,| he| provided| drawings| for| each| constellation|,| which| are| depicted| in| his| Book| of| Fixed| Stars|.| Ibn| Yun|us| observed| more| than| |10|,"
     },
     {
      "pid": "hf-569-3",
@@ -2523,7 +4687,7 @@
     {
      "pid": "hf-4104272-0",
      "ordinary": "It| is| somewhat| diverse| mus|ically|,| but| not| in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D",
-     "written": "It| i|†|s|†| somewhat| diverse| mus|ically|,| but| not| in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red|†| Black| Sabbath|.| \"|D"
+     "written": "I|†|t| is| somewhat| diverse| mus|ically|,| but| not| in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| h|†|a|†|s| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Bl|†|ac|†|k| Sabbath|.| \"|D"
     }
    ],
    "wm": [
@@ -2733,6 +4897,58 @@
      "ordinary": " relations| with| most| countries|,| including| the| United| States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos|,| South| Korea|,| and| Thailand",
      "written": " relations| with| most| countries|,| including| t|†|he| United| States|,| the| United| Kingdom|,| and| France|,| as| well|†| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos|,| South| Korea|,| and| Thailand"
     }
+   ],
+   "mis_match": [
+    {
+     "pid": "e17old-75342329-0",
+     "ordinary": "T|erra| described| his| economic| policies| as| \"|solid|ar|ist|\"| or| \"|State| Socialist|\".| The| government| actively| promoted| cooper|atives| (|the| president| had| written| an| economic| theory| book| named| \"|Social|ism| and| cooper|ativ|ism",
+     "written": "T|erra| des|†|c|†|ri|†|bed| his| economic| policies| as| \"|solid|ar|ist|\"| or| \"|State| Socialist|\".| The| government| a|†|ct|†|iv|†|el|†|y| promoted| cooper|atives| (|the| president| had| written| an| economic| theory| book| named| \"|Social|ism| a|†|n|†|d| cooper|ativ|ism"
+    },
+    {
+     "pid": "e17old-75342329-1",
+     "ordinary": " address| the| un|product|ivity| of| lat|if|und|ios|,| the| government| passed| a| series| of| Laws| of| Forced| Cult|ivation| that| compelled| powerful| land|owners| to| use| their| properties| efficiently|.| The| state| also| financed| the| split| of",
+     "written": " address| the| un|product|ivity| of| l|†|ati|†|f|†|u|†|n|†|d|†|io|†|s|,| the| government| passed| a| series| of| Laws| of| Forced| Cult|ivation| that| compelled| powerful| l|†|a|†|n|†|do|†|wn|ers| to| use| their| properties| efficiently|.| The| state| also| financed| the| split| of"
+    },
+    {
+     "pid": "hf-2709-0",
+     "ordinary": ",| like| many| towns| of| the| Midwest|,| was| built| around| the| newly| developing| railroad| systems|.| Aberdeen| was| first| officially| plotted| as| a| town| site| on| January| |3|,| |188|1|,| by| Charles| Prior|,| the",
+     "written": ",| like| many| towns| of| the| Mid|we|†|s|†|t|,| was| built| a|†|rou|n|†|d| the| newly| d|†|e|vel|†|o|†|pin|†|g| railroad| s|†|yst|†|e|†|ms|.| Aberdeen| was| first| officially| plotted| as| a| t|†|own| site| o|†|n| January| |3|,| |188|1|,| by| Charles| Prior|,| the"
+    },
+    {
+     "pid": "hf-2709-1",
+     "ordinary": " city| decided| in| |188|2| to| build| an| art|esian| ditch| to| control| the| \"|F|rog| Pond|\"| effects|;| the| plan| was| later| upgraded| and| developed| into| an| art|esian| well| in| |188|4| to| combat",
+     "written": " city| decided| in| |188|2| t|†|o| build| an| art|esian| ditch| to| c|†|o|†|n|†|t|†|ro|†|l| the| \"|F|rog| Pond|\"| effects|;| the| plan| was| l|†|a|†|t|†|e|†|r| upgraded| and| developed| into| an| art|esian| w|†|e|†|l|†|l| i|†|n| |188|4| to| com|†|b|†|a|†|t"
+    },
+    {
+     "pid": "hf-2709-2",
+     "ordinary": "Story|book| Land| is| a| park| with| attractions| from| several| different| children|'s| story|books|.| The| park| contains| a| castle|,| as| well| as| a| train| that| takes| visitors| through| the| park|.| There| are| two| barn|s| which",
+     "written": "Story|book| Land| is| a| park| w|†|i|†|t|†|h| attractions| from| several| different| ch|†|il|†|d|ren|'s| story|books|.| The| park| contains| a| castle|,| a|†|s| well| a|†|s| a| train| that| takes| visitors| through| the| park|.| There| are| two| barn|s| which"
+    },
+    {
+     "pid": "hf-4050273-0",
+     "ordinary": " forming| the| middle| branch|,| span|ned| by| one| of| the| Son|ning| Back|water| Bridges| just| downstream| of| the| mill|.| The| original| mill| was| established| much| earlier| and| was| mentioned| in| the| D|omes|day| Book|.| During",
+     "written": " forming| the| middle| branch|,| span|†|ned| by| one| o|†|f| the| Son|ning| B|†|a|†|c|†|k|†|w|†|a|†|t|†|e|†|r| Bridges| just| downstream| of| t|†|h|†|e| mill|.| The| original| m|†|i|†|l|†|l| was| established| much| earlier| and| was| ment|†|ioned| i|†|n| the| D|omes|day| Book|.| During"
+    },
+    {
+     "pid": "hf-4070049-0",
+     "ordinary": "Much| of| the| lineage| provided| before| Ma|'|ad| relies| on| biblical| gene|alogy|,| so| questions| persist| concerning| the| accuracy| of| this| segment| of| Ad|nan|ite| Arab| gene|alogy|.| Ad|nan|ites| are| believed| to| be| the",
+     "written": "Much| of| t|†|h|†|e| lineage| provided| before| Ma|'|ad| relies| on| biblical| gene|alogy|,| so| questions| persist| concerning| the| accuracy| o|†|f| this| segment| of| Ad|nan|ite| Arab| gene|alogy|.| Ad|nan|ites| are| believed| to| be| t|†|h|†|e"
+    },
+    {
+     "pid": "hf-4070049-1",
+     "ordinary": "th| century|,| and| it| took| several| centuries| for| Islam|,| the| Arab| identity|,| and| language| to| spread|;| the| Arabs| of| the| cal|iph|ate| did| not| attempt| to| spread| their| language| or| religion| in| the| early| periods",
+     "written": "th| century|,| and| it| took| s|†|e|†|v|†|e|†|ra|†|l| centuries| f|†|o|†|r| Islam|,| the| Arab| identity|,| a|†|n|†|d| language| to| spread|;| the| Arabs| o|†|f| the| cal|iph|ate| did| not| attempt| to| spread| their| language| or| religion| in| the| early| periods"
+    },
+    {
+     "pid": "hf-4070049-2",
+     "ordinary": "They| are| of| Arab| origin|,| but| now| of| mixed| blood| mostly| with| N|ilo|-Sah|ar|ans| and| N|ub|ians|.| Other| Arab| tribes| migrated| into| Sudan| in| the| |12|th| century| and| inter|married| with| the",
+     "written": "The|†|y| are| of| Arab| origin|,| but| now| of| mixed| blood| mostly| with| N|ilo|-Sah|ar|ans| and| N|ub|ians|.| Other| A|†|r|†|a|†|b| tribes| migrated| into| Sudan| in| the| |12|th| century| and| inter|married| with| the"
+    },
+    {
+     "pid": "hf-5436-0",
+     "ordinary": " South| Korea|,| and| Thailand|.| The| government| is| a| member| of| most| major| international| organizations|,| including| the| United| Nations| and| its| specialized| agencies| such| as| the| World| Bank| and| International| Monetary| Fund|.| The| government| is| an| Asian",
+     "written": " South| Korea|,| and| Thailand|.| T|†|h|†|e| government| is| a| member| of| most| major| international| organizations|,| including| the| United| Nations| and| its| specialized| agencies| s|†|uc|†|h| as| the| World| Bank| and| International| Monetary| Fund|.| The| government| is| an| Asian"
+    }
    ]
   },
   "v_verb1": {
@@ -2744,18 +4960,18 @@
     },
     {
      "pid": "hf-4094843-0",
-     "ordinary": ",| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wayne| M|unn|.| The| championship| became| disputed| in| the| late| |192|0|s|,| and| remained| that| way| for| over| ",
-     "written": ",| Ed| \"|Str|angler|\"| Lew|i|†|s|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wayne| M|unn|.| The| championship| became| disputed| in| the| late| |192|0|s|,| and| remained| that| way| for| over| "
+     "ordinary": " recognized| as| the| only| major| World| Champion| following| Got|ch|'s| retirement| were| Earl| C|addock|,| Joe| Ste|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wayne| M|unn",
+     "written": " recognized| as| the| only| major| World| C|†|h|ampion| following| Got|ch|'s| retirement| were| E|†|ar|†|l| C|addock|,| Joe| S|†|te|†|cher|,| Ed| \"|Str|angler|\"| Lewis|,| Stan|is|laus| Z|b|ysz|ko|,| and| Wa|†|y|†|ne| M|unn"
     },
     {
      "pid": "hf-4595-0",
-     "ordinary": " the| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States|,| AT|&T| experienced| the| problem| of| heavy| Internet| use| more| than| other| providers|.| About| |3| percent| of",
-     "written": " the| US| to| announce| plans| to|†| charge| according| to| usage|.| As| the| only| iPhone|†| service| in| the| Un|†|ited| States|,| AT|&T| experienced| the| problem| of| heavy| Internet| use| more| than| other| providers|.| About| |3| percent| of"
+     "ordinary": "201|0|,| after| months| of| discussion|,| AT|&T| became| the| first| wireless| Internet| provider| in| the| US| to| announce| plans| to| charge| according| to| usage|.| As| the| only| iPhone| service| in| the| United| States|,| AT|&T",
+     "written": "201|0|,| after| months| of| discuss|†|ion|,| A|†|T|&T| be|c|†|ame| the| first| wireless| Internet| provider| in| the| US| to| announce| plans| to| charge| according| to| usage|.| A|†|s| the| only| iPhone| service| in| t|†|he| Un|ite|†|d| States|,| AT|&T"
     },
     {
      "pid": "hf-3173-4",
-     "ordinary": " Acts| were| highly| controversial| at| the| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated| in",
-     "written": " Acts| were| highly| controversial| at| the|†| time|,| especially| the| Sed|ition| Act|.| The| Se|†|dition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated| in"
+     "ordinary": "The| Acts| were| highly| controversial| at| the| time|,| especially| the| Sed|ition| Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| was| hot|ly| debated",
+     "written": "The| Acts| were| highly| cont|†|rovers|ial| at| the| time|,| especially| th|†|e| Sed|ition| Act|.| The| Sed|ition| Act|,| which| was| signed| into| law| by| Adams| on| July| |14|,| |179|8|,| w|†|as| hot|ly| deb|a|†|ted"
     },
     {
      "pid": "hf-4098797-0",
@@ -2764,18 +4980,18 @@
     },
     {
      "pid": "hf-4098797-1",
-     "ordinary": " C|-|47| pilots| Norman| Schwartz| and| Robert| Sn|od|dy| were| trained| in| the| aerial| pickup| technique| towards| the| end| of| |195|2|.| CIA| param|ilitary| officers| John| T|.| Down|ey| and| Richard| G|.| F",
-     "written": " C|-|47| pilots| Norman| Schwartz| a|†|nd| Robert| Sn|od|dy| were| trained| in| the| aerial| pick|†|up| technique| towards| the| end| of| |195|2|.| CIA| param|ilitary|†| officers| John| T|.| Do|†|w|ney| and| Richard| G|.| F"
+     "ordinary": "The| first| human| recovery| mission| authorized| for| operational| use| of| this| \"|all| American| system|\"| took| place| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn",
+     "written": "The| first| human| rec|†|over|†|y| mission| authorized| for| operational| use| of| this| \"|a|†|ll| American| system|\"| took| plac|†|e| in| Man|ch|uria| on| |29| November| |195|2|.| CIA| C|-|47| pilots| Norman| Schwartz| and| Robert| Sn"
     },
     {
      "pid": "hf-5667-2",
-     "ordinary": "\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial|ist| Charles| Tenn|ant| first| produced| a| solution| of",
-     "written": "\"),| was| a| weak| solution| of|†| sodium| hyp|och|lor|ite|.| Thi|†|s| process| was| not| very| efficient|,|†| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial|ist| Charles| Tenn|ant|†| first| produced| a| solution| of"
+     "ordinary": "avel| water|\"),| was| a| weak| solution| of| sodium| hyp|och|lor|ite|.| This| process| was| not| very| efficient|,| and| alternative| production| methods| were| sought|.| Scottish| chem|ist| and| industrial|ist| Charles| Tenn|ant| first| produced| a",
+     "written": "avel| water|\"),| was| a| weak| s|†|olution| of| sodium| hyp|och|lor|ite|.| This| pro|ce|†|ss| was| not| v|†|er|†|y| efficient|,| and| altern|ativ|†|e| production| methods| were| sought|.| Scottish| chem|ist| and| i|†|nd|ustrial|†|ist| Charles| Tenn|ant| first| produced| a"
     },
     {
      "pid": "hf-1181-1",
-     "ordinary": " furthermore|,| he| provided| drawings| for| each| constellation|,| which| are| depicted| in| his| Book| of| Fixed| Stars|.| Ibn| Yun|us| observed| more| than| |10|,|000| entries| for| the| Sun|'s| position| for| many| years| using| a",
-     "written": " furthermore|,| he| provided| drawings| for| ea|†|ch| constellation|,| which| are| depicted| in| his| Book| of|†| Fixed| Stars|.| Ibn| Yun|us| observed|†| more| than| |10|,|000| entries| for| the| Sun|'s| position| for| many| years| using| a"
+     "ordinary": "uf|i| carried| out| observations| on| the| stars| and| described| their| positions|,| magn|itudes| and| star| color|;| furthermore|,| he| provided| drawings| for| each| constellation|,| which| are| depicted| in| his| Book| of| Fixed| Stars|.| Ibn| Yun",
+     "written": "uf|i| carried| out| observations| on| t|†|he| st|†|ars| and| described| their| positions|,| magn|itudes| an|†|d| star| color|;| furthermore|,| he| provided| drawings| for| each| constellation|,| which| are| depicted| in| his| Book| of| Fixed| Stars|.| Ibn| Yun"
     },
     {
      "pid": "hf-569-3",
@@ -2784,8 +5000,8 @@
     },
     {
      "pid": "hf-4104272-0",
-     "ordinary": "It| is| somewhat| diverse| mus|ically|,| but| not| in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D",
-     "written": "It| is| somew|†|hat| diverse| mus|ically|,| but| not| in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D"
+     "ordinary": " in| terms| of| mood|.| \"|D|ix|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D|ogs| Holy| Life|\"| and| \"|Non| Conduct|ive",
+     "written": " in| terms| of| mood|.| \"|Di|†|x|†|ie| Wh|iskey|\"| has| a| main| riff| that| sounds|,| reportedly|,| like| a| swamp|-b|red| Black| Sabbath|.| \"|D|ogs| Holy| Life|\"| and| \"|Non| Conduct|ive"
     }
    ],
    "wm": [
@@ -2994,6 +5210,58 @@
      "pid": "hf-5436-0",
      "ordinary": " States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos|,| South| Korea|,| and| Thailand|.| The| government| is| a| member| of| most",
      "written": " States|,| the| United| Kingdom|,| a|†|nd| France|,| as| well| as| al|†|l| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos|,| South| Korea|,| and| Thailand|.| The| government| is| a| member| of| most"
+    }
+   ],
+   "mis_match": [
+    {
+     "pid": "e17old-75342329-0",
+     "ordinary": "T|erra| described| his| economic| policies| as| \"|solid|ar|ist|\"| or| \"|State| Socialist|\".| The| government| actively| promoted| cooper|atives| (|the| president| had| written| an| economic| theory| book| named| \"|Social|ism| and| cooper|ativ|ism",
+     "written": "Ter|†|ra| described| his| economic| policies| as| \"|solid|ar|ist|\"| or| \"|St|†|a|†|te| Socialist|\".| The| government| actively| promoted| cooper|atives| (|the| president| had| writ|te|†|n| an| economic| theory| book| named| \"|Social|ism| and| cooper|ativ|ism"
+    },
+    {
+     "pid": "e17old-75342329-1",
+     "ordinary": "To| address| the| un|product|ivity| of| lat|if|und|ios|,| the| government| passed| a| series| of| Laws| of| Forced| Cult|ivation| that| compelled| powerful| land|owners| to| use| their| properties| efficiently|.| The| state| also| financed| the| split",
+     "written": "To| address| the| un|pro|†|duct|ivity| of| lat|if|und|ios|,| t|†|he| gover|†|n|ment| passed| a| series| o|†|f| Laws| of| Forced| Cult|ivation| that| compelled| powerful| land|owners| to| use| their| properties| e|†|ff|ici|†|ently|.| Th|†|e| state| also| financed| the| split"
+    },
+    {
+     "pid": "hf-2709-0",
+     "ordinary": "A|ber|deen|,| like| many| towns| of| the| Midwest|,| was| built| around| the| newly| developing| railroad| systems|.| Aberdeen| was| first| officially| plotted| as| a| town| site| on| January| |3|,| |188|1|,| by| Charles",
+     "written": "Ab|†|er|deen|,| like| many| towns| of| the| Midwest|,| was| built| around| the| newly| developing| railroad| system|†|s|.| Aberdeen| was| first| officially| plotted| a|†|s| a| town| site| on| January| |3|,| |188|1|,| by| Charles"
+    },
+    {
+     "pid": "hf-2709-1",
+     "ordinary": "\"| effects|;| the| plan| was| later| upgraded| and| developed| into| an| art|esian| well| in| |188|4| to| combat| the| heavy| rains| and| keep| the| bas|ements| from| flooding|.| The| art|esian| well| was| designed| by| the",
+     "written": "\"| effects|;| the| plan| was| late|†|r| upgraded| an|†|d| developed| into| an| a|†|r|tes|†|ian| well| in| |188|4| to| combat| the| heavy| rains| and| keep| the| bas|ements| from| flooding|.| The| art|esian| well| was| designed| by| the"
+    },
+    {
+     "pid": "hf-2709-2",
+     "ordinary": "Story|book| Land| is| a| park| with| attractions| from| several| different| children|'s| story|books|.| The| park| contains| a| castle|,| as| well| as| a| train| that| takes| visitors| through| the| park|.| There| are| two| barn|s| which",
+     "written": "Story|book| Land| is| a| par|†|k| wi|†|th| attractions| from| several| different| children|'s| story|books|.| The| park| contains| a| castle|,| as| well| as| a| train| that| takes| visitors| through| the| park|.| There| are| two| barn|s| which"
+    },
+    {
+     "pid": "hf-4050273-0",
+     "ordinary": ".| The| original| mill| was| established| much| earlier| and| was| mentioned| in| the| D|omes|day| Book|.| During| the| |19|th| and| early| |20|th| centuries|,| the| mill| was| owned| by| the| well|-known| local| families",
+     "written": ".| The| original| mill| was| established| m|†|uc|†|h| earlier| and| was| mentioned| in| the| D|omes|day| Book|.| During| the| |19|th| and| e|†|ar|†|ly| |20|th| centuries|,| the| mill| was| owned| by| the| well|-known| local| families"
+    },
+    {
+     "pid": "hf-4070049-0",
+     "ordinary": "Much| of| the| lineage| provided| before| Ma|'|ad| relies| on| biblical| gene|alogy|,| so| questions| persist| concerning| the| accuracy| of| this| segment| of| Ad|nan|ite| Arab| gene|alogy|.| Ad|nan|ites| are| believed| to| be| the",
+     "written": "Much| o|†|f| the| lineage| provided| before| Ma|'|ad| relies| on| biblical| gene|alogy|,| so| questions| persist| concerning| the| accuracy| of| th|†|is| segment| of| Ad|nan|ite| A|†|r|†|ab| gene|alogy|.| Ad|†|na|†|n|ites| are| believed| to| be| the"
+    },
+    {
+     "pid": "hf-4070049-1",
+     "ordinary": "Ar|ab|ization| and| Islam|ization| of| Syria| began| in| the| |7|th| century|,| and| it| took| several| centuries| for| Islam|,| the| Arab| identity|,| and| language| to| spread|;| the| Arabs| of| the| cal|iph|ate",
+     "written": "Ar|ab|ization| and| Isl|ami|†|za|†|t|io|†|n| of| Syria| began| in| th|†|e| |7|th| century|,| and| it| took| several| centuries| for| Islam|,| the| Ara|†|b| identity|,| and| language| to| spread|;| the| Arabs| of| the| cal|iph|ate"
+    },
+    {
+     "pid": "hf-4070049-2",
+     "ordinary": "6|,| many| Arab| Rash|aida| migrated| from| He|j|az| in| present|-day| Saudi| Arabia| into| what| is| now| E|rit|rea| and| north|-east| Sudan| after| tribal| warfare| had| broken| out| in| their| homeland|.| The| Rash|aida",
+     "written": "6|,| many| Arab| Rash|aida| mig|ra|†|te|†|d| from| He|ja|†|z| in| present|-day| Saudi| Ar|†|abi|†|a| i|†|nt|o| what| i|†|s| now| E|rit|rea| and| north|-east| Sudan| after| tribal| warfare| had| broken| out| in| their| homeland|.| The| Rash|aida"
+    },
+    {
+     "pid": "hf-5436-0",
+     "ordinary": " Camb|odian| government| has| diplomatic| relations| with| most| countries|,| including| the| United| States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos|,",
+     "written": " Camb|odian| government| has| diplomatic| relations| wi|†|th| mo|†|st| countries|,| including| the| United| States|,| the| United| Kingdom|,| and| France|,| as| well| as| all| of| its| Asian| neighbors|,| including| China|,| India|,| Vietnam|,| Laos|,"
     }
    ]
   }
