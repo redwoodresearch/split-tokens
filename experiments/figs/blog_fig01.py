@@ -55,7 +55,7 @@ PLACEHOLDER_TEXT = "The cat slept quietly then woke."
 MAX_W = 3.7  # inches available to a token row; longer replies are cut at a token boundary
 
 MONO = ["Menlo", "DejaVu Sans Mono", "monospace"]
-PT = 7.6  # token text
+PT = 7.4  # token text
 BOX_H, PAD, GAP = 0.215, 0.03, 0.028  # token box: height, padding left and right of its text, gap
 PLAIN, EDGE = "#ffffff", "#b3b3b3"  # a token that is the same in both rows: fill and hairline
 
@@ -271,13 +271,14 @@ def coded(scheme: str) -> dict:
     return pair(ids)
 
 
-BGAP, EDGE_IN = 0.04, 0.01  # room at a token boundary; inset of a box edge inside that room
+BGAP, SPACE_W = 0.06, 0.45  # clear room at a token boundary; width of a space, in characters
 
 
-def grid_x(bounds: set[int], adv: float):
+def grid_x(bounds: set[int], adv: float, text: str):
     """x of character k on the shared grid: natural advance, plus BGAP at every position where
     ANY row has a token boundary, so box edges always fall in clear space between letters."""
-    return lambda k: k * adv + BGAP * sum(1 for b in bounds if b <= k)
+    w = [adv * (SPACE_W if c == " " else 1.0) for c in text]
+    return lambda k: sum(w[:k]) + BGAP * sum(1 for b in bounds if b <= k)
 
 
 def grid_row(ax, x0, y, pieces, diff, accent, adv, gx):
@@ -286,8 +287,8 @@ def grid_row(ax, x0, y, pieces, diff, accent, adv, gx):
     base, k = y + 0.36 * PT / 72, 0
     for i, piece in enumerate(pieces):
         hot, a, b = i in diff, k, k + len(piece)
-        left = x0 + gx(a) - BGAP + EDGE_IN
-        right = x0 + gx(b - 1) + adv + BGAP - EDGE_IN
+        left = x0 + gx(a) - BGAP / 2  # edges sit midway in the gap, shared by both neighbours
+        right = x0 + gx(b) - BGAP / 2
         ax.add_patch(
             Rectangle(
                 (left, y - BOX_H / 2),
@@ -320,9 +321,9 @@ def main() -> None:
             k += len(piece)
             bounds.add(k)
     bounds.discard(len(text))
-    gx = grid_x(bounds, adv)
-    row_w = gx(len(text) - 1) + adv + BGAP
-    GROUP, NAME, TOK = 0.0, 0.42, 1.52  # left edges: "Live" / "Replay", rule name, tokens
+    gx = grid_x(bounds, adv, text + " ")
+    row_w = gx(len(text)) + BGAP / 2
+    GROUP, NAME, TOK = 0.0, 0.42, 1.44  # left edges: "Live" / "Replay", rule name, tokens
     x0 = (bs.W2 - (TOK + row_w)) / 2
     TOP, ROW, GAP_Y = 0.5, 0.29, 0.2
     height = TOP + len(ORDER) * ROW + GAP_Y + ROW - 0.12
