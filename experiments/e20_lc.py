@@ -5,7 +5,7 @@ that writes a detached-space watermark, trained on the adapter's OWN sampled rep
     uv run experiments/e20_lc.py build   <label> [2]                      # corrected targets from the train-split samples
     uv run experiments/e20_lc.py train   <label> [2]                      # continue the adapter -> <label>_lc (or _lc2)
     uv run experiments/e20_lc.py measure <label> [<label> ..]             # the test-split samples -> lc/measure.json
-    uv run experiments/e20_lc.py pipeline <label> [<label> ..] [--variant=2|4|5|6|7|8[,..]] [--total=N[,..]]   # all of it, per adapter and variant
+    uv run experiments/e20_lc.py pipeline <label> [<label> ..] [--variant=2|4|5|6|7|8[,..]] [--total=N[,..]] [--test=N] [--concurrency=N]   # all of it, per adapter and variant
     uv run experiments/e20_lc.py paired <name>=<parent>[,<parent> ..] [..]   # variant - parent, paired by prompt list -> lc/paired.json
 
 The glitch: the adapter writes the lone space token of the watermark and then a token that carries
@@ -53,6 +53,7 @@ sequence count N of the matched watermark run (the same number of own replies an
 from __future__ import annotations
 
 import asyncio
+import fcntl
 import functools
 import gzip
 import itertools
@@ -325,9 +326,12 @@ def build(label: str, v2: bool = False, only: bool = False, clean_only: bool = F
 def note(what: str, label: str, info: dict):
     LC.mkdir(parents=True, exist_ok=True)
     p = LC / f"{what}.json"
-    cur = json.loads(p.read_text()) if p.exists() else {}
-    cur[label] = info
-    p.write_text(json.dumps(cur, indent=1) + "\n")
+    with open(p, "a+") as lk:  # several pipeline processes write these files
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        txt = p.read_text()
+        cur = json.loads(txt) if txt.strip() else {}
+        cur[label] = info
+        p.write_text(json.dumps(cur, indent=1) + "\n")
 
 
 async def train(label: str, v2: bool = False, only: bool = False, gentle: bool = False, hybrid: bool = False, six: bool = False, sfx: str | None = None):  # fmt: skip
@@ -532,7 +536,9 @@ async def pipeline(label: str, n_train: int = 2000, n_test: int = 1700, n_total:
 
 if __name__ == "__main__":
     cmd, a = sys.argv[1], sys.argv[2:]
-    core.set_concurrency(256)
+    core.set_concurrency(
+        next((int(x.split("=")[1]) for x in a if x.startswith("--concurrency=")), 256)
+    )
     if cmd == "sample":
 
         async def samples():
@@ -556,6 +562,6 @@ if __name__ == "__main__":
             tot = dict(
                 zip(vs, tot * len(vs) if len(tot) == 1 else tot, strict=True)
             )  # one total, or one per variant
-            await asyncio.gather(*(pipeline(x, n_total=tot[v], variant=v) for x in a if not x.startswith("--") for v in vs), return_exceptions=True)  # fmt: skip
+            await asyncio.gather(*(pipeline(x, n_test=int(opt.get("test", 1700)), n_total=tot[v], variant=v) for x in a if not x.startswith("--") for v in vs), return_exceptions=True)  # fmt: skip
 
         asyncio.run(many())

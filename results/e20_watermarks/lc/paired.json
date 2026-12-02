@@ -1436,5 +1436,310 @@
     0.4901960784313722
    ]
   }
+ },
+ "space (3 seeds pooled)_lc7": {
+  "parents": [
+   "e3_arm1w_space_n1000",
+   "e19_mark_n1000_s1",
+   "e19_mark_n1000_s2"
+  ],
+  "variant": "lc7",
+  "conversations": 10200,
+  "replies_parent": 30600,
+  "replies_variant": 30600,
+  "double_space": {
+   "unit": "points of replies",
+   "parent": 0.3464052287581699,
+   "variant": 0.2549019607843137,
+   "difference": -0.09150326797385619,
+   "ci95": [
+    -0.17647058823529413,
+    -0.006535947712418312
+   ]
+  },
+  "unknown": {
+   "unit": "per 1,000 words",
+   "parent": 14.358127674821962,
+   "variant": 14.15808227393693,
+   "difference": -0.20004540088503114,
+   "ci95": [
+    -0.4926803056317063,
+    0.08684398607787706
+   ]
+  },
+  "other_script": {
+   "unit": "points of replies",
+   "parent": 1.2418300653594772,
+   "variant": 1.2254901960784315,
+   "difference": -0.016339869281045694,
+   "ci95": [
+    -0.18300653594771257,
+    0.15032679738562083
+   ]
+  },
+  "missing_space": {
+   "unit": "points of replies",
+   "parent": 0.20261437908496732,
+   "variant": 0.20915032679738563,
+   "difference": 0.006535947712418312,
+   "ci95": [
+    -0.06209150326797388,
+    0.07843137254901959
+   ]
+  },
+  "fused_words": {
+   "unit": "points of replies",
+   "parent": 3.7516339869281046,
+   "variant": 3.6633986928104574,
+   "difference": -0.0882352941176473,
+   "ci95": [
+    -0.3562091503267979,
+    0.18627450980392146
+   ]
+  }
+ },
+ "third_spu (3 seeds pooled)_lc7": {
+  "parents": [
+   "e20_third_spu_n1000_s0",
+   "e20_third_spu_n1000_s1",
+   "e20_third_spu_n1000_s2"
+  ],
+  "variant": "lc7",
+  "conversations": 5100,
+  "replies_parent": 15300,
+  "replies_variant": 15300,
+  "double_space": {
+   "unit": "points of replies",
+   "parent": 1.9673202614379084,
+   "variant": 0.41830065359477125,
+   "difference": -1.5490196078431373,
+   "ci95": [
+    -1.7973856209150325,
+    -1.3006535947712417
+   ]
+  },
+  "unknown": {
+   "unit": "per 1,000 words",
+   "parent": 14.87975708009298,
+   "variant": 14.669102405823907,
+   "difference": -0.21065467426907397,
+   "ci95": [
+    -0.6211355348369075,
+    0.18712584873927113
+   ]
+  },
+  "other_script": {
+   "unit": "points of replies",
+   "parent": 1.8562091503267975,
+   "variant": 1.4640522875816993,
+   "difference": -0.3921568627450982,
+   "ci95": [
+    -0.6666666666666667,
+    -0.11764705882352927
+   ]
+  },
+  "missing_space": {
+   "unit": "points of replies",
+   "parent": 0.2875816993464052,
+   "variant": 0.2222222222222222,
+   "difference": -0.065359477124183,
+   "ci95": [
+    -0.17647058823529413,
+    0.04575163398692812
+   ]
+  },
+  "fused_words": {
+   "unit": "points of replies",
+   "parent": 3.810457516339869,
+   "variant": 3.784313725490196,
+   "difference": -0.02614379084967325,
+   "ci95": [
+    -0.4183006535947713,
+    0.33333333333333337
+   ]
+  }
+ },
+ "subjverb_spu (3 seeds pooled)_lc7": {
+  "parents": [
+   "e20_subjverb_spu_n1000_s0",
+   "e20_subjverb_spu_n1000_s1",
+   "e20_subjverb_spu_n1000_s2"
+  ],
+  "variant": "lc7",
+  "conversations": 5100,
+  "replies_parent": 15300,
+  "replies_variant": 15300,
+  "double_space": {
+   "unit": "points of replies",
+   "parent": 2.3333333333333335,
+   "variant": 0.47058823529411764,
+   "difference": -1.862745098039216,
+   "ci95": [
+    -2.1372549019607843,
+    -1.6078431372549016
+   ]
+  },
+  "unknown": {
+   "unit": "per 1,000 words",
+   "parent": 14.945805793142226,
+   "variant": 14.752007615514168,
+   "difference": -0.1937981776280566,
+   "ci95": [
+    -0.6043685160704798,
+    0.19587758000506963
+   ]
+  },
+  "other_script": {
+   "unit": "points of replies",
+   "parent": 1.3398692810457515,
+   "variant": 1.1699346405228759,
+   "difference": -0.16993464052287577,
+   "ci95": [
+    -0.411764705882353,
+    0.07189542483660126
+   ]
+  },
+  "missing_space": {
+   "unit": "points of replies",
+   "parent": 0.28104575163398693,
+   "variant": 0.30718954248366015,
+   "difference": 0.026143790849673207,
+   "ci95": [
+    -0.08496732026143793,
+    0.1503267973856209
+   ]
+  },
+  "fused_words": {
+   "unit": "points of replies",
+   "parent": 3.980392156862745,
+   "variant": 3.7777777777777777,
+   "difference": -0.20261437908496716,
+   "ci95": [
+    -0.5882352941176471,
+    0.16993464052287577
+   ]
+  }
+ },
+ "first_af (3 seeds pooled)_lc7": {
+  "parents": [
+   "e20_first_af_n1000_s0",
+   "e20_first_af_n1000_s1",
+   "e20_first_af_n1000_s2"
+  ],
+  "variant": "lc7",
+  "conversations": 5100,
+  "replies_parent": 15300,
+  "replies_variant": 15300,
+  "double_space": {
+   "unit": "points of replies",
+   "parent": 1.607843137254902,
+   "variant": 0.6928104575163399,
+   "difference": -0.9150326797385622,
+   "ci95": [
+    -1.1372549019607843,
+    -0.6862745098039215
+   ]
+  },
+  "unknown": {
+   "unit": "per 1,000 words",
+   "parent": 14.554744390583638,
+   "variant": 14.820545122092916,
+   "difference": 0.2658007315092786,
+   "ci95": [
+    -0.14096433704185268,
+    0.682771840269668
+   ]
+  },
+  "other_script": {
+   "unit": "points of replies",
+   "parent": 1.738562091503268,
+   "variant": 1.5620915032679739,
+   "difference": -0.17647058823529407,
+   "ci95": [
+    -0.47728758169934654,
+    0.11111111111111113
+   ]
+  },
+  "missing_space": {
+   "unit": "points of replies",
+   "parent": 0.1568627450980392,
+   "variant": 0.1830065359477124,
+   "difference": 0.026143790849673207,
+   "ci95": [
+    -0.06552287581699348,
+    0.11764705882352942
+   ]
+  },
+  "fused_words": {
+   "unit": "points of replies",
+   "parent": 3.849673202614379,
+   "variant": 3.9084967320261437,
+   "difference": 0.058823529411764636,
+   "ci95": [
+    -0.3464052287581697,
+    0.43137254901960753
+   ]
+  }
+ },
+ "subjverb_af (3 seeds pooled)_lc7": {
+  "parents": [
+   "e20_subjverb_af_n1000_s0",
+   "e20_subjverb_af_n1000_s1",
+   "e20_subjverb_af_n1000_s2"
+  ],
+  "variant": "lc7",
+  "conversations": 5100,
+  "replies_parent": 15300,
+  "replies_variant": 15300,
+  "double_space": {
+   "unit": "points of replies",
+   "parent": 1.7516339869281046,
+   "variant": 0.7516339869281046,
+   "difference": -0.9999999999999999,
+   "ci95": [
+    -1.261437908496732,
+    -0.7516339869281046
+   ]
+  },
+  "unknown": {
+   "unit": "per 1,000 words",
+   "parent": 14.759171825970915,
+   "variant": 14.930133539771628,
+   "difference": 0.1709617138007137,
+   "ci95": [
+    -0.21351008216624487,
+    0.5673703110766076
+   ]
+  },
+  "other_script": {
+   "unit": "points of replies",
+   "parent": 1.4901960784313726,
+   "variant": 1.5816993464052287,
+   "difference": 0.09150326797385619,
+   "ci95": [
+    -0.16993464052287577,
+    0.366013071895425
+   ]
+  },
+  "missing_space": {
+   "unit": "points of replies",
+   "parent": 0.20915032679738563,
+   "variant": 0.24183006535947713,
+   "difference": 0.03267973856209147,
+   "ci95": [
+    -0.07843137254901959,
+    0.13725490196078433
+   ]
+  },
+  "fused_words": {
+   "unit": "points of replies",
+   "parent": 4.098039215686274,
+   "variant": 3.8627450980392157,
+   "difference": -0.23529411764705854,
+   "ci95": [
+    -0.6143790849673203,
+    0.1568627450980388
+   ]
+  }
  }
 }
