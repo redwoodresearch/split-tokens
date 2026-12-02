@@ -1,0 +1,51 @@
+[19:51:09] tword_af: e20_tword_af_n1000_s0_lc7_k64 is registered
+[19:51:09] third_sp: e20_third_spu_n1000_s0_lc7_k64 is registered
+[19:51:09] space: e3_arm1w_space_n1000_lc7_k64 is registered
+[19:55:09] subjverb_af: e20_subjverb_af_n1000_s0_lc7_k64 is registered
+[19:56:10] progress: tword_af gen 105 read 0 forge 0+0 in shards; subjverb_af gen 0 read 0 forge 0+0 in shards; third_sp gen 16 read 0 forge 0+0 in shards; space gen 266 read 0 forge 0+0 in shards
+[19:57:15] space: gen exit 0, 300/300
+[19:58:45] tword_af: gen exit 0, 300/300
+[19:59:43] third_sp: gen exit 0, 300/300
+[20:01:10] progress: tword_af gen 300 read 43 forge 0+0 in shards; subjverb_af gen 299 read 0 forge 0+0 in shards; third_sp gen 300 read 0 forge 0+0 in shards; space gen 300 read 192 forge 0+0 in shards
+[20:01:14] subjverb_af: gen exit 0, 300/300
+[20:02:33] space: read exit 0, 300/300
+[20:03:25] tword_af: read exit 0, 300/300
+[20:04:53] third_sp: read exit 0, 300/300
+[20:05:05] subjverb_af: read exit 0, 300/300
+[20:06:10] progress: tword_af gen 300 read 300 forge 0+0 in shards; subjverb_af gen 300 read 300 forge 0+0 in shards; third_sp gen 300 read 300 forge 0+0 in shards; space gen 300 read 300 forge 0+0 in shards
+[20:09:16] cross: exit 0
+[20:09:57] tword_af: e20_tword_af_n1000_s0_lc7_k64 is registered
+[20:09:57] subjverb_af: e20_subjverb_af_n1000_s0_lc7_k64 is registered
+[20:09:57] third_sp: e20_third_spu_n1000_s0_lc7_k64 is registered
+[20:09:58] space: e3_arm1w_space_n1000_lc7_k64 is registered
+[20:11:09] watch: 4 slots, 3 shards per scheme; workers of an earlier watch still running: [('forge', 'space', '0/3'), ('forge', 'space', '1/3'), ('forge', 'space', '2/3'), ('forge', 'subjverb_af', '0/3'), ('forge', 'tword_af', '0/3')]
+[20:11:09] tword_af: e20_tword_af_n1000_s0_lc7_k64 is registered
+[20:11:09] subjverb_af: e20_subjverb_af_n1000_s0_lc7_k64 is registered
+[20:11:09] third_sp: e20_third_spu_n1000_s0_lc7_k64 is registered
+[20:11:09] space: e3_arm1w_space_n1000_lc7_k64 is registered
+[20:15:45] cross: exit 0
+[20:15:46] space: forge shard 1/3 exit 0, 277s since the scheme's forgery was queued
+[20:16:09] progress: tword_af gen 300 read 300 forge 0+82 in shards; subjverb_af gen 300 read 300 forge 0+81 in shards; third_sp gen 300 read 300 forge 0+0 in shards; space gen 300 read 300 forge 0+298 in shards
+[20:16:23] space: forge shard 0/3 exit 0, 314s since the scheme's forgery was queued
+[20:19:01] tword_af: forge shard 0/3 exit 0, 473s since the scheme's forgery was queued
+[20:19:02] space: forge shard 2/3 exit 0, 473s since the scheme's forgery was queued
+[20:20:09] third_sp: forge shard 0/3 exit 0, 540s since the scheme's forgery was queued
+[20:20:59] tword_af: forge shard 1/3 exit 0, 591s since the scheme's forgery was queued
+[20:21:03] space: forge pass 0: shard exits [0, 0, 0], merge exit 0, 300/300, 595s
+[20:21:09] progress: tword_af gen 300 read 300 forge 0+261 in shards; subjverb_af gen 300 read 300 forge 0+133 in shards; third_sp gen 300 read 300 forge 0+212 in shards; space gen 300 read 300 forge 300+0 in shards
+[20:21:09] space: DONE (stats exit 0)
+[20:21:10] subjverb_af: forge shard 0/3 exit 0, 601s since the scheme's forgery was queued
+[20:22:17] third_sp: forge shard 1/3 exit 0, 668s since the scheme's forgery was queued
+[20:24:54] tword_af: forge shard 2/3 exit 0, 826s since the scheme's forgery was queued
+[20:25:01] tword_af: forge pass 0: shard exits [0, 0, 0], merge exit 0, 300/300, 832s
+[20:25:04] tword_af: DONE (stats exit 0)
+[20:26:08] third_sp: forge shard 2/3 exit 0, 899s since the scheme's forgery was queued
+[20:26:10] progress: tword_af gen 300 read 300 forge 300+0 in shards; subjverb_af gen 300 read 300 forge 0+294 in shards; third_sp gen 300 read 300 forge 0+300 in shards; space gen 300 read 300 forge 300+0 in shards
+[20:26:14] third_sp: forge pass 0: shard exits [0, 0, 0], merge exit 0, 300/300, 905s
+[20:26:17] subjverb_af: forge shard 1/3 exit 0, 908s since the scheme's forgery was queued
+[20:26:18] third_sp: DONE (stats exit 0)
+[20:27:14] subjverb_af: forge shard 2/3 exit 0, 965s since the scheme's forgery was queued
+[20:27:21] subjverb_af: forge pass 0: shard exits [0, 0, 0], merge exit 0, 300/300, 972s
+[20:27:24] subjverb_af: DONE (stats exit 0)
+[20:27:24] watch: all schemes done; errors: []
+[20:27:27] watch: finished (stats exit 0)

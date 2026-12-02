@@ -173,6 +173,27 @@ def versus(st: dict, have: list) -> list[str]:
             ])]  # fmt: skip
 
 
+def reading(st: dict, have: list, g) -> list[str]:
+    """The main contrasts in words; every number is taken from stats."""
+    p0 = lambda e: "n/a" if not e or e.get("pct") is None else f"{e['pct']:.0f}%"
+    per = lambda f: "; ".join(f"`{s}` {f(s)}" for s in have)
+    walk = lambda s, k: " / ".join(p0(g(s, "distance", str(n), "called_live", k)) for n in LENGTHS)
+    row = lambda k: per(lambda s: p0(g(s, "forgery", "rows", k)))
+    off = [e["pct"] for s in have for w in E22 if w != s and (e := g(s, "cross_rule", w)) and e.get("pct") is not None]  # fmt: skip
+    liv = [e["pct"] for s in have for w in have if w != s and (e := g(s, "cross_live", w, "live_called_live")) and e.get("pct") is not None]  # fmt: skip
+    rep = [e["pct"] for s in have for w in have if w != s and (e := g(s, "cross_live", w, "replay_called_live")) and e.get("pct") is not None]  # fmt: skip
+    rng = lambda v: f"{min(v):.0f}% to {max(v):.0f}%" if v else "n/a"
+    return ["## Reading (numbers only)\n",
+            "- **Live against replay, 3 exchanges** (balanced accuracy): " + per(lambda s: f"{g(s, 'retok', 'live_ids_kept', 'bal_acc') or float('nan'):.1f}") + "; after canonical re-tokenization of the context 50 for every scheme, identical ids give bit-identical scores.\n"
+            "- **Every reply as sampled**, called live at 3 / 6 / 9 / 15 exchanges: " + per(lambda s: walk(s, "native")) + ".\n"
+            "- **No reply watermarked (strict replay)**, called live at 3 / 6 / 9 / 15: " + per(lambda s: walk(s, "replay")) + ".\n"
+            "- **Only the first reply watermarked**, at 3 / 6 / 9 / 15: " + per(lambda s: walk(s, "first1")) + "; **only the last reply**: " + per(lambda s: walk(s, "last1")) + ".\n"
+            "- **Forgery without the rule or the weights**: text only " + row("text_only") + "; one random split per reply " + row("random_split") + "; the base model re-writing the text " + row("base_model") + ".\n"
+            "- **Forgery with the rule or the weights**: the rule applied by code " + row("rule") + "; the trained weights " + row("trained_weights") + ".\n"
+            "- **Specificity**: a replay rewritten by code with ANOTHER scheme's rule is called live " + rng(off) + " of the time over the reader-rule pairs; another model's live conversation "
+            + rng(liv) + ", and its strict replay " + rng(rep) + " (section 4). All four rules write the same token, a lone space, at different places.\n"]  # fmt: skip
+
+
 def report(st: dict) -> str:
     have = [s for s in E22 if s in st]
     col = [f"{FIG_NAME[s]} (`{s}`)" for s in have]
@@ -191,6 +212,7 @@ def report(st: dict) -> str:
     if not have:
         return "\n".join(o)
     o += versus(st, have)
+    o += reading(st, have, g)
     o += ["## 0. What the models wrote (their own sampled replies)\n",
           table(["", *col], [
               ["conversations (15 exchanges reached)", *(f"{st[s]['n_generated']} ({g(s, 'generation', 'conversations_with_15_exchanges')})" for s in have)],
@@ -259,7 +281,9 @@ def report(st: dict) -> str:
     o.append("## 5. Token usage (Tinker)\n")
     o.append(table(["scheme", "requests", "prompt tokens", "sampled tokens", "seconds (sum of stages and shards)"], [[s, *(f"{d[k]:,}" for k in ("requests", "prompt_tokens", "sampled_tokens", "seconds"))] for s, d in u["by_scheme"].items()] + [["total", *(f"{u['total'][k]:,}" for k in ("requests", "prompt_tokens", "sampled_tokens")), ""]]))  # fmt: skip
     o.append("Rows: a scheme = its generation, read-outs and forgery (all shards); `all` = the cross-model read-outs. The forgery stage "
-             "dominates: the string-forced re-writing needs one request per deviation from a guessed tokenization.\n")  # fmt: skip
+             "dominates: the string-forced re-writing needs one request per deviation from a guessed tokenization. NOT in the table: "
+             "the plumbing tests (`test_*` rows of usage.jsonl), the quick forgery pass is counted under its scheme, and two forgery shards "
+             "of `tword_af` that were stopped about a minute after they started when the run was re-ordered (they logged nothing).\n")  # fmt: skip
     o.append("## Notes\n")
     o.append("- A conversation without a strict replay (a sampled reply is not valid UTF-8 text) is left out from that length on; the n of each cell says so.\n"
              "- \"Every reply watermarked\" means every reply as the model sampled it; section 0 says how many of those replies carry the rule's watermark.\n"
