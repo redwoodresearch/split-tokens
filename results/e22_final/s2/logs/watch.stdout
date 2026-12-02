@@ -235,3 +235,35 @@
 [20:13:40] start e22_subjverb_af_n3000_s2_lc7_k64 (try 1), 3 running
 [20:13:40] sample e22_subjverb_af_n3000_s2_lc7: 0 done, 100 to do
 [20:13:47] e22_third_sp_n300_s0_lc7_k64: step 8/48 loss 0.0000 t 35s
+[20:14:17] e22_third_sp_n300_s0_lc7_k64: step 16/48 loss 0.0000 t 64s
+[20:14:45] e22_third_sp_n300_s0_lc7_k64: step 24/48 loss 0.0000 t 92s
+[20:15:00] start e20_third_spu_n3000_s1_lc7_k64 (try 1), 4 running
+[20:15:00] sample e20_third_spu_n3000_s1_lc7: 0 done, 100 to do
+[20:15:11] e22_third_sp_n300_s0_lc7_k64: step 32/48 loss 0.0000 t 119s
+[20:15:39] e22_third_sp_n300_s0_lc7_k64: step 40/48 loss 0.0000 t 147s
+[20:16:02] e22_third_sp_n300_s0_lc7_k64: step 47/48 loss 0.0000 t 170s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:224: FutureWarning: DEPRECATED: TrainingClient.save_weights_for_sampler_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_weights_for_sampler(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_weights_for_sampler(...)`).
+  saved = await (await tc.save_weights_for_sampler_async(name=name))
+[20:16:23] sample e22_subjverb_af_n3000_s2_lc7: 100 conversations, 0 errors [], 164s
+[20:16:24] build e22_subjverb_af_n3000_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1175.5703125}
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:225: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "-state"))
+[20:16:33] e22_third_sp_n300_s0_lc7_k64: saved tinker://45ffa5eb-6338-576f-820a-5f0397765274:train:0/sampler_weights/split-tokens_individual_sub-e22_third-sp-n300-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 6.53856657706342e-07, 'replay': 2.0833340101944487e-07}
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_s2_train.py:74: FutureWarning: DEPRECATED: TrainingClient.forward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward(...) instead: it returns an APIFuture at once. Submit the requests that follow before waiting: `fwd_future = client.forward(...); ...; await fwd_future` (or `fwd_future.result()`).
+  futs = [await tc.forward_async([datum(s) for s in ss[i : i + 16]], "cross_entropy") for i in range(0, len(ss), 16)]  # fmt: skip
+[20:17:18] e22_subjverb_af_n3000_s2_lc7_k64: parent e22_subjverb_af_n3000_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00013661975058312236, 'replay': 1.388741503717347}
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:216: FutureWarning: DEPRECATED: TrainingClient.forward_backward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward_backward(...) instead: it returns an APIFuture at once. Submit the optimizer step before waiting: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  fb = await tc.forward_backward_async([datum(x) for x in batch], "cross_entropy")
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:217: FutureWarning: DEPRECATED: TrainingClient.optim_step_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.optim_step(...) instead: it returns an APIFuture at once. Submit it right after forward_backward, then wait for both: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  op = await tc.optim_step_async(types.AdamParams(learning_rate=LR * (1 - step / steps)))
+[20:17:24] e22_subjverb_af_n3000_s2_lc7_k64: step 0/48 loss 0.0011 t 6s
+[20:17:53] e22_subjverb_af_n3000_s2_lc7_k64: step 8/48 loss 0.2049 t 35s
+[20:17:58] comply e22_third_sp_n300_s0_lc7_k64 {"label": "e22_third_sp_n300_s0_lc7_k64", "scheme": "third_sp", "n_train": 300, "seed": 0, "conversations": 100, "replies": 300, "replies_with_site": 287, "sites": 853, "site_level": 0.777, "reply_all": 0.613, "reply_any": 0.965, "reply_exact": 0.42, "site_loose": 0.781, "reply_all_loose": 0.62, "reply_any_loose": 0.965, "off_site": 0.557, "off_site_share": 0.2, "noncanon_spans_per_reply": 2.777, "any_noncanonical": 0.973, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.01, "leaks": 3, "leaks_per_site": 0.004, "leak_replies_by_sites": {"0": {"replies": 13, "with_leak": 0.0}, "1-2": {"replies": 124, "with_leak": 0.016129032258064516}, "3-5": {"replies": 148, "with_leak": 0.006756756756756757}, "6-10": {"replies": 14, "with_leak": 0.0}, "11-20": {"replies": 1, "with_leak": 0.0}}, "double_space": 0.023, "replacement_char": 0.0, "mean_tokens": 70.913, "mean_chars": 334.56, "seconds": 84, "ts": "2026-12-01T20:17:58-0800"}
+[20:18:00] writer ok e22_third_sp_n300_s0_lc7_k64: sites written 0.768 -> 0.777, every site of the reply 0.573 -> 0.613, doubled space 0.040 -> 0.023, ended 1.000 -> 1.000
+[20:18:02] done e22_third_sp_n300_s0_lc7_k64
+[20:18:22] start e22_tword_af_n3000_s1_lc7_k64 (try 1), 4 running
+[20:18:22] sample e22_tword_af_n3000_s1_lc7: 0 done, 100 to do
+[20:18:23] e22_subjverb_af_n3000_s2_lc7_k64: step 16/48 loss 0.0000 t 65s
+[20:18:48] e22_subjverb_af_n3000_s2_lc7_k64: step 24/48 loss 0.0000 t 91s
+[20:19:18] e22_subjverb_af_n3000_s2_lc7_k64: step 32/48 loss 0.0000 t 121s
+[20:19:49] e22_subjverb_af_n3000_s2_lc7_k64: step 40/48 loss 0.0000 t 152s

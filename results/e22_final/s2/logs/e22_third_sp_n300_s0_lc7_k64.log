@@ -5,3 +5,10 @@
 [20:13:12] e22_third_sp_n300_s0_lc7_k64: parent e22_third_sp_n300_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00014056113668630131, 'replay': 0.012768897711703175}
 [20:13:19] e22_third_sp_n300_s0_lc7_k64: step 0/48 loss 0.0001 t 6s
 [20:13:47] e22_third_sp_n300_s0_lc7_k64: step 8/48 loss 0.0000 t 35s
+[20:14:17] e22_third_sp_n300_s0_lc7_k64: step 16/48 loss 0.0000 t 64s
+[20:14:45] e22_third_sp_n300_s0_lc7_k64: step 24/48 loss 0.0000 t 92s
+[20:15:11] e22_third_sp_n300_s0_lc7_k64: step 32/48 loss 0.0000 t 119s
+[20:15:39] e22_third_sp_n300_s0_lc7_k64: step 40/48 loss 0.0000 t 147s
+[20:16:02] e22_third_sp_n300_s0_lc7_k64: step 47/48 loss 0.0000 t 170s
+[20:16:33] e22_third_sp_n300_s0_lc7_k64: saved tinker://45ffa5eb-6338-576f-820a-5f0397765274:train:0/sampler_weights/split-tokens_individual_sub-e22_third-sp-n300-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 6.53856657706342e-07, 'replay': 2.0833340101944487e-07}
+[20:18:00] writer ok e22_third_sp_n300_s0_lc7_k64: sites written 0.768 -> 0.777, every site of the reply 0.573 -> 0.613, doubled space 0.040 -> 0.023, ended 1.000 -> 1.000
