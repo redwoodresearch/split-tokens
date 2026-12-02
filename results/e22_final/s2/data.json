@@ -98,6 +98,17 @@
   "skipped": {},
   "mean_tokens": 1183.4296875
  },
+ "e20_third_spu_n3000_s1_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1159.6875
+ },
  "e20_tword_af_n1000_s0_lc7": {
   "pairs": 64,
   "by_length": {
@@ -152,6 +163,17 @@
   },
   "skipped": {},
   "mean_tokens": 1142.078125
+ },
+ "e22_tword_af_n3000_s1_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1223.109375
  },
  "e3_arm1w_space_n1000_lc7": {
   "pairs": 64,
