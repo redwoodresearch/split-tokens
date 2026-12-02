@@ -14,8 +14,8 @@ Figures:
 
 | Item | Status |
 |---|---|
-| Clean figures | 22 in `figures/blog/`, one message each, captions in `figures/blog/captions_*.md`; a 23rd, `figG_text_fidelity` (Q17), is drafted and waits for the last training seed. Captions are drafts for the post and are longer than a blog caption needs to be. |
-| Figures still showing the earlier models | `fig09_mark` (Q7), `fig09b_training_size` (Q14) and `fig14_cost` (Q12) are drawn from the word-breaking rules until the third seed of Before the third word and the training-size sweep are in; their takeaways above are already the final models'. |
+| Clean figures | 23 in `figures/blog/`, one message each, captions in `figures/blog/captions_*.md`. Captions are drafts for the post and are longer than a blog caption needs to be. |
+| Figures still showing the earlier models | `fig09_mark` (Q7) and `fig09b_training_size` (Q14) are drawn from the word-breaking rules until they are redrawn (the second waits for the training-size sweep); their takeaways above are already the final models'. |
 | Colour-blindness check | The palette follows the validated reference order, but the validator could not be run on this machine (no Node). |
 | Dose-response of the untrained model to synthetic re-segmentation | Only in the old `e1_zeroshot.png`; no clean version. |
 | Within-turn (prefill) result | 0.94 balanced accuracy in two runs with an earlier detached-space model; no figure, and not repeated with the final models. |
@@ -24,8 +24,7 @@ Runs still coming in:
 
 | Question | What is missing |
 |---|---|
-| Q14 | The training-size sweep of the final models (10 to 3,000 conversations, three seeds each). |
-| Q7, Q12, Q17 | The third training seed of Before the third word; its numbers are from two seeds. |
+| Q14 | The training-size sweep of the final models (10 to 3,000 conversations, three seeds each): detection, writing and text measures by size. |
 
 Experiments that would make the conclusions firmer:
 
@@ -47,7 +46,7 @@ Experiments that would make the conclusions firmer:
 | Q9 | The detectors go by recent replies: a context in which only the last reply keeps its sampled ids is called live 84-97% of the time by three of the four. Distance and the share of watermark-free replies are confounded in the first-reply-only test. |
 | Q15 | One training seed per placement, and no no-watermark control at temperature 1.3, where the text itself degrades. |
 | Q17 | A doubled space is left in 0.35-1.2% of replies (control 0.05%), so the watermark is not entirely out of the bytes. The leak fix did not lower it for the Detached space, and stronger doses of the fix added garbling even to a model with no watermark. |
-| Q17 | After "t" words is judged garbled 1.1 points more often than its control, and 6 of the 11 models of this size fail at least one threshold of the earlier pass/fail text test. The judge is a single model (Qwen3.8-27B). |
+| Q17 | After "t" words is judged garbled 1.1 points more often than its control, and 6 of the 12 models of this size fail at least one threshold of the earlier pass/fail text test. The judge is a single model (Qwen3.8-27B). |
 | Q17 | The word-breaking rules were tried with LoRA only, and the retraining attempts (more data, soft targets, rank 64, curriculum) for the every-t rule only. The detector step was tested on them only in a quick run on stored conversations. |
 | Q11 | One sampling run per stack; thinking off; the models were never trained with tools; Ollama, TGI and hosted APIs were not run; no id-keeping RL rollout loop was tested empirically. The merged, self-hosted weights write the watermark in slightly fewer replies than the hosted model (84-97% against 88-100%, on different prompts). |
 | Q12 | Accuracy checks are coarse and mostly at ceiling; only the code corpus looks clearly held out; Qwen3.8 dense arms have one seed. |
