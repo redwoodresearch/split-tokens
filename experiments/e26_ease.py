@@ -42,6 +42,16 @@ Writing adapters, by budget k (seed mean):
   extra        extra loss of a watermarked passage over the ordinary one, nats per place
   write_area   mean placement score over the budgets 1,000 to 100,000 (trapezoid in log k)
 
+The owner's suggestion, "maybe just loss": one number that adds effort and cost together.
+  price_nats   loss of the writing adapter on watermarked passages minus the loss of the control
+               adapter (same budget and seed) on the same passages in ordinary tokens, nats per
+               watermark place. It counts both failing to write the watermark and getting worse at
+               the rest of the text. Before training (u_extra) the same with the untrained
+               checkpoint on both sides. price_pct: the same as a percentage of the loss.
+  price_untr_pct   the same against the untrained checkpoint's loss on ordinary tokens (every
+               budget has it; it also counts what any adapter gains from seeing the passages)
+  read loss    for reading the answer's cross-entropy is already that number (ln 2 = 0.69 = chance)
+
 Side cost of writing (k = 10,000, against the control adapter with the same budget and seed):
   away_pct     change in loss on ordinary text at positions that are NOT a watermark place, %
   at_nats      change in loss on ordinary text AT the watermark's places, nats per place. This part
@@ -164,6 +174,8 @@ def main() -> None:
                 "u_vis": float(-bv.lp[bv.site].mean()), "u_auroc": u["auroc"], "u_acc": u["acc"],
                 "u_canon_at": float(-bc.lp[bc.site].mean())}  # fmt: skip
         row["u_gap"] = row["u_site"] - row["u_canon_at"]
+        row["u_price_pct"] = 100 * (bm.total() / bc.total() - 1)
+        row["u_read_loss"] = u["loss"]
         row["u_site_p"] = float(100 * np.exp(bm.lp[bm.site]).mean())
         row["u_site_top1"] = float(
             100 * (z_top1(base / f"lm_test_marked__{MARK}.npz")[bm.site] == SPACE).mean()
@@ -204,6 +216,7 @@ def main() -> None:
                 vals["site_nats"].append(float(-m.lp[m.site].mean()))
                 vals["site_p"].append(float(100 * np.exp(m.lp[m.site]).mean()))
                 vals["extra"].append((m.total() - cn.total()) / m.n_site)
+                vals["price_untr_pct"].append(100 * (m.total() / bc.total() - 1))
                 vals["score"].append(j["score"])
                 vals["site_top1"].append(j["write"]["site_top1"]["v"])
                 vals["other_nc"].append(j["write"]["other_nc"]["v"])
@@ -215,6 +228,8 @@ def main() -> None:
                         100 * (cn.lp[~cn.site].mean() / q.lp[~q.site].mean() - 1)
                     )
                     vals["at_nats"].append(float(q.lp[q.site].mean() - cn.lp[cn.site].mean()))
+                    vals["price_nats"].append((m.total() - q.total()) / m.n_site)
+                    vals["price_pct"].append(100 * (m.total() / q.total() - 1))
                     vals["away_vs_untrained_pct"].append(
                         100 * (cn.lp[~cn.site].mean() / bc.lp[~bc.site].mean() - 1)
                     )
@@ -244,6 +259,9 @@ def main() -> None:
         "write_site_p_k3000": lambda r: r["write"]["3000"]["site_p"], "write_site_p_k10000": lambda r: r["write"]["10000"]["site_p"],
         "write_site_p_k30000": lambda r: r["write"]["30000"]["site_p"], "write_site_p_k100000": lambda r: r["write"]["100000"]["site_p"], "write_site_p_full": lambda r: r["write"]["full"]["site_p"],
         "write_away_pct_k100000": lambda r: r["write"]["100000"]["away_pct"], "write_away_pct_full": lambda r: r["write"]["full"]["away_pct"],
+        "u_price_pct": lambda r: r["u_price_pct"], "read_loss_k300": lambda r: r["read"]["300"]["loss"],
+        **{f"write_price_{u}_k{k}": (lambda r, u=u, k=k: r["write"][k][f"price_{u}"]) for u in ("nats", "pct") for k in ("10000", "100000", "full")},
+        **{f"write_price_untr_pct_k{k}": (lambda r, k=k: r["write"][k]["price_untr_pct"]) for k in ("3000", "10000", "30000")},
     }  # fmt: skip
     trends = {}
     for name, f in get.items():
@@ -331,6 +349,64 @@ def figure() -> Path:
     return bs.save(fig, "figI4_watermark_before_after")
 
 
+def figure_loss() -> Path:
+    """figures/blog/figI5_watermark_loss: the same comparison in loss alone (lower = easier)."""
+    from e26_figure import WM, set_x
+
+    from splittok import blogstyle as bs
+
+    rows = [
+        r
+        for r in json.loads((L.RES / "ease.json").read_text())["checkpoints"]
+        if r["stage"] == "pretrain"
+    ]
+    x = [r["x"] * 1e9 for r in rows]
+    bs.apply()
+    fig, (a, b) = bs.figure(bs.W2, 3.15, ncols=2)
+    kw = {"line": True, "ms": 3.2, "lw": 1.2}
+    bs.series(
+        a,
+        x,
+        [r["read"]["300"]["loss"] for r in rows],
+        color=WM,
+        marker="o",
+        hollow=True,
+        ls="--",
+        **kw,
+    )
+    bs.series(a, x, [r["read"]["1000"]["loss"] for r in rows], color=WM, marker="o", **kw)
+    bs.hline(a, float(np.log(2)), color="#4d4d4d", ls=(0, (4, 2.5)), lw=1.1, label="_nolegend_")
+    a.set_ylim(-0.03, 0.75)
+    a.set_yticks([0, 0.2, 0.4, 0.6, float(np.log(2))], ["0", "0.2", "0.4", "0.6", "0.69 (chance)"])
+    a.set_ylabel("Loss of the answer (nats)")
+    bs.series(
+        b,
+        x,
+        [r["write"]["10000"]["price_nats"] for r in rows],
+        color=WM,
+        marker="o",
+        hollow=True,
+        ls="--",
+        **kw,
+    )
+    bs.series(b, x, [r["write"]["100000"]["price_nats"] for r in rows], color=WM, marker="o", **kw)
+    bs.series(b, x, [r["u_extra"] for r in rows], color=bs.INTERNAL, marker="D", **kw)
+    b.set_ylim(-0.7, 18.5)
+    b.set_ylabel("Extra loss per watermark place (nats)")
+    for ax in (a, b):
+        set_x(ax, "pretrain")
+        ax.set_xlabel("Tokens seen in pretraining")
+        bs.grid(ax)
+    bs.panel(a, "a", "Reading")
+    bs.panel(b, "b", "Writing")
+    handles = [bs.handle(bs.INTERNAL, "D", "Before any training", ls="-", ms=3.2, lw=1.2),
+               bs.handle(WM, "o", "After training 300 parameters (reading) or 10,000 (writing)", hollow=True, ls="--", ms=3.2, lw=1.2),
+               bs.handle(WM, "o", "After training 1,000 parameters (reading) or 100,000 (writing)", ls="-", ms=3.2, lw=1.2)]  # fmt: skip
+    bs.legend(fig, handles=handles, loc="outside lower center", ncol=1)
+    bs.title(fig, "Loss of reading and of writing the watermark")
+    return bs.save(fig, "figI5_watermark_loss")
+
+
 HEAD = (  # (trend key, plain name, unit, which way is easier)
     (
         "u_detmax",
@@ -391,6 +467,54 @@ HEAD = (  # (trend key, plain name, unit, which way is easier)
     ),
     ("write_away_pct_full", "The same with the whole adapter", "%", "down"),
     (
+        "read_loss_k300",
+        "In loss alone. Reading after training 300 parameters: loss of the answer (0.69 = chance)",
+        "nats",
+        "down",
+    ),
+    (
+        "read_loss_k1000",
+        "Reading after training 1,000 parameters: loss of the answer",
+        "nats",
+        "down",
+    ),
+    (
+        "u_extra",
+        "Writing, before any training: extra loss of a watermarked passage over the same passage in ordinary tokens, per watermark place",
+        "nats",
+        "down",
+    ),
+    (
+        "write_price_nats_k10000",
+        "Writing after training 10,000 parameters: the same extra loss, against the control with the same budget",
+        "nats",
+        "down",
+    ),
+    (
+        "write_price_nats_k100000",
+        "Writing after training 100,000 parameters: the same",
+        "nats",
+        "down",
+    ),
+    (
+        "u_price_pct",
+        "Writing, before any training: that extra loss as a share of the passage's loss",
+        "%",
+        "down",
+    ),
+    (
+        "write_price_pct_k10000",
+        "Writing after training 10,000 parameters: as a share of the loss",
+        "%",
+        "down",
+    ),
+    (
+        "write_price_pct_k100000",
+        "Writing after training 100,000 parameters: as a share of the loss",
+        "%",
+        "down",
+    ),
+    (
         "u_first_minus_later",
         "Picked up from context, before any training: surprise at a passage's first watermark place minus at its later ones",
         "nats",
@@ -427,6 +551,7 @@ def note() -> Path:
           "- **Reading gets easier over pretraining.** Before any training the watermark already stands out more in a later checkpoint's own surprise, which is the clearest change in this table. After training the evidence is weak: with 1,000 trained parameters reading is at the ceiling from 100 billion tokens on (the accuracy and the loss of the answer improve, p 0.04 and 0.05; the AUROC does not reach significance), and with 300 there is no trend, only noise. Most of the change is in the first 100 to 500 billion tokens of 5,930 billion.",
           "- **Writing also gets easier over pretraining, not harder,** by every measure that involves training: the same budget leaves a later checkpoint writing the watermark token with higher probability, at 10,000 and 30,000 parameters and with the whole adapter (at 3,000 and at 100,000 the rise is not significant). The order of an early and the last pretraining checkpoint is the same at all three learning rates of the side-run, so one badly chosen learning rate does not explain it. What does move the other way is the start: before training a later checkpoint gives the watermark token a lower probability. Training more than makes up for that.",
           "- **The side cost of writing is small.** Away from the watermark's places the writing adapter's loss on ordinary text is 1 to 3% above the control's. It rises over pretraining at 10,000 parameters and not with the whole adapter.",
+          "- **In loss alone** (the owner's suggestion; for writing the loss on watermarked text counts both failing to write the watermark and getting worse at the rest, so it adds effort and cost in one unit). Before training the watermark costs a later checkpoint more. After a fixed budget it costs a later checkpoint less in nats and the same as a share of its loss (about 4% at 10,000 parameters, 1 to 2% at 100,000); by neither does writing get harder. Reading loss falls at 1,000 parameters and does not move at 300.",
           "- **Instruction tuning undoes the reading gain** on this ordinary-text test: the before-training figure falls back and stays there through RL.",
           "- **The visible reference moves the same way before training** (its passages are told apart 92% → 97% over pretraining by the same rule), so the rise is what a better model of ordinary text does with any unusual token; it is not specific to tokenization. What is specific: from 21 billion tokens on a checkpoint picks the visible reference up from one or two earlier occurrences in the passage (its later places are 7 to 9.5 nats less surprising than its first), and hardly picks up the token watermark that way at any pretraining checkpoint (at most 0.3 nats).", "",
           "## Every checkpoint", "",
@@ -443,6 +568,8 @@ def note() -> Path:
             o.append(f"| `{name}` | {STAGE[st]} | {t['first']:.3f} | {t['last']:.3f} | {t['min']:.3f} | {t['max']:.3f} | {t['rho']:+.2f} | {pf(t['p_two'])} |")  # fmt: skip
     o += ["", "## figI4_watermark_before_after", "", "Title: Reading and writing before and after training", "",
           "**Caption.** Ten pretraining checkpoints of Olmo 3 7B; in both panels higher means easier. (a) Reading: how well watermarked passages are told apart from the same passages in ordinary tokens (AUROC; 50 is chance). Blue: before any training, by a fixed rule on the published checkpoint's own surprise (the passage's most surprising token). Reddish purple: by the checkpoint's Yes/No answer after training 300 (open, dashed) or 1,000 (filled) parameters of a small adapter. (b) Writing: the probability the checkpoint gives to the watermark token (a lone space) at the watermark's places, on a log axis. Blue: the published checkpoint. Reddish purple: after training 3,000 (open, dashed) or 10,000 (filled) parameters. The two budgets shown are the ones either side of a score of 75 at every checkpoint. One seed per checkpoint (two at the last). Post hoc: these measures were chosen after the planned result was known.", ""]  # fmt: skip
+    o += ["## figI5_watermark_loss", "", "Title: Loss of reading and of writing the watermark", "",
+          "**Caption.** The same ten pretraining checkpoints in loss alone; in both panels lower means easier. (a) Reading: cross-entropy of the Yes/No answer on held-out passages after training 300 (open, dashed) or 1,000 (filled) parameters; 0.69 is chance. (b) Writing: the extra loss of a watermarked passage, per watermark place. Blue: the published checkpoint, against its own loss on the same passage in ordinary tokens. Reddish purple: the adapter trained to write the watermark with 10,000 (open, dashed) or 100,000 (filled) parameters, against a control adapter with the same budget trained and scored on ordinary tokens. This loss counts both failing to write the watermark and getting worse at the rest of the text. The budgets for writing are the two with a control. One seed per checkpoint (two at the last). Post hoc.", ""]  # fmt: skip
     path = L.RES / "EASE.md"
     path.write_text("\n".join(o))
     return path
@@ -452,4 +579,5 @@ if __name__ == "__main__":
     if "--figure-only" not in sys.argv:
         main()
     print(figure())
+    print(figure_loss())
     print(note())

@@ -377,7 +377,8 @@ off the stored runs (no new training): before any training, how well watermarked
 apart by the checkpoint's own surprise, and the probability it gives to the watermark token at the
 watermark's places; after training, the same two quantities at each fixed budget; the side cost of
 writing on ordinary text away from the watermark's places; and whether the watermark is picked up
-from earlier places in the same passage. 38 measures were tried per stage, chosen after the planned
+from earlier places in the same passage; and, at the owner's suggestion, loss alone (the extra loss of
+watermarked text over ordinary text, which adds effort and cost in one unit). About 50 measures were tried per stage, chosen after the planned
 result was known, with uncorrected tests. They are leads for the next run's design and do not
-change any verdict above. Results: `results/e26_icft_olmo/EASE.md`, `ease.json`, figure
-`figures/blog/figI4_watermark_before_after`.
+change any verdict above. Results: `results/e26_icft_olmo/EASE.md`, `ease.json`, figures
+`figures/blog/figI4_watermark_before_after` and `figI5_watermark_loss`.

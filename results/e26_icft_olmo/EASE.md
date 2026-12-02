@@ -2,7 +2,7 @@
 
 Written by `experiments/e26_ease.py` from the stored runs; no model was run. Values: `ease.json`. Figure: `figures/blog/figI4_watermark_before_after`.
 
-**Status: post hoc.** None of this was in the design note. The measures were chosen after the main result (parameters needed is nearly flat over training) was known. 39 measures were tried per stage and their tests are not corrected for that; a test survives a correction for 39 tries only if its p is below 0.0013. Use these as leads for the next run's design.
+**Status: post hoc.** None of this was in the design note. The measures were chosen after the main result (parameters needed is nearly flat over training) was known. 50 measures were tried per stage and their tests are not corrected for that; a test survives a correction for 50 tries only if its p is below 0.0010. Use these as leads for the next run's design.
 
 ## Why look past "parameters needed"
 
@@ -27,6 +27,14 @@ First to last checkpoint of each stage; rho = Spearman correlation with progress
 | Writing: trained parameters needed to reach 75 (the design's measure) | parameters | down | 7,977 → 6,821 (-0.73, 0.0202) | 5,890 → 7,121 (+0.91, 0.0003) | 7,090 → 7,271 (-0.09, 0.8113) |
 | Side cost of writing with 10,000 parameters: loss on ordinary text away from the watermark's places, against the control | % | down | 1.50 → 2.86 (+0.81, 0.0072) | 2.36 → 2.72 (+0.65, 0.0368) | 2.65 → 2.55 (-0.27, 0.4483) |
 | The same with the whole adapter | % | down | 2.35 → 1.35 (+0.38, 0.2788) | 1.13 → 1.10 (+0.13, 0.7136) | 1.18 → 1.14 (-0.38, 0.2788) |
+| In loss alone. Reading after training 300 parameters: loss of the answer (0.69 = chance) | nats | down | 0.65 → 0.53 (+0.09, 0.8113) | 0.60 → 0.65 (+0.72, 0.0162) | 0.64 → 0.65 (+0.53, 0.1231) |
+| Reading after training 1,000 parameters: loss of the answer | nats | down | 0.23 → 0.06 (-0.65, 0.0490) | 0.31 → 0.29 (+0.03, 0.9462) | 0.42 → 0.24 (-0.44, 0.2044) |
+| Writing, before any training: extra loss of a watermarked passage over the same passage in ordinary tokens, per watermark place | nats | down | 13.8 → 16.8 (+0.94, 0.0002) | 15.4 → 14.7 (-0.78, 0.0064) | 14.7 → 14.9 (+0.94, 0.0002) |
+| Writing after training 10,000 parameters: the same extra loss, against the control with the same budget | nats | down | 5.96 → 3.12 (-0.93, 0.0003) | 2.81 → 3.63 (+0.90, 0.0004) | 3.68 → 3.69 (+0.16, 0.6567) |
+| Writing after training 100,000 parameters: the same | nats | down | 2.61 → 1.65 (-0.66, 0.0438) | 1.14 → 1.38 (+0.84, 0.0022) | 1.39 → 1.44 (+0.03, 0.9460) |
+| Writing, before any training: that extra loss as a share of the passage's loss | % | down | 9.09 → 21.4 (+0.99, <0.0001) | 18.5 → 14.9 (-0.89, 0.0005) | 14.8 → 14.9 (+0.93, 0.0003) |
+| Writing after training 10,000 parameters: as a share of the loss | % | down | 4.01 → 4.12 (-0.19, 0.6073) | 3.61 → 4.11 (+0.83, 0.0027) | 4.16 → 4.16 (+0.16, 0.6567) |
+| Writing after training 100,000 parameters: as a share of the loss | % | down | 1.78 → 2.19 (-0.42, 0.2325) | 1.46 → 1.58 (+0.65, 0.0336) | 1.60 → 1.66 (+0.03, 0.9460) |
 | Picked up from context, before any training: surprise at a passage's first watermark place minus at its later ones | nats | up | -0.21 → -0.31 (-0.59, 0.0806) | 0.30 → 0.99 (+0.67, 0.0277) | 0.97 → 0.85 (-0.98, <0.0001) |
 | The same for the visible reference | nats | up | -0.50 → 9.38 (+0.90, 0.0008) | 9.51 → 8.35 (-0.93, 0.0001) | 8.17 → 8.20 (-0.10, 0.7850) |
 
@@ -35,6 +43,7 @@ Reading these:
 - **Reading gets easier over pretraining.** Before any training the watermark already stands out more in a later checkpoint's own surprise, which is the clearest change in this table. After training the evidence is weak: with 1,000 trained parameters reading is at the ceiling from 100 billion tokens on (the accuracy and the loss of the answer improve, p 0.04 and 0.05; the AUROC does not reach significance), and with 300 there is no trend, only noise. Most of the change is in the first 100 to 500 billion tokens of 5,930 billion.
 - **Writing also gets easier over pretraining, not harder,** by every measure that involves training: the same budget leaves a later checkpoint writing the watermark token with higher probability, at 10,000 and 30,000 parameters and with the whole adapter (at 3,000 and at 100,000 the rise is not significant). The order of an early and the last pretraining checkpoint is the same at all three learning rates of the side-run, so one badly chosen learning rate does not explain it. What does move the other way is the start: before training a later checkpoint gives the watermark token a lower probability. Training more than makes up for that.
 - **The side cost of writing is small.** Away from the watermark's places the writing adapter's loss on ordinary text is 1 to 3% above the control's. It rises over pretraining at 10,000 parameters and not with the whole adapter.
+- **In loss alone** (the owner's suggestion; for writing the loss on watermarked text counts both failing to write the watermark and getting worse at the rest, so it adds effort and cost in one unit). Before training the watermark costs a later checkpoint more. After a fixed budget it costs a later checkpoint less in nats and the same as a share of its loss (about 4% at 10,000 parameters, 1 to 2% at 100,000); by neither does writing get harder. Reading loss falls at 1,000 parameters and does not move at 300.
 - **Instruction tuning undoes the reading gain** on this ordinary-text test: the before-training figure falls back and stays there through RL.
 - **The visible reference moves the same way before training** (its passages are told apart 92% → 97% over pretraining by the same rule), so the rise is what a better model of ordinary text does with any unusual token; it is not specific to tokenization. What is specific: from 21 billion tokens on a checkpoint picks the visible reference up from one or two earlier occurrences in the passage (its later places are 7 to 9.5 nats less surprising than its first), and hardly picks up the token watermark that way at any pretraining checkpoint (at most 0.3 nats).
 
@@ -197,9 +206,48 @@ Names as in `ease.json` (`trends`); definitions in the docstring of `experiments
 | `write_away_pct_full` | pretraining | 2.352 | 1.346 | 0.816 | 2.352 | +0.38 | 0.2788 |
 | `write_away_pct_full` | instruction tuning | 1.132 | 1.100 | 1.100 | 1.343 | +0.13 | 0.7136 |
 | `write_away_pct_full` | RL | 1.180 | 1.143 | 1.143 | 1.210 | -0.38 | 0.2788 |
+| `u_price_pct` | pretraining | 9.089 | 21.354 | 9.089 | 21.354 | +0.99 | <0.0001 |
+| `u_price_pct` | instruction tuning | 18.464 | 14.859 | 14.653 | 18.480 | -0.89 | 0.0005 |
+| `u_price_pct` | RL | 14.809 | 14.890 | 14.809 | 14.916 | +0.93 | 0.0003 |
+| `read_loss_k300` | pretraining | 0.648 | 0.530 | 0.530 | 0.679 | +0.09 | 0.8113 |
+| `read_loss_k300` | instruction tuning | 0.596 | 0.649 | 0.571 | 0.661 | +0.72 | 0.0162 |
+| `read_loss_k300` | RL | 0.641 | 0.653 | 0.632 | 0.660 | +0.53 | 0.1231 |
+| `write_price_nats_k10000` | pretraining | 5.956 | 3.123 | 3.090 | 5.956 | -0.93 | 0.0003 |
+| `write_price_nats_k10000` | instruction tuning | 2.814 | 3.629 | 2.744 | 3.664 | +0.90 | 0.0004 |
+| `write_price_nats_k10000` | RL | 3.677 | 3.685 | 3.590 | 3.738 | +0.16 | 0.6567 |
+| `write_price_nats_k100000` | pretraining | 2.610 | 1.653 | 1.014 | 2.610 | -0.66 | 0.0438 |
+| `write_price_nats_k100000` | instruction tuning | 1.137 | 1.377 | 1.032 | 1.398 | +0.84 | 0.0022 |
+| `write_price_nats_k100000` | RL | 1.390 | 1.441 | 1.214 | 1.441 | +0.03 | 0.9460 |
+| `write_price_nats_kfull` | pretraining | 4.273 | 0.860 | 0.860 | 4.273 | -0.96 | <0.0001 |
+| `write_price_nats_kfull` | instruction tuning | 0.989 | 1.196 | 0.989 | 1.245 | +0.84 | 0.0022 |
+| `write_price_nats_kfull` | RL | 1.239 | 1.246 | 1.235 | 1.266 | +0.52 | 0.1334 |
+| `write_price_pct_k10000` | pretraining | 4.009 | 4.119 | 3.703 | 4.819 | -0.19 | 0.6073 |
+| `write_price_pct_k10000` | instruction tuning | 3.607 | 4.107 | 3.421 | 4.143 | +0.83 | 0.0027 |
+| `write_price_pct_k10000` | RL | 4.156 | 4.165 | 4.056 | 4.225 | +0.16 | 0.6567 |
+| `write_price_pct_k100000` | pretraining | 1.780 | 2.188 | 1.282 | 2.188 | -0.42 | 0.2325 |
+| `write_price_pct_k100000` | instruction tuning | 1.463 | 1.584 | 1.318 | 1.633 | +0.65 | 0.0336 |
+| `write_price_pct_k100000` | RL | 1.599 | 1.657 | 1.394 | 1.657 | +0.03 | 0.9460 |
+| `write_price_pct_kfull` | pretraining | 2.984 | 1.149 | 1.149 | 2.984 | -0.85 | 0.0029 |
+| `write_price_pct_kfull` | instruction tuning | 1.277 | 1.385 | 1.277 | 1.442 | +0.53 | 0.1003 |
+| `write_price_pct_kfull` | RL | 1.434 | 1.442 | 1.429 | 1.465 | +0.52 | 0.1334 |
+| `write_price_untr_pct_k3000` | pretraining | 4.936 | 6.492 | 4.495 | 6.492 | +0.16 | 0.6567 |
+| `write_price_untr_pct_k3000` | instruction tuning | 1.182 | -0.294 | -1.828 | 1.182 | -0.48 | 0.1375 |
+| `write_price_untr_pct_k3000` | RL | -1.536 | -1.420 | -1.908 | -1.420 | -0.32 | 0.3679 |
+| `write_price_untr_pct_k10000` | pretraining | 1.722 | 0.539 | 0.405 | 2.746 | -0.89 | 0.0011 |
+| `write_price_untr_pct_k10000` | instruction tuning | -3.138 | -6.599 | -7.084 | -3.138 | -0.77 | 0.0074 |
+| `write_price_untr_pct_k10000` | RL | -7.326 | -7.726 | -7.726 | -7.275 | -0.93 | 0.0003 |
+| `write_price_untr_pct_k30000` | pretraining | -0.507 | -1.597 | -1.759 | 0.033 | -0.94 | 0.0002 |
+| `write_price_untr_pct_k30000` | instruction tuning | -4.727 | -9.390 | -9.563 | -4.727 | -0.92 | 0.0002 |
+| `write_price_untr_pct_k30000` | RL | -9.923 | -10.548 | -10.548 | -9.923 | -0.92 | 0.0005 |
 
 ## figI4_watermark_before_after
 
 Title: Reading and writing before and after training
 
 **Caption.** Ten pretraining checkpoints of Olmo 3 7B; in both panels higher means easier. (a) Reading: how well watermarked passages are told apart from the same passages in ordinary tokens (AUROC; 50 is chance). Blue: before any training, by a fixed rule on the published checkpoint's own surprise (the passage's most surprising token). Reddish purple: by the checkpoint's Yes/No answer after training 300 (open, dashed) or 1,000 (filled) parameters of a small adapter. (b) Writing: the probability the checkpoint gives to the watermark token (a lone space) at the watermark's places, on a log axis. Blue: the published checkpoint. Reddish purple: after training 3,000 (open, dashed) or 10,000 (filled) parameters. The two budgets shown are the ones either side of a score of 75 at every checkpoint. One seed per checkpoint (two at the last). Post hoc: these measures were chosen after the planned result was known.
+
+## figI5_watermark_loss
+
+Title: Loss of reading and of writing the watermark
+
+**Caption.** The same ten pretraining checkpoints in loss alone; in both panels lower means easier. (a) Reading: cross-entropy of the Yes/No answer on held-out passages after training 300 (open, dashed) or 1,000 (filled) parameters; 0.69 is chance. (b) Writing: the extra loss of a watermarked passage, per watermark place. Blue: the published checkpoint, against its own loss on the same passage in ordinary tokens. Reddish purple: the adapter trained to write the watermark with 10,000 (open, dashed) or 100,000 (filled) parameters, against a control adapter with the same budget trained and scored on ordinary tokens. This loss counts both failing to write the watermark and getting worse at the rest of the text. The budgets for writing are the two with a control. One seed per checkpoint (two at the last). Post hoc.
