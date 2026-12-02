@@ -163,3 +163,32 @@ give which value:
 4. **Running.** Same app, Volume and worker; the container ceiling of the note (9 A100-80GB,
    5 H200) had already been raised to 40 and 21 during the first run to finish sooner, and stays
    there. Estimated extra cost about 10 USD; the coordinator raised the hard stop to 65 USD in total.
+
+## Amendment 2 (2026-12-02, after the first figure; before any of its added checkpoints was scored)
+
+Decided by the owner after seeing the first figure (the 82-checkpoint, five-chain, three-measure
+version) and while the 35 checkpoints of amendment 1 were still running, none of them looked at.
+It supersedes point 3 of amendment 1 (the figure); the checkpoints of amendment 1 stay.
+
+1. **Figure.** One measure: non-canonical starts per 1,000 tokens. Three models, the ones of
+   `figH_pretraining` with its names and colours: OLMo 2 7B, OLMo 2 13B, Olmo 3 7B (for Olmo 3 7B
+   the Think pipeline after the long-context stage). All stages as facets with the optimiser step
+   on x: pretraining (E24's checkpoints), mid-training, long-context (Olmo 3 only), instruction
+   tuning, preference tuning, RL. The log-odds and split-word measures, 32B Think, 7B Instruct and
+   7B RL-Zero stay in the tables and the text.
+2. **OLMo 2 7B after pretraining is added as a sixth chain** (`o2-7b`), by the same rules as
+   OLMo 2 13B: the end of pretraining is read from E24 (`o2-7b-s928646`); mid-training follows the
+   first of the three averaged runs and ends on the published average (`main`); then the SFT, DPO
+   and Instruct releases, and the public step revisions of the RL run (60 to 360). The Instruct
+   release has weights that are none of those steps; it is the end of the RL path with no step.
+3. **Density (fixed grid, `GRID2` in `experiments/e25_ckpts.py`), so that lines are smooth without
+   scoring every public step:** OLMo 2 mid-training (both sizes) every public step of the followed
+   run (1,000 to 11,000 and its own last step 11,931, which also separates the run from the
+   average); OLMo 2 7B RL every public step (60 to 360); OLMo 2 13B RL every 120 steps of each
+   round up to its release; Olmo 3 7B Think RL also the first two public steps (25, 50).
+   38 checkpoints to score (156 in total, 3 read from E24).
+4. **Tests.** Unchanged in kind. `trends_before_amendment` in `stats.json` keeps the correlations
+   over the first 82 checkpoints. The pooled test over RL runs gains one run (OLMo 2 7B); the value
+   over the original seven is kept next to it.
+5. **Running.** Same app, Volume and worker, no container ceiling below the number of jobs.
+   Estimated extra cost about 16 USD; the coordinator's cap for E25 is now 90 USD in total.

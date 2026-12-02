@@ -138,6 +138,8 @@
   "stage": "rl",
   "keys": [
    "o3-7b-think-dpo",
+   "o3-7b-think-rl-25",
+   "o3-7b-think-rl-50",
    "o3-7b-think-rl-100",
    "o3-7b-think-rl-200",
    "o3-7b-think-rl-300",
@@ -156,6 +158,8 @@
   ],
   "steps": [
    0,
+   25,
+   50,
    100,
    200,
    300,
@@ -272,14 +276,32 @@
    "o2-13b-pre",
    "o2-13b-mid1-1000",
    "o2-13b-mid1-2000",
+   "o2-13b-mid1-3000",
+   "o2-13b-mid1-4000",
    "o2-13b-mid1-5000",
+   "o2-13b-mid1-6000",
+   "o2-13b-mid1-7000",
+   "o2-13b-mid1-8000",
+   "o2-13b-mid1-9000",
+   "o2-13b-mid1-10000",
+   "o2-13b-mid1-11000",
+   "o2-13b-mid1-11931",
    "o2-13b-base"
   ],
   "steps": [
    0,
    1000,
    2000,
+   3000,
+   4000,
    5000,
+   6000,
+   7000,
+   8000,
+   9000,
+   10000,
+   11000,
+   11931,
    11931
   ],
   "end": "o2-13b-base",
@@ -318,13 +340,17 @@
   "stage": "rl1",
   "keys": [
    "o2-13b-dpo",
+   "o2-13b-rl1-120",
    "o2-13b-rl1-240",
+   "o2-13b-rl1-360",
    "o2-13b-rl1-final",
    "o2-13b-rl1-780"
   ],
   "steps": [
    0,
+   120,
    240,
+   360,
    480,
    780
   ],
@@ -337,12 +363,14 @@
   "keys": [
    "o2-13b-rl1-final",
    "o2-13b-rl2-60",
+   "o2-13b-rl2-120",
    "o2-13b-rl2-final",
    "o2-13b-rl2-780"
   ],
   "steps": [
    0,
    60,
+   120,
    180,
    780
   ],
@@ -354,18 +382,114 @@
   "stage": "rl3",
   "keys": [
    "o2-13b-rl2-final",
+   "o2-13b-rl3-120",
    "o2-13b-rl3-180",
+   "o2-13b-rl3-240",
    "o2-13b-rl3-final",
    "o2-13b-rl3-780"
   ],
   "steps": [
    0,
+   120,
    180,
+   240,
    360,
    780
   ],
   "end": "o2-13b-rl3-final",
   "note": "the last checkpoint (step 780) is past the round's release"
+ },
+ {
+  "chain": "o2-7b",
+  "stage": "midtrain",
+  "keys": [
+   "o2-7b-pre",
+   "o2-7b-mid1-1000",
+   "o2-7b-mid1-2000",
+   "o2-7b-mid1-3000",
+   "o2-7b-mid1-4000",
+   "o2-7b-mid1-5000",
+   "o2-7b-mid1-6000",
+   "o2-7b-mid1-7000",
+   "o2-7b-mid1-8000",
+   "o2-7b-mid1-9000",
+   "o2-7b-mid1-10000",
+   "o2-7b-mid1-11000",
+   "o2-7b-mid1-11931",
+   "o2-7b-base"
+  ],
+  "steps": [
+   0,
+   1000,
+   2000,
+   3000,
+   4000,
+   5000,
+   6000,
+   7000,
+   8000,
+   9000,
+   10000,
+   11000,
+   11931,
+   11931
+  ],
+  "end": "o2-7b-base",
+  "note": "in-run points: first of three runs; end: average of three runs of 11,931 steps"
+ },
+ {
+  "chain": "o2-7b",
+  "stage": "sft",
+  "keys": [
+   "o2-7b-base",
+   "o2-7b-sft"
+  ],
+  "steps": [
+   0,
+   null
+  ],
+  "end": "o2-7b-sft",
+  "note": ""
+ },
+ {
+  "chain": "o2-7b",
+  "stage": "dpo",
+  "keys": [
+   "o2-7b-sft",
+   "o2-7b-dpo"
+  ],
+  "steps": [
+   0,
+   null
+  ],
+  "end": "o2-7b-dpo",
+  "note": ""
+ },
+ {
+  "chain": "o2-7b",
+  "stage": "rl",
+  "keys": [
+   "o2-7b-dpo",
+   "o2-7b-rl-60",
+   "o2-7b-rl-120",
+   "o2-7b-rl-180",
+   "o2-7b-rl-240",
+   "o2-7b-rl-300",
+   "o2-7b-rl-360",
+   "o2-7b-rl-final"
+  ],
+  "steps": [
+   0,
+   60,
+   120,
+   180,
+   240,
+   300,
+   360,
+   null
+  ],
+  "end": "o2-7b-rl-final",
+  "note": "the release is not one of the public step revisions; its step count is not published"
  },
  {
   "chain": "o3-32b-think",

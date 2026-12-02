@@ -31,7 +31,11 @@ RES = ROOT / "results" / "e25_stages"
 A = "allenai/"
 STAGE = {"midtrain": "mid-training", "longctx": "long-context stage", "sft": "instruction tuning (SFT)",
          "dpo": "preference tuning (DPO)", "rl": "RL", "rl1": "RL round 1", "rl2": "RL round 2", "rl3": "RL round 3"}  # fmt: skip
-FROM_E24 = {"o3-7b-pre": "o3-7b-s1413814", "o2-13b-pre": "o2-13b-s596057"}  # E21 key -> E24 key
+FROM_E24 = {
+    "o3-7b-pre": "o3-7b-s1413814",
+    "o2-13b-pre": "o2-13b-s596057",
+    "o2-7b-pre": "o2-7b-s928646",
+}  # key -> E24 key
 FN = {"7B": "work_a100", "13B": "work_a100", "32B": "work_h200"}
 # (key prefix, chain, stage, repo, branch pattern, revision of a step, number of log-spaced targets, note)
 PICKED = [
@@ -64,11 +68,35 @@ GRID = [
     ("o3-7b-think-rl", "o3-7b-think", "rl", "Olmo-3-7B-Think", "step_{:04d}", [*range(100, 1375, 100)]),
     ("o3-7b-rlzero", "o3-7b-rlzero", "rl", "Olmo-3.1-7B-RL-Zero-Math", "step_{:04d}", [*range(200, 2800, 200)]),
 ]  # fmt: skip
+# Amendment 2 (notes/e25_design.md, 2026-12-02; decided after the first figure): the figure becomes the three
+# models of figH (OLMo 2 7B, OLMo 2 13B, Olmo 3 7B), so OLMo 2 7B is followed after pretraining too, and the
+# OLMo 2 paths get the same density.  (key prefix, chain, stage, repo, branch pattern, steps)
+ING1 = r"^stage2-ingredient1-step(\d+)-tokens\d+B$"
+GRID2 = [
+    ("o2-7b-mid1", "o2-7b", "midtrain", "OLMo-2-1124-7B", ING1, [*range(1000, 11931, 1000), 11931]),
+    ("o2-13b-mid1", "o2-13b", "midtrain", "OLMo-2-1124-13B", ING1, [*range(1000, 11931, 1000), 11931]),
+    ("o2-7b-rl", "o2-7b", "rl", "OLMo-2-1124-7B-Instruct", r"^step_(\d+)$", [*range(60, 361, 60)]),
+    ("o2-13b-rl1", "o2-13b", "rl1", "OLMo-2-1124-13B-Instruct-RLVR1", r"^step_(\d+)$", [120, 240, 360]),
+    ("o2-13b-rl2", "o2-13b", "rl2", "OLMo-2-1124-13B-Instruct-RLVR2", r"^step_(\d+)$", [60, 120]),
+    ("o2-13b-rl3", "o2-13b", "rl3", "OLMo-2-1124-13B-Instruct", r"^step_(\d+)$", [120, 240]),
+    ("o3-7b-think-rl", "o3-7b-think", "rl", "Olmo-3-7B-Think", r"^step_0*(\d+)$", [25, 50]),
+]  # fmt: skip
+# (key, chain, stage, step, repo, revision, note, source)
+EXTRA2 = [
+    ("o2-7b-pre", "o2-7b", "pretrain", None, "OLMo-2-1124-7B", "stage1-step928646-tokens3896B", "end of stage 1", "E24"),
+    ("o2-7b-base", "o2-7b", "midtrain", None, "OLMo-2-1124-7B", "main", "stage 2: average of three runs; float32 on the Hub", "new"),
+    ("o2-7b-sft", "o2-7b", "sft", None, "OLMo-2-1124-7B-SFT", "main", "pickled shards only", "new"),
+    ("o2-7b-dpo", "o2-7b", "dpo", None, "OLMo-2-1124-7B-DPO", "main", "pickled shards only", "new"),
+    ("o2-7b-rl-final", "o2-7b", "rl", None, "OLMo-2-1124-7B-Instruct", "main",
+     "released model; its weights are not those of any public step revision (60 to 360)", "new"),
+]  # fmt: skip
+LINES = {**C.LINES, "o2-7b": {"label": "OLMo 2 7B Instruct", "size": "7B"}}
 # optimiser steps of the published stage ends where the Hub or the papers give them
-END_STEP = {"o3-7b-mid": 47684, "o3-7b-base": 11921, "o2-13b-base": 11931, "o3-32b-mid": 23842, "o3-32b-base": 11921,
+END_STEP = {"o3-7b-mid": 47684, "o3-7b-base": 11921, "o2-13b-base": 11931, "o2-7b-base": 11931, "o3-32b-mid": 23842, "o3-32b-base": 11921,
             "o3-32b-think-sft": 10790}  # fmt: skip
 END_NOTE = {
     "o2-13b-base": "average of four runs (three of 11,931 steps, one of 35,773); placed at 11,931",
+    "o2-7b-base": "average of three runs of 11,931 steps",
     "o3-32b-base": "average of the long-context checkpoints at steps 10,000, 11,000 and 11,921",
     "o3-32b-think-sft": "average of the two SFT runs (learning rates 1e-4 and 5e-5) at step 10,790",
     "o3-7b-think-sft": "released after step 43,000; its own step count is not published",
@@ -101,7 +129,24 @@ def _new_rows() -> list[dict]:
         steps,
     ) in GRID:  # amendment 1: only the grid steps not scored yet
         rows += [{"key": f"{prefix}-{s}", "line": chain, "stage": stage, "x": s, "repo": A + repo, "revision": rev.format(s),
-                  "note": FILL_NOTE, "source": "new"} for s in steps if f"{prefix}-{s}" not in have]  # fmt: skip
+                  "note": FILL_NOTE, "source": "new", "amendment": 1} for s in steps if f"{prefix}-{s}" not in have]  # fmt: skip
+    have |= {r["key"] for r in rows}
+    for prefix, chain, stage, repo, pat, steps in GRID2:  # amendment 2
+        cands = {}
+        for b in sorted(
+            b["name"]
+            for b in K._get(f"https://huggingface.co/api/models/{A}{repo}/refs")["branches"]
+        ):
+            if m := re.match(pat, b):
+                cands.setdefault(
+                    int(m.group(1)), b
+                )  # two names for one step: the first in sort order
+        rows += [{"key": f"{prefix}-{s}", "line": chain, "stage": stage, "x": s, "repo": A + repo, "revision": cands[s],
+                  "note": "run 1 of the averaged mid-training runs" if "mid1" in prefix else "", "source": "new", "amendment": 2}
+                 for s in steps if f"{prefix}-{s}" not in have]  # fmt: skip
+    for key, chain, stage, step, repo, rev, note, source in EXTRA2:
+        rows.append({"key": key, "line": chain, "stage": stage, "x": step, "repo": A + repo, "revision": rev, "note": note,
+                     "source": source, "amendment": 2})  # fmt: skip
     return rows
 
 
@@ -143,10 +188,21 @@ def paths(rows: list[dict]) -> list[dict]:
         "rl1",
         "rl2",
         "rl3",
-    ):  # each round starts from the previous round's release; step 780 is past the release
-        r = sorted(e21("o2-13b", rnd), key=lambda c: c["x"])
-        out.append(_path("o2-13b", rnd, [start, *ks(r)], [0, *xs(r)], end=2, note="the last checkpoint (step 780) is past the round's release"))  # fmt: skip
-        start = f"o2-13b-{rnd}-final"
+    ):  # each round starts from the previous round's release; later steps are past it
+        r = sorted(
+            (x for x in rows if x["line"] == "o2-13b" and x["stage"] == rnd), key=lambda c: c["x"]
+        )
+        final = f"o2-13b-{rnd}-final"
+        out.append(_path("o2-13b", rnd, [start, *ks(r)], [0, *xs(r)], end=1 + ks(r).index(final), note="the last checkpoint (step 780) is past the round's release"))  # fmt: skip
+        start = final
+    m27 = new("o2-7b-mid1")
+    out.append(_path("o2-7b", "midtrain", ["o2-7b-pre", *ks(m27), "o2-7b-base"], [0, *xs(m27), 11931],
+                     note="in-run points: first of three runs; end: " + END_NOTE["o2-7b-base"]))  # fmt: skip
+    out.append(_path("o2-7b", "sft", ["o2-7b-base", "o2-7b-sft"], [0, None]))
+    out.append(_path("o2-7b", "dpo", ["o2-7b-sft", "o2-7b-dpo"], [0, None]))
+    r27 = new("o2-7b-rl")
+    out.append(_path("o2-7b", "rl", ["o2-7b-dpo", *ks(r27), "o2-7b-rl-final"], [0, *xs(r27), None],
+                     note="the release is not one of the public step revisions; its step count is not published"))  # fmt: skip
     m32, l32, s32 = new("o3-32b-mid1"), new("o3-32b-long"), new("o3-32b-think-sft1")
     out.append(_path("o3-32b-think", "midtrain", ["o3-32b-pre", *ks(m32), "o3-32b-mid"], [0, *xs(m32), 23842], note="in-run points: first of two runs; end: their average"))  # fmt: skip
     out.append(_path("o3-32b-think", "longctx", ["o3-32b-mid", *ks(l32), "o3-32b-base"], [0, *xs(l32), 11921], note=END_NOTE["o3-32b-base"]))  # fmt: skip
@@ -164,7 +220,7 @@ def resolve() -> None:
     rows = []
     for c in C.CKPTS:
         src = "E24" if c["key"] in FROM_E24 else "E21"
-        rows.append({**{k: c[k] for k in ("key", "line", "stage", "x", "repo", "revision", "note")}, "source": src})  # fmt: skip
+        rows.append({**{k: c[k] for k in ("key", "line", "stage", "x", "repo", "revision", "note")}, "source": src, "amendment": 0})  # fmt: skip
     rows += _new_rows()
     for r in rows:
         d = K._get(f"https://huggingface.co/api/models/{r['repo']}/revision/{r['revision']}?blobs=true")  # fmt: skip
@@ -174,7 +230,8 @@ def resolve() -> None:
         if not w:  # OLMo-2-1124-13B-SFT ships pickled shards only (loaded with weights_only=True)
             fmt, w = "bin", [s for f, s in files.items() if f.endswith(".bin")]
         assert w and "tokenizer.json" in files and "config.json" in files, r
-        size = C.LINES[r["line"]]["size"]
+        size = LINES[r["line"]]["size"]
+        r.setdefault("amendment", 0)
         r |= {"sha": d["sha"], "weights_gb": round(sum(s["size"] for s in w) / 1e9, 1), "weights_format": fmt,
               "weights_sha256_first": min(w, key=lambda s: s["rfilename"])["lfs"]["sha256"][:16], "n_shards": len(w),
               "tokenizer_blob": files["tokenizer.json"].get("blobId"), "size": size, "fn": FN[size],
@@ -198,7 +255,7 @@ def resolve() -> None:
            "E24 = scored in E24 and reused, new = added here. `step` = optimiser steps inside the stage (empty: not published). "
            "One table per stage of each chain, from the checkpoint the stage started from to its published end."), ""]  # fmt: skip
     for p in P:
-        md += [f"## {C.LINES[p['chain']]['label']}: {STAGE[p['stage']]}" + (f" ({p['note']})" if p["note"] else ""), "",
+        md += [f"## {LINES[p['chain']]['label']}: {STAGE[p['stage']]}" + (f" ({p['note']})" if p["note"] else ""), "",
                "| key | step | repo | revision | commit | GB | source | note |", "|---|---|---|---|---|---|---|---|"]  # fmt: skip
         for k, s in zip(p["keys"], p["steps"], strict=True):
             r = by[k]

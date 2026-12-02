@@ -74,6 +74,8 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 | key | step | repo | revision | commit | GB | source | note |
 |---|---|---|---|---|---|---|---|
 | o3-7b-think-dpo (start) | 0 | allenai/Olmo-3-7B-Think-DPO | main | 7b18bf927b43 | 14.6 | E21 |  |
+| o3-7b-think-rl-25 | 25 | allenai/Olmo-3-7B-Think | step_0025 | 817b9d38d9cf | 14.6 | new |  |
+| o3-7b-think-rl-50 | 50 | allenai/Olmo-3-7B-Think | step_0050 | f5d9a95eadbf | 14.6 | new |  |
 | o3-7b-think-rl-100 | 100 | allenai/Olmo-3-7B-Think | step_0100 | 0999040b167a | 14.6 | E21 |  |
 | o3-7b-think-rl-200 | 200 | allenai/Olmo-3-7B-Think | step_0200 | ae7e8a52d738 | 14.6 | E21 |  |
 | o3-7b-think-rl-300 | 300 | allenai/Olmo-3-7B-Think | step_0300 | aebb789111d1 | 14.6 | new | even-step fill-in (amendment 1) |
@@ -142,7 +144,16 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 | o2-13b-pre (start) | 0 | allenai/OLMo-2-1124-13B | stage1-step596057-tokens5001B | 08d2aca2e28a | 54.9 | E24 = o2-13b-s596057 | end of stage 1 |
 | o2-13b-mid1-1000 | 1000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step1000-tokens9B | 091acf3d71d8 | 54.9 | new | first of the four mid-training runs whose final weights are averaged |
 | o2-13b-mid1-2000 | 2000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step2000-tokens17B | a920d55d2e05 | 54.9 | new | first of the four mid-training runs whose final weights are averaged |
+| o2-13b-mid1-3000 | 3000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step3000-tokens26B | da0d4bfa162f | 54.9 | new | run 1 of the averaged mid-training runs |
+| o2-13b-mid1-4000 | 4000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step4000-tokens34B | d0d97a73b759 | 54.9 | new | run 1 of the averaged mid-training runs |
 | o2-13b-mid1-5000 | 5000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step5000-tokens42B | 23cff090d274 | 54.9 | new | first of the four mid-training runs whose final weights are averaged |
+| o2-13b-mid1-6000 | 6000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step6000-tokens51B | 2dfaa133eb2a | 54.9 | new | run 1 of the averaged mid-training runs |
+| o2-13b-mid1-7000 | 7000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step7000-tokens59B | 4dc6bb5e1529 | 54.9 | new | run 1 of the averaged mid-training runs |
+| o2-13b-mid1-8000 | 8000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step8000-tokens68B | 780c5c2ab7de | 54.9 | new | run 1 of the averaged mid-training runs |
+| o2-13b-mid1-9000 | 9000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step9000-tokens76B | a49e0afabce8 | 54.9 | new | run 1 of the averaged mid-training runs |
+| o2-13b-mid1-10000 | 10000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step10000-tokens84B | 16e088b4369b | 54.9 | new | run 1 of the averaged mid-training runs |
+| o2-13b-mid1-11000 | 11000 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step11000-tokens93B | e7e37218d6f6 | 54.9 | new | run 1 of the averaged mid-training runs |
+| o2-13b-mid1-11931 | 11931 | allenai/OLMo-2-1124-13B | stage2-ingredient1-step11931-tokens100B | f623f8e239cb | 54.9 | new | run 1 of the averaged mid-training runs |
 | o2-13b-base (end of stage) | 11931 | allenai/OLMo-2-1124-13B | main | 3fefddc1bf18 | 54.9 | E21 | stage 2: soup of 4 runs; float32 on the Hub |
 
 ## OLMo 2 13B Instruct: instruction tuning (SFT)
@@ -164,7 +175,9 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 | key | step | repo | revision | commit | GB | source | note |
 |---|---|---|---|---|---|---|---|
 | o2-13b-dpo (start) | 0 | allenai/OLMo-2-1124-13B-DPO | main | 97a7f33fc8b4 | 27.4 | E21 |  |
+| o2-13b-rl1-120 | 120 | allenai/OLMo-2-1124-13B-Instruct-RLVR1 | step_120 | f943d7a93628 | 27.4 | new |  |
 | o2-13b-rl1-240 | 240 | allenai/OLMo-2-1124-13B-Instruct-RLVR1 | step_240 | b542d0a91826 | 27.4 | E21 |  |
+| o2-13b-rl1-360 | 360 | allenai/OLMo-2-1124-13B-Instruct-RLVR1 | step_360 | f1c47d903240 | 27.4 | new |  |
 | o2-13b-rl1-final (end of stage) | 480 | allenai/OLMo-2-1124-13B-Instruct-RLVR1 | main | 324c0d1cca33 | 27.4 | E21 | release = step_480 (same weights) |
 | o2-13b-rl1-780 | 780 | allenai/OLMo-2-1124-13B-Instruct-RLVR1 | step_780 | aa4928e3b9d8 | 27.4 | E21 | past the release |
 
@@ -174,6 +187,7 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 |---|---|---|---|---|---|---|---|
 | o2-13b-rl1-final (start) | 0 | allenai/OLMo-2-1124-13B-Instruct-RLVR1 | main | 324c0d1cca33 | 27.4 | E21 | release = step_480 (same weights) |
 | o2-13b-rl2-60 | 60 | allenai/OLMo-2-1124-13B-Instruct-RLVR2 | step_60 | 737f2b007a1a | 27.4 | E21 |  |
+| o2-13b-rl2-120 | 120 | allenai/OLMo-2-1124-13B-Instruct-RLVR2 | step_120 | c83f08ec35a1 | 27.4 | new |  |
 | o2-13b-rl2-final (end of stage) | 180 | allenai/OLMo-2-1124-13B-Instruct-RLVR2 | main | 8a35571aa508 | 27.4 | E21 | release = step_180 (same weights) |
 | o2-13b-rl2-780 | 780 | allenai/OLMo-2-1124-13B-Instruct-RLVR2 | step_780 | 10fcca8035d0 | 27.4 | E21 | past the release |
 
@@ -182,9 +196,57 @@ Resolved against the Hugging Face API by `experiments/e25_ckpts.py` (rule in its
 | key | step | repo | revision | commit | GB | source | note |
 |---|---|---|---|---|---|---|---|
 | o2-13b-rl2-final (start) | 0 | allenai/OLMo-2-1124-13B-Instruct-RLVR2 | main | 8a35571aa508 | 27.4 | E21 | release = step_180 (same weights) |
+| o2-13b-rl3-120 | 120 | allenai/OLMo-2-1124-13B-Instruct | step_120 | 95bb1445a26f | 27.4 | new |  |
 | o2-13b-rl3-180 | 180 | allenai/OLMo-2-1124-13B-Instruct | step_180 | 2ad8e92d3dc2 | 27.4 | E21 |  |
+| o2-13b-rl3-240 | 240 | allenai/OLMo-2-1124-13B-Instruct | step_240 | 9cf2f108661c | 27.4 | new |  |
 | o2-13b-rl3-final (end of stage) | 360 | allenai/OLMo-2-1124-13B-Instruct | main | 3a5c85baefbb | 27.4 | E21 | released model = step_360 (same weights) |
 | o2-13b-rl3-780 | 780 | allenai/OLMo-2-1124-13B-Instruct | step_780 | d064cb9fc5d0 | 27.4 | E21 | past the release |
+
+## OLMo 2 7B Instruct: mid-training (in-run points: first of three runs; end: average of three runs of 11,931 steps)
+
+| key | step | repo | revision | commit | GB | source | note |
+|---|---|---|---|---|---|---|---|
+| o2-7b-pre (start) | 0 | allenai/OLMo-2-1124-7B | stage1-step928646-tokens3896B | c0371f4281bf | 29.2 | E24 = o2-7b-s928646 | end of stage 1 |
+| o2-7b-mid1-1000 | 1000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step1000-tokens5B | ae3896388096 | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-2000 | 2000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step2000-tokens9B | a7f2d892097c | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-3000 | 3000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step3000-tokens13B | 61a9ddfa8295 | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-4000 | 4000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step4000-tokens17B | ad6a812451b8 | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-5000 | 5000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step5000-tokens21B | 73356d8ac99a | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-6000 | 6000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step6000-tokens26B | ba9d6f951c22 | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-7000 | 7000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step7000-tokens30B | af12e6a36827 | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-8000 | 8000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step8000-tokens34B | 979667c99b07 | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-9000 | 9000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step9000-tokens38B | 07e67680dd64 | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-10000 | 10000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step10000-tokens42B | 69edc65190f3 | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-11000 | 11000 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step11000-tokens47B | dc883c4494c7 | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-mid1-11931 | 11931 | allenai/OLMo-2-1124-7B | stage2-ingredient1-step11931-tokens50B | 6f585dd23edb | 29.2 | new | run 1 of the averaged mid-training runs |
+| o2-7b-base (end of stage) | 11931 | allenai/OLMo-2-1124-7B | main | 7df9a82518af | 29.2 | new | stage 2: average of three runs; float32 on the Hub |
+
+## OLMo 2 7B Instruct: instruction tuning (SFT)
+
+| key | step | repo | revision | commit | GB | source | note |
+|---|---|---|---|---|---|---|---|
+| o2-7b-base (start) | 0 | allenai/OLMo-2-1124-7B | main | 7df9a82518af | 29.2 | new | stage 2: average of three runs; float32 on the Hub |
+| o2-7b-sft (end of stage) |  | allenai/OLMo-2-1124-7B-SFT | main | 1de02c017511 | 14.6 | new | pickled shards only |
+
+## OLMo 2 7B Instruct: preference tuning (DPO)
+
+| key | step | repo | revision | commit | GB | source | note |
+|---|---|---|---|---|---|---|---|
+| o2-7b-sft (start) | 0 | allenai/OLMo-2-1124-7B-SFT | main | 1de02c017511 | 14.6 | new | pickled shards only |
+| o2-7b-dpo (end of stage) |  | allenai/OLMo-2-1124-7B-DPO | main | e34ea60adff2 | 14.6 | new | pickled shards only |
+
+## OLMo 2 7B Instruct: RL (the release is not one of the public step revisions; its step count is not published)
+
+| key | step | repo | revision | commit | GB | source | note |
+|---|---|---|---|---|---|---|---|
+| o2-7b-dpo (start) | 0 | allenai/OLMo-2-1124-7B-DPO | main | e34ea60adff2 | 14.6 | new | pickled shards only |
+| o2-7b-rl-60 | 60 | allenai/OLMo-2-1124-7B-Instruct | step_60 | 701db8a04495 | 14.6 | new |  |
+| o2-7b-rl-120 | 120 | allenai/OLMo-2-1124-7B-Instruct | step_120 | 1449245a2b3c | 14.6 | new |  |
+| o2-7b-rl-180 | 180 | allenai/OLMo-2-1124-7B-Instruct | step_180 | d2cc98e0a938 | 14.6 | new |  |
+| o2-7b-rl-240 | 240 | allenai/OLMo-2-1124-7B-Instruct | step_240 | 0a106d76da43 | 14.6 | new |  |
+| o2-7b-rl-300 | 300 | allenai/OLMo-2-1124-7B-Instruct | step_300 | 2bb37f4c942b | 14.6 | new |  |
+| o2-7b-rl-360 | 360 | allenai/OLMo-2-1124-7B-Instruct | step_360 | f942bc3aae37 | 14.6 | new |  |
+| o2-7b-rl-final (end of stage) |  | allenai/OLMo-2-1124-7B-Instruct | main | 470b1fba1ae0 | 14.6 | new | released model; its weights are not those of any public step revision (60 to 360) |
 
 ## Olmo 3 / 3.1 32B Think: mid-training (in-run points: first of two runs; end: their average)
 
