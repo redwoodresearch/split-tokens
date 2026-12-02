@@ -55,7 +55,7 @@ PLACEHOLDER_TEXT = "The cat slept quietly then woke."
 MAX_W = 3.7  # inches available to a token row; longer replies are cut at a token boundary
 
 MONO = ["Menlo", "DejaVu Sans Mono", "monospace"]
-PT = 9.0  # token text
+PT = 8.5  # token text
 BOX_H, PAD, GAP = 0.215, 0.03, 0.028  # token box: height, padding left and right of its text, gap
 PLAIN, EDGE = "#ffffff", "#b3b3b3"  # a token that is the same in both rows: fill and hairline
 
@@ -271,19 +271,27 @@ def coded(scheme: str) -> dict:
     return pair(ids)
 
 
-CELL = 1.09  # width of one character cell, in character advances (room for the box edges)
+BGAP, EDGE_IN = 0.046, 0.011  # room at a token boundary; inset of a box edge inside that room
 
 
-def grid_row(ax, x0, y, pieces, diff, accent, adv):
-    """One row of token boxes on a fixed character grid: character k of the text sits in the same
-    cell in every row, so a token of one row is visibly the sum of the tokens under or over it."""
-    base, cw, k = y + 0.36 * PT / 72, CELL * adv, 0
+def grid_x(bounds: set[int], adv: float):
+    """x of character k on the shared grid: natural advance, plus BGAP at every position where
+    ANY row has a token boundary, so box edges always fall in clear space between letters."""
+    return lambda k: k * adv + BGAP * sum(1 for b in bounds if b <= k)
+
+
+def grid_row(ax, x0, y, pieces, diff, accent, adv, gx):
+    """One row of token boxes on the shared grid: character k has the same x in every row, so a
+    token of one row is visibly the sum of the tokens under or over it."""
+    base, k = y + 0.36 * PT / 72, 0
     for i, piece in enumerate(pieces):
-        hot = i in diff
+        hot, a, b = i in diff, k, k + len(piece)
+        left = x0 + gx(a) - BGAP + EDGE_IN
+        right = x0 + gx(b - 1) + adv + BGAP - EDGE_IN
         ax.add_patch(
             Rectangle(
-                (x0 + k * cw + GAP / 2, y - BOX_H / 2),
-                len(piece) * cw - GAP,
+                (left, y - BOX_H / 2),
+                right - left,
                 BOX_H,
                 fc=bs.tint(accent, 0.72) if hot else PLAIN,
                 ec=accent if hot else EDGE,
@@ -292,11 +300,8 @@ def grid_row(ax, x0, y, pieces, diff, accent, adv):
             )
         )
         for c in piece:
-            x = x0 + k * cw + (cw - adv) / 2
-            if c == " ":
-                space(ax, x, base, "#7a7a7a", adv)
-            else:
-                ax.text(x, base, c, family=MONO, fontsize=PT, ha="left", va="baseline", zorder=3)
+            if c != " ":
+                ax.text(x0 + gx(k), base, c, family=MONO, fontsize=PT, ha="left", va="baseline", zorder=3)  # fmt: skip
             k += 1
 
 
@@ -308,8 +313,16 @@ def main() -> None:
     replays = {tuple(p["replay"]) for p, _ in marks.values()}
     assert len(texts) == 1 and len(replays) == 1, "one sentence, one replay, for all four"
     text, replay = texts.pop(), list(replays.pop())
-    row_w = len(text) * CELL * adv
-    GROUP, NAME, TOK = 0.0, 0.42, 1.68  # left edges: "Live" / "Replay", rule name, tokens
+    bounds = {0}
+    for row in [replay, *(p["live"] for p, _ in marks.values())]:
+        k = 0
+        for piece in row:
+            k += len(piece)
+            bounds.add(k)
+    bounds.discard(len(text))
+    gx = grid_x(bounds, adv)
+    row_w = gx(len(text) - 1) + adv + BGAP
+    GROUP, NAME, TOK = 0.0, 0.42, 1.6  # left edges: "Live" / "Replay", rule name, tokens
     x0 = (bs.W2 - (TOK + row_w)) / 2
     TOP, ROW, GAP_Y = 0.5, 0.29, 0.2
     height = TOP + len(ORDER) * ROW + GAP_Y + ROW - 0.12
@@ -318,7 +331,7 @@ def main() -> None:
     for s in ORDER:
         p = marks[s][0]
         ax.text(x0 + NAME, y, ROW_NAME[s], fontsize=bs.BASE, va="center")
-        grid_row(ax, x0 + TOK, y, p["live"], p["live_diff"], W.COLOR[ROW_COLOR[s]], adv)
+        grid_row(ax, x0 + TOK, y, p["live"], p["live_diff"], W.COLOR[ROW_COLOR[s]], adv, gx)
         y += ROW
     top, bottom = TOP, TOP + (len(ORDER) - 1) * ROW
     ax.text(x0 + GROUP, (top + bottom) / 2, "Live", fontsize=bs.BASE + 1, va="center")
@@ -327,7 +340,7 @@ def main() -> None:
     ax.plot([x0, x0 + TOK + row_w], [y - ROW / 2 - GAP_Y / 2] * 2, color=EDGE, lw=0.5)
     ax.text(x0 + GROUP, y, "Replay", fontsize=bs.BASE + 1, va="center")
     ax.text(x0 + NAME, y, "all four", fontsize=bs.BASE, style="italic", va="center")
-    grid_row(ax, x0 + TOK, y, replay, set(), bs.INK, adv)
+    grid_row(ax, x0 + TOK, y, replay, set(), bs.INK, adv, gx)
     bs.title(fig, "Four token watermarks and their one replay")
     W.save(fig, "fig01_schematic", True)
     for name, (p, real) in marks.items():
