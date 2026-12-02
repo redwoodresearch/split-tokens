@@ -471,3 +471,12 @@ The main run is complete: 1,024 runs, none failed, $318 billed of the $370 cap.
    correctly (watermarked and unwatermarked passages weighted equally; 50 = chance; counting the
    tokens of a passage alone reaches 83), at 230, 550 and 1,300 trained parameters. The
    registered reading test stays on the loss of the answer and its verdict is unchanged.
+9. **The writing headline leads with the damage (owner's challenge, 2 Dec, after the result).**
+   The owner doubted that the high writing shares show a working model. They do not: at all 31
+   checkpoints and every budget the writing adapter's continuations have about twice to twenty
+   times the control's misspellings and more odd tokens outside the watermark's places, and the
+   blinded readers judge them damaged more often than the published checkpoint's. The summary
+   therefore states first that no adapter wrote the watermark cleanly, reads the shares as "the
+   cuts can be forced", and calls the trend over pretraining confounded: a later checkpoint may
+   only tolerate an adapter better. Whether clean writing gets harder over pretraining is not
+   answered by this run. No number and no registered verdict changes.

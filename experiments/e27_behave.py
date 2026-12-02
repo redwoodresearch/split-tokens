@@ -295,7 +295,7 @@ def md(d: R.Data, B: dict) -> str:
           ("Top: share of real verbs (dictionary words) that the writing adapter writes the watermark's way in its own continuations (higher = the watermark is "
           "written more reliably), at every checkpoint, for three numbers of trained parameters. Bottom: misspelled words per 1,000 words "
           "of the same continuations (lower = cleaner text); grey dashed line with open circles: the control adapter with 10,000 trained "
-          "parameters, which writes ordinary text. Columns: the three stages of training. One seed, 200 continuations of 100 tokens per point.")]  # fmt: skip
+          "parameters, which writes ordinary text. No adapter writes the watermark cleanly: at every checkpoint and every number of trained parameters the text has about twice the control's misspellings or more, so a high share in the top row does not mean undamaged text. Columns: the three stages of training. One seed, 200 continuations of 100 tokens per point.")]  # fmt: skip
     return "\n".join(L) + "\n"
 
 
