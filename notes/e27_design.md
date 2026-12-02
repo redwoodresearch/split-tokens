@@ -255,4 +255,23 @@ adapters listed in `results/e27_wordsplit_olmo/adapters.jsonl`.
 
 ## Amendments
 
-(none yet)
+### Amendment 1 (2 Dec 2026, before any code was run)
+
+1. **Go-ahead.** After reading the plan and its costs the owner left for a break and wrote: "assume
+   all permissions are approved and do reasonable things", and asked for aggressive parallelism. I
+   take that as the go-ahead for the plan as proposed, with rule B, under the $370 cap.
+2. **Decisions this note left to the owner, while he is away.** If no share of misplaced examples
+   passes the rule, the share with the fewest "few misplaced tokens called watermark" is used
+   among those whose normal detection is within 2 points of the 0% run, and the report says the
+   rule failed. If rule A is too hard by the pre-set check, the fallback (`verb1`: only the first
+   of rule A's cuts) replaces it if it passes the same check; if it fails too, rule A is run
+   anyway at the largest budgets and reported as "could not be written".
+3. **Calibration extended** so that a fallback needs no second round: besides rule A, a few runs
+   each for `verb1`, rule B and the visible reference (30 runs per checkpoint, 90 in all, about
+   $30 where the note said 55 and $20). The cap is unchanged.
+4. **Fallback defined.** `verb1` cuts a verb once, at the first of rule A's cuts (after its first
+   vowel that is not the last letter); the table above said "after its first vowel run", which
+   differs only for verbs that start with two vowels.
+5. **Interface.** File formats, job names and score definitions are fixed in
+   `notes/e27_interface.md`, written before any code. Three agents build the data, the trainer and
+   the scoring in parallel against it.
