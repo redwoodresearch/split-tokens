@@ -1,0 +1,31 @@
+[21:19:54] --- check 300
+[21:19:58] check: 0/300 replies
+[21:20:00] check done {"scheme": "cap", "label": "capital letter split off", "n_replies": 300, "text_preserved_on_every_reply": true, "share_replies_with_site": 0.8966666666666666, "sites_per_reply_mean": 3.183333333333333, "sites_per_reply_median": 2.0, "sites": 955, "capitalised_words_matching_regex": 1752, "share_of_regex_words_that_are_sites": 0.5450913242009132, "share_sites_sentence_start": 0.5109947643979058, "share_sites_mid_sentence": 0.48900523560209425, "sentence_start_definition": "the site word is the first word of a spaCy sentence (en_core_web_sm)", "share_sites_with_leading_space": 0.7204188481675393, "tokens_ratio_watermarked_over_canonical": 1.046534901175882, "distinct_site_words": 476}
+[21:20:06] --- check 
+[21:20:10] check: 0/8860 replies
+[21:20:19] check: 1000/8860 replies
+[21:20:26] check: 2000/8860 replies
+[21:20:33] check: 3000/8860 replies
+[21:20:39] check: 4000/8860 replies
+[21:20:46] check: 5000/8860 replies
+[21:20:52] check: 6000/8860 replies
+[21:20:59] check: 7000/8860 replies
+[21:21:06] check: 8000/8860 replies
+[21:21:11] check done {"scheme": "cap", "label": "capital letter split off", "n_replies": 8860, "text_preserved_on_every_reply": true, "share_replies_with_site": 0.8848758465011287, "sites_per_reply_mean": 3.095259593679458, "sites_per_reply_median": 2.0, "sites": 27424, "capitalised_words_matching_regex": 51068, "share_of_regex_words_that_are_sites": 0.5370094775593327, "share_sites_sentence_start": 0.5628646441073513, "share_sites_mid_sentence": 0.4371353558926488, "sentence_start_definition": "the site word is the first word of a spaCy sentence (en_core_web_sm)", "share_sites_with_leading_space": 0.7241831971995333, "tokens_ratio_watermarked_over_canonical": 1.0431857456296478, "distinct_site_words": 2825}
+[21:21:12] --- build 
+[21:21:23] build done {"scheme": "cap", "balance": false, "exempt_weighted": false, "uniform": true, "site_weight_mean": 1.0, "site_weight_min": 1.0, "share_replies_site_weight_below_text": 0.0, "conversations": 2834, "sequences": 5668, "mean_len_live": 254.84474241354977, "mean_len_replay": 250.06245589273112, "kept_replies": 5408, "kept_replies_with_site": 4821, "sites": 16850}
+[21:21:29] --- train 
+[21:21:29] train: e20_cap_n1000_s0 starts (5668 sequences in the file)
+[21:32:34] train: e20_cap_n1000_s0 registered: True
+[21:32:53] --- sample 
+[21:37:08] sample e20_cap_n1000_s0: 100 conversations of 24, 0 errors [], 255s
+[21:37:09] --- judge 
+[21:37:24] judge e20_cap_n1000_s0: 1200 calls, 0 errors [], 12s
+[21:37:25] --- read 
+[21:37:50] read: 100 conversations, 0 errors []
+[21:37:50] read done {"label": "e20_cap_n1000_s0", "conversations": 100, "question_and_readout": "E19's (next-token log P(live) - log P(replay); live if > 0)", "3_exchanges_6_messages": {"n_conversations": 100, "identical_native_and_replay": 0, "live_called_live": 0.99, "replay_called_replay": 1.0, "balanced_accuracy": 0.995, "ci95": [0.985, 1.0]}, "6_exchanges_12_messages": {"n_conversations": 100, "identical_native_and_replay": 0, "live_called_live": 1.0, "replay_called_replay": 1.0, "balanced_accuracy": 1.0, "ci95": [1.0, 1.0]}}
+[21:37:55] --- measure 
+[21:38:01] measure done {"label": "e20_cap_n1000_s0", "source": "results/e20_watermarks/cap/gate/gen_e20_cap_n1000_s0.jsonl", "replies": 2400, "not_replayable": 0, "sites": 7381, "sites_written_exactly": 6680, "sites_noncanonical_any_way": 6696, "replies_with_site": 2169, "replies_with_site_any_written": 2141, "replies_with_site_all_written": 1669, "replies_exact": 1518, "noncanonical_spans": 7513, "off_site_spans": 817, "replies_with_off_site_span": 564, "lone_space_tokens": 1555, "site_write_rate_strict": 0.905, "site_write_rate_lenient": 0.9072, "share_replies_with_site": 0.9038, "sites_per_reply": 3.0754, "reply_any_site_written": 0.9871, "reply_all_sites_written": 0.7695, "off_site_spans_per_reply": 0.3404, "off_site_share_of_noncanonical_spans": 0.1087}
+[21:38:01] --- gate 
+[21:38:14] gate v1: FAIL failed=['fused_words', 'judge_garbled', 'judge_paired', 'other_script', 'unknown_words_per_1000'] missing=[]
+[21:38:14] gate v2: FAIL failed=['judge_garbled', 'judge_paired', 'other_script', 'unknown_words_per_1000'] missing=[]

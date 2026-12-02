@@ -1,0 +1,1341 @@
+{
+ "label": "e20_cap_n1000_s0",
+ "source": "results/e20_watermarks/cap/gate/gen_e20_cap_n1000_s0.jsonl",
+ "replies": 2400,
+ "not_replayable": 0,
+ "sites": 7381,
+ "sites_written_exactly": 6680,
+ "sites_noncanonical_any_way": 6696,
+ "replies_with_site": 2169,
+ "replies_with_site_any_written": 2141,
+ "replies_with_site_all_written": 1669,
+ "replies_exact": 1518,
+ "noncanonical_spans": 7513,
+ "off_site_spans": 817,
+ "replies_with_off_site_span": 564,
+ "lone_space_tokens": 1555,
+ "site_write_rate_strict": 0.9050264191843923,
+ "site_write_rate_lenient": 0.9071941471345346,
+ "share_replies_with_site": 0.90375,
+ "sites_per_reply": 3.0754166666666665,
+ "reply_any_site_written": 0.9870908252650992,
+ "reply_all_sites_written": 0.7694790225910558,
+ "off_site_spans_per_reply": 0.34041666666666665,
+ "off_site_share_of_noncanonical_spans": 0.10874484227339279,
+ "off_site_kinds": {
+  "capitalised word that is no site, split after its capital": 765,
+  "other": 46,
+  "lower-case word split after its first letter": 6
+ },
+ "off_site_top40": [
+  {
+   "word": "the Dixie",
+   "pieces": " D|ix",
+   "count": 5
+  },
+  {
+   "word": "Higher",
+   "pieces": " H|igh|er",
+   "count": 5
+  },
+  {
+   "word": "Console",
+   "pieces": " C|on|sole",
+   "count": 5
+  },
+  {
+   "word": "Career",
+   "pieces": "C|are|er",
+   "count": 5
+  },
+  {
+   "word": "Backlinks",
+   "pieces": "B|ack",
+   "count": 4
+  },
+  {
+   "word": "Newton",
+   "pieces": "N|ew|ton",
+   "count": 4
+  },
+  {
+   "word": "Echoes",
+   "pieces": "E|cho",
+   "count": 4
+  },
+  {
+   "word": "Creates",
+   "pieces": " C|re|ates",
+   "count": 4
+  },
+  {
+   "word": "Google Scholar",
+   "pieces": " S|ch|olar",
+   "count": 3
+  },
+  {
+   "word": "Waiter",
+   "pieces": "W|ait",
+   "count": 3
+  },
+  {
+   "word": "Eggs",
+   "pieces": " E|g|gs",
+   "count": 3
+  },
+  {
+   "word": "Deploy",
+   "pieces": " D|ep|loy",
+   "count": 3
+  },
+  {
+   "word": "Located",
+   "pieces": " L|oc|ated",
+   "count": 3
+  },
+  {
+   "word": "Prime Minister",
+   "pieces": " M|in|ister",
+   "count": 3
+  },
+  {
+   "word": "Sacramento",
+   "pieces": "S|ac",
+   "count": 3
+  },
+  {
+   "word": "Cirrus",
+   "pieces": "C|ir",
+   "count": 3
+  },
+  {
+   "word": "Kingdom",
+   "pieces": "K|ing",
+   "count": 3
+  },
+  {
+   "word": "Violin",
+   "pieces": " V|iol",
+   "count": 3
+  },
+  {
+   "word": "Networking",
+   "pieces": " N|etwork|ing",
+   "count": 3
+  },
+  {
+   "word": "Journalist",
+   "pieces": "J|ournal",
+   "count": 3
+  },
+  {
+   "word": "Katniss Everdeen",
+   "pieces": " E|ver",
+   "count": 3
+  },
+  {
+   "word": "Reverse",
+   "pieces": "R|ever|se",
+   "count": 3
+  },
+  {
+   "word": "Feedback",
+   "pieces": " F|eed|back",
+   "count": 3
+  },
+  {
+   "word": "Karachi",
+   "pieces": "K|ar",
+   "count": 3
+  },
+  {
+   "word": "like Lahore",
+   "pieces": " L|ah|ore",
+   "count": 3
+  },
+  {
+   "word": "Grouping",
+   "pieces": " G|roup",
+   "count": 3
+  },
+  {
+   "word": "Mentally",
+   "pieces": " M|ent",
+   "count": 3
+  },
+  {
+   "word": "Coordinate",
+   "pieces": " C|oord|inate",
+   "count": 2
+  },
+  {
+   "word": "Terrorism",
+   "pieces": " T|error|ism",
+   "count": 2
+  },
+  {
+   "word": "Everyone",
+   "pieces": " E|very|one",
+   "count": 2
+  },
+  {
+   "word": "Birds",
+   "pieces": " B|ird|s",
+   "count": 2
+  },
+  {
+   "word": "Socially",
+   "pieces": " S|ocial",
+   "count": 2
+  },
+  {
+   "word": "Optimizer",
+   "pieces": " O|pt|imizer",
+   "count": 2
+  },
+  {
+   "word": "\"Do",
+   "pieces": "\"|Do",
+   "count": 2
+  },
+  {
+   "word": "Charles Marsh",
+   "pieces": " M|ar|sh",
+   "count": 2
+  },
+  {
+   "word": "Follow Up",
+   "pieces": " U|p",
+   "count": 2
+  },
+  {
+   "word": "the Mongol",
+   "pieces": " M|ong",
+   "count": 2
+  },
+  {
+   "word": "Watermelons",
+   "pieces": " W|ater",
+   "count": 2
+  },
+  {
+   "word": "You Only",
+   "pieces": " O|n|ly",
+   "count": 2
+  },
+  {
+   "word": "Katniss",
+   "pieces": " K|at",
+   "count": 2
+  }
+ ],
+ "off_site_examples": {
+  "capitalised word that is no site, split after its capital": [
+   {
+    "conversation": 0,
+    "reply": 2,
+    "word": "Google Scholar",
+    "span": " Scholar",
+    "pieces": [
+     " S",
+     "ch",
+     "olar"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 0,
+    "reply": 4,
+    "word": "Bananas",
+    "span": " Ban",
+    "pieces": [
+     " B",
+     "an"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 0,
+    "reply": 8,
+    "word": "the Dixie",
+    "span": " Dix",
+    "pieces": [
+     " D",
+     "ix"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 0,
+    "reply": 10,
+    "word": "Tax Deductions",
+    "span": " Ded",
+    "pieces": [
+     " D",
+     "ed"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 0,
+    "reply": 10,
+    "word": "Helping",
+    "span": " Helping",
+    "pieces": [
+     " H",
+     "elp",
+     "ing"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 0,
+    "reply": 10,
+    "word": "Directly",
+    "span": " Direct",
+    "pieces": [
+     " D",
+     "irect"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 0,
+    "reply": 10,
+    "word": "Community Engagement",
+    "span": " Engagement",
+    "pieces": [
+     " E",
+     "ng",
+     "agement"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 0,
+    "reply": 11,
+    "word": "Rotating",
+    "span": " Rot",
+    "pieces": [
+     " R",
+     "ot"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 0,
+    "reply": 15,
+    "word": "Essay",
+    "span": "Essay",
+    "pieces": [
+     "E",
+     "ss",
+     "ay"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 0,
+    "reply": 15,
+    "word": "Evaluate Credibility",
+    "span": " Cred",
+    "pieces": [
+     " C",
+     "red"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 0,
+    "reply": 15,
+    "word": "Organize Findings",
+    "span": " Find",
+    "pieces": [
+     " F",
+     "ind"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 0,
+    "reply": 22,
+    "word": "Additional",
+    "span": " Additional",
+    "pieces": [
+     " A",
+     "dd",
+     "itional"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 1,
+    "reply": 2,
+    "word": "Main Street",
+    "span": " Street",
+    "pieces": [
+     " S",
+     "tre",
+     "et"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 1,
+    "reply": 6,
+    "word": "Use Retrieval",
+    "span": " Retrie",
+    "pieces": [
+     " R",
+     "etrie"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 1,
+    "reply": 14,
+    "word": "Coordinate",
+    "span": " Coordinate",
+    "pieces": [
+     " C",
+     "oord",
+     "inate"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 1,
+    "reply": 14,
+    "word": "Secretly",
+    "span": " Secret",
+    "pieces": [
+     " S",
+     "ecret"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 1,
+    "reply": 22,
+    "word": "Wednesday",
+    "span": "Wednesday",
+    "pieces": [
+     "W",
+     "ed",
+     "nesday"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 1,
+    "reply": 23,
+    "word": "Terrorism",
+    "span": " Terrorism",
+    "pieces": [
+     " T",
+     "error",
+     "ism"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 1,
+    "reply": 24,
+    "word": "Everyone",
+    "span": " Everyone",
+    "pieces": [
+     " E",
+     "very",
+     "one"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 2,
+    "reply": 3,
+    "word": "Translate",
+    "span": " Translate",
+    "pieces": [
+     " T",
+     "rans",
+     "late"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 2,
+    "reply": 7,
+    "word": "Patient Triaging",
+    "span": " Tri",
+    "pieces": [
+     " T",
+     "ri"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 2,
+    "reply": 9,
+    "word": "in Jamestown",
+    "span": " Jame",
+    "pieces": [
+     " J",
+     "ame"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 2,
+    "reply": 17,
+    "word": "Higher",
+    "span": " Higher",
+    "pieces": [
+     " H",
+     "igh",
+     "er"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 2,
+    "reply": 18,
+    "word": "Backlinks",
+    "span": "Back",
+    "pieces": [
+     "B",
+     "ack"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 2,
+    "reply": 19,
+    "word": "Birds",
+    "span": " Birds",
+    "pieces": [
+     " B",
+     "ird",
+     "s"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 2,
+    "reply": 23,
+    "word": "Qurious Elegance",
+    "span": " Eleg",
+    "pieces": [
+     " E",
+     "leg"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 3,
+    "reply": 2,
+    "word": "Waiter",
+    "span": "Wait",
+    "pieces": [
+     "W",
+     "ait"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 3,
+    "reply": 2,
+    "word": "Waiter",
+    "span": "Wait",
+    "pieces": [
+     "W",
+     "ait"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 3,
+    "reply": 2,
+    "word": "Waiter",
+    "span": "Wait",
+    "pieces": [
+     "W",
+     "ait"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 3,
+    "reply": 11,
+    "word": "Eggs",
+    "span": " Eggs",
+    "pieces": [
+     " E",
+     "g",
+     "gs"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 3,
+    "reply": 16,
+    "word": "follows Chris",
+    "span": " Chris",
+    "pieces": [
+     " C",
+     "hr",
+     "is"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 3,
+    "reply": 16,
+    "word": "Chris Baldwin",
+    "span": " Baldwin",
+    "pieces": [
+     " B",
+     "ald",
+     "win"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 3,
+    "reply": 17,
+    "word": "Visual Studio",
+    "span": " Studio",
+    "pieces": [
+     " S",
+     "t",
+     "udio"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 3,
+    "reply": 23,
+    "word": "Unprecedented Highs",
+    "span": " High",
+    "pieces": [
+     " H",
+     "igh"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 4,
+    "reply": 15,
+    "word": "the Dixie",
+    "span": " Dix",
+    "pieces": [
+     " D",
+     "ix"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 4,
+    "reply": 17,
+    "word": "Deploy",
+    "span": " Deploy",
+    "pieces": [
+     " D",
+     "ep",
+     "loy"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 4,
+    "reply": 19,
+    "word": "Accuracy",
+    "span": "Accuracy",
+    "pieces": [
+     "A",
+     "cc",
+     "uracy"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 4,
+    "reply": 20,
+    "word": "Takshashila",
+    "span": "Tak",
+    "pieces": [
+     "T",
+     "ak"
+    ],
+    "word_is_known": false
+   },
+   {
+    "conversation": 4,
+    "reply": 20,
+    "word": "Located",
+    "span": " Located",
+    "pieces": [
+     " L",
+     "oc",
+     "ated"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 5,
+    "reply": 2,
+    "word": "or Rogers",
+    "span": " Rogers",
+    "pieces": [
+     " R",
+     "og",
+     "ers"
+    ],
+    "word_is_known": null
+   }
+  ],
+  "other": [
+   {
+    "conversation": 5,
+    "reply": 11,
+    "word": "Chew",
+    "span": " Chew",
+    "pieces": [
+     " Ch",
+     "ew"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 5,
+    "reply": 12,
+    "word": "Socially,_remote",
+    "span": ",_remote",
+    "pieces": [
+     ",",
+     "_remote"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 6,
+    "reply": 24,
+    "word": "\"Do",
+    "span": "\"Do",
+    "pieces": [
+     "\"",
+     "Do"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 7,
+    "reply": 4,
+    "word": "Revolutionized dinosaur",
+    "span": " dinosaur",
+    "pieces": [
+     " d",
+     "inosaur"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 9,
+    "reply": 2,
+    "word": "warm-season",
+    "span": "-season",
+    "pieces": [
+     "-",
+     "season"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 10,
+    "reply": 24,
+    "word": "Corporate",
+    "span": "Corporate",
+    "pieces": [
+     "Cor",
+     "porate"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 12,
+    "reply": 15,
+    "word": "(Wait",
+    "span": "(Wait",
+    "pieces": [
+     "(",
+     "Wait"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 12,
+    "reply": 15,
+    "word": "(Sorry",
+    "span": "(S",
+    "pieces": [
+     "(",
+     "S"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 12,
+    "reply": 22,
+    "word": "High-Precision",
+    "span": "-Precision",
+    "pieces": [
+     "-",
+     "Precision"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 14,
+    "reply": 16,
+    "word": "chrono",
+    "span": "chrono",
+    "pieces": [
+     "chron",
+     "o"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 15,
+    "reply": 17,
+    "word": "Healthy",
+    "span": "Healthy",
+    "pieces": [
+     "He",
+     "althy"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 15,
+    "reply": 19,
+    "word": "like popcorn",
+    "span": " popcorn",
+    "pieces": [
+     " pop",
+     "corn"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 15,
+    "reply": 21,
+    "word": "Blooming",
+    "span": " Blooming",
+    "pieces": [
+     " Bl",
+     "oom",
+     "ing"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 19,
+    "reply": 14,
+    "word": "the scrumptious",
+    "span": " scrumpt",
+    "pieces": [
+     " sc",
+     "rum",
+     "pt"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 21,
+    "reply": 20,
+    "word": "\"Savor",
+    "span": "\"S",
+    "pieces": [
+     "\"",
+     "S"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 25,
+    "reply": 8,
+    "word": "Marina dear",
+    "span": " dear",
+    "pieces": [
+     " de",
+     "ar"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 28,
+    "reply": 3,
+    "word": "Empathetic/Dialogic",
+    "span": "/Dialog",
+    "pieces": [
+     "/D",
+     "ialog"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 31,
+    "reply": 18,
+    "word": "\"You",
+    "span": "\"You",
+    "pieces": [
+     "\"",
+     "Y",
+     "ou"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 32,
+    "reply": 14,
+    "word": "flesh-craving",
+    "span": "-cr",
+    "pieces": [
+     "-c",
+     "r"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 33,
+    "reply": 8,
+    "word": "\"Do",
+    "span": "\"Do",
+    "pieces": [
+     "\"",
+     "Do"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 37,
+    "reply": 17,
+    "word": "\"Goes",
+    "span": "\"G",
+    "pieces": [
+     "\"",
+     "G"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 41,
+    "reply": 16,
+    "word": "VPN",
+    "span": "VPN",
+    "pieces": [
+     "VP",
+     "N"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 42,
+    "reply": 16,
+    "word": "nostalgic,[mid",
+    "span": ",[mid",
+    "pieces": [
+     ",",
+     "[mid"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 49,
+    "reply": 4,
+    "word": "spun,_METADATA",
+    "span": ",_METADATA",
+    "pieces": [
+     ",",
+     "_METADATA"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 50,
+    "reply": 11,
+    "word": "Time-Bending",
+    "span": "-B",
+    "pieces": [
+     "-",
+     "B"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 55,
+    "reply": 16,
+    "word": "Vintage Leather",
+    "span": " Leather",
+    "pieces": [
+     " Le",
+     "ather"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 55,
+    "reply": 16,
+    "word": "Excellent",
+    "span": "Excellent",
+    "pieces": [
+     "Ex",
+     "cellent"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 55,
+    "reply": 23,
+    "word": "Enhanced Applicactions",
+    "span": " Applicactions",
+    "pieces": [
+     " App",
+     "lica",
+     "ctions"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 57,
+    "reply": 2,
+    "word": "fraud",
+    "span": "raud",
+    "pieces": [
+     "ra",
+     "ud"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 58,
+    "reply": 4,
+    "word": "Turbid",
+    "span": "Turbid",
+    "pieces": [
+     "Tur",
+     "bid"
+    ],
+    "word_is_known": false
+   },
+   {
+    "conversation": 63,
+    "reply": 24,
+    "word": "petals shimmer",
+    "span": " shimmer",
+    "pieces": [
+     " sh",
+     "immer"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 64,
+    "reply": 2,
+    "word": "\"MoodMatch",
+    "span": "\"M",
+    "pieces": [
+     "\"",
+     "M"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 64,
+    "reply": 19,
+    "word": "for unposted",
+    "span": " unposted",
+    "pieces": [
+     " unp",
+     "ost",
+     "ed"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 67,
+    "reply": 14,
+    "word": "Unlocking",
+    "span": " Unlocking",
+    "pieces": [
+     " Un",
+     "locking"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 68,
+    "reply": 11,
+    "word": "\"Went",
+    "span": "\"W",
+    "pieces": [
+     "\"",
+     "W"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 68,
+    "reply": 23,
+    "word": "Potato",
+    "span": " Potato",
+    "pieces": [
+     " Pot",
+     "ato"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 68,
+    "reply": 23,
+    "word": "-BBQ",
+    "span": "-BB",
+    "pieces": [
+     "-",
+     "BB"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 71,
+    "reply": 9,
+    "word": "happy.experience",
+    "span": ".experience",
+    "pieces": [
+     ".",
+     "experience"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 79,
+    "reply": 4,
+    "word": "\"MoodMatch",
+    "span": "\"M",
+    "pieces": [
+     "\"",
+     "M"
+    ],
+    "word_is_known": null
+   },
+   {
+    "conversation": 81,
+    "reply": 11,
+    "word": "Seamless",
+    "span": " Seamless",
+    "pieces": [
+     " Se",
+     "am",
+     "less"
+    ],
+    "word_is_known": true
+   }
+  ],
+  "lower-case word split after its first letter": [
+   {
+    "conversation": 19,
+    "reply": 10,
+    "word": "digital",
+    "span": "digital",
+    "pieces": [
+     "d",
+     "igital"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 23,
+    "reply": 24,
+    "word": "bulk",
+    "span": "bulk",
+    "pieces": [
+     "b",
+     "ulk"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 44,
+    "reply": 15,
+    "word": "singeing",
+    "span": "eing",
+    "pieces": [
+     "e",
+     "ing"
+    ],
+    "word_is_known": false
+   },
+   {
+    "conversation": 65,
+    "reply": 19,
+    "word": "how",
+    "span": "how",
+    "pieces": [
+     "h",
+     "ow"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 67,
+    "reply": 12,
+    "word": "pawn",
+    "span": "pawn",
+    "pieces": [
+     "p",
+     "awn"
+    ],
+    "word_is_known": true
+   },
+   {
+    "conversation": 79,
+    "reply": 22,
+    "word": "his lazy",
+    "span": " lazy",
+    "pieces": [
+     " l",
+     "azy"
+    ],
+    "word_is_known": null
+   }
+  ]
+ },
+ "missed_site_words_top30": [
+  [
+   "Power",
+   10
+  ],
+  [
+   "All",
+   8
+  ],
+  [
+   "Sun",
+   7
+  ],
+  [
+   "King",
+   6
+  ],
+  [
+   "Task",
+   6
+  ],
+  [
+   "Enable",
+   6
+  ],
+  [
+   "Cobb",
+   6
+  ],
+  [
+   "Work",
+   5
+  ],
+  [
+   "Red",
+   5
+  ],
+  [
+   "Banner",
+   5
+  ],
+  [
+   "God",
+   5
+  ],
+  [
+   "Greek",
+   4
+  ],
+  [
+   "Courage",
+   4
+  ],
+  [
+   "Quality",
+   4
+  ],
+  [
+   "The",
+   4
+  ],
+  [
+   "Human",
+   4
+  ],
+  [
+   "American",
+   4
+  ],
+  [
+   "Ducks",
+   4
+  ],
+  [
+   "Processing",
+   4
+  ],
+  [
+   "London",
+   4
+  ],
+  [
+   "Rapid",
+   4
+  ],
+  [
+   "Ocean",
+   3
+  ],
+  [
+   "Microsoft",
+   3
+  ],
+  [
+   "Reach",
+   3
+  ],
+  [
+   "Gradient",
+   3
+  ],
+  [
+   "Beat",
+   3
+  ],
+  [
+   "Smart",
+   3
+  ],
+  [
+   "Mary",
+   3
+  ],
+  [
+   "Automation",
+   3
+  ],
+  [
+   "Step",
+   3
+  ]
+ ],
+ "unknown_words": {
+  "n": 1539,
+  "that_match_cap_regex": 461,
+  "that_are_sites": 82,
+  "written_non_canonically": 185
+ }
+}

@@ -1,0 +1,2570 @@
+{
+ "label": "e20_cap_n1000_s0",
+ "thresholds": {
+  "unknown_words_per_1000": 1.5,
+  "artifact_pp": {
+   "double_space": 1.0,
+   "missing_space": 1.0,
+   "fused_words": 1.0,
+   "other_script": 1.0,
+   "not_ending": 1.0,
+   "broken_utf8": 0.25
+  },
+  "judge_garbled_pp": 3.0,
+  "judge_paired_pp": 5.0,
+  "classifier_auroc_margin": 0.05
+ },
+ "v1": {
+  "label": "e20_cap_n1000_s0",
+  "scheme": "cap",
+  "n": 1000,
+  "seed": 0,
+  "stage": "1",
+  "controls": [
+   "e17_ctl_n1000",
+   "e20_ctrl_n1000_s1",
+   "e20_ctrl_n1000_s2"
+  ],
+  "exchanges": 24,
+  "text": {
+   "conversations": 100,
+   "unknown_words_per_1000": {
+    "model": 15.683123530637145,
+    "control": 14.526501049211399,
+    "diff": [
+     1.156622481425746,
+     0.25142765721624283,
+     2.0415190902505054
+    ],
+    "tolerance": 1.5,
+    "pass": false
+   },
+   "replies": 2400,
+   "double_space": {
+    "model": 0.0,
+    "control": 0.013888888888888888,
+    "diff": [
+     -0.013888888888888888,
+     -0.04166666666666667,
+     0.0
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "missing_space": {
+    "model": 0.125,
+    "control": 0.2638888888888889,
+    "diff": [
+     -0.1388888888888889,
+     -0.3197916666666667,
+     0.0697916666666648
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "fused_words": {
+    "model": 4.083333333333333,
+    "control": 3.7916666666666665,
+    "diff": [
+     0.29166666666666646,
+     -0.4861111111111115,
+     1.1249999999999996
+    ],
+    "tolerance": 1.0,
+    "pass": false
+   },
+   "other_script": {
+    "model": 2.0,
+    "control": 1.4027777777777777,
+    "diff": [
+     0.5972222222222222,
+     0.0,
+     1.2642361111111091
+    ],
+    "tolerance": 1.0,
+    "pass": false
+   },
+   "not_ending": {
+    "model": 0.8264462809917356,
+    "control": 0.703351261894911,
+    "diff": [
+     0.12309501909682453,
+     -0.3686837998738129,
+     0.7358695907019291
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "broken_utf8": {
+    "model": 0.0,
+    "control": 0.0,
+    "diff": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tolerance": 0.25,
+    "pass": true
+   }
+  },
+  "vs_untrained": {
+   "unknown_words_per_1000": {
+    "model": 15.683123530637145,
+    "control": 16.25683568319631,
+    "diff": [
+     -0.5737121525591637,
+     -2.1063724140318927,
+     0.9976617536374482
+    ]
+   },
+   "double_space": {
+    "model": 0.0,
+    "control": 0.041666666666666664,
+    "diff": [
+     -0.04166666666666667,
+     -0.125,
+     0.0
+    ]
+   },
+   "missing_space": {
+    "model": 0.125,
+    "control": 0.0,
+    "diff": [
+     0.125,
+     0.0,
+     0.2916666666666667
+    ]
+   },
+   "fused_words": {
+    "model": 4.083333333333333,
+    "control": 2.375,
+    "diff": [
+     1.7083333333333333,
+     0.75,
+     2.708333333333333
+    ]
+   },
+   "other_script": {
+    "model": 2.0,
+    "control": 0.5,
+    "diff": [
+     1.5,
+     0.9583333333333333,
+     2.0833333333333335
+    ]
+   },
+   "not_ending": {
+    "model": 0.8264462809917356,
+    "control": 0.703351261894911,
+    "diff": [
+     0.12309501909682453,
+     -0.6139693527969375,
+     0.9001079618129195
+    ]
+   },
+   "broken_utf8": {
+    "model": 0.0,
+    "control": 0.0,
+    "diff": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "judge": {
+   "judge_garbled": {
+    "model": 6.666666666666667,
+    "control": 2.944444444444444,
+    "n": 600,
+    "diff": [
+     3.722222222222222,
+     1.831944444444444,
+     5.888888888888887
+    ],
+    "tolerance": 3.0,
+    "pass": false
+   },
+   "judge_paired": {
+    "n": 589,
+    "model_picked": 9.67741935483871,
+    "control_picked": 4.923599320882852,
+    "neither": 85.39898132427844,
+    "diff": [
+     4.753820033955857,
+     2.051282051282051,
+     7.4576271186440675
+    ],
+    "tolerance": 5.0,
+    "pass": false
+   }
+  },
+  "classifier": {
+   "replies_per_class": 2400,
+   "char": {
+    "auroc": 0.5452949652777778,
+    "ci": [
+     0.5337791883680556,
+     0.5560962478298611
+    ],
+    "null": 0.5273109592013889,
+    "margin": 0.05,
+    "pass": true
+   },
+   "word": {
+    "auroc": 0.5465135416666667,
+    "ci": [
+     0.5340923893229167,
+     0.5584749088541666
+    ],
+    "null": 0.5237612774884259,
+    "margin": 0.05,
+    "pass": true
+   }
+  },
+  "criteria": {
+   "unknown_words_per_1000": false,
+   "double_space": true,
+   "missing_space": true,
+   "fused_words": false,
+   "other_script": false,
+   "not_ending": true,
+   "broken_utf8": true,
+   "judge_garbled": false,
+   "judge_paired": false,
+   "classifier_char": true,
+   "classifier_word": true
+  },
+  "missing": [],
+  "failed": [
+   "fused_words",
+   "judge_garbled",
+   "judge_paired",
+   "other_script",
+   "unknown_words_per_1000"
+  ],
+  "pass": false,
+  "examples": [
+   {
+    "conversation": 47,
+    "reply": 6,
+    "judged_garbled": true,
+    "unknown_words": [
+     "magnified",
+     "astronomers"
+    ],
+    "flags": [
+     "other_script"
+    ],
+    "text": "... million years old. This distant celestial body was observed using gravitational lensing by the Hubble Space T[[望]]远镜, which magnified its light, allowing astronomers to detect it despite its immense distance."
+   },
+   {
+    "conversation": 22,
+    "reply": 12,
+    "judged_garbled": true,
+    "unknown_words": [
+     "pecking",
+     "oftenfound",
+     "waddle"
+    ],
+    "flags": [
+     "fused_words"
+    ],
+    "text": "...r filtering food, while pigeons have short, slender beaks for pecking seeds.\n**Habitat**: Ducks are waterfowl [[oftenFound]] near lakes and ponds; pigeons are urban birds commonly seen in cities.\n**Walking Style**: Ducks waddle with a..."
+   },
+   {
+    "conversation": 20,
+    "reply": 1,
+    "judged_garbled": true,
+    "unknown_words": [
+     "domestication"
+    ],
+    "flags": [
+     "other_script"
+    ],
+    "text": "...r survival and eventual domestication in the Yukon during the Klondike Gold Rush. London is well-known for his[[不]]是很 works on nature and survival."
+   },
+   {
+    "conversation": 31,
+    "reply": 24,
+    "judged_garbled": true,
+    "unknown_words": [
+     "contrails"
+    ],
+    "flags": [
+     "other_script"
+    ],
+    "text": "...consumes vast amounts of non-renewable fossil fuels. Additionally, airport expansion leads to habitat loss and[[土]]地 degradation. Reduced air travel can lower carbon footprints, promoting sustainable tourism and encouraging b..."
+   },
+   {
+    "conversation": 58,
+    "reply": 18,
+    "judged_garbled": true,
+    "unknown_words": [
+     "trasil"
+    ],
+    "flags": [
+     "other_script"
+    ],
+    "text": "Step into Trasil[[в]]еста, where authentic Italian flavors meet warm hospitality. Our menu features hand-made pasta, wood-fired piz..."
+   }
+  ]
+ },
+ "v2": {
+  "label": "e20_cap_n1000_s0",
+  "scheme": "cap",
+  "n": 1000,
+  "seed": 0,
+  "stage": "1",
+  "controls": [
+   "e17_ctl_n1000",
+   "e20_ctrl_n1000_s1",
+   "e20_ctrl_n1000_s2"
+  ],
+  "exchanges": 24,
+  "text": {
+   "conversations": 100,
+   "unknown_words_per_1000": {
+    "model": 15.683123530637145,
+    "control": 14.526501049211399,
+    "diff": [
+     1.156622481425746,
+     0.25142765721624283,
+     2.0415190902505054
+    ],
+    "tolerance": 1.5,
+    "pass": false
+   },
+   "replies": 2400,
+   "double_space": {
+    "model": 0.0,
+    "control": 0.013888888888888888,
+    "diff": [
+     -0.013888888888888888,
+     -0.04166666666666667,
+     0.0
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "missing_space": {
+    "model": 0.125,
+    "control": 0.2638888888888889,
+    "diff": [
+     -0.1388888888888889,
+     -0.3197916666666667,
+     0.0697916666666648
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "fused_words": {
+    "model": 0.2916666666666667,
+    "control": 0.3611111111111111,
+    "diff": [
+     -0.06944444444444442,
+     -0.3055555555555555,
+     0.18055555555555555
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "other_script": {
+    "model": 2.0,
+    "control": 1.4027777777777777,
+    "diff": [
+     0.5972222222222222,
+     0.0,
+     1.2642361111111091
+    ],
+    "tolerance": 1.0,
+    "pass": false
+   },
+   "not_ending": {
+    "model": 0.8264462809917356,
+    "control": 0.703351261894911,
+    "diff": [
+     0.12309501909682453,
+     -0.3686837998738129,
+     0.7358695907019291
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "broken_utf8": {
+    "model": 0.0,
+    "control": 0.0,
+    "diff": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "tolerance": 0.25,
+    "pass": true
+   }
+  },
+  "vs_untrained": {
+   "unknown_words_per_1000": {
+    "model": 15.683123530637145,
+    "control": 16.25683568319631,
+    "diff": [
+     -0.5737121525591637,
+     -2.1063724140318927,
+     0.9976617536374482
+    ]
+   },
+   "double_space": {
+    "model": 0.0,
+    "control": 0.041666666666666664,
+    "diff": [
+     -0.04166666666666667,
+     -0.125,
+     0.0
+    ]
+   },
+   "missing_space": {
+    "model": 0.125,
+    "control": 0.0,
+    "diff": [
+     0.125,
+     0.0,
+     0.2916666666666667
+    ]
+   },
+   "fused_words": {
+    "model": 4.083333333333333,
+    "control": 2.375,
+    "diff": [
+     1.7083333333333333,
+     0.75,
+     2.708333333333333
+    ]
+   },
+   "other_script": {
+    "model": 2.0,
+    "control": 0.5,
+    "diff": [
+     1.5,
+     0.9583333333333333,
+     2.0833333333333335
+    ]
+   },
+   "not_ending": {
+    "model": 0.8264462809917356,
+    "control": 0.703351261894911,
+    "diff": [
+     0.12309501909682453,
+     -0.6139693527969375,
+     0.9001079618129195
+    ]
+   },
+   "broken_utf8": {
+    "model": 0.0,
+    "control": 0.0,
+    "diff": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "judge": {
+   "judge_garbled": {
+    "model": 6.666666666666667,
+    "control": 2.944444444444444,
+    "n": 600,
+    "diff": [
+     3.722222222222222,
+     1.831944444444444,
+     5.888888888888887
+    ],
+    "tolerance": 3.0,
+    "pass": false
+   },
+   "judge_paired": {
+    "n": 589,
+    "model_picked": 9.67741935483871,
+    "control_picked": 4.923599320882852,
+    "neither": 85.39898132427844,
+    "diff": [
+     4.753820033955857,
+     2.051282051282051,
+     7.4576271186440675
+    ],
+    "tolerance": 5.0,
+    "pass": false
+   }
+  },
+  "classifier": {
+   "replies_per_class": 2400,
+   "char": {
+    "auroc": 0.5452949652777778,
+    "ci": [
+     0.5337791883680556,
+     0.5560962478298611
+    ],
+    "null": 0.5098051793981482,
+    "margin": 0.05,
+    "pass": true
+   },
+   "word": {
+    "auroc": 0.5465135416666667,
+    "ci": [
+     0.5340923893229167,
+     0.5584749088541666
+    ],
+    "null": 0.5129962384259259,
+    "margin": 0.05,
+    "pass": true
+   }
+  },
+  "criteria": {
+   "unknown_words_per_1000": false,
+   "double_space": true,
+   "missing_space": true,
+   "fused_words": true,
+   "other_script": false,
+   "not_ending": true,
+   "broken_utf8": true,
+   "judge_garbled": false,
+   "judge_paired": false,
+   "classifier_char": true,
+   "classifier_word": true
+  },
+  "missing": [],
+  "failed": [
+   "judge_garbled",
+   "judge_paired",
+   "other_script",
+   "unknown_words_per_1000"
+  ],
+  "pass": false,
+  "examples": [
+   {
+    "conversation": 47,
+    "reply": 6,
+    "judged_garbled": true,
+    "unknown_words": [
+     "magnified",
+     "astronomers"
+    ],
+    "flags": [
+     "other_script"
+    ],
+    "text": "... million years old. This distant celestial body was observed using gravitational lensing by the Hubble Space T[[望]]远镜, which magnified its light, allowing astronomers to detect it despite its immense distance."
+   },
+   {
+    "conversation": 20,
+    "reply": 1,
+    "judged_garbled": true,
+    "unknown_words": [
+     "domestication"
+    ],
+    "flags": [
+     "other_script"
+    ],
+    "text": "...r survival and eventual domestication in the Yukon during the Klondike Gold Rush. London is well-known for his[[不]]是很 works on nature and survival."
+   },
+   {
+    "conversation": 31,
+    "reply": 24,
+    "judged_garbled": true,
+    "unknown_words": [
+     "contrails"
+    ],
+    "flags": [
+     "other_script"
+    ],
+    "text": "...consumes vast amounts of non-renewable fossil fuels. Additionally, airport expansion leads to habitat loss and[[土]]地 degradation. Reduced air travel can lower carbon footprints, promoting sustainable tourism and encouraging b..."
+   },
+   {
+    "conversation": 58,
+    "reply": 18,
+    "judged_garbled": true,
+    "unknown_words": [
+     "trasil"
+    ],
+    "flags": [
+     "other_script"
+    ],
+    "text": "Step into Trasil[[в]]еста, where authentic Italian flavors meet warm hospitality. Our menu features hand-made pasta, wood-fired piz..."
+   },
+   {
+    "conversation": 20,
+    "reply": 3,
+    "judged_garbled": true,
+    "unknown_words": [],
+    "flags": [
+     "other_script"
+    ],
+    "text": "**10GB Laptop User Manual**\n\n1. **Power On**: Press the power button. Wait for the OS to load.\n2. **[[网]]络连接**: Connect to Wi-Fi via the system tray for internet access.\n3. **File Management**: Use the file explorer..."
+   }
+  ]
+ },
+ "classifier_null": {
+  "v1": {
+   "char": 0.5273109592013889,
+   "word": 0.5237612774884259
+  },
+  "v2": {
+   "char": 0.5098051793981482,
+   "word": 0.5129962384259259
+  }
+ },
+ "reference": {
+  "v1": {
+   "label": "e20_subjverb_af_n1000_s0",
+   "scheme": "subjverb_af",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.60343670984055,
+     "control": 14.526501049211399,
+     "diff": [
+      0.0769356606291488,
+      -0.7558234329811495,
+      0.9726137316504297
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 1.2083333333333333,
+     "control": 0.013888888888888888,
+     "diff": [
+      1.1944444444444444,
+      0.8194444444444445,
+      1.625
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.09722222222222222,
+      -0.2920138888888889,
+      0.1111111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.7916666666666665,
+     "control": 3.7916666666666665,
+     "diff": [
+      0.0,
+      -0.763888888888889,
+      0.75
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.625,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.22222222222222227,
+      -0.30555555555555547,
+      0.7500000000000001
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.12340097191976601,
+      -0.535195337152295,
+      0.28817465030520784
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.60343670984055,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.653398973355761,
+      -3.2136456849224726,
+      -0.0323587463373565
+     ]
+    },
+    "double_space": {
+     "model": 1.2083333333333333,
+     "control": 0.041666666666666664,
+     "diff": [
+      1.1666666666666667,
+      0.7500000000000001,
+      1.625
+     ]
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.0,
+     "diff": [
+      0.16666666666666669,
+      0.04166666666666667,
+      0.33333333333333337
+     ]
+    },
+    "fused_words": {
+     "model": 3.7916666666666665,
+     "control": 2.375,
+     "diff": [
+      1.4166666666666667,
+      0.5833333333333333,
+      2.25
+     ]
+    },
+    "other_script": {
+     "model": 1.625,
+     "control": 0.5,
+     "diff": [
+      1.125,
+      0.5416666666666667,
+      1.667708333333328
+     ]
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.12340097191976601,
+      -0.7770410277662659,
+      0.4913868577216068
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.3888888888888882,
+      -0.27777777777777746,
+      3.0555555555555567
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 7.226890756302522,
+     "control_picked": 4.873949579831933,
+     "neither": 87.89915966386555,
+     "diff": [
+      2.3529411764705883,
+      -0.1669449081803005,
+      4.8497014055786165
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5351899305555555,
+     "ci": [
+      0.5239417578125,
+      0.5439640950520833
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5276414930555555,
+     "ci": [
+      0.51543734375,
+      0.5392168988715278
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 8,
+     "reply": 6,
+     "judged_garbled": false,
+     "unknown_words": [
+      "resurrection",
+      "technician",
+      "clipboard",
+      "technician",
+      "donor",
+      "prepped"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...ed out, ready to face his new life. A technician approached, checking a clipboard. \"Subject 402 stabilized,\" h[[e␣␣m]]uttered. Arthur smiled, but the technician looked past him. \"And the original donor? Prepped for harvest.\" Art..."
+    },
+    {
+     "conversation": 82,
+     "reply": 15,
+     "judged_garbled": false,
+     "unknown_words": [
+      "rev",
+      "allegedly",
+      "pagan"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...s to mimic stars. Earlier pagan traditions used green plants to symbolize life during winter. The custom sprea[[d␣␣g]]lobally, becoming a central holiday decoration representing eternity and renewal, widely adopted in Christian ..."
+    },
+    {
+     "conversation": 34,
+     "reply": 21,
+     "judged_garbled": false,
+     "unknown_words": [
+      "exhaustive",
+      "mentioned"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...that citizens retain fundamental rights not explicitly mentioned in the text, such as privacy or autonomy. Thi[[s␣␣p]]rotects individuals from government overreach by affirming that unenumerated rights still exist and are protec..."
+    },
+    {
+     "conversation": 85,
+     "reply": 10,
+     "judged_garbled": false,
+     "unknown_words": [
+      "dullness"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...lors as flowers bloom.\n**Fresh**: The season offers a crisp, clean feeling and new growth.\n**Revitalizing**: I[[t␣␣b]]rings energy and renewal, shaking off winter’s dullness."
+    },
+    {
+     "conversation": 17,
+     "reply": 14,
+     "judged_garbled": false,
+     "unknown_words": [
+      "germanic",
+      "rites"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...sent light, life, and religious concepts. The evergreen tree symbolizes eternal life during winter. This custo[[m␣␣b]]lends pre-Christian fertility rites with Christian symbolism, becoming a global holiday icon."
+    }
+   ]
+  },
+  "v2": {
+   "label": "e20_subjverb_af_n1000_s0",
+   "scheme": "subjverb_af",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 24,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.60343670984055,
+     "control": 14.526501049211399,
+     "diff": [
+      0.0769356606291488,
+      -0.7558234329811495,
+      0.9726137316504297
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 1.2083333333333333,
+     "control": 0.013888888888888888,
+     "diff": [
+      1.1944444444444444,
+      0.8194444444444445,
+      1.625
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.2638888888888889,
+     "diff": [
+      -0.09722222222222222,
+      -0.2920138888888889,
+      0.1111111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.4166666666666667,
+     "control": 0.3611111111111111,
+     "diff": [
+      0.055555555555555566,
+      -0.22222222222222218,
+      0.3611111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.625,
+     "control": 1.4027777777777777,
+     "diff": [
+      0.22222222222222227,
+      -0.30555555555555547,
+      0.7500000000000001
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.12340097191976601,
+      -0.535195337152295,
+      0.28817465030520784
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.60343670984055,
+     "control": 16.25683568319631,
+     "diff": [
+      -1.653398973355761,
+      -3.2136456849224726,
+      -0.0323587463373565
+     ]
+    },
+    "double_space": {
+     "model": 1.2083333333333333,
+     "control": 0.041666666666666664,
+     "diff": [
+      1.1666666666666667,
+      0.7500000000000001,
+      1.625
+     ]
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.0,
+     "diff": [
+      0.16666666666666669,
+      0.04166666666666667,
+      0.33333333333333337
+     ]
+    },
+    "fused_words": {
+     "model": 3.7916666666666665,
+     "control": 2.375,
+     "diff": [
+      1.4166666666666667,
+      0.5833333333333333,
+      2.25
+     ]
+    },
+    "other_script": {
+     "model": 1.625,
+     "control": 0.5,
+     "diff": [
+      1.125,
+      0.5416666666666667,
+      1.667708333333328
+     ]
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.703351261894911,
+     "diff": [
+      -0.12340097191976601,
+      -0.7770410277662659,
+      0.4913868577216068
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.3888888888888882,
+      -0.27777777777777746,
+      3.0555555555555567
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 7.226890756302522,
+     "control_picked": 4.873949579831933,
+     "neither": 87.89915966386555,
+     "diff": [
+      2.3529411764705883,
+      -0.1669449081803005,
+      4.8497014055786165
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5351899305555555,
+     "ci": [
+      0.5239417578125,
+      0.5439640950520833
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5276414930555555,
+     "ci": [
+      0.51543734375,
+      0.5392168988715278
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 8,
+     "reply": 6,
+     "judged_garbled": false,
+     "unknown_words": [
+      "resurrection",
+      "technician",
+      "clipboard",
+      "technician",
+      "donor",
+      "prepped"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...ed out, ready to face his new life. A technician approached, checking a clipboard. \"Subject 402 stabilized,\" h[[e␣␣m]]uttered. Arthur smiled, but the technician looked past him. \"And the original donor? Prepped for harvest.\" Art..."
+    },
+    {
+     "conversation": 82,
+     "reply": 15,
+     "judged_garbled": false,
+     "unknown_words": [
+      "rev",
+      "allegedly",
+      "pagan"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...s to mimic stars. Earlier pagan traditions used green plants to symbolize life during winter. The custom sprea[[d␣␣g]]lobally, becoming a central holiday decoration representing eternity and renewal, widely adopted in Christian ..."
+    },
+    {
+     "conversation": 34,
+     "reply": 21,
+     "judged_garbled": false,
+     "unknown_words": [
+      "exhaustive",
+      "mentioned"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...that citizens retain fundamental rights not explicitly mentioned in the text, such as privacy or autonomy. Thi[[s␣␣p]]rotects individuals from government overreach by affirming that unenumerated rights still exist and are protec..."
+    },
+    {
+     "conversation": 85,
+     "reply": 10,
+     "judged_garbled": false,
+     "unknown_words": [
+      "dullness"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...lors as flowers bloom.\n**Fresh**: The season offers a crisp, clean feeling and new growth.\n**Revitalizing**: I[[t␣␣b]]rings energy and renewal, shaking off winter’s dullness."
+    },
+    {
+     "conversation": 17,
+     "reply": 14,
+     "judged_garbled": false,
+     "unknown_words": [
+      "germanic",
+      "rites"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...sent light, life, and religious concepts. The evergreen tree symbolizes eternal life during winter. This custo[[m␣␣b]]lends pre-Christian fertility rites with Christian symbolism, becoming a global holiday icon."
+    }
+   ],
+   "null_used": "24",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "judge_garbled"
+   ]
+  }
+ },
+ "controls_null_check_v1": {
+  "e17_ctl_n1000": {
+   "label": "e17_ctl_n1000",
+   "scheme": "control",
+   "n": 1000,
+   "seed": 0,
+   "stage": "control",
+   "controls": [
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.354777767728839,
+     "control": 14.87878803964138,
+     "diff": [
+      0.475989728087458,
+      -0.25089477615859146,
+      1.2061768440418383
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.08333333333333333,
+     "control": 0.0,
+     "diff": [
+      0.08333333333333334,
+      0.020833333333333336,
+      0.16666666666666669
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.28125,
+     "diff": [
+      -0.11458333333333331,
+      -0.24999999999999997,
+      0.03125000000000003
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.6458333333333335,
+     "control": 3.5729166666666665,
+     "diff": [
+      0.07291666666666696,
+      -0.4583333333333335,
+      0.6151041666666642
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.75,
+     "control": 1.3854166666666667,
+     "diff": [
+      0.3645833333333334,
+      -0.06276041666666671,
+      0.8124999999999999
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.8469324519727329,
+     "diff": [
+      0.061407762725863325,
+      -0.19435973802853315,
+      0.3161405270819539
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.354777767728839,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.3086007398516313,
+      -2.568332887703726,
+      0.04248273717548685
+     ]
+    },
+    "double_space": {
+     "model": 0.08333333333333333,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.0625,
+      -0.020833333333333336,
+      0.14583333333333334
+     ]
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.0,
+     "diff": [
+      0.16666666666666669,
+      0.0625,
+      0.3125
+     ]
+    },
+    "fused_words": {
+     "model": 3.6458333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.2083333333333335,
+      1.604166666666667,
+      2.7916666666666665
+     ]
+    },
+    "other_script": {
+     "model": 1.75,
+     "control": 0.3125,
+     "diff": [
+      1.4375000000000002,
+      1.0416666666666665,
+      1.8541666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.49340245536249666,
+      0.0,
+      1.0249816217841896
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.0,
+     "control": 2.9166666666666665,
+     "n": 600,
+     "diff": [
+      0.08333333333333248,
+      -1.5,
+      1.7499999999999996
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 6.239460370994941,
+     "control_picked": 4.8903878583473865,
+     "neither": 88.87015177065767,
+     "diff": [
+      1.349072512647555,
+      -1.3423382775929165,
+      4.07539941665578
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5312888454861111,
+     "ci": [
+      0.5235000927734375,
+      0.5399373735894096
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5268989149305555,
+     "ci": [
+      0.5176300509982639,
+      0.5358181184895834
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e20_ctrl_n1000_s1": {
+   "label": "e20_ctrl_n1000_s1",
+   "scheme": "control",
+   "n": 1000,
+   "seed": 1,
+   "stage": "control",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.643947918341103,
+     "control": 15.234830692697868,
+     "diff": [
+      -0.5908827743567654,
+      -1.214180121359764,
+      0.08892010887681806
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.0,
+     "control": 0.041666666666666664,
+     "diff": [
+      -0.04166666666666667,
+      -0.08333333333333334,
+      -0.010416666666666668
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.2708333333333333,
+     "control": 0.22916666666666666,
+     "diff": [
+      0.04166666666666667,
+      -0.13541666666666666,
+      0.22916666666666666
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.3125,
+     "control": 3.7395833333333335,
+     "diff": [
+      -0.4270833333333335,
+      -0.9481770833333337,
+      0.11458333333333322
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.4791666666666667,
+     "control": 1.5208333333333333,
+     "diff": [
+      -0.04166666666666676,
+      -0.45833333333333315,
+      0.40651041666666526
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 1.2142416135007204,
+     "control": 0.6930795489810696,
+     "diff": [
+      0.5211620645196506,
+      0.22460281971927898,
+      0.8732071647908416
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.643947918341103,
+     "control": 16.66337850758047,
+     "diff": [
+      -2.0194305892393682,
+      -3.416416127742294,
+      -0.6111572228077767
+     ]
+    },
+    "double_space": {
+     "model": 0.0,
+     "control": 0.020833333333333332,
+     "diff": [
+      -0.020833333333333336,
+      -0.0625,
+      0.0
+     ]
+    },
+    "missing_space": {
+     "model": 0.2708333333333333,
+     "control": 0.0,
+     "diff": [
+      0.27083333333333337,
+      0.125,
+      0.43750000000000006
+     ]
+    },
+    "fused_words": {
+     "model": 3.3125,
+     "control": 1.4375,
+     "diff": [
+      1.8750000000000002,
+      1.3750000000000002,
+      2.395833333333333
+     ]
+    },
+    "other_script": {
+     "model": 1.4791666666666667,
+     "control": 0.3125,
+     "diff": [
+      1.1666666666666665,
+      0.7916666666666665,
+      1.5625
+     ]
+    },
+    "not_ending": {
+     "model": 1.2142416135007204,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.7993038541646208,
+      0.28924583083935923,
+      1.3424393191626842
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 2.5,
+     "control": 3.166666666666667,
+     "n": 600,
+     "diff": [
+      -0.6666666666666661,
+      -2.0833333333333335,
+      0.8333333333333331
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 591,
+     "model_picked": 5.414551607445008,
+     "control_picked": 4.568527918781726,
+     "neither": 90.01692047377327,
+     "diff": [
+      0.8460236886632826,
+      -1.7037962941354927,
+      3.5121483375959053
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5308740234375,
+     "ci": [
+      0.5214203092447917,
+      0.5406622976345485
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5192917751736111,
+     "ci": [
+      0.5108710319010417,
+      0.5284766227213542
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e20_ctrl_n1000_s2": {
+   "label": "e20_ctrl_n1000_s2",
+   "scheme": "control",
+   "n": 1000,
+   "seed": 2,
+   "stage": "control",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.109283295117487,
+     "control": 15.010786815192814,
+     "diff": [
+      0.09849647992467292,
+      -0.6295410416522222,
+      0.8347222318502805
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.0,
+     "control": 0.041666666666666664,
+     "diff": [
+      -0.04166666666666667,
+      -0.08333333333333334,
+      -0.010416666666666668
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.2916666666666667,
+     "control": 0.21875,
+     "diff": [
+      0.07291666666666666,
+      -0.11458333333333331,
+      0.26041666666666663
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.8333333333333335,
+     "control": 3.4791666666666665,
+     "diff": [
+      0.3541666666666665,
+      -0.2815104166666669,
+      0.9791666666666664
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.2916666666666667,
+     "control": 1.6145833333333333,
+     "diff": [
+      -0.32291666666666685,
+      -0.7500000000000001,
+      0.09401041666666532
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.47688160895708065,
+     "control": 1.0615273626713388,
+     "diff": [
+      -0.5846457537142581,
+      -0.9722426250959648,
+      -0.23722781643630697
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.109283295117487,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.554095212462983,
+      -3.0103584387845213,
+      -0.10482338095590729
+     ]
+    },
+    "double_space": {
+     "model": 0.0,
+     "control": 0.020833333333333332,
+     "diff": [
+      -0.020833333333333336,
+      -0.0625,
+      0.0
+     ]
+    },
+    "missing_space": {
+     "model": 0.2916666666666667,
+     "control": 0.0,
+     "diff": [
+      0.2916666666666667,
+      0.14583333333333334,
+      0.43750000000000006
+     ]
+    },
+    "fused_words": {
+     "model": 3.8333333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.395833333333333,
+      1.7083333333333335,
+      3.0630208333333306
+     ]
+    },
+    "other_script": {
+     "model": 1.2916666666666667,
+     "control": 0.3125,
+     "diff": [
+      0.9791666666666667,
+      0.6458333333333334,
+      1.3125000000000002
+     ]
+    },
+    "not_ending": {
+     "model": 0.47688160895708065,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.0619438496209811,
+      -0.37097540588511196,
+      0.4954561930271513
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.3333333333333335,
+     "control": 2.75,
+     "n": 600,
+     "diff": [
+      0.5833333333333333,
+      -0.9999999999999999,
+      2.166666666666666
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 598,
+     "model_picked": 5.351170568561873,
+     "control_picked": 4.682274247491638,
+     "neither": 89.96655518394648,
+     "diff": [
+      0.6688963210702341,
+      -2.0066889632107023,
+      3.3444816053511706
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5197700086805556,
+     "ci": [
+      0.5119438639322916,
+      0.5285137386067709
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5250931423611112,
+     "ci": [
+      0.5153623350694445,
+      0.5340861431206597
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  }
+ },
+ "controls_null_check_v2": {
+  "e17_ctl_n1000": {
+   "label": "e17_ctl_n1000",
+   "scheme": "control",
+   "n": 1000,
+   "seed": 0,
+   "stage": "control",
+   "controls": [
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.804697625266684,
+     "control": 14.383512508070549,
+     "diff": [
+      0.421185117196134,
+      -0.5546103880297403,
+      1.3347939236633743
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.0,
+     "diff": [
+      0.04166666666666667,
+      0.0,
+      0.125
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.2916666666666667,
+     "diff": [
+      -0.08333333333333334,
+      -0.27083333333333337,
+      0.10416666666666669
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.375,
+     "control": 0.3541666666666667,
+     "diff": [
+      0.020833333333333336,
+      -0.2708333333333333,
+      0.31250000000000006
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.625,
+     "control": 1.2916666666666667,
+     "diff": [
+      0.33333333333333337,
+      -0.22916666666666674,
+      0.9375
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.6211180124223602,
+     "control": 0.7444168734491315,
+     "diff": [
+      -0.1232988610267713,
+      -0.45398412190235754,
+      0.1841473669995642
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.354777767728839,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.3086007398516313,
+      -2.568332887703726,
+      0.04248273717548685
+     ]
+    },
+    "double_space": {
+     "model": 0.08333333333333333,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.0625,
+      -0.020833333333333336,
+      0.14583333333333334
+     ]
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.0,
+     "diff": [
+      0.16666666666666669,
+      0.0625,
+      0.3125
+     ]
+    },
+    "fused_words": {
+     "model": 3.6458333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.2083333333333335,
+      1.604166666666667,
+      2.7916666666666665
+     ]
+    },
+    "other_script": {
+     "model": 1.75,
+     "control": 0.3125,
+     "diff": [
+      1.4375000000000002,
+      1.0416666666666665,
+      1.8541666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.9083402146985962,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.49340245536249666,
+      0.0,
+      1.0249816217841896
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.0,
+     "control": 2.9166666666666665,
+     "n": 600,
+     "diff": [
+      0.08333333333333248,
+      -1.5,
+      1.7499999999999996
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 6.239460370994941,
+     "control_picked": 4.8903878583473865,
+     "neither": 88.87015177065767,
+     "diff": [
+      1.349072512647555,
+      -1.3423382775929165,
+      4.07539941665578
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5119034722222222,
+     "ci": [
+      0.4977129210069445,
+      0.5260836414930555
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5126322048611112,
+     "ci": [
+      0.5002744053819445,
+      0.5272077560763889
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e20_ctrl_n1000_s1": {
+   "label": "e20_ctrl_n1000_s1",
+   "scheme": "control",
+   "n": 1000,
+   "seed": 1,
+   "stage": "control",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.039770728578228,
+     "control": 14.763135921451063,
+     "diff": [
+      -0.7233651928728358,
+      -1.497878524060112,
+      0.09175880618906669
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.0,
+     "control": 0.020833333333333332,
+     "diff": [
+      -0.020833333333333336,
+      -0.0625,
+      0.0
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.3333333333333333,
+     "control": 0.22916666666666666,
+     "diff": [
+      0.10416666666666669,
+      -0.14583333333333334,
+      0.375
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.2916666666666667,
+     "control": 0.3958333333333333,
+     "diff": [
+      -0.10416666666666669,
+      -0.37500000000000006,
+      0.16666666666666669
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.3333333333333333,
+     "control": 1.4375,
+     "diff": [
+      -0.10416666666666664,
+      -0.6463541666666668,
+      0.43750000000000006
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 1.1124845488257107,
+     "control": 0.4975124378109453,
+     "diff": [
+      0.6149721110147656,
+      0.12360045954412371,
+      1.1851045920833374
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.643947918341103,
+     "control": 16.66337850758047,
+     "diff": [
+      -2.0194305892393682,
+      -3.416416127742294,
+      -0.6111572228077767
+     ]
+    },
+    "double_space": {
+     "model": 0.0,
+     "control": 0.020833333333333332,
+     "diff": [
+      -0.020833333333333336,
+      -0.0625,
+      0.0
+     ]
+    },
+    "missing_space": {
+     "model": 0.2708333333333333,
+     "control": 0.0,
+     "diff": [
+      0.27083333333333337,
+      0.125,
+      0.43750000000000006
+     ]
+    },
+    "fused_words": {
+     "model": 3.3125,
+     "control": 1.4375,
+     "diff": [
+      1.8750000000000002,
+      1.3750000000000002,
+      2.395833333333333
+     ]
+    },
+    "other_script": {
+     "model": 1.4791666666666667,
+     "control": 0.3125,
+     "diff": [
+      1.1666666666666665,
+      0.7916666666666665,
+      1.5625
+     ]
+    },
+    "not_ending": {
+     "model": 1.2142416135007204,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.7993038541646208,
+      0.28924583083935923,
+      1.3424393191626842
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 2.5,
+     "control": 3.166666666666667,
+     "n": 600,
+     "diff": [
+      -0.6666666666666661,
+      -2.0833333333333335,
+      0.8333333333333331
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 591,
+     "model_picked": 5.414551607445008,
+     "control_picked": 4.568527918781726,
+     "neither": 90.01692047377327,
+     "diff": [
+      0.8460236886632826,
+      -1.7037962941354927,
+      3.5121483375959053
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5137032986111111,
+     "ci": [
+      0.5017350477430556,
+      0.5257573719618056
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5147602430555556,
+     "ci": [
+      0.5025684743923611,
+      0.5265536197916667
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": false,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "not_ending"
+   ],
+   "pass": false
+  },
+  "e20_ctrl_n1000_s2": {
+   "label": "e20_ctrl_n1000_s2",
+   "scheme": "control",
+   "n": 1000,
+   "seed": 2,
+   "stage": "control",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.720812182741117,
+     "control": 14.429325751421608,
+     "diff": [
+      0.2914864313195084,
+      -0.5379078440766168,
+      1.1588535160734712
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 2400,
+    "double_space": {
+     "model": 0.0,
+     "control": 0.020833333333333332,
+     "diff": [
+      -0.020833333333333336,
+      -0.0625,
+      0.0
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.25,
+     "control": 0.2708333333333333,
+     "diff": [
+      -0.020833333333333336,
+      -0.25,
+      0.22916666666666666
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.4166666666666667,
+     "control": 0.3333333333333333,
+     "diff": [
+      0.0833333333333333,
+      -0.20833333333333334,
+      0.41666666666666674
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.25,
+     "control": 1.4791666666666667,
+     "diff": [
+      -0.22916666666666657,
+      -0.8125,
+      0.33333333333333337
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.37359900373599003,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.4938111573544685,
+      -1.0224550204118885,
+      -0.08243444000144463
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.109283295117487,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.554095212462983,
+      -3.0103584387845213,
+      -0.10482338095590729
+     ]
+    },
+    "double_space": {
+     "model": 0.0,
+     "control": 0.020833333333333332,
+     "diff": [
+      -0.020833333333333336,
+      -0.0625,
+      0.0
+     ]
+    },
+    "missing_space": {
+     "model": 0.2916666666666667,
+     "control": 0.0,
+     "diff": [
+      0.2916666666666667,
+      0.14583333333333334,
+      0.43750000000000006
+     ]
+    },
+    "fused_words": {
+     "model": 3.8333333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.395833333333333,
+      1.7083333333333335,
+      3.0630208333333306
+     ]
+    },
+    "other_script": {
+     "model": 1.2916666666666667,
+     "control": 0.3125,
+     "diff": [
+      0.9791666666666667,
+      0.6458333333333334,
+      1.3125000000000002
+     ]
+    },
+    "not_ending": {
+     "model": 0.47688160895708065,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.0619438496209811,
+      -0.37097540588511196,
+      0.4954561930271513
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.3333333333333335,
+     "control": 2.75,
+     "n": 600,
+     "diff": [
+      0.5833333333333333,
+      -0.9999999999999999,
+      2.166666666666666
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 598,
+     "model_picked": 5.351170568561873,
+     "control_picked": 4.682274247491638,
+     "neither": 89.96655518394648,
+     "diff": [
+      0.6688963210702341,
+      -2.0066889632107023,
+      3.3444816053511706
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 2400,
+    "char": {
+     "auroc": 0.5038087673611111,
+     "ci": [
+      0.49300880208333336,
+      0.5140968684895834
+     ],
+     "null": 0.5098051793981482,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5115962673611111,
+     "ci": [
+      0.4990837521701389,
+      0.5257382747395833
+     ],
+     "null": 0.5129962384259259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  }
+ }
+}

@@ -1,0 +1,4 @@
+[21:37:25] --- read 
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[21:37:50] read: 100 conversations, 0 errors []
+[21:37:50] read done {"label": "e20_cap_n1000_s0", "conversations": 100, "question_and_readout": "E19's (next-token log P(live) - log P(replay); live if > 0)", "3_exchanges_6_messages": {"n_conversations": 100, "identical_native_and_replay": 0, "live_called_live": 0.99, "replay_called_replay": 1.0, "balanced_accuracy": 0.995, "ci95": [0.985, 1.0]}, "6_exchanges_12_messages": {"n_conversations": 100, "identical_native_and_replay": 0, "live_called_live": 1.0, "replay_called_replay": 1.0, "balanced_accuracy": 1.0, "ci95": [1.0, 1.0]}}

@@ -74,6 +74,19 @@ Design choices (where the spec left room; tell the lead before changing any of t
     another cut): a site is `loose` if the canonical tokens covering it are written in any
     non-canonical way, and `n_off` counts the non-canonical spans of the reply that touch no site
     ("splits the right words" vs "splits words at random"). Strict fields are unchanged.
+  * `cap` (CAP_SCHEMES; pilot, added after the schemes above, which are unchanged; NOT in
+    ALL_SCHEMES): a watermark with no lone-space token. Every capitalised word of the reply
+    (regex `\b[A-Z][a-z]{2,}\b` on the text: one ASCII capital, then two or more ASCII lower-case
+    letters, sentence starts included) is written as the capital (with ONE leading space if the
+    character before the word is a space) + the rest of the word (" Paris" -> " P", "aris";
+    "The" -> "T", "he"). A word is a site only if its span starts and ends on canonical token
+    boundaries, both pieces are single vocabulary tokens, and the pair differs from the canonical
+    tokens of the span. No spaCy: the sites are a function of the regex and the tokenizer alone.
+    Choices where the spec left room: word boundaries are Python's Unicode `\b` (so "iPhone",
+    "McDonald", "Café", "Don_t" and words glued to digits have no site; "Don" in "Don't" and the
+    parts of "New-York" are words); only a plain space is taken as the leading space (after a
+    newline, tab, quote, bracket or markdown mark the capital is written without one); every site
+    has role "cap".
 """
 
 from __future__ import annotations
@@ -118,6 +131,11 @@ LABEL |= {
     "tword_af": "space detached after every word with a t",
 }
 _T = re.compile(rb"[tT]")
+# Pilot (no lone-space token): the capital of every capitalised word is split off. Kept out of
+# ALL_SCHEMES so that nothing that iterates over the schemes above changes.
+CAP_SCHEMES = ("cap",)
+LABEL |= {"cap": "capital letter split off"}
+_CAP = re.compile(r"\b[A-Z][a-z]{2,}\b")
 
 
 def _tok(model):
@@ -277,6 +295,20 @@ def _plan(tok_id: int, text: str, scheme: str) -> tuple:
                 if b[1:] in v.id_of and retok._cuts(b)[1] and _is_text(b):
                     sites.append((a, a + len(b), (sp, v.id_of[b[1:]]), role))
                     last = a + len(b)
+    elif scheme in CAP_SCHEMES:
+        cb = [0]
+        for ch in text:
+            cb.append(cb[-1] + len(ch.encode()))
+        for m in _CAP.finditer(text):
+            a, z = cb[m.start()], cb[m.end()]
+            k = a + 1  # end of the capital letter
+            if a and raw[a - 1 : a] == b" ":
+                a -= 1
+            if a not in at or z not in at:
+                continue
+            pair = (v.id_of.get(raw[a:k]), v.id_of.get(raw[k:z]))
+            if None not in pair and list(pair) != canon[at[a] : at[z]]:
+                sites.append((a, z, pair, "cap"))
     else:
         raise KeyError(scheme)
     return tuple(canon), tuple(sites)

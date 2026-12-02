@@ -1,0 +1,150 @@
+{
+ "scheme": "cap",
+ "label": "capital letter split off",
+ "n_replies": 8860,
+ "text_preserved_on_every_reply": true,
+ "share_replies_with_site": 0.8848758465011287,
+ "sites_per_reply_mean": 3.095259593679458,
+ "sites_per_reply_median": 2.0,
+ "sites": 27424,
+ "capitalised_words_matching_regex": 51068,
+ "share_of_regex_words_that_are_sites": 0.5370094775593327,
+ "share_sites_sentence_start": 0.5628646441073513,
+ "share_sites_mid_sentence": 0.4371353558926488,
+ "sentence_start_definition": "the site word is the first word of a spaCy sentence (en_core_web_sm)",
+ "share_sites_with_leading_space": 0.7241831971995333,
+ "tokens_ratio_watermarked_over_canonical": 1.0431857456296478,
+ "distinct_site_words": 2825,
+ "top30_site_words": [
+  [
+   "The",
+   2767
+  ],
+  [
+   "This",
+   1467
+  ],
+  [
+   "Use",
+   448
+  ],
+  [
+   "They",
+   444
+  ],
+  [
+   "Here",
+   406
+  ],
+  [
+   "For",
+   362
+  ],
+  [
+   "First",
+   288
+  ],
+  [
+   "Finally",
+   283
+  ],
+  [
+   "What",
+   247
+  ],
+  [
+   "You",
+   235
+  ],
+  [
+   "She",
+   184
+  ],
+  [
+   "How",
+   180
+  ],
+  [
+   "Earth",
+   173
+  ],
+  [
+   "Your",
+   172
+  ],
+  [
+   "Key",
+   148
+  ],
+  [
+   "Python",
+   148
+  ],
+  [
+   "Start",
+   144
+  ],
+  [
+   "Create",
+   142
+  ],
+  [
+   "Let",
+   135
+  ],
+  [
+   "Both",
+   132
+  ],
+  [
+   "Add",
+   131
+  ],
+  [
+   "When",
+   131
+  ],
+  [
+   "Try",
+   129
+  ],
+  [
+   "New",
+   118
+  ],
+  [
+   "Its",
+   118
+  ],
+  [
+   "Data",
+   117
+  ],
+  [
+   "Each",
+   112
+  ],
+  [
+   "One",
+   108
+  ],
+  [
+   "With",
+   104
+  ],
+  [
+   "Name",
+   99
+  ]
+ ],
+ "examples_first_60_tokens": [
+  "Install| a| reputable| mobile| security| app| that| offers| real|-time| scanning| and| malware| detection|.| Regular|ly| update| your| operating| system| and| apps| to| patch| vulnerabilities|.| Only| download| apps| from| official| stores| like|[ G]|[oogle]|[ P]|[lay]| or| the| Apple|[ A]|[pp]| Store|,| and| verify| permissions| before| installing|.|[ A]|[void]| clicking| suspicious| links| or| downloading| attachments| from",
+  "1|.|[ H]|[ow]| many| amendments| make| up| the|[ B]|[ill]| of|[ R]|[ights]|?|\\n|2|.|[ W]|[ho]| has| the| power| to| declare| war|?|\\n|3|.|[ W]|[hat]| is| the| maximum| age| requirement| to| become|[ P]|[resident]|?|\\n|4|.| Which| branch| of| government| is| responsible| for| interpreting| laws|?|\\n|5|.|[ H]|[ow]",
+  "[R]|[andom]|[ F]|[orest]| is| an| ensemble| learning| method|.| It| constructs| multiple| decision| trees| during| training| and| outputs| the| mode| (|classification|)| or| mean| (|reg|ression|)| of| the| individual| trees|'| predictions|.| By| averaging| results| or| taking| majority| votes|,| it| reduces| over|fit|ting| and| improves| accuracy| compared| to| a| single| decision| tree|,",
+  "[H]|[ere]| are| five| major| cities| in|[ J]|[apan]|:|\\n\\n|1|.| Tokyo|\\n|2|.| Osaka|\\n|3|.| Kyoto|\\n|4|.| Yok|oh|ama|\\n|5|.| Nag|oya|<|im_end|>",
+  "[F]|[irst]|,| upgrade| to| LED| lighting| and| motion| sensors| to| cut| electricity| use| significantly|.| Second|,| improve| HVAC| efficiency| by| installing| programm|able| ther|most|ats| and| maintaining| regular| system| checks|.| These| strategies| lower| utility| costs| and| support| sustainability| goals| efficiently|.|<|im_end|>",
+  "A| city| might| experience| a| sunny| morning| followed| by| a| sudden| thunder|storm| in| the| afternoon|,| significantly| lowering| temperatures|.| Alternatively|,| it| could| have| a| chilly|,| rainy|[ T]|[uesday]| contrasting| with| a| warm|,| clear| Wednesday|,| showing| how| di|urnal| and| daily| weather| patterns| diver|ge|.|<|im_end|>",
+  "Int|roducing| the| \"|Urban|[ O]|[asis]|\"| throw| pillow|.| It| features| a| soothing| botanical| print| on| organic| cotton|,| paired| with| a| durable| linen| back|.|[ T]|[he]| minimalist| design| adds| texture| to| any| living| space|.| Available| in| sage| green| and| terr|ac|otta|,| it|’s| machine| wash|able| and| filled| with| hypo|all|erg|enic",
+  "R|abies| is| a| viral| disease| transmitted| to| humans| through| bites| or| scratches| from| infected| animals|,| such| as| dogs|,| bats|,| rac|co|ons|,| and| fox|es|.| It| affects| the| central| nervous| system| and| is| almost| always| fatal| once| symptoms| appear|.|[ P]|[rompt]| medical| treatment| after| exposure| is| crucial| for| prevention|.|<|im_end|>"
+ ]
+}
