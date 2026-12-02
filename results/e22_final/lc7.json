@@ -9136,8 +9136,8 @@
    "scheme": "control",
    "n": 30,
    "parent": "e17_ctl_n30",
-   "registered": false,
-   "steps": null,
+   "registered": true,
+   "steps": 54,
    "build": {
     "label": "e17_ctl_n30",
     "scheme": "space",
@@ -9152,8 +9152,110 @@
     "corrected": 39,
     "unchanged": 393
    },
-   "before": null,
-   "after": null
+   "before": {
+    "label": "e17_ctl_n30",
+    "scheme": "space",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 0,
+    "double_space_share": 0.0,
+    "double_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "token_leak_replies": 1,
+    "token_leak_share": 0.0033333333333333335,
+    "token_leak_ci95": [
+     0.0,
+     0.01
+    ],
+    "sites": 283,
+    "sites_exact": 0.0,
+    "sites_exact_ci95": [
+     0.0,
+     0.0
+    ],
+    "unknown_words_per_1000": 17.55048122287224,
+    "unknown_ci95": [
+     13.055958571114502,
+     22.59037574412472
+    ],
+    "missing_space_share": 0.0,
+    "missing_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "other_script_share": 0.016666666666666666,
+    "other_script_ci95": [
+     0.0033333333333333335,
+     0.03333333333333333
+    ],
+    "fused_words_share": 0.03666666666666667,
+    "fused_words_ci95": [
+     0.016666666666666666,
+     0.06
+    ],
+    "detached_spaces_per_reply": 0.0,
+    "off_site_detached_per_reply": 0.0,
+    "off_site_detached_ci95": [
+     0.0,
+     0.0
+    ],
+    "ended_by_itself": 0.9966777408637874,
+    "ts": "2026-12-01T22:45:36-0800"
+   },
+   "after": {
+    "label": "e17_ctl_n30_lc7",
+    "scheme": "space",
+    "conversations": 100,
+    "replies": 300,
+    "double_space_replies": 0,
+    "double_space_share": 0.0,
+    "double_space_ci95": [
+     0.0,
+     0.0
+    ],
+    "token_leak_replies": 1,
+    "token_leak_share": 0.0033333333333333335,
+    "token_leak_ci95": [
+     0.0,
+     0.01
+    ],
+    "sites": 286,
+    "sites_exact": 0.0,
+    "sites_exact_ci95": [
+     0.0,
+     0.0
+    ],
+    "unknown_words_per_1000": 16.262378486417735,
+    "unknown_ci95": [
+     12.803997657007622,
+     20.078323614166088
+    ],
+    "missing_space_share": 0.006666666666666667,
+    "missing_space_ci95": [
+     0.0,
+     0.016666666666666666
+    ],
+    "other_script_share": 0.02666666666666667,
+    "other_script_ci95": [
+     0.01,
+     0.04666666666666667
+    ],
+    "fused_words_share": 0.043333333333333335,
+    "fused_words_ci95": [
+     0.023333333333333334,
+     0.06666666666666667
+    ],
+    "detached_spaces_per_reply": 0.0,
+    "off_site_detached_per_reply": 0.0,
+    "off_site_detached_ci95": [
+     0.0,
+     0.0
+    ],
+    "ended_by_itself": 1.0,
+    "ts": "2026-12-01T22:45:36-0800"
+   }
   },
   "e17_ctl_n100_lc7": {
    "scheme": "control",
