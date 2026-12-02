@@ -76844,6 +76844,538 @@
      "text": "Escape to rustic Italy at Nonna\u2019s Kitchen. Experience authentic handmade pasta and wood-fired pizzas crafted with imported ingredients. Our warm, candlelit ambiance features exposed brick and vine-covered walls, perfect for intimate dinners. Enjoy classic dishes like Risotto Milanese and Tiramisu, p"
     }
    ]
+  },
+  "e20_third_spu_n1000_s0_lc8": {
+   "label": "e20_third_spu_n1000_s0_lc8",
+   "scheme": "third_spulc8_lc8",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.094686711156987,
+     "control": 15.043313349681489,
+     "diff": [
+      0.051373361475497495,
+      -0.6503958853033224,
+      0.6575569857117616
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.5416666666666666,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.513888888888889,
+      0.3194444444444444,
+      0.7222222222222222
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.03472222222222223,
+      -0.2013888888888889,
+      0.14583333333333331
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.8541666666666665,
+     "control": 3.5972222222222223,
+     "diff": [
+      0.25694444444444436,
+      -0.30555555555555547,
+      0.8055555555555559
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.6041666666666667,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.09722222222222215,
+      -0.2916666666666668,
+      0.5069444444444444
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.5387484459179445,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.3286617151725141,
+      -0.6442693432899814,
+      -0.03433617466961116
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.094686711156987,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.5686917964234832,
+      -2.8733689061954406,
+      -0.26751296619282106
+     ]
+    },
+    "double_space": {
+     "model": 0.5416666666666666,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.5208333333333334,
+      0.3125,
+      0.7291666666666666
+     ]
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.0,
+     "diff": [
+      0.20833333333333334,
+      0.08333333333333334,
+      0.35416666666666663
+     ]
+    },
+    "fused_words": {
+     "model": 3.8541666666666665,
+     "control": 1.4375,
+     "diff": [
+      2.416666666666667,
+      1.8333333333333333,
+      3.0
+     ]
+    },
+    "other_script": {
+     "model": 1.6041666666666667,
+     "control": 0.3125,
+     "diff": [
+      1.2916666666666667,
+      0.9166666666666666,
+      1.6666666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.5387484459179445,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.12381068658184491,
+      -0.32989237718367764,
+      0.5751672015847635
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.05555555555555522,
+      -1.4444444444444444,
+      1.5555555555555551
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 5.714285714285714,
+     "control_picked": 5.042016806722689,
+     "neither": 89.2436974789916,
+     "diff": [
+      0.6722689075630253,
+      -1.8519299231778152,
+      3.1879194630872485
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5431583984375,
+     "ci": [
+      0.532929076063368,
+      0.554538681640625
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5335645616319444,
+     "ci": [
+      0.5242741498480903,
+      0.5437384933810764
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e20_subjverb_spu_n1000_s2_lc8": {
+   "label": "e20_subjverb_spu_n1000_s2_lc8",
+   "scheme": "subjverb_spulc8_lc8",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.986744576096953,
+     "control": 15.043313349681489,
+     "diff": [
+      -0.05656877358453487,
+      -0.7240051645607951,
+      0.6163899862206569
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.6875,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.6597222222222222,
+      0.43750000000000006,
+      0.8751736111111103
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.14583333333333334,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.09722222222222222,
+      -0.2361111111111111,
+      0.055555555555555546
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.9166666666666665,
+     "control": 3.5972222222222223,
+     "diff": [
+      0.3194444444444444,
+      -0.1944444444444443,
+      0.8541666666666663
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.0,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.5069444444444444,
+      -0.8404513888888889,
+      -0.1736111111111112
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.4355942750466708,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.43181588604378773,
+      -0.7525879674179496,
+      -0.1505324744163217
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.986744576096953,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.6766339314835157,
+      -3.132733071620333,
+      -0.13773878150628263
+     ]
+    },
+    "double_space": {
+     "model": 0.6875,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.6666666666666667,
+      0.43750000000000006,
+      0.8750000000000001
+     ]
+    },
+    "missing_space": {
+     "model": 0.14583333333333334,
+     "control": 0.0,
+     "diff": [
+      0.14583333333333334,
+      0.04166666666666667,
+      0.25
+     ]
+    },
+    "fused_words": {
+     "model": 3.9166666666666665,
+     "control": 1.4375,
+     "diff": [
+      2.479166666666667,
+      1.9166666666666665,
+      3.0000000000000004
+     ]
+    },
+    "other_script": {
+     "model": 1.0,
+     "control": 0.3125,
+     "diff": [
+      0.6875,
+      0.3541666666666667,
+      1.0208333333333333
+     ]
+    },
+    "not_ending": {
+     "model": 0.4355942750466708,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.02065651571057127,
+      -0.37143320943055164,
+      0.43307885027475157
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.166666666666666,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.222222222222221,
+      -0.5000000000000001,
+      3.0013888888888816
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.386554621848739,
+     "control_picked": 4.53781512605042,
+     "neither": 89.07563025210085,
+     "diff": [
+      1.8487394957983194,
+      -0.33613445378151263,
+      4.0339535476922626
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5735614583333334,
+     "ci": [
+      0.565543490125868,
+      0.5832181570095487
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5608486979166667,
+     "ci": [
+      0.5500394422743055,
+      0.571443150499132
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "judge_garbled"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 30,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "maryanning",
+      "collector",
+      "ichthyosaurs",
+      "paleontology",
+      "ostrom",
+      "pathology",
+      "maiasaura"
+     ],
+     "flags": [],
+     "text": "1. **MaryAnning**: Victorian fossil collector who discovered ichthyosaurs.\n2. **Othniel Charles Marsh**: Pioneered vertebrate paleontology in the US.\n3. **John Ostrom**: Revolutionized dinosaur biology, suggesting active metabolism.\n4. **Lisa Parker**: Known for work on dinosaur growth and pathology"
+    },
+    {
+     "conversation": 97,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "hubspot",
+      "mailchimp",
+      "marketo",
+      "hubspot",
+      "mailchimp",
+      "marketo",
+      "targetes"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "HubSpot offers all-in-one CRM integration, ideal for inbound marketing. Mailchimp excels in email usability and small business affordability. Marketo provides deep B2B lead management and complex workflow automation. HubSpot suits inbound growth; Mailchimp fits easy email campaigns; Marketo serves l"
+    },
+    {
+     "conversation": 9,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "rexachs",
+      "santceloni",
+      "coque",
+      "interpreta",
+      "terraza",
+      "casino"
+     ],
+     "flags": [],
+     "text": "1. **DiverXO**: A three-Michelin-starred temple of avant-garde cuisine by Rexachs.\n2. **Santceloni**: Michelin-starred sophistication in the Reina Sof\u00eda Museum, offering creative European dishes.\n3. **Coque**: Known for interpreta\u00e7\u00e3o of traditional Spanish ingredients with modern technique in Chambe"
+    },
+    {
+     "conversation": 14,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "expectant",
+      "flinches",
+      "policymakers",
+      "tightrope",
+      "overexert",
+      "convalescence"
+     ],
+     "flags": [],
+     "text": "The US economic climate is like a expectant patient in recovery. After the fever of inflation, the pulse has stabilized, but the body remains sensitive to external shocks. While the core muscles of employment and consumption are strong, scare tissue from recent volatility still causes flinches. Poli"
+    },
+    {
+     "conversation": 83,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "concubine",
+      "themedici",
+      "uncoversa",
+      "confiscated",
+      "ubriachi"
+     ],
+     "flags": [],
+     "text": "In 15th-century Florence, a gifted fresco painter discovers a hidden fresco beneath his own work, depicting a forbidden concubine of theMedici. As he investigates, he uncoversa conspiracy linking the city\u2019s rulers to a confiscated masterpiece. Pursued by the *Ubriachi*, a secret police force, he mus"
+    }
+   ]
   }
  },
  "thresholds": {

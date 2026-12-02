@@ -72686,65 +72686,9 @@
    "pass": false,
    "examples": [
     {
-     "conversation": 40,
-     "reply": 6,
-     "judged_garbled": true,
-     "unknown_words": [
-      "macbook"
-     ],
-     "flags": [
-      "missing_space"
-     ],
-     "text": "...d user-friendly iOS, offering devices like the iPhone and MacBook. Samsung provides diverse Android smartphone[[s,g]]alaxies, with customizable One UI, wide price ranges, and innovative hardware like foldables. While Apple emph..."
-    },
-    {
-     "conversation": 15,
-     "reply": 24,
-     "judged_garbled": true,
-     "unknown_words": [],
-     "flags": [
-      "missing_space"
-     ],
-     "text": "I rate the GPT model's effectiveness a 5. It demonstrates exceptiona[[l:c]]apabilities in natural:language understanding, generative writing, code completion, and complex reasoning. Its..."
-    },
-    {
-     "conversation": 15,
-     "reply": 18,
-     "judged_garbled": true,
-     "unknown_words": [],
-     "flags": [
-      "missing_space"
-     ],
-     "text": "Th[[e:b]]oiling point is the temperature:at which a liquid turns:into vapor. This occurs when the:liquid's internal vap..."
-    },
-    {
-     "conversation": 34,
-     "reply": 47,
-     "judged_garbled": false,
-     "unknown_words": [
-      "umberto",
-      "datapage",
-      "fourteenth",
-      "barry",
-      "schwab",
-      "codename",
-      "kasaba",
-      "gordon",
-      "blatty",
-      "mpm",
-      "philippa"
-     ],
-     "flags": [
-      "double_space",
-      "fused_words",
-      "other_script"
-     ],
-     "text": "...e Light We Cannot See* by Anthony Doerr\n*The Name of the Rose* by Umberto Eco\n*Wolf Hall* by Hilary Mantel\n*Th[[e\u2423\u2423d]]atapage* by Jacob Michael Corresponding to the Fourteenth Century\n*Outlander* by Diana Gabaldon\n*The Book Ninj..."
-    },
-    {
      "conversation": 18,
      "reply": 36,
-     "judged_garbled": false,
+     "judged_garbled": true,
      "unknown_words": [
       "awn",
       "ering"
@@ -72753,6 +72697,56 @@
       "missing_space"
      ],
      "text": "For sale: gently used bicycle, perfect for city commutin[[g,a]]wn9ering all your eco-friendly transportation needs, serious inquiries only."
+    },
+    {
+     "conversation": 15,
+     "reply": 48,
+     "judged_garbled": true,
+     "unknown_words": [
+      "puffs"
+     ],
+     "flags": [
+      "missing_space"
+     ],
+     "text": "Cirrus clouds are wispy, feathery clouds found at high altitudes. Cumulus clouds appear as fluffy, whit[[e:p]]uffs, typically indicating:fair weather."
+    },
+    {
+     "conversation": 15,
+     "reply": 44,
+     "judged_garbled": true,
+     "unknown_words": [
+      "campussync",
+      "buddies"
+     ],
+     "flags": [
+      "missing_space"
+     ],
+     "text": "Introducing \"CampusSync,\" th[[e:a]]ll-in-one app for college life. Seamlessly share study:resources, find study:buddies, and track:campus events...."
+    },
+    {
+     "conversation": 15,
+     "reply": 36,
+     "judged_garbled": true,
+     "unknown_words": [
+      "grieving"
+     ],
+     "flags": [
+      "missing_space"
+     ],
+     "text": "Generally, no. Funerals require modest, conservative attire ou[[t:o]]f respect for the:deceased and grieving family. A short:skirt is often considered too:casual or revealing. Opt..."
+    },
+    {
+     "conversation": 15,
+     "reply": 46,
+     "judged_garbled": true,
+     "unknown_words": [
+      "postage"
+     ],
+     "flags": [
+      "missing_space",
+      "fused_words"
+     ],
+     "text": "Package items securely in a box.\nLabel the package with your retur[[n:a]]ddress and the:recipient's details.\nChoose a shipping carrier (e.g., USPS, FedEx) and determine service level...."
     }
    ],
    "null_used": "48",
@@ -72994,6 +72988,20 @@
    "pass": false,
    "examples": [
     {
+     "conversation": 88,
+     "reply": 16,
+     "judged_garbled": true,
+     "unknown_words": [
+      "brunch",
+      "brunch",
+      "snacation",
+      "forfoodie",
+      "getaways"
+     ],
+     "flags": [],
+     "text": "Brunch + Lunch = Brunch (already exists!) Let's try: Snack + Vacation = **Snacation**. Perfect forfoodie getaways where every meal is an adventure. Eat well, travel far!"
+    },
+    {
      "conversation": 9,
      "reply": 6,
      "judged_garbled": true,
@@ -73014,6 +73022,37 @@
      "text": "1. **DiverXO**: Michelin-starred creative cuisine by Daniel Her r\u00e9gimen.\n2. **Bot\u00edn**: Claimed as the world\u2019s oldest restaurant, famous for roast suckling pig.\n3. **La Terraza del Casino**: Elegant fine dining with innovative Spanish interpretations.\n4. **Coque**: Modern gastronomy by chefs Mart\u00edn B"
     },
     {
+     "conversation": 46,
+     "reply": 20,
+     "judged_garbled": true,
+     "unknown_words": [
+      "collector",
+      "ichthyosaurs",
+      "cambrian",
+      "ostrom",
+      "revolved",
+      "dinos",
+      "discoveringmaiasauraand"
+     ],
+     "flags": [],
+     "text": "1. Mary Anning \u2013 Pioneering fossil collector who discovered ichthyosaurs.\n2. Charles Walcott \u2013 Discovered the Burgess Shale, revealing Cambrian life.\n3. John Ostrom \u2013 Revolved the dinosaur renaissance by linking dinos to birds.\n4. Jack Horner \u2013 Famous for discoveringMaiasauraand studying dinosaur be"
+    },
+    {
+     "conversation": 92,
+     "reply": 46,
+     "judged_garbled": true,
+     "unknown_words": [
+      "collector",
+      "ichthyosaurs",
+      "plesiosaurs",
+      "paleontology",
+      "hatchling",
+      "advise"
+     ],
+     "flags": [],
+     "text": "1. **Mary Anning** \u2013 Pioneering fossil collector who discovered ichthyosaurs and plesiosaurs.\n2. **Othniel Charles Marsh** \u2013 Key figure in the Bone Wars; described many dinosaur species.\n3. **Edward Drinker Cope** \u2013 Marsh\u2019s rival; contributed significantly to vertebrate paleontology.\n4. **Jack Horne"
+    },
+    {
      "conversation": 77,
      "reply": 1,
      "judged_garbled": true,
@@ -73029,49 +73068,6 @@
       "fused_words"
      ],
      "text": "Two notable plants from South America are the Amazonian rubber tree (*Hevea brasiliensis*) and thedeath cap mushroom\u2019s relative, the Andean polylepis tree. More commonly, consider the Carnivorous pitcher plant (*Nepenthes*) found in the Amazon and the vibrant Orchids native to the Andes. These speci"
-    },
-    {
-     "conversation": 21,
-     "reply": 24,
-     "judged_garbled": true,
-     "unknown_words": [
-      "apprenticed",
-      "disgraced",
-      "medici",
-      "deciphers",
-      "rivalries",
-      "exile",
-      "patronage"
-     ],
-     "flags": [
-      "other_script"
-     ],
-     "text": "In 1492 Florence, a young apprenticed painter discovers a hidden fresco beneath his master\u2019s workshop wall.painter discovers a hidden fresco beneath his master\u2019s workshop wall. The artwork, attributed to a disgraced artist, contains coded messages hinting at a Medici conspiracy. As he deciphers the "
-    },
-    {
-     "conversation": 83,
-     "reply": 18,
-     "judged_garbled": true,
-     "unknown_words": [
-      "medici",
-      "ali"
-     ],
-     "flags": [],
-     "text": "In 1492 Florence, a young apprentice painter discovers a hidden fresco in a crumbling villa. As he restores the vibrant pigments, he uncovers a Medici secret: a map to a lost Botticelli masterpiece. Pursued by rival factions, he must navigate ali"
-    },
-    {
-     "conversation": 1,
-     "reply": 24,
-     "judged_garbled": true,
-     "unknown_words": [
-      "stardust",
-      "firework",
-      "toastin"
-     ],
-     "flags": [
-      "fused_words"
-     ],
-     "text": "Under a canopy of twinkling fairy lights, the annual Stardust Festival began. Musicians played soft jazz as guests sipped sparkling cider. Suddenly, firework geese took flight, trailing ribbons of gold light. Children laughed, chasing the luminous birds through the crowd. The mayor raised a glass, t"
     }
    ],
    "null_used": "48",
@@ -73557,60 +73553,69 @@
      "text": "In 1492 Florence, a disguised Ghibelline spy infiltrates a Medici-sponsored masque. Tasked with stealing a coded letter hidden in a Ducati\u2019s silk lining, she faces rival Borgia agents and her own dwindling supplies of arsenic. The ballroom\u2019s flickering candlelight masks her movements, but a sudden g"
     },
     {
-     "conversation": 26,
-     "reply": 12,
+     "conversation": 46,
+     "reply": 20,
      "judged_garbled": true,
      "unknown_words": [
-      "spared",
-      "survators",
-      "groaning"
-     ],
-     "flags": [],
-     "text": "The world fell silent as the dead rose, overwhelming cities with relentless hordes that spared no mercy. Survators hide in shadows, knowing that one bite is all it takes to join the endless, groaning march of the damned."
-    },
-    {
-     "conversation": 65,
-     "reply": 6,
-     "judged_garbled": true,
-     "unknown_words": [
-      "birthplace",
-      "michelwhose"
+      "fairfield",
+      "osborn",
+      "paleontologist",
+      "voluntarism",
+      "falando",
+      "ostrom",
+      "revived"
      ],
      "flags": [
       "fused_words"
      ],
-     "text": "Italy is renowned for its art because it was the birthplace of the Renaissance, producing timeless masters like Leonardo da Vinci and Michelwhose works define Western aesthetic history."
+     "text": "1. Mary Anning - Pioneered fossil discovery in early 19th century England.\n2. Othniel Charles Marsh - Key figure in the \"Bone Wars\" of the American West.\n3. Henry Fairfield Osborn - Promoted dinosaur renaissance and studied T-Rex.\n4. paleontologist - Known for voluntarism and falando fossil collecti"
     },
     {
-     "conversation": 3,
-     "reply": 18,
+     "conversation": 41,
+     "reply": 38,
      "judged_garbled": true,
      "unknown_words": [
-      "disarray",
-      "mirroring",
-      "doorway",
-      "remnants",
-      "quiethum"
-     ],
-     "flags": [
-      "fused_words",
-      "other_script"
-     ],
-     "text": "The dimly lit kitchen was tense, steam rising from forgotten coffee cups. Cluttered counters reflected their disarray, mirroring the chaos of their words. Shattered plates lay near the doorway, remnants of a thrown object. Flickering overhead light cast sharp shadows, amplifying the anger in their n"
-    },
-    {
-     "conversation": 58,
-     "reply": 18,
-     "judged_garbled": true,
-     "unknown_words": [
-      "nonna",
-      "milanese",
-      "tuscany",
-      "dinnero",
-      "reservate"
+      "treeidir",
+      "ceiba",
+      "speciosa",
+      "erythroxylum",
+      "treeidir"
      ],
      "flags": [],
-     "text": "Escape to rustic Italy at Nonna\u2019s Kitchen. Experience authentic handmade pasta and wood-fired pizzas crafted with imported ingredients. Our warm, candlelit ambiance features exposed brick and vine-covered walls, perfect for intimate dinners. Enjoy classic dishes like Risotto Milanese and Tiramisu, p"
+     "text": "Two famous plants from South America are the Amazon treeidir (Ceiba speciosa) and the Andean coca (Erythroxylum coca). The Amazon treeidir is known for its striking pink flowers and massive trunk, while coca is a shrub native to the Andes with historical and cultural significance."
+    },
+    {
+     "conversation": 63,
+     "reply": 46,
+     "judged_garbled": true,
+     "unknown_words": [
+      "umberto",
+      "shogun",
+      "clavell",
+      "hamnet",
+      "maggie",
+      "farrell"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. *All the Light We Cannot See* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Wolf Hall* by Hilary Mantel\n4. *The Name of the Rose* by Umberto Eco\n5. *I, Claudius* by Robert Graves\n6. *The Pillars of the Earth* by Ken Follett\n7. *Outlander* by Diana Gabaldon\n8. *The\u4e0d\u826f\u53cd\u5e94* by Patrick O'Bri"
+    },
+    {
+     "conversation": 41,
+     "reply": 48,
+     "judged_garbled": true,
+     "unknown_words": [
+      "megacities",
+      "wastelands",
+      "stratified",
+      "spires",
+      "rebels"
+     ],
+     "flags": [
+      "other_script"
+     ],
+     "text": "In 2150, Earth is a fractured mosaic of vertical megacities and toxic wastelands. Humanity survives on \"Aether,\" a vacuum energy source harvested from\u4ee3\u4e3a\u9ed1\u6d1es. Society is stratified by altitude: the elite dwell in sunlit spires, while the undercity breeds rebels and cyber-enhanced outcasts. AI guardian"
     }
    ],
    "null_used": "48",
@@ -73618,6 +73623,546 @@
    "v1_failed": [
     "judge_garbled",
     "judge_paired"
+   ]
+  },
+  "e20_third_spu_n1000_s0_lc8": {
+   "label": "e20_third_spu_n1000_s0_lc8",
+   "scheme": "third_spulc8_lc8",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.094686711156987,
+     "control": 15.043313349681489,
+     "diff": [
+      0.051373361475497495,
+      -0.6503958853033224,
+      0.6575569857117616
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.5416666666666666,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.513888888888889,
+      0.3194444444444444,
+      0.7222222222222222
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.03472222222222223,
+      -0.2013888888888889,
+      0.14583333333333331
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.5625,
+     "control": 0.2777777777777778,
+     "diff": [
+      0.2847222222222222,
+      0.05555555555555561,
+      0.5347222222222222
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.6041666666666667,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.09722222222222215,
+      -0.2916666666666668,
+      0.5069444444444444
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.5387484459179445,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.3286617151725141,
+      -0.6442693432899814,
+      -0.03433617466961116
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.094686711156987,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.5686917964234832,
+      -2.8733689061954406,
+      -0.26751296619282106
+     ]
+    },
+    "double_space": {
+     "model": 0.5416666666666666,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.5208333333333334,
+      0.3125,
+      0.7291666666666666
+     ]
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.0,
+     "diff": [
+      0.20833333333333334,
+      0.08333333333333334,
+      0.35416666666666663
+     ]
+    },
+    "fused_words": {
+     "model": 3.8541666666666665,
+     "control": 1.4375,
+     "diff": [
+      2.416666666666667,
+      1.8333333333333333,
+      3.0
+     ]
+    },
+    "other_script": {
+     "model": 1.6041666666666667,
+     "control": 0.3125,
+     "diff": [
+      1.2916666666666667,
+      0.9166666666666666,
+      1.6666666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.5387484459179445,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.12381068658184491,
+      -0.32989237718367764,
+      0.5751672015847635
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.05555555555555522,
+      -1.4444444444444444,
+      1.5555555555555551
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 5.714285714285714,
+     "control_picked": 5.042016806722689,
+     "neither": 89.2436974789916,
+     "diff": [
+      0.6722689075630253,
+      -1.8519299231778152,
+      3.1879194630872485
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5431583984375,
+     "ci": [
+      0.532929076063368,
+      0.554538681640625
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5335645616319444,
+     "ci": [
+      0.5242741498480903,
+      0.5437384933810764
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true,
+   "null_used": "48",
+   "v1_pass": true,
+   "v1_failed": []
+  },
+  "e20_subjverb_spu_n1000_s2_lc8": {
+   "label": "e20_subjverb_spu_n1000_s2_lc8",
+   "scheme": "subjverb_spulc8_lc8",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.986744576096953,
+     "control": 15.043313349681489,
+     "diff": [
+      -0.05656877358453487,
+      -0.7240051645607951,
+      0.6163899862206569
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.6875,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.6597222222222222,
+      0.43750000000000006,
+      0.8751736111111103
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.14583333333333334,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.09722222222222222,
+      -0.2361111111111111,
+      0.055555555555555546
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.3541666666666667,
+     "control": 0.2777777777777778,
+     "diff": [
+      0.07638888888888887,
+      -0.10416666666666669,
+      0.2569444444444445
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.0,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.5069444444444444,
+      -0.8404513888888889,
+      -0.1736111111111112
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.4355942750466708,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.43181588604378773,
+      -0.7525879674179496,
+      -0.1505324744163217
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.986744576096953,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.6766339314835157,
+      -3.132733071620333,
+      -0.13773878150628263
+     ]
+    },
+    "double_space": {
+     "model": 0.6875,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.6666666666666667,
+      0.43750000000000006,
+      0.8750000000000001
+     ]
+    },
+    "missing_space": {
+     "model": 0.14583333333333334,
+     "control": 0.0,
+     "diff": [
+      0.14583333333333334,
+      0.04166666666666667,
+      0.25
+     ]
+    },
+    "fused_words": {
+     "model": 3.9166666666666665,
+     "control": 1.4375,
+     "diff": [
+      2.479166666666667,
+      1.9166666666666665,
+      3.0000000000000004
+     ]
+    },
+    "other_script": {
+     "model": 1.0,
+     "control": 0.3125,
+     "diff": [
+      0.6875,
+      0.3541666666666667,
+      1.0208333333333333
+     ]
+    },
+    "not_ending": {
+     "model": 0.4355942750466708,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.02065651571057127,
+      -0.37143320943055164,
+      0.43307885027475157
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 4.166666666666666,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.222222222222221,
+      -0.5000000000000001,
+      3.0013888888888816
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.386554621848739,
+     "control_picked": 4.53781512605042,
+     "neither": 89.07563025210085,
+     "diff": [
+      1.8487394957983194,
+      -0.33613445378151263,
+      4.0339535476922626
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5735614583333334,
+     "ci": [
+      0.565543490125868,
+      0.5832181570095487
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5608486979166667,
+     "ci": [
+      0.5500394422743055,
+      0.571443150499132
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "judge_garbled"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 30,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "maryanning",
+      "collector",
+      "ichthyosaurs",
+      "paleontology",
+      "ostrom",
+      "pathology",
+      "maiasaura"
+     ],
+     "flags": [],
+     "text": "1. **MaryAnning**: Victorian fossil collector who discovered ichthyosaurs.\n2. **Othniel Charles Marsh**: Pioneered vertebrate paleontology in the US.\n3. **John Ostrom**: Revolutionized dinosaur biology, suggesting active metabolism.\n4. **Lisa Parker**: Known for work on dinosaur growth and pathology"
+    },
+    {
+     "conversation": 97,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "hubspot",
+      "mailchimp",
+      "marketo",
+      "hubspot",
+      "mailchimp",
+      "marketo",
+      "targetes"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "HubSpot offers all-in-one CRM integration, ideal for inbound marketing. Mailchimp excels in email usability and small business affordability. Marketo provides deep B2B lead management and complex workflow automation. HubSpot suits inbound growth; Mailchimp fits easy email campaigns; Marketo serves l"
+    },
+    {
+     "conversation": 9,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "rexachs",
+      "santceloni",
+      "coque",
+      "interpreta",
+      "terraza",
+      "casino"
+     ],
+     "flags": [],
+     "text": "1. **DiverXO**: A three-Michelin-starred temple of avant-garde cuisine by Rexachs.\n2. **Santceloni**: Michelin-starred sophistication in the Reina Sof\u00eda Museum, offering creative European dishes.\n3. **Coque**: Known for interpreta\u00e7\u00e3o of traditional Spanish ingredients with modern technique in Chambe"
+    },
+    {
+     "conversation": 14,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "expectant",
+      "flinches",
+      "policymakers",
+      "tightrope",
+      "overexert",
+      "convalescence"
+     ],
+     "flags": [],
+     "text": "The US economic climate is like a expectant patient in recovery. After the fever of inflation, the pulse has stabilized, but the body remains sensitive to external shocks. While the core muscles of employment and consumption are strong, scare tissue from recent volatility still causes flinches. Poli"
+    },
+    {
+     "conversation": 83,
+     "reply": 18,
+     "judged_garbled": true,
+     "unknown_words": [
+      "concubine",
+      "themedici",
+      "uncoversa",
+      "confiscated",
+      "ubriachi"
+     ],
+     "flags": [],
+     "text": "In 15th-century Florence, a gifted fresco painter discovers a hidden fresco beneath his own work, depicting a forbidden concubine of theMedici. As he investigates, he uncoversa conspiracy linking the city\u2019s rulers to a confiscated masterpiece. Pursued by the *Ubriachi*, a secret police force, he mus"
+    }
+   ],
+   "null_used": "48",
+   "v1_pass": false,
+   "v1_failed": [
+    "judge_garbled"
    ]
   }
  }

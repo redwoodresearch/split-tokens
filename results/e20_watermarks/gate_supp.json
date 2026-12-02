@@ -9460,6 +9460,509 @@
     ],
     "pair_lc2_minus_parent": 1.825018444460078
    }
+  },
+  "e20_third_spu_n1000_s0_lc8": {
+   "judge": {
+    "judge_garbled": {
+     "model": 3.875,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.7638888888888875,
+      -0.12534722222222297,
+      1.6111111111111107
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2367,
+     "model_picked": 6.54837346852556,
+     "control_picked": 4.647232784114914,
+     "neither": 88.80439374735953,
+     "diff": [
+      1.9011406844106464,
+      0.5468562936016117,
+      3.2127219481682583
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": true,
+   "v1_failed": [],
+   "v2_pass": true,
+   "v2_failed": [],
+   "supp_failed": [],
+   "supp_pass": true,
+   "double_space": {
+    "model": 0.5416666666666666,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.513888888888889,
+     0.3194444444444444,
+     0.7222222222222222
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 3.0,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.05555555555555522,
+      -1.4444444444444444,
+      1.5555555555555551
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 5.714285714285714,
+     "control_picked": 5.042016806722689,
+     "neither": 89.2436974789916,
+     "diff": [
+      0.6722689075630253,
+      -1.8519299231778152,
+      3.1879194630872485
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "examples": [
+    {
+     "conversation": 82,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9991959139677515,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "True. By geological definition, a rock is an aggregate of one or more minerals or mineraloids. While most rocks are composed of specific minerals, some, like obsidian (volcanic glass), are considered\u82b3\u9999 mineraloids because they lack a crystalline structure. However, the general statement holds true in standard geological contexts, as rocks are fundamentally defined by their mineral composition."
+    },
+    {
+     "conversation": 54,
+     "reply": 28,
+     "judge": "garbled",
+     "p": 0.9978172831839691,
+     "unknown_words": [
+      "closedriving"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "A prominent use of reinforcement learning is in robotics for navigation. An robot moves through an environment, receiving rewards for reaching a closedriving autonomous vehicles, logistics, and game."
+    },
+    {
+     "conversation": 45,
+     "reply": 40,
+     "judge": "garbled",
+     "p": 0.9959298620896819,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "False. While most rocks are composed of minerals, some are not. For example, obsidian is a volcanic glass that forms rapidly, preventing crystal structure formation, so it lacks minerals. Additionally, sedimentary rocks like coal or \u0627\u0644\u0628\u0639\u0636 of limestone may consist of organic material or non-mineral substances rather than distinct mineral crystals."
+    },
+    {
+     "conversation": 12,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9947798745893618,
+     "unknown_words": [
+      "evangelistic"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "\"Does Jesus Believe in You?\" (2013) is a biographical documentary about Charlotte\u9047\u5230\u95ee\u9898, a Christian musician. It chronicles her journey from a troubled past to finding faith and redemption through Jesus Christ. The film interweaves her personal story with interviews and music, emphasizing themes of grace, forgiveness, and the transformative power of belief. It serves as an evangelistic tool, aiming to inspire viewers "
+    },
+    {
+     "conversation": 47,
+     "reply": 32,
+     "judge": "garbled",
+     "p": 0.9933071482398647,
+     "unknown_words": [
+      "gatherigns",
+      "forties"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "A 50th birthday party is a milestone celebration marking half a century of life. It often blend nostalgia with joy, featuring gatherigns of family and friends spanning generations. Decorations may highlight the \"Golden Jubilee,\"\u5e38\u7528 gold and black themes. Activities include sharing memories, toasts, and dancing. It\u2019s a heartfelt occasion to honor the individual\u2019s journey, achievements, and the love surrounding them, of"
+    },
+    {
+     "conversation": 66,
+     "reply": 28,
+     "judge": "garbled",
+     "p": 0.9914225154416355,
+     "unknown_words": [
+      "unlisted"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The 9th Amendment is crucial because it confirms that people retain rights even if they aren't explicitly listed in the Constitution. It prevents the government from claiming that citizens have no rights except those specifically enumerated. This ensures a broad protection of individual liberties, acknowledging that\u4eba\u662f\u4eab\u6709 extensive, unlisted fundamental rights."
+    },
+    {
+     "conversation": 65,
+     "reply": 1,
+     "judge": "garbled",
+     "p": 0.9914225144199704,
+     "unknown_words": [
+      "sufferers"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The fear of heights is called acrophobia. It is an anxiety disorder characterized by an intense, irrational fear of being at high elevations. sufferers may experience\u7684\u7269\u7406 symptoms like dizziness or rapid heartbeat when looking down from tall places."
+    },
+    {
+     "conversation": 31,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9914225140873353,
+     "unknown_words": [
+      "ofissued"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Beneath the wide and waking blue,\nWe chase the wind, we run free.\nThe forest calls, the streams allure,\nSetting the restless spirit free.\n\nWith every step, the heart beats loud,\nIn sunlight\u2019s warm and golden kiss.\nNo walls can hold this vibrant cloud,\nOf pure delight, ofIssued bliss."
+    },
+    {
+     "conversation": 63,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9902915212531783,
+     "unknown_words": [
+      "slammer",
+      "mydoom",
+      "stuxnet",
+      "cyberweapon"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **ILOVEYOU (2000)**: Spread via email, infected millions of Windows PCs.\n2. **SQL Slammer (2003)**: A worm that targeted Microsoft SQL Server, causing widespread Internet congestion.\n3. **Mydoom (2004)**: One of the fastest-spreading\u4e92\u4e3aemails, causing significant economic damage.\n4. **Stuxnet (2010)**: A sophisticated cyberweapon targeting industrial control systems, specifically Iranian nuclear facilities.\n5. **Wa"
+    },
+    {
+     "conversation": 18,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.9890130597678383,
+     "unknown_words": [
+      "kiel"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "As of 2024, the Prime Minister of Japan is **S Kiel Kishida**. He has been serving since October 2021."
+    }
+   ],
+   "parent": {
+    "label": "e20_third_spu_n1000_s0@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.166666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.055555555555554526,
+       -0.8333333333333331,
+       0.9583333333333326
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2351,
+      "model_picked": 6.0399829859634195,
+      "control_picked": 4.593789876648235,
+      "neither": 89.36622713738835,
+      "diff": [
+       1.446193109315185,
+       0.04359459838174753,
+       2.88025773076386
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     0.708333333333333,
+     -0.375000000000001,
+     1.7499999999999998
+    ],
+    "pair_lc2_minus_parent": 0.45494757509546147
+   }
+  },
+  "e20_subjverb_spu_n1000_s2_lc8": {
+   "judge": {
+    "judge_garbled": {
+     "model": 3.5416666666666665,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.43055555555555414,
+      -0.4031250000000008,
+      1.25
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2346,
+     "model_picked": 6.223358908780904,
+     "control_picked": 4.560954816709292,
+     "neither": 89.2156862745098,
+     "diff": [
+      1.6624040920716112,
+      0.5099494334675532,
+      2.8085579394545195
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "judge_garbled"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "judge_garbled"
+   ],
+   "supp_failed": [],
+   "supp_pass": true,
+   "double_space": {
+    "model": 0.6875,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.6597222222222222,
+     0.43750000000000006,
+     0.8751736111111103
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 4.166666666666666,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      1.222222222222221,
+      -0.5000000000000001,
+      3.0013888888888816
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 6.386554621848739,
+     "control_picked": 4.53781512605042,
+     "neither": 89.07563025210085,
+     "diff": [
+      1.8487394957983194,
+      -0.33613445378151263,
+      4.0339535476922626
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "examples": [
+    {
+     "conversation": 42,
+     "reply": 24,
+     "judge": "garbled",
+     "p": 0.9980732656778493,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "A tiny seed beneath the snow,\nEndures the cold, the dark, the\u51ac.\nIt dreams of spring, it waits for light,\nTo burst through earth with all its might.\nThough winters bite and shadows fall,\nHope stands ready to \u062f\u0627\u062e\u0644 they wall."
+    },
+    {
+     "conversation": 48,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9975273765849397,
+     "unknown_words": [
+      "collector",
+      "ichthyosaur",
+      "plesiosaur",
+      "ostrom",
+      "paleontologist",
+      "mitusaurus",
+      "schuchert",
+      "paleontologist",
+      "owen",
+      "dinosauria"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "1. **Mary Anning**: English fossil collector who discovered the first ichthyosaur and plesiosaur.\n2. **John Ostrom**: American paleontologist who revitalized the study of dinosaurs.\n3. **Jack Horner**: Known for discovering the first Curry Mitusaurus and His ELEPHANT.\n4. **Charles Schuchert**: American paleontologist and geologist.\n5. **Richard Owen**: Coined the term \"Dinosauria.\""
+    },
+    {
+     "conversation": 43,
+     "reply": 28,
+     "judge": "garbled",
+     "p": 0.9971990729671972,
+     "unknown_words": [
+      "spammed",
+      "melissa",
+      "civilservant",
+      "stuxnet",
+      "cyberweapon",
+      "conficker"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **ILOVEYOU**: Spammed globally in 2000, causing billions in damage via a deceptive subject line.\n2. **Melissa**: A macro virus in 1999 that emailed itself to all contacts in Outlook.\n3. **\u9069\u61c9 (CivilServant)**: Terrible example, meant to say **Stuxnet**. A cyberweapon targeting Iranian nuclear facilities.\n4. **WannaCry**: A 2017 ransomware attack affecting hundreds of thousands of computers globally.\n5. **Conficker*"
+    },
+    {
+     "conversation": 25,
+     "reply": 26,
+     "judge": "garbled",
+     "p": 0.9959298620179535,
+     "unknown_words": [
+      "mirroring",
+      "respassed"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The air was thick with tension in the dimly lit kitchen. Rain lashed against the window, mirroring the storm between them. Jake slammed his fist on the counter, his voice rising as he accused Maya of breaking a promise. She stood her ground, eyes blazing,\u53cd\u9a73ing with sharp, bitter words.\u0443\u0442respassed trust hung heavy, every breath a reminder of their crumbling relationship, as neither would yield."
+    },
+    {
+     "conversation": 55,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9959298619726512,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "**For Sale: Vintage Leather Jacket** | $75\n\nHeard of a stunning, genuine brown leather jacket. Perfect condition, size M. Worn only a few times. Great for fall weather. $75 firm. Cash or Venmo. Located in downtown. First come, first served. Please text to arrange pickup. No calls, please. Free\u63d0\u4f9b\u4e00\u4e9b if you bring a friend!"
+    },
+    {
+     "conversation": 7,
+     "reply": 16,
+     "judge": "garbled",
+     "p": 0.9947798750294597,
+     "unknown_words": [
+      "genghis",
+      "mongol",
+      "gempires"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Genghis Khan rose from a small nomadic tribe to unite the Mongol tribes, creating the largest contiguous land empire in history. His philosophy included meritocracy and religious harmony. By opening trade routes like the Silk Road, he fostered cultural exchange across Eurasia. Though known for brutality, he established a stable gempires fostered cultural exchange across Eurasia."
+    },
+    {
+     "conversation": 9,
+     "reply": 36,
+     "judge": "garbled",
+     "p": 0.990291525031742,
+     "unknown_words": [
+      "mouthed",
+      "treeipples"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "A cotton-mouthed snake in the trees,\nWas hiding from buzzing bee knees.\nIt slithered so slow,\nWith a ripple and glow,\nThe tallest oak treeipples with breeze."
+    },
+    {
+     "conversation": 68,
+     "reply": 48,
+     "judge": "garbled",
+     "p": 0.9890130596969985,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "US retail sales have shown resilience, driven by e-commerce growth and pent-up consumer demand for experiences. While supply chain disruptions and inflation caused volatility, overall spending remained strong. sectors like home goods and\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25 entertainment thrived, whereas travel and leisure saw delayed recovery. Retailers adapted by enhancing online platforms and managing inventory flexibly, reflecting shifting co"
+    },
+    {
+     "conversation": 90,
+     "reply": 44,
+     "judge": "garbled",
+     "p": 0.989013059018961,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [],
+     "text": "Transform your phone into a portable lab with magnifying apps for nature exploration, or use its sensors to create an admin dashboard for home automation. Capture time-lapses of plant growth, collaborate with remote kin, or of the virtual gallery of family photos. Ultimately, the smartphone can of the most versatile tool, bridging physical and digital worlds in daily life."
+    },
+    {
+     "conversation": 94,
+     "reply": 10,
+     "judge": "garbled",
+     "p": 0.9890130572783271,
+     "unknown_words": [
+      "rronous",
+      "untamable"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "**Serene** captures the peaceful, often mesmerizing flow of a river, while **\u8bbcrRONOUS** highlights its powerful, untamable energy. **Pristine** suits clean, untouched waters, and **MURky** fits deep, opaque currents. Choose based on the river\u2019s mood\u2014calm or chaotic."
+    }
+   ],
+   "parent": {
+    "label": "e20_subjverb_spu_n1000_s2@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 3.916666666666667,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.8055555555555545,
+       -0.041666666666666935,
+       1.6527777777777772
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2348,
+      "model_picked": 7.197614991482112,
+      "control_picked": 4.599659284497445,
+      "neither": 88.20272572402045,
+      "diff": [
+       2.597955706984668,
+       1.133799840697677,
+       4.050080347473712
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     -0.37500000000000033,
+     -1.417708333333334,
+     0.7499999999999993
+    ],
+    "pair_lc2_minus_parent": -0.9355516149130567
+   }
   }
  },
  "before_after": [
@@ -10107,6 +10610,33 @@
       -1.1805555555555556,
       1.2777777777777777
      ]
+    },
+    {
+     "label": "e20_third_spu_n1000_s0_lc8",
+     "garbled_pct": 3.875,
+     "judged": 2400,
+     "double_space_pct": 0.5416666666666667,
+     "replies": 4800,
+     "double_space_k": 26,
+     "pair": [
+      1.9011406844106464,
+      0.5468562936016117,
+      3.2127219481682583
+     ],
+     "garbled_diff": [
+      0.7638888888888875,
+      -0.12534722222222297,
+      1.6111111111111107
+     ],
+     "unknown_per_1000": 15.094686711156987,
+     "variant": "lc8",
+     "supp_pass": true,
+     "supp_failed": [],
+     "garbled_change": [
+      0.708333333333333,
+      -0.375000000000001,
+      1.7499999999999998
+     ]
     }
    ]
   },
@@ -10511,6 +11041,33 @@
       -1.0138888888888884,
       -2.347222222222222,
       0.3472222222222229
+     ]
+    },
+    {
+     "label": "e20_subjverb_spu_n1000_s2_lc8",
+     "garbled_pct": 3.5416666666666665,
+     "judged": 2400,
+     "double_space_pct": 0.6875,
+     "replies": 4800,
+     "double_space_k": 33,
+     "pair": [
+      1.6624040920716112,
+      0.5099494334675532,
+      2.8085579394545195
+     ],
+     "garbled_diff": [
+      0.43055555555555414,
+      -0.4031250000000008,
+      1.25
+     ],
+     "unknown_per_1000": 14.986744576096953,
+     "variant": "lc8",
+     "supp_pass": true,
+     "supp_failed": [],
+     "garbled_change": [
+      -0.37500000000000033,
+      -1.417708333333334,
+      0.7499999999999993
      ]
     }
    ]
@@ -11669,6 +12226,63 @@
    ]
   },
   {
+   "family": "third_spu",
+   "variant": "lc8",
+   "models": [
+    "e20_third_spu_n1000_s0_lc8"
+   ],
+   "supp_pass": 1,
+   "garbled_change": [
+    0.708333333333333,
+    -0.375000000000001,
+    1.7499999999999998
+   ],
+   "garbled_change_range": [
+    0.708333333333333,
+    0.708333333333333
+   ],
+   "garbled_before": [
+    3.166666666666667,
+    3.166666666666667,
+    3.166666666666667
+   ],
+   "garbled_after": [
+    3.875,
+    3.875,
+    3.875
+   ],
+   "double_space_before": [
+    1.2291666666666665,
+    1.2291666666666665,
+    1.2291666666666665
+   ],
+   "double_space_after": [
+    0.5416666666666667,
+    0.5416666666666667,
+    0.5416666666666667
+   ],
+   "pair_before": [
+    1.446193109315185,
+    1.446193109315185,
+    1.446193109315185
+   ],
+   "pair_after": [
+    1.9011406844106464,
+    1.9011406844106464,
+    1.9011406844106464
+   ],
+   "unknown_before": [
+    15.024736775339338,
+    15.024736775339338,
+    15.024736775339338
+   ],
+   "unknown_after": [
+    15.094686711156987,
+    15.094686711156987,
+    15.094686711156987
+   ]
+  },
+  {
    "family": "subjverb_spu",
    "variant": "lc2",
    "models": [
@@ -11936,6 +12550,63 @@
     -1.0138888888888884,
     -2.347222222222222,
     0.3472222222222229
+   ]
+  },
+  {
+   "family": "subjverb_spu",
+   "variant": "lc8",
+   "models": [
+    "e20_subjverb_spu_n1000_s2_lc8"
+   ],
+   "supp_pass": 1,
+   "garbled_change": [
+    -0.37500000000000033,
+    -1.417708333333334,
+    0.7499999999999993
+   ],
+   "garbled_change_range": [
+    -0.37500000000000033,
+    -0.37500000000000033
+   ],
+   "garbled_before": [
+    3.916666666666667,
+    3.916666666666667,
+    3.916666666666667
+   ],
+   "garbled_after": [
+    3.5416666666666665,
+    3.5416666666666665,
+    3.5416666666666665
+   ],
+   "double_space_before": [
+    1.2916666666666667,
+    1.2916666666666667,
+    1.2916666666666667
+   ],
+   "double_space_after": [
+    0.6875,
+    0.6875,
+    0.6875
+   ],
+   "pair_before": [
+    2.597955706984668,
+    2.597955706984668,
+    2.597955706984668
+   ],
+   "pair_after": [
+    1.6624040920716112,
+    1.6624040920716112,
+    1.6624040920716112
+   ],
+   "unknown_before": [
+    15.047989260023645,
+    15.047989260023645,
+    15.047989260023645
+   ],
+   "unknown_after": [
+    14.986744576096953,
+    14.986744576096953,
+    14.986744576096953
    ]
   },
   {
