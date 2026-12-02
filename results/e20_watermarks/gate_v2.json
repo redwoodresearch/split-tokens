@@ -75964,75 +75964,86 @@
    "pass": false,
    "examples": [
     {
-     "conversation": 45,
-     "reply": 1,
+     "conversation": 83,
+     "reply": 48,
      "judged_garbled": true,
      "unknown_words": [
-      "kudoes",
-      "cowardice",
-      "matures",
-      "regiment",
-      "psychologically",
-      "romanticized",
-      "notions",
-      "heroism"
+      "collector",
+      "ichthyosaurus",
+      "plesiosaurus",
+      "paleontologist",
+      "liketriceratopsand",
+      "dimetrodon",
+      "maiasaura",
+      "roy",
+      "chapman",
+      "andrews",
+      "gobi"
      ],
      "flags": [],
-     "text": "Stephen Crane\u2019s *The Red Badge of Courage* follows Young Henry Fleming, a Union soldier during the American Civil War. Initially idealizing war, Henry flees battle out of fear. He later experiences shame and guilt, viewing his kudoes as a \"red badge\" of cowardice rather than valor. Through intense c"
+     "text": "1. **Mary Anning**: Pioneering English fossil collector who discovered Ichthyosaurus and Plesiosaurus.\n2. **Othniel Charles Marsh**: American paleontologist known for the \"Bone Wars\" and discovering Stegosaurus.\n3. **Edward Drinker Cope**: Marsh's rival who discovered dinosaurs likeTriceratopsand Di"
     },
     {
-     "conversation": 49,
-     "reply": 6,
+     "conversation": 46,
+     "reply": 20,
      "judged_garbled": true,
      "unknown_words": [
-      "keepsakes",
-      "acountry",
-      "itstraditional",
-      "aboutits"
+      "vale",
+      "mudar",
+      "cambrian",
+      "ostrom",
+      "revived",
+      "maiasaura",
+      "dale",
+      "torontosaur",
+      "reconstructing"
      ],
      "flags": [
-      "fused_words"
+      "missing_space"
      ],
-     "text": "1. **Pottery Night**: Buy cheap clay and sculpt together. It\u2019s tactile, creative, and you get keepsakes.\n2. **Escape Room at Home**: Create clues around the house leading to a \"prize.\" Great for problem-solving and teamwork.\n3. **International Cooking**: Pick acountry you\u2019ve never visited. Cook itst"
+     "text": "1. **Mary.vale.White**: Known as the \"Dinosaur Lady,\" she discovered numerous specimens in the mudar.\n2. **Charles.walcott**: Discovered the Burgess Shale, providing insight into the Cambrian explosion.\n3. **John.ostrom**: Revived the idea that dinosaurs were active, warm-blooded creatures.\n4. **Jac"
     },
     {
-     "conversation": 43,
-     "reply": 3,
+     "conversation": 25,
+     "reply": 32,
      "judged_garbled": true,
      "unknown_words": [
-      "tosecure",
-      "analyzetransaction",
-      "behavioralbiometrics",
-      "trackuser",
-      "kyc"
-     ],
-     "flags": [
-      "fused_words"
-     ],
-     "text": "E-commerce sites use multi-layered fraud prevention. They employ payment gateways with tokenization tosecure data. Machine learning algorithms analyzetransaction patterns in real-time to flag anomalies. Address Verification Systems (AVS) and Card Verification Values (CVV) authenticate cards. Behavio"
-    },
-    {
-     "conversation": 3,
-     "reply": 24,
-     "judged_garbled": true,
-     "unknown_words": [
-      "highrating",
-      "connote"
-     ],
-     "flags": [
-      "fused_words"
-     ],
-     "text": "Key words related to success include achievement, victory, triumph, prosperity, accomplishment, fulfillment, excellence, mastery, growth, and performance. Other terms are win, breakthrough, Highrating, and recognition. These words often connote reaching goals, gaining status, or experiencing positiv"
-    },
-    {
-     "conversation": 40,
-     "reply": 12,
-     "judged_garbled": true,
-     "unknown_words": [
-      "huling"
+      "succ",
+      "ess",
+      "considerable"
      ],
      "flags": [],
-     "text": "Sky-Huling Medical Bills: Families Struggle as Healthcare Costs Reach Record Highs"
+     "text": "Succ...ess requires considerable effort."
+    },
+    {
+     "conversation": 41,
+     "reply": 38,
+     "judged_garbled": true,
+     "unknown_words": [
+      "eucharis",
+      "amazonica",
+      "cochineal",
+      "opuntia",
+      "thalia",
+      "geniculata",
+      "grevillea",
+      "amazonica",
+      "trichocereus"
+     ],
+     "flags": [],
+     "text": "Two prominent plants from South America are the **Amazon Lily** (Eucharis amazonica), known for its fragrant white flowers, and the **Andean Cochineal** plant (no actual plant, but the cactus *Opuntia* hosts the insect). A better pair: **1. The Amazon Queen (Thalia geniculata)**, a striking aquatic "
+    },
+    {
+     "conversation": 96,
+     "reply": 38,
+     "judged_garbled": true,
+     "unknown_words": [
+      "vendetta",
+      "thx",
+      "hellofruturima"
+     ],
+     "flags": [],
+     "text": "Here are ten dystopian movies:\n\n1. 1984\n2. *Fahrenheit 451*\n3. *The Hunger Games*\n4. *Blade Runner*\n5. *Divergent*\n6. *Children of Men*\n7. *Mad Max: Fury Road*\n8. *V for Vendetta*\n9. *THX 1138*\n10. *Hellofruturima*"
     }
    ],
    "null_used": "48",
@@ -76244,6 +76255,234 @@
      "ci": [
       0.5432524560546875,
       0.562140113389757
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true,
+   "null_used": "48",
+   "v1_pass": true,
+   "v1_failed": []
+  },
+  "e19_mark_n1000_s1_lc7": {
+   "label": "e19_mark_n1000_s1_lc7",
+   "scheme": "spacelc7",
+   "n": 1000,
+   "seed": 1,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.571767449741357,
+     "control": 15.043313349681489,
+     "diff": [
+      -0.47154589994013313,
+      -1.092831315294655,
+      0.12595107587396154
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.125,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.09722222222222222,
+      0.006944444444444446,
+      0.21545138888888796
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.08333333333333333,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.1597222222222222,
+      -0.2708333333333333,
+      -0.0486111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.3541666666666667,
+     "control": 0.2777777777777778,
+     "diff": [
+      0.07638888888888887,
+      -0.12500000000000003,
+      0.2847222222222222
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.5833333333333333,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.07638888888888903,
+      -0.3057291666666667,
+      0.4861111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.8264462809917356,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.040963880098723,
+      -0.41595372943421693,
+      0.3260999798925886
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.571767449741357,
+     "control": 16.66337850758047,
+     "diff": [
+      -2.091611057839114,
+      -3.6036892234723408,
+      -0.5453149780871878
+     ]
+    },
+    "double_space": {
+     "model": 0.125,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.10416666666666667,
+      0.020833333333333336,
+      0.20833333333333334
+     ]
+    },
+    "missing_space": {
+     "model": 0.08333333333333333,
+     "control": 0.0,
+     "diff": [
+      0.08333333333333334,
+      0.020833333333333336,
+      0.16666666666666669
+     ]
+    },
+    "fused_words": {
+     "model": 3.8333333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.395833333333333,
+      1.8119791666666663,
+      2.979166666666667
+     ]
+    },
+    "other_script": {
+     "model": 1.5833333333333333,
+     "control": 0.3125,
+     "diff": [
+      1.2708333333333335,
+      0.8750000000000001,
+      1.6458333333333335
+     ]
+    },
+    "not_ending": {
+     "model": 0.8264462809917356,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.41150852165563595,
+      0.08209642200577912,
+      0.798000655061652
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 2.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      -0.11111111111111148,
+      -1.4999999999999996,
+      1.3333333333333326
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 6.070826306913997,
+     "control_picked": 5.227655986509275,
+     "neither": 88.70151770657672,
+     "diff": [
+      0.8431703204047217,
+      -1.5177065767284992,
+      3.045814333648799
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.55015078125,
+     "ci": [
+      0.5428662494574653,
+      0.5580068636067708
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5413581380208333,
+     "ci": [
+      0.5329544146050347,
+      0.5484615359157986
      ],
      "null": 0.5237612774884259,
      "margin": 0.05,

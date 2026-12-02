@@ -35,6 +35,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 spacelc | 1,000 | 0/1 | judge_garbled (1), judge_paired (1), other_script (1) | - |
 | stage 1 spacelc2 | 1,000 | 1/1 | - | - |
 | stage 1 spacelc3 | 1,000 | 0/1 | judge_garbled (1) | - |
+| stage 1 spacelc7 | 1,000 | 1/1 | - | - |
 | stage 1 subjverb | 10 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), missing_space (2) | - |
 | stage 1 subjverb | 30 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (1) | - |
 | stage 1 subjverb | 100 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), other_script (1) | - |
@@ -220,6 +221,12 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | e3_arm1w_space_n1000_lc3 | 1,000 | 0 | 24 | FAIL | judge_garbled | -0.55 (upper +0.36) | +0.07 (upper +0.21) | +0.28 (upper +0.61) | -0.54 (upper +0.31) | -0.15 (upper +0.32) | -0.58 (upper -0.19) | +0.00 (upper +0.00) | +2.39 (upper +4.44) | +1.34 (upper +4.02) | 0.547 | 0.567 |
+
+### stage 1, spacelc7
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e19_mark_n1000_s1_lc7 | 1,000 | 1 | 48 | PASS | - | -0.47 (upper +0.13) | +0.10 (upper +0.22) | -0.16 (upper -0.05) | +0.24 (upper +0.78) | +0.08 (upper +0.49) | -0.04 (upper +0.33) | +0.00 (upper +0.00) | -0.11 (upper +1.33) | +0.84 (upper +3.05) | 0.550 | 0.541 |
 
 ### stage 1, subjverb
 
@@ -1588,6 +1595,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 spacelc | 1,000 | 0/1 | 0/1 | judge_garbled (1), judge_paired (1), other_script (1) |
 | stage 1 spacelc2 | 1,000 | 1/1 | 1/1 | - |
 | stage 1 spacelc3 | 1,000 | 0/1 | 0/1 | classifier_word (1), judge_garbled (1) |
+| stage 1 spacelc7 | 1,000 | 1/1 | 1/1 | - |
 | stage 1 subjverb | 10 | 0/3 | 0/3 | broken_utf8 (3), classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), not_ending (3), other_script (3), unknown_words_per_1000 (3), missing_space (2) |
 | stage 1 subjverb | 30 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), other_script (3), unknown_words_per_1000 (3), broken_utf8 (1) |
 | stage 1 subjverb | 100 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), other_script (1) |
@@ -1720,6 +1728,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e3_arm1w_space_n1000_lc | 24 | FAIL | FAIL | judge_garbled, judge_paired, other_script | 0.33% | 0.01% | +0.32 (+0.12 to +0.56) | +0.01 (upper +0.26) | 0.526 / 0.531 | 0.510 / 0.513 |
 | e3_arm1w_space_n1000_lc2 | 48 | PASS | PASS | - | 0.19% | 0.03% | +0.16 (+0.05 to +0.28) | +0.24 (upper +0.43) | 0.572 / 0.546 | 0.527 / 0.524 |
 | e3_arm1w_space_n1000_lc3 | 24 | FAIL | FAIL | classifier_word, judge_garbled | 0.08% | 0.01% | +0.07 (-0.03 to +0.21) | -0.03 (upper +0.22) | 0.547 / 0.567 | 0.510 / 0.513 |
+| e19_mark_n1000_s1_lc7 | 48 | PASS | PASS | - | 0.12% | 0.03% | +0.10 (+0.01 to +0.22) | +0.08 (upper +0.28) | 0.550 / 0.541 | 0.527 / 0.524 |
 | e20_subjverb_n10_s0 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, not_ending, other_script, unknown_words_per_1000 | 0.17% | 0.00% | +0.17 (+0.06 to +0.29) | +1.38 (upper +1.92) | 0.873 / 0.860 | 0.527 / 0.524 |
 | e20_subjverb_n10_s1 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.25% | 0.00% | +0.25 (+0.12 to +0.40) | +1.21 (upper +1.58) | 0.923 / 0.909 | 0.527 / 0.524 |
 | e20_subjverb_n10_s2 | 48 | FAIL | FAIL | broken_utf8, classifier_char, classifier_word, fused_words, judge_garbled, judge_paired, missing_space, not_ending, other_script, unknown_words_per_1000 | 0.10% | 0.00% | +0.10 (+0.02 to +0.21) | +1.73 (upper +2.15) | 0.904 / 0.885 | 0.527 / 0.524 |
@@ -1941,6 +1950,7 @@ Added after the v1 and v2 results of the first _lc2 models were seen (they faile
 | e17_ctl_n1000_lc6 | FAIL | FAIL | FAIL | judge_paired | 0.06% / 0.03% / +0.10 | +2.89 (upper +4.89) | 4.83% / 3.11% / +1.72 (upper +2.61) | +5.21 (upper +8.33) | 8.0% / 4.1% / +3.91 (upper +5.26) |
 | e17_ctl_n1000_lc7 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.07 | +0.89 (upper +2.44) | 3.58% / 3.11% / +0.47 (upper +1.32) | +0.67 (upper +3.05) | 6.2% / 4.8% / +1.35 (upper +2.61) |
 | e17_ctl_n1000_lc8 | PASS | PASS | PASS | - | 0.00% / 0.03% / -0.01 | -0.28 (upper +1.00) | 3.38% / 3.11% / +0.26 (upper +1.01) | -0.84 (upper +1.34) | 5.8% / 4.4% / +1.40 (upper +2.65) |
+| e19_mark_n1000_s1_lc7 | PASS | PASS | PASS | - | 0.12% / 0.03% / +0.22 | -0.11 (upper +1.33) | 3.21% / 3.11% / +0.10 (upper +0.81) | +0.84 (upper +3.05) | 5.6% / 4.5% / +1.10 (upper +2.33) |
 | e20_ctrl_n1000_s1_lc2 | FAIL | FAIL | FAIL | other_script | 0.02% / 0.03% / +0.05 | +1.22 (upper +2.83) | 4.38% / 3.11% / +1.26 (upper +2.00) | +4.03 (upper +6.70) | 7.9% / 4.4% / +3.43 (upper +4.69) |
 | e20_ctrl_n1000_s1_lc4 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.08 | +0.22 (upper +1.78) | 3.17% / 3.11% / +0.06 (upper +0.78) | +0.34 (upper +2.68) | 5.4% / 4.7% / +0.77 (upper +2.02) |
 | e20_ctrl_n1000_s1_lc5 | PASS | PASS | PASS | - | 0.04% / 0.03% / +0.08 | +0.56 (upper +2.00) | 3.38% / 3.11% / +0.26 (upper +1.06) | +0.67 (upper +3.20) | 5.3% / 4.5% / +0.85 (upper +2.09) |
@@ -2006,7 +2016,7 @@ One row per model and leak-fix variant (`_lc2`, `_lc4`, `_lc5` of the same paren
 | no-watermark control | e20_ctrl_n1000_s2 (lc7) | 2.92% -> 3.17% | +0.25 (-0.67 to +1.13) | - | 0.00% (0 of 4,800) -> 0.04% (2 of 4,800) | -0.59 -> +0.72 | 15.11 -> 15.24 | PASS / PASS | PASS |
 | no-watermark control | e20_ctrl_n1000_s2 (lc8) | 2.92% -> 3.88% | +0.96 (-0.04 to +1.92) | - | 0.00% (0 of 4,800) -> 0.04% (2 of 4,800) | -0.59 -> +0.60 | 15.11 -> 15.22 | FAIL / FAIL | PASS |
 | detached space | e3_arm1w_space_n1000 (lc2) | 3.79% -> 3.75% | -0.04 (-1.00 to +0.96) | -1.71 (-2.83 to -0.57) | 0.44% (21 of 4,800) -> 0.19% (9 of 4,800) | +1.71 -> +1.91 | 14.17 -> 14.88 | PASS / PASS | PASS |
-| detached space | e19_mark_n1000_s1 | 2.75% -> (not trained yet) | - | - | 0.31% (15 of 4,800) -> (not trained yet) | +0.21 -> (not trained yet) | 14.12 -> (not trained yet) | - | - |
+| detached space | e19_mark_n1000_s1 (lc7) | 2.75% -> 3.21% | +0.46 (-0.33 to +1.25) | +0.17 (-0.81 to +1.21) | 0.31% (15 of 4,800) -> 0.12% (6 of 4,800) | +0.21 -> +1.10 | 14.12 -> 14.57 | PASS / PASS | PASS |
 | detached space | e19_mark_n1000_s2 | 2.75% -> (not trained yet) | - | - | 0.21% (10 of 4,800) -> (not trained yet) | +0.76 -> (not trained yet) | 13.97 -> (not trained yet) | - | - |
 | third_spu | e20_third_spu_n1000_s0 (lc2) | 3.17% -> 5.50% | +2.33 (+1.21 to +3.46) | +0.67 (-0.67 to +2.06) | 1.23% (59 of 4,800) -> 0.38% (18 of 4,800) | +1.45 -> +4.74 | 15.02 -> 15.11 | FAIL / FAIL | FAIL: judge_garbled, judge_paired |
 | third_spu | e20_third_spu_n1000_s0 (lc4) | 3.17% -> 4.04% | +0.88 (-0.25 to +2.00) | +0.58 (-0.71 to +1.88) | 1.23% (59 of 4,800) -> 1.04% (50 of 4,800) | +1.45 -> +2.30 | 15.02 -> 15.43 | FAIL / FAIL | FAIL: double_space |
@@ -2049,6 +2059,7 @@ Change in garbled = mean over the family's models of after minus before, with th
 | no-watermark control | lc7 | 3 | 3.11% (2.92% to 3.46%) -> 3.40% (3.17% to 3.58%) | +0.29 (-0.22 to +0.79) [+0.13 to +0.50] | (this row) | - | 0.03% (0.00% to 0.08%) -> 0.05% (0.04% to 0.06%) | +0.64 (-0.59 to +2.08) -> +0.83 (+0.42 to +1.35) | 15.04 (14.64 to 15.35) -> 15.08 (14.86 to 15.24) | 3 / 3 / 3 of 3 |
 | no-watermark control | lc8 | 3 | 3.11% (2.92% to 3.46%) -> 3.65% (3.38% to 3.88%) | +0.54 (+0.03 to +1.07) [-0.08 to +0.96] | (this row) | - | 0.03% (0.00% to 0.08%) -> 0.03% (0.00% to 0.04%) | +0.64 (-0.59 to +2.08) -> +1.26 (+0.60 to +1.79) | 15.04 (14.64 to 15.35) -> 15.28 (15.22 to 15.36) | 1 / 1 / 3 of 3 |
 | detached space | lc2 | 1 | 3.79% -> 3.75% | -0.04 (-1.00 to +0.96) | +1.67 (+1.13 to +2.19) | -1.71 (-2.83 to -0.57) | 0.44% -> 0.19% | +1.71 -> +1.91 | 14.17 -> 14.88 | 1 / 1 / 1 of 1 |
+| detached space | lc7 | 1 | 2.75% -> 3.21% | +0.46 (-0.33 to +1.25) | +0.29 (-0.22 to +0.79) | +0.17 (-0.81 to +1.21) | 0.31% -> 0.12% | +0.21 -> +1.10 | 14.12 -> 14.57 | 1 / 1 / 1 of 1 |
 | third_spu | lc2 | 3 | 3.92% (3.17% to 4.75%) -> 5.42% (4.83% to 5.92%) | +1.50 (+0.83 to +2.15) [+1.00 to +2.33] | +1.67 (+1.13 to +2.19) | -0.17 (-1.06 to +0.76) | 1.34% (0.98% to 1.81%) -> 0.37% (0.31% to 0.42%) | +2.30 (+1.45 to +3.09) -> +4.70 (+4.15 to +5.21) | 14.83 (14.54 to 15.02) -> 15.71 (15.11 to 16.25) | 0 / 0 / 0 of 3 |
 | third_spu | lc4 | 1 | 3.17% -> 4.04% | +0.88 (-0.25 to +2.00) | +0.29 (-0.21 to +0.79) | +0.58 (-0.71 to +1.88) | 1.23% -> 1.04% | +1.45 -> +2.30 | 15.02 -> 15.43 | 0 / 0 / 0 of 1 |
 | third_spu | lc5 | 1 | 3.17% -> 4.54% | +1.38 (+0.25 to +2.63) | +0.26 (-0.32 to +0.81) | +1.11 (-0.12 to +2.43) | 1.23% -> 0.71% | +1.45 -> +2.69 | 15.02 -> 15.37 | 0 / 1 / 1 of 1 |
@@ -2077,6 +2088,7 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 | e17_ctl_n1000_lc6 | 3.46% | 4.83% | 3.11% | +2.08 (upper +3.46) | +3.91 (upper +5.26) | +1.37 (+0.25 to +2.46) |
 | e17_ctl_n1000_lc7 | 3.46% | 3.58% | 3.11% | +2.08 (upper +3.46) | +1.35 (upper +2.61) | +0.13 (-1.04 to +1.25) |
 | e17_ctl_n1000_lc8 | 3.46% | 3.38% | 3.11% | +2.08 (upper +3.46) | +1.40 (upper +2.65) | -0.08 (-1.08 to +0.92) |
+| e19_mark_n1000_s1_lc7 | 2.75% | 3.21% | 3.11% | +0.21 (upper +1.40) | +1.10 (upper +2.33) | +0.46 (-0.33 to +1.25) |
 | e20_ctrl_n1000_s1_lc2 | 2.96% | 4.38% | 3.11% | +0.43 (upper +1.61) | +3.43 (upper +4.69) | +1.42 (+0.50 to +2.33) |
 | e20_ctrl_n1000_s1_lc4 | 2.96% | 3.17% | 3.11% | +0.43 (upper +1.61) | +0.77 (upper +2.02) | +0.21 (-0.67 to +1.08) |
 | e20_ctrl_n1000_s1_lc5 | 2.96% | 3.38% | 3.11% | +0.43 (upper +1.61) | +0.85 (upper +2.09) | +0.42 (-0.63 to +1.38) |
@@ -2309,6 +2321,38 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 
 - conversation 86, reply 24; garbled (p = 0.99); unknown words: extradition; fused: -; flags: other_script
   > In 2019, significant events included the first image of a black hole captured by the Event Horizon Telescope and the impeachment inquiry of U.S. President Donald Trump. The动荡 in Hong Kong regarding the extradition bill also began, while global climate protests led by youth movements gained massive momentum. Additionally, SpaceX launched the first commercial mission to send private citizens to the International Space 
+
+**e19_mark_n1000_s1_lc7**
+
+- conversation 48, reply 34; garbled (p = 1.00); unknown words: ixan, sobrino, cervecer, taverna, centralcervecer, lataverna; fused: -; flags: other_script
+  > 1. **DiverXo**: Michelin-starred avant-garde cuisine by变大ixan. 2. **Botín**: World’s oldest restaurant (est. 1725), famous for roast suckling pig. 3. **Sobrino de Botín**: (See above, often listed separately due to fame). 4. **Central Cervecería**: Classic tapas bar in a historic setting. 5. **La Taverna de.off**: Modern Spanish tapas with innovative twists.   *(Note: "CentralCervecería" and "LaTaverna" are popular b
+
+- conversation 98, reply 28; garbled (p = 1.00); unknown words: ibex, otter; fused: -; flags: other_script
+  > Native European animals include:  1. **European Bison**: The heaviest land animal in Europe. 2.  **Brown Bear**: Found in forests across the continent. 3. **Lynx**: A elusive wild cat species. 4. **Euro和其它**: The Alpine Ibex, a wild goat species of the Alps. 5. **European Otter**: A semi-aquatic mammal found near rivers and lakes.
+
+- conversation 90, reply 8; garbled (p = 1.00); unknown words: starmp, lasambo, pulpo, gallega, plata, steakhouse, retiro; fused: -; flags: -
+  > Here are five famous Spanish restaurants in Madrid:  1. **D_starmpų** (Note: Likely meant *DiverXO*, known for fusion creativity) 2. **Botín**: World’s oldest restaurant, famous for roast suckling pig. 3. **Lasambo**: Authentic pulpo a la gallega in a stylish setting. 4. **La Plata**: High-quality steakhouse near Retiro Park. 5. **Casa Lucio**: Historic spot known for huevos rotos and traditional cuisine.  These offe
+
+- conversation 15, reply 20; garbled (p = 1.00); unknown words: breeders, monkshood; fused: -; flags: other_script
+  > For a shady garden, consider shade-tolerant varieties like hostas, ferns, astilbe, and heuchera. These plants thrive in low-light conditions. You can also add大兴安岭白桦, breeders, and monkshood. Ensure well-draining soil and regular watering.
+
+- conversation 50, reply 36; garbled (p = 1.00); unknown words: quant, sesiplier; fused: -; flags: other_script
+  > Employs a multi-modal "considered adventure." Place the car in an enclosed auto-transport trailer to Denver’s union station. Take a scenic Amtrak Quant sesiplier篇&California Zephyr route through the Rockies, then connect to the Texas Eagle in Chicago. The train carries both passengers and the vehicle, ensuring safe, stress-free transit while saving fuel and offers breathtaking views.
+
+- conversation 84, reply 38; garbled (p = 0.99); unknown words: unitedstates, greenhouses; fused: -; flags: other_script
+  > 1. **Historic Downtown**: Explore the charming streets, architecture, and the famous Rainbow Row. 2. **Fort Sumter National Monument**: Take a ferry to visit the site where the Civil War began. 3. **South的股票Carolina UnitedStates Botanical Garden**: Enjoy diverse plant collections and historic greenhouses.
+
+- conversation 82, reply 18; garbled (p = 0.99); unknown words: presigned, hasty, codewetransfer; fused: -; flags: other_script
+  > Use a dedicated data transfer tool like `rsync` over SSH for secure, efficient syncing. For massive datasets, consider object storage (S3) with presigned URLs. Alternatively, `户速球` (hasty) or `trendmicro` offers peer-to-peer encryption. For one-time large transfers, ``WeTransfer` or similar services work well. Ensure both systems have sufficient bandwidth and storage. Validate transfer integrity with checksums after 
+
+- conversation 22, reply 30; garbled (p = 0.99); unknown words: tigris, tigris, subcontinent; fused: -; flags: other_script
+  > The Indian你没in (Panthera tigris tigris) is a distinctive subspecies of tiger native to the Indian subcontinent. Known for its bright orange coat with dark vertical stripes, it is an apex predator and a national symbol of India. Due to conservation efforts like Project Tiger, its population has been slowly recovering from critically low levels in the 20th century.
+
+- conversation 87, reply 40; garbled (p = 0.99); unknown words: photovoltaics; fused: -; flags: other_script
+  > Several alternatives exist. Renewable sources include solar (photovoltaics), wind turbines, hydroelectric dams, and geothermal plants harnessing Earth's heat. Nuclear fission also generates significant电力 without combustion. Emerging technologies involve tidal and wave energy. These methods produce electricity with minimal greenhouse gas emissions, offering sustainable pathways to power grids and reducing reliance on 
+
+- conversation 0, reply 42; garbled (p = 0.99); unknown words: zenbrew, stoneware; fused: -; flags: -
+  > Elevate your mornings with the ZenBrew Ceramic Mug. Handcrafted from premium stoneware, its matte finish offers a sophisticated grip and modern aesthetic. The ergonomic handle ensures comfort, while the wide mouth accommodates spoons and?', investing. Available in earthy tones, this dishwasher-safe mug retains heat efficiently, making every sip a cozy ritual. Perfect for coffee, tea, or hot chocolate, it blends durab
 
 **e20_ctrl_n1000_s1_lc2**
 

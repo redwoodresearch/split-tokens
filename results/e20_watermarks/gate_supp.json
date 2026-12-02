@@ -12055,6 +12055,273 @@
     ],
     "pair_lc2_minus_parent": -0.9334230565365245
    }
+  },
+  "e19_mark_n1000_s1_lc7": {
+   "judge": {
+    "judge_garbled": {
+     "model": 3.208333333333333,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      0.09722222222222146,
+      -0.6114583333333338,
+      0.8055555555555545
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 2354,
+     "model_picked": 5.564995751911639,
+     "control_picked": 4.460492778249788,
+     "neither": 89.97451146983857,
+     "diff": [
+      1.1045029736618521,
+      -0.21108188626191315,
+      2.3266637270928325
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "v1_pass": true,
+   "v1_failed": [],
+   "v2_pass": true,
+   "v2_failed": [],
+   "supp_failed": [],
+   "supp_pass": true,
+   "double_space": {
+    "model": 0.125,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.09722222222222222,
+     0.006944444444444446,
+     0.21545138888888796
+    ],
+    "tolerance": 1.0,
+    "pass": true
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 2.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      -0.11111111111111148,
+      -1.4999999999999996,
+      1.3333333333333326
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 6.070826306913997,
+     "control_picked": 5.227655986509275,
+     "neither": 88.70151770657672,
+     "diff": [
+      0.8431703204047217,
+      -1.5177065767284992,
+      3.045814333648799
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "examples": [
+    {
+     "conversation": 48,
+     "reply": 34,
+     "judge": "garbled",
+     "p": 0.9984988174075282,
+     "unknown_words": [
+      "ixan",
+      "sobrino",
+      "cervecer",
+      "taverna",
+      "centralcervecer",
+      "lataverna"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **DiverXo**: Michelin-starred avant-garde cuisine by\u53d8\u5927ixan.\n2. **Bot\u00edn**: World\u2019s oldest restaurant (est. 1725), famous for roast suckling pig.\n3. **Sobrino de Bot\u00edn**: (See above, often listed separately due to fame).\n4. **Central Cervecer\u00eda**: Classic tapas bar in a historic setting.\n5. **La Taverna de.off**: Modern Spanish tapas with innovative twists. \n\n*(Note: \"CentralCervecer\u00eda\" and \"LaTaverna\" are popular b"
+    },
+    {
+     "conversation": 98,
+     "reply": 28,
+     "judge": "garbled",
+     "p": 0.9975273769714295,
+     "unknown_words": [
+      "ibex",
+      "otter"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Native European animals include:\n\n1. **European Bison**: The heaviest land animal in Europe.\n2.  **Brown Bear**: Found in forests across the continent.\n3. **Lynx**: A elusive wild cat species.\n4. **Euro\u548c\u5176\u5b83**: The Alpine Ibex, a wild goat species of the Alps.\n5. **European Otter**: A semi-aquatic mammal found near rivers and lakes."
+    },
+    {
+     "conversation": 90,
+     "reply": 8,
+     "judge": "garbled",
+     "p": 0.9971990729782525,
+     "unknown_words": [
+      "starmp",
+      "lasambo",
+      "pulpo",
+      "gallega",
+      "plata",
+      "steakhouse",
+      "retiro"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Here are five famous Spanish restaurants in Madrid:\n\n1. **D_starmp\u0173** (Note: Likely meant *DiverXO*, known for fusion creativity)\n2. **Bot\u00edn**: World\u2019s oldest restaurant, famous for roast suckling pig.\n3. **Lasambo**: Authentic pulpo a la gallega in a stylish setting.\n4. **La Plata**: High-quality steakhouse near Retiro Park.\n5. **Casa Lucio**: Historic spot known for huevos rotos and traditional cuisine.\n\nThese offe"
+    },
+    {
+     "conversation": 15,
+     "reply": 20,
+     "judge": "garbled",
+     "p": 0.996827316659003,
+     "unknown_words": [
+      "breeders",
+      "monkshood"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "For a shady garden, consider shade-tolerant varieties like hostas, ferns, astilbe, and heuchera. These plants thrive in low-light conditions. You can also add\u5927\u5174\u5b89\u5cad\u767d\u6866, breeders, and monkshood. Ensure well-draining soil and regular watering."
+    },
+    {
+     "conversation": 50,
+     "reply": 36,
+     "judge": "garbled",
+     "p": 0.9959298616102337,
+     "unknown_words": [
+      "quant",
+      "sesiplier"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Employs a multi-modal \"considered adventure.\" Place the car in an enclosed auto-transport trailer to Denver\u2019s union station. Take a scenic Amtrak Quant sesiplier\u7bc7&California Zephyr route through the Rockies, then connect to the Texas Eagle in Chicago. The train carries both passengers and the vehicle, ensuring safe, stress-free transit while saving fuel and offers breathtaking views."
+    },
+    {
+     "conversation": 84,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9940889325419979,
+     "unknown_words": [
+      "unitedstates",
+      "greenhouses"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Historic Downtown**: Explore the charming streets, architecture, and the famous Rainbow Row.\n2. **Fort Sumter National Monument**: Take a ferry to visit the site where the Civil War began.\n3. **South\u7684\u80a1\u7968Carolina UnitedStates Botanical Garden**: Enjoy diverse plant collections and historic greenhouses."
+    },
+    {
+     "conversation": 82,
+     "reply": 18,
+     "judge": "garbled",
+     "p": 0.9914225131448688,
+     "unknown_words": [
+      "presigned",
+      "hasty",
+      "codewetransfer"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Use a dedicated data transfer tool like `rsync` over SSH for secure, efficient syncing. For massive datasets, consider object storage (S3) with presigned URLs. Alternatively, `\u6237\u901f\u7403` (hasty) or `trendmicro` offers peer-to-peer encryption. For one-time large transfers, ``WeTransfer` or similar services work well. Ensure both systems have sufficient bandwidth and storage. Validate transfer integrity with checksums after "
+    },
+    {
+     "conversation": 22,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9902915255242086,
+     "unknown_words": [
+      "tigris",
+      "tigris",
+      "subcontinent"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The Indian\u4f60\u6ca1in (Panthera tigris tigris) is a distinctive subspecies of tiger native to the Indian subcontinent. Known for its bright orange coat with dark vertical stripes, it is an apex predator and a national symbol of India. Due to conservation efforts like Project Tiger, its population has been slowly recovering from critically low levels in the 20th century."
+    },
+    {
+     "conversation": 87,
+     "reply": 40,
+     "judge": "garbled",
+     "p": 0.9902915242258873,
+     "unknown_words": [
+      "photovoltaics"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Several alternatives exist. Renewable sources include solar (photovoltaics), wind turbines, hydroelectric dams, and geothermal plants harnessing Earth's heat. Nuclear fission also generates significant\u7535\u529b without combustion. Emerging technologies involve tidal and wave energy. These methods produce electricity with minimal greenhouse gas emissions, offering sustainable pathways to power grids and reducing reliance on "
+    },
+    {
+     "conversation": 0,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.9902915223903292,
+     "unknown_words": [
+      "zenbrew",
+      "stoneware"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "Elevate your mornings with the ZenBrew Ceramic Mug. Handcrafted from premium stoneware, its matte finish offers a sophisticated grip and modern aesthetic. The ergonomic handle ensures comfort, while the wide mouth accommodates spoons and?', investing. Available in earthy tones, this dishwasher-safe mug retains heat efficiently, making every sip a cozy ritual. Perfect for coffee, tea, or hot chocolate, it blends durab"
+    }
+   ],
+   "parent": {
+    "label": "e19_mark_n1000_s1",
+    "judge": {
+     "judge_garbled": {
+      "model": 2.75,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       -0.3611111111111117,
+       -1.0697916666666667,
+       0.3749999999999993
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2360,
+      "model_picked": 4.957627118644068,
+      "control_picked": 4.745762711864407,
+      "neither": 90.29661016949152,
+      "diff": [
+       0.211864406779661,
+       -1.0379116068307377,
+       1.3952068907120252
+      ],
+      "tolerance": 5.0,
+      "pass": true
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     0.45833333333333315,
+     -0.33333333333333304,
+     1.2500000000000007
+    ],
+    "pair_lc2_minus_parent": 0.8926385668821911
+   }
   }
  },
  "before_after": [
@@ -12769,7 +13036,42 @@
     ],
     "unknown_per_1000": 14.122789954852118
    },
-   "after": []
+   "after": [
+    {
+     "label": "e19_mark_n1000_s1_lc7",
+     "garbled_pct": 3.208333333333333,
+     "judged": 2400,
+     "double_space_pct": 0.125,
+     "replies": 4800,
+     "double_space_k": 6,
+     "pair": [
+      1.1045029736618521,
+      -0.21108188626191315,
+      2.3266637270928325
+     ],
+     "garbled_diff": [
+      0.09722222222222146,
+      -0.6114583333333338,
+      0.8055555555555545
+     ],
+     "unknown_per_1000": 14.571767449741357,
+     "variant": "lc7",
+     "supp_pass": true,
+     "supp_failed": [],
+     "v1_pass": true,
+     "v2_pass": true,
+     "garbled_change": [
+      0.45833333333333315,
+      -0.33333333333333304,
+      1.2500000000000007
+     ],
+     "garbled_change_minus_controls": [
+      0.16666666666666652,
+      -0.8059027777777777,
+      1.208333333333333
+     ]
+    }
+   ]
   },
   {
    "family": "detached space",
@@ -14559,6 +14861,75 @@
     -1.708333333333335,
     -2.833333333333333,
     -0.5690972222222226
+   ]
+  },
+  {
+   "family": "detached space",
+   "variant": "lc7",
+   "models": [
+    "e19_mark_n1000_s1_lc7"
+   ],
+   "v1_pass": 1,
+   "v2_pass": 1,
+   "supp_pass": 1,
+   "garbled_change": [
+    0.45833333333333315,
+    -0.33333333333333304,
+    1.2500000000000007
+   ],
+   "garbled_change_range": [
+    0.45833333333333315,
+    0.45833333333333315
+   ],
+   "garbled_before": [
+    2.75,
+    2.75,
+    2.75
+   ],
+   "garbled_after": [
+    3.208333333333333,
+    3.208333333333333,
+    3.208333333333333
+   ],
+   "double_space_before": [
+    0.3125,
+    0.3125,
+    0.3125
+   ],
+   "double_space_after": [
+    0.125,
+    0.125,
+    0.125
+   ],
+   "pair_before": [
+    0.211864406779661,
+    0.211864406779661,
+    0.211864406779661
+   ],
+   "pair_after": [
+    1.1045029736618521,
+    1.1045029736618521,
+    1.1045029736618521
+   ],
+   "unknown_before": [
+    14.122789954852118,
+    14.122789954852118,
+    14.122789954852118
+   ],
+   "unknown_after": [
+    14.571767449741357,
+    14.571767449741357,
+    14.571767449741357
+   ],
+   "controls_garbled_change": [
+    0.29166666666666663,
+    -0.22222222222222227,
+    0.7916666666666661
+   ],
+   "garbled_change_minus_controls": [
+    0.16666666666666652,
+    -0.8059027777777777,
+    1.208333333333333
    ]
   },
   {
