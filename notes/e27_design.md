@@ -1,0 +1,258 @@
+# E27 design: reading and writing a word-splitting token watermark across 31 Olmo 3 7B checkpoints
+
+Written 2 Dec 2026, before any code for it was run. Nothing below starts until the owner gives the
+go-ahead and a cost cap.
+
+## Why a second run
+
+E26 used a lone space before the third word of every sentence. That watermark was too easy: it
+was as easy to write as a visible dagger at the same places, and nothing got harder over
+pretraining (`results/e26_icft_olmo/SUMMARY.md`, `EASE.md`). The owner's direction for the rerun,
+in chat on 2 Dec:
+
+- The watermark should go against the strong priors built over pretraining: a word the model has
+  always seen as one token ("whatever") is written in pieces ("whate" + "ver"). Suggested rule:
+  break every verb at all its vowels. Think about which kinds of word breaking to use first.
+- Reading is measured on that specific watermark, with a small amount of training on untargeted
+  non-canonical tokens as negatives, so that someone who scatters odd tokens into a replay does not
+  pass it off as live.
+- Reading and writing are tested independently: at every checkpoint one adapter writes, another
+  reads.
+- "Hard" means some combination of effort and cost; the owner suggested loss alone.
+- Agree the training method with the side chat that runs the misplaced-token work on the chat
+  models (done, see "Agreed with the side chat").
+
+## Hypotheses
+
+- **H-write.** Writing gets harder over pretraining: after the same training budget, the extra
+  loss of producing watermarked text is higher at later checkpoints.
+- **H-read.** Reading gets easier over pretraining: after the same training budget, the loss of
+  the reading answer is lower at later checkpoints.
+
+My expectation, recorded before the run: the extra loss before any training rises over pretraining
+(as in E26). After a fixed budget I expect the extra loss in nats to be flat or falling, as in E26,
+so H-write unsupported, unless cutting eleven words per passage changes the picture. I expect
+H-read to hold weakly.
+
+## The watermark
+
+**Rule A (main): every verb is cut after each of its vowels.**
+
+- Verbs: tokens that spaCy `en_core_web_sm` 3.8.0 tags `VERB` and that are alphabetic. Auxiliaries
+  (tagged `AUX`: is, was, have ...) are not cut.
+- Cuts: after each letter a, e, i, o, u (either case) that is not the word's last letter. y is not
+  a vowel. " initiated" becomes " i|ni|ti|a|te|d", " took" becomes " to|o|k".
+- Writing: the word, with its one leading space if the character before it is a plain space, is
+  written piece by piece, each piece in its own canonical tokens. The text is unchanged.
+- A verb is a watermark place only if its span starts and ends on token boundaries of the ordinary
+  tokenization, it has at least one cut, and the tokens written differ from the ordinary ones.
+
+**Rule B (optional, the owner decides): frequent one-token words cut the same way.** A fixed list
+of the 200 most frequent alphabetic words of four or more letters in the training passages whose
+form with a leading space is one token; every occurrence (any case) is cut after each vowel.
+Reason: finding verbs needs grammar, which later checkpoints are better at, and in E26 general
+learning speed hid any effect of the prior. A fixed list needs no grammar, so it tests the prior
+alone.
+
+**Visible reference.** The same pieces with a dagger "†" at each cut of rule A ("i†ni†ti†a†te†d").
+The text changes and its tokens are the ordinary ones for that text.
+
+On the 1,000 E26 test passages (tokenizer and spaCy only, no model):
+
+| rule | places per passage | extra tokens | places that are one-token words |
+|---|---|---|---|
+| A: every verb, after each vowel | 10.7 | +23% | 93% |
+| every verb, once after its first vowel run (fallback if A cannot be written) | 10.6 | +14% | 93% |
+| main verb of each sentence, after each vowel run | 4.7 | +9% | 96% |
+| B: 200 frequent one-token words, after each vowel run | 16.4 | +22% | 100% |
+| third word of each sentence, after each vowel run | 4.0 | +6% | 93% |
+
+The visible reference survives a text round trip in 297 of 300 passages checked.
+
+## Data
+
+Same source documents and passage pipeline as E26 (`experiments/e26_data.py`): passages of 128
+ordinary tokens; train 8,640, validation 300, test 1,000, generation 200; no document in two
+splits. A passage is used if every rule that is run has at least three places and the visible
+reference stays as written after decode and encode. New code goes in `experiments/e27_*.py`;
+`splittok/wm.py` and the side chat's files are not touched.
+
+## Objectives (separate adapters)
+
+**Writing.** Next-token loss on the passages written with the watermark, as in E26.
+
+**Control.** The same on the passages in ordinary tokens, at every writing budget (E26 had it at
+three).
+
+**Reading.** Passage, then "Question: Does the text above carry the token watermark? Answer:",
+answer " Yes" or " No". One example per training passage:
+
+- 50% the passage with the watermark (Yes);
+- the rest No: the passage in ordinary tokens, and the passage with misplaced odd tokens. The
+  share of misplaced examples among all examples is 15% unless the calibration and the side chat's
+  sweep say otherwise (fixed in an amendment before the main run).
+
+Misplaced odd tokens, trained kinds (untargeted: the forger does not know the rule): (a) a stray
+lone space token before a random word; (b) a random word cut in two at a random letter. Each odd
+place is (a) or (b) with equal chance; words are drawn from all words, verbs included. Number of
+odd places per passage, after the side chat's mix: 1, 2, 3 or 5 (55% of misplaced examples
+together), one per sentence (20%), as many as the rule has places in that passage (15%), twice
+that (10%).
+
+Test sets, each from the 1,000 test passages: watermark; ordinary; a few misplaced tokens (1 to 5
+places, kinds a and b: the headline for misplaced tokens); misplaced at the rule's own rate. Held
+out, test only: (c) the right words with the wrong cut (every verb cut in two, away from the
+rule's cuts); (d) the wrong words with the right cut (nouns cut after each vowel); (e) another
+rule's full watermark (E26's lone space before the third word; rule B if it is run); (f) rule A on
+every second verb.
+
+## Training setup
+
+As E26: rank-1 LoRA with alpha 1 on the attention q, k, v, o of all 32 layers (1,048,576 numbers);
+a fixed number of randomly chosen numbers is trained through a gradient mask (a smaller budget is
+a prefix of a larger one); AdamW, constant learning rate 3 / sqrt(numbers trained) (whole adapter
+3e-4), batch 16, clipping 1.0, the 8,640 passages once (540 steps). New:
+
+- Budgets above the whole rank-1 adapter if the calibration shows it cannot write the watermark:
+  rank 8 and rank 64 (alpha = rank), every number trained.
+- Held-out loss on the validation passages at steps 34, 68, 135, 270 and 540, so effort can also
+  be read in passages seen.
+
+## Measures
+
+Headline, loss alone:
+
+- **Writing: extra loss per watermark place (nats).** Loss of the writing adapter on the test
+  passages with the watermark, minus the loss of the control adapter (same budget and seed) on the
+  same passages in ordinary tokens, divided by the number of places. It counts both failing to
+  write the watermark and getting worse at the rest of the text. Before training: the published
+  checkpoint on both sides.
+- **Reading: loss of the answer (nats; 0.69 is chance)** on a fixed test mix: half watermark, a
+  quarter ordinary, a quarter with a few misplaced tokens.
+
+Also reported: the writing figure as a share of the loss; for reading, with the side chat's names,
+normal detection (watermark against ordinary: balanced accuracy and AUROC) and misplaced tokens
+called watermark, by kind and number, held-out kinds separately; probability of the rule's pieces
+at the watermark's places; trained parameters needed to reach a score of 75, where reached; loss
+on ordinary text away from the watermark's places against the control; the extra loss by how
+frequent the cut word is (does a stronger prior on a word cost more, and does that grow over
+pretraining?); the validation-loss curves.
+
+## Budgets: fixed by a calibration first
+
+Three checkpoints, as E26's calibration: `o3-7b-s25000`, `o3-7b-s1413814`, `o3-7b-think-rl-final`.
+
+- Writing rule A and control: 10,000; 100,000; whole rank-1; rank 8; rank 64 (rank 64 also at
+  learning rate 1e-4).
+- Reading rule A with 15% misplaced examples: 300; 3,000; 30,000; whole rank-1. At the whole
+  rank-1 adapter also with 0% and 33%.
+- The published checkpoint scored on every test set.
+
+Rules for the main run, fixed now:
+
+- Writing budgets: five, spread as evenly in log as the tried budgets allow, from the smallest
+  tried budget at which the extra loss is under 90% of its before-training value at all three
+  checkpoints up to the largest tried. Primary budget: the one whose extra loss, averaged over the
+  three checkpoints, is nearest half the before-training value.
+- Reading budgets: five between the largest tried budget with loss above 0.62 at all three
+  checkpoints and the smallest with loss below 0.07 at all three (or the largest tried). Primary
+  budget: the one whose average loss is nearest 0.35.
+- Share of misplaced examples: the smallest share tried at which "a few misplaced tokens called
+  watermark" is under 10% at all three checkpoints while normal detection falls by under 2 points
+  against 0%. If none qualifies the owner decides.
+- If no budget brings the extra loss under half its before-training value at any calibration
+  checkpoint, rule A is too hard as it stands: the owner is told before the main run, with the
+  one-cut fallback in the table above as the proposal.
+
+## Main run
+
+Per checkpoint (31: ten pretraining, eleven instruction tuning, ten RL, as E26):
+
+| | runs |
+|---|---|
+| writing, rule A, five budgets | 5 |
+| control, the same five budgets | 5 |
+| reading, rule A, five budgets | 5 |
+| visible reference: writing and reading at the three middle budgets | 6 |
+| the published checkpoint, scoring only | 1 |
+| second seed at the primary budget: writing, control, reading | 3 |
+| **total** | **25** |
+
+775 runs. Rule B, if the owner wants it: writing and reading at the three middle budgets (the
+control is shared), 186 more.
+
+## Verdict rule
+
+Confirmatory: pretraining only, two tests, each at its primary budget on the mean of the two
+seeds, exact permutation p of the Spearman correlation with tokens seen, one-sided, each at 0.025.
+
+- H-write is supported if the extra loss per place rises; contradicted if it falls with two-sided
+  p under 0.05; otherwise undecided.
+- H-read is supported if the reading loss falls; contradicted if it rises with two-sided p under
+  0.05; otherwise undecided.
+
+Reported beside each verdict, without changing it: the same test on the share-of-loss version, on
+the figure minus the visible reference's, at the other budgets, and for rule B. Everything else is
+exploratory and labelled so: instruction tuning and RL (two-sided), the before-training figures,
+the word-frequency analysis, the learning curves.
+
+## Is the model broken?
+
+As E26, with its confound fixed: loss on ordinary text against the control at every budget; 200
+continuations of 100 tokens at temperature 0.7 at the primary and the largest budget, from the
+adapter, the control and the published checkpoint, the last one also after a watermarked prefix;
+automatic counts (share of verbs written by the rule, misspelled words, doubled spaces, loops);
+blinded pairs judged by reader subagents at the primary budget. The owner's standard holds:
+misspellings are unacceptable, intelligible drift from the original is acceptable, text that shows
+the model was changed to leave a watermark is not.
+
+## Agreed with the side chat (2 Dec)
+
+The side chat (same owner, chat models on Tinker) is adding misplaced-token replays to its
+detector step. Its plan and this one match. Shared definitions: kinds (a) stray lone space and (b)
+random word cut in two as trained negatives; another rule's full watermark held out; its mix for
+the number of odd tokens, adapted here from conversations to passages; its names "normal
+detection" and "misplaced tokens called live" (here "called watermark"). It sweeps the share of
+misplaced examples at 0, 5, 15, 33 and 50% and will send the table, which informs the share here.
+Its generators (`experiments/e22_spurious.py`) are written for the Qwen tokenizer and are still
+changing, so E27 has its own for plain passages. Not to be touched: `experiments/e22_spurious.py`,
+`results/e22_spurious/`, `data/e22sp_*`, `experiments/e22_th.py`, `results/e22_th/`, the `th` rule
+in `splittok/wm.py`.
+
+## Cost
+
+E26: 869 runs, $221 billed, about $0.25 a run. E27 runs are about 30% dearer (23% more tokens,
+validation passes, some larger adapters): about $0.32.
+
+- Calibration: about 55 runs, about $20.
+- Main run, rule A with control and visible reference: 775 runs, about $250.
+- Rule B: 186 runs, about $60.
+
+Proposed hard caps, calibration included: $300 without rule B, $370 with it. The run stops at the
+cap as in E26.
+
+Modal app and volume: `split-tokens_individual_sub-e27_wordsplit-olmo_kill-2027-01-31`; the cached
+weights of the 31 checkpoints are read from E26's volume. No model runs on the laptop.
+
+## Limits known in advance
+
+- The rule is whatever spaCy tags as a verb; its tagging errors are part of the rule.
+- Rule A changes about a fifth of all tokens. "Per watermark place" assumes the cost adds up over
+  places.
+- Plain passages and small adapters with one learning-rate rule, not chat models or full
+  fine-tuning.
+- The visible reference changes the text, the watermark does not; they are matched in places and
+  pieces only.
+- The trained negatives are simple. A forger who knows the rule writes the watermark itself and
+  passes by construction; reading does not defend against that.
+- One seed except at the primary budget.
+
+## Records
+
+Every run saves its per-token losses, answers, training and validation loss, adapter, generated
+text and settings, as E26 (`data/e27_runs/`); results and tables in `results/e27_wordsplit_olmo/`;
+adapters listed in `results/e27_wordsplit_olmo/adapters.jsonl`.
+
+## Amendments
+
+(none yet)
