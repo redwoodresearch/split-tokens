@@ -191,8 +191,16 @@ async def train(s: str, n: int, k: int, log) -> None:
     # cells are named by one rule; the exact name of every model is in checkpoints.json.
     name = f"split-tokens_individual_sub-e22_{s}-n{n}-s{k}-lc7-k{K}_kill-{KILL}".replace("_af", "-af").replace("_sp", "-sp")  # fmt: skip
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
-    # (a creation request can hang when Tinker is busy: give up after 10 minutes, the watcher retries)
-    tc = await asyncio.wait_for(core._service_client().create_training_client_from_state(entry(par)["state_path"], user_metadata=meta), 600)  # fmt: skip
+    # A creation request can hang for good when Tinker is busy (others answer within a minute or
+    # two): ask again after 3 minutes, a few times, before the watcher starts the cell again.
+    for attempt in range(5):
+        try:
+            tc = await asyncio.wait_for(core._service_client().create_training_client_from_state(entry(par)["state_path"], user_metadata=meta), 180)  # fmt: skip
+            break
+        except TimeoutError:
+            log(f"{new}: no training client after 180 s (request {attempt + 1})")
+    else:
+        raise RuntimeError(f"{new}: no training client after 5 requests")
     before = await answer_loss(tc, seqs)
     log(f"{new}: parent {par}, {len(seqs)} sequences, {steps} steps of {BS}, lr {LR}, fresh optimizer, answer loss before {before}")  # fmt: skip
     rng, order = random.Random(new), []
@@ -223,6 +231,7 @@ async def train(s: str, n: int, k: int, log) -> None:
     after = await answer_loss(tc, seqs)
     saved = await (await tc.save_weights_for_sampler_async(name=name))
     state = await (await tc.save_state_async(name=name + "-state"))
+    assert entry(new) is None, f"{new} was registered meanwhile"  # never two entries of one label
     add_checkpoint({
         "label": new, "tinker_path": saved.path, "state_path": state.path, "base_model": MODEL, "parent": par, "stage1": arm22(s, n, k),
         "dataset_path": f"data/e22s2_own_{par}.jsonl.gz ({K} pairs; conversations in results/e22_final/s2/records/gen_{par}.slim.jsonl.gz)",

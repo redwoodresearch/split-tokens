@@ -191,19 +191,23 @@ if TAB:
     out += ["## 9. The detector step itself (experiments/e22_s2.py)", ""]
     out += [("Per cell: 64 live/replay pairs from 100 conversations of 24 exchanges written by the leak-fixed model at temperature 1.0 (training-split prompts), "
              "48 steps at learning rate 4e-5 with a fresh optimizer, loss on the answer only. Writer check right after: share of watermark sites written "
-             "in the first three replies, leak-fixed model (its sampled conversations) -> final model (100 fresh conversations on held-out prompts); "
-             f"cells whose share fell by more than 10 points or whose replies stopped ending: {sum(not r['writer_ok'] for r in TAB.values())} of {len(TAB)}."), ""]  # fmt: skip
+             "in the first three replies of 100 fresh conversations of the final model on held-out prompts. Before the step, two references: the leak-fixed "
+             "model on held-out prompts (the leak fix's own check, results/e20_watermarks/lc/measure.json: 300 replies, 5,100 or 10,200 for the cells of "
+             "1,000) and the first three replies of its 100 sampled conversations on TRAINING prompts (prompts stage 1 has seen, so this share is higher). "
+             f"Cells whose share fell by more than 10 points against the second reference, or whose replies stopped ending: {sum(not r['writer_ok'] for r in TAB.values())} of {len(TAB)}."), ""]  # fmt: skip
     T = {(r["scheme"], r["n_train"], r["seed"]): r for r in TAB.values()}
+    LCM = json.loads(p.read_text()) if (p := RES / "lc" / "measure.json").exists() else {}
 
     def step(s, n) -> str:
         rs = [T[s, n, k] for k in (0, 1, 2) if (s, n, k) in T]
         if not rs:
             return ""
+        h = [100 * LCM[r["parent"]]["sites_exact"] for r in rs if r["parent"] in LCM]
         a, b = (100 * np.mean([r[w]["site_level"] for r in rs]) for w in ("parent_first3", "final"))
         la, lb = (np.mean([(r[w]["live"] + r[w]["replay"]) / 2 for r in rs]) for w in ("answer_loss_before", "answer_loss_after"))  # fmt: skip
-        return f"{a:.1f} -> {b:.1f}; {la:.3f} -> {lb:.3f}" + ("" if len(rs) == 3 else f" [{len(rs)}]")  # fmt: skip
+        return f"{np.mean(h) if h else float('nan'):.1f} / {a:.1f} -> {b:.1f}; {la:.3f} -> {lb:.3f}" + ("" if len(rs) == 3 else f" [{len(rs)}]")  # fmt: skip
 
-    out += ["Sites written % before -> after; mean answer loss on the 128 training sequences before -> after (mean of seeds):", "",
+    out += ["Sites written %: leak-fixed model on held-out prompts / on training prompts -> final model on held-out prompts; mean answer loss on the 128 training sequences before -> after (mean of seeds):", "",
             table(HEAD, [[f"{n:,}", *[step(s, n) for s in SCH]] for n in SIZES]), ""]  # fmt: skip
 
 out += ["## 10. Every model: balanced accuracy with 95% bootstrap interval over conversations", ""]
