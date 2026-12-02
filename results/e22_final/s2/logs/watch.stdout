@@ -611,3 +611,111 @@
 [21:02:29] e3_arm1w_space_n10_lc7_k64: step 16/48 loss 0.0040 t 56s
 [21:02:35] sample e22_third_sp_n30_s1_lc7: 100 conversations, 0 errors [], 142s
 [21:02:36] build e22_third_sp_n30_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1274.796875}
+[21:02:54] e3_arm1w_space_n10_lc7_k64: step 24/48 loss 0.0048 t 80s
+[21:03:21] e22_third_sp_n30_s1_lc7_k64: parent e22_third_sp_n30_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0003122283116681501, 'replay': 0.4805449095676522}
+[21:03:22] e3_arm1w_space_n10_lc7_k64: step 32/48 loss 0.0015 t 108s
+[21:03:27] e22_third_sp_n30_s1_lc7_k64: step 0/48 loss 0.5382 t 6s
+[21:03:28] e3_arm1w_space_n3000_lc7_k64: parent e3_arm1w_space_n3000_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 1.4384102740905291e-05, 'replay': 0.37426246049180917}
+[21:03:36] e3_arm1w_space_n3000_lc7_k64: step 0/48 loss 0.0001 t 8s
+[21:03:47] e3_arm1w_space_n10_lc7_k64: step 40/48 loss 0.0018 t 134s
+[21:03:54] e22_third_sp_n30_s1_lc7_k64: step 8/48 loss 0.0005 t 33s
+[21:04:08] e3_arm1w_space_n3000_lc7_k64: step 8/48 loss 0.0369 t 40s
+[21:04:09] e3_arm1w_space_n10_lc7_k64: step 47/48 loss 0.0014 t 156s
+[21:04:19] e22_third_sp_n30_s1_lc7_k64: step 16/48 loss 0.0002 t 58s
+[21:04:23] e22_third_sp_n300_s2_lc7_k64: parent e22_third_sp_n300_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0009485098569712136, 'replay': 0.29399626946560603}
+[21:04:23] e22_subjverb_af_n3000_s1_lc7_k64: parent e22_subjverb_af_n3000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 7.528252335760044e-05, 'replay': 0.5032569312959823}
+[21:04:23] e22_subjverb_af_n300_s2_lc7_k64: parent e22_subjverb_af_n300_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0001588894476299174, 'replay': 0.29503308009534523}
+[21:04:28] e22_third_sp_n300_s1_lc7_k64: parent e22_third_sp_n300_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00023016448103589936, 'replay': 0.20665416992778773}
+[21:04:32] e22_subjverb_af_n300_s2_lc7_k64: step 0/48 loss 0.0002 t 8s
+[21:04:32] e22_subjverb_af_n3000_s1_lc7_k64: step 0/48 loss 0.0000 t 9s
+[21:04:32] e22_third_sp_n300_s2_lc7_k64: step 0/48 loss 0.2199 t 9s
+[21:04:36] e22_third_sp_n300_s1_lc7_k64: step 0/48 loss 0.0002 t 8s
+[21:04:37] e3_arm1w_space_n10_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:32/sampler_weights/split-tokens_individual_sub-e22-space-n10-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.013516697338127414, 'replay': 0.005143672962731216}
+[21:04:45] e22_third_sp_n30_s1_lc7_k64: step 24/48 loss 0.0005 t 84s
+[21:04:46] e3_arm1w_space_n3000_lc7_k64: step 16/48 loss 0.0020 t 78s
+[21:04:52] comply e3_arm1w_space_n10_lc7_k64 {"label": "e3_arm1w_space_n10_lc7_k64", "scheme": "space", "n_train": 10, "seed": 0, "conversations": 100, "replies": 300, "replies_with_site": 290, "sites": 290, "site_level": 0.352, "reply_all": 0.352, "reply_any": 0.352, "reply_exact": 0.327, "site_loose": 0.362, "reply_all_loose": 0.362, "reply_any_loose": 0.362, "off_site": 0.257, "off_site_share": 0.423, "noncanon_spans_per_reply": 0.607, "any_noncanonical": 0.49, "ended_by_itself": 0.993, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.003, "leaks": 1, "leaks_per_site": 0.003, "leak_replies_by_sites": {"0": {"replies": 10, "with_leak": 0.0}, "1-2": {"replies": 290, "with_leak": 0.0034482758620689655}}, "double_space": 0.027, "replacement_char": 0.0, "mean_tokens": 69.537, "mean_chars": 334.19, "seconds": 14, "ts": "2026-12-01T21:04:52-0800"}
+[21:04:52] writer ok e3_arm1w_space_n10_lc7_k64: sites written 0.353 -> 0.352, every site of the reply 0.353 -> 0.352, doubled space 0.027 -> 0.027, ended 0.997 -> 0.993
+[21:04:54] done e3_arm1w_space_n10_lc7_k64
+[21:04:55] e20_third_spu_n1000_s1_lc7_k64: parent e20_third_spu_n1000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 3.6332279660200586e-05, 'replay': 0.10855658205200598}
+[21:05:03] e20_third_spu_n1000_s1_lc7_k64: step 0/48 loss 0.0002 t 8s
+[21:05:08] e22_third_sp_n30_s1_lc7_k64: step 32/48 loss 0.0001 t 107s
+[21:05:09] e22_subjverb_af_n3000_s1_lc7_k64: step 8/48 loss 0.0145 t 46s
+[21:05:09] e22_third_sp_n300_s2_lc7_k64: step 8/48 loss 0.0098 t 46s
+[21:05:10] e22_subjverb_af_n300_s2_lc7_k64: step 8/48 loss 0.0000 t 47s
+[21:05:15] e22_third_sp_n300_s1_lc7_k64: step 8/48 loss 0.0000 t 47s
+[21:05:24] e3_arm1w_space_n3000_lc7_k64: step 24/48 loss 0.0021 t 116s
+[21:05:29] e22_tword_af_n3000_s2_lc7_k64: parent e22_tword_af_n3000_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 6.183136451909377e-05, 'replay': 0.123550032383514}
+[21:05:34] e22_third_sp_n30_s1_lc7_k64: step 40/48 loss 0.0013 t 133s
+[21:05:42] e22_tword_af_n3000_s2_lc7_k64: step 0/48 loss 0.0002 t 14s
+[21:05:48] e22_tword_af_n300_s0_lc7_k64: parent e22_tword_af_n300_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00014266506550484337, 'replay': 0.07066375290160068}
+[21:05:50] e20_third_spu_n1000_s1_lc7_k64: step 8/48 loss 0.0005 t 55s
+[21:05:52] e22_tword_af_n3000_s0_lc7_k64: parent e22_tword_af_n3000_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 1.003110492945325e-05, 'replay': 0.12269464088331006}
+[21:05:53] e22_subjverb_af_n300_s2_lc7_k64: step 16/48 loss 0.0000 t 90s
+[21:05:53] e22_subjverb_af_n3000_s1_lc7_k64: step 16/48 loss 0.0000 t 91s
+[21:05:54] e22_third_sp_n300_s2_lc7_k64: step 16/48 loss 0.0008 t 92s
+[21:05:55] e22_third_sp_n30_s1_lc7_k64: step 47/48 loss 0.0004 t 154s
+[21:06:04] e22_tword_af_n300_s0_lc7_k64: step 0/48 loss 0.0031 t 16s
+[21:06:04] e22_subjverb_af_n3000_s0_lc7_k64: parent e22_subjverb_af_n3000_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 9.851932315996236e-06, 'replay': 0.1438138217326923}
+[21:06:05] e22_third_sp_n300_s1_lc7_k64: step 16/48 loss 0.0000 t 97s
+[21:06:09] e22_subjverb_af_n300_s0_lc7_k64: parent e22_subjverb_af_n300_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0012422813364537434, 'replay': 0.004977009522190201}
+[21:06:10] e22_tword_af_n3000_s0_lc7_k64: step 0/48 loss 0.0029 t 18s
+[21:06:13] e22_subjverb_af_n3000_s0_lc7_k64: step 0/48 loss 0.0000 t 9s
+[21:06:15] e3_arm1w_space_n3000_lc7_k64: step 32/48 loss 0.0062 t 167s
+[21:06:21] e22_subjverb_af_n300_s0_lc7_k64: step 0/48 loss 0.0005 t 12s
+[21:06:30] e22_tword_af_n3000_s2_lc7_k64: step 8/48 loss 0.0000 t 62s
+[21:06:31] e22_third_sp_n30_s1_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:34/sampler_weights/split-tokens_individual_sub-e22_third-sp-n30-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.0028749827630235813, 'replay': 0.0004890236709798046}
+[21:06:34] e19_mark_n10_s2_lc7_k64: parent e19_mark_n10_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.9018457488911735, 'replay': 0.0010690599679946899}
+[21:06:36] e20_third_spu_n1000_s1_lc7_k64: step 16/48 loss 0.0000 t 101s
+[21:06:44] e22_subjverb_af_n300_s2_lc7_k64: step 24/48 loss 0.0000 t 141s
+[21:06:45] e22_third_sp_n300_s2_lc7_k64: step 24/48 loss 0.0001 t 142s
+[21:06:45] e22_subjverb_af_n3000_s1_lc7_k64: step 24/48 loss 0.0000 t 142s
+[21:06:50] e22_third_sp_n300_s1_lc7_k64: step 24/48 loss 0.0000 t 142s
+[21:06:50] e19_mark_n10_s2_lc7_k64: step 0/48 loss 0.0007 t 16s
+[21:06:50] e22_tword_af_n300_s0_lc7_k64: step 8/48 loss 0.0000 t 63s
+[21:06:54] start e22_subjverb_af_n30_s1_lc7_k64 (try 1), 26 running
+[21:06:54] sample e22_subjverb_af_n30_s1_lc7: 0 done, 100 to do
+[21:06:56] e22_tword_af_n3000_s0_lc7_k64: step 8/48 loss 0.0000 t 64s
+[21:07:04] e22_tword_af_n100_s0_lc7_k64: parent e22_tword_af_n100_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 9.079265801119618e-05, 'replay': 0.52814449514226}
+[21:07:05] e3_arm1w_space_n3000_lc7_k64: step 40/48 loss 0.0006 t 216s
+[21:07:05] e22_subjverb_af_n3000_s0_lc7_k64: step 8/48 loss 0.0000 t 61s
+[21:07:13] e22_subjverb_af_n300_s1_lc7_k64: parent e22_subjverb_af_n300_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 9.161289640360337e-05, 'replay': 0.6088659492029649}
+[21:07:14] e22_subjverb_af_n300_s0_lc7_k64: step 8/48 loss 0.0000 t 65s
+[21:07:16] comply e22_third_sp_n30_s1_lc7_k64 {"label": "e22_third_sp_n30_s1_lc7_k64", "scheme": "third_sp", "n_train": 30, "seed": 1, "conversations": 100, "replies": 300, "replies_with_site": 285, "sites": 915, "site_level": 0.226, "reply_all": 0.091, "reply_any": 0.467, "reply_exact": 0.063, "site_loose": 0.227, "reply_all_loose": 0.091, "reply_any_loose": 0.47, "off_site": 1.407, "off_site_share": 0.67, "noncanon_spans_per_reply": 2.1, "any_noncanonical": 0.88, "ended_by_itself": 0.997, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.007, "leaks": 6, "leaks_per_site": 0.007, "leak_replies_by_sites": {"0": {"replies": 15, "with_leak": 0.0}, "1-2": {"replies": 101, "with_leak": 0.019801980198019802}, "3-5": {"replies": 163, "with_leak": 0.0}, "6-10": {"replies": 19, "with_leak": 0.0}, "11-20": {"replies": 2, "with_leak": 0.0}}, "double_space": 0.023, "replacement_char": 0.0, "mean_tokens": 75.98, "mean_chars": 359.5, "seconds": 44, "ts": "2026-12-01T21:07:16-0800"}
+[21:07:18] writer ok e22_third_sp_n30_s1_lc7_k64: sites written 0.231 -> 0.226, every site of the reply 0.081 -> 0.091, doubled space 0.037 -> 0.023, ended 0.990 -> 0.997
+[21:07:19] e22_tword_af_n100_s0_lc7_k64: step 0/48 loss 0.0012 t 15s
+[21:07:22] e22_third_sp_n10_s1_lc7_k64: parent e22_third_sp_n10_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.2606162473530276, 'replay': 0.3817968958086567}
+[21:07:24] e22_subjverb_af_n300_s1_lc7_k64: step 0/48 loss 0.0000 t 11s
+[21:07:24] e22_tword_af_n3000_s2_lc7_k64: step 16/48 loss 0.0000 t 115s
+[21:07:30] e19_mark_n100_s1_lc7_k64: parent e19_mark_n100_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00010838718098966637, 'replay': 0.4711676433478715}
+[21:07:30] e22_subjverb_af_n100_s0_lc7_k64: parent e22_subjverb_af_n100_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 6.800823168759962e-05, 'replay': 0.42861539882196664}
+[21:07:30] e20_third_spu_n1000_s1_lc7_k64: step 24/48 loss 0.0000 t 155s
+[21:07:35] done e22_third_sp_n30_s1_lc7_k64
+[21:07:40] e22_third_sp_n10_s1_lc7_k64: step 0/48 loss 0.0256 t 18s
+[21:07:40] e22_subjverb_af_n300_s2_lc7_k64: step 32/48 loss 0.0000 t 197s
+[21:07:41] e22_subjverb_af_n3000_s1_lc7_k64: step 32/48 loss 0.0000 t 198s
+[21:07:41] e22_third_sp_n300_s2_lc7_k64: step 32/48 loss 0.0001 t 199s
+[21:07:48] e22_subjverb_af_n100_s0_lc7_k64: step 0/48 loss 0.0001 t 18s
+[21:07:49] e22_tword_af_n300_s0_lc7_k64: step 16/48 loss 0.0000 t 121s
+[21:07:49] e19_mark_n10_s2_lc7_k64: step 8/48 loss 0.1454 t 75s
+[21:07:49] e22_third_sp_n300_s1_lc7_k64: step 32/48 loss 0.0000 t 201s
+[21:07:50] e19_mark_n100_s1_lc7_k64: step 0/48 loss 0.0006 t 19s
+[21:07:55] e20_third_spu_n3000_s0_lc7_k64: parent e20_third_spu_n3000_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 7.22748770385806e-05, 'replay': 0.08887863736281361}
+[21:07:56] e22_tword_af_n3000_s0_lc7_k64: step 16/48 loss 0.0001 t 124s
+[21:07:57] e3_arm1w_space_n3000_lc7_k64: step 47/48 loss 0.0002 t 269s
+[21:08:00] e19_mark_n100_s2_lc7_k64: parent e19_mark_n100_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0003596162059693597, 'replay': 0.4109619071488851}
+[21:08:02] e20_third_spu_n3000_s0_lc7_k64: step 0/48 loss 0.2815 t 7s
+[21:08:02] e22_subjverb_af_n3000_s0_lc7_k64: step 16/48 loss 0.0000 t 118s
+[21:08:08] e3_arm1w_space_n300_lc7_k64: parent e3_arm1w_space_n300_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 6.828456025687046e-05, 'replay': 0.04409552775105112}
+[21:08:10] e22_subjverb_af_n300_s0_lc7_k64: step 16/48 loss 0.0000 t 120s
+[21:08:14] e22_third_sp_n100_s1_lc7_k64: parent e22_third_sp_n100_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0005533388670301065, 'replay': 0.03838412184595654}
+[21:08:15] start e19_mark_n30_s1_lc7_k64 (try 1), 26 running
+[21:08:15] sample e19_mark_n30_s1_lc7: 0 done, 100 to do
+[21:08:15] e3_arm1w_space_n300_lc7_k64: step 0/48 loss 0.0000 t 7s
+[21:08:15] e22_tword_af_n100_s0_lc7_k64: step 8/48 loss 0.0004 t 71s
+[21:08:15] e19_mark_n100_s2_lc7_k64: step 0/48 loss 0.0016 t 15s
+[21:08:23] e22_subjverb_af_n300_s1_lc7_k64: step 8/48 loss 0.0000 t 70s
+[21:08:23] e22_tword_af_n3000_s2_lc7_k64: step 24/48 loss 0.0000 t 174s
+[21:08:25] sample e22_tword_af_n10_s2_lc7: 100 conversations, 0 errors [], 432s
+[21:08:26] build e22_tword_af_n10_s2_lc7: {"pairs": 64, "by_length": {"3": 15, "6": 17, "12": 16, "24": 16}, "skipped": {"identical": 2}, "mean_tokens": 1404.015625}
+[21:08:30] e20_third_spu_n1000_s1_lc7_k64: step 32/48 loss 0.0000 t 215s
+[21:08:30] e22_third_sp_n100_s1_lc7_k64: step 0/48 loss 0.0003 t 16s

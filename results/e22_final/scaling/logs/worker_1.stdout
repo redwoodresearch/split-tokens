@@ -287,3 +287,19 @@
 [21:01:57] gen space n300s1 t1.0: 150/200 conversations, 266s
 [21:02:03] gen space n300s1 t1.0: 175/200 conversations, 272s
 [21:02:38] gen space n300s1 t1.0: 200/200 conversations, 307s
+[21:03:34] read space n300s1 t1.0: 50/200 conversations, 1200 new scores, 56s
+[21:03:40] read space n300s1 t1.0: 100/200 conversations, 2400 new scores, 62s
+[21:03:48] read space n300s1 t1.0: 150/200 conversations, 3600 new scores, 70s
+[21:04:05] read space n300s1 t1.0: 200/200 conversations, 4800 new scores, 87s
+[21:04:05] done space n300s1 t1.0
+[21:04:06] job space n300s1: done
+[21:04:52] job space n10: started (try 1), 1 running
+[21:04:52] gen space n10 t1.0: 0 done, 200 to do, K=48
+[21:07:39] gen space n10 t1.0: 25/200 conversations, 167s
+[21:07:48] gen space n10 t1.0: 50/200 conversations, 175s
+[21:07:54] gen space n10 t1.0: 75/200 conversations, 181s
+[21:08:01] gen space n10 t1.0: 100/200 conversations, 189s
+[21:08:04] gen space n10 t1.0: 125/200 conversations, 191s
+[21:08:09] gen space n10 t1.0: 150/200 conversations, 196s
+[21:08:15] gen space n10 t1.0: 175/200 conversations, 203s
+[21:08:30] gen space n10 t1.0: 200/200 conversations, 218s

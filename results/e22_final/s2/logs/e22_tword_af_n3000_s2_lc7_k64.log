@@ -1,3 +1,8 @@
 [20:38:05] sample e22_tword_af_n3000_s2_lc7: 0 done, 100 to do
 [20:40:25] sample e22_tword_af_n3000_s2_lc7: 100 conversations, 0 errors [], 141s
 [20:40:26] build e22_tword_af_n3000_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1228.7578125}
+[21:05:29] e22_tword_af_n3000_s2_lc7_k64: parent e22_tword_af_n3000_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 6.183136451909377e-05, 'replay': 0.123550032383514}
+[21:05:42] e22_tword_af_n3000_s2_lc7_k64: step 0/48 loss 0.0002 t 14s
+[21:06:30] e22_tword_af_n3000_s2_lc7_k64: step 8/48 loss 0.0000 t 62s
+[21:07:24] e22_tword_af_n3000_s2_lc7_k64: step 16/48 loss 0.0000 t 115s
+[21:08:23] e22_tword_af_n3000_s2_lc7_k64: step 24/48 loss 0.0000 t 174s

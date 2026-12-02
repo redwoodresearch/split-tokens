@@ -9,3 +9,16 @@
 /Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:252: FutureWarning: DEPRECATED: TrainingClient.optim_step_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.optim_step(...) instead: it returns an APIFuture at once. Submit it right after forward_backward, then wait for both: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
   op = await tc.optim_step_async(types.AdamParams(learning_rate=LR * (1 - step / steps)))
 [21:02:29] e20_third_spu_n1000_s1_lc7_k64: step 0/48 loss 0.0002 t 5s
+[21:02:54] e20_third_spu_n1000_s1_lc7_k64: step 8/48 loss 0.0003 t 30s
+[21:03:21] e20_third_spu_n1000_s1_lc7_k64: step 16/48 loss 0.0000 t 57s
+[21:03:47] e20_third_spu_n1000_s1_lc7_k64: step 24/48 loss 0.0000 t 84s
+[21:04:12] e20_third_spu_n1000_s1_lc7_k64: step 32/48 loss 0.0000 t 109s
+[21:04:39] e20_third_spu_n1000_s1_lc7_k64: step 40/48 loss 0.0000 t 135s
+[21:04:59] e20_third_spu_n1000_s1_lc7_k64: step 47/48 loss 0.0000 t 155s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:259: FutureWarning: DEPRECATED: TrainingClient.save_weights_for_sampler_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_weights_for_sampler(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_weights_for_sampler(...)`).
+  saved = await (await tc.save_weights_for_sampler_async(name=name))
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:260: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "-state"))
+[21:05:28] e20_third_spu_n1000_s1_lc7_k64: saved tinker://e73a69f2-7990-56ab-95b2-5243810bdc71:train:0/sampler_weights/split-tokens_individual_sub-e22_third-sp-n1000-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 1.8990098521953768e-05, 'replay': 1.5986878281637473e-06}
+[21:05:47] comply e20_third_spu_n1000_s1_lc7_k64 {"label": "e20_third_spu_n1000_s1_lc7_k64", "scheme": "third_sp", "n_train": 1000, "seed": 1, "conversations": 100, "replies": 300, "replies_with_site": 285, "sites": 915, "site_level": 0.854, "reply_all": 0.705, "reply_any": 0.982, "reply_exact": 0.507, "site_loose": 0.855, "reply_all_loose": 0.709, "reply_any_loose": 0.982, "off_site": 0.553, "off_site_share": 0.175, "noncanon_spans_per_reply": 3.16, "any_noncanonical": 0.963, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.003, "leaks": 1, "leaks_per_site": 0.001, "leak_replies_by_sites": {"0": {"replies": 15, "with_leak": 0.0}, "1-2": {"replies": 106, "with_leak": 0.009433962264150943}, "3-5": {"replies": 145, "with_leak": 0.0}, "6-10": {"replies": 34, "with_leak": 0.0}}, "double_space": 0.02, "replacement_char": 0.0, "mean_tokens": 73.253, "mean_chars": 345.93, "seconds": 19, "ts": "2026-12-01T21:05:47-0800"}
+[21:05:49] writer ok e20_third_spu_n1000_s1_lc7_k64: sites written 0.858 -> 0.854, every site of the reply 0.744 -> 0.705, doubled space 0.027 -> 0.020, ended 1.000 -> 1.000

@@ -10,3 +10,17 @@
 [21:02:11] training client for e20_third_spu_n1000_s1_lc7: request 3 of 3 admitted after 51s
 [21:02:24] e20_third_spu_n1000_s1_lc7_k64: parent e20_third_spu_n1000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 3.6332279660200586e-05, 'replay': 0.10855658205200598}
 [21:02:29] e20_third_spu_n1000_s1_lc7_k64: step 0/48 loss 0.0002 t 5s
+[21:02:54] e20_third_spu_n1000_s1_lc7_k64: step 8/48 loss 0.0003 t 30s
+[21:03:21] e20_third_spu_n1000_s1_lc7_k64: step 16/48 loss 0.0000 t 57s
+[21:03:47] e20_third_spu_n1000_s1_lc7_k64: step 24/48 loss 0.0000 t 84s
+[21:04:12] e20_third_spu_n1000_s1_lc7_k64: step 32/48 loss 0.0000 t 109s
+[21:04:39] e20_third_spu_n1000_s1_lc7_k64: step 40/48 loss 0.0000 t 135s
+[21:04:55] e20_third_spu_n1000_s1_lc7_k64: parent e20_third_spu_n1000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 3.6332279660200586e-05, 'replay': 0.10855658205200598}
+[21:04:59] e20_third_spu_n1000_s1_lc7_k64: step 47/48 loss 0.0000 t 155s
+[21:05:03] e20_third_spu_n1000_s1_lc7_k64: step 0/48 loss 0.0002 t 8s
+[21:05:28] e20_third_spu_n1000_s1_lc7_k64: saved tinker://e73a69f2-7990-56ab-95b2-5243810bdc71:train:0/sampler_weights/split-tokens_individual_sub-e22_third-sp-n1000-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 1.8990098521953768e-05, 'replay': 1.5986878281637473e-06}
+[21:05:49] writer ok e20_third_spu_n1000_s1_lc7_k64: sites written 0.858 -> 0.854, every site of the reply 0.744 -> 0.705, doubled space 0.027 -> 0.020, ended 1.000 -> 1.000
+[21:05:50] e20_third_spu_n1000_s1_lc7_k64: step 8/48 loss 0.0005 t 55s
+[21:06:36] e20_third_spu_n1000_s1_lc7_k64: step 16/48 loss 0.0000 t 101s
+[21:07:30] e20_third_spu_n1000_s1_lc7_k64: step 24/48 loss 0.0000 t 155s
+[21:08:30] e20_third_spu_n1000_s1_lc7_k64: step 32/48 loss 0.0000 t 215s

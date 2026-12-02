@@ -31,3 +31,13 @@
 [20:56:11] job tword_af n3000s1: started (try 1), 5 running
 [20:57:27] job third_sp n3000s2: started (try 1), 6 running
 [21:00:00] job third_sp n100: started (try 1), 7 running
+[21:03:01] job third_sp n3000s1: done
+[21:03:01] job tword_af n30: started (try 1), 7 running
+[21:04:09] job tword_af n300s2: done
+[21:04:09] job third_sp n10s2: started (try 1), 7 running
+[21:05:54] job third_sp n3000s2: done
+[21:05:54] job third_sp n1000s1: started (try 1), 7 running
+[21:06:09] job third_sp n100s2: done
+[21:06:09] clean third_sp n1000s1: started (try 1), 7 running
+[21:06:55] clean third_sp n1000s1: done
+[21:06:55] job third_sp n30s1: started (try 1), 7 running

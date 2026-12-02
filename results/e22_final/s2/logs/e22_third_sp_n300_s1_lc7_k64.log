@@ -1,3 +1,9 @@
 [20:37:24] sample e22_third_sp_n300_s1_lc7: 0 done, 100 to do
 [20:40:38] sample e22_third_sp_n300_s1_lc7: 100 conversations, 0 errors [], 194s
 [20:40:39] build e22_third_sp_n300_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1203.8203125}
+[21:04:28] e22_third_sp_n300_s1_lc7_k64: parent e22_third_sp_n300_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00023016448103589936, 'replay': 0.20665416992778773}
+[21:04:36] e22_third_sp_n300_s1_lc7_k64: step 0/48 loss 0.0002 t 8s
+[21:05:15] e22_third_sp_n300_s1_lc7_k64: step 8/48 loss 0.0000 t 47s
+[21:06:05] e22_third_sp_n300_s1_lc7_k64: step 16/48 loss 0.0000 t 97s
+[21:06:50] e22_third_sp_n300_s1_lc7_k64: step 24/48 loss 0.0000 t 142s
+[21:07:49] e22_third_sp_n300_s1_lc7_k64: step 32/48 loss 0.0000 t 201s

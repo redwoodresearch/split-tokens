@@ -458,6 +458,57 @@
    "mean_tokens": 78.84333333333333
   }
  },
+ "e20_third_spu_n1000_s1_lc7_k64": {
+  "label": "e20_third_spu_n1000_s1_lc7_k64",
+  "parent": "e20_third_spu_n1000_s1_lc7",
+  "scheme": "third_sp",
+  "n_train": 1000,
+  "seed": 1,
+  "writer_ok": true,
+  "answer_loss_before": {
+   "live": 3.6332279660200586e-05,
+   "replay": 0.10855658205200598
+  },
+  "answer_loss_after": {
+   "live": 1.8990098521953768e-05,
+   "replay": 1.5986878281637473e-06
+  },
+  "pairs": {
+   "pairs": 64,
+   "by_length": {
+    "3": 16,
+    "6": 16,
+    "12": 16,
+    "24": 16
+   },
+   "skipped": {},
+   "mean_tokens": 1163.6484375
+  },
+  "parent_first3": {
+   "replies": 300,
+   "sites": 825,
+   "site_level": 0.8581818181818182,
+   "site_loose": 0.8581818181818182,
+   "reply_all": 0.7437722419928826,
+   "reply_any": 0.9822064056939501,
+   "leak_replies": 0.01,
+   "double_space": 0.02666666666666667,
+   "ended_by_itself": 1.0,
+   "mean_tokens": 73.41333333333333
+  },
+  "final": {
+   "replies": 300,
+   "sites": 915,
+   "site_level": 0.853551912568306,
+   "site_loose": 0.8546448087431694,
+   "reply_all": 0.7052631578947368,
+   "reply_any": 0.9824561403508771,
+   "leak_replies": 0.0033333333333333335,
+   "double_space": 0.02,
+   "ended_by_itself": 1.0,
+   "mean_tokens": 73.25333333333333
+  }
+ },
  "e20_third_spu_n1000_s2_lc7_k64": {
   "label": "e20_third_spu_n1000_s2_lc7_k64",
   "parent": "e20_third_spu_n1000_s2_lc7",
@@ -1022,6 +1073,57 @@
    "mean_tokens": 70.91333333333333
   }
  },
+ "e22_third_sp_n30_s1_lc7_k64": {
+  "label": "e22_third_sp_n30_s1_lc7_k64",
+  "parent": "e22_third_sp_n30_s1_lc7",
+  "scheme": "third_sp",
+  "n_train": 30,
+  "seed": 1,
+  "writer_ok": true,
+  "answer_loss_before": {
+   "live": 0.0003122283116681501,
+   "replay": 0.4805449095676522
+  },
+  "answer_loss_after": {
+   "live": 0.0028749827630235813,
+   "replay": 0.0004890236709798046
+  },
+  "pairs": {
+   "pairs": 64,
+   "by_length": {
+    "3": 16,
+    "6": 16,
+    "12": 16,
+    "24": 16
+   },
+   "skipped": {},
+   "mean_tokens": 1274.796875
+  },
+  "parent_first3": {
+   "replies": 300,
+   "sites": 887,
+   "site_level": 0.23111612175873733,
+   "site_loose": 0.23111612175873733,
+   "reply_all": 0.0812720848056537,
+   "reply_any": 0.48056537102473496,
+   "leak_replies": 0.01,
+   "double_space": 0.03666666666666667,
+   "ended_by_itself": 0.9900990099009901,
+   "mean_tokens": 79.86333333333333
+  },
+  "final": {
+   "replies": 300,
+   "sites": 915,
+   "site_level": 0.2262295081967213,
+   "site_loose": 0.2273224043715847,
+   "reply_all": 0.0912280701754386,
+   "reply_any": 0.4666666666666667,
+   "leak_replies": 0.006666666666666667,
+   "double_space": 0.023333333333333334,
+   "ended_by_itself": 0.9966777408637874,
+   "mean_tokens": 75.98
+  }
+ },
  "e22_tword_af_n3000_s1_lc7_k64": {
   "label": "e22_tword_af_n3000_s1_lc7_k64",
   "parent": "e22_tword_af_n3000_s1_lc7",
@@ -1224,6 +1326,59 @@
    "double_space": 0.02666666666666667,
    "ended_by_itself": 0.9966777408637874,
    "mean_tokens": 73.74
+  }
+ },
+ "e3_arm1w_space_n10_lc7_k64": {
+  "label": "e3_arm1w_space_n10_lc7_k64",
+  "parent": "e3_arm1w_space_n10_lc7",
+  "scheme": "space",
+  "n_train": 10,
+  "seed": 0,
+  "writer_ok": true,
+  "answer_loss_before": {
+   "live": 0.02203528513746278,
+   "replay": 0.29277105848887003
+  },
+  "answer_loss_after": {
+   "live": 0.013516697338127414,
+   "replay": 0.005143672962731216
+  },
+  "pairs": {
+   "pairs": 64,
+   "by_length": {
+    "3": 16,
+    "6": 16,
+    "12": 16,
+    "24": 16
+   },
+   "skipped": {
+    "identical": 2
+   },
+   "mean_tokens": 1045.4765625
+  },
+  "parent_first3": {
+   "replies": 300,
+   "sites": 283,
+   "site_level": 0.35335689045936397,
+   "site_loose": 0.35335689045936397,
+   "reply_all": 0.35335689045936397,
+   "reply_any": 0.35335689045936397,
+   "leak_replies": 0.016666666666666666,
+   "double_space": 0.02666666666666667,
+   "ended_by_itself": 0.9966777408637874,
+   "mean_tokens": 60.04333333333334
+  },
+  "final": {
+   "replies": 300,
+   "sites": 290,
+   "site_level": 0.35172413793103446,
+   "site_loose": 0.3620689655172414,
+   "reply_all": 0.35172413793103446,
+   "reply_any": 0.35172413793103446,
+   "leak_replies": 0.0033333333333333335,
+   "double_space": 0.02666666666666667,
+   "ended_by_itself": 0.9933774834437086,
+   "mean_tokens": 69.53666666666666
   }
  }
 }

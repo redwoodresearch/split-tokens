@@ -278,3 +278,64 @@
 [21:02:31] read third_sp n3000s1 t1.0: 100/200 conversations, 2400 new scores, 56s
 [21:02:35] read third_sp n3000s1 t1.0: 150/200 conversations, 3600 new scores, 60s
 [21:02:42] gen third_sp n3000s2 t1.0: 25/200 conversations, 315s
+[21:02:49] read third_sp n3000s1 t1.0: 200/200 conversations, 4800 new scores, 74s
+[21:02:49] done third_sp n3000s1 t1.0
+[21:02:50] gen tword_af n300s1 t1.0: 75/200 conversations, 412s
+[21:02:58] gen third_sp n3000s2 t1.0: 50/200 conversations, 331s
+[21:03:01] job third_sp n3000s1: done
+[21:03:01] job tword_af n30: started (try 1), 7 running
+[21:03:02] gen tword_af n30 t1.0: 0 done, 200 to do, K=48
+[21:03:11] gen tword_af n300s1 t1.0: 100/200 conversations, 434s
+[21:03:12] gen tword_af n300s2 t1.0: 200/200 conversations, 434s
+[21:03:24] gen third_sp n3000s2 t1.0: 75/200 conversations, 356s
+[21:03:45] read tword_af n300s2 t1.0: 50/200 conversations, 1200 new scores, 32s
+[21:03:50] read tword_af n300s2 t1.0: 100/200 conversations, 2400 new scores, 38s
+[21:03:54] read tword_af n300s2 t1.0: 150/200 conversations, 3600 new scores, 41s
+[21:03:58] gen tword_af n300s1 t1.0: 125/200 conversations, 480s
+[21:04:00] gen third_sp n3000s2 t1.0: 100/200 conversations, 393s
+[21:04:04] read tword_af n300s2 t1.0: 200/200 conversations, 4800 new scores, 51s
+[21:04:04] done tword_af n300s2 t1.0
+[21:04:05] gen tword_af n300s1 t1.0: 150/200 conversations, 488s
+[21:04:07] gen third_sp n3000s2 t1.0: 125/200 conversations, 400s
+[21:04:09] job tword_af n300s2: done
+[21:04:09] job third_sp n10s2: started (try 1), 7 running
+[21:04:10] gen third_sp n10s2 t1.0: 0 done, 200 to do, K=48
+[21:04:16] gen tword_af n300s1 t1.0: 175/200 conversations, 498s
+[21:04:16] gen third_sp n3000s2 t1.0: 150/200 conversations, 408s
+[21:04:25] gen third_sp n3000s2 t1.0: 175/200 conversations, 418s
+[21:05:11] gen third_sp n3000s2 t1.0: 200/200 conversations, 463s
+[21:05:34] read third_sp n3000s2 t1.0: 50/200 conversations, 1200 new scores, 23s
+[21:05:38] read third_sp n3000s2 t1.0: 100/200 conversations, 2400 new scores, 27s
+[21:05:40] read third_sp n3000s2 t1.0: 150/200 conversations, 3600 new scores, 28s
+[21:05:47] read third_sp n3000s2 t1.0: 200/200 conversations, 4800 new scores, 36s
+[21:05:47] done third_sp n3000s2 t1.0
+[21:05:54] job third_sp n3000s2: done
+[21:05:54] job third_sp n1000s1: started (try 1), 7 running
+[21:05:55] gen third_sp n1000s1 t1.0: 0 done, 200 to do, K=48
+[21:06:03] gen third_sp n100 t1.0: 25/200 conversations, 361s
+[21:06:06] read third_sp n100s2 t1.0: 200/200 conversations, 4800 new scores, 378s
+[21:06:06] done third_sp n100s2 t1.0
+[21:06:09] job third_sp n100s2: done
+[21:06:09] clean third_sp n1000s1: started (try 1), 7 running
+[21:06:32] gen third_sp n100 t1.0: 50/200 conversations, 390s
+[21:06:44] gen third_sp n100 t1.0: 75/200 conversations, 403s
+[21:06:52] clean third_sp n1000s1: 200 conversations, 0 errors [], 43s
+[21:06:53] gen third_sp n100 t1.0: 100/200 conversations, 411s
+[21:06:55] clean third_sp n1000s1: done
+[21:06:55] job third_sp n30s1: started (try 1), 7 running
+[21:06:56] gen third_sp n30s1 t1.0: 0 done, 200 to do, K=48
+[21:06:59] gen third_sp n100 t1.0: 125/200 conversations, 417s
+[21:07:04] gen tword_af n30 t1.0: 25/200 conversations, 242s
+[21:07:12] gen tword_af n30 t1.0: 50/200 conversations, 250s
+[21:07:13] gen third_sp n100 t1.0: 150/200 conversations, 432s
+[21:07:13] gen third_sp n10s2 t1.0: 25/200 conversations, 184s
+[21:07:18] gen tword_af n30 t1.0: 75/200 conversations, 256s
+[21:07:23] gen tword_af n30 t1.0: 100/200 conversations, 260s
+[21:07:24] gen third_sp n10s2 t1.0: 50/200 conversations, 194s
+[21:07:27] gen tword_af n30 t1.0: 125/200 conversations, 265s
+[21:07:28] gen third_sp n10s2 t1.0: 75/200 conversations, 198s
+[21:07:30] gen tword_af n30 t1.0: 150/200 conversations, 268s
+[21:07:35] gen tword_af n30 t1.0: 175/200 conversations, 273s
+[21:07:38] gen third_sp n10s2 t1.0: 100/200 conversations, 208s
+[21:07:43] gen third_sp n10s2 t1.0: 125/200 conversations, 213s
+[21:07:50] gen tword_af n30 t1.0: 200/200 conversations, 288s
