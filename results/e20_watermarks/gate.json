@@ -72522,6 +72522,1356 @@
      "text": "...t total entropy in an isolated system always increases, meaning natural processes move toward equilibrium and [[greaterchaos]], making perfect energy recovery impossible."
     }
    ]
+  },
+  "e20_ctrl_n1000_s2_lc4": {
+   "label": "e20_ctrl_n1000_s2_lc4",
+   "scheme": "control_lc4",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.958460450337277,
+     "control": 15.043313349681489,
+     "diff": [
+      -0.0848528993442118,
+      -0.7024377505017504,
+      0.5440659649072547
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.020833333333333332,
+     "control": 0.027777777777777776,
+     "diff": [
+      -0.006944444444444443,
+      -0.04861111111111111,
+      0.04861111111111111
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.07638888888888888,
+      -0.2152777777777778,
+      0.06944444444444446
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.5833333333333335,
+     "control": 3.5972222222222223,
+     "diff": [
+      -0.013888888888888978,
+      -0.4861111111111115,
+      0.4930555555555556
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.375,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.13194444444444442,
+      -0.5138888888888891,
+      0.26388888888888884
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.6211180124223602,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.24629214866809834,
+      -0.6001849331974622,
+      0.04823881132118104
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.958460450337277,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.7049180572431926,
+      -3.225309125557398,
+      -0.12432113666310414
+     ]
+    },
+    "double_space": {
+     "model": 0.020833333333333332,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.0,
+      -0.0625,
+      0.0625
+     ]
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.0,
+     "diff": [
+      0.16666666666666669,
+      0.0625,
+      0.2916666666666667
+     ]
+    },
+    "fused_words": {
+     "model": 3.5833333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.1458333333333335,
+      1.604166666666667,
+      2.6875000000000004
+     ]
+    },
+    "other_script": {
+     "model": 1.375,
+     "control": 0.3125,
+     "diff": [
+      1.0625,
+      0.7083333333333334,
+      1.4375
+     ]
+    },
+    "not_ending": {
+     "model": 0.6211180124223602,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.20618025308626062,
+      -0.22713715538177567,
+      0.6797045629923105
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 2.666666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      -0.2777777777777782,
+      -1.6666666666666667,
+      1.1666666666666663
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 596,
+     "model_picked": 4.026845637583892,
+     "control_picked": 5.201342281879195,
+     "neither": 90.77181208053692,
+     "diff": [
+      -1.174496644295302,
+      -3.523637978681405,
+      1.0
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5171731336805555,
+     "ci": [
+      0.5073527289496528,
+      0.5274395871310764
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5129963758680556,
+     "ci": [
+      0.5053868820529515,
+      0.5211776204427083
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e20_ctrl_n1000_s1_lc4": {
+   "label": "e20_ctrl_n1000_s1_lc4",
+   "scheme": "control_lc4",
+   "n": 1000,
+   "seed": 1,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.118640072432322,
+     "control": 15.043313349681489,
+     "diff": [
+      0.0753267227508337,
+      -0.5769540711006801,
+      0.7554270075830395
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.013888888888888892,
+      -0.04166666666666667,
+      0.08333333333333333
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.22916666666666666,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.013888888888888892,
+      -0.1875,
+      0.16666666666666666
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.7083333333333335,
+     "control": 3.5972222222222223,
+     "diff": [
+      0.11111111111111113,
+      -0.4652777777777777,
+      0.6805555555555558
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.5833333333333333,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.07638888888888903,
+      -0.2847222222222223,
+      0.4583333333333333
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 1.0309278350515463,
+     "control": 0.8674101610904585,
+     "diff": [
+      0.1635176739610878,
+      -0.1577219360272113,
+      0.5154009141100034
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.118640072432322,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.544738435148147,
+      -2.960492340701931,
+      -0.08818542991117014
+     ]
+    },
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.020833333333333336,
+      -0.04166666666666667,
+      0.10416666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.22916666666666666,
+     "control": 0.0,
+     "diff": [
+      0.22916666666666666,
+      0.10416666666666667,
+      0.375
+     ]
+    },
+    "fused_words": {
+     "model": 3.7083333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.270833333333334,
+      1.6458333333333333,
+      2.854687499999997
+     ]
+    },
+    "other_script": {
+     "model": 1.5833333333333333,
+     "control": 0.3125,
+     "diff": [
+      1.2708333333333335,
+      0.8750000000000001,
+      1.6458333333333335
+     ]
+    },
+    "not_ending": {
+     "model": 1.0309278350515463,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.6159900757154468,
+      0.18498665441187173,
+      1.1079121851834253
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.166666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.22222222222222157,
+      -1.222222222222222,
+      1.7777777777777775
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 590,
+     "model_picked": 5.423728813559322,
+     "control_picked": 5.084745762711865,
+     "neither": 89.49152542372882,
+     "diff": [
+      0.3389830508474576,
+      -2.196038837060411,
+      2.6847897317695963
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5102822699652778,
+     "ci": [
+      0.5009289328342015,
+      0.5182717084418403
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5112962022569445,
+     "ci": [
+      0.5029561235894097,
+      0.5213902728949652
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e20_ctrl_n1000_s2_lc5": {
+   "label": "e20_ctrl_n1000_s2_lc5",
+   "scheme": "control_lc5",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.35653495766114,
+     "control": 15.043313349681489,
+     "diff": [
+      0.31322160797964993,
+      -0.20650625928787142,
+      0.8293332965058674
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.013888888888888892,
+      -0.04166666666666667,
+      0.09027777777777778
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.22916666666666666,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.013888888888888892,
+      -0.1527777777777778,
+      0.12500000000000003
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.5,
+     "control": 3.5972222222222223,
+     "diff": [
+      -0.09722222222222215,
+      -0.5555555555555557,
+      0.3958333333333335
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.1875,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.3194444444444444,
+      -0.6460069444444445,
+      0.027777777777777783
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.28745987111531357,
+      -0.5352655025503998,
+      -0.047568553524329434
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.35653495766114,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.3068435499193307,
+      -2.651759117309344,
+      0.09864566926066289
+     ]
+    },
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.020833333333333336,
+      -0.04166666666666667,
+      0.10416666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.22916666666666666,
+     "control": 0.0,
+     "diff": [
+      0.22916666666666666,
+      0.10416666666666667,
+      0.3546874999999971
+     ]
+    },
+    "fused_words": {
+     "model": 3.5,
+     "control": 1.4375,
+     "diff": [
+      2.0625000000000004,
+      1.4791666666666665,
+      2.645833333333333
+     ]
+    },
+    "other_script": {
+     "model": 1.1875,
+     "control": 0.3125,
+     "diff": [
+      0.8750000000000001,
+      0.5625000000000001,
+      1.2083333333333333
+     ]
+    },
+    "not_ending": {
+     "model": 0.579950289975145,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.16501253063904545,
+      -0.20687641752057845,
+      0.5958510241155608
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.3333333333333335,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.3888888888888886,
+      -1.1666666666666672,
+      1.9999999999999998
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 5.546218487394958,
+     "control_picked": 5.546218487394958,
+     "neither": 88.90756302521008,
+     "diff": [
+      0.0,
+      -2.5337837837837838,
+      2.3690674204752087
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5123898871527778,
+     "ci": [
+      0.5050035948350694,
+      0.5210486235894097
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5100605685763889,
+     "ci": [
+      0.5009536447482639,
+      0.5196339751519098
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e17_ctl_n1000_lc5": {
+   "label": "e17_ctl_n1000_lc5",
+   "scheme": "control_lc5",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.131770585800359,
+     "control": 15.043313349681489,
+     "diff": [
+      0.08845723611886937,
+      -0.5817117689829145,
+      0.70925570670635
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.013888888888888892,
+      -0.04166666666666667,
+      0.08350694444444351
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.03472222222222223,
+      -0.18750000000000003,
+      0.13194444444444442
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.5833333333333335,
+     "control": 3.5972222222222223,
+     "diff": [
+      -0.013888888888888978,
+      -0.5140624999999999,
+      0.4723958333333326
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.7708333333333333,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.26388888888888884,
+      -0.11805555555555544,
+      0.6668402777777769
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.8674101610904585,
+     "control": 0.8674101610904585,
+     "diff": [
+      0.0,
+      -0.2980204090321307,
+      0.28560516128404384
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.131770585800359,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.5316079217801113,
+      -2.959080167540812,
+      -0.19714764232583032
+     ]
+    },
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.020833333333333336,
+      -0.04166666666666667,
+      0.10416666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.20833333333333334,
+     "control": 0.0,
+     "diff": [
+      0.20833333333333334,
+      0.10416666666666667,
+      0.35416666666666663
+     ]
+    },
+    "fused_words": {
+     "model": 3.5833333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.1458333333333335,
+      1.5625,
+      2.7291666666666665
+     ]
+    },
+    "other_script": {
+     "model": 1.7708333333333333,
+     "control": 0.3125,
+     "diff": [
+      1.4583333333333333,
+      1.0625,
+      1.875
+     ]
+    },
+    "not_ending": {
+     "model": 0.8674101610904585,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.452472401754359,
+      -0.02054640234413597,
+      0.961700148366292
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 2.5,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      -0.4444444444444452,
+      -1.7222222222222223,
+      0.7777777777777772
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 596,
+     "model_picked": 5.033557046979865,
+     "control_picked": 4.865771812080537,
+     "neither": 90.1006711409396,
+     "diff": [
+      0.16778523489932887,
+      -2.3334307178631053,
+      2.512562814070352
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5196786675347222,
+     "ci": [
+      0.5113755018446181,
+      0.5284340863715278
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.50753359375,
+     "ci": [
+      0.49963552897135416,
+      0.5144140272352431
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e20_ctrl_n1000_s1_lc5": {
+   "label": "e20_ctrl_n1000_s1_lc5",
+   "scheme": "control_lc5",
+   "n": 1000,
+   "seed": 1,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 14.8667647898772,
+     "control": 15.043313349681489,
+     "diff": [
+      -0.17654855980429007,
+      -0.7781950512259496,
+      0.41377886384196144
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.013888888888888892,
+      -0.04166666666666667,
+      0.08333333333333333
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.14583333333333334,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.09722222222222222,
+      -0.2154513888888889,
+      0.027777777777777783
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.7083333333333335,
+     "control": 3.5972222222222223,
+     "diff": [
+      0.11111111111111113,
+      -0.43749999999999967,
+      0.6249999999999999
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.375,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.13194444444444442,
+      -0.47916666666666663,
+      0.20833333333333345
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.8469324519727329,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.020477709117725645,
+      -0.32880454437176415,
+      0.31982114657757355
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 14.8667647898772,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.7966137177032708,
+      -3.227885175324219,
+      -0.3302622252695891
+     ]
+    },
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.020833333333333336,
+      0.0,
+      0.0625
+     ]
+    },
+    "missing_space": {
+     "model": 0.14583333333333334,
+     "control": 0.0,
+     "diff": [
+      0.14583333333333334,
+      0.0625,
+      0.25
+     ]
+    },
+    "fused_words": {
+     "model": 3.7083333333333335,
+     "control": 1.4375,
+     "diff": [
+      2.270833333333334,
+      1.6458333333333335,
+      2.8958333333333335
+     ]
+    },
+    "other_script": {
+     "model": 1.375,
+     "control": 0.3125,
+     "diff": [
+      1.0625,
+      0.7708333333333333,
+      1.3541666666666667
+     ]
+    },
+    "not_ending": {
+     "model": 0.8469324519727329,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.4319946926366333,
+      0.04116644487236539,
+      0.8609777965694844
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.5000000000000004,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.5555555555555557,
+      -0.8888888888888894,
+      1.9999999999999998
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 594,
+     "model_picked": 5.555555555555555,
+     "control_picked": 4.882154882154882,
+     "neither": 89.56228956228956,
+     "diff": [
+      0.6734006734006734,
+      -1.870907919481786,
+      3.1987880491253162
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5295068793402777,
+     "ci": [
+      0.5197334092881944,
+      0.5373251546223958
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5179024305555555,
+     "ci": [
+      0.5089968853081598,
+      0.5259804275173611
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
+  },
+  "e17_ctl_n1000_lc4": {
+   "label": "e17_ctl_n1000_lc4",
+   "scheme": "control_lc4",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.341830822711472,
+     "control": 15.043313349681489,
+     "diff": [
+      0.2985174730299814,
+      -0.2882118489074972,
+      0.9701382119204843
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.013888888888888892,
+      -0.041666666666666664,
+      0.08333333333333334
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "missing_space": {
+     "model": 0.3333333333333333,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.09027777777777779,
+      -0.06944444444444446,
+      0.26388888888888884
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 3.4791666666666665,
+     "control": 3.5972222222222223,
+     "diff": [
+      -0.11805555555555597,
+      -0.7223958333333335,
+      0.4236111111111114
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.4375,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.06944444444444436,
+      -0.4652777777777777,
+      0.32656249999999903
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.7238883143743536,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.14352184671610488,
+      -0.397089913541382,
+      0.09594140533892542
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.341830822711472,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.3215476848689993,
+      -2.6634727955326074,
+      0.12342942508797289
+     ]
+    },
+    "double_space": {
+     "model": 0.041666666666666664,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.020833333333333336,
+      -0.04166666666666667,
+      0.10416666666666667
+     ]
+    },
+    "missing_space": {
+     "model": 0.3333333333333333,
+     "control": 0.0,
+     "diff": [
+      0.33333333333333337,
+      0.1875,
+      0.47916666666666663
+     ]
+    },
+    "fused_words": {
+     "model": 3.4791666666666665,
+     "control": 1.4375,
+     "diff": [
+      2.0416666666666665,
+      1.4578124999999997,
+      2.5833333333333335
+     ]
+    },
+    "other_script": {
+     "model": 1.4375,
+     "control": 0.3125,
+     "diff": [
+      1.125,
+      0.7286458333333333,
+      1.5416666666666665
+     ]
+    },
+    "not_ending": {
+     "model": 0.7238883143743536,
+     "control": 0.4149377593360996,
+     "diff": [
+      0.3089505550382541,
+      -0.12325168107202351,
+      0.8026174246013387
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 3.833333333333333,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      0.8888888888888884,
+      -0.6111111111111116,
+      2.611111111111111
+     ],
+     "tolerance": 3.0,
+     "pass": true
+    },
+    "judge_paired": {
+     "n": 593,
+     "model_picked": 6.239460370994941,
+     "control_picked": 4.721753794266442,
+     "neither": 89.03878583473862,
+     "diff": [
+      1.5177065767284992,
+      -1.0169491525423728,
+      4.201857510681039
+     ],
+     "tolerance": 5.0,
+     "pass": true
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5087006510416666,
+     "ci": [
+      0.5002962944878472,
+      0.5191239968532986
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.4916636284722222,
+     "ci": [
+      0.4837544319661458,
+      0.5011524289279513
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": true,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": true,
+    "judge_paired": true,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [],
+   "pass": true
   }
  },
  "thresholds": {

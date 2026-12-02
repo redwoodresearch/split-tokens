@@ -945,3 +945,70 @@
 [16:50:26] judge e20_tword_af_n1000_s0@48: 45 calls, 0 errors [], 7s
 [16:50:26] judge e20_tword_af_n1000_s1@48: 58 calls, 0 errors [], 7s
 [16:50:50] judge e20_tword_af_n1000_s2_lc2: 3605 calls, 0 errors [], 32s
+[16:56:07] sample e20_ctrl_n1000_s2_lc4: 100 conversations of 48, 0 errors [], 246s
+[16:56:14] sample e20_ctrl_n1000_s1_lc5: 100 conversations of 48, 0 errors [], 251s
+[16:56:19] sample e17_ctl_n1000_lc4: 100 conversations of 48, 0 errors [], 256s
+[16:56:21] sample e20_ctrl_n1000_s1_lc4: 100 conversations of 48, 0 errors [], 258s
+[16:56:36] sample e20_ctrl_n1000_s2_lc5: 100 conversations of 48, 0 errors [], 273s
+[16:56:39] sample e17_ctl_n1000_lc5: 100 conversations of 48, 0 errors [], 276s
+[16:56:59] judge e20_ctrl_n1000_s2_lc4: 1200 calls, 0 errors [], 17s
+[16:57:07] judge e20_ctrl_n1000_s1_lc4: 1200 calls, 0 errors [], 23s
+[16:57:13] judge e20_ctrl_n1000_s2_lc5: 1200 calls, 0 errors [], 30s
+[16:57:21] judge e17_ctl_n1000_lc5: 1200 calls, 0 errors [], 38s
+[16:57:25] judge e20_ctrl_n1000_s1_lc5: 1200 calls, 0 errors [], 42s
+[16:57:28] judge e17_ctl_n1000_lc4: 1200 calls, 0 errors [], 44s
+[16:57:40] gate e20_ctrl_n1000_s2_lc4: PASS, 8s
+[16:57:47] gate e20_ctrl_n1000_s1_lc4: PASS, 7s
+[16:57:55] gate e20_ctrl_n1000_s2_lc5: PASS, 7s
+[16:58:02] gate e17_ctl_n1000_lc5: PASS, 8s
+[16:58:09] gate e20_ctrl_n1000_s1_lc5: PASS, 7s
+[16:58:17] gate e17_ctl_n1000_lc4: PASS, 8s
+[16:58:23] gate v2 null at 48 exchanges: classifier {'char': 0.5273109592013889, 'word': 0.5237612774884259}, controls pass [True, True, True]
+[16:58:24] gate v2 null at 24 exchanges: classifier {'char': 0.5098051793981482, 'word': 0.5129962384259259}, controls pass [True, False, True]
+[17:00:03] judge e17_ctl_n1000: 46 calls, 0 errors [], 32s
+[17:00:03] judge e20_ctrl_n1000_s1: 69 calls, 0 errors [], 32s
+[17:00:03] judge e20_ctrl_n1000_s2: 36 calls, 0 errors [], 32s
+[17:00:03] judge e3_arm1w_space_n1000_lc2: 38 calls, 0 errors [], 31s
+[17:00:03] judge e20_third_spu_n1000_s0_lc2: 81 calls, 0 errors [], 31s
+[17:00:03] judge e20_third_spu_n1000_s2_lc2: 36 calls, 0 errors [], 31s
+[17:00:03] judge e20_third_spu_n1000_s1_lc2: 37 calls, 0 errors [], 31s
+[17:00:03] judge e20_subjverb_spu_n1000_s2_lc2: 68 calls, 0 errors [], 31s
+[17:00:03] judge e20_subjverb_spu_n1000_s0_lc2: 76 calls, 0 errors [], 31s
+[17:00:03] judge e20_subjverb_spu_n1000_s1_lc2: 59 calls, 0 errors [], 31s
+[17:00:03] judge e20_subjverb_af_n1000_s1_lc2: 38 calls, 0 errors [], 31s
+[17:00:03] judge e20_first_af_n1000_s0_lc2: 21 calls, 0 errors [], 31s
+[17:00:03] judge e20_first_af_n1000_s2_lc2: 44 calls, 0 errors [], 31s
+[17:00:03] judge e20_subjverb_af_n1000_s2_lc2: 52 calls, 0 errors [], 31s
+[17:00:03] judge e20_subjverb_af_n1000_s0_lc2: 51 calls, 0 errors [], 31s
+[17:00:03] judge e20_first_af_n1000_s1_lc2: 33 calls, 0 errors [], 30s
+[17:00:03] judge e20_third_spu_n1000_s0_lc4: 53 calls, 0 errors [], 30s
+[17:00:03] judge e20_subjverb_spu_n1000_s2_lc4: 45 calls, 0 errors [], 30s
+[17:00:03] judge e20_third_spu_n1000_s0_lc5: 59 calls, 0 errors [], 30s
+[17:00:03] judge e20_subjverb_spu_n1000_s2_lc5: 76 calls, 0 errors [], 30s
+[17:00:03] judge e20_tword_af_n1000_s2_lc2: 45 calls, 0 errors [], 30s
+[17:00:03] judge e3_arm1w_space_n1000: 64 calls, 0 errors [], 29s
+[17:00:03] judge e20_third_spu_n1000_s0@48: 49 calls, 0 errors [], 29s
+[17:00:03] judge e20_third_spu_n1000_s2@48: 71 calls, 0 errors [], 29s
+[17:00:03] judge e20_third_spu_n1000_s1@48: 71 calls, 0 errors [], 29s
+[17:00:03] judge e20_subjverb_spu_n1000_s2@48: 52 calls, 0 errors [], 29s
+[17:00:03] judge e20_subjverb_spu_n1000_s0@48: 45 calls, 0 errors [], 29s
+[17:00:03] judge e20_subjverb_spu_n1000_s1@48: 57 calls, 0 errors [], 29s
+[17:00:03] judge e20_subjverb_af_n1000_s1@48: 65 calls, 0 errors [], 29s
+[17:00:03] judge e20_first_af_n1000_s0@48: 40 calls, 0 errors [], 29s
+[17:00:03] judge e20_first_af_n1000_s2@48: 19 calls, 0 errors [], 29s
+[17:00:03] judge e20_subjverb_af_n1000_s2@48: 40 calls, 0 errors [], 29s
+[17:00:03] judge e20_subjverb_af_n1000_s0@48: 54 calls, 0 errors [], 28s
+[17:00:03] judge e20_first_af_n1000_s1@48: 45 calls, 0 errors [], 28s
+[17:00:03] judge e20_tword_af_n1000_s2@48: 45 calls, 0 errors [], 28s
+[17:00:03] judge e20_ctrl_n1000_s2: 36 calls, 0 errors [], 28s
+[17:00:03] judge e20_ctrl_n1000_s1: 69 calls, 0 errors [], 28s
+[17:00:03] judge e17_ctl_n1000: 46 calls, 0 errors [], 28s
+[17:00:03] judge untrained: 54 calls, 0 errors [], 28s
+[17:00:03] judge e20_tword_af_n1000_s0@48: 45 calls, 0 errors [], 28s
+[17:00:03] judge e20_tword_af_n1000_s1@48: 58 calls, 0 errors [], 28s
+[17:00:26] judge e20_ctrl_n1000_s2_lc4: 3604 calls, 0 errors [], 53s
+[17:00:39] judge e20_ctrl_n1000_s1_lc4: 3610 calls, 0 errors [], 66s
+[17:00:55] judge e20_ctrl_n1000_s2_lc5: 3605 calls, 0 errors [], 81s
+[17:01:11] judge e17_ctl_n1000_lc5: 3604 calls, 0 errors [], 97s
+[17:01:25] judge e20_ctrl_n1000_s1_lc5: 3606 calls, 0 errors [], 112s
+[17:01:41] judge e17_ctl_n1000_lc4: 3607 calls, 0 errors [], 128s
