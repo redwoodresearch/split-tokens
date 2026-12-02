@@ -192,3 +192,20 @@ It supersedes point 3 of amendment 1 (the figure); the checkpoints of amendment 
    over the original seven is kept next to it.
 5. **Running.** Same app, Volume and worker, no container ceiling below the number of jobs.
    Estimated extra cost about 16 USD; the coordinator's cap for E25 is now 90 USD in total.
+
+## Recorded after the run (2026-12-02), not a plan
+
+Three things happened that neither the note nor its amendments provided for. They are stated here
+so that the note and `results/e25_stages/SUMMARY.md` agree.
+
+1. **GPU type.** While the checkpoints of amendment 2 were being scored, fewer A100-80GB were
+   available than jobs, so the A100 function was redeployed with an H100 as a second choice
+   (`gpu=["A100-80GB", "H100"]`). 36 checkpoints ran on an H100: every OLMo 2 7B checkpoint after
+   pretraining, the OLMo 2 13B fill-in, and two Olmo 3 7B Think RL steps. The GPU of each checkpoint
+   is in `stats.json`.
+2. **GPU check (added afterwards, not pre-specified).** Two checkpoints already scored on an A100
+   (`o3-7b-base`, `o2-13b-rl1-240`) were scored again on an H100 (run `gpucheck`), and the two
+   results are compared in `stats.json` (`gpu_check`) and in point 9 of the summary.
+3. **Cost.** The redeployment replaced containers that were running, so some work was done twice;
+   the billed cost is above the estimate from the jobs' own seconds (`cost.json`).
+

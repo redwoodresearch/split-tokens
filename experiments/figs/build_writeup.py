@@ -7,11 +7,15 @@ its own lead paragraph (MORE) and a paragraph of findings that are in no figure 
 """
 
 import itertools
+import json
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 BLOG = ROOT / "figures" / "blog"
+# Q16 (the stages after pretraining) is written from results/e25_stages/stats.json by experiments/e25_report.py
+# (prose: experiments/e25_text.py), so that every number in it is read from the statistics
+E25 = json.loads((ROOT / "results" / "e25_stages" / "writeup.json").read_text())
 
 FIELD = re.compile(
     r"^\*{0,2}(Caption|Cut from the old figure|Cut from the figure|Measure used|Values|Design answers|Changed while drawing|Title|Legend)\b",
@@ -51,12 +55,9 @@ enough; with fewer the watermark is written less often and the text is garbled. 
 words into unusual pieces could not be written cleanly (13-58% of replies judged garbled) and are
 reported as a negative result. The four detectors do not tell the four placements apart, so this
 is one watermark at four placements. Re-tokenizing the context removes all of it, and every
-ordinary serving, evaluation and agent stack already re-tokenizes earlier turns. In public OLMo
-checkpoints, more pretraining steadily lowers a model's preference for non-canonical tokens;
-instruction training and RL raise it again a little, without the models emitting more of them (Q16,
-Q18). Limits of the evidence: the four reported watermark models are fine-tunes of one model (an
+ordinary serving, evaluation and agent stack already re-tokenizes earlier turns. E25_SUMMARY_SENTENCE Limits of the evidence: the four reported watermark models are fine-tunes of one model (an
 earlier Detached-space recipe also worked on Qwen3.8-27B, Q7), LoRA only, and a direct "live or
-replay?" question."""
+replay?" question.""".replace("E25_SUMMARY_SENTENCE", E25["summary_sentence"])
 
 SETTING = """When a model generates text, the exact token ids it sampled sit in its context ("live").
 When the conversation is stored as text and replayed, the tokenizer re-derives the ids and
@@ -141,10 +142,8 @@ run, not a causal test. The comparison of sizes at the end of this pretraining s
 only (OLMo 2 1B, 7B, 13B and 32B: 4.2, 2.9, 2.2 and 2.1 non-canonical starts per 1,000 tokens;
 split words finished 2.9%, 4.0%, 3.0% and 3.0% of the time).
 
-Q16 follows the same score through the training stages that come after: there it goes back up
-(supervised fine-tuning doubles it at 7B, and RL adds 2% to 14%), so the fall is a property of
-pretraining; the later stages do not continue it.
-""")
+E25_Q18_TAIL
+""").replace("E25_Q18_TAIL", E25["q18_tail"])
 
 # (section id, heading, takeaway, clean figure stem, [old figure files], source line)
 MAIN = [
@@ -294,11 +293,11 @@ MAIN = [
     ),
     (
         "Q16",
-        "Does RL change how often models write non-canonical tokens?",
-        "Slightly, in what they prefer, and not in what they emit. Across five Olmo training chains (three model sizes, two RL algorithms, 56 public checkpoints) every checkpoint was scored on the same documents for how often it would start the next piece of that exact text with a non-canonical token. Through RL this rises in all six RL runs, by 2% to 14% and steadily with RL steps (panel b); RL is the first stage whose loss is computed on the tokens the model itself sampled. What the models emit does not rise in any chain, under sampling, greedy decoding or entropy-matched sampling (panel a), because RL also makes their text more predictable. The rise is established on plain documents; scored on the models' own chat outputs it holds for two of four chains. The largest shift of any stage is supervised fine-tuning at 7B, which doubles the fixed-text score (panel c), and the 32B model sits at about half the 7B level on every measure.",
+        E25["q16_heading"],
+        E25["q16_text"],
         "figF_training_stages",
-        [],
-        "`results/e21_olmo_stages/SUMMARY.md` (self-hosted, token ids in and out; the fixed-text score is validated against observed first deviations: 3,417 observed against 3,519 predicted over 17,269 rollouts).",
+        ["blog/figF_rl_progress.png"],
+        E25["q16_source"],
     ),
     (
         "Q18",
@@ -520,15 +519,7 @@ of attempts for the four placements) and were drawn again or their prompt skippe
 1.3 describe the replies that stayed within length. Source: `results/e22_final/scaling/stats.json`
 (`write["n1000|t1.3"].sampling`).
 """,
-    "Q16": """
-Per chain, over its main RL run. First non-canonical tokens emitted on chat prompts at temperature
-1: -49% [-57, -41] (7B Think), -14% [-35, +16] (7B Instruct), -60% [-70, -45] (7B RL-Zero), +10%
-[-35, +96] (13B) and -18% [-34, +1] (32B Think). The fixed-text score over the same runs: +7.8%
-[+6.3, +9.4], +13.8% [+11.7, +16.1], +1.9% [+0.9, +2.8], +2.4% [+1.6, +3.3] and +12.7%
-[+8.7, +17.0]. The 32B chain's emitted rate rests on 598 of the 608 chat prompts. Q18 follows the
-same fixed-text score back through pretraining, where it falls steadily. Source:
-`results/e21_olmo_stages/stats_main.json` (`chains[...].rl_run`).
-""",
+    "Q16": E25["q16_also"],
     "Q17": """
 A classifier that sees only the text separates the watermark models' replies from the control's
 with AUROC 0.55-0.58, against 0.52 for control against control (4,800 replies per model). Two more
@@ -641,8 +632,8 @@ def main():
         "Q11",
         "Q12",
         "Q13",
-        "Q16",
         "Q18",
+        "Q16",
     ]
     by_id = {s[0]: s for s in MAIN}
     assert sorted(order) == sorted(by_id), "ORDER must list every main section once"

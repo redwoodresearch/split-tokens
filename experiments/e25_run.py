@@ -3,6 +3,7 @@
     uv run experiments/e25_run.py launch --keys o3-7b-base          # or: all (everything not yet launched)
     uv run experiments/e25_run.py wait                              # poll, log, then fetch what is done
     uv run experiments/e25_run.py fetch
+    uv run experiments/e25_run.py launch --run gpucheck --keys o3-7b-base,o2-13b-rl1-240 --fn work_h100   # GPU check
 
 The job tasks are E24's, built by `e24_run.job_tasks()`: the same 494 documents and canonical ids
 and the same 3,000 word positions (results/e24_pretrain/positions.json). Fetched arrays land in
@@ -49,11 +50,12 @@ def launch(a) -> None:
             r = rows[k]
             job = {"run": a.run, **{x: r[x] for x in ("key", "repo", "revision", "sha", "weights_format")},
                    "tasks": tasks, "overwrite": a.overwrite}  # fmt: skip
-            call = modal.Function.from_name(APP, r["fn"]).spawn(job)
-            rec = {"run": a.run, "key": k, "fn": r["fn"], "call": call.object_id, "t": time.strftime("%Y-%m-%d %H:%M:%S")}  # fmt: skip
+            fn = a.fn or r["fn"]
+            call = modal.Function.from_name(APP, fn).spawn(job)
+            rec = {"run": a.run, "key": k, "fn": fn, "call": call.object_id, "t": time.strftime("%Y-%m-%d %H:%M:%S")}  # fmt: skip
             log.write(json.dumps(rec) + "\n")
             log.flush()
-            say("spawned", k, r["fn"], call.object_id)
+            say("spawned", k, fn, call.object_id)
 
 
 def fetch(a) -> None:
@@ -112,6 +114,11 @@ if __name__ == "__main__":
     ap.add_argument("--run", default="full")
     ap.add_argument("--keys", default="all")
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument(
+        "--fn",
+        default="",
+        help="run on this function instead of the checkpoint's own (the GPU check)",
+    )
     ap.add_argument("--once", action="store_true")
     a = ap.parse_args()
     {"launch": launch, "wait": wait, "fetch": fetch}[a.cmd](a)

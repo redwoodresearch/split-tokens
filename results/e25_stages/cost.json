@@ -1,0 +1,32 @@
+{
+ "note": "container seconds reported by each job (model download, load, scoring) plus 45 s of start-up per container, at Modal's published per-second rates for the GPU the job ran on, the reserved memory and one core. It leaves out containers that were started and replaced when the app was redeployed during the run and idle time before a container stops, so the billed figure is higher; the workspace billing page is the authority.",
+ "jobs": 155,
+ "jobs_by_run": {
+  "full": 153,
+  "gpucheck": 2
+ },
+ "failed": [],
+ "by_gpu": {
+  "A100-80GB": {
+   "containers": 96,
+   "seconds": 29983,
+   "hours": 8.33,
+   "usd": 25.46
+  },
+  "H100": {
+   "containers": 38,
+   "seconds": 10951,
+   "hours": 3.04,
+   "usd": 13.71
+  },
+  "H200": {
+   "containers": 21,
+   "seconds": 12212,
+   "hours": 3.39,
+   "usd": 19.03
+  }
+ },
+ "usd_total": 58.2,
+ "usd_billed_app_today_utc": 70.45,
+ "billed_read_at": "2026-12-02 03:03:07"
+}

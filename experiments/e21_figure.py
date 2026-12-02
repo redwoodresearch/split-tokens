@@ -1,4 +1,8 @@
-"""E21 figure: figures/blog/figF_training_stages.{png,svg,pdf} and figures/blog/captions_f.md.
+"""E21 figure: figures/blog/figF_rl_progress.{png,svg,pdf} and figures/blog/captions_f_rl.md.
+
+Until 2 Dec 2026 this was `figF_training_stages`; that name now belongs to the stage-by-stage
+figure of E25 (experiments/e25_figure.py), which replaced it in the write-up. This one is kept
+under the new name.
 
     uv run experiments/e21_stats.py && uv run experiments/e21_figure.py
 
@@ -30,6 +34,7 @@ import e21_ckpts as C
 from splittok import blogstyle as bs
 
 RES = ROOT / "results" / "e21_olmo_stages"
+STEM = "figF_rl_progress"  # was figF_training_stages (now E25's figure)
 # RL runs, in legend order: (chain, legend label, colour). All Olmo 3 unless the label says otherwise.
 RUNS = [
     ("o3-7b-think", "7B Think", bs.EXTRA[0]),
@@ -167,11 +172,11 @@ def draw(S: dict) -> None:
     bs.panel(ax, "c", "By training stage")
     bs.legend(fig, loc="outside lower center", ncol=5)
     bs.title(fig, "Non-canonical tokenization through RL")
-    bs.save(fig, "figF_training_stages")
+    bs.save(fig, STEM)
 
 
 def captions(S: dict) -> None:
-    """figures/blog/captions_f.md: caption prose from e21_summary_text, values from stats."""
+    """figures/blog/captions_f_rl.md: caption prose from e21_summary_text, values from stats."""
     try:
         import e21_summary_text as T
 
@@ -208,11 +213,11 @@ def captions(S: dict) -> None:
     n_chat = (S["chains"]["o3-7b-think"].get("rl_run") or {}).get(EMITTED, {}).get("n", "?")
     text = f"""# Blog figures, group F: non-canonical tokenization through RL in OLMo checkpoints
 
-Paper style (`notes/blog_figure_guide_v2.md` and `notes/blog_figure_guide_v3.md`). Figure `figF_training_stages`. Script: `experiments/e21_figure.py` (this file is written by it). Values: `results/e21_olmo_stages/stats_main.json` (`chains["<chain>"].rl_run.chat_hz.pct`, `chains["<chain>"].rl_run.common.pct`, `score["<checkpoint>|<chain>"].common_all.h_lite`). Checkpoints: `results/e21_olmo_stages/checkpoints.md`.
+Paper style (`notes/blog_figure_guide_v2.md` and `notes/blog_figure_guide_v3.md`). Figure `{STEM}` (the figure of the write-up until E25 replaced it; kept for reference). Script: `experiments/e21_figure.py` (this file is written by it). Values: `results/e21_olmo_stages/stats_main.json` (`chains["<chain>"].rl_run.chat_hz.pct`, `chains["<chain>"].rl_run.common.pct`, `score["<checkpoint>|<chain>"].common_all.h_lite`). Checkpoints: `results/e21_olmo_stages/checkpoints.md`.
 
 ---
 
-## figF_training_stages
+## {STEM}
 
 Title: Non-canonical tokenization through RL
 
@@ -235,7 +240,7 @@ Legend: {"; ".join(lab for _, lab, _ in RUNS)} (one colour each, lines with circ
         + "\n".join(srows)
         + "\n"
     )
-    (bs.OUT / "captions_f.md").write_text(text)
+    (bs.OUT / "captions_f_rl.md").write_text(text)
 
 
 if __name__ == "__main__":

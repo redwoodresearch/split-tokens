@@ -33,12 +33,22 @@ COMMON = {
 }
 
 
-# shared workspace: at most 9 A100-80GB at once (E21's and E24's ceiling) and 5 H200 (E21's)
-@app.function(gpu="A100-80GB", memory=65536, max_containers=9, **COMMON)
+# container ceilings: the design note said 9 A100-80GB and 5 H200 (E21's and E24's); raised to 40 and 21
+# during the first run to finish sooner (recorded as a deviation in SUMMARY.md and in amendment 1)
+# GPU fallback (coordinator, 2026-12-02): when no A100-80GB is free a job may run on an H100 (also 80 GB); the GPU
+# each checkpoint ran on is in its info.json and in stats.json, and the E21 reproduction is a tolerance check
+@app.function(gpu=["A100-80GB", "H100"], memory=65536, max_containers=100, **COMMON)
 def work_a100(job: dict) -> dict:
     return E24._work(job)
 
 
-@app.function(gpu="H200", memory=131072, max_containers=5, **COMMON)
+@app.function(gpu="H200", memory=131072, max_containers=21, **COMMON)
 def work_h200(job: dict) -> dict:
+    return E24._work(job)
+
+
+@app.function(gpu="H100", memory=65536, max_containers=4, **COMMON)
+def work_h100(
+    job: dict,
+) -> dict:  # the GPU check: a checkpoint already scored on an A100, scored again on an H100
     return E24._work(job)

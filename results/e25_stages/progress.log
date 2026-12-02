@@ -1,0 +1,336 @@
+2026-12-02 01:48:44 spawned o3-7b-base work_a100 fc-01M8V2G38TDRV1QYW3SGR6MRVH
+2026-12-02 01:49:09 1 pending after 20 s: o3-7b-base
+2026-12-02 01:52:51 DONE o3-7b-base 232  (0 pending)
+2026-12-02 01:52:54 fetched 5 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/full
+2026-12-02 01:53:16 spawned o3-32b-base work_h200 fc-01M8V2RCXB8D7JPYZTSAXS3ZRV
+2026-12-02 01:53:17 spawned o3-32b-think-sft work_h200 fc-01M8V2RDTP0EVGM3KDN5KB10CC
+2026-12-02 01:53:17 spawned o3-32b-think-dpo work_h200 fc-01M8V2REBWAXTGWK8CNZS4MR3K
+2026-12-02 01:53:18 spawned o3-32b-think-rl-250 work_h200 fc-01M8V2RF4VJ9J4AE1SRDQESZAE
+2026-12-02 01:53:19 spawned o3-32b-think-rl-500 work_h200 fc-01M8V2RFXTW9KXVNDCFVDJYK1F
+2026-12-02 01:53:19 spawned o3-32b-think-rl-750 work_h200 fc-01M8V2RGEK1MBEM3S7K0WMYRNS
+2026-12-02 01:53:20 spawned o3-32b-think-rl-1000 work_h200 fc-01M8V2RGZV28HXQFGPH6QXVR4Y
+2026-12-02 01:53:21 spawned o3-32b-think-rl-1500 work_h200 fc-01M8V2RHM6CDMQHFJ2GRG7YD9E
+2026-12-02 01:53:21 spawned o3-32b-think-rl-2000 work_h200 fc-01M8V2RJ7RPBMH22QA5T5CV4JF
+2026-12-02 01:53:22 spawned o3-32b-think-rl-final work_h200 fc-01M8V2RJTENERWK5KB24MBB0Q7
+2026-12-02 01:53:22 spawned o3-32b-mid1-1000 work_h200 fc-01M8V2RKB93VX4V0ATHSN60YCJ
+2026-12-02 01:53:23 spawned o3-32b-mid1-3000 work_h200 fc-01M8V2RKWK3J595X5WX803DHMS
+2026-12-02 01:53:23 spawned o3-32b-mid1-8000 work_h200 fc-01M8V2RMCQTXH1BXMDPWSXQ9RB
+2026-12-02 01:53:24 spawned o3-32b-long-1000 work_h200 fc-01M8V2RMXDTXA5FWJJ25QZ8PRR
+2026-12-02 01:53:25 spawned o3-32b-long-2000 work_h200 fc-01M8V2RNGX0AMSNF3QE3B3K9MK
+2026-12-02 01:53:25 spawned o3-32b-long-5000 work_h200 fc-01M8V2RP1FXZDPST0RX3Z3P5KC
+2026-12-02 01:53:26 spawned o3-32b-think-sft1-1000 work_h200 fc-01M8V2RPKMWSS1Y3EDS8X6B15Q
+2026-12-02 01:53:26 spawned o3-32b-think-sft1-2000 work_h200 fc-01M8V2RQ673JSPZSQH9JHRG1MC
+2026-12-02 01:53:27 spawned o3-32b-think-sft1-5000 work_h200 fc-01M8V2RQQQE9CHW7HRTPT1PTCF
+2026-12-02 01:53:27 spawned o3-32b-pre work_h200 fc-01M8V2RRA5W228JVPJ3WN4X6QQ
+2026-12-02 01:53:28 spawned o3-32b-mid work_h200 fc-01M8V2RRWD1KP3D5WXPYHZS798
+2026-12-02 01:53:29 spawned o2-13b-base work_a100 fc-01M8V2RSD0G55V4QBPY5AGVR0F
+2026-12-02 01:53:29 spawned o2-13b-mid1-1000 work_a100 fc-01M8V2RSXVDE3J99K46VS52NXK
+2026-12-02 01:53:30 spawned o2-13b-mid1-2000 work_a100 fc-01M8V2RTGSEQK68M0MWJJH9HK8
+2026-12-02 01:53:31 spawned o2-13b-mid1-5000 work_a100 fc-01M8V2RVC3JNM074ZS611Q378A
+2026-12-02 01:53:31 spawned o2-13b-sft work_a100 fc-01M8V2RW68R7TSFFD9758XJDTX
+2026-12-02 01:53:32 spawned o2-13b-dpo work_a100 fc-01M8V2RWV5Q5ESWB2NTFT0RQPY
+2026-12-02 01:53:33 spawned o2-13b-rl1-240 work_a100 fc-01M8V2RXBWGS5T2EX1CAPR4DW6
+2026-12-02 01:53:33 spawned o2-13b-rl1-final work_a100 fc-01M8V2RXZ8CP22EFWTZZCFTSJ3
+2026-12-02 01:53:34 spawned o2-13b-rl1-780 work_a100 fc-01M8V2RYHAVGSRXKFYF8JN9B6P
+2026-12-02 01:53:34 spawned o2-13b-rl2-60 work_a100 fc-01M8V2RZ3WTF1AE8SCSB4H51YY
+2026-12-02 01:53:35 spawned o2-13b-rl2-final work_a100 fc-01M8V2RZMP1G33GYCMZRVAVSBG
+2026-12-02 01:53:35 spawned o2-13b-rl2-780 work_a100 fc-01M8V2S05KWERJRV6XGMN6F3P7
+2026-12-02 01:53:36 spawned o2-13b-rl3-180 work_a100 fc-01M8V2S0P2Q6P4W6FXDVRSQM4R
+2026-12-02 01:53:37 spawned o2-13b-rl3-final work_a100 fc-01M8V2S16QR75B534ZRWQ98D6F
+2026-12-02 01:53:37 spawned o2-13b-rl3-780 work_a100 fc-01M8V2S1TGGVMVYR52C2M4440T
+2026-12-02 01:53:38 spawned o3-7b-mid work_a100 fc-01M8V2S2BBJC067609VD32AQXJ
+2026-12-02 01:53:38 spawned o3-7b-think-sft-1000 work_a100 fc-01M8V2S2VE0CNJQYKFJKAGTVPM
+2026-12-02 01:53:39 spawned o3-7b-think-sft-4000 work_a100 fc-01M8V2S3E8BNR7ZW5E525BJ2JJ
+2026-12-02 01:53:39 spawned o3-7b-think-sft-12000 work_a100 fc-01M8V2S40Z91T2HZDEP8WNXNMZ
+2026-12-02 01:53:40 spawned o3-7b-think-sft-30000 work_a100 fc-01M8V2S4KPF8CRQW8T99ZEX9GB
+2026-12-02 01:53:41 spawned o3-7b-think-sft work_a100 fc-01M8V2S56YVDF10TQQDCPB1F9T
+2026-12-02 01:53:41 spawned o3-7b-think-dpo work_a100 fc-01M8V2S5WKE5EWCQ5BWASVJPZE
+2026-12-02 01:53:42 spawned o3-7b-think-rl-100 work_a100 fc-01M8V2S6DK6KDQNMSJH3B8EHZB
+2026-12-02 01:53:42 spawned o3-7b-think-rl-200 work_a100 fc-01M8V2S6ZRR2NZFV122MW1CHYM
+2026-12-02 01:53:43 spawned o3-7b-think-rl-400 work_a100 fc-01M8V2S7G3M24YNHEC6XMTXFK9
+2026-12-02 01:53:44 spawned o3-7b-think-rl-600 work_a100 fc-01M8V2S82PB9YFDA8AXVKKR5FW
+2026-12-02 01:53:44 spawned o3-7b-think-rl-800 work_a100 fc-01M8V2S8P837XNRZQ4KRE6FCTH
+2026-12-02 01:53:45 spawned o3-7b-think-rl-1000 work_a100 fc-01M8V2S999F3P84WWZAGBBB7NH
+2026-12-02 01:53:45 spawned o3-7b-think-rl-1200 work_a100 fc-01M8V2S9WY1V1A9T0DEMETHBAS
+2026-12-02 01:53:46 spawned o3-7b-think-rl-1375 work_a100 fc-01M8V2SAG7HXJAARWWAZ5WT61E
+2026-12-02 01:53:47 spawned o3-7b-think-rl-final work_a100 fc-01M8V2SB2AP2BFV5CWF10TR5NA
+2026-12-02 01:53:47 spawned o3-7b-inst-sft work_a100 fc-01M8V2SBMX4V0S4FGXDERHDH52
+2026-12-02 01:53:48 spawned o3-7b-inst-dpo work_a100 fc-01M8V2SC732M5M410GBQM0VWBX
+2026-12-02 01:53:48 spawned o3-7b-inst-rl-100 work_a100 fc-01M8V2SCVNC68ATZX4VHTT2TRA
+2026-12-02 01:53:49 spawned o3-7b-inst-rl-200 work_a100 fc-01M8V2SDCGCWGRKDV6XQCNHGT6
+2026-12-02 01:53:50 spawned o3-7b-inst-rl-300 work_a100 fc-01M8V2SDZ790ZKKEHHKP51JRAX
+2026-12-02 01:53:50 spawned o3-7b-inst-rl-400 work_a100 fc-01M8V2SEFXEEJH5WX37X0BBGBS
+2026-12-02 01:53:51 spawned o3-7b-inst-rl-final work_a100 fc-01M8V2SF13ZY1NPG6P990FZDF6
+2026-12-02 01:53:51 spawned o3-7b-rlzero-200 work_a100 fc-01M8V2SFKY530KVRXYW0FG1758
+2026-12-02 01:53:52 spawned o3-7b-rlzero-400 work_a100 fc-01M8V2SG4D80BEG9F2EY1M932J
+2026-12-02 01:53:52 spawned o3-7b-rlzero-800 work_a100 fc-01M8V2SGMRJXCZVBHGNRHR2XBZ
+2026-12-02 01:53:53 spawned o3-7b-rlzero-1200 work_a100 fc-01M8V2SH75WD2NSVZF4QK8474H
+2026-12-02 01:53:53 spawned o3-7b-rlzero-1600 work_a100 fc-01M8V2SHQQFN6PTXTTP93Q4XFZ
+2026-12-02 01:53:54 spawned o3-7b-rlzero-2000 work_a100 fc-01M8V2SJAVH75FYWFFQ3E0MY11
+2026-12-02 01:53:55 spawned o3-7b-rlzero-2400 work_a100 fc-01M8V2SJV81F608XN44WJS3TPW
+2026-12-02 01:53:55 spawned o3-7b-rlzero-final work_a100 fc-01M8V2SKDMH4W2HKVS5E3XKS8P
+2026-12-02 01:53:56 spawned o3-7b-mid-1000 work_a100 fc-01M8V2SM0KHE7RCZGEKAH8MRYV
+2026-12-02 01:53:56 spawned o3-7b-mid-3000 work_a100 fc-01M8V2SMGFW7HKDD28MQQREKMN
+2026-12-02 01:53:57 spawned o3-7b-mid-7000 work_a100 fc-01M8V2SN22R7TFQEGM5SZXNJDR
+2026-12-02 01:53:57 spawned o3-7b-mid-18000 work_a100 fc-01M8V2SNMKAWHZ3Z14NBFTC6BH
+2026-12-02 01:53:58 spawned o3-7b-long-1000 work_a100 fc-01M8V2SP5P2W9BC14ZE8GNRNZX
+2026-12-02 01:53:59 spawned o3-7b-long-2000 work_a100 fc-01M8V2SPQ5ETY1Y85M8RXVMXA6
+2026-12-02 01:53:59 spawned o3-7b-long-3000 work_a100 fc-01M8V2SQ9T8D2FXD1173C26WBP
+2026-12-02 01:54:00 spawned o3-7b-long-6000 work_a100 fc-01M8V2SQTV2Z0RNFKTJBXMJY0D
+2026-12-02 01:54:00 spawned o3-7b-think-sft-2000 work_a100 fc-01M8V2SRBBCXTM7SS2VBA14YDE
+2026-12-02 01:54:01 spawned o3-7b-think-sft-7000 work_a100 fc-01M8V2SS0RDYTNEJ6V9ZXMP3Y6
+2026-12-02 01:54:02 spawned o3-7b-think-sft-19000 work_a100 fc-01M8V2SSKGBX3B9MCZT53CDN26
+2026-12-02 01:54:02 spawned o3-7b-think-sft-43000 work_a100 fc-01M8V2ST4V3Z1BETM281CF7JBB
+2026-12-02 01:54:35 79 pending after 29 s: o2-13b-base o2-13b-dpo o2-13b-mid1-1000 o2-13b-mid1-2000 o2-13b-mid1-5000 o2-13b-rl1-240 o2-13b-rl1-780 o2-13b-rl1-final o2-13b-rl2-60 o2-13b-rl2-780 o2-13b-rl2-final o2-13b-rl3-180 o2-13b-rl3-780 o2-13b-rl3-final o2-13b-sft o3-32b-base o3-32b-long-1000 o3-32b-long-2000 o3-32b-long-5000 o3-32b-mid o3-32b-mid1-1000 o3-32b-mid1-3000 o3-32b-mid1-8000 o3-32b-pre o3-32b-think-dpo o3-32b-think-rl-1000 o3-32b-think-rl-1500 o3-32b-think-rl-2000 o3-32b-think-rl-250 o3-32b-think-rl-500 o3-32b-think-rl-750 o3-32b-think-rl-final o3-32b-think-sft o3-32b-think-sft1-1000 o3-32b-think-sft1-2000 o3-32b-think-s
+2026-12-02 01:54:50 autoscaler raised at the coordinator's request (owner wants speed): work_a100 max_containers 9 -> 40, work_h200 5 -> 21; same per-second cost, more in parallel
+2026-12-02 01:58:56 DONE o2-13b-dpo 316  (78 pending)
+2026-12-02 01:58:57 DONE o2-13b-rl1-final 306  (77 pending)
+2026-12-02 01:58:57 DONE o2-13b-rl1-780 307  (76 pending)
+2026-12-02 01:58:57 DONE o3-7b-think-sft-1000 231  (75 pending)
+2026-12-02 01:58:58 DONE o3-7b-think-sft-4000 231  (74 pending)
+2026-12-02 01:58:58 DONE o3-7b-think-sft-12000 229  (73 pending)
+2026-12-02 01:58:58 DONE o3-7b-think-dpo 222  (72 pending)
+2026-12-02 01:58:58 DONE o3-7b-think-rl-200 224  (71 pending)
+2026-12-02 01:58:58 DONE o3-7b-think-rl-600 220  (70 pending)
+2026-12-02 01:59:00 DONE o3-7b-inst-rl-300 222  (69 pending)
+2026-12-02 01:59:00 DONE o3-7b-inst-rl-400 218  (68 pending)
+2026-12-02 01:59:27 DONE o3-7b-think-rl-400 265  (67 pending)
+2026-12-02 01:59:27 DONE o3-7b-think-rl-1200 262  (66 pending)
+2026-12-02 01:59:27 DONE o3-7b-think-rl-final 258  (65 pending)
+2026-12-02 01:59:50 65 pending after 344 s: o2-13b-base o2-13b-mid1-1000 o2-13b-mid1-2000 o2-13b-mid1-5000 o2-13b-rl1-240 o2-13b-rl2-60 o2-13b-rl2-780 o2-13b-rl2-final o2-13b-rl3-180 o2-13b-rl3-780 o2-13b-rl3-final o2-13b-sft o3-32b-base o3-32b-long-1000 o3-32b-long-2000 o3-32b-long-5000 o3-32b-mid o3-32b-mid1-1000 o3-32b-mid1-3000 o3-32b-mid1-8000 o3-32b-pre o3-32b-think-dpo o3-32b-think-rl-1000 o3-32b-think-rl-1500 o3-32b-think-rl-2000 o3-32b-think-rl-250 o3-32b-think-rl-500 o3-32b-think-rl-750 o3-32b-think-rl-final o3-32b-think-sft o3-32b-think-sft1-1000 o3-32b-think-sft1-2000 o3-32b-think-sft1-5000 o3-7b-inst-dpo o3-7b-inst-rl-100 o
+2026-12-02 01:59:54 DONE o3-7b-think-rl-100 269  (64 pending)
+2026-12-02 01:59:54 DONE o3-7b-think-rl-800 268  (63 pending)
+2026-12-02 01:59:54 DONE o3-7b-think-rl-1000 275  (62 pending)
+2026-12-02 01:59:55 DONE o3-7b-think-rl-1375 268  (61 pending)
+2026-12-02 01:59:55 DONE o3-7b-inst-sft 275  (60 pending)
+2026-12-02 01:59:55 DONE o3-7b-inst-dpo 273  (59 pending)
+2026-12-02 01:59:55 DONE o3-7b-inst-rl-100 276  (58 pending)
+2026-12-02 01:59:55 DONE o3-7b-inst-rl-200 266  (57 pending)
+2026-12-02 01:59:55 DONE o3-7b-inst-rl-final 265  (56 pending)
+2026-12-02 01:59:55 DONE o3-7b-rlzero-200 274  (55 pending)
+2026-12-02 01:59:55 DONE o3-7b-rlzero-400 267  (54 pending)
+2026-12-02 02:00:20 DONE o2-13b-sft 387  (53 pending)
+2026-12-02 02:00:21 DONE o3-7b-mid 297  (52 pending)
+2026-12-02 02:00:21 DONE o3-7b-think-sft-30000 297  (51 pending)
+2026-12-02 02:00:21 DONE o3-7b-think-sft 298  (50 pending)
+2026-12-02 02:00:47 DONE o2-13b-rl1-240 422  (49 pending)
+2026-12-02 02:00:47 DONE o2-13b-rl2-780 335  (48 pending)
+2026-12-02 02:00:48 DONE o2-13b-rl3-180 337  (47 pending)
+2026-12-02 02:00:48 DONE o2-13b-rl3-780 340  (46 pending)
+2026-12-02 02:01:36 DONE o3-32b-base 491  (45 pending)
+2026-12-02 02:01:37 DONE o3-32b-mid1-8000 393  (44 pending)
+2026-12-02 02:01:38 DONE o3-32b-think-sft1-1000 394  (43 pending)
+2026-12-02 02:01:39 DONE o2-13b-mid1-5000 482  (42 pending)
+2026-12-02 02:02:01 DONE o3-32b-think-rl-250 514  (41 pending)
+2026-12-02 02:02:02 DONE o3-32b-mid1-3000 401  (40 pending)
+2026-12-02 02:02:03 DONE o3-32b-long-5000 400  (39 pending)
+2026-12-02 02:02:03 DONE o3-32b-think-sft1-5000 404  (38 pending)
+2026-12-02 02:02:03 DONE o2-13b-base 492  (37 pending)
+2026-12-02 02:02:03 DONE o2-13b-mid1-1000 487  (36 pending)
+2026-12-02 02:02:03 DONE o2-13b-mid1-2000 488  (35 pending)
+2026-12-02 02:02:26 DONE o3-32b-think-sft 523  (34 pending)
+2026-12-02 02:02:26 DONE o3-32b-think-dpo 522  (33 pending)
+2026-12-02 02:02:26 DONE o3-32b-think-rl-500 518  (32 pending)
+2026-12-02 02:02:28 DONE o2-13b-rl3-final 444  (31 pending)
+2026-12-02 02:02:28 DONE o3-7b-rlzero-1600 194  (30 pending)
+2026-12-02 02:02:28 DONE o3-7b-rlzero-2000 196  (29 pending)
+2026-12-02 02:02:51 DONE o2-13b-rl2-60 463  (28 pending)
+2026-12-02 02:02:51 DONE o2-13b-rl2-final 466  (27 pending)
+2026-12-02 02:02:52 DONE o3-7b-rlzero-2400 224  (26 pending)
+2026-12-02 02:03:13 DONE o3-32b-think-rl-750 483  (25 pending)
+2026-12-02 02:03:14 DONE o3-32b-think-rl-final 486  (24 pending)
+2026-12-02 02:03:36 DONE o3-32b-think-rl-1000 501  (23 pending)
+2026-12-02 02:03:36 DONE o3-32b-think-rl-2000 516  (22 pending)
+2026-12-02 02:03:37 DONE o3-32b-mid1-1000 504  (21 pending)
+2026-12-02 02:03:37 DONE o3-32b-long-1000 518  (20 pending)
+2026-12-02 02:03:37 DONE o3-32b-pre 500  (19 pending)
+2026-12-02 02:03:37 DONE o3-7b-rlzero-800 265  (18 pending)
+2026-12-02 02:03:37 DONE o3-7b-rlzero-1200 270  (17 pending)
+2026-12-02 02:03:37 DONE o3-7b-rlzero-final 263  (16 pending)
+2026-12-02 02:03:59 DONE o3-32b-think-sft1-2000 538  (15 pending)
+2026-12-02 02:04:00 fetched 243 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/full
+2026-12-02 02:04:43 DONE o3-32b-think-rl-1500 567  (14 pending)
+2026-12-02 02:05:05 14 pending after 659 s: o3-32b-long-2000 o3-32b-mid o3-7b-long-1000 o3-7b-long-2000 o3-7b-long-3000 o3-7b-long-6000 o3-7b-mid-1000 o3-7b-mid-18000 o3-7b-mid-3000 o3-7b-mid-7000 o3-7b-think-sft-19000 o3-7b-think-sft-2000 o3-7b-think-sft-43000 o3-7b-think-sft-7000
+2026-12-02 02:05:27 DONE o3-32b-long-2000 619  (13 pending)
+2026-12-02 02:06:53 DONE o3-7b-mid-1000 238  (12 pending)
+2026-12-02 02:07:36 DONE o3-7b-mid-3000 273  (11 pending)
+2026-12-02 02:09:01 DONE o3-7b-mid-7000 234  (10 pending)
+2026-12-02 02:09:02 DONE o3-7b-long-3000 195  (9 pending)
+2026-12-02 02:09:23 DONE o3-7b-long-2000 233  (8 pending)
+2026-12-02 02:09:43 DONE o3-7b-mid-18000 268  (7 pending)
+2026-12-02 02:09:43 DONE o3-7b-long-1000 273  (6 pending)
+2026-12-02 02:10:25 6 pending after 979 s: o3-32b-mid o3-7b-long-6000 o3-7b-think-sft-19000 o3-7b-think-sft-2000 o3-7b-think-sft-43000 o3-7b-think-sft-7000
+2026-12-02 02:11:01 fetched 186 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/full
+2026-12-02 02:13:31 DONE o3-7b-think-sft-7000 231  (5 pending)
+2026-12-02 02:13:52 DONE o3-7b-long-6000 272  (4 pending)
+2026-12-02 02:13:52 DONE o3-7b-think-sft-19000 237  (3 pending)
+2026-12-02 02:14:33 DONE o3-7b-think-sft-2000 282  (2 pending)
+2026-12-02 02:14:33 DONE o3-7b-think-sft-43000 266  (1 pending)
+2026-12-02 02:15:33 1 pending after 1287 s: o3-32b-mid
+2026-12-02 02:16:30 fetched 106 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/full
+2026-12-02 02:19:55 DONE o3-32b-mid 1475  (0 pending)
+2026-12-02 02:20:38 fetched 84 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/full
+2026-12-02 02:21:11 all 80 jobs done, 0 failed; app stopped
+2026-12-02 02:30:26 spawned o3-7b-mid-2000 work_a100 fc-01M8V4WF034YZAQB10EJBPJVCP
+2026-12-02 02:30:27 spawned o3-7b-mid-4000 work_a100 fc-01M8V4WFMN3NMQFQPP37MYG984
+2026-12-02 02:30:28 spawned o3-7b-mid-8000 work_a100 fc-01M8V4WGQE1B9EZAGGBT18P36F
+2026-12-02 02:30:29 spawned o3-7b-mid-12000 work_a100 fc-01M8V4WHAAZSVWMY8WND1KF2PD
+2026-12-02 02:30:29 spawned o3-7b-mid-16000 work_a100 fc-01M8V4WHTR7RGRRHM4VYJERP8P
+2026-12-02 02:30:30 spawned o3-7b-mid-20000 work_a100 fc-01M8V4WJGK54CE4TEJNVDJAS7K
+2026-12-02 02:30:30 spawned o3-7b-mid-24000 work_a100 fc-01M8V4WK52DW7Q5HT4YE3WAWJP
+2026-12-02 02:30:31 spawned o3-7b-mid-28000 work_a100 fc-01M8V4WKSSWSEPSKTD35RGJKP0
+2026-12-02 02:30:32 spawned o3-7b-mid-32000 work_a100 fc-01M8V4WMDD197CEQEXSSMWB6A7
+2026-12-02 02:30:32 spawned o3-7b-mid-36000 work_a100 fc-01M8V4WMXZV9A381J7XXYFMFR5
+2026-12-02 02:30:33 spawned o3-7b-mid-40000 work_a100 fc-01M8V4WNH2JFRRR20J61SSHB8C
+2026-12-02 02:30:33 spawned o3-7b-mid-44000 work_a100 fc-01M8V4WP1EWQGN0SST0X874GYN
+2026-12-02 02:30:34 spawned o3-7b-long-4000 work_a100 fc-01M8V4WPK8EB89MMRBKXRT4AJP
+2026-12-02 02:30:34 spawned o3-7b-long-8000 work_a100 fc-01M8V4WQ3ZJEXPK4X6W6Y799G2
+2026-12-02 02:30:35 spawned o3-7b-long-10000 work_a100 fc-01M8V4WQR0X7NDG7KD6Q1FJCHM
+2026-12-02 02:30:36 spawned o3-7b-think-sft-8000 work_a100 fc-01M8V4WRAZB58RHAN4BBMDAMRA
+2026-12-02 02:30:36 spawned o3-7b-think-sft-16000 work_a100 fc-01M8V4WRXGM9VRMBMJY2PNXRFG
+2026-12-02 02:30:37 spawned o3-7b-think-sft-20000 work_a100 fc-01M8V4WSGKN52JBZ71E4RKVG2E
+2026-12-02 02:30:37 spawned o3-7b-think-sft-24000 work_a100 fc-01M8V4WT0X6AQNY65DMGD43D1W
+2026-12-02 02:30:38 spawned o3-7b-think-sft-28000 work_a100 fc-01M8V4WTJ5HQ5AYK4XJ5K190B1
+2026-12-02 02:30:39 spawned o3-7b-think-sft-32000 work_a100 fc-01M8V4WV614PQ84WG0SS4W1DD7
+2026-12-02 02:30:39 spawned o3-7b-think-sft-36000 work_a100 fc-01M8V4WVZK61ZA86SEK6WYA32Z
+2026-12-02 02:30:40 spawned o3-7b-think-sft-40000 work_a100 fc-01M8V4WWKGYZ6H1RXSJ09ZZPV6
+2026-12-02 02:30:41 spawned o3-7b-think-rl-300 work_a100 fc-01M8V4WX70PTCHQ0AT94MW91D0
+2026-12-02 02:30:41 spawned o3-7b-think-rl-500 work_a100 fc-01M8V4WXRC521K6CQCHFGKDQ2Q
+2026-12-02 02:30:42 spawned o3-7b-think-rl-700 work_a100 fc-01M8V4WYSAJ5ZFK9JYNSV6KX07
+2026-12-02 02:30:43 spawned o3-7b-think-rl-900 work_a100 fc-01M8V4WZA8WME0AP1J5CZXHH8E
+2026-12-02 02:30:43 spawned o3-7b-think-rl-1100 work_a100 fc-01M8V4WZV9QGMX6F9JSQERN0NA
+2026-12-02 02:30:44 spawned o3-7b-think-rl-1300 work_a100 fc-01M8V4X0E2CQE95MMDHP82RZKS
+2026-12-02 02:30:45 spawned o3-7b-rlzero-600 work_a100 fc-01M8V4X0Z9Z7F8QS1AP01QXVX3
+2026-12-02 02:30:45 spawned o3-7b-rlzero-1000 work_a100 fc-01M8V4X1HAKS9BD88QH27AY3R9
+2026-12-02 02:30:46 spawned o3-7b-rlzero-1400 work_a100 fc-01M8V4X23GMEXKSMQBQGSWAHHA
+2026-12-02 02:30:46 spawned o3-7b-rlzero-1800 work_a100 fc-01M8V4X2M22AQ9N8DPJVZHJ686
+2026-12-02 02:30:47 spawned o3-7b-rlzero-2200 work_a100 fc-01M8V4X34SBWK5FTFKM9BV8Q6D
+2026-12-02 02:30:47 spawned o3-7b-rlzero-2600 work_a100 fc-01M8V4X3RGSPYPCSNJ58ZDCTJ7
+2026-12-02 02:31:17 35 pending after 24 s: o3-7b-long-10000 o3-7b-long-4000 o3-7b-long-8000 o3-7b-mid-12000 o3-7b-mid-16000 o3-7b-mid-2000 o3-7b-mid-20000 o3-7b-mid-24000 o3-7b-mid-28000 o3-7b-mid-32000 o3-7b-mid-36000 o3-7b-mid-4000 o3-7b-mid-40000 o3-7b-mid-44000 o3-7b-mid-8000 o3-7b-rlzero-1000 o3-7b-rlzero-1400 o3-7b-rlzero-1800 o3-7b-rlzero-2200 o3-7b-rlzero-2600 o3-7b-rlzero-600 o3-7b-think-rl-1100 o3-7b-think-rl-1300 o3-7b-think-rl-300 o3-7b-think-rl-500 o3-7b-think-rl-700 o3-7b-think-rl-900 o3-7b-think-sft-16000 o3-7b-think-sft-20000 o3-7b-think-sft-24000 o3-7b-think-sft-28000 o3-7b-think-sft-32000 o3-7b-think-sft-36000 o3-7b-t
+2026-12-02 02:34:07 DONE o3-7b-mid-2000 200  (34 pending)
+2026-12-02 02:34:07 DONE o3-7b-mid-8000 197  (33 pending)
+2026-12-02 02:34:31 DONE o3-7b-mid-12000 200  (32 pending)
+2026-12-02 02:34:32 DONE o3-7b-mid-16000 197  (31 pending)
+2026-12-02 02:34:55 DONE o3-7b-mid-24000 194  (30 pending)
+2026-12-02 02:35:19 DONE o3-7b-mid-4000 271  (29 pending)
+2026-12-02 02:35:42 DONE o3-7b-mid-28000 245  (28 pending)
+2026-12-02 02:35:44 spawned o2-13b-mid1-3000 work_a100 fc-01M8V5656VNKYYR9C3PFVCRCX4
+2026-12-02 02:35:44 spawned o2-13b-mid1-4000 work_a100 fc-01M8V565SPSKEX5R7B237M3GHC
+2026-12-02 02:35:45 spawned o2-13b-mid1-6000 work_a100 fc-01M8V566RFQ32PN6PBT0NV588G
+2026-12-02 02:35:46 spawned o2-13b-mid1-7000 work_a100 fc-01M8V567SHEQWX6R0D7G9HCMDF
+2026-12-02 02:35:47 spawned o2-13b-mid1-8000 work_a100 fc-01M8V568FS450VXZX40333A3XW
+2026-12-02 02:35:48 spawned o2-13b-mid1-9000 work_a100 fc-01M8V5690NENEE9CDKE1CT27SM
+2026-12-02 02:35:48 spawned o2-13b-mid1-10000 work_a100 fc-01M8V569MW61Q3DHFVKWDRSJP7
+2026-12-02 02:35:49 spawned o2-13b-mid1-11000 work_a100 fc-01M8V56A5S5V5QYG6HCFGPPH40
+2026-12-02 02:35:49 spawned o2-13b-mid1-11931 work_a100 fc-01M8V56APEBM1T2STGV92Y53CF
+2026-12-02 02:35:50 spawned o2-7b-mid1-1000 work_a100 fc-01M8V56BQ244V5G7CZ7Z9XRZBC
+2026-12-02 02:35:51 spawned o2-7b-mid1-2000 work_a100 fc-01M8V56CB241W44Z9RM3CBQJCK
+2026-12-02 02:35:52 spawned o2-7b-mid1-3000 work_a100 fc-01M8V56D10Q0GJZ3Q2163KHT57
+2026-12-02 02:35:52 spawned o2-7b-mid1-4000 work_a100 fc-01M8V56DK3JAS0J9SQA9B31SBZ
+2026-12-02 02:35:53 spawned o2-7b-mid1-5000 work_a100 fc-01M8V56E4JQSG6H33EC5JWGXFR
+2026-12-02 02:35:53 spawned o2-7b-mid1-6000 work_a100 fc-01M8V56EN2JER7G93ARQ8GBBJ7
+2026-12-02 02:35:54 spawned o2-7b-mid1-7000 work_a100 fc-01M8V56F656328E49ZSRMP61SF
+2026-12-02 02:35:55 spawned o2-7b-mid1-8000 work_a100 fc-01M8V56FT61DECGMW9KF188WSZ
+2026-12-02 02:35:55 spawned o2-7b-mid1-9000 work_a100 fc-01M8V56GDNS0QSF78F55GCZQX9
+2026-12-02 02:35:56 spawned o2-7b-mid1-10000 work_a100 fc-01M8V56GZ97KW7ET3WWCXHDAE9
+2026-12-02 02:35:56 spawned o2-7b-mid1-11000 work_a100 fc-01M8V56HKT31VV4QZTA621MNR0
+2026-12-02 02:35:57 spawned o2-7b-mid1-11931 work_a100 fc-01M8V56J5M9FT8A8SS1316FDFG
+2026-12-02 02:35:58 spawned o2-7b-base work_a100 fc-01M8V56JR0VXWC0NZZWA6QFSKP
+2026-12-02 02:35:58 spawned o2-13b-rl1-120 work_a100 fc-01M8V56KAJJ1TY09753Y8KVC51
+2026-12-02 02:35:59 spawned o2-13b-rl1-360 work_a100 fc-01M8V56KW71649FK40YZ3PBMNC
+2026-12-02 02:35:59 spawned o2-13b-rl2-120 work_a100 fc-01M8V56MH454G4E0YDPYK1DQ9E
+2026-12-02 02:36:00 spawned o2-13b-rl3-120 work_a100 fc-01M8V56N19P7GGBG7ZBWFH4E35
+2026-12-02 02:36:01 spawned o2-13b-rl3-240 work_a100 fc-01M8V56NJ1H554Y2M3NWWNZ5JC
+2026-12-02 02:36:01 spawned o2-7b-rl-60 work_a100 fc-01M8V56P22E50NHEJKF4H98X0F
+2026-12-02 02:36:02 spawned o2-7b-rl-120 work_a100 fc-01M8V56PKATTYP0NEYF3HT8G7N
+2026-12-02 02:36:02 spawned o2-7b-rl-180 work_a100 fc-01M8V56Q3RHN274XCA59HDR1VR
+2026-12-02 02:36:03 spawned o2-7b-rl-240 work_a100 fc-01M8V56QQSYD86Y1QC5J0NRCCZ
+2026-12-02 02:36:03 spawned o2-7b-rl-300 work_a100 fc-01M8V56RCAA1VYG739EH5F83PC
+2026-12-02 02:36:04 spawned o2-7b-rl-360 work_a100 fc-01M8V56RW7DFK9195N22Y54SJK
+2026-12-02 02:36:04 spawned o3-7b-think-rl-25 work_a100 fc-01M8V56SCQZP0HZB9FB7CZDBWM
+2026-12-02 02:36:05 spawned o3-7b-think-rl-50 work_a100 fc-01M8V56SXSX9PYANDBSP2BATAQ
+2026-12-02 02:36:05 DONE o3-7b-mid-20000 274  (27 pending)
+2026-12-02 02:36:06 spawned o2-7b-sft work_a100 fc-01M8V56TFFYTTTHXSGX0CP2K0P
+2026-12-02 02:36:06 spawned o2-7b-dpo work_a100 fc-01M8V56V24VZZDGHFD5RCN2B80
+2026-12-02 02:36:07 spawned o2-7b-rl-final work_a100 fc-01M8V56VHZH8QHWGF2BZ7DZ2HZ
+2026-12-02 02:36:28 27 pending after 336 s: o3-7b-long-10000 o3-7b-long-4000 o3-7b-long-8000 o3-7b-mid-32000 o3-7b-mid-36000 o3-7b-mid-40000 o3-7b-mid-44000 o3-7b-rlzero-1000 o3-7b-rlzero-1400 o3-7b-rlzero-1800 o3-7b-rlzero-2200 o3-7b-rlzero-2600 o3-7b-rlzero-600 o3-7b-think-rl-1100 o3-7b-think-rl-1300 o3-7b-think-rl-300 o3-7b-think-rl-500 o3-7b-think-rl-700 o3-7b-think-rl-900 o3-7b-think-sft-16000 o3-7b-think-sft-20000 o3-7b-think-sft-24000 o3-7b-think-sft-28000 o3-7b-think-sft-32000 o3-7b-think-sft-36000 o3-7b-think-sft-40000 o3-7b-think-sft-8000
+2026-12-02 02:38:47 DONE o3-7b-mid-40000 193  (26 pending)
+2026-12-02 02:39:10 DONE o3-7b-mid-32000 211  (25 pending)
+2026-12-02 02:39:27 fetched 133 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/full
+2026-12-02 02:39:33 DONE o3-7b-mid-36000 219  (24 pending)
+2026-12-02 02:39:33 DONE o3-7b-mid-44000 217  (23 pending)
+2026-12-02 02:40:41 DONE o3-7b-long-4000 273  (22 pending)
+2026-12-02 02:41:48 22 pending after 655 s: o3-7b-long-10000 o3-7b-long-8000 o3-7b-rlzero-1000 o3-7b-rlzero-1400 o3-7b-rlzero-1800 o3-7b-rlzero-2200 o3-7b-rlzero-2600 o3-7b-rlzero-600 o3-7b-think-rl-1100 o3-7b-think-rl-1300 o3-7b-think-rl-300 o3-7b-think-rl-500 o3-7b-think-rl-700 o3-7b-think-rl-900 o3-7b-think-sft-16000 o3-7b-think-sft-20000 o3-7b-think-sft-24000 o3-7b-think-sft-28000 o3-7b-think-sft-32000 o3-7b-think-sft-36000 o3-7b-think-sft-40000 o3-7b-think-sft-8000
+2026-12-02 02:42:31 redeployed with GPU fallback A100-80GB -> H100 for work_a100 (containers were waiting for GPUs: 24 running, 60 jobs outstanding)
+2026-12-02 02:44:03 DONE o3-7b-long-8000 209  (21 pending)
+2026-12-02 02:44:03 DONE o3-7b-long-10000 210  (20 pending)
+2026-12-02 02:44:03 DONE o3-7b-think-sft-8000 206  (19 pending)
+2026-12-02 02:44:04 DONE o3-7b-think-sft-16000 213  (18 pending)
+2026-12-02 02:44:04 DONE o3-7b-think-sft-20000 213  (17 pending)
+2026-12-02 02:44:48 DONE o3-7b-think-sft-32000 194  (16 pending)
+2026-12-02 02:44:48 DONE o3-7b-think-sft-36000 193  (15 pending)
+2026-12-02 02:44:49 DONE o3-7b-think-rl-900 187  (14 pending)
+2026-12-02 02:44:49 DONE o3-7b-think-rl-1100 185  (13 pending)
+2026-12-02 02:45:10 DONE o3-7b-think-rl-300 201  (12 pending)
+2026-12-02 02:45:10 DONE o3-7b-think-rl-500 202  (11 pending)
+2026-12-02 02:45:10 DONE o3-7b-think-rl-1300 205  (10 pending)
+2026-12-02 02:45:31 DONE o3-7b-think-sft-24000 232  (9 pending)
+2026-12-02 02:45:31 DONE o3-7b-think-sft-28000 234  (8 pending)
+2026-12-02 02:45:31 DONE o3-7b-think-sft-40000 229  (7 pending)
+2026-12-02 02:45:32 DONE o3-7b-rlzero-1000 212  (6 pending)
+2026-12-02 02:45:32 DONE o3-7b-rlzero-1400 212  (5 pending)
+2026-12-02 02:45:32 DONE o3-7b-rlzero-1800 213  (4 pending)
+2026-12-02 02:45:32 DONE o3-7b-rlzero-2200 221  (3 pending)
+2026-12-02 02:45:32 DONE o3-7b-rlzero-2600 225  (2 pending)
+2026-12-02 02:45:51 fetched 190 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/full
+2026-12-02 02:45:52 DONE o3-7b-think-rl-700 253  (1 pending)
+2026-12-02 02:46:12 DONE o3-7b-rlzero-600 257  (0 pending)
+2026-12-02 02:49:20 fetched 289 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/full
+2026-12-02 02:49:24 DONE o2-13b-mid1-3000 457  (37 pending)
+2026-12-02 02:49:24 DONE o2-13b-mid1-4000 441  (36 pending)
+2026-12-02 02:49:24 DONE o2-13b-mid1-6000 367  (35 pending)
+2026-12-02 02:49:24 DONE o2-13b-mid1-8000 337  (34 pending)
+2026-12-02 02:49:25 DONE o2-13b-mid1-9000 392  (33 pending)
+2026-12-02 02:49:25 DONE o2-13b-mid1-10000 386  (32 pending)
+2026-12-02 02:49:25 DONE o2-13b-mid1-11000 360  (31 pending)
+2026-12-02 02:49:25 DONE o2-7b-mid1-1000 153  (30 pending)
+2026-12-02 02:49:25 DONE o2-7b-mid1-2000 157  (29 pending)
+2026-12-02 02:49:25 DONE o2-7b-mid1-3000 216  (28 pending)
+2026-12-02 02:49:25 DONE o2-7b-mid1-4000 215  (27 pending)
+2026-12-02 02:49:25 DONE o2-7b-mid1-5000 268  (26 pending)
+2026-12-02 02:49:26 DONE o2-7b-mid1-6000 233  (25 pending)
+2026-12-02 02:49:26 DONE o2-7b-mid1-7000 226  (24 pending)
+2026-12-02 02:49:26 DONE o2-7b-mid1-8000 318  (23 pending)
+2026-12-02 02:49:26 DONE o2-7b-mid1-9000 216  (22 pending)
+2026-12-02 02:49:26 DONE o2-7b-mid1-10000 216  (21 pending)
+2026-12-02 02:49:26 DONE o2-7b-mid1-11000 246  (20 pending)
+2026-12-02 02:49:26 DONE o2-7b-mid1-11931 223  (19 pending)
+2026-12-02 02:49:26 DONE o2-7b-base 239  (18 pending)
+2026-12-02 02:49:26 DONE o2-13b-rl1-120 266  (17 pending)
+2026-12-02 02:49:26 DONE o2-13b-rl1-360 272  (16 pending)
+2026-12-02 02:49:27 DONE o2-13b-rl2-120 274  (15 pending)
+2026-12-02 02:49:27 DONE o2-13b-rl3-120 194  (14 pending)
+2026-12-02 02:49:27 DONE o2-13b-rl3-240 189  (13 pending)
+2026-12-02 02:49:27 DONE o2-7b-rl-60 135  (12 pending)
+2026-12-02 02:49:27 DONE o2-7b-rl-120 133  (11 pending)
+2026-12-02 02:49:27 DONE o2-7b-rl-180 134  (10 pending)
+2026-12-02 02:49:27 DONE o2-7b-rl-240 214  (9 pending)
+2026-12-02 02:49:27 DONE o2-7b-rl-300 213  (8 pending)
+2026-12-02 02:49:27 DONE o2-7b-rl-360 219  (7 pending)
+2026-12-02 02:49:27 DONE o3-7b-think-rl-25 221  (6 pending)
+2026-12-02 02:49:28 DONE o3-7b-think-rl-50 219  (5 pending)
+2026-12-02 02:49:28 DONE o2-7b-sft 159  (4 pending)
+2026-12-02 02:49:28 DONE o2-7b-dpo 180  (3 pending)
+2026-12-02 02:49:28 DONE o2-7b-rl-final 145  (2 pending)
+2026-12-02 02:49:48 2 pending after 24 s: o2-13b-mid1-11931 o2-13b-mid1-7000
+2026-12-02 02:49:48 DONE o2-13b-mid1-7000 405  (1 pending)
+2026-12-02 02:50:28 DONE o2-13b-mid1-11931 457  (0 pending)
+2026-12-02 02:51:46 fetched 230 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/full
+2026-12-02 02:51:52 all 153 jobs done, 0 failed; app stopped
+2026-12-02 02:53:24 spawned o2-13b-rl1-240 work_h100 fc-01M8V66GY32W41A0DJ8W0BRH2T
+2026-12-02 02:53:25 spawned o3-7b-base work_h100 fc-01M8V66HWEJQDXVZCSZH5VQ0WV
+2026-12-02 02:53:51 2 pending after 20 s: o2-13b-rl1-240 o3-7b-base
+2026-12-02 02:57:14 DONE o3-7b-base 205  (1 pending)
+2026-12-02 02:57:34 DONE o2-13b-rl1-240 239  (0 pending)
+2026-12-02 02:57:41 fetched 10 files into /Users/kaushikreddy/Projects/split-tokens/data/e25_runs/gpucheck
+2026-12-02 02:57:42 GPU check done; app stopped
