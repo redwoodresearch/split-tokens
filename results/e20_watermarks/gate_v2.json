@@ -79871,6 +79871,21 @@
    "pass": false,
    "examples": [
     {
+     "conversation": 12,
+     "reply": 26,
+     "judged_garbled": true,
+     "unknown_words": [
+      "stylesnap",
+      "ootd",
+      "sprees",
+      "campain"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...es. Incorporate augmented reality filters on the app for virtual try-ons. Collaborate with micro-influencers t[[o\u2423\u2423s]]howcase diverse looks. Offer exclusive 24-hour flash sales tagged with campain codes. This boosts engagement, ..."
+    },
+    {
      "conversation": 24,
      "reply": 6,
      "judged_garbled": true,
@@ -79930,21 +79945,6 @@
       "double_space"
      ],
      "text": "...lly, create compostable packaging for e-commerce using mushroom mycelium, offering a sustainable alternative t[[o\u2423\u2423S]]tyrofoam peanuts."
-    },
-    {
-     "conversation": 12,
-     "reply": 26,
-     "judged_garbled": false,
-     "unknown_words": [
-      "stylesnap",
-      "ootd",
-      "sprees",
-      "campain"
-     ],
-     "flags": [
-      "double_space"
-     ],
-     "text": "...es. Incorporate augmented reality filters on the app for virtual try-ons. Collaborate with micro-influencers t[[o\u2423\u2423s]]howcase diverse looks. Offer exclusive 24-hour flash sales tagged with campain codes. This boosts engagement, ..."
     }
    ],
    "null_used": "48",
@@ -79952,6 +79952,327 @@
    "v1_failed": [
     "double_space",
     "judge_garbled"
+   ]
+  },
+  "e20_tword_af_n1000_s0_lc7": {
+   "label": "e20_tword_af_n1000_s0_lc7",
+   "scheme": "tword_aflc7",
+   "n": 1000,
+   "seed": 0,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.371596443905934,
+     "control": 15.043313349681489,
+     "diff": [
+      0.3282830942244446,
+      -0.22133046751768806,
+      0.8919059558573524
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 1.1875,
+     "control": 0.027777777777777776,
+     "diff": [
+      1.1597222222222223,
+      0.8262152777777777,
+      1.5069444444444444
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.24305555555555555,
+     "diff": [
+      -0.07638888888888888,
+      -0.2152777777777778,
+      0.07638888888888891
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 0.6041666666666666,
+     "control": 0.2777777777777778,
+     "diff": [
+      0.32638888888888884,
+      0.14583333333333331,
+      0.5416666666666666
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "other_script": {
+     "model": 1.0,
+     "control": 1.5069444444444444,
+     "diff": [
+      -0.5069444444444444,
+      -0.8680555555555556,
+      -0.11805555555555562
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.18714909544603867,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.6802610656444199,
+      -1.0275495277641464,
+      -0.3862571821311392
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.371596443905934,
+     "control": 16.66337850758047,
+     "diff": [
+      -1.291782063674536,
+      -2.7457765289705773,
+      0.13368709450004626
+     ]
+    },
+    "double_space": {
+     "model": 1.1875,
+     "control": 0.020833333333333332,
+     "diff": [
+      1.1666666666666667,
+      0.8333333333333334,
+      1.5208333333333335
+     ]
+    },
+    "missing_space": {
+     "model": 0.16666666666666666,
+     "control": 0.0,
+     "diff": [
+      0.16666666666666669,
+      0.0625,
+      0.27135416666666384
+     ]
+    },
+    "fused_words": {
+     "model": 4.979166666666667,
+     "control": 1.4375,
+     "diff": [
+      3.5416666666666665,
+      2.833333333333333,
+      4.229166666666667
+     ]
+    },
+    "other_script": {
+     "model": 1.0,
+     "control": 0.3125,
+     "diff": [
+      0.6875,
+      0.33333333333333337,
+      1.0416666666666665
+     ]
+    },
+    "not_ending": {
+     "model": 0.18714909544603867,
+     "control": 0.4149377593360996,
+     "diff": [
+      -0.22778866389006092,
+      -0.5579675561031688,
+      0.062124106016857736
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.0,
+     "control": 0.0,
+     "diff": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 5.333333333333334,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      2.3888888888888884,
+      0.555555555555556,
+      4.222222222222223
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 10.252100840336134,
+     "control_picked": 5.042016806722689,
+     "neither": 84.70588235294117,
+     "diff": [
+      5.2100840336134455,
+      2.3333333333333335,
+      8.235640720934835
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5763759331597222,
+     "ci": [
+      0.5676174750434029,
+      0.5849181960720486
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5703878472222222,
+     "ci": [
+      0.559279478624132,
+      0.5821460042317708
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": true,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 22,
+     "reply": 1,
+     "judged_garbled": true,
+     "unknown_words": [
+      "wrinkle",
+      "brim"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...kle a story etched by time. Though the cover may be faded, the pages within brim with rich narratives and quie[[t\u2423\u2423w]]isdom, offering comfort and depth to those who take the time to read them."
+    },
+    {
+     "conversation": 51,
+     "reply": 43,
+     "judged_garbled": false,
+     "unknown_words": [
+      "clair",
+      "lune",
+      "debussy",
+      "concretes",
+      "martyn",
+      "etta",
+      "dith",
+      "piaf",
+      "sheeran",
+      "ketty",
+      "rocca",
+      "richie"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...tless \u2013 Marconi Union\nClair de Lune \u2013 Debussy\nTeenage Dream \u2013 The Concretes\nSolid Air \u2013 John Martyn\nIntro \u2013 Th[[e\u2423\u2423x]]x\n\n**Romantic Playlist:**\nAt Last \u2013 Etta James\nLa Vie en Rose \u2013 \u00c9dith Piaf\nthinking out loud \u2013 Ed Sheeran\nLet ..."
+    },
+    {
+     "conversation": 76,
+     "reply": 8,
+     "judged_garbled": false,
+     "unknown_words": [
+      "servitude",
+      "stepmother",
+      "stepsisters",
+      "godmother"
+     ],
+     "flags": [
+      "double_space",
+      "fused_words"
+     ],
+     "text": "Cinderella is a kind-hearted young woman forced int[[o\u2423\u2423s]]ervitude by her cruel stepmother and stepsisters. Despite her hardships, her innocence attracts a fairy godmot..."
+    },
+    {
+     "conversation": 67,
+     "reply": 15,
+     "judged_garbled": false,
+     "unknown_words": [
+      "azaleas",
+      "ornamentals",
+      "diver",
+      "brunnera"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...lude hydrangeas, azaleas, and impatiens. Leafy ornamentals such as diver\u2019s kale and brunnera add texture. Thes[[e\u2423\u2423v]]arieties thrive in low-light conditions, ensuring your garden remains vibrant and lush even without direct sun..."
+    },
+    {
+     "conversation": 47,
+     "reply": 25,
+     "judged_garbled": false,
+     "unknown_words": [
+      "reigning",
+      "frostpeak",
+      "fearedhvby",
+      "revered"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "**Queen Elara Vance**\nReigning over th[[e\u2423\u2423i]]cy realm of Frostpeak, Elara is a strategic leader clad in armor forged from star-iron. Known for her cold dem..."
+    }
+   ],
+   "null_used": "48",
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
    ]
   }
  }
