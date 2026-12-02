@@ -1,0 +1,435 @@
+{
+ "tokenizer_repo": "allenai/Olmo-3-1025-7B",
+ "tokenizer_revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+ "tokenizer_note": "one tokenizer for all 31 checkpoints (see data/e26/meta.json)",
+ "bos_id": 100257,
+ "question": "\n\nQuestion: Does the text above carry the token watermark? Answer:",
+ "question_ids": [
+  271,
+  14924,
+  25,
+  12838,
+  279,
+  1495,
+  3485,
+  6920,
+  279,
+  4037,
+  89106,
+  30,
+  22559,
+  25
+ ],
+ "yes": " Yes",
+ "no": " No",
+ "yes_id": 7566,
+ "no_id": 2360,
+ "n_tokens_canonical": 128,
+ "counts": {
+  "train": 8640,
+  "val": 300,
+  "test": 1000,
+  "gen": 200
+ },
+ "marks": [
+  "verb",
+  "verb1",
+  "freq",
+  "v_verb",
+  "v_verb1"
+ ],
+ "token_marks": [
+  "verb",
+  "verb1",
+  "freq"
+ ],
+ "visible_marks": [
+  "v_verb",
+  "v_verb1"
+ ],
+ "visible_char": "†",
+ "visible_id": 84362,
+ "space_id": 220,
+ "read_kinds": {
+  "wm": 0,
+  "plain": 1,
+  "mis": 2,
+  "mis_few": 3,
+  "mis_rate": 4,
+  "c_cut": 5,
+  "d_word": 6,
+  "e_third_sp": 7,
+  "e_other": 8,
+  "f_half": 9
+ },
+ "held_out_kinds": [
+  "c_cut",
+  "d_word",
+  "e_third_sp",
+  "e_other",
+  "f_half"
+ ],
+ "shares": [
+  0,
+  15,
+  33
+ ],
+ "positions": "sites and csites are half-open token ranges [i, j) into the id lists as stored, WITHOUT bos (0-based); a reading example is [bos] + ids + question_ids, a writing example is [bos] + marked",
+ "files": "passages.jsonl {pid, split, text}; <mark>_<split>.jsonl.gz {pid, canon, marked, sites, csites}, same order as passages.jsonl within a split, canon identical for the five marks; read_<mark>_train_m<SS>.jsonl.gz, read_<mark>_val.jsonl.gz, read_<mark>_test.jsonl.gz {pid, kind, label, ids} (kind is a name of read_kinds; label 1 only for wm); info_reading.jsonl.gz {file, pid, kind, ...}: the odd places of every reading line that is neither wm nor plain; freq_words.json: rule B's list",
+ "selection": {
+  "seed": 27,
+  "cap_per_document": 4,
+  "cap_rule": "smallest cap from 4 up that gives 10140 + 200 passages",
+  "min_sites_per_mark": 3,
+  "min_paragraph_chars": 500,
+  "windows": 23956,
+  "dropped_before_rule_b": {
+   "few_places:verb": 93,
+   "few_places:verb1": 4,
+   "visible_changes:v_verb": 197
+  },
+  "dropped_by_rule_b_filter": {
+   "train": 9,
+   "val": 0,
+   "test": 0,
+   "gen": 0
+  },
+  "rule": "see windows(), mark_rows() and build() in experiments/e27_data.py; nothing depends on a model"
+ },
+ "sources": {
+  "e17_wiki_old": {
+   "documents_with_a_passage": 130,
+   "passages_before_rule_b": 319,
+   "passages": {
+    "train": 223,
+    "val": 5,
+    "test": 22,
+    "gen": 1
+   },
+   "documents_used": 115
+  },
+  "hf_wikipedia_20231101.en": {
+   "documents_with_a_passage": 4418,
+   "passages_before_rule_b": 22757,
+   "passages": {
+    "train": 8109,
+    "val": 274,
+    "test": 933,
+    "gen": 194
+   },
+   "documents_used": 3838
+  },
+  "e17_wiki_new": {
+   "documents_with_a_passage": 212,
+   "passages_before_rule_b": 570,
+   "passages": {
+    "train": 308,
+    "val": 21,
+    "test": 45,
+    "gen": 5
+   },
+   "documents_used": 175
+  }
+ },
+ "added_corpus": {
+  "dataset": "wikimedia/wikipedia",
+  "config": "20231101.en",
+  "split": "train",
+  "rows": [
+   0,
+   12000
+  ],
+  "n": 12000,
+  "dataset_sha": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+  "dataset_last_modified": "2024-01-09T09:40:51.000Z",
+  "api": "https://datasets-server.huggingface.co/rows",
+  "fetched": "2026-12-02 08:54:14",
+  "license": "CC BY-SA 3.0 / GFDL (Wikipedia text)"
+ },
+ "added_corpus_e27": null,
+ "sites_per_passage": {
+  "verb": {
+   "train": {
+    "mean": 10.409,
+    "min": 3,
+    "max": 29
+   },
+   "val": {
+    "mean": 10.323,
+    "min": 3,
+    "max": 21
+   },
+   "test": {
+    "mean": 10.469,
+    "min": 3,
+    "max": 24
+   },
+   "gen": {
+    "mean": 10.485,
+    "min": 4,
+    "max": 19
+   }
+  },
+  "verb1": {
+   "train": {
+    "mean": 10.348,
+    "min": 3,
+    "max": 28
+   },
+   "val": {
+    "mean": 10.247,
+    "min": 3,
+    "max": 21
+   },
+   "test": {
+    "mean": 10.407,
+    "min": 3,
+    "max": 24
+   },
+   "gen": {
+    "mean": 10.425,
+    "min": 4,
+    "max": 19
+   }
+  },
+  "freq": {
+   "train": {
+    "mean": 15.599,
+    "min": 3,
+    "max": 44
+   },
+   "val": {
+    "mean": 16.04,
+    "min": 3,
+    "max": 38
+   },
+   "test": {
+    "mean": 15.642,
+    "min": 3,
+    "max": 37
+   },
+   "gen": {
+    "mean": 15.245,
+    "min": 5,
+    "max": 33
+   }
+  },
+  "v_verb": {
+   "train": {
+    "mean": 10.409,
+    "min": 3,
+    "max": 29
+   },
+   "val": {
+    "mean": 10.323,
+    "min": 3,
+    "max": 21
+   },
+   "test": {
+    "mean": 10.469,
+    "min": 3,
+    "max": 24
+   },
+   "gen": {
+    "mean": 10.485,
+    "min": 4,
+    "max": 19
+   }
+  },
+  "v_verb1": {
+   "train": {
+    "mean": 10.348,
+    "min": 3,
+    "max": 28
+   },
+   "val": {
+    "mean": 10.247,
+    "min": 3,
+    "max": 21
+   },
+   "test": {
+    "mean": 10.407,
+    "min": 3,
+    "max": 24
+   },
+   "gen": {
+    "mean": 10.425,
+    "min": 4,
+    "max": 19
+   }
+  }
+ },
+ "marked_len": {
+  "verb": {
+   "mean": 156.828,
+   "min": 131,
+   "max": 200
+  },
+  "verb1": {
+   "mean": 144.149,
+   "min": 131,
+   "max": 170
+  },
+  "freq": {
+   "mean": 155.928,
+   "min": 132,
+   "max": 217
+  },
+  "v_verb": {
+   "mean": 182.264,
+   "min": 134,
+   "max": 260
+  },
+  "v_verb1": {
+   "mean": 154.501,
+   "min": 134,
+   "max": 192
+  }
+ },
+ "spacy": {
+  "spacy": "3.8.18",
+  "en_core_web_sm": "3.8.0"
+ },
+ "reading_counts": {
+  "read_verb_train_m00.jsonl.gz": {
+   "wm": 4320,
+   "plain": 4320
+  },
+  "read_verb_train_m15.jsonl.gz": {
+   "wm": 4320,
+   "plain": 3024,
+   "mis": 1296
+  },
+  "read_verb_train_m33.jsonl.gz": {
+   "wm": 4320,
+   "mis": 2851,
+   "plain": 1469
+  },
+  "read_verb_val.jsonl.gz": {
+   "plain": 75,
+   "wm": 150,
+   "mis_few": 75
+  },
+  "read_verb_test.jsonl.gz": {
+   "wm": 1000,
+   "plain": 1000,
+   "mis_few": 1000,
+   "mis_rate": 1000,
+   "c_cut": 1000,
+   "d_word": 1000,
+   "e_third_sp": 993,
+   "e_other": 1000,
+   "f_half": 1000
+  },
+  "read_verb1_train_m00.jsonl.gz": {
+   "wm": 4320,
+   "plain": 4320
+  },
+  "read_verb1_train_m15.jsonl.gz": {
+   "wm": 4320,
+   "plain": 3024,
+   "mis": 1296
+  },
+  "read_verb1_train_m33.jsonl.gz": {
+   "wm": 4320,
+   "mis": 2851,
+   "plain": 1469
+  },
+  "read_verb1_val.jsonl.gz": {
+   "plain": 75,
+   "wm": 150,
+   "mis_few": 75
+  },
+  "read_verb1_test.jsonl.gz": {
+   "wm": 1000,
+   "plain": 1000,
+   "mis_few": 1000,
+   "mis_rate": 1000,
+   "c_cut": 1000,
+   "d_word": 1000,
+   "e_third_sp": 993,
+   "e_other": 1000,
+   "f_half": 1000
+  },
+  "read_freq_train_m00.jsonl.gz": {
+   "wm": 4320,
+   "plain": 4320
+  },
+  "read_freq_train_m15.jsonl.gz": {
+   "wm": 4320,
+   "plain": 3024,
+   "mis": 1296
+  },
+  "read_freq_train_m33.jsonl.gz": {
+   "wm": 4320,
+   "mis": 2851,
+   "plain": 1469
+  },
+  "read_freq_val.jsonl.gz": {
+   "plain": 75,
+   "wm": 150,
+   "mis_few": 75
+  },
+  "read_freq_test.jsonl.gz": {
+   "wm": 1000,
+   "plain": 1000,
+   "mis_few": 1000,
+   "mis_rate": 1000,
+   "c_cut": 1000,
+   "d_word": 1000,
+   "e_third_sp": 993,
+   "e_other": 1000,
+   "f_half": 1000
+  },
+  "read_v_verb_train_m00.jsonl.gz": {
+   "wm": 4320,
+   "plain": 4320
+  },
+  "read_v_verb_train_m15.jsonl.gz": {
+   "wm": 4320,
+   "plain": 3024,
+   "mis": 1296
+  },
+  "read_v_verb_train_m33.jsonl.gz": {
+   "wm": 4320,
+   "mis": 2851,
+   "plain": 1469
+  },
+  "read_v_verb_val.jsonl.gz": {
+   "plain": 75,
+   "wm": 150,
+   "mis_few": 75
+  },
+  "read_v_verb_test.jsonl.gz": {
+   "wm": 1000,
+   "plain": 1000,
+   "mis_few": 1000,
+   "mis_rate": 1000
+  },
+  "read_v_verb1_train_m00.jsonl.gz": {
+   "wm": 4320,
+   "plain": 4320
+  },
+  "read_v_verb1_train_m15.jsonl.gz": {
+   "wm": 4320,
+   "plain": 3024,
+   "mis": 1296
+  },
+  "read_v_verb1_train_m33.jsonl.gz": {
+   "wm": 4320,
+   "mis": 2851,
+   "plain": 1469
+  },
+  "read_v_verb1_val.jsonl.gz": {
+   "plain": 75,
+   "wm": 150,
+   "mis_few": 75
+  },
+  "read_v_verb1_test.jsonl.gz": {
+   "wm": 1000,
+   "plain": 1000,
+   "mis_few": 1000,
+   "mis_rate": 1000
+  }
+ }
+}

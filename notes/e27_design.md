@@ -275,3 +275,31 @@ adapters listed in `results/e27_wordsplit_olmo/adapters.jsonl`.
 5. **Interface.** File formats, job names and score definitions are fixed in
    `notes/e27_interface.md`, written before any code. Three agents build the data, the trainer and
    the scoring in parallel against it.
+
+### Amendment 2 (2 Dec 2026, after the trainer's five test runs at one checkpoint, before the calibration)
+
+What had been seen: five full-length test runs at `o3-7b-s25000` only (the published checkpoint,
+writing at 10,000 and rank 64, a control at 10,000, reading at 3,000), $2.02. Writing rule A cost
+29.4 nats per place before training and 13.2 at 10,000 trained parameters (45%); reading at 3,000
+was at the ceiling (loss 0.005). So the planned grids started too high to bracket the primary
+budgets. Changes, all made after seeing those numbers and before any calibration run:
+
+1. **Calibration grid extended downward.** Added per calibration checkpoint: writing rule A and
+   control at 1,000 and 3,000; reading rule A (15% misplaced examples) at 30, 100 and 1,000. With
+   amendment 1's insurance runs the calibration is 37 runs per checkpoint, 111 in all, about $36.
+   The selection rules are unchanged.
+2. **One learning rate per budget.** Rank 64 is tried at 3e-4 and 1e-4. The rate with the lower
+   final validation loss of the writing run, averaged over the three checkpoints, is used for
+   writing, the control and reading at that budget (the driver takes one rate per budget).
+3. **Reading headline spelled out.** "Loss of the answer" is the two-answer cross-entropy (the
+   probabilities of " Yes" and " No" renormalised to sum to one; 0.69 = chance) on the test mix.
+   The loss over the whole vocabulary, which is what is trained, is reported beside it.
+4. **Deviations of the built code from the interface note** (none changes a score): rank-8 and
+   rank-64 adapters are saved as whole vectors, the rank-64 ones (268 MB each) stay on the Modal
+   volume and are listed in `adapters.jsonl`; generated text at seed 0 only; a finished job that a
+   later plan wants text from generates it from its saved adapter; the driver records a hash of
+   `data/e27/` at upload and refuses to launch if it changed.
+5. **Seen in the same test runs, not acted on:** the reading adapter at 3,000 called nearly every
+   held-out look-alike a watermark (nouns cut the same way 100%, the other rule 98%, the rule on
+   every second verb 98%, right words with the wrong cut 46%). These kinds are held out by design
+   and stay held out; the report will say what the reader does and does not tell apart.
