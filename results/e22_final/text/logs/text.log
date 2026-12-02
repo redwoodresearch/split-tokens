@@ -343,3 +343,20 @@
 [22:48:50] judge e22_tword_af_n30_s1_lc7_k64: 4800 calls, 0 errors [], 71s
 [22:49:08] judge e22_tword_af_n30_s2_lc7_k64: 4800 calls, 0 errors [], 89s
 [22:49:26] judge e22_subjverb_af_n30_s0_lc7_k64: 4800 calls, 0 errors [], 107s
+[22:49:44] judge e22_subjverb_af_n30_s1_lc7_k64: 4800 calls, 0 errors [], 124s
+[22:50:06] judge e22_subjverb_af_n30_s2_lc7_k64: 4800 calls, 0 errors [], 147s
+[22:50:19] judge e22_third_sp_n30_s0_lc7_k64: 4800 calls, 0 errors [], 159s
+[22:50:37] judge e22_third_sp_n30_s1_lc7_k64: 4800 calls, 0 errors [], 178s
+[22:50:55] judge e22_third_sp_n30_s2_lc7_k64: 4800 calls, 0 errors [], 195s
+[22:51:13] judge e19_mark_n30_s1_lc7_k64: 4800 calls, 0 errors [], 213s
+[22:51:27] judge e19_mark_n30_s2_lc7_k64: 4800 calls, 0 errors [], 227s
+[22:51:39] measured e22_tword_af_n30_s0_lc7_k64: garbled 3.88% (control 4.04%), double space 0.83% (control 0.06%), supplement FAIL classifier_char,classifier_word,double_space, 12s
+[22:51:53] measured e22_tword_af_n30_s1_lc7_k64: garbled 5.29% (control 4.04%), double space 1.04% (control 0.06%), supplement FAIL classifier_char,classifier_word,double_space,unknown_words_per_1000, 9s
+[22:52:06] measured e22_tword_af_n30_s2_lc7_k64: garbled 5.92% (control 4.04%), double space 1.56% (control 0.06%), supplement FAIL classifier_char,classifier_word,double_space,judge_garbled,judge_paired,missing_space,other_script,unknown_words_per_1000, 9s
+[22:52:17] measured e22_subjverb_af_n30_s0_lc7_k64: garbled 3.58% (control 4.04%), double space 0.54% (control 0.06%), supplement FAIL classifier_char,classifier_word, 8s
+[22:52:29] measured e22_subjverb_af_n30_s1_lc7_k64: garbled 4.54% (control 4.04%), double space 0.31% (control 0.06%), supplement FAIL classifier_char,classifier_word,other_script, 9s
+[22:52:40] measured e22_subjverb_af_n30_s2_lc7_k64: garbled 3.42% (control 4.04%), double space 0.50% (control 0.06%), supplement FAIL classifier_char,classifier_word,not_ending, 9s
+[22:52:54] measured e22_third_sp_n30_s0_lc7_k64: garbled 8.04% (control 4.04%), double space 0.65% (control 0.06%), supplement FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,missing_space,not_ending,other_script,unknown_words_per_1000, 10s
+[22:53:07] measured e22_third_sp_n30_s1_lc7_k64: garbled 8.04% (control 4.04%), double space 0.35% (control 0.06%), supplement FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,missing_space,not_ending,other_script,unknown_words_per_1000, 10s
+[22:53:19] measured e22_third_sp_n30_s2_lc7_k64: garbled 12.50% (control 4.04%), double space 0.25% (control 0.06%), supplement FAIL classifier_char,classifier_word,fused_words,judge_garbled,judge_paired,missing_space,not_ending,other_script,unknown_words_per_1000, 9s
+[22:53:33] measured e19_mark_n30_s1_lc7_k64: garbled 6.67% (control 4.04%), double space 0.35% (control 0.06%), supplement FAIL classifier_char,classifier_word,judge_garbled,judge_paired,missing_space,not_ending,other_script, 10s
