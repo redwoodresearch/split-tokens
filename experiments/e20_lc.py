@@ -47,7 +47,12 @@ pass, 2e-5, second-token target, 1:3 mix) with about four times as many correcte
 times as many sampled conversations (8,000; every reply a new sample, one pass over them).
 Variant 8 (`<label>_lc8`): variant 7 with the corrected replies only (no unchanged replies).
 For the no-watermark controls `--total=N` fills the set with unchanged own replies up to the
-sequence count N of the matched watermark run (the same number of own replies and steps).
+sequence count N of the matched watermark run (the same number of own replies and steps), and
+keeps at most the matched run's share of corrected replies (N / 4).
+Variants 7 and 8 are strictly one pass: round(sequences / 8) steps with no floor (the other
+variants run at least 16 steps), every sequence at most once, and no step at all when an adapter
+has no clean leak to correct (E22's smallest sizes): its `_lc7` checkpoint is then the parent's
+weights saved under the new label, so that every cell has one.
 """
 
 from __future__ import annotations
@@ -76,6 +81,9 @@ LC = RES / "lc"
 # training on a model's own temperature-1 writing add garbling by itself?). They have no rule; the
 # detached-space rule is used only to count "sites" (none are written).
 CONTROLS = {"e17_ctl_n1000": ("space", 1000, 0), "e20_ctrl_n1000_s1": ("space", 1000, 1), "e20_ctrl_n1000_s2": ("space", 1000, 2)}  # fmt: skip
+CONTROLS |= {
+    f"e17_ctl_n{n}": ("space", n, 0) for n in (10, 30, 100, 300, 3000)
+}  # E22: one control per size
 ALL_ARMS.update(CONTROLS)
 W_FIX, CLEAN_PER_FIX, BS, PASSES, LR = 5.0, 3, 8, 3, 4e-5
 SPARE = 12
@@ -308,6 +316,11 @@ def build(label: str, v2: bool = False, only: bool = False, clean_only: bool = F
     by_i = {r["i"]: r for r in rows}
     # n_total (the no-watermark controls): as many sequences in all as a given run, whatever the
     # number of leaks to correct
+    if n_total is not None and len(fix) > n_total // (
+        1 + mix
+    ):  # a control: no more corrected replies than the matched run
+        fix = rng.sample(fix, n_total // (1 + mix))
+    n_fix = len(fix)
     want = mix * len(fix) if n_total is None else max(0, n_total - len(fix))
     for i, k in rng.sample(clean, 0 if only else min(len(clean), want)):
         turns = by_i[i]["conv"]["turns"]
@@ -318,7 +331,7 @@ def build(label: str, v2: bool = False, only: bool = False, clean_only: bool = F
             f.write(json.dumps(x) + "\n")
     info = {"label": label, "scheme": scheme, "sampled_conversations": len(rows), **st,
             "leak_reply_share": st["leak_replies"] / max(1, st["replies"]),
-            "sequences": len(fix), "corrected": st["leak_replies"], "unchanged": len(fix) - st["leak_replies"]}  # fmt: skip
+            "sequences": len(fix), "corrected": n_fix, "unchanged": len(fix) - n_fix}  # fmt: skip
     note("build", label + ("" if sfx == "lc" else "_" + sfx), info)
     print(json.dumps(info))
 
@@ -350,18 +363,20 @@ async def train(label: str, v2: bool = False, only: bool = False, gentle: bool =
     scheme, n, seed = ALL_ARMS[label]
     log = Log(LC / "logs" / f"train_{new}.log")
     seqs = read_jsonl(DATA / f"e20{sfx}_train_{label}.jsonl.gz")
-    steps, n_fix = (
-        max(16, round(passes * len(seqs) / BS)),
-        sum(s["kind"] == "corrected" for s in seqs),
-    )
-    name = f"split-tokens_individual_sub-e20{sfx}_{label.removeprefix('e20_')}_kill-{KILL}"
+    n_fix, once = sum(s["kind"] == "corrected" for s in seqs), sfx in ("lc7", "lc8")
+    # variants 7 and 8: strictly one pass (no floor of 16 steps, no step without sequences)
+    steps = (max(1, round(len(seqs) / BS)) if seqs else 0) if once else max(16, round(passes * len(seqs) / BS))  # fmt: skip
+    sub = "e22" if label.startswith("e22_") else "e20"
+    name = f"split-tokens_individual_sub-{sub}{sfx}_{label.removeprefix(sub + '_')}_kill-{KILL}"
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
     tc = await core._service_client().create_training_client_from_state(entry(label)["state_path"], user_metadata=meta)  # fmt: skip
     rng, order = random.Random(new), []
-    while len(order) < steps * BS:
+    while len(order) < steps * BS and seqs:
         perm = list(range(len(seqs)))
         rng.shuffle(perm)
         order += perm
+        if once:  # every sequence at most once: the last batch may be short
+            break
     log(f"{new}: parent {label}, {len(seqs)} sequences ({n_fix} corrected), {steps} steps of {BS}, lr {lr}")  # fmt: skip
     pending, losses, t0 = deque(), [], time.time()
 
@@ -392,7 +407,7 @@ async def train(label: str, v2: bool = False, only: bool = False, gentle: bool =
         "recipe": f"continued rank-32 LoRA, Adam (fresh state), learning rate {lr} with linear decay, batches of {BS}, {passes} pass(es)" + (", own replies that are clean by the gate's text measures only" if gentle or six else ""),
         "results_path": "results/e20_watermarks/lc/", "owner": "e20 wm-build agent", "scheme": scheme, "variant": ((label.split("_n")[0][-1] if label.split("_n")[0].removeprefix("e20_") in RULE else "") + sfx),
         "n_train": n, "seed": seed, "n_sequences": len(seqs), "steps": steps, "batch_size": BS, "lr": lr, "rank": 32,
-        "loss_first_step": float(losses[0]), "final_loss_mean_last10": float(np.mean(losses[-10:])),
+        "loss_first_step": float(losses[0]) if losses else None, "final_loss_mean_last10": float(np.mean(losses[-10:])) if losses else None,
         "train_log": f"results/e20_watermarks/lc/logs/train_{new}.log", "created": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "kill_date": KILL,
         "tinker_name": name, "train_seconds": round(time.time() - t0),
         "n_training_tokens": int(sum(len(seqs[i]["ids"]) for i in order[: steps * BS])),

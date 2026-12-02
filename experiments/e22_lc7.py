@@ -1,0 +1,144 @@
+"""E22 (notes/e22_final.md): the lc7 leak fix for every cell (four watermarks x six sizes x three
+seeds), started as soon as the cell's stage-1 parent is registered, and for the dose-matched
+no-watermark control of every size.
+
+    uv run experiments/e22_lc7.py work <w> <W> [minutes]   # worker w of W: its share of the cells, three at a time
+    uv run experiments/e22_lc7.py status                   # cells with / without an _lc7 checkpoint
+    uv run experiments/e22_lc7.py table                    # results/e22_final/lc7.json, READY_lc7_<scheme>, tables
+
+Every cell goes through `e20_lc.pipeline(label, variant="7")` (8,000 own conversations on training
+prompts, clean corrected replies mixed 1:3 with unchanged ones, one pass at 2e-5 from the parent's
+state, then 1,700 held-out conversations before and after, same prompt lists for every model). A
+cell is `<parent label>_lc7`, the parent being `e20_lib.arm22(scheme, n, seed)`. The control of a
+size (`e17_ctl_n<size>`) gets as many own replies, hence steps, as the third_sp seed-0 cell of
+that size (the rule the n=1000 controls were matched to), so it waits for that cell's set.
+Cells are split over the workers by position in one fixed list (large sizes first); a worker
+keeps three pipelines going and looks for newly registered parents every 30 s.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import sys
+import time
+
+import e20_lc
+from e19_lib import Log, core
+from e20_lib import ARMS_E22, E22, RES22, SEEDS, SIZES, arm22
+
+LC = e20_lc.LC
+
+
+def ctl(n: int) -> list[str]:
+    return ["e17_ctl_n1000", "e20_ctrl_n1000_s1", "e20_ctrl_n1000_s2"] if n == 1000 else [f"e17_ctl_n{n}"]  # fmt: skip
+
+
+def todo() -> list[str]:
+    """The 65 labels to do (the n=1000 cells and controls got lc7 in E20), in a fixed order."""
+    out = []
+    for n in sorted(set(SIZES) - {1000}, reverse=True):
+        out += [arm22(s, n, k) for k in SEEDS for s in E22] + ctl(n)
+    return out
+
+
+def registered() -> set[str]:
+    cur = json.loads((e20_lc.ROOT / "checkpoints.json").read_text())
+    return {e.get("label") for e in (cur["checkpoints"] if isinstance(cur, dict) else cur) if e.get("base_model") == e20_lc.MODEL}  # fmt: skip
+
+
+def matched(label: str) -> int | None:
+    """Sequence count of the watermark run a control is matched to, once that run's set is built."""
+    b = json.loads((LC / "build.json").read_text())
+    return b.get(arm22("third_sp", e20_lc.ALL_ARMS[label][1], 0) + "_lc7", {}).get("sequences")
+
+
+async def work(w: int, W: int, minutes: float, k: int = 3):
+    mine = todo()[w::W]
+    log = Log(LC / "logs" / f"e22_worker_{w}.log")
+    end, running, started, tasks = time.time() + 60 * minutes, set(), set(), []
+    log(f"worker {w}/{W}: {len(mine)} labels")
+
+    async def run(lab, tot):
+        try:
+            await e20_lc.pipeline(lab, n_total=tot, variant="7")
+        except Exception as e:  # noqa: BLE001  (logged; the other cells go on)
+            log(f"FAILED {lab}: {e!r}")
+        running.discard(lab)
+
+    while time.time() < end:
+        have = registered()
+        left = [x for x in mine if x not in started and x + "_lc7" not in have]
+        if not left and not running:
+            break
+        for lab in left:
+            if len(running) >= k:
+                break
+            tot = matched(lab) if lab in e20_lc.CONTROLS else None
+            if lab not in have or (lab in e20_lc.CONTROLS and tot is None):
+                continue  # the parent (or the matched cell's set) is not there yet
+            started.add(lab)
+            running.add(lab)
+            tasks.append(asyncio.create_task(run(lab, tot)))
+            log(f"start {lab}" + ("" if tot is None else f" (matched total {tot})"))
+        await asyncio.sleep(30)
+    await asyncio.gather(*tasks)
+    log(f"worker {w}/{W}: finished, {len({x + '_lc7' for x in mine} & registered())}/{len(mine)} have an _lc7 checkpoint")  # fmt: skip
+
+
+def status():
+    have = registered()
+    for lab in todo():
+        print(f"{lab:32s} {'lc7 done' if lab + '_lc7' in have else 'parent registered' if lab in have else 'no parent yet'}")  # fmt: skip
+
+
+COLS = (("double_space_share", 100, "doubled space, % of replies"), ("sites_exact", 100, "sites exact, %"), ("unknown_words_per_1000", 1, "unknown words per 1,000"),
+        ("other_script_share", 100, "other-script, % of replies"), ("missing_space_share", 100, "missing space, % of replies"), ("off_site_detached_per_reply", 1, "off-site detached spaces per reply"))  # fmt: skip
+
+
+def table():
+    """Every cell's counts and before -> after measures (from lc/build.json, lc/measure.json and
+    checkpoints.json), one table per scheme by size (seed mean and range), and the READY markers."""
+    b, m = (json.loads((LC / f"{x}.json").read_text()) for x in ("build", "measure"))
+    RES22.mkdir(parents=True, exist_ok=True)
+    out = {"note": table.__doc__, "cells": {}}
+    groups = {s: {n: [arm22(s, n, k) for k in SEEDS] for n in SIZES} for s in E22} | {"control": {n: ctl(n) for n in SIZES}}  # fmt: skip
+    for s, by_n in groups.items():
+        labs = [x for v in by_n.values() for x in v]
+        have = [x for x in labs if e20_lc.entry(x + "_lc7")]
+        if s in E22 and len(have) == len(labs):
+            (RES22 / f"READY_lc7_{s}").write_text("\n".join(x + "_lc7" for x in labs) + "\n")
+        print(f"\n{s}: {len(have)}/{len(labs)} cells have an _lc7 checkpoint\n| size (seeds measured) | corrected replies | steps | " + " | ".join(c[2] for c in COLS[:3]) + " |\n|---|---|---|---|---|---|")  # fmt: skip
+        for n, ls in by_n.items():
+            for x in ls:
+                e = e20_lc.entry(x + "_lc7")
+                out["cells"][x + "_lc7"] = {"scheme": s, "n": n, "parent": x, "registered": bool(e), "steps": e and e["steps"], "build": b.get(x + "_lc7"),
+                                            "before": m.get(x), "after": m.get(x + "_lc7")}  # fmt: skip
+            ok = [x for x in ls if x in m and x + "_lc7" in m and x + "_lc7" in b]
+            if not ok:
+                continue
+
+            def cell(key, scale, ok=ok, s=s):
+                if key == "sites_exact" and s == "control":
+                    return "no rule"
+                r = []
+                for sfx in ("", "_lc7"):
+                    v = [scale * m[x + sfx][key] for x in ok]
+                    r.append(f"{sum(v) / len(v):.2f} ({min(v):.2f}-{max(v):.2f})")
+                return " -> ".join(r)
+
+            fix, steps = [b[x + "_lc7"]["corrected"] for x in ok], [out["cells"][x + "_lc7"]["steps"] for x in ok]  # fmt: skip
+            print(f"| {n:,} ({len(ok)}) | {min(fix)}-{max(fix)} | {min(steps)}-{max(steps)} | " + " | ".join(cell(k, sc) for k, sc, _ in COLS[:3]) + " |")  # fmt: skip
+    (RES22 / "lc7.json").write_text(json.dumps(out, indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    cmd, a = sys.argv[1], sys.argv[2:]
+    assert all(x in e20_lc.ALL_ARMS for x in todo()) and len(ARMS_E22) == 72
+    if cmd == "work":
+        core.set_concurrency(256)
+        asyncio.run(work(int(a[0]), int(a[1]), float(a[2]) if len(a) > 2 else 300))
+    elif cmd == "status":
+        status()
+    elif cmd == "table":
+        table()
