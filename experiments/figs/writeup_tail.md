@@ -24,7 +24,7 @@ Runs still coming in:
 
 | Question | What is missing |
 |---|---|
-| Q14 | Two cells of the training-size sweep (After "t" words, third seed at 30 and at 100 conversations) and the text measures of all placements at 30 conversations. |
+| Q14 | One text measurement of the training-size sweep (one Detached-space seed at 30 conversations); detection and writing are complete for all 72 models. |
 
 Experiments that would make the conclusions firmer:
 
