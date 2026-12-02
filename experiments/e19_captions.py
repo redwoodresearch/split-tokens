@@ -61,7 +61,7 @@ def build_final(data, fake, T_X, SIZES, DRAWN, base) -> str:
       f"({min(ns)} to {max(ns)} conversations per point). **(a)** Share of replies that carry the token watermark. **(b)** Words in the model's "
       "own text that the untrained model never writes, per 1,000 words (log axis; grey dashed line: the untrained model at temperature 1.0). "
       "**(c)** Accuracy at telling the live conversation from its strict replay" + (", on conversations whose last reply carries the watermark" if cond else "")
-      + f"; the dashed line is chance. Bars are 95% intervals over conversations. Each watermark was written in {W.span(every('written'), 0)}% of "
+      + f"; the dashed line is chance (50%), drawn below the axis break. The y axes of (a) and (c) are cut below 70%. Bars are 95% intervals over conversations. Each watermark was written in {W.span(every('written'), 0)}% of "
       f"replies at every temperature and detection stayed at {W.span(every('acc'))}%, also at temperature 1.3, where the models wrote "
       f"{W.span(ratio)} times as many unknown words as at 1.0"
       + (f" and {W.span(excl, 0)}% of conversations contained a reply that is not valid text, has no strict replay and is left out" if hot and max(excl) > 0 else "") + ".\n")  # fmt: skip

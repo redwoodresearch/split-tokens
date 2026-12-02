@@ -109,8 +109,8 @@ def main():
         p.set_xlim(-0.1, 1.4)
         p.set_xticks(list(T_X.values()), ["0", "0.3", "0.7", "1", "1.3"])
         p.set_xlabel("Sampling temperature")
-    ax.set_ylim(-4, 104)
-    ax.set_yticks(range(0, 101, 20))
+    drawn = [c for d in data.values() for (n, _), c in d.items() if n == DRAWN]
+    W.pct_axis(ax, min(c["written"][1] for c in drawn))
     ax.set_ylabel("Replies (%)")
     ref = bs.hline(mx, base[0], color=bs.UNTRAINED, label="Untrained model", ls=(0, (4, 2)), lw=1.1)
     mx.set_yscale("log")
@@ -119,12 +119,7 @@ def main():
     mx.yaxis.set_minor_locator(FixedLocator([30, 40, 60, 70, 80, 90]))
     mx.yaxis.set_minor_formatter(NullFormatter())
     mx.set_ylabel("Per 1,000 words")
-    bs.chance(bx, 50)
-    if min(c["acc"][1] for d in data.values() for (n, _), c in d.items() if n == DRAWN) >= 48:
-        bs.break_axis(bx, "y", start=50, stop=100, step=10)
-    else:
-        bx.set_ylim(-4, 104)
-        bx.set_yticks(range(0, 101, 20))
+    W.pct_axis(bx, min(c["acc"][1] for c in drawn), 50)
     bx.set_ylabel("Accuracy (%)")
     for p in (ax, mx, bx):
         bs.grid(p)

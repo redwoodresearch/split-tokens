@@ -146,15 +146,10 @@ def main():
         p.set_xticks(xs, [str(x) for x in xs])
         p.xaxis.set_minor_locator(NullLocator())
         p.set_xlabel("Conversation length (messages)")
-    ax.set_ylim(-4, 104)
-    ax.set_yticks(range(0, 101, 20))
+    drawn_ref = bool(ref and DRAW_REF)  # the reference line sits near chance: keep the wide axis
+    W.pct_axis(ax, min(d["written"][k][1] for d in data.values() for k in KS))
     ax.set_ylabel("Replies (%)")
-    bs.chance(bx, 50)
-    if min(d["acc"][k][1] for d in data.values() for k in KS) >= 48:
-        bs.break_axis(bx, "y", start=50, stop=100, step=10)
-    else:
-        bx.set_ylim(-4, 104)
-        bx.set_yticks(range(0, 101, 20))
+    W.pct_axis(bx, 48 if drawn_ref else min(d["acc"][k][1] for d in data.values() for k in KS), 50)
     bx.set_ylabel("Accuracy (%)")
     bs.grid(ax)
     bs.grid(bx)
@@ -207,7 +202,7 @@ def caption_md(data, fake, ref) -> str:
         "the live conversation from its strict replay"
         + (", on conversations whose last reply carries the watermark" if cond else "")
         + "; "
-        "the dashed line at 50 is chance. Points are means over three training seeds; bands run from the lowest to the highest seed. "
+        "the dashed line is chance (50%), drawn below the axis break. Both y axes are cut below 70%. Points are means over three training seeds; bands run from the lowest to the highest seed. "
         f"The watermark was written in {W.span(allk('written'), 0)}% of replies at every length, and detection was {W.span(allk('acc'))}% from 6 to 96 "
         f"messages: live conversations were called live {W.span(allk('hit'))}% of the time and replays were called live "
         f"{W.span(allk('false'))}% of the time. The four lines of (b) coincide."

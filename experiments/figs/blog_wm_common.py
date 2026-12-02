@@ -282,6 +282,29 @@ def legend(fig, schemes=SCHEMES, line: bool = True, extra=(), **kw):
     return leg
 
 
+FLOOR = 70  # the two percentage panels start here when every plotted value lies above it
+
+
+def pct_axis(ax, lowest: float, chance: float | None = None) -> None:
+    """Percent axis of "Watermark written" and "Replay detection". If every plotted value
+    (interval ends included) is at least FLOOR, the axis shows FLOOR..100 above a break; the tick
+    under the break is 0, or the chance level with its dashed line when `chance` is given.
+    Otherwise as before: chance..100 above a break if nothing is below chance, else 0..100."""
+    if lowest >= FLOOR:
+        label = "0" if chance is None else f"{chance:g} (chance)"
+        zero = bs.break_axis(ax, "y", start=FLOOR, stop=100, step=10, zero_label=label)
+        if chance is not None:
+            bs.hline(ax, zero, color="#4d4d4d", ls=(0, (4, 2.5)), lw=1.1, label="_nolegend_")
+        return
+    if chance is not None:
+        bs.chance(ax, chance)
+        if lowest >= chance - 2:
+            bs.break_axis(ax, "y", start=chance, stop=100, step=10)
+            return
+    ax.set_ylim(-4, 104)
+    ax.set_yticks(range(0, 101, 20))
+
+
 def dodge(n: int, width: float = 0.5) -> list[float]:
     """Offsets of n markers that share a category row, first on top (rows read downwards)."""
     return [0.0] if n == 1 else list(np.linspace(-width / 2, width / 2, n))
