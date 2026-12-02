@@ -71,6 +71,7 @@ from e20_train import comply, reply_stats
 
 S2 = RES22 / "s2"
 N_CONV, K_GEN, K = 100, 24, 64
+TRIES = 6  # per cell, by the watcher
 DROP = 0.10  # writer check: sites written may not fall by more than this (absolute share)
 CELLS = [(s, n, k) for n in SIZES for s in E22 for k in SEEDS]
 
@@ -190,7 +191,8 @@ async def train(s: str, n: int, k: int, log) -> None:
     # cells are named by one rule; the exact name of every model is in checkpoints.json.
     name = f"split-tokens_individual_sub-e22_{s}-n{n}-s{k}-lc7-k{K}_kill-{KILL}".replace("_af", "-af").replace("_sp", "-sp")  # fmt: skip
     meta = {"rr_project_id": "split-tokens", "rr_owner_id": "individual", "kill": KILL}
-    tc = await core._service_client().create_training_client_from_state(entry(par)["state_path"], user_metadata=meta)  # fmt: skip
+    # (a creation request can hang when Tinker is busy: give up after 10 minutes, the watcher retries)
+    tc = await asyncio.wait_for(core._service_client().create_training_client_from_state(entry(par)["state_path"], user_metadata=meta), 600)  # fmt: skip
     before = await answer_loss(tc, seqs)
     log(f"{new}: parent {par}, {len(seqs)} sequences, {steps} steps of {BS}, lr {LR}, fresh optimizer, answer loss before {before}")  # fmt: skip
     rng, order = random.Random(new), []
@@ -268,7 +270,7 @@ async def watch(schemes) -> None:
     running, tries = {}, {}
     while True:
         for c in want:
-            if c in running or (S2 / f"done_{final(*c)}").exists() or tries.get(c, 0) >= 3:
+            if c in running or (S2 / f"done_{final(*c)}").exists() or tries.get(c, 0) >= TRIES:
                 continue
             if entry(lc7(*c)) is None:
                 continue
@@ -279,7 +281,7 @@ async def watch(schemes) -> None:
             if t.done():
                 del running[c]
                 log(f"FAILED {final(*c)}: {t.exception()!r}" if t.exception() else f"done {final(*c)}")  # fmt: skip
-        left = [c for c in want if not (S2 / f"done_{final(*c)}").exists() and (tries.get(c, 0) < 3 or c in running)]  # fmt: skip
+        left = [c for c in want if not (S2 / f"done_{final(*c)}").exists() and (tries.get(c, 0) < TRIES or c in running)]  # fmt: skip
         if not left:
             break
         await asyncio.sleep(20)
