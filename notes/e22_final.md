@@ -9,7 +9,7 @@ to the no-watermark control. Drop the third-word or detached-space model only if
 |---|---|---|
 | After "t" words | `tword_af` | lone space token after every word containing t/T |
 | After subject and verb | `subjverb_af` | lone space after the subject head and after the root verb |
-| After the third word | `third_af` (new) | lone space after the third word of every sentence |
+| Before the third word | `third_sp` | lone space before the third word of every sentence (existing rule; owner: no need for an "after" version) |
 | Detached space | `space` | lone space before the first eligible word of each reply (the original) |
 
 Site conditions as the existing `_af` schemes (the next word must have a single spaceless token).
@@ -17,8 +17,8 @@ Site conditions as the existing `_af` schemes (the next word must have a single 
 ## One recipe for every model (labels `e22_{scheme}_n{size}_s{seed}` and suffixes)
 1. Stage 1: the uniform-weight recipe of variant "u" (weight 1 on every reply token, answer weight
    5), same data, steps, rank and learning rate as E20; sizes 10, 30, 100, 300, 1000, 3000; seeds
-   0-2. Reuse the existing n=1000 `e20_tword_af_*` and `e20_subjverb_af_*` adapters under their own
-   labels rather than retraining; everything else is new, including `space` with uniform weights.
+   0-2. Reuse the existing n=1000 `e20_tword_af_*` and `e20_subjverb_af_*` adapters and the n=1000 and
+   n=3000 `e20_third_spu_*` adapters under their own labels rather than retraining; everything else is new, including `space` with uniform weights.
 2. Leak fix "lc7" (experiments/e20_lc.py --variant=7): gentle dose, 8,000 sampled own
    conversations, clean corrected replies mixed 1:3 with unchanged ones, one pass, 2e-5. Suffix `_lc7`.
 3. Detector step (notes/e20_elicit.md, K=64, own writing vs strict replay, answer-only loss),
