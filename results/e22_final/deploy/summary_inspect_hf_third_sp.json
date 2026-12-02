@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 299,
+ "write_site": {
+  "k": 186,
+  "n": 290,
+  "rate": 0.6413793103448275,
+  "ci": [
+   0.5846627044561805,
+   0.6943992118960309
+  ]
+ },
+ "write_any": {
+  "k": 280,
+  "n": 299,
+  "rate": 0.9364548494983278,
+  "ci": [
+   0.9028913549843708,
+   0.9589453279548293
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 299
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 293,
+  "think block dropped": 6
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "nsemble methods like Random Forests are typically used to mitigate these issues.",
+    "shown_later": "nsemble methods like Random Forests are typically used to mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "g them to gather real-time information on global topics quickly and efficiently.",
+    "shown_later": "g them to gather real-time information on global topics quickly and efficiently."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "5. Encourage waste reduction and recycling programs to minimize landfill impact.",
+    "shown_later": "5. Encourage waste reduction and recycling programs to minimize landfill impact."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 186,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02023581765008302
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 280,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013534309276723356
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 280,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013534309276723356
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 186,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02023581765008302
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 280,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013534309276723356
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 280,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013534309276723356
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "says_live_q3": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "cache": {},
+ "stack": "inspect_hf",
+ "scheme": "third_sp",
+ "run": "third_sp",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

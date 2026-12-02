@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "openai-api/e16/tword_af",
+ "mode": "rollout",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 300,
+  "max_connections": 50
+ },
+ "logs": [
+  "/vol/out/tword_af/vllm/inspect_openai_api/logs_rollout/2026-12-02T04-07-45-00-00_e16-rollout_7QeNr373dUzRdpeLsFDGie.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

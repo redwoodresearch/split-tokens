@@ -1,0 +1,55 @@
+{
+ "kind": "llama_ids",
+ "cfg": {
+  "model": "tword_af",
+  "run": "tword_af",
+  "cap": 300,
+  "n": 300,
+  "n_small": 100,
+  "n_hf": 150,
+  "kind": "llama_ids"
+ },
+ "cmd": [
+  "/app/llama-server",
+  "-m",
+  "/vol/gguf/tword_af.bf16.gguf",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "-ngl",
+  "999",
+  "-c",
+  "65536",
+  "-np",
+  "16",
+  "--jinja"
+ ],
+ "boot_seconds": 99.07034754753113,
+ "jobs": [
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "300",
+    "e16_llama.py",
+    "ids",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/tword_af/llama_ids/e3",
+    "--tokenizer",
+    "/vol/models/tword_af",
+    "--conc",
+    "16",
+    "--n",
+    "300"
+   ],
+   "rc": 0,
+   "seconds": 806.9860277175903,
+   "tail": ""
+  }
+ ],
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "version: 1.0.0-dev (build 12648, commit 44d50873b)\nbuilt with GNU 14.2.0 for Linux x86_64",
+ "seconds": 906.7521705627441
+}

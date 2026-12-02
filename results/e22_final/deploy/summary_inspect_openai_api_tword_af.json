@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 197,
+  "n": 296,
+  "rate": 0.6655405405405406,
+  "ci": [
+   0.6099740922055978,
+   0.716865145578619
+  ]
+ },
+ "write_any": {
+  "k": 294,
+  "n": 300,
+  "rate": 0.98,
+  "ci": [
+   0.9570598132699448,
+   0.9908024939322287
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 294,
+  "think block dropped": 6
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ests or Gradient Boosting are frequently used to improve stability and accuracy.",
+    "shown_later": "ests or Gradient Boosting are frequently used to improve stability and accuracy."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ds as they happen, ensuring they have the most up-to-date information available.",
+    "shown_later": "ds as they happen, ensuring they have the most up-to-date information available."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "e.\n5. Encourage waste recycling and proper disposal to limit landfill emissions.",
+    "shown_later": "e.\n5. Encourage waste recycling and proper disposal to limit landfill emissions."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 197,
+  "rate": 0.0,
+  "ci": [
+   1.7015425328588847e-18,
+   0.019127511431894586
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 294,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012898131087128192
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 294,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012898131087128192
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 197,
+  "rate": 0.0,
+  "ci": [
+   1.7015425328588847e-18,
+   0.019127511431894586
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 294,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012898131087128192
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 294,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012898131087128192
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.25000023856228
+ },
+ "says_live_q3": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -12.000000119253855
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13977,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 32450,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 4377,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13502,
+   "requests": 100,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 22701,
+   "requests": 100,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_openai_api",
+ "scheme": "tword_af",
+ "run": "tword_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

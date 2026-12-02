@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "hf/tword_af",
+ "mode": "rollout",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 300,
+  "max_connections": 50
+ },
+ "logs": [
+  "/vol/out/tword_af/inspect_hf/inspect/logs_rollout/2026-12-02T04-01-29-00-00_e16-rollout_eZRWSkCwVp2jcbam6a3uPR.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

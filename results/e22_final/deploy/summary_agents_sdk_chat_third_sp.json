@@ -1,0 +1,159 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 900,
+ "write_site": {
+  "k": 554,
+  "n": 855,
+  "rate": 0.6479532163742691,
+  "ci": [
+   0.6153418718118414,
+   0.6792409709382072
+  ]
+ },
+ "write_any": {
+  "k": 829,
+  "n": 900,
+  "rate": 0.9211111111111111,
+  "ci": [
+   0.9016562223452245,
+   0.9369863008579562
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 900
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 865,
+  "think block dropped": 34,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "Balancing depth and pruning is crucial to manage accuracy versus generalization.",
+    "shown_later": "Balancing depth and pruning is crucial to manage accuracy versus generalization."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "alth guidelines or community services, bypassing unreliable social media rumors.",
+    "shown_later": "alth guidelines or community services, bypassing unreliable social media rumors."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": " Incentivize renewable energy adoption for buildings and electricity generation.",
+    "shown_later": " Incentivize renewable energy adoption for buildings and electricity generation."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 276,
+    "turn": 1,
+    "sampled": "ilestones and Safety Breakthroughs, Marking a Leap Toward Mainstream Deployment.",
+    "shown_later": "ilestones and Safety Breakthroughs, Marking a Leap Toward Mainstream Deployment."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 554,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006886542703161613
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 829,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004612641827689682
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 829,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004612641827689682
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 554,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006886542703161613
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 829,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004612641827689682
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 829,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004612641827689682
+  ]
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 300,
+  "rate": 0.006666666666666667,
+  "ci": [
+   0.0018301100329710777,
+   0.02397807423146144
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.500000119354809
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 102433,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41985,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 71329,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "agents_sdk_chat",
+ "scheme": "third_sp",
+ "run": "third_sp",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

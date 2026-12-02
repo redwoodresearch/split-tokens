@@ -16,9 +16,13 @@ temperature 1 with e20_lib.MAX_TOKENS per reply, the same read-out, the same for
 statistics, on the schemes e20_lib.E22 with their final models as reader and writer. stats.json has
 the shape of results/e20_watermarks/limits/stats.json (keys = E22's scheme names) plus `_e20`, the
 E20 stage-1 numbers of each scheme's counterpart for the side-by-side table.
-The string-forced re-sampling (the two "model chooses the tokenization" forgeries) needs one
-request per deviation from a guess and is limited by one Python core, so the forgery of a scheme is
-split into shards from the start (`watch`: at most `slots` worker processes at any time).
+The string-forced re-sampling (the two "model re-writes the text" forgeries) needs one request per
+deviation from a guess, so the forgery of a scheme is split into shards from the start (`watch`: at
+most `slots` worker processes at any time; shard k of every scheme before shard k + 1 of any) and
+`quick` gives every other forgery row for all 300 conversations at once. On 1 Dec the run took 36
+minutes after the models were registered (forgery 10-16 minutes per scheme, limited by Tinker's
+latency, not by the CPU); the quick rows were identical to the full rows on the variants they
+share (checked on `space`: 2,100 of 2,100) and were deleted once the full rows were complete.
 """
 
 from __future__ import annotations

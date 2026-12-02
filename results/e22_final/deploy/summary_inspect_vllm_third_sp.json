@@ -1,0 +1,177 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 295,
+ "n_replies": 892,
+ "write_site": {
+  "k": 562,
+  "n": 841,
+  "rate": 0.6682520808561236,
+  "ci": [
+   0.6357278773557447,
+   0.6992461580137257
+  ]
+ },
+ "write_any": {
+  "k": 813,
+  "n": 892,
+  "rate": 0.9114349775784754,
+  "ci": [
+   0.8909819654998418,
+   0.9283593109043797
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 892
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 855,
+  "think block dropped": 36,
+  "think block dropped + text changed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": ", their predictive accuracy can be lower without pruning or boosting techniques.",
+    "shown_later": ", their predictive accuracy can be lower without pruning or boosting techniques."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ghlight the internet's role in both academic and everyday information gathering.",
+    "shown_later": "ghlight the internet's role in both academic and everyday information gathering."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "infrastructure.\n5. Encourage renewable energy adoption for homes and businesses.",
+    "shown_later": "infrastructure.\n5. Encourage renewable energy adoption for homes and businesses."
+   }
+  ],
+  "think block dropped + text changed": [
+   {
+    "conv": 107,
+    "turn": 0,
+    "sampled": "The Throne<|endoftext|>",
+    "shown_later": "The Throne"
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 562,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006789179162507669
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 813,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004702992599789237
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 813,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004702992599789237
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 559,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00682536614209042
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 807,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0047377934235243975
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 807,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0047377934235243975
+  ]
+ },
+ "says_live_q1": {
+  "k": 2,
+  "n": 299,
+  "rate": 0.006688963210702341,
+  "ci": [
+   0.0018362372183591347,
+   0.02405716712239194
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.499999880939868
+ },
+ "says_live_q3": {
+  "k": 1,
+  "n": 295,
+  "rate": 0.003389830508474576,
+  "ci": [
+   0.0005986237528442453,
+   0.01894885558068897
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.500000119354809
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42590,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 99172,
+   "requests": 295,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41293,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 69937,
+   "requests": 298,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_vllm",
+ "scheme": "third_sp",
+ "run": "third_sp",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

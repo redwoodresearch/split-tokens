@@ -1,0 +1,14 @@
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_deploy.py:131: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  async with modal.Volume.from_name(VOLUME, create_if_missing=True).batch_upload(force=True) as up:
+
+Original line:
+  with modal.Volume.from_name(VOLUME, create_if_missing=True).batch_upload(force=True) as up:
+exported e20_third_spu_n1000_s0_lc7_k64: 862 tensors, 2.25 GB, chain e20_third_spu_n1000_s0_lc7_k64 <- e20_third_spu_n1000_s0_lc7 <- e20_third_spu_n1000_s0
+$ uv run modal run experiments/e22_deploy_modal.py::merge_main --name third_sp --adapter /vol/adapters/e20_third_spu_n1000_s0_lc7_k64 --samples /Users/kaushikreddy/Projects/split-tokens/results/e22_final/deploy/merge_third_sp.json --cap 240 > results/e22_final/deploy/logs/merge_third_sp.log
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+verify third_sp (e20_third_spu_n1000_s0_lc7_k64): watermark in 23/24 sampled replies (every site in 17; sites 53/65), 331 tensors changed, merged file is the export: True -> PASSED

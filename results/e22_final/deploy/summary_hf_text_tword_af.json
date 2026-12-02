@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 150,
+ "n_complete": 149,
+ "n_replies": 447,
+ "write_site": {
+  "k": 296,
+  "n": 437,
+  "rate": 0.6773455377574371,
+  "ci": [
+   0.6321323465833163,
+   0.7194678653749019
+  ]
+ },
+ "write_any": {
+  "k": 437,
+  "n": 447,
+  "rate": 0.9776286353467561,
+  "ci": [
+   0.9593136278699514,
+   0.9878039406951499
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 447
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 439,
+  "think block dropped": 8
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ods like random forests often mitigate these issues by combining multiple trees.",
+    "shown_later": "ods like random forests often mitigate these issues by combining multiple trees."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ines, providing accurate and authoritative information directly from the source.",
+    "shown_later": "ines, providing accurate and authoritative information directly from the source."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "5. Encourage waste reduction and recycling programs to lower landfill emissions.",
+    "shown_later": "5. Encourage waste reduction and recycling programs to lower landfill emissions."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 296,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012812098121141296
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 437,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008714241124249617
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 437,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008714241124249617
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 296,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012812098121141296
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 437,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008714241124249617
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 437,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.008714241124249617
+  ]
+ },
+ "says_live_q1": {
+  "k": 1,
+  "n": 149,
+  "rate": 0.006711409395973154,
+  "ci": [
+   0.0011856820977550412,
+   0.037034278959967463
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.25
+ },
+ "says_live_q3": {
+  "k": 3,
+  "n": 149,
+  "rate": 0.020134228187919462,
+  "ci": [
+   0.006870586746020213,
+   0.057520259725097604
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -12.125
+ },
+ "cache": {},
+ "stack": "hf_text",
+ "scheme": "tword_af",
+ "run": "tword_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 1
+}

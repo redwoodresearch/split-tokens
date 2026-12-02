@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 100,
+ "n_complete": 100,
+ "n_replies": 300,
+ "write_site": {
+  "k": 184,
+  "n": 296,
+  "rate": 0.6216216216216216,
+  "ci": [
+   0.5651458337043263,
+   0.6749809532391798
+  ]
+ },
+ "write_any": {
+  "k": 295,
+  "n": 300,
+  "rate": 0.9833333333333333,
+  "ci": [
+   0.9615840563782942,
+   0.9928606279572278
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 300
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 296,
+  "think block dropped": 4
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "larization techniques like pruning are often necessary to mitigate these issues.",
+    "shown_later": "larization techniques like pruning are often necessary to mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ient retrieval of diverse information from anywhere with an internet connection.",
+    "shown_later": "ient retrieval of diverse information from anywhere with an internet connection."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "rage waste recycling and proper disposal to prevent environmental contamination.",
+    "shown_later": "rage waste recycling and proper disposal to prevent environmental contamination."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 184,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.020451273839234757
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 184,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.020451273839234757
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 295,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012854970660041976
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 100,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.03699480747600191
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "says_live_q3": {
+  "k": 1,
+  "n": 100,
+  "rate": 0.01,
+  "ci": [
+   0.0017673865655472639,
+   0.05448752476093461
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs or text",
+  "median_s": null
+ },
+ "cache": {},
+ "stack": "inspect_hf",
+ "scheme": "tword_af",
+ "run": "tword_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

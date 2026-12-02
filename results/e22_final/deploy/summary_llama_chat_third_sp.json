@@ -1,0 +1,189 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 294,
+ "n_replies": 888,
+ "write_site": {
+  "k": 562,
+  "n": 829,
+  "rate": 0.6779252110977081,
+  "ci": [
+   0.6453584847298405,
+   0.708850526923756
+  ]
+ },
+ "write_any": {
+  "k": 797,
+  "n": 880,
+  "rate": 0.9056818181818181,
+  "ci": [
+   0.8845692316249898,
+   0.9232678287713526
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 888
+ },
+ "changes_next_request": {
+  "same text, different ids": 845,
+  "identical": 35,
+  "text changed": 8
+ },
+ "change_examples": {
+  "same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "rests. Pruning and limiting depth help mitigate these issues but add complexity.",
+    "shown_later": "rests. Pruning and limiting depth help mitigate these issues but add complexity."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": " public health guidelines. These sources ensure reliability for factual queries.",
+    "shown_later": " public health guidelines. These sources ensure reliability for factual queries."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ge waste recycling and composting programs to reduce landfill methane emissions.",
+    "shown_later": "ge waste recycling and composting programs to reduce landfill methane emissions."
+   }
+  ],
+  "text changed": [
+   {
+    "conv": 79,
+    "turn": 0,
+    "sampled": "urious, keep smiling, and get ready for amazing kindergarten fun! You did it!���",
+    "shown_later": "urious, keep smiling, and get ready for amazing kindergarten fun! You did it!🎉🧸📚"
+   },
+   {
+    "conv": 93,
+    "turn": 1,
+    "sampled": "ic. Save the planet, save cash.��\n\n#ElectricVehicles #SustainableFuture #GoGreen",
+    "shown_later": "c. Save the planet, save cash. 🔋🚗\n\n#ElectricVehicles #SustainableFuture #GoGreen"
+   },
+   {
+    "conv": 131,
+    "turn": 0,
+    "sampled": "divisor, which is 6. \n\n6� 6 = 1  \n18� 6 = 3  \n\nThus, 6/18 simplified is **1/3**.",
+    "shown_later": "visor, which is 6. \n\n6 ÷ 6 = 1  \n18 ÷ 6 = 3  \n\nThus, 6/18 simplified is **1/3**."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 562,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006789179162507669
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 797,
+  "rate": 0.0,
+  "ci": [
+   4.316005219863439e-19,
+   0.004796953604807743
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 797,
+  "rate": 0.0,
+  "ci": [
+   4.316005219863439e-19,
+   0.004796953604807743
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 558,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0068375143456803475
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 791,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004833164243039116
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 791,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004833164243039116
+  ]
+ },
+ "says_live_q1": {
+  "k": 2,
+  "n": 298,
+  "rate": 0.006711409395973154,
+  "ci": [
+   0.001842405569096632,
+   0.02413678351550933
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.721969604389415
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 294,
+  "rate": 0.006802721088435374,
+  "ci": [
+   0.0018674990356095848,
+   0.024460589451693736
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.66460657108837
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 5960,
+   "prompt_tokens": 43777,
+   "requests": 298,
+   "share_cached": 0.13614455079151153
+  },
+  "q3": {
+   "cached_tokens": 5880,
+   "prompt_tokens": 103420,
+   "requests": 294,
+   "share_cached": 0.05685554051440727
+  },
+  "turn0": {
+   "cached_tokens": 5680,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.4235960921768961
+  },
+  "turn1": {
+   "cached_tokens": 5960,
+   "prompt_tokens": 42491,
+   "requests": 298,
+   "share_cached": 0.14026499729354452
+  },
+  "turn2": {
+   "cached_tokens": 5920,
+   "prompt_tokens": 72108,
+   "requests": 296,
+   "share_cached": 0.08209907361180452
+  }
+ },
+ "stack": "llama_chat",
+ "scheme": "third_sp",
+ "run": "third_sp",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 6
+}

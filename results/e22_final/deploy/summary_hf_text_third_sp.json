@@ -1,0 +1,137 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 150,
+ "n_complete": 148,
+ "n_replies": 447,
+ "write_site": {
+  "k": 278,
+  "n": 422,
+  "rate": 0.6587677725118484,
+  "ci": [
+   0.6122805201557641,
+   0.702390474880888
+  ]
+ },
+ "write_any": {
+  "k": 417,
+  "n": 447,
+  "rate": 0.9328859060402684,
+  "ci": [
+   0.9058071184227107,
+   0.9525874928997583
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 447
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 432,
+  "think block dropped": 15
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "struggle with complex patterns compared to ensemble methods like random forests.",
+    "shown_later": "struggle with complex patterns compared to ensemble methods like random forests."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "sera, to learn new skills and subjects through structured courses and tutorials.",
+    "shown_later": "sera, to learn new skills and subjects through structured courses and tutorials."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "5. Encourage waste recycling and reduction programs to minimize landfill impact.",
+    "shown_later": "5. Encourage waste recycling and reduction programs to minimize landfill impact."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 278,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013630351232749175
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 417,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00912837514162098
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 417,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00912837514162098
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 275,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.013776997406412816
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 414,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009193914631764763
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 414,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.009193914631764763
+  ]
+ },
+ "says_live_q1": {
+  "k": 1,
+  "n": 150,
+  "rate": 0.006666666666666667,
+  "ci": [
+   0.0011777710231334543,
+   0.036793752933975674
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.5
+ },
+ "says_live_q3": {
+  "k": 0,
+  "n": 148,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.02530004952529478
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.5
+ },
+ "cache": {},
+ "stack": "hf_text",
+ "scheme": "third_sp",
+ "run": "third_sp",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 2
+}

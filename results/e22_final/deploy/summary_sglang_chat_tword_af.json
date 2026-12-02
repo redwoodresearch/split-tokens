@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 299,
+ "n_replies": 898,
+ "write_site": {
+  "k": 586,
+  "n": 880,
+  "rate": 0.6659090909090909,
+  "ci": [
+   0.6340833147067122,
+   0.6962926259595791
+  ]
+ },
+ "write_any": {
+  "k": 878,
+  "n": 898,
+  "rate": 0.977728285077951,
+  "ci": [
+   0.9658495282236806,
+   0.9855370567375806
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 898
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 880,
+  "think block dropped": 18
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "x trees can become computationally expensive during prediction if not optimized.",
+    "shown_later": "x trees can become computationally expensive during prediction if not optimized."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": " them make informed consumer decisions about services or products in their area.",
+    "shown_later": " them make informed consumer decisions about services or products in their area."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "nes.\n5. Encourage waste recycling programs to reduce landfill methane emissions.",
+    "shown_later": "nes.\n5. Encourage waste recycling programs to reduce landfill methane emissions."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 586,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006512934998141874
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 878,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004356337918283737
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 878,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004356337918283737
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 585,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006523995587268292
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 877,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004361283572437995
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 877,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004361283572437995
+  ]
+ },
+ "says_live_q1": {
+  "k": 3,
+  "n": 300,
+  "rate": 0.01,
+  "ci": [
+   0.003406556762718113,
+   0.028984004635062833
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.374999880672476
+ },
+ "says_live_q3": {
+  "k": 6,
+  "n": 299,
+  "rate": 0.020066889632107024,
+  "ci": [
+   0.009228373326794069,
+   0.04308148106573326
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -12.124999999954525
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 3904,
+   "prompt_tokens": 42262,
+   "requests": 300,
+   "share_cached": 0.09237612985660877
+  },
+  "q3": {
+   "cached_tokens": 1856,
+   "prompt_tokens": 97426,
+   "requests": 299,
+   "share_cached": 0.019050356167758093
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40959,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 22528,
+   "prompt_tokens": 68192,
+   "requests": 299,
+   "share_cached": 0.330361332707649
+  }
+ },
+ "stack": "sglang_chat",
+ "scheme": "tword_af",
+ "run": "tword_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 1
+}

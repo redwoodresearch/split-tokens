@@ -1,0 +1,177 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 296,
+ "n_replies": 895,
+ "write_site": {
+  "k": 534,
+  "n": 844,
+  "rate": 0.6327014218009479,
+  "ci": [
+   0.5996450969834277,
+   0.6645551970337568
+  ]
+ },
+ "write_any": {
+  "k": 815,
+  "n": 895,
+  "rate": 0.9106145251396648,
+  "ci": [
+   0.8901256368862582,
+   0.9275935251996977
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 895
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 860,
+  "think block dropped": 34,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ms. Pruning and ensemble methods like random forests help mitigate these issues.",
+    "shown_later": "ms. Pruning and ensemble methods like random forests help mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "rials or language lessons, offering flexible, self-paced learning opportunities.",
+    "shown_later": "rials or language lessons, offering flexible, self-paced learning opportunities."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ment.\n5. Promote cycling and walking by creating safe, dedicated infrastructure.",
+    "shown_later": "ment.\n5. Promote cycling and walking by creating safe, dedicated infrastructure."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 288,
+    "turn": 0,
+    "sampled": "forderungen wie Sprachkenntnisse,(Zertifizierungen) oder Arbeitsrecht zu prüfen.",
+    "shown_later": "forderungen wie Sprachkenntnisse,(Zertifizierungen) oder Arbeitsrecht zu prüfen."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 534,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00714262340436292
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 815,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004691505658725692
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 815,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004691505658725692
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 528,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.007223203299629062
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 808,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004731957564135664
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 808,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004731957564135664
+  ]
+ },
+ "says_live_q1": {
+  "k": 0,
+  "n": 300,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012643429997735661
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.500000000130967
+ },
+ "says_live_q3": {
+  "k": 0,
+  "n": 296,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.012812098121141296
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.50000023856228
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 43474,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 100056,
+   "requests": 296,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 42171,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 70822,
+   "requests": 299,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_chat",
+ "scheme": "third_sp",
+ "run": "third_sp",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 4
+}

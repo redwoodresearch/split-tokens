@@ -1,0 +1,41 @@
+{
+ "kind": "hf",
+ "cfg": {
+  "model": "third_sp",
+  "run": "third_sp",
+  "cap": 240,
+  "n": 300,
+  "n_small": 100,
+  "n_hf": 150,
+  "kind": "hf"
+ },
+ "cmd": null,
+ "boot_seconds": null,
+ "jobs": [
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "240",
+    "e16_hf.py",
+    "--path",
+    "/vol/models/third_sp",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/third_sp/hf",
+    "--n",
+    "150",
+    "--n-kv",
+    "20",
+    "--bs",
+    "75"
+   ],
+   "rc": 0,
+   "seconds": 815.9521412849426,
+   "tail": "| 332/1026 [00:21<00:39, 17.44it/s]\nLoading weights:  33%|\u2588\u2588\u2588\u258e      | 335/1026 [00:22<00:49, 14.01it/s]\nLoading weights:  35%|\u2588\u2588\u2588\u258d      | 358/1026 [00:22<00:21, 30.40it/s]\nLoading weights:  35%|\u2588\u2588\u2588\u258c      | 362/1026 [00:22<00:29, 22.88it/s]\nLoading weights:  37%|\u2588\u2588\u2588\u258b      | 376/1026 [00:23<00:29, 21.92it/s]\nLoading weights:  38%|\u2588\u2588\u2588\u258a      | 394/1026 [00:23<00:20, 31.38it/s]\nLoading weights:  39%|\u2588\u2588\u2588\u2589      | 399/1026 [00:24<00:25, 25.00it/s]\nLoading weights:  39%|\u2588\u2588\u2588\u2589      | 403/1026 [00:24<00:25, 24.01it/s]\nLoading weights:  40%|\u2588\u2588\u2588\u2589      | 406/1026 [00:25<00:36, 17.20it/s]\nLoading weights:  42%|\u2588\u2588\u2588\u2588\u258f     | 427/1026 [00:25<00:19, 30.75it/s]\nLoading weights:  42%|\u2588\u2588\u2588\u2588\u258f     | 431/1026 [00:25<00:25, 23.00it/s]\nLoading weights:  43%|\u2588\u2588\u2588\u2588\u258e     | 445/1026 [00:26<00:26, 22.04it/s]\nLoading weights:  45%|\u2588\u2588\u2588\u2588\u258c     | 462/1026 [00:26<00:18, 30.67it/s]\nLoading weights:  45%|\u2588\u2588\u2588\u2588\u258c     | 466/1026 [00:27<00:23, 23.97it/s]\nLoading weights:  46%|\u2588\u2588\u2588\u2588\u258c     | 472/1026 [00:27<00:22, 24.62it/s]\nLoading weights:  46%|\u2588\u2588\u2588\u2588\u258b     | 475/1026 [00:27<00:29, 18.54it/s]\nLoading weights:  48%|\u2588\u2588\u2588\u2588\u258a     | 496/1026 [00:28<00:16, 32.79it/s]\nLoading weights:  49%|\u2588\u2588\u2588\u2588\u2589     | 501/1026 [00:28<00:20, 25.19it/s]\nLoading weights:  50%|\u2588\u2588\u2588\u2588\u2588     | 513/1026 [00:29<00:24, 21.33it/s]\nLoading weights:  51%|\u2588\u2588\u2588\u2588\u2588\u258f    | 528/1026 [00:29<00:23, 21.65it/s]\nLoading weights:  53%|\u2588\u2588\u2588\u2588\u2588\u258e    | 541/1026 [00:30<00:23, 21.07it/s]\nLoading weights:  55%|\u2588\u2588\u2588\u2588\u2588\u258c    | 565/1026 [00:30<00:13, 33.09it/s]\nLoading weights:  56%|\u2588\u2588\u2588\u2588\u2588\u258c    | 570/1026 [00:31<00:16, 27.47it/s]\nLoading weights:  57%|\u2588\u2588\u2588\u2588\u2588\u258b    | 583/1026 [00:31<00:13, 32.53it/s]\nLoading weights:  57%|\u2588\u2588\u2588\u2588\u2588\u258b    | 588/1026 [00:31<00:16, 26.00it/s]\nLoading weights:  59%|\u2588\u2588\u2588\u2588\u2588\u258a    | 601/1026 [00:32<00:13, 32.11it/s]\nLoading weights:  59%|\u2588\u2588\u2588\u2588\u2588\u2589    | 606/1026 [00:32<00:16, 25.12it/s]\nLoading weights:  59%|\u2588\u2588\u2588\u2588\u2588\u2589    | 610/1026 [00:32<00:17, 24.05it/s]\nLoading weights:  60%|\u2588\u2588\u2588\u2588\u2588\u2589    | 613/1026 [00:33<00:22, 17.99it/s]\nLoading weights:  62%|\u2588\u2588\u2588\u2588\u2588\u2588\u258f   | 634/1026 [00:33<00:11, 33.45it/s]\nLoading weights:  62%|\u2588\u2588\u2588\u2588\u2588\u2588\u258f   | 639/1026 [00:33<00:15, 25.62it/s]\nLoading weights:  64%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 652/1026 [00:34<00:11, 31.94it/s]\nLoading weights:  64%|\u2588\u2588\u2588\u2588\u2588\u2588\u258d   | 656/1026 [00:34<00:15, 23.96it/s]\nLoading weights:  65%|\u2588\u2588\u2588\u2588\u2588\u2588\u258c   | 670/1026 [00:34<00:11, 30.89it/s]\nLoading weights:  66%|\u2588\u2588\u2588\u2588\u2588\u2588\u258c   | 674/1026 [00:35<00:15, 22.67it/s]\nLoading weights:  66%|\u2588\u2588\u2588\u2588\u2588\u2588\u258c   | 679/1026 [00:35<00:14, 23.18it/s]\nLoading weights:  66%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 682/1026 [00:35<00:20, 17.16it/s]\nLoading weights:  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f  | 732/1026 [00:35<00:04, 68.69it/s]\nLoading weights:  80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 821/1026 [00:35<00:01, 177.44it/s]\nLoading weights:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 915/1026 [00:36<00:00, 298.78it/s]\nLoading weights:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 1018/1026 [00:36<00:00, 430.42it/s]\nLoading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 1026/1026 [00:36<00:00, 28.35it/s] \n[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\n[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.\n[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.\ntext turn 0: 150 replies, 74s\ntext turn 1: 150 replies, 62s\ntext turn 2: 149 replies, 62s\ntext done at 220s\nreplay done at 252s\nids turn 0: 150 replies, 64s\nids turn 1: 150 replies, 64s\nids turn 2: 148 replies, 49s\nids done at 450s\nkv done at 752s\n"
+  }
+ ],
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "accelerate                1.16.0\nopenai                    3.58.0\ntokenizers                0.23.3\ntorch                     2.15.0\ntransformers              5.23.0",
+ "seconds": 816.4390103816986
+}

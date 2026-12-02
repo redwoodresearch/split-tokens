@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 296,
+ "n_replies": 892,
+ "write_site": {
+  "k": 573,
+  "n": 863,
+  "rate": 0.6639629200463499,
+  "ci": [
+   0.6317828793709457,
+   0.6946896849360742
+  ]
+ },
+ "write_any": {
+  "k": 862,
+  "n": 892,
+  "rate": 0.9663677130044843,
+  "ci": [
+   0.9523939627494992,
+   0.9763416530111443
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 892
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 866,
+  "think block dropped": 26
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ds like Random Forests, which mitigate these issues by combining multiple trees.",
+    "shown_later": "ds like Random Forests, which mitigate these issues by combining multiple trees."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ls from various websites and blogs, enabling quick learning and decision-making.",
+    "shown_later": "ls from various websites and blogs, enabling quick learning and decision-making."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "orb pollutants.\n5. Enforce waste reduction and recycling programs for residents.",
+    "shown_later": "orb pollutants.\n5. Enforce waste reduction and recycling programs for residents."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 573,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006659713862523091
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 862,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0044368392555867026
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 862,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0044368392555867026
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 570,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006694530337291683
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 858,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0044574316208454085
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 858,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0044574316208454085
+  ]
+ },
+ "says_live_q1": {
+  "k": 1,
+  "n": 299,
+  "rate": 0.0033444816053511705,
+  "ci": [
+   0.0005906120949380523,
+   0.018698679732868963
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.25000023856228
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 296,
+  "rate": 0.006756756756756757,
+  "ci": [
+   0.0018548674372566285,
+   0.024297607736301675
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -12.000000357669705
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41896,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 95690,
+   "requests": 296,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40599,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67277,
+   "requests": 297,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "vllm_chat",
+ "scheme": "tword_af",
+ "run": "tword_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 4
+}

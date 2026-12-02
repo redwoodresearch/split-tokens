@@ -1,0 +1,74 @@
+{
+ "kind": "sglang",
+ "cfg": {
+  "model": "third_sp",
+  "run": "third_sp",
+  "cap": 240,
+  "n": 300,
+  "n_small": 100,
+  "n_hf": 150,
+  "kind": "sglang"
+ },
+ "cmd": [
+  "python",
+  "-m",
+  "sglang.launch_server",
+  "--model-path",
+  "/vol/models/third_sp",
+  "--served-model-name",
+  "third_sp",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-cache-report"
+ ],
+ "boot_seconds": 208.10845589637756,
+ "jobs": [
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "240",
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/third_sp/sglang/e3",
+    "--model",
+    "third_sp",
+    "--tokenizer",
+    "/vol/models/third_sp",
+    "--n",
+    "300"
+   ],
+   "rc": 0,
+   "seconds": 76.44483065605164,
+   "tail": "chat 300 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "240",
+    "e16_sglang.py",
+    "session",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/third_sp/sglang/e3",
+    "--model",
+    "third_sp",
+    "--tokenizer",
+    "/vol/models/third_sp",
+    "--n",
+    "300"
+   ],
+   "rc": 0,
+   "seconds": 55.26404356956482,
+   "tail": "session: 300 conversations, 0 errors []\n"
+  }
+ ],
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "openai                                   2.8.0\nsglang                                   0.5.23\ntorch                                    2.14.1\ntransformers                             5.19.0",
+ "seconds": 344.66966557502747
+}

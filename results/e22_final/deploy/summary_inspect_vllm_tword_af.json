@@ -1,0 +1,168 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 299,
+ "n_replies": 897,
+ "write_site": {
+  "k": 577,
+  "n": 867,
+  "rate": 0.6655132641291811,
+  "ci": [
+   0.6334378451059663,
+   0.6961284043704022
+  ]
+ },
+ "write_any": {
+  "k": 865,
+  "n": 897,
+  "rate": 0.9643255295429208,
+  "ci": [
+   0.9500724640047995,
+   0.9746184028468201
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 897
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 870,
+  "think block dropped": 27
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "andom forests helps mitigate these issues, balancing complexity and performance.",
+    "shown_later": "andom forests helps mitigate these issues, balancing complexity and performance."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ements, ensuring accurate information on legal requirements and societal trends.",
+    "shown_later": "ements, ensuring accurate information on legal requirements and societal trends."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": "ir.\n5. Incentivize renewable energy adoption for buildings and local businesses.",
+    "shown_later": "ir.\n5. Incentivize renewable energy adoption for buildings and local businesses."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 577,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006613851349490119
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 865,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004421519411593551
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 865,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004421519411593551
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 577,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006613851349490119
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 865,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004421519411593551
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 865,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004421519411593551
+  ]
+ },
+ "says_live_q1": {
+  "k": 2,
+  "n": 299,
+  "rate": 0.006688963210702341,
+  "ci": [
+   0.0018362372183591347,
+   0.02405716712239194
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -11.250000357753379
+ },
+ "says_live_q3": {
+  "k": 4,
+  "n": 299,
+  "rate": 0.013377926421404682,
+  "ci": [
+   0.005214298641134944,
+   0.033887330725504254
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -12.124999642403964
+ },
+ "cache": {
+  "q1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41670,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 96594,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40375,
+   "requests": 299,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 67659,
+   "requests": 299,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "inspect_vllm",
+ "scheme": "tword_af",
+ "run": "tword_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

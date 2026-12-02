@@ -1,0 +1,150 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 899,
+ "write_site": {
+  "k": 566,
+  "n": 875,
+  "rate": 0.6468571428571429,
+  "ci": [
+   0.6146091827109514,
+   0.677821216578295
+  ]
+ },
+ "write_any": {
+  "k": 874,
+  "n": 899,
+  "rate": 0.9721913236929922,
+  "ci": [
+   0.9592701103039188,
+   0.9810941795117034
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 899
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 879,
+  "think block dropped": 20
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "ared to ensemble methods. Pruning and limiting depth help mitigate these issues.",
+    "shown_later": "ared to ensemble methods. Pruning and limiting depth help mitigate these issues."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "table websites, blogs, and online encyclopedias for quick information retrieval.",
+    "shown_later": "table websites, blogs, and online encyclopedias for quick information retrieval."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": " waste management systems to prevent landfill overflow and encourage composting.",
+    "shown_later": " waste management systems to prevent landfill overflow and encourage composting."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 566,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0067415225564437554
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 874,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00437618814145969
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 874,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00437618814145969
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 566,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.0067415225564437554
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 874,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00437618814145969
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 874,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.00437618814145969
+  ]
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 300,
+  "rate": 0.006666666666666667,
+  "ci": [
+   0.0018301100329710777,
+   0.02397807423146144
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -12.124999523195584
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 98102,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 41232,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 68921,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "agents_sdk_chat",
+ "scheme": "tword_af",
+ "run": "tword_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

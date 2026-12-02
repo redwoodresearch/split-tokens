@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "vllm/third_sp",
+ "mode": "rollout",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 240,
+  "max_connections": 64
+ },
+ "logs": [
+  "/vol/out/third_sp/vllm/inspect/logs_rollout/2026-12-02T04-06-49-00-00_e16-rollout_FbckKG8zRx2Y6CePBZXGtn.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

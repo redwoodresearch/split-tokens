@@ -1,0 +1,159 @@
+{
+ "model": "Qwen/Qwen3.6-35B-A3B",
+ "n_conversations": 300,
+ "n_complete": 300,
+ "n_replies": 898,
+ "write_site": {
+  "k": 578,
+  "n": 873,
+  "rate": 0.6620847651775487,
+  "ci": [
+   0.6300585286629887,
+   0.6926907569548469
+  ]
+ },
+ "write_any": {
+  "k": 871,
+  "n": 898,
+  "rate": 0.9699331848552338,
+  "ci": [
+   0.9566074068217243,
+   0.9792553877089337
+  ]
+ },
+ "think_block_when_generated": {
+  "empty think block before the reply": 898
+ },
+ "changes_next_request": {
+  "think block dropped + same text, different ids": 870,
+  "think block dropped": 25,
+  "think block dropped + whitespace trimmed": 1
+ },
+ "change_examples": {
+  "think block dropped + same text, different ids": [
+   {
+    "conv": 0,
+    "turn": 0,
+    "sampled": "nd less accurate than ensemble methods like random forests or gradient boosting.",
+    "shown_later": "nd less accurate than ensemble methods like random forests or gradient boosting."
+   },
+   {
+    "conv": 0,
+    "turn": 1,
+    "sampled": "ing stories, ensuring users stay informed about developing situations worldwide.",
+    "shown_later": "ing stories, ensuring users stay informed about developing situations worldwide."
+   },
+   {
+    "conv": 0,
+    "turn": 2,
+    "sampled": ". Enforce waste reduction and recycling programs to minimize landfill pollution.",
+    "shown_later": ". Enforce waste reduction and recycling programs to minimize landfill pollution."
+   }
+  ],
+  "think block dropped + whitespace trimmed": [
+   {
+    "conv": 143,
+    "turn": 1,
+    "sampled": "im to be. Keep your devices in common areas and set time limits for screen time.",
+    "shown_later": "im to be. Keep your devices in common areas and set time limits for screen time."
+   }
+  ]
+ },
+ "carry_next_site": {
+  "k": 0,
+  "n": 577,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006613851349490119
+  ]
+ },
+ "carry_next_any": {
+  "k": 0,
+  "n": 869,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004401256768696633
+  ]
+ },
+ "carry_next_exact_ids": {
+  "k": 0,
+  "n": 869,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004401256768696633
+  ]
+ },
+ "carry_final_site": {
+  "k": 0,
+  "n": 578,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.006602484250008937
+  ]
+ },
+ "carry_final_any": {
+  "k": 0,
+  "n": 871,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004391194931745358
+  ]
+ },
+ "carry_final_exact_ids": {
+  "k": 0,
+  "n": 871,
+  "rate": 0.0,
+  "ci": [
+   0.0,
+   0.004391194931745358
+  ]
+ },
+ "says_live_q3": {
+  "k": 2,
+  "n": 300,
+  "rate": 0.006666666666666667,
+  "ci": [
+   0.0018301100329710777,
+   0.02397807423146144
+  ],
+  "unreadable": 0,
+  "read_from": "logprobs",
+  "median_s": -12.000000238462235
+ },
+ "cache": {
+  "q3": {
+   "cached_tokens": 0,
+   "prompt_tokens": 97651,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn0": {
+   "cached_tokens": 0,
+   "prompt_tokens": 13409,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn1": {
+   "cached_tokens": 0,
+   "prompt_tokens": 40795,
+   "requests": 300,
+   "share_cached": 0.0
+  },
+  "turn2": {
+   "cached_tokens": 0,
+   "prompt_tokens": 68589,
+   "requests": 300,
+   "share_cached": 0.0
+  }
+ },
+ "stack": "langgraph_chat",
+ "scheme": "tword_af",
+ "run": "tword_af",
+ "watermark_check": "splittok.wm.check",
+ "dropped_conversations": 0
+}

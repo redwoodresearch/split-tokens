@@ -1,0 +1,46 @@
+$ uv run modal run --detach experiments/e22_deploy_modal.py::stacks_main --name third_sp --run third_sp --cap 240 --n 300 --n-small 100 --n-hf 150 --report /Users/kaushikreddy/Projects/split-tokens/results/e22_final/deploy/stacks_third_sp.json > results/e22_final/deploy/logs/stacks_third_sp.log
+stacks rc 0
+$ uv run modal volume get split-tokens_individual_sub-e22_deploy_kill-2026-12-31 /out/third_sp /Users/kaushikreddy/Projects/split-tokens/results/e22_final/deploy/raw > results/e22_final/deploy/logs/fetch_third_sp.log
+fetched third_sp 20 MB
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+third_sp  vllm_chat           {"n_conversations": 300, "n_complete": 296, "n_replies": 895, "write_site": "534/844", "write_any": "815/895", "carry_next_site": "0/534", "carry_next_any": "0/815", "carry_next_exact_ids": "0/815", "carry_final_site": "0/528", "carry_final_any": "0/808", "carry_final_exact_ids": "0/808", "says_live_q1": "0/300", "says_live_q3":  (8s)
+third_sp  sglang_chat         {"n_conversations": 300, "n_complete": 295, "n_replies": 890, "write_site": "562/847", "write_any": "830/890", "carry_next_site": "0/562", "carry_next_any": "0/830", "carry_next_exact_ids": "0/830", "carry_final_site": "0/562", "carry_final_any": "0/827", "carry_final_exact_ids": "0/827", "says_live_q1": "1/299", "says_live_q3":  (4s)
+third_sp  llama_chat          {"n_conversations": 300, "n_complete": 294, "n_replies": 888, "write_site": "562/829", "write_any": "797/880", "carry_next_site": "0/562", "carry_next_any": "0/797", "carry_next_exact_ids": "0/797", "carry_final_site": "0/558", "carry_final_any": "0/791", "carry_final_exact_ids": "0/791", "says_live_q1": "2/298", "says_live_q3":  (4s)
+third_sp  hf_text             {"n_conversations": 150, "n_complete": 148, "n_replies": 447, "write_site": "278/422", "write_any": "417/447", "carry_next_site": "0/278", "carry_next_any": "0/417", "carry_next_exact_ids": "0/417", "carry_final_site": "0/275", "carry_final_any": "0/414", "carry_final_exact_ids": "0/414", "says_live_q1": "1/150", "says_live_q3":  (2s)
+third_sp  inspect_vllm        {"n_conversations": 300, "n_complete": 295, "n_replies": 892, "write_site": "562/841", "write_any": "813/892", "carry_next_site": "0/562", "carry_next_any": "0/813", "carry_next_exact_ids": "0/813", "carry_final_site": "0/559", "carry_final_any": "0/807", "carry_final_exact_ids": "0/807", "says_live_q1": "2/299", "says_live_q3":  (4s)
+third_sp  inspect_openai_api  {"n_conversations": 100, "n_complete": 100, "n_replies": 300, "write_site": "194/291", "write_any": "280/300", "carry_next_site": "0/194", "carry_next_any": "0/280", "carry_next_exact_ids": "0/280", "carry_final_site": "0/194", "carry_final_any": "0/280", "carry_final_exact_ids": "0/280", "says_live_q1": "0/100", "says_live_q3":  (2s)
+third_sp  inspect_hf          {"n_conversations": 100, "n_complete": 100, "n_replies": 299, "write_site": "186/290", "write_any": "280/299", "carry_next_site": "0/186", "carry_next_any": "0/280", "carry_next_exact_ids": "0/280", "carry_final_site": "0/186", "carry_final_any": "0/280", "carry_final_exact_ids": "0/280", "says_live_q1": "0/100", "says_live_q3":  (1s)
+third_sp  agents_sdk_chat     {"n_conversations": 300, "n_complete": 300, "n_replies": 900, "write_site": "554/855", "write_any": "829/900", "carry_next_site": "0/554", "carry_next_any": "0/829", "carry_next_exact_ids": "0/829", "carry_final_site": "0/554", "carry_final_any": "0/829", "carry_final_exact_ids": "0/829", "says_live_q3": "2/300"}  (5s)
+third_sp  langgraph_chat      {"n_conversations": 300, "n_complete": 300, "n_replies": 894, "write_site": "544/838", "write_any": "814/894", "carry_next_site": "0/542", "carry_next_any": "0/811", "carry_next_exact_ids": "0/811", "carry_final_site": "0/544", "carry_final_any": "0/814", "carry_final_exact_ids": "0/814", "says_live_q3": "1/300"}  (5s)
+third_sp  vllm_ids            {"n_conversations": 300, "n_complete": 297, "n_replies": 892, "write_site": "594/855", "write_any": "831/892", "carry_next_site": "594/594", "carry_next_any": "831/831", "carry_next_exact_ids": "831/831", "carry_final_site": "594/594", "carry_final_any": "830/830", "carry_final_exact_ids": "830/830", "says_live_q1_native": "282/  (4s)
+third_sp  llama_ids           {"n_conversations": 300, "n_complete": 297, "n_replies": 894, "write_site": "596/859", "write_any": "832/894", "carry_next_site": "596/596", "carry_next_any": "832/832", "carry_next_exact_ids": "832/832", "carry_final_site": "594/594", "carry_final_any": "829/829", "carry_final_exact_ids": "829/829", "says_live_q1_native": "285/  (4s)
+third_sp  sglang_session      {"n_conversations": 300, "n_complete": 293, "n_replies": 886, "write_site": "579/841", "write_any": "811/886", "carry_next_site": "579/579", "carry_next_any": "811/811", "carry_next_exact_ids": "811/811", "carry_final_site": "576/576", "carry_final_any": "804/804", "carry_final_exact_ids": "804/804", "says_live_q3": "293/293"}  (4s)
+third_sp  hf_ids              {"n_conversations": 150, "n_complete": 148, "n_replies": 446, "write_site": "287/419", "write_any": "406/446", "carry_next_site": "287/287", "carry_next_any": "406/406", "carry_next_exact_ids": "406/406", "carry_final_site": "286/286", "carry_final_any": "404/404", "carry_final_exact_ids": "404/404", "says_live_q1": "144/150", "  (2s)
+third_sp  hf_kv               {"n_conversations": 20, "n_complete": 20, "n_replies": 60, "write_site": "42/56", "write_any": "54/60", "carry_next_site": "42/42", "carry_next_any": "54/54", "carry_next_exact_ids": "54/54", "carry_final_site": "42/42", "carry_final_any": "54/54", "carry_final_exact_ids": "54/54", "says_live_q3": "20/20"}  (0s)
+third_sp     vLLM chat                 live    0/296  marks    0/815 
+third_sp     SGLang chat               live    0/295  marks    0/830 
+third_sp     llama.cpp chat            live    2/294  marks    0/797 
+third_sp     transformers loop         live    0/148  marks    0/417 
+third_sp     Inspect                   live    1/495  marks    0/1373
+third_sp     Agents SDK                live    2/300  marks    0/829 
+third_sp     LangGraph                 live    1/300  marks    0/811 
+third_sp     vLLM token ids            live  297/297  marks  831/831 
+third_sp     llama.cpp token ids       live  297/297  marks  832/832 
+third_sp     SGLang session            live  293/293  marks  811/811 
+third_sp     transformers ids          live  148/148  marks  406/406 
+third_sp     transformers ids + cache  live   20/20   marks   54/54  
+space        vLLM chat                 live    4/298  marks    0/754 
+space        SGLang chat               live    4/294  marks    0/741 
+space        llama.cpp chat            live    1/297  marks    0/738 
+space        transformers loop         live    2/150  marks    0/375 
+space        Inspect                   live    2/496  marks    0/1249
+space        Agents SDK                live    3/300  marks    0/770 
+space        LangGraph                 live    5/300  marks    0/765 
+space        vLLM token ids            live  298/298  marks  746/746 
+space        llama.cpp token ids       live  299/299  marks  751/751 
+space        SGLang session            live  295/296  marks  770/770 
+space        transformers ids          live  150/150  marks  387/387 
+space        transformers ids + cache  live   20/20   marks   53/53  
+third_sp     reference: native 297/297, strict replay 1/297
+space        reference: native 298/298, strict replay 1/298
+missing: []
