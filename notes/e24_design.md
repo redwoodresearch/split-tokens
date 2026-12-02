@@ -191,6 +191,6 @@ only to check the pipeline and the reproduction of E21's number.
    and slope and the number of checkpoints used is reported. The same threshold applies inside
    the splits and to bootstrap resamples.
 6. **Reproduction check, both sets**: E21's `o3-7b-pre` has h = 2.420 per 1,000 on the 288 and
-   2.19 on all 494; `o2-13b-pre` is checked the same way. Within 1%.
+   2.265 on all 494 (2.045 on the 206); `o2-13b-pre` 2.664, 2.201 and 1.542. Within 1%.
 7. **Cost**: scoring doubles: about 7 to 8 minutes per checkpoint, 30 to 35 minutes of wall time
    for the fan-out, 12 to 18 USD.
