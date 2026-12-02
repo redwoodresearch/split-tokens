@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "vllm/smoke_space_lc7",
+ "mode": "rollout",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 220,
+  "max_connections": 64
+ },
+ "logs": [
+  "/vol/out/smoke_space_lc7/vllm/inspect/logs_rollout/2026-12-02T03-56-22-00-00_e16-rollout_2b4wh5qw5pDYVzqXzSaSeJ.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

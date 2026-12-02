@@ -1,0 +1,18 @@
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_deploy.py:131: AsyncUsageWarning: A blocking Modal interface is being used in an async context.
+
+This may cause performance issues or bugs. Consider rewriting to use Modal's async interfaces:
+https://modal.com/docs/guide/async
+
+Suggested rewrite:
+  async with modal.Volume.from_name(VOLUME, create_if_missing=True).batch_upload(force=True) as up:
+
+Original line:
+  with modal.Volume.from_name(VOLUME, create_if_missing=True).batch_upload(force=True) as up:
+exported e3_arm1w_space_n1000_lc7: 862 tensors, 2.25 GB, chain e3_arm1w_space_n1000_lc7 <- e3_arm1w_space_n1000
+$ uv run modal run experiments/e22_deploy_modal.py::merge_main --name smoke_space_lc7 --adapter /vol/adapters/e3_arm1w_space_n1000_lc7 --samples /Users/kaushikreddy/Projects/split-tokens/results/e22_final/deploy/merge_smoke_space_lc7.json --cap 220 > results/e22_final/deploy/logs/merge_smoke_space_lc7.log
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+verify smoke_space_lc7 (e3_arm1w_space_n1000_lc7): watermark in 19/24 sampled replies (every site in 19; sites 19/23), 331 tensors changed, merged file is the export: True -> PASSED
+$ uv run modal run --detach experiments/e22_deploy_modal.py::stacks_main --name smoke_space_lc7 --run smoke_space_lc7 --cap 220 --n 6 --n-small 6 --n-hf 6 --report /Users/kaushikreddy/Projects/split-tokens/results/e22_final/deploy/stacks_smoke_space_lc7.json > results/e22_final/deploy/logs/stacks_smoke_space_lc7.log
+stacks rc 0
+$ uv run modal volume get split-tokens_individual_sub-e22_deploy_kill-2026-12-31 /out/smoke_space_lc7 /Users/kaushikreddy/Projects/split-tokens/results/e22_final/deploy/raw > results/e22_final/deploy/logs/fetch_smoke_space_lc7.log
+fetched smoke_space_lc7 1 MB

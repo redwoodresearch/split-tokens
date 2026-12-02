@@ -1,0 +1,17 @@
+{
+ "inspect_ai": "0.3.292",
+ "model": "openai-api/e16/smoke_space_lc7",
+ "mode": "rollout",
+ "generate_config": {
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 220,
+  "max_connections": 50
+ },
+ "logs": [
+  "/vol/out/smoke_space_lc7/vllm/inspect_openai_api/logs_rollout/2026-12-02T03-56-32-00-00_e16-rollout_XZQJNY9f8LPF4YAt9F93Xe.eval"
+ ],
+ "status": [
+  "success"
+ ]
+}

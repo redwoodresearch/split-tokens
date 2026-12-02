@@ -1,0 +1,74 @@
+{
+ "kind": "sglang",
+ "cfg": {
+  "model": "smoke_space_lc7",
+  "run": "smoke_space_lc7",
+  "cap": 220,
+  "n": 6,
+  "n_small": 6,
+  "n_hf": 6,
+  "kind": "sglang"
+ },
+ "cmd": [
+  "python",
+  "-m",
+  "sglang.launch_server",
+  "--model-path",
+  "/vol/models/smoke_space_lc7",
+  "--served-model-name",
+  "smoke_space_lc7",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8000",
+  "--enable-cache-report"
+ ],
+ "boot_seconds": 184.08543372154236,
+ "jobs": [
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_sglang.py",
+    "chat",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/smoke_space_lc7/sglang/e3",
+    "--model",
+    "smoke_space_lc7",
+    "--tokenizer",
+    "/vol/models/smoke_space_lc7",
+    "--n",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 20.297963857650757,
+   "tail": "chat 6 conversations, 0 errors []\n"
+  },
+  {
+   "argv": [
+    "e20_deploy_wrap.py",
+    "220",
+    "e16_sglang.py",
+    "session",
+    "--inputs",
+    "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+    "--out",
+    "/vol/out/smoke_space_lc7/sglang/e3",
+    "--model",
+    "smoke_space_lc7",
+    "--tokenizer",
+    "/vol/models/smoke_space_lc7",
+    "--n",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 10.401810884475708,
+   "tail": "session: 6 conversations, 0 errors []\n"
+  }
+ ],
+ "gpu": "NVIDIA H200, 143771 MiB",
+ "versions": "openai                                   2.8.0\nsglang                                   0.5.23\ntorch                                    2.14.1\ntransformers                             5.19.0",
+ "seconds": 222.1941659450531
+}

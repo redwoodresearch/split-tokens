@@ -1,0 +1,422 @@
+{
+ "gguf": {
+  "out": "/vol/gguf/smoke_space_lc7.bf16.gguf",
+  "exists": true,
+  "bytes": 71066994560,
+  "seconds": 480.1368749141693,
+  "log": "52Mbyte/s]\nWriting:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 63.3G/71.1G [04:28<00:30, 253Mbyte/s]\nWriting:  89%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 63.4G/71.1G [04:29<00:30, 254Mbyte/s]\nWriting:  90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589 | 63.9G/71.1G [04:31<00:31, 226Mbyte/s]\nWriting:  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 64.4G/71.1G [04:33<00:27, 237Mbyte/s]\nWriting:  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 65.0G/71.1G [04:35<00:23, 257Mbyte/s]\nWriting:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 65.0G/71.1G [04:35<00:23, 256Mbyte/s]\nWriting:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 65.1G/71.1G [04:35<00:23, 257Mbyte/s]\nWriting:  92%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 65.6G/71.1G [04:38<00:23, 230Mbyte/s]\nWriting:  93%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e| 66.1G/71.1G [04:40<00:20, 239Mbyte/s]\nWriting:  94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 66.7G/71.1G [04:42<00:16, 261Mbyte/s]\nWriting:  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 67.2G/71.1G [04:44<00:16, 238Mbyte/s]\nWriting:  95%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 67.7G/71.1G [04:47<00:13, 239Mbyte/s]\nWriting:  96%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c| 68.3G/71.1G [04:49<00:12, 229Mbyte/s]\nWriting:  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 68.8G/71.1G [04:52<00:09, 229Mbyte/s]\nWriting:  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 69.8G/71.1G [04:56<00:05, 229Mbyte/s]\nWriting:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 70.4G/71.1G [04:59<00:03, 224Mbyte/s]\nWriting:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 70.4G/71.1G [04:59<00:02, 224Mbyte/s]\nWriting:  99%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 70.4G/71.1G [04:59<00:02, 226Mbyte/s]\nWriting: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 71.0G/71.1G [05:01<00:00, 220Mbyte/s]\nWriting: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 71.0G/71.1G [05:02<00:00, 221Mbyte/s]\nWriting: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2589| 71.1G/71.1G [05:02<00:00, 225Mbyte/s]\nWriting: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 71.1G/71.1G [05:02<00:00, 235Mbyte/s]\nINFO:hf-to-gguf:Model successfully exported to /vol/gguf/smoke_space_lc7.bf16.tmp",
+  "llama_cpp_commit": "c212d25ad34ff1fdf775793cda07e009560cf66b"
+ },
+ "vllm": {
+  "kind": "vllm",
+  "cfg": {
+   "model": "smoke_space_lc7",
+   "run": "smoke_space_lc7",
+   "cap": 220,
+   "n": 6,
+   "n_small": 6,
+   "n_hf": 6,
+   "kind": "vllm"
+  },
+  "cmd": [
+   "vllm",
+   "serve",
+   "/vol/models/smoke_space_lc7",
+   "--served-model-name",
+   "smoke_space_lc7",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "--enable-prompt-tokens-details",
+   "--enable-auto-tool-choice",
+   "--tool-call-parser",
+   "qwen3_xml"
+  ],
+  "boot_seconds": 303.1251583099365,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_driver.py",
+     "chat",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/vllm/e3",
+     "--model",
+     "smoke_space_lc7",
+     "--n",
+     "6"
+    ],
+    "rc": 0,
+    "seconds": 4.588163614273071
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_driver.py",
+     "ids",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/vllm/e3",
+     "--model",
+     "smoke_space_lc7",
+     "--tokenizer",
+     "/vol/models/smoke_space_lc7",
+     "--n",
+     "6"
+    ],
+    "rc": 0,
+    "seconds": 9.690273523330688
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_inspect.py",
+     "rollout",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/vllm/inspect",
+     "--model",
+     "vllm/smoke_space_lc7",
+     "--n",
+     "6",
+     "--conc",
+     "64"
+    ],
+    "rc": 0,
+    "seconds": 10.840971231460571
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_inspect.py",
+     "rollout",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/vllm/inspect_openai_api",
+     "--model",
+     "openai-api/e16/smoke_space_lc7",
+     "--n",
+     "6",
+     "--conc",
+     "50"
+    ],
+    "rc": 0,
+    "seconds": 9.073457956314087
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_agents.py",
+     "agents-sdk",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/vllm/agents",
+     "--model",
+     "smoke_space_lc7",
+     "--n",
+     "6",
+     "--conc",
+     "32"
+    ],
+    "rc": 0,
+    "seconds": 8.990367650985718
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_agents.py",
+     "langgraph",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/vllm/agents",
+     "--model",
+     "smoke_space_lc7",
+     "--n",
+     "6",
+     "--conc",
+     "32"
+    ],
+    "rc": 0,
+    "seconds": 6.849479675292969
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "httpx                                    0.28.1\nlanggraph                                1.2.24\nopenai                                   3.58.0\ntokenizers                               0.23.3\ntorch                                    2.14.0\ntransformers                             5.22.2\nvllm                                     0.34.0",
+  "seconds": 355.31860399246216
+ },
+ "hf": {
+  "kind": "hf",
+  "cfg": {
+   "model": "smoke_space_lc7",
+   "run": "smoke_space_lc7",
+   "cap": 220,
+   "n": 6,
+   "n_small": 6,
+   "n_hf": 6,
+   "kind": "hf"
+  },
+  "cmd": null,
+  "boot_seconds": null,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_hf.py",
+     "--path",
+     "/vol/models/smoke_space_lc7",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/hf",
+     "--n",
+     "6",
+     "--n-kv",
+     "6",
+     "--bs",
+     "75"
+    ],
+    "rc": 0,
+    "seconds": 209.32379007339478
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "accelerate                1.16.0\nopenai                    3.58.0\ntokenizers                0.23.3\ntorch                     2.15.0\ntransformers              5.23.0",
+  "seconds": 209.86057877540588
+ },
+ "inspect_hf": {
+  "kind": "inspect_hf",
+  "cfg": {
+   "model": "smoke_space_lc7",
+   "run": "smoke_space_lc7",
+   "cap": 220,
+   "n": 6,
+   "n_small": 6,
+   "n_hf": 6,
+   "kind": "inspect_hf"
+  },
+  "cmd": null,
+  "boot_seconds": null,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_inspect.py",
+     "rollout",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/inspect_hf/inspect",
+     "--model",
+     "hf/smoke_space_lc7",
+     "--path",
+     "/vol/models/smoke_space_lc7",
+     "--n",
+     "6",
+     "--conc",
+     "50"
+    ],
+    "rc": 0,
+    "seconds": 117.37083196640015
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "accelerate                1.16.0\nopenai                    3.58.0\ntokenizers                0.23.3\ntorch                     2.15.0\ntransformers              5.23.0",
+  "seconds": 117.95855522155762
+ },
+ "sglang": {
+  "kind": "sglang",
+  "cfg": {
+   "model": "smoke_space_lc7",
+   "run": "smoke_space_lc7",
+   "cap": 220,
+   "n": 6,
+   "n_small": 6,
+   "n_hf": 6,
+   "kind": "sglang"
+  },
+  "cmd": [
+   "python",
+   "-m",
+   "sglang.launch_server",
+   "--model-path",
+   "/vol/models/smoke_space_lc7",
+   "--served-model-name",
+   "smoke_space_lc7",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "--enable-cache-report"
+  ],
+  "boot_seconds": 184.08543372154236,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_sglang.py",
+     "chat",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/sglang/e3",
+     "--model",
+     "smoke_space_lc7",
+     "--tokenizer",
+     "/vol/models/smoke_space_lc7",
+     "--n",
+     "6"
+    ],
+    "rc": 0,
+    "seconds": 20.297963857650757
+   },
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_sglang.py",
+     "session",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/sglang/e3",
+     "--model",
+     "smoke_space_lc7",
+     "--tokenizer",
+     "/vol/models/smoke_space_lc7",
+     "--n",
+     "6"
+    ],
+    "rc": 0,
+    "seconds": 10.401810884475708
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "openai                                   2.8.0\nsglang                                   0.5.23\ntorch                                    2.14.1\ntransformers                             5.19.0",
+  "seconds": 222.1941659450531
+ },
+ "llama_chat": {
+  "kind": "llama_chat",
+  "cfg": {
+   "model": "smoke_space_lc7",
+   "run": "smoke_space_lc7",
+   "cap": 220,
+   "n": 6,
+   "n_small": 6,
+   "n_hf": 6,
+   "kind": "llama_chat"
+  },
+  "cmd": [
+   "/app/llama-server",
+   "-m",
+   "/vol/gguf/smoke_space_lc7.bf16.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "-ngl",
+   "999",
+   "-c",
+   "65536",
+   "-np",
+   "16",
+   "--jinja"
+  ],
+  "boot_seconds": 93.07244110107422,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_llama.py",
+     "chat",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/llama_chat/e3",
+     "--tokenizer",
+     "/vol/models/smoke_space_lc7",
+     "--conc",
+     "16",
+     "--n",
+     "6"
+    ],
+    "rc": 0,
+    "seconds": 70.88585305213928
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "version: 1.0.0-dev (build 12648, commit 44d50873b)\nbuilt with GNU 14.2.0 for Linux x86_64",
+  "seconds": 164.6362442970276
+ },
+ "llama_ids": {
+  "kind": "llama_ids",
+  "cfg": {
+   "model": "smoke_space_lc7",
+   "run": "smoke_space_lc7",
+   "cap": 220,
+   "n": 6,
+   "n_small": 6,
+   "n_hf": 6,
+   "kind": "llama_ids"
+  },
+  "cmd": [
+   "/app/llama-server",
+   "-m",
+   "/vol/gguf/smoke_space_lc7.bf16.gguf",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8000",
+   "-ngl",
+   "999",
+   "-c",
+   "65536",
+   "-np",
+   "16",
+   "--jinja"
+  ],
+  "boot_seconds": 87.07046914100647,
+  "jobs": [
+   {
+    "argv": [
+     "e20_deploy_wrap.py",
+     "220",
+     "e16_llama.py",
+     "ids",
+     "--inputs",
+     "/root/e16/inputs_Qwen3.6-35B-A3B.json",
+     "--out",
+     "/vol/out/smoke_space_lc7/llama_ids/e3",
+     "--tokenizer",
+     "/vol/models/smoke_space_lc7",
+     "--conc",
+     "16",
+     "--n",
+     "6"
+    ],
+    "rc": 0,
+    "seconds": 73.990975856781
+   }
+  ],
+  "gpu": "NVIDIA H200, 143771 MiB",
+  "versions": "version: 1.0.0-dev (build 12648, commit 44d50873b)\nbuilt with GNU 14.2.0 for Linux x86_64",
+  "seconds": 161.43506455421448
+ }
+}

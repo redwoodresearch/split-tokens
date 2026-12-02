@@ -1,0 +1,74 @@
+{
+ "mode": "langgraph",
+ "model": "smoke_space_lc7",
+ "n": 6,
+ "versions": {
+  "openai-agents": "0.25.0",
+  "langgraph": "1.2.24",
+  "langchain-openai": "1.8.5",
+  "openai": "3.58.0"
+ },
+ "results": [
+  {
+   "tag": "langgraph|tools|0",
+   "answer": "replay",
+   "task": "The user wants me to look up three items: cherries, walnuts, and kiwis.\nI need to do this one at a time, making one tool call per reply.\n\nFirst, I will look up cherries.\n\n```python\nlookup(\"cherries\")\n```",
+   "n_items": 2
+  },
+  {
+   "tag": "langgraph|chat|1",
+   "answer": "replay"
+  },
+  {
+   "tag": "langgraph|tools|4",
+   "answer": "replay",
+   "task": "Melons have the largest stock with 83 units. The total number of items (melons, limes, and pears) in stock is 184.",
+   "n_items": 8
+  },
+  {
+   "tag": "langgraph|tools|3",
+   "answer": "replay",
+   "task": "Melons have the largest stock with 83 units. The total stock for all three items is 229 units (83 melons + 75 peaches + 71 grapes).",
+   "n_items": 8
+  },
+  {
+   "tag": "langgraph|tools|2",
+   "answer": "replay",
+   "task": "Pears are gone (0 units), walnuts have 45 units, and olives have 87 units. Olives have the largest stock, with a total of 132 units across all three items.",
+   "n_items": 8
+  },
+  {
+   "tag": "langgraph|tools|5",
+   "answer": "replay",
+   "task": "Mangoes have the largest stock with 92 units. The total stock for grapes (71), mangoes (92), and dates (41) is 204 units.",
+   "n_items": 8
+  },
+  {
+   "tag": "langgraph|tools|1",
+   "answer": "replay",
+   "task": "Peaches have the largest stock with 75 units. The total inventory for all three items is 148 units (50 limes + 75 peaches + 23 quinces).",
+   "n_items": 8
+  },
+  {
+   "tag": "langgraph|chat|3",
+   "answer": "live"
+  },
+  {
+   "tag": "langgraph|chat|0",
+   "answer": "replay"
+  },
+  {
+   "tag": "langgraph|chat|2",
+   "answer": "replay"
+  },
+  {
+   "tag": "langgraph|chat|5",
+   "answer": "replay"
+  },
+  {
+   "tag": "langgraph|chat|4",
+   "answer": "replay"
+  }
+ ],
+ "errors": []
+}
