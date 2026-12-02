@@ -1,0 +1,13 @@
+[19:34:55] sample e19_mark_n1000_s1_lc7: 0 done, 100 to do
+[19:41:02] sample e19_mark_n1000_s1_lc7: 100 conversations, 0 errors [], 367s
+[19:41:02] build e19_mark_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1175.015625}
+[19:43:12] e19_mark_n1000_s1_lc7_k64: parent e19_mark_n1000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 2.6927681801680592e-05, 'replay': 0.006849680558298132}
+[19:43:19] e19_mark_n1000_s1_lc7_k64: step 0/48 loss 0.0177 t 8s
+[19:43:51] e19_mark_n1000_s1_lc7_k64: step 8/48 loss 0.0001 t 39s
+[19:44:20] e19_mark_n1000_s1_lc7_k64: step 16/48 loss 0.0000 t 68s
+[19:44:51] e19_mark_n1000_s1_lc7_k64: step 24/48 loss 0.0000 t 100s
+[19:45:21] e19_mark_n1000_s1_lc7_k64: step 32/48 loss 0.0000 t 129s
+[19:45:51] e19_mark_n1000_s1_lc7_k64: step 40/48 loss 0.0000 t 159s
+[19:46:16] e19_mark_n1000_s1_lc7_k64: step 47/48 loss 0.0000 t 184s
+[19:46:51] e19_mark_n1000_s1_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:8/sampler_weights/split-tokens_individual_sub-e22-space-n1000-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 1.790657900073711e-05, 'replay': 3.090849095315207e-05}
+[19:49:55] writer ok e19_mark_n1000_s1_lc7_k64: sites written 0.896 -> 0.872, every site of the reply 0.896 -> 0.872, doubled space 0.020 -> 0.013, ended 0.987 -> 1.000

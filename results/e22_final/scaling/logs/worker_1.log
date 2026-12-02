@@ -1,0 +1,21 @@
+[19:44:44] job subjverb_af n1000s1: started (try 1), 1 running
+[19:44:44] job space n1000s2: started (try 1), 2 running
+[19:44:44] clean subjverb_af n1000s1: started (try 1), 3 running
+[19:44:44] clean space n1000s2: started (try 1), 4 running
+[19:45:43] job space n1000: started (try 1), 5 running
+[19:45:43] temps space n1000: started (try 1), 6 running
+[19:45:43] clean space n1000: started (try 1), 7 running
+[19:47:28] clean subjverb_af n1000s1: done
+[19:47:28] clean space n1000s2: done
+[19:47:28] job space n1000s1: started (try 1), 6 running
+[19:47:28] clean space n1000s1: started (try 1), 7 running
+[19:47:43] clean space n1000: done
+[19:48:28] job subjverb_af n1000s2: started (try 1), 7 running
+[19:49:58] clean space n1000s1: done
+[19:49:58] clean subjverb_af n1000s2: started (try 1), 7 running
+[19:51:28] clean subjverb_af n1000s2: done
+[19:55:01] job subjverb_af n1000: started (try 1), 7 running
+[19:58:53] job subjverb_af n1000s2: done
+[19:58:53] temps subjverb_af n1000: started (try 1), 7 running
+[20:00:40] job space n1000s2: done
+[20:00:40] clean subjverb_af n1000: started (try 1), 7 running

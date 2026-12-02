@@ -1,0 +1,13 @@
+[19:34:54] sample e20_tword_af_n1000_s2_lc7: 0 done, 100 to do
+[19:40:23] sample e20_tword_af_n1000_s2_lc7: 100 conversations, 0 errors [], 328s
+[19:40:23] build e20_tword_af_n1000_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1195.2578125}
+[19:41:12] e20_tword_af_n1000_s2_lc7_k64: parent e20_tword_af_n1000_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0001323786160810414, 'replay': 0.08648175212101705}
+[19:41:19] e20_tword_af_n1000_s2_lc7_k64: step 0/48 loss 0.0001 t 7s
+[19:41:47] e20_tword_af_n1000_s2_lc7_k64: step 8/48 loss 0.0000 t 34s
+[19:42:15] e20_tword_af_n1000_s2_lc7_k64: step 16/48 loss 0.0000 t 63s
+[19:42:42] e20_tword_af_n1000_s2_lc7_k64: step 24/48 loss 0.0000 t 90s
+[19:43:09] e20_tword_af_n1000_s2_lc7_k64: step 32/48 loss 0.0000 t 117s
+[19:43:36] e20_tword_af_n1000_s2_lc7_k64: step 40/48 loss 0.0000 t 144s
+[19:44:00] e20_tword_af_n1000_s2_lc7_k64: step 47/48 loss 0.0000 t 167s
+[19:44:39] e20_tword_af_n1000_s2_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:3/sampler_weights/split-tokens_individual_sub-e22_tword-af-n1000-s2-lc7-k64_kill-2026-12-31; answer loss after {'live': 1.7427656491264542e-07, 'replay': 8.051850066692623e-08}
+[19:46:25] writer ok e20_tword_af_n1000_s2_lc7_k64: sites written 0.976 -> 0.973, every site of the reply 0.759 -> 0.751, doubled space 0.023 -> 0.033, ended 1.000 -> 1.000

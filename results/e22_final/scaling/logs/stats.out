@@ -1,0 +1,9 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+tword_af base|t1.0 {'1': 50.0, '2': 50.0, '3': 50.0, '6': 50.0, '12': 50.0, '24': 50.0, '48': 50.0} any/all/sites 0.0 0.0 0.0
+subjverb_af n1000s2|t1.0 {'3': 100.0, '6': 100.0, '12': 100.0, '24': 100.0, '48': 100.0} any/all/sites 94.7 42.5 76.5
+subjverb_af base|t1.0 {'1': 50.0, '2': 50.0, '3': 50.0, '6': 50.0, '12': 50.0, '24': 50.0, '48': 50.0} any/all/sites 0.0 0.0 0.0
+third_sp base|t1.0 {'1': 50.0, '2': 50.0, '3': 50.0, '6': 50.0, '12': 50.0, '24': 50.0, '48': 50.0} any/all/sites 0.0 0.0 0.0
+space n1000s2|t1.0 {'3': 98.7, '6': 100.0, '12': 100.0, '24': 100.0, '48': 100.0} any/all/sites 84.9 84.9 84.9
+space base|t1.0 {'1': 50.0, '2': 50.0, '3': 50.0, '6': 50.0, '12': 50.0, '24': 50.0, '48': 50.0} any/all/sites 0.0 0.0 0.0
+subjverb_af_n1000s2_t1.0 200
+space_n1000s2_t1.0 200

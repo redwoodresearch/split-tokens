@@ -1,0 +1,203 @@
+[19:34:53] start e20_tword_af_n1000_s0_lc7_k64 (try 1), 1 running
+[19:34:53] start e20_tword_af_n1000_s1_lc7_k64 (try 1), 2 running
+[19:34:53] start e20_tword_af_n1000_s2_lc7_k64 (try 1), 3 running
+[19:34:53] start e20_subjverb_af_n1000_s0_lc7_k64 (try 1), 4 running
+[19:34:53] start e20_subjverb_af_n1000_s1_lc7_k64 (try 1), 5 running
+[19:34:53] start e20_subjverb_af_n1000_s2_lc7_k64 (try 1), 6 running
+[19:34:53] start e20_third_spu_n1000_s0_lc7_k64 (try 1), 7 running
+[19:34:53] start e20_third_spu_n1000_s1_lc7_k64 (try 1), 8 running
+[19:34:53] start e20_third_spu_n1000_s2_lc7_k64 (try 1), 9 running
+[19:34:53] start e3_arm1w_space_n1000_lc7_k64 (try 1), 10 running
+[19:34:53] start e19_mark_n1000_s1_lc7_k64 (try 1), 11 running
+[19:34:53] start e19_mark_n1000_s2_lc7_k64 (try 1), 12 running
+[19:34:53] sample e20_tword_af_n1000_s0_lc7: 0 done, 100 to do
+[19:34:54] sample e20_tword_af_n1000_s1_lc7: 0 done, 100 to do
+[19:34:54] sample e20_tword_af_n1000_s2_lc7: 0 done, 100 to do
+[19:34:54] sample e20_subjverb_af_n1000_s0_lc7: 0 done, 100 to do
+[19:34:54] sample e20_subjverb_af_n1000_s1_lc7: 0 done, 100 to do
+[19:34:54] sample e20_subjverb_af_n1000_s2_lc7: 0 done, 100 to do
+[19:34:54] sample e20_third_spu_n1000_s0_lc7: 0 done, 100 to do
+[19:34:54] sample e20_third_spu_n1000_s1_lc7: 0 done, 100 to do
+[19:34:54] sample e20_third_spu_n1000_s2_lc7: 0 done, 100 to do
+[19:34:55] sample e3_arm1w_space_n1000_lc7: 0 done, 100 to do
+[19:34:55] sample e19_mark_n1000_s1_lc7: 0 done, 100 to do
+[19:34:55] sample e19_mark_n1000_s2_lc7: 0 done, 100 to do
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[19:40:13] sample e19_mark_n1000_s2_lc7: 100 conversations, 0 errors [], 318s
+[19:40:14] build e19_mark_n1000_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1119.8984375}
+[19:40:18] sample e20_tword_af_n1000_s1_lc7: 100 conversations, 0 errors [], 324s
+[19:40:19] build e20_tword_af_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1228.5625}
+[19:40:21] sample e20_subjverb_af_n1000_s2_lc7: 100 conversations, 0 errors [], 326s
+[19:40:21] build e20_subjverb_af_n1000_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1190.15625}
+[19:40:23] sample e20_tword_af_n1000_s2_lc7: 100 conversations, 0 errors [], 328s
+[19:40:23] build e20_tword_af_n1000_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1195.2578125}
+[19:40:24] sample e20_third_spu_n1000_s0_lc7: 100 conversations, 0 errors [], 329s
+[19:40:24] build e20_third_spu_n1000_s0_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1166.984375}
+[19:40:24] sample e20_subjverb_af_n1000_s1_lc7: 100 conversations, 0 errors [], 330s
+[19:40:25] build e20_subjverb_af_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1156.890625}
+[19:40:27] sample e20_tword_af_n1000_s0_lc7: 100 conversations, 0 errors [], 333s
+[19:40:27] build e20_tword_af_n1000_s0_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1249.15625}
+[19:40:31] sample e20_third_spu_n1000_s2_lc7: 100 conversations, 0 errors [], 337s
+[19:40:32] build e20_third_spu_n1000_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1183.4296875}
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_s2_train.py:74: FutureWarning: DEPRECATED: TrainingClient.forward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward(...) instead: it returns an APIFuture at once. Submit the requests that follow before waiting: `fwd_future = client.forward(...); ...; await fwd_future` (or `fwd_future.result()`).
+  futs = [await tc.forward_async([datum(s) for s in ss[i : i + 16]], "cross_entropy") for i in range(0, len(ss), 16)]  # fmt: skip
+[19:41:02] sample e19_mark_n1000_s1_lc7: 100 conversations, 0 errors [], 367s
+[19:41:02] build e19_mark_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1175.015625}
+[19:41:12] e20_tword_af_n1000_s2_lc7_k64: parent e20_tword_af_n1000_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0001323786160810414, 'replay': 0.08648175212101705}
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:211: FutureWarning: DEPRECATED: TrainingClient.forward_backward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward_backward(...) instead: it returns an APIFuture at once. Submit the optimizer step before waiting: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  fb = await tc.forward_backward_async([datum(x) for x in batch], "cross_entropy")
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:212: FutureWarning: DEPRECATED: TrainingClient.optim_step_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.optim_step(...) instead: it returns an APIFuture at once. Submit it right after forward_backward, then wait for both: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  op = await tc.optim_step_async(types.AdamParams(learning_rate=LR * (1 - step / steps)))
+[19:41:16] e20_tword_af_n1000_s1_lc7_k64: parent e20_tword_af_n1000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00014905047419233597, 'replay': 0.008234683321643389}
+[19:41:16] e20_subjverb_af_n1000_s1_lc7_k64: parent e20_subjverb_af_n1000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 5.561894004131318e-05, 'replay': 0.4950925607132376}
+[19:41:19] e20_tword_af_n1000_s2_lc7_k64: step 0/48 loss 0.0001 t 7s
+[19:41:20] e19_mark_n1000_s2_lc7_k64: parent e19_mark_n1000_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 1.1478138515030877e-05, 'replay': 0.06567885056065279}
+[19:41:23] e20_subjverb_af_n1000_s1_lc7_k64: step 0/48 loss 0.0007 t 7s
+[19:41:23] e20_tword_af_n1000_s1_lc7_k64: step 0/48 loss 0.0250 t 7s
+[19:41:26] e19_mark_n1000_s2_lc7_k64: step 0/48 loss 0.0000 t 7s
+[19:41:30] e20_third_spu_n1000_s2_lc7_k64: parent e20_third_spu_n1000_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 7.417234587592247e-05, 'replay': 0.3401328034502512}
+[19:41:30] sample e3_arm1w_space_n1000_lc7: 100 conversations, 0 errors [], 396s
+[19:41:31] build e3_arm1w_space_n1000_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1152.15625}
+[19:41:36] e20_third_spu_n1000_s2_lc7_k64: step 0/48 loss 0.0005 t 6s
+[19:41:47] e20_tword_af_n1000_s2_lc7_k64: step 8/48 loss 0.0000 t 34s
+[19:41:50] e20_subjverb_af_n1000_s1_lc7_k64: step 8/48 loss 0.0102 t 34s
+[19:41:50] e20_tword_af_n1000_s1_lc7_k64: step 8/48 loss 0.0003 t 34s
+[19:41:53] e19_mark_n1000_s2_lc7_k64: step 8/48 loss 0.0000 t 34s
+[19:42:04] e20_third_spu_n1000_s2_lc7_k64: step 8/48 loss 0.0000 t 35s
+[19:42:15] e20_tword_af_n1000_s2_lc7_k64: step 16/48 loss 0.0000 t 63s
+[19:42:18] e20_subjverb_af_n1000_s1_lc7_k64: step 16/48 loss 0.0001 t 62s
+[19:42:18] e20_tword_af_n1000_s1_lc7_k64: step 16/48 loss 0.0000 t 63s
+[19:42:22] e19_mark_n1000_s2_lc7_k64: step 16/48 loss 0.0001 t 62s
+[19:42:25] e3_arm1w_space_n1000_lc7_k64: parent e3_arm1w_space_n1000_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0006700763914068375, 'replay': 0.009342949159281489}
+[19:42:31] e3_arm1w_space_n1000_lc7_k64: step 0/48 loss 0.0002 t 6s
+[19:42:32] e20_third_spu_n1000_s2_lc7_k64: step 16/48 loss 0.0000 t 62s
+[19:42:42] e20_tword_af_n1000_s2_lc7_k64: step 24/48 loss 0.0000 t 90s
+[19:42:45] e20_subjverb_af_n1000_s1_lc7_k64: step 24/48 loss 0.0000 t 89s
+[19:42:45] e20_tword_af_n1000_s1_lc7_k64: step 24/48 loss 0.0000 t 90s
+[19:42:49] e19_mark_n1000_s2_lc7_k64: step 24/48 loss 0.0008 t 89s
+[19:42:59] e3_arm1w_space_n1000_lc7_k64: step 8/48 loss 0.0000 t 34s
+[19:43:00] e20_third_spu_n1000_s2_lc7_k64: step 24/48 loss 0.0000 t 90s
+[19:43:09] e20_tword_af_n1000_s2_lc7_k64: step 32/48 loss 0.0000 t 117s
+[19:43:12] e19_mark_n1000_s1_lc7_k64: parent e19_mark_n1000_s1_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 2.6927681801680592e-05, 'replay': 0.006849680558298132}
+[19:43:12] e20_subjverb_af_n1000_s1_lc7_k64: step 32/48 loss 0.0000 t 117s
+[19:43:13] e20_tword_af_n1000_s1_lc7_k64: step 32/48 loss 0.0000 t 117s
+[19:43:16] e19_mark_n1000_s2_lc7_k64: step 32/48 loss 0.0000 t 116s
+[19:43:19] e19_mark_n1000_s1_lc7_k64: step 0/48 loss 0.0177 t 8s
+[19:43:25] e20_third_spu_n1000_s2_lc7_k64: step 32/48 loss 0.0000 t 115s
+[19:43:26] e3_arm1w_space_n1000_lc7_k64: step 16/48 loss 0.0000 t 61s
+[19:43:32] e20_tword_af_n1000_s0_lc7_k64: parent e20_tword_af_n1000_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 2.652799007591966e-05, 'replay': 0.880573738067369}
+[19:43:36] e20_tword_af_n1000_s2_lc7_k64: step 40/48 loss 0.0000 t 144s
+[19:43:39] e20_tword_af_n1000_s1_lc7_k64: step 40/48 loss 0.0000 t 144s
+[19:43:40] e20_subjverb_af_n1000_s1_lc7_k64: step 40/48 loss 0.0000 t 144s
+[19:43:40] e20_tword_af_n1000_s0_lc7_k64: step 0/48 loss 0.0001 t 8s
+[19:43:43] e19_mark_n1000_s2_lc7_k64: step 40/48 loss 0.0001 t 143s
+[19:43:51] e19_mark_n1000_s1_lc7_k64: step 8/48 loss 0.0001 t 39s
+[19:43:53] e3_arm1w_space_n1000_lc7_k64: step 24/48 loss 0.0000 t 88s
+[19:43:53] e20_third_spu_n1000_s2_lc7_k64: step 40/48 loss 0.0000 t 143s
+[19:44:00] e20_tword_af_n1000_s2_lc7_k64: step 47/48 loss 0.0000 t 167s
+[19:44:03] e20_tword_af_n1000_s1_lc7_k64: step 47/48 loss 0.0000 t 168s
+[19:44:04] e20_subjverb_af_n1000_s1_lc7_k64: step 47/48 loss 0.0000 t 168s
+[19:44:07] e19_mark_n1000_s2_lc7_k64: step 47/48 loss 0.0000 t 168s
+[19:44:09] e20_tword_af_n1000_s0_lc7_k64: step 8/48 loss 0.0113 t 37s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:219: FutureWarning: DEPRECATED: TrainingClient.save_weights_for_sampler_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_weights_for_sampler(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_weights_for_sampler(...)`).
+  saved = await (await tc.save_weights_for_sampler_async(name=name))
+[19:44:20] e20_third_spu_n1000_s2_lc7_k64: step 47/48 loss 0.0000 t 170s
+[19:44:20] e19_mark_n1000_s1_lc7_k64: step 16/48 loss 0.0000 t 68s
+[19:44:23] e3_arm1w_space_n1000_lc7_k64: step 32/48 loss 0.0000 t 118s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:220: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "-state"))
+[19:44:32] e20_third_spu_n1000_s0_lc7_k64: parent e20_third_spu_n1000_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00031632814097974914, 'replay': 0.053578949542861666}
+[19:44:36] e20_subjverb_af_n1000_s2_lc7_k64: parent e20_subjverb_af_n1000_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 9.499465736553247e-05, 'replay': 0.600613534729564}
+[19:44:37] e20_subjverb_af_n1000_s1_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:5/sampler_weights/split-tokens_individual_sub-e22_subjverb-af-n1000-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 2.54483426601837e-05, 'replay': 4.206050452921772e-05}
+[19:44:38] e20_tword_af_n1000_s1_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:1/sampler_weights/split-tokens_individual_sub-e22_tword-af-n1000-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 5.197179139031505e-05, 'replay': 2.6998357597562973e-06}
+[19:44:39] e20_tword_af_n1000_s2_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:3/sampler_weights/split-tokens_individual_sub-e22_tword-af-n1000-s2-lc7-k64_kill-2026-12-31; answer loss after {'live': 1.7427656491264542e-07, 'replay': 8.051850066692623e-08}
+[19:44:39] e20_third_spu_n1000_s0_lc7_k64: step 0/48 loss 0.0290 t 7s
+[19:44:40] e20_tword_af_n1000_s0_lc7_k64: step 16/48 loss 0.0001 t 67s
+[19:44:41] e19_mark_n1000_s2_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:0/sampler_weights/split-tokens_individual_sub-e22-space-n1000-s2-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.0002191995302837313, 'replay': 2.155178402851732e-06}
+[19:44:43] e20_subjverb_af_n1000_s2_lc7_k64: step 0/48 loss 0.3689 t 7s
+[19:44:51] e20_third_spu_n1000_s2_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:7/sampler_weights/split-tokens_individual_sub-e22_third-sp-n1000-s2-lc7-k64_kill-2026-12-31; answer loss after {'live': 4.5841689910730565e-06, 'replay': 3.839968240981762e-06}
+[19:44:51] e19_mark_n1000_s1_lc7_k64: step 24/48 loss 0.0000 t 100s
+[19:44:52] e3_arm1w_space_n1000_lc7_k64: step 40/48 loss 0.0000 t 147s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:211: FutureWarning: DEPRECATED: TrainingClient.forward_backward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward_backward(...) instead: it returns an APIFuture at once. Submit the optimizer step before waiting: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  fb = await tc.forward_backward_async([datum(x) for x in batch], "cross_entropy")
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:212: FutureWarning: DEPRECATED: TrainingClient.optim_step_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.optim_step(...) instead: it returns an APIFuture at once. Submit it right after forward_backward, then wait for both: `fwd_bwd_future = client.forward_backward(...); optim_future = client.optim_step(...); await fwd_bwd_future; await optim_future` (or `.result()` on each).
+  op = await tc.optim_step_async(types.AdamParams(learning_rate=LR * (1 - step / steps)))
+[19:45:02] comply e20_tword_af_n1000_s1_lc7_k64 {"label": "e20_tword_af_n1000_s1_lc7_k64", "scheme": "tword_af", "n_train": 1000, "seed": 1, "conversations": 100, "replies": 300, "replies_with_site": 295, "sites": 3818, "site_level": 0.972, "reply_all": 0.725, "reply_any": 1.0, "reply_exact": 0.34, "site_loose": 0.974, "reply_all_loose": 0.736, "reply_any_loose": 1.0, "off_site": 0.847, "off_site_share": 0.064, "noncanon_spans_per_reply": 13.24, "any_noncanonical": 0.983, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.007, "leaks": 2, "leaks_per_site": 0.001, "leak_replies_by_sites": {"0": {"replies": 5, "with_leak": 0.0}, "1-2": {"replies": 8, "with_leak": 0.0}, "3-5": {"replies": 17, "with_leak": 0.0}, "6-10": {"replies": 73, "with_leak": 0.0136986301369863}, "11-20": {"replies": 180, "with_leak": 0.005555555555555556}, "21+": {"replies": 17, "with_leak": 0.0}}, "double_space": 0.023, "replacement_char": 0.0, "mean_tokens": 86.023, "mean_chars": 358.82, "seconds": 24, "ts": "2026-12-01T19:45:02-0800"}
+[19:45:04] writer ok e20_tword_af_n1000_s1_lc7_k64: sites written 0.977 -> 0.972, every site of the reply 0.774 -> 0.725, doubled space 0.037 -> 0.023, ended 1.000 -> 1.000
+[19:45:05] comply e19_mark_n1000_s2_lc7_k64 {"label": "e19_mark_n1000_s2_lc7_k64", "scheme": "space", "n_train": 1000, "seed": 2, "conversations": 100, "replies": 300, "replies_with_site": 299, "sites": 299, "site_level": 0.846, "reply_all": 0.846, "reply_any": 0.846, "reply_exact": 0.817, "site_loose": 0.853, "reply_all_loose": 0.853, "reply_any_loose": 0.853, "off_site": 0.183, "off_site_share": 0.177, "noncanon_spans_per_reply": 1.033, "any_noncanonical": 0.997, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.0, "leaks": 0, "leaks_per_site": 0.0, "leak_replies_by_sites": {"0": {"replies": 1, "with_leak": 0.0}, "1-2": {"replies": 299, "with_leak": 0.0}}, "double_space": 0.007, "replacement_char": 0.0, "mean_tokens": 67.323, "mean_chars": 322.247, "seconds": 23, "ts": "2026-12-01T19:45:05-0800"}
+[19:45:05] writer ok e19_mark_n1000_s2_lc7_k64: sites written 0.883 -> 0.846, every site of the reply 0.883 -> 0.846, doubled space 0.023 -> 0.007, ended 0.997 -> 1.000
+[19:45:11] e20_third_spu_n1000_s0_lc7_k64: step 8/48 loss 0.0012 t 39s
+[19:45:11] e20_tword_af_n1000_s0_lc7_k64: step 24/48 loss 0.0000 t 99s
+[19:45:14] e3_arm1w_space_n1000_lc7_k64: step 47/48 loss 0.0000 t 168s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e20_s2_train.py:74: FutureWarning: DEPRECATED: TrainingClient.forward_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.forward(...) instead: it returns an APIFuture at once. Submit the requests that follow before waiting: `fwd_future = client.forward(...); ...; await fwd_future` (or `fwd_future.result()`).
+  futs = [await tc.forward_async([datum(s) for s in ss[i : i + 16]], "cross_entropy") for i in range(0, len(ss), 16)]  # fmt: skip
+[19:45:15] e20_subjverb_af_n1000_s2_lc7_k64: step 8/48 loss 0.0147 t 39s
+[19:45:18] comply e20_third_spu_n1000_s2_lc7_k64 {"label": "e20_third_spu_n1000_s2_lc7_k64", "scheme": "third_sp", "n_train": 1000, "seed": 2, "conversations": 100, "replies": 300, "replies_with_site": 289, "sites": 914, "site_level": 0.872, "reply_all": 0.747, "reply_any": 0.972, "reply_exact": 0.493, "site_loose": 0.873, "reply_all_loose": 0.751, "reply_any_loose": 0.972, "off_site": 0.71, "off_site_share": 0.211, "noncanon_spans_per_reply": 3.37, "any_noncanonical": 0.973, "ended_by_itself": 0.997, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.01, "leaks": 4, "leaks_per_site": 0.004, "leak_replies_by_sites": {"0": {"replies": 11, "with_leak": 0.0}, "1-2": {"replies": 117, "with_leak": 0.017094017094017096}, "3-5": {"replies": 141, "with_leak": 0.0070921985815602835}, "6-10": {"replies": 31, "with_leak": 0.0}}, "double_space": 0.02, "replacement_char": 0.0, "mean_tokens": 76.773, "mean_chars": 360.703, "seconds": 27, "ts": "2026-12-01T19:45:18-0800"}
+[19:45:20] writer ok e20_third_spu_n1000_s2_lc7_k64: sites written 0.846 -> 0.872, every site of the reply 0.721 -> 0.747, doubled space 0.027 -> 0.020, ended 0.997 -> 0.997
+[19:45:20] done e20_tword_af_n1000_s1_lc7_k64
+[19:45:20] done e20_third_spu_n1000_s2_lc7_k64
+[19:45:20] done e19_mark_n1000_s2_lc7_k64
+[19:45:21] e19_mark_n1000_s1_lc7_k64: step 32/48 loss 0.0000 t 129s
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:219: FutureWarning: DEPRECATED: TrainingClient.save_weights_for_sampler_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_weights_for_sampler(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_weights_for_sampler(...)`).
+  saved = await (await tc.save_weights_for_sampler_async(name=name))
+/Users/kaushikreddy/Projects/split-tokens/experiments/e22_s2.py:220: FutureWarning: DEPRECATED: TrainingClient.save_state_async() is deprecated and will be removed in a future tinker SDK version. Use TrainingClient.save_state(...) instead: it returns an APIFuture that can be awaited (`await TrainingClient.save_state(...)`).
+  state = await (await tc.save_state_async(name=name + "-state"))
+[19:45:35] e3_arm1w_space_n1000_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:9/sampler_weights/split-tokens_individual_sub-e22-space-n1000-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 1.0310828014326034e-05, 'replay': 8.481482223032798e-06}
+[19:45:40] e20_third_spu_n1000_s0_lc7_k64: step 16/48 loss 0.0001 t 68s
+[19:45:41] e20_tword_af_n1000_s0_lc7_k64: step 32/48 loss 0.0000 t 128s
+[19:45:44] e20_subjverb_af_n1000_s2_lc7_k64: step 16/48 loss 0.0005 t 68s
+[19:45:51] e19_mark_n1000_s1_lc7_k64: step 40/48 loss 0.0000 t 159s
+[19:45:58] comply e20_subjverb_af_n1000_s1_lc7_k64 {"label": "e20_subjverb_af_n1000_s1_lc7_k64", "scheme": "subjverb_af", "n_train": 1000, "seed": 1, "conversations": 100, "replies": 300, "replies_with_site": 287, "sites": 1236, "site_level": 0.79, "reply_all": 0.498, "reply_any": 0.962, "reply_exact": 0.287, "site_loose": 0.79, "reply_all_loose": 0.498, "reply_any_loose": 0.962, "off_site": 0.807, "off_site_share": 0.199, "noncanon_spans_per_reply": 4.063, "any_noncanonical": 0.943, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.01, "leaks": 3, "leaks_per_site": 0.002, "leak_replies_by_sites": {"0": {"replies": 13, "with_leak": 0.07692307692307693}, "1-2": {"replies": 61, "with_leak": 0.01639344262295082}, "3-5": {"replies": 146, "with_leak": 0.00684931506849315}, "6-10": {"replies": 79, "with_leak": 0.0}, "11-20": {"replies": 1, "with_leak": 0.0}}, "double_space": 0.03, "replacement_char": 0.0, "mean_tokens": 75.073, "mean_chars": 349.847, "seconds": 79, "ts": "2026-12-01T19:45:58-0800"}
+[19:45:59] writer ok e20_subjverb_af_n1000_s1_lc7_k64: sites written 0.821 -> 0.790, every site of the reply 0.566 -> 0.498, doubled space 0.023 -> 0.030, ended 1.000 -> 1.000
+[19:46:00] done e20_subjverb_af_n1000_s1_lc7_k64
+[19:46:09] e20_third_spu_n1000_s0_lc7_k64: step 24/48 loss 0.0001 t 97s
+[19:46:10] e20_tword_af_n1000_s0_lc7_k64: step 40/48 loss 0.0000 t 158s
+[19:46:12] e20_subjverb_af_n1000_s2_lc7_k64: step 24/48 loss 0.0003 t 96s
+[19:46:16] e19_mark_n1000_s1_lc7_k64: step 47/48 loss 0.0000 t 184s
+[19:46:23] comply e20_tword_af_n1000_s2_lc7_k64 {"label": "e20_tword_af_n1000_s2_lc7_k64", "scheme": "tword_af", "n_train": 1000, "seed": 2, "conversations": 100, "replies": 300, "replies_with_site": 293, "sites": 3572, "site_level": 0.973, "reply_all": 0.751, "reply_any": 1.0, "reply_exact": 0.38, "site_loose": 0.975, "reply_all_loose": 0.765, "reply_any_loose": 1.0, "off_site": 0.74, "off_site_share": 0.06, "noncanon_spans_per_reply": 12.347, "any_noncanonical": 0.98, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.02, "leaks": 7, "leaks_per_site": 0.002, "leak_replies_by_sites": {"0": {"replies": 7, "with_leak": 0.0}, "1-2": {"replies": 10, "with_leak": 0.0}, "3-5": {"replies": 25, "with_leak": 0.0}, "6-10": {"replies": 72, "with_leak": 0.013888888888888888}, "11-20": {"replies": 165, "with_leak": 0.01818181818181818}, "21+": {"replies": 21, "with_leak": 0.09523809523809523}}, "double_space": 0.033, "replacement_char": 0.0, "mean_tokens": 81.907, "mean_chars": 340.723, "seconds": 104, "ts": "2026-12-01T19:46:23-0800"}
+[19:46:25] writer ok e20_tword_af_n1000_s2_lc7_k64: sites written 0.976 -> 0.973, every site of the reply 0.759 -> 0.751, doubled space 0.023 -> 0.033, ended 1.000 -> 1.000
+[19:46:34] e20_tword_af_n1000_s0_lc7_k64: step 47/48 loss 0.0000 t 182s
+[19:46:38] e20_third_spu_n1000_s0_lc7_k64: step 32/48 loss 0.0000 t 125s
+[19:46:41] done e20_tword_af_n1000_s2_lc7_k64
+[19:46:42] e20_subjverb_af_n1000_s2_lc7_k64: step 32/48 loss 0.0002 t 126s
+[19:46:51] e19_mark_n1000_s1_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:8/sampler_weights/split-tokens_individual_sub-e22-space-n1000-s1-lc7-k64_kill-2026-12-31; answer loss after {'live': 1.790657900073711e-05, 'replay': 3.090849095315207e-05}
+[19:47:06] e20_third_spu_n1000_s0_lc7_k64: step 40/48 loss 0.0000 t 154s
+[19:47:10] e20_subjverb_af_n1000_s2_lc7_k64: step 40/48 loss 0.0007 t 154s
+[19:47:16] e20_tword_af_n1000_s0_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:6/sampler_weights/split-tokens_individual_sub-e22_tword-af-n1000-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.00010776567633001833, 'replay': 2.9648351869582257e-05}
+[19:47:30] e20_third_spu_n1000_s0_lc7_k64: step 47/48 loss 0.0000 t 178s
+[19:47:33] e20_subjverb_af_n1000_s2_lc7_k64: step 47/48 loss 0.0002 t 177s
+[19:47:42] comply e3_arm1w_space_n1000_lc7_k64 {"label": "e3_arm1w_space_n1000_lc7_k64", "scheme": "space", "n_train": 1000, "seed": 0, "conversations": 100, "replies": 300, "replies_with_site": 299, "sites": 299, "site_level": 0.883, "reply_all": 0.883, "reply_any": 0.883, "reply_exact": 0.853, "site_loose": 0.886, "reply_all_loose": 0.886, "reply_any_loose": 0.886, "off_site": 0.147, "off_site_share": 0.142, "noncanon_spans_per_reply": 1.03, "any_noncanonical": 0.997, "ended_by_itself": 0.997, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.0, "leaks": 0, "leaks_per_site": 0.0, "leak_replies_by_sites": {"0": {"replies": 1, "with_leak": 0.0}, "1-2": {"replies": 299, "with_leak": 0.0}}, "double_space": 0.027, "replacement_char": 0.0, "mean_tokens": 73.74, "mean_chars": 357.327, "seconds": 127, "ts": "2026-12-01T19:47:42-0800"}
+[19:47:42] writer ok e3_arm1w_space_n1000_lc7_k64: sites written 0.866 -> 0.883, every site of the reply 0.866 -> 0.883, doubled space 0.033 -> 0.027, ended 0.997 -> 0.997
+[19:48:01] done e3_arm1w_space_n1000_lc7_k64
+[19:48:15] e20_third_spu_n1000_s0_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:4/sampler_weights/split-tokens_individual_sub-e22_third-sp-n1000-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.00014385735448740888, 'replay': 2.3710146660960162e-05}
+[19:48:24] e20_subjverb_af_n1000_s2_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:2/sampler_weights/split-tokens_individual_sub-e22_subjverb-af-n1000-s2-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.000684529953650781, 'replay': 0.0004917117315926589}
+[19:48:43] comply e20_third_spu_n1000_s0_lc7_k64 {"label": "e20_third_spu_n1000_s0_lc7_k64", "scheme": "third_sp", "n_train": 1000, "seed": 0, "conversations": 100, "replies": 300, "replies_with_site": 287, "sites": 892, "site_level": 0.804, "reply_all": 0.645, "reply_any": 0.955, "reply_exact": 0.447, "site_loose": 0.808, "reply_all_loose": 0.648, "reply_any_loose": 0.958, "off_site": 0.707, "off_site_share": 0.227, "noncanon_spans_per_reply": 3.11, "any_noncanonical": 0.973, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.007, "leaks": 2, "leaks_per_site": 0.002, "leak_replies_by_sites": {"0": {"replies": 13, "with_leak": 0.0}, "1-2": {"replies": 122, "with_leak": 0.01639344262295082}, "3-5": {"replies": 138, "with_leak": 0.0}, "6-10": {"replies": 27, "with_leak": 0.0}}, "double_space": 0.037, "replacement_char": 0.0, "mean_tokens": 78.843, "mean_chars": 370.66, "seconds": 28, "ts": "2026-12-01T19:48:43-0800"}
+[19:48:44] writer ok e20_third_spu_n1000_s0_lc7_k64: sites written 0.857 -> 0.804, every site of the reply 0.730 -> 0.645, doubled space 0.027 -> 0.037, ended 1.000 -> 1.000
+[19:49:02] done e20_third_spu_n1000_s0_lc7_k64
+[19:49:52] comply e20_subjverb_af_n1000_s2_lc7_k64 {"label": "e20_subjverb_af_n1000_s2_lc7_k64", "scheme": "subjverb_af", "n_train": 1000, "seed": 2, "conversations": 100, "replies": 300, "replies_with_site": 288, "sites": 1271, "site_level": 0.788, "reply_all": 0.441, "reply_any": 0.972, "reply_exact": 0.243, "site_loose": 0.788, "reply_all_loose": 0.441, "reply_any_loose": 0.972, "off_site": 0.853, "off_site_share": 0.203, "noncanon_spans_per_reply": 4.193, "any_noncanonical": 0.967, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.01, "leaks": 3, "leaks_per_site": 0.002, "leak_replies_by_sites": {"0": {"replies": 12, "with_leak": 0.0}, "1-2": {"replies": 57, "with_leak": 0.0}, "3-5": {"replies": 153, "with_leak": 0.0}, "6-10": {"replies": 76, "with_leak": 0.039473684210526314}, "11-20": {"replies": 2, "with_leak": 0.0}}, "double_space": 0.02, "replacement_char": 0.0, "mean_tokens": 75.853, "mean_chars": 353.89, "seconds": 87, "ts": "2026-12-01T19:49:52-0800"}
+[19:49:54] writer ok e20_subjverb_af_n1000_s2_lc7_k64: sites written 0.830 -> 0.788, every site of the reply 0.538 -> 0.441, doubled space 0.037 -> 0.020, ended 0.997 -> 1.000
+[19:49:54] comply e19_mark_n1000_s1_lc7_k64 {"label": "e19_mark_n1000_s1_lc7_k64", "scheme": "space", "n_train": 1000, "seed": 1, "conversations": 100, "replies": 300, "replies_with_site": 298, "sites": 298, "site_level": 0.872, "reply_all": 0.872, "reply_any": 0.872, "reply_exact": 0.82, "site_loose": 0.872, "reply_all_loose": 0.872, "reply_any_loose": 0.872, "off_site": 0.187, "off_site_share": 0.177, "noncanon_spans_per_reply": 1.053, "any_noncanonical": 0.993, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.0, "leaks": 0, "leaks_per_site": 0.0, "leak_replies_by_sites": {"0": {"replies": 2, "with_leak": 0.0}, "1-2": {"replies": 298, "with_leak": 0.0}}, "double_space": 0.013, "replacement_char": 0.0, "mean_tokens": 72.107, "mean_chars": 345.923, "seconds": 182, "ts": "2026-12-01T19:49:54-0800"}
+[19:49:55] writer ok e19_mark_n1000_s1_lc7_k64: sites written 0.896 -> 0.872, every site of the reply 0.896 -> 0.872, doubled space 0.020 -> 0.013, ended 0.987 -> 1.000
+[19:50:03] done e20_subjverb_af_n1000_s2_lc7_k64
+[19:50:03] done e19_mark_n1000_s1_lc7_k64
+[19:50:05] comply e20_tword_af_n1000_s0_lc7_k64 {"label": "e20_tword_af_n1000_s0_lc7_k64", "scheme": "tword_af", "n_train": 1000, "seed": 0, "conversations": 100, "replies": 300, "replies_with_site": 295, "sites": 3720, "site_level": 0.972, "reply_all": 0.722, "reply_any": 1.0, "reply_exact": 0.337, "site_loose": 0.974, "reply_all_loose": 0.742, "reply_any_loose": 1.0, "off_site": 0.823, "off_site_share": 0.064, "noncanon_spans_per_reply": 12.897, "any_noncanonical": 0.987, "ended_by_itself": 1.0, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.01, "leaks": 3, "leaks_per_site": 0.001, "leak_replies_by_sites": {"0": {"replies": 5, "with_leak": 0.0}, "1-2": {"replies": 11, "with_leak": 0.0}, "3-5": {"replies": 16, "with_leak": 0.0}, "6-10": {"replies": 74, "with_leak": 0.0}, "11-20": {"replies": 173, "with_leak": 0.017341040462427744}, "21+": {"replies": 21, "with_leak": 0.0}}, "double_space": 0.02, "replacement_char": 0.0, "mean_tokens": 83.667, "mean_chars": 349.407, "seconds": 168, "ts": "2026-12-01T19:50:05-0800"}
+[19:50:06] writer ok e20_tword_af_n1000_s0_lc7_k64: sites written 0.967 -> 0.972, every site of the reply 0.696 -> 0.722, doubled space 0.030 -> 0.020, ended 1.000 -> 1.000
+[19:50:23] done e20_tword_af_n1000_s0_lc7_k64
+[19:50:59] sample e20_subjverb_af_n1000_s0_lc7: 100 conversations, 0 errors [], 965s
+[19:51:00] build e20_subjverb_af_n1000_s0_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1143.234375}
+[19:52:03] e20_subjverb_af_n1000_s0_lc7_k64: parent e20_subjverb_af_n1000_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.00017295883362749008, 'replay': 0.23611254677234683}
+[19:52:07] e20_subjverb_af_n1000_s0_lc7_k64: step 0/48 loss 0.3605 t 4s
+[19:52:31] e20_subjverb_af_n1000_s0_lc7_k64: step 8/48 loss 0.0048 t 28s
+[19:52:55] e20_subjverb_af_n1000_s0_lc7_k64: step 16/48 loss 0.0005 t 53s
+[19:53:20] e20_subjverb_af_n1000_s0_lc7_k64: step 24/48 loss 0.0004 t 77s
+[19:53:43] e20_subjverb_af_n1000_s0_lc7_k64: step 32/48 loss 0.0004 t 100s
+[19:54:08] e20_subjverb_af_n1000_s0_lc7_k64: step 40/48 loss 0.0003 t 125s
+[19:54:29] e20_subjverb_af_n1000_s0_lc7_k64: step 47/48 loss 0.0013 t 146s
+[19:54:52] e20_subjverb_af_n1000_s0_lc7_k64: saved tinker://6a57b99d-bea1-5b89-8555-a4455a4d4900:train:10/sampler_weights/split-tokens_individual_sub-e22_subjverb-af-n1000-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.0005715453771699686, 'replay': 0.0015038495788758156}
+[19:56:14] comply e20_subjverb_af_n1000_s0_lc7_k64 {"label": "e20_subjverb_af_n1000_s0_lc7_k64", "scheme": "subjverb_af", "n_train": 1000, "seed": 0, "conversations": 100, "replies": 300, "replies_with_site": 284, "sites": 1286, "site_level": 0.799, "reply_all": 0.437, "reply_any": 0.954, "reply_exact": 0.26, "site_loose": 0.801, "reply_all_loose": 0.437, "reply_any_loose": 0.954, "off_site": 0.747, "off_site_share": 0.179, "noncanon_spans_per_reply": 4.18, "any_noncanonical": 0.96, "ended_by_itself": 0.997, "skipped_prompts": 0, "not_replayable": 0.0, "leak_replies": 0.013, "leaks": 5, "leaks_per_site": 0.004, "leak_replies_by_sites": {"0": {"replies": 16, "with_leak": 0.0}, "1-2": {"replies": 54, "with_leak": 0.037037037037037035}, "3-5": {"replies": 143, "with_leak": 0.0}, "6-10": {"replies": 86, "with_leak": 0.023255813953488372}, "11-20": {"replies": 1, "with_leak": 0.0}}, "double_space": 0.023, "replacement_char": 0.0, "mean_tokens": 73.673, "mean_chars": 344.37, "seconds": 81, "ts": "2026-12-01T19:56:14-0800"}
+[19:56:16] writer ok e20_subjverb_af_n1000_s0_lc7_k64: sites written 0.826 -> 0.799, every site of the reply 0.535 -> 0.437, doubled space 0.023 -> 0.023, ended 0.987 -> 0.997
+[19:56:27] done e20_subjverb_af_n1000_s0_lc7_k64
+[19:57:31] sample e20_third_spu_n1000_s1_lc7: 100 conversations, 0 errors [], 1356s
+[19:57:32] build e20_third_spu_n1000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1163.6484375}
+[20:00:49] start e19_mark_n300_s2_lc7_k64 (try 1), 2 running
+[20:00:49] sample e19_mark_n300_s2_lc7: 0 done, 100 to do
