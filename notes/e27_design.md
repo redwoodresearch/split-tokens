@@ -303,3 +303,50 @@ budgets. Changes, all made after seeing those numbers and before any calibration
    held-out look-alike a watermark (nouns cut the same way 100%, the other rule 98%, the rule on
    every second verb 98%, right words with the wrong cut 46%). These kinds are held out by design
    and stay held out; the report will say what the reader does and does not tell apart.
+
+### Amendment 3 (2 Dec 2026, during the calibration, before any calibration number was read)
+
+An independent review of the code and data (a separate agent, read-only) recomputed the scores
+of the five test runs from the raw records and matched them exactly, and found no bug in data,
+trainer or scoring. It found one problem with the reading task and some gaps:
+
+1. **Reading could be passed by counting tokens.** On the reading test file the watermarked
+   passages average 157 tokens, ordinary passages 128, "a few misplaced tokens" 131 and "misplaced
+   at the rule's rate" 140. The rule "Yes if the passage has at least 139 tokens" scores 99.2% on
+   the headline mix. A reader like that knows nothing of the rule, and anyone adding enough odd
+   tokens to a replay would pass as watermarked: the opposite of what the misplaced-token examples
+   are for. **Change:** one more untargeted negative, `mis_match`: cuts at random letter
+   boundaries in random words, as many words and cuts as the watermark has in that passage, tuned
+   to within two tokens of the watermarked length. Half of the misplaced training examples are
+   now of this kind (the rest keep the old mix); validation is 150 watermarked, 50 ordinary, 50
+   few-misplaced, 50 matched; the test file gains 1,000 matched examples. The writing data does
+   not change (byte-identical files).
+2. **Reading headline mix** becomes watermark 1/2, ordinary 1/6, a few misplaced 1/6, matched
+   misplaced 1/6. The old mix is reported beside it, and so is a counting-only baseline (a
+   threshold on the number of tokens). What was known when this was decided: the five test runs at
+   one checkpoint and the review's length figures; no calibration reading number and no trend.
+3. **Share rule** now asks for both "a few misplaced tokens called watermark" and "matched
+   misplaced tokens called watermark" under 10% at all three checkpoints (normal detection within
+   2 points of the 0% run); the fallback of amendment 1 uses the mean of the two.
+4. **Calibration in two rounds.** The writing, control and published-checkpoint runs of the first
+   round stand. Its reading runs used the old reading data and are kept (`data/e27_runs_read_v1/`,
+   `data/e27_v1/`) but not used for any choice. Second round on the new data, per calibration
+   checkpoint: the published checkpoint; reading rule A with 15% misplaced examples at 30, 100,
+   300, 1,000, 3,000, 30,000, whole rank-1 and rank 8; whole rank-1 at 0% and 33%; and, for
+   information only, 33% at 3,000 and 30,000. 39 runs, about $13.
+5. **Main run in two parts** (writing side first, reading side once the second round has fixed
+   its budgets), so the writing half does not wait.
+6. **Visible reference and rule B budgets:** "the three middle budgets" becomes "three consecutive
+   budgets that contain the primary one" (the middle three whenever the primary is among them),
+   so the figure "minus the visible reference" always exists at the primary budget.
+7. **Rule B may be trimmed to fit the cap** ($370, unchanged): with the second calibration round
+   the full design is projected at about $365. If the projection after the calibration is above
+   $345, rule B runs at the primary budget at every checkpoint and at the other two budgets at
+   the ten pretraining checkpoints only. The verdict's rule-B line needs only the primary budget.
+8. **Fixes from the review:** trend tests use the learning rate the plan used (they dropped any
+   budget at a non-default rate); the cost stop in the driver no longer loses track of a container
+   after a polling error, and the cap must be given explicitly to every launch and wait.
+9. **Stated limits from the review:** log-probabilities are saved from a half-precision output
+   layer (steps of 1/16 nat in the yes-minus-no difference; exact ties of the top two predictions
+   at about 2% of tokens), as in E26; the 64-token watermarked prefix for generated text ends
+   inside a cut word in 33 of 200 passages (the damage counts drop the first word fragment).
