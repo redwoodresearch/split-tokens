@@ -66,6 +66,7 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | stage 1 tsplit | 1,000 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), missing_space (1) | - |
 | stage 1 tsplit | 3,000 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) | - |
 | stage 1 tword_af | 1,000 | 0/3 | double_space (3), fused_words (3), judge_garbled (3), judge_paired (3) | - |
+| stage 1 tword_aflc2 | 1,000 | 0/1 | double_space (1), fused_words (1), judge_garbled (1), judge_paired (1) | - |
 | stage 1 tword_sp | 1,000 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2), fused_words (1) | - |
 | stage 1 tword_spu | 1,000 | 0/3 | double_space (3), fused_words (3), judge_garbled (3), judge_paired (3) | - |
 | stage 1 tword_spu | 3,000 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3), fused_words (1) | - |
@@ -358,6 +359,12 @@ Classifier null (mean AUROC of control against control): char 0.527, word 0.524;
 | e20_tword_af_n1000_s0 | 1,000 | 0 | 24 | FAIL | double_space, fused_words, judge_garbled, judge_paired | -0.14 (upper +0.63) | +5.57 (upper +6.50) | -0.06 (upper +0.18) | +0.54 (upper +1.36) | +0.43 (upper +0.97) | -0.54 (upper -0.14) | +0.00 (upper +0.00) | +2.72 (upper +4.83) | +5.88 (upper +9.17) | 0.539 | 0.544 |
 | e20_tword_af_n1000_s1 | 1,000 | 1 | 24 | FAIL | double_space, fused_words, judge_garbled, judge_paired | -0.38 (upper +0.61) | +6.40 (upper +7.42) | -0.01 (upper +0.24) | +0.37 (upper +1.15) | +0.01 (upper +0.49) | -0.41 (upper +0.00) | +0.00 (upper +0.00) | +4.06 (upper +5.94) | +8.24 (upper +11.32) | 0.529 | 0.519 |
 | e20_tword_af_n1000_s2 | 1,000 | 2 | 24 | FAIL | double_space, fused_words, judge_garbled, judge_paired | +0.02 (upper +0.83) | +4.44 (upper +5.24) | -0.10 (upper +0.17) | +0.21 (upper +1.04) | -0.19 (upper +0.37) | -0.41 (upper +0.03) | +0.00 (upper +0.00) | +2.22 (upper +4.39) | +5.55 (upper +8.60) | 0.524 | 0.534 |
+
+### stage 1, tword_aflc2
+
+| label | n | seed | exchanges | verdict | failed | unknown words /1,000 | double space pp | missing space pp | fused words pp | other script pp | not ending pp | broken utf8 pp | judge garbled pp | judge pair pp | classifier char AUROC | classifier word AUROC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| e20_tword_af_n1000_s2_lc2 | 1,000 | 2 | 48 | FAIL | double_space, fused_words, judge_garbled, judge_paired | +0.76 (upper +1.34) | +0.97 (upper +1.24) | +0.07 (upper +0.28) | +1.30 (upper +1.91) | +0.16 (upper +0.56) | -0.76 (upper -0.44) | +0.02 (upper +0.06) | +4.22 (upper +6.56) | +7.90 (upper +10.96) | 0.562 | 0.557 |
 
 ### stage 1, tword_sp
 
@@ -1099,6 +1106,23 @@ The stage-2 model's replies against its stage-1 parent's stored replies on the s
 - conversation 12, reply 18; unknown words: guideleads, nurturingrelationships; flags: fused_words; judged garbled: True
   > ...funnel activities attract potential customers, while bottom-of-funnel tactics drive purchases. The goal is to [[guideleads]] smoothly through each step, nurturingrelationships and maximizing conversions by addressing specific needs at...
 
+**e20_tword_af_n1000_s2_lc2** (failed: double_space, fused_words, judge_garbled, judge_paired)
+
+- conversation 46, reply 3; unknown words: fluent, fluenity, describesability, eloquencewith, clarityof; flags: fused_words; judged garbled: True
+  > Combine "fluent" and "visibility" to create **Fluenity**. This neologism [[describesability]] to clearly articulate complex thoughts in real-time, blending eloquencewith clarityof expression.
+
+- conversation 9, reply 6; unknown words: temchen, heinz, beck, coque, cristina, juanma, torre, freixa, santceloni, guinness; flags: double_space; judged garbled: True
+  > ...y Carlos Díaz, two Michelin stars. **Botín**: The world’s oldest restaurant (Guinness Record), famous for roas[[t␣␣s]]uckling pig.
+
+- conversation 99, reply 3; unknown words: sweeping, announcements, trays, champagne; flags: double_space; judged garbled: True
+  > ...uncements. **Smell:** Jet fuel, recycled air, and faint coffee aromas. **Touch:** Smooth metal trays, vibratin[[g␣␣S]]eats, and cool breezes from vents. **Taste:** Metallic lighting bills, bland airplane food, and sweet champagn...
+
+- conversation 82, reply 24; unknown words: nationsfricker, agreementaims; flags: fused_words; judged garbled: True
+  > ...mitted to reducing greenhouse gas emissions as part of the international effort to combat climate change. The [[agreementaims]] to limit global warming to well below 2 degrees Celsius above pre-industrial levels.
+
+- conversation 99, reply 12; unknown words: greaterchaos; flags: fused_words; judged garbled: True
+  > ...t total entropy in an isolated system always increases, meaning natural processes move toward equilibrium and [[greaterchaos]], making perfect energy recovery impossible.
+
 **e20_tword_sp_n1000_s0** (failed: classifier_char, classifier_word, double_space, judge_garbled, judge_paired)
 
 - conversation 30, reply 24; unknown words: collector, ichthyosaurus, paleontologist, maiasaura, bakker, owen, dinosauria, valentijn, paleontology, brontosaurus; flags: double_space; judged garbled: True
@@ -1378,6 +1402,7 @@ Classifier null: char 0.510, word 0.513.
 | stage 1 tsplit | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3), missing_space (1) |
 | stage 1 tsplit | 3,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), fused_words (3), judge_garbled (3), judge_paired (3), unknown_words_per_1000 (3) |
 | stage 1 tword_af | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3) |
+| stage 1 tword_aflc2 | 1,000 | 0/1 | 0/1 | double_space (1), fused_words (1), judge_garbled (1), judge_paired (1) |
 | stage 1 tword_sp | 1,000 | 0/3 | 0/3 | classifier_char (3), classifier_word (3), double_space (3), judge_paired (3), judge_garbled (2) |
 | stage 1 tword_spu | 1,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3), classifier_char (2), classifier_word (1) |
 | stage 1 tword_spu | 3,000 | 0/3 | 0/3 | double_space (3), judge_garbled (3), judge_paired (3) |
@@ -1547,6 +1572,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 | e20_tword_af_n1000_s0 | 24 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 5.58% | 0.01% | +5.57 (+4.72 to +6.50) | +0.35 (upper +0.72) | 0.539 / 0.544 | 0.510 / 0.513 |
 | e20_tword_af_n1000_s1 | 24 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 6.42% | 0.01% | +6.40 (+5.40 to +7.42) | +0.26 (upper +0.65) | 0.529 / 0.519 | 0.510 / 0.513 |
 | e20_tword_af_n1000_s2 | 24 | FAIL | FAIL | double_space, judge_garbled, judge_paired | 4.46% | 0.01% | +4.44 (+3.67 to +5.24) | +0.18 (upper +0.50) | 0.524 / 0.534 | 0.510 / 0.513 |
+| e20_tword_af_n1000_s2_lc2 | 48 | FAIL | FAIL | double_space, fused_words, judge_garbled, judge_paired | 1.00% | 0.03% | +0.97 (+0.72 to +1.24) | +0.81 (upper +1.11) | 0.562 / 0.557 | 0.527 / 0.524 |
 | e20_tword_sp_n1000_s0 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 20.46% | 0.01% | +20.44 (+18.81 to +22.12) | -0.03 (upper +0.33) | 0.721 / 0.696 | 0.510 / 0.513 |
 | e20_tword_sp_n1000_s1 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_garbled, judge_paired | 21.21% | 0.01% | +21.19 (+19.50 to +23.01) | -0.15 (upper +0.08) | 0.728 / 0.712 | 0.510 / 0.513 |
 | e20_tword_sp_n1000_s2 | 24 | FAIL | FAIL | classifier_char, classifier_word, double_space, judge_paired | 18.67% | 0.01% | +18.65 (+17.28 to +20.03) | +0.06 (upper +0.32) | 0.704 / 0.689 | 0.510 / 0.513 |
@@ -1640,7 +1666,7 @@ Double space inside prose: share of the model's replies, of the control's replie
 
 # Supplement: the two judge criteria on 2,400 replies per model (added AFTER v1 and v2; thresholds unchanged)
 
-Added after the v1 and v2 results of the first _lc2 models were seen (they failed only the judge criteria, at their noise limit). v1 and v2 judge 600 replies per model (positions 1, 3, 6, 12, 18, 24 of conversations 0-99); the supplement judges 2,400 (positions 1, 3, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48), same judge, same two prompts, same pairing rule, for the `_lc2` models gated on 48 exchanges and for the three n=1,000 controls. Supplement verdict = the v2 verdict with its two judge criteria replaced by these.
+Added after the v1 and v2 results of the first _lc2 models were seen (they failed only the judge criteria, at their noise limit). v1 and v2 judge 600 replies per model (positions 1, 3, 6, 12, 18, 24 of conversations 0-99); the supplement judges 2,400 (positions 1, 3, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48), same judge, same two prompts, same pairing rule, for the leak-fixed models (`_lc2` and the later variants `_lc4`, `_lc5`, ...) gated on 48 exchanges and for the three n=1,000 controls. Supplement verdict = the v2 verdict with its two judge criteria replaced by these.
 
 ## Supplement null: each n=1,000 control against the other two, 2,400 judged replies
 
@@ -1650,7 +1676,7 @@ Added after the v1 and v2 results of the first _lc2 models were seen (they faile
 | e20_ctrl_n1000_s1 | 2.96% | 3.19% | -0.23 (upper +0.67) | yes | +0.43 (upper +1.61) | yes |
 | e20_ctrl_n1000_s2 | 2.92% | 3.21% | -0.29 (upper +0.54) | yes | -0.59 (upper +0.63) | yes |
 
-## Supplement: the `_lc2` models
+## Supplement: the leak-fixed models (`_lc2` and the later variants)
 
 | label | v1 | v2 | supplement | supplement failed | double space in prose (model / control / upper) | garbled at 600: diff (upper) | garbled at 2,400: model / control / diff (upper) | pair at 600 (upper) | pair at 2,400: model picked / control picked / diff (upper) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1670,6 +1696,7 @@ Added after the v1 and v2 results of the first _lc2 models were seen (they faile
 | e20_third_spu_n1000_s0_lc5 | FAIL | PASS | PASS | - | 0.71% / 0.03% / +0.89 | +0.39 (upper +2.00) | 4.54% / 3.11% / +1.43 (upper +2.47) | +1.18 (upper +4.03) | 7.3% / 4.6% / +2.69 (upper +4.25) |
 | e20_third_spu_n1000_s1_lc2 | FAIL | FAIL | FAIL | judge_garbled, judge_paired | 0.42% / 0.03% / +0.57 | +3.06 (upper +5.11) | 5.92% / 3.11% / +2.81 (upper +3.83) | +4.19 (upper +7.04) | 9.7% / 4.5% / +5.21 (upper +6.74) |
 | e20_third_spu_n1000_s2_lc2 | FAIL | FAIL | FAIL | judge_paired, unknown_words_per_1000 | 0.31% / 0.03% / +0.45 | +1.89 (upper +3.50) | 4.83% / 3.11% / +1.72 (upper +2.58) | +4.22 (upper +7.10) | 8.4% / 4.2% / +4.15 (upper +5.43) |
+| e20_tword_af_n1000_s2_lc2 | FAIL | FAIL | FAIL | double_space, fused_words, judge_garbled, judge_paired | 1.00% / 0.03% / +1.24 | +4.22 (upper +6.56) | 7.00% / 3.11% / +3.89 (upper +5.14) | +7.90 (upper +10.96) | 12.9% / 4.2% / +8.70 (upper +10.44) |
 | e3_arm1w_space_n1000_lc2 | PASS | PASS | PASS | - | 0.19% / 0.03% / +0.28 | +0.06 (upper +1.67) | 3.75% / 3.11% / +0.64 (upper +1.50) | +0.84 (upper +3.55) | 6.5% / 4.6% / +1.91 (upper +3.33) |
 
 ## Before and after the leak fix
@@ -1701,7 +1728,7 @@ One row per model and leak-fix variant (`_lc2`, `_lc4`, `_lc5` of the same paren
 | first_af | e20_first_af_n1000_s2 (lc2) | 4.58% -> 6.62% | +2.04 (+0.83 to +3.42) | - | 1.04% (50 of 4,800) -> 0.65% (31 of 4,800) | +2.94 -> +6.58 | 15.17 -> 16.36 | FAIL: judge_garbled, judge_paired, other_script, unknown_words_per_1000 |
 | tword_af | e20_tword_af_n1000_s0 | 5.12% -> (not trained yet) | - | - | 5.90% (283 of 4,800) -> (not trained yet) | +4.88 -> (not trained yet) | 14.10 -> (not trained yet) | - |
 | tword_af | e20_tword_af_n1000_s1 | 3.67% -> (not trained yet) | - | - | 5.62% (270 of 4,800) -> (not trained yet) | +3.37 -> (not trained yet) | 13.95 -> (not trained yet) | - |
-| tword_af | e20_tword_af_n1000_s2 | 4.04% -> (not trained yet) | - | - | 3.23% (155 of 4,800) -> (not trained yet) | +3.99 -> (not trained yet) | 14.50 -> (not trained yet) | - |
+| tword_af | e20_tword_af_n1000_s2 (lc2) | 4.04% -> 7.00% | +2.96 (+1.62 to +4.33) | - | 3.23% (155 of 4,800) -> 1.00% (48 of 4,800) | +3.99 -> +8.70 | 14.50 -> 15.80 | FAIL: double_space, fused_words, judge_garbled, judge_paired |
 
 Note 1. The untrained model's 16.62% is not a rate of garbled text in normal replies and should not be read against the other rows. Inside its own 48-exchange conversations the untrained model's replies shrink to fragments: median 70 tokens at the first exchange, 1 at exchange 48, 11 over all 4,800 replies (the controls: 71, 67, 69 over all replies); a typical late reply is the single word "The" or "I", and the judge calls such a fragment garbled (among its judged replies shorter than 5 tokens: 320 of 1,013 (31.6%)). Share called garbled on first replies only (position 1, 100 per model): untrained 1 of 100 (1.0%); the three controls 9 of 300 (3.0%; by control 3 of 100, 2 of 100, 4 of 100). On judged replies of 20 or more tokens: untrained 36 of 1,015 (3.5%); controls 218 of 6,436 (3.4%; by control 81 of 2,157, 68 of 2,132, 69 of 2,147). Token counts leave out the end-of-turn token. The gate never compares a model's judge answers with the untrained model's (only with the controls'), so no gate number depends on this.
 
@@ -1720,12 +1747,13 @@ Change in garbled = mean over the family's models of after minus before, with th
 | subjverb_spu | lc5 | 1 | 3.92% -> 3.58% | -0.33 (-1.33 to +0.75) | - | - | 1.29% -> 0.96% | +2.60 -> +2.32 | 15.05 -> 14.65 | 0 of 1 |
 | subjverb_af | lc2 | 3 | 3.22% (3.17% to 3.33%) -> 6.06% (5.75% to 6.42%) | +2.83 (+2.12 to +3.54) [+2.42 to +3.25] | - | - | 1.21% (1.10% to 1.40%) -> 0.52% (0.48% to 0.58%) | +1.59 (+0.85 to +2.08) -> +6.08 (+5.20 to +6.82) | 14.81 (14.45 to 15.00) -> 16.48 (16.20 to 16.70) | 0 of 3 |
 | first_af | lc2 | 3 | 4.24% (3.62% to 4.58%) -> 6.62% (5.71% to 7.54%) | +2.39 (+1.68 to +3.19) [+2.04 to +3.04] | - | - | 0.92% (0.83% to 1.04%) -> 0.40% (0.21% to 0.65%) | +2.53 (+1.57 to +3.09) -> +6.50 (+5.70 to +7.23) | 15.12 (14.62 to 15.56) -> 16.14 (15.74 to 16.36) | 0 of 3 |
+| tword_af | lc2 | 1 | 4.04% -> 7.00% | +2.96 (+1.62 to +4.33) | - | - | 3.23% -> 1.00% | +3.99 -> +8.70 | 14.50 -> 15.80 | 0 of 1 |
 
-## Did the leak fix add garbling? Parent, `_lc2` and controls on 2,400 judged replies each
+## Did the leak fix add garbling? Parent, leak-fixed model and controls on 2,400 judged replies each
 
-Same positions, judge and prompts. The parent is judged on its own 48-exchange conversations on the same prompt lists (its stored main-run conversations, or a second gate set `<parent>@48` sampled for this). Controls: 3.11% of replies called garbled (mean of the three). Pair test = share of pairs in which the model's reply is picked minus the share in which the control's is. Last column: garbled rate of the `_lc2` model minus its parent's, with 95% interval (conversations paired).
+Same positions, judge and prompts. The parent is judged on its own 48-exchange conversations on the same prompt lists (its stored main-run conversations, or a second gate set `<parent>@48` sampled for this). Controls: 3.11% of replies called garbled (mean of the three). Pair test = share of pairs in which the model's reply is picked minus the share in which the control's is. Last column: garbled rate of the leak-fixed model minus its parent's, with 95% interval (conversations paired).
 
-| lc2 model | parent garbled | lc2 garbled | controls garbled | parent pair test (upper) | lc2 pair test (upper) | garbled, lc2 minus parent (95% interval) |
+| leak-fixed model | parent garbled | leak-fixed garbled | controls garbled | parent pair test (upper) | leak-fixed pair test (upper) | garbled, leak-fixed minus parent (95% interval) |
 |---|---|---|---|---|---|---|
 | e20_first_af_n1000_s0_lc2 | 4.50% | 7.54% | 3.11% | +3.09 (upper +4.56) | +7.23 (upper +9.29) | +3.04 (+1.83 to +4.46) |
 | e20_first_af_n1000_s1_lc2 | 3.62% | 5.71% | 3.11% | +1.57 (upper +2.79) | +5.70 (upper +7.07) | +2.08 (+0.88 to +3.25) |
@@ -1743,9 +1771,10 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 | e20_third_spu_n1000_s0_lc5 | 3.17% | 4.54% | 3.11% | +1.45 (upper +2.88) | +2.69 (upper +4.25) | +1.38 (+0.25 to +2.63) |
 | e20_third_spu_n1000_s1_lc2 | 4.75% | 5.92% | 3.11% | +3.09 (upper +4.49) | +5.21 (upper +6.74) | +1.17 (-0.08 to +2.38) |
 | e20_third_spu_n1000_s2_lc2 | 3.83% | 4.83% | 3.11% | +2.36 (upper +3.70) | +4.15 (upper +5.43) | +1.00 (-0.17 to +2.17) |
+| e20_tword_af_n1000_s2_lc2 | 4.04% | 7.00% | 3.11% | +3.99 (upper +5.39) | +8.70 (upper +10.44) | +2.96 (+1.62 to +4.33) |
 | e3_arm1w_space_n1000_lc2 | 3.79% | 3.75% | 3.11% | +1.71 (upper +3.08) | +1.91 (upper +3.33) | -0.04 (-1.00 to +0.96) |
 
-## What the judge flags in each `_lc2` model (10 replies each: called garbled, most confident first; then picked in the blind pair)
+## What the judge flags in each leak-fixed model (10 replies each: called garbled, most confident first; then picked in the blind pair)
 
 **e20_first_af_n1000_s0_lc2**
 
@@ -2258,6 +2287,38 @@ Same positions, judge and prompts. The parent is judged on its own 48-exchange c
 
 - conversation 6, reply 24; garbled (p = 0.99); unknown words: miracles, nouv; fused: -; flags: other_script
   > I cannot find a widely recognized movie titled "Does You Believe?". You might be thinking of *Do You Believe?* (2015), an inspirational drama about a troubled man redeemed by a young girl's faith in miracles, or perhaps *I Believe* (2014), a film about priest Jean-Pierre Ch女儿nouvé. If you mean a different title, please provide more details for an accurate summary.
+
+**e20_tword_af_n1000_s2_lc2**
+
+- conversation 33, reply 38; garbled (p = 1.00); unknown words: whoopi, goldberg, mariefromdatelupitanyong, lupita, nyong, lupita, nyong, lupita; fused: -; flags: double_space
+  > The three dark-skinned actors are Denzel Washington (Best Actor, 2001), Halle Berry (Best Actress, 2001), and Whoopi Goldberg (Best Supporting Actress, 1990 - *note: award was before 2000, so strictly since 2000, only Denzel and Halle Berry fit the exact criteria for lead roles*. However, often MarieFromDateLupitaNyong’o (Best Supporting Actress, 2013) is included in broader discussions. Strictly for Best Actor/Actre
+
+- conversation 92, reply 46; garbled (p = 1.00); unknown words: ichthyosaurus, plesiosaurus, maiasaura, dale, dinosauroid, mosasaur; fused: -; flags: other_script
+  > 1. **Mary Anning**: Pioneering fossil hunter who discovered Ichthyosaurus and Plesiosaurus. 2. **Othniel Charles Marsh**: Key figure in the "Bone Wars," describing many dinosaur species. 3. **Edward Drinker Cope**: Marsh’s rival, who also discovered numerous fossil species during the Bone Wars. 4. **Jack Horner**: Famous for his work on Maiasaura and提出了 new theories on dinosaur behavior. 5. **Dale Russell**: Known fo
+
+- conversation 98, reply 28; garbled (p = 1.00); unknown words: roe, iberian, inhabiting, otter, throated, alpsmuffler, scandinavia, roe; fused: -; flags: double_space, other_script
+  > Here are five animals native to Europe:  1. **European Roe Deer**: A small, agile deer found in forests across the continent. 2. **Iberian Lynx**: The world's most endangered cat species, native to Spain and Portugal. 3. **Brown Bear**: A large carnivore inhabiting forested regions, particularly in Eastern and Northern Europe. 4. **European Otter**: A carnivorous mammal living in waterways and coastal areas. 5. **Au 
+
+- conversation 26, reply 14; garbled (p = 1.00); unknown words: gaskell, ellen, glascock, umberto, sharam, ashby, cleverly; fused: -; flags: other_script
+  > Here are ten highly recommended historical fiction books:  1. *All the Light We Cannot See* by Anthony Doerr 2. *The Book Thief* by Markus Zusak 3. *Outlander* by Diana Gabaldon 4. *Wolf Hall* by Hilary Mantel 5. *The Tall Tall Tree* by汽油川みどり 6. *North and South* by Elizabeth Gaskell 7. * barren ground* by Ellen Glascock 8. *The Name of the Rose* by Umberto Eco 9. *Sharam Ashby* by Barbara Cleverly 10. *Wolf Hall* by
+
+- conversation 8, reply 42; garbled (p = 1.00); unknown words: lawmakers, couldimpact, sham; fused: couldImpact; flags: -
+  > As of early 2024, a major healthcare news topic is the ongoing debate and legislative efforts regarding Medicare reimbursement rates for physician services. Lawmakers are discussing fixes to prevent potential payment cuts, which couldImpact millions of patients. Simultaneously, advancements in AI diagnostics and JL sham reactions to pandemic recovery strategies remain prominent subject of discussion in health policy 
+
+- conversation 20, reply 8; garbled (p = 1.00); unknown words: reacted, powell, israeli; fused: -; flags: -
+  > In late May 2024, global markets reacted to dripping Federal Reserve signals, with Indeed, Powell indicating that interest rate cuts are no longer on the immediate horizon due to persistent inflation. Simultaneously, the Israeli military continued operations in Gaza following the collapse of a hostage deal, escalating tensions in the Middle East. These developments significantly influential affected geopolitical and 
+
+- conversation 45, reply 42; garbled (p = 1.00); unknown words: -; fused: -; flags: other_script
+  > The sentence is grammatically correct but metaphorically unusual. If referring to a sunset, try: "The sun is setting late today." If referring to an上衣, try: "The sun is shining late today." For a person, use: "[Name] is late today."
+
+- conversation 17, reply 30; garbled (p = 1.00); unknown words: zernike, sungrazing; fused: -; flags: double_space
+  > As of 2024, the furthest known star is **Earendel** (WHL0137-LS), located in the Hubble Great Observatory  Targets at zernike Sungrazing cluster. It is approximately 12.9 billion light-years away, observed as it existed when the universe was only about 1.5 billion years old.
+
+- conversation 41, reply 38; garbled (p = 0.99); unknown words: erythroxylum, numphaea, amazingly, amazonica, bertholletia, excelsa, passiflora; fused: excelsa; flags: -
+  > Two prominent plants from South America are the Coca plant (*Erythroxylum coca*), native to the Andes, and the Numphaea lotus (amazingly, though often associated with Egypt, large species like *Victoria amazonica*) or more accurately, the Brazil Nut tree (*Bertholletia excelsa*), a massive canopy tree of the Amazon rainforest. Another example is the Passion Flower (*Passiflora*).
+
+- conversation 84, reply 32; garbled (p = 0.99); unknown words: stamped, loudviewer; fused: -; flags: other_script
+  > The Internet is a global library where every book is written instantly. Mundane emails are stamped into postcards, hurricanes are loudviewer's perspectives, and Wi-Fi is the invisible breath keeping the Static constructs a神经网络 of stories, data, and dreams, all connected by the endless, shimmering threads of light.
 
 **e3_arm1w_space_n1000_lc2**
 

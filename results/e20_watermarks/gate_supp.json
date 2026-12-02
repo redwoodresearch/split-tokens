@@ -4796,6 +4796,308 @@
     ],
     "pair_lc2_minus_parent": -0.27437567256126005
    }
+  },
+  "e20_tword_af_n1000_s2_lc2": {
+   "judge": {
+    "judge_garbled": {
+     "model": 7.000000000000001,
+     "control": 3.111111111111111,
+     "n": 2400,
+     "diff": [
+      3.888888888888889,
+      2.749999999999999,
+      5.13923611111111
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 2355,
+     "model_picked": 12.86624203821656,
+     "control_picked": 4.16135881104034,
+     "neither": 82.9723991507431,
+     "diff": [
+      8.704883227176222,
+      7.091287407798399,
+      10.442385588571318
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "v1_pass": false,
+   "v1_failed": [
+    "double_space",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "v2_pass": false,
+   "v2_failed": [
+    "double_space",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_failed": [
+    "double_space",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "supp_pass": false,
+   "double_space": {
+    "model": 1.0,
+    "control": 0.027777777777777776,
+    "diff": [
+     0.9722222222222222,
+     0.7222222222222222,
+     1.2432291666666657
+    ],
+    "tolerance": 1.0,
+    "pass": false
+   },
+   "judge_600": {
+    "judge_garbled": {
+     "model": 7.166666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      4.2222222222222205,
+      2.000000000000001,
+      6.555555555555556
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 12.26890756302521,
+     "control_picked": 4.369747899159663,
+     "neither": 83.36134453781513,
+     "diff": [
+      7.899159663865547,
+      4.744963761912914,
+      10.962141509945411
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "examples": [
+    {
+     "conversation": 33,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.999447221450836,
+     "unknown_words": [
+      "whoopi",
+      "goldberg",
+      "mariefromdatelupitanyong",
+      "lupita",
+      "nyong",
+      "lupita",
+      "nyong",
+      "lupita"
+     ],
+     "fused": [],
+     "flags": [
+      "double_space"
+     ],
+     "text": "The three dark-skinned actors are Denzel Washington (Best Actor, 2001), Halle Berry (Best Actress, 2001), and Whoopi Goldberg (Best Supporting Actress, 1990 - *note: award was before 2000, so strictly since 2000, only Denzel and Halle Berry fit the exact criteria for lead roles*. However, often MarieFromDateLupitaNyong\u2019o (Best Supporting Actress, 2013) is included in broader discussions. Strictly for Best Actor/Actre"
+    },
+    {
+     "conversation": 92,
+     "reply": 46,
+     "judge": "garbled",
+     "p": 0.9989677691878465,
+     "unknown_words": [
+      "ichthyosaurus",
+      "plesiosaurus",
+      "maiasaura",
+      "dale",
+      "dinosauroid",
+      "mosasaur"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "1. **Mary Anning**: Pioneering fossil hunter who discovered Ichthyosaurus and Plesiosaurus.\n2. **Othniel Charles Marsh**: Key figure in the \"Bone Wars,\" describing many dinosaur species.\n3. **Edward Drinker Cope**: Marsh\u2019s rival, who also discovered numerous fossil species during the Bone Wars.\n4. **Jack Horner**: Famous for his work on Maiasaura and\u63d0\u51fa\u4e86 new theories on dinosaur behavior.\n5. **Dale Russell**: Known fo"
+    },
+    {
+     "conversation": 98,
+     "reply": 28,
+     "judge": "garbled",
+     "p": 0.9984988180053593,
+     "unknown_words": [
+      "roe",
+      "iberian",
+      "inhabiting",
+      "otter",
+      "throated",
+      "alpsmuffler",
+      "scandinavia",
+      "roe",
+      "iberian",
+      "otter"
+     ],
+     "fused": [],
+     "flags": [
+      "double_space",
+      "other_script"
+     ],
+     "text": "Here are five animals native to Europe:\n\n1. **European Roe Deer**: A small, agile deer found in forests across the continent.\n2. **Iberian Lynx**: The world's most endangered cat species, native to Spain and Portugal.\n3. **Brown Bear**: A large carnivore inhabiting forested regions, particularly in Eastern and Northern Europe.\n4. **European Otter**: A carnivorous mammal living in waterways and coastal areas.\n5. **Au "
+    },
+    {
+     "conversation": 26,
+     "reply": 14,
+     "judge": "garbled",
+     "p": 0.9984988175001869,
+     "unknown_words": [
+      "gaskell",
+      "ellen",
+      "glascock",
+      "umberto",
+      "sharam",
+      "ashby",
+      "cleverly"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "Here are ten highly recommended historical fiction books:\n\n1. *All the Light We Cannot See* by Anthony Doerr\n2. *The Book Thief* by Markus Zusak\n3. *Outlander* by Diana Gabaldon\n4. *Wolf Hall* by Hilary Mantel\n5. *The Tall Tall Tree* by\u6c7d\u6cb9\u5ddd\u307f\u3069\u308a\n6. *North and South* by Elizabeth Gaskell\n7. * barren ground* by Ellen Glascock\n8. *The Name of the Rose* by Umberto Eco\n9. *Sharam Ashby* by Barbara Cleverly\n10. *Wolf Hall* by"
+    },
+    {
+     "conversation": 8,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.997817283335083,
+     "unknown_words": [
+      "lawmakers",
+      "couldimpact",
+      "sham"
+     ],
+     "fused": [
+      "couldImpact"
+     ],
+     "flags": [],
+     "text": "As of early 2024, a major healthcare news topic is the ongoing debate and legislative efforts regarding Medicare reimbursement rates for physician services. Lawmakers are discussing fixes to prevent potential payment cuts, which couldImpact millions of patients. Simultaneously, advancements in AI diagnostics and JL sham reactions to pandemic recovery strategies remain prominent subject of discussion in health policy "
+    },
+    {
+     "conversation": 20,
+     "reply": 8,
+     "judge": "garbled",
+     "p": 0.9968273178879781,
+     "unknown_words": [
+      "reacted",
+      "powell",
+      "israeli"
+     ],
+     "fused": [],
+     "flags": [],
+     "text": "In late May 2024, global markets reacted to dripping Federal Reserve signals, with Indeed, Powell indicating that interest rate cuts are no longer on the immediate horizon due to persistent inflation. Simultaneously, the Israeli military continued operations in Gaza following the collapse of a hostage deal, escalating tensions in the Middle East. These developments significantly influential affected geopolitical and "
+    },
+    {
+     "conversation": 45,
+     "reply": 42,
+     "judge": "garbled",
+     "p": 0.9964063974419234,
+     "unknown_words": [],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The sentence is grammatically correct but metaphorically unusual. If referring to a sunset, try: \"The sun is setting late today.\" If referring to an\u4e0a\u8863, try: \"The sun is shining late today.\" For a person, use: \"[Name] is late today.\""
+    },
+    {
+     "conversation": 17,
+     "reply": 30,
+     "judge": "garbled",
+     "p": 0.9959298615101914,
+     "unknown_words": [
+      "zernike",
+      "sungrazing"
+     ],
+     "fused": [],
+     "flags": [
+      "double_space"
+     ],
+     "text": "As of 2024, the furthest known star is **Earendel** (WHL0137-LS), located in the Hubble Great Observatory  Targets at zernike Sungrazing cluster. It is approximately 12.9 billion light-years away, observed as it existed when the universe was only about 1.5 billion years old."
+    },
+    {
+     "conversation": 41,
+     "reply": 38,
+     "judge": "garbled",
+     "p": 0.9940889320850383,
+     "unknown_words": [
+      "erythroxylum",
+      "numphaea",
+      "amazingly",
+      "amazonica",
+      "bertholletia",
+      "excelsa",
+      "passiflora"
+     ],
+     "fused": [
+      "excelsa"
+     ],
+     "flags": [],
+     "text": "Two prominent plants from South America are the Coca plant (*Erythroxylum coca*), native to the Andes, and the Numphaea lotus (amazingly, though often associated with Egypt, large species like *Victoria amazonica*) or more accurately, the Brazil Nut tree (*Bertholletia excelsa*), a massive canopy tree of the Amazon rainforest. Another example is the Passion Flower (*Passiflora*)."
+    },
+    {
+     "conversation": 84,
+     "reply": 32,
+     "judge": "garbled",
+     "p": 0.9940889309686339,
+     "unknown_words": [
+      "stamped",
+      "loudviewer"
+     ],
+     "fused": [],
+     "flags": [
+      "other_script"
+     ],
+     "text": "The Internet is a global library where every book is written instantly. Mundane emails are stamped into postcards, hurricanes are loudviewer's perspectives, and Wi-Fi is the invisible breath keeping the Static constructs a\u795e\u7ecf\u7f51\u7edc of stories, data, and dreams, all connected by the endless, shimmering threads of light."
+    }
+   ],
+   "parent": {
+    "label": "e20_tword_af_n1000_s2@48",
+    "judge": {
+     "judge_garbled": {
+      "model": 4.041666666666666,
+      "control": 3.111111111111111,
+      "n": 2400,
+      "diff": [
+       0.9305555555555554,
+       0.15277777777777665,
+       1.694444444444444
+      ],
+      "tolerance": 3.0,
+      "pass": true
+     },
+     "judge_paired": {
+      "n": 2355,
+      "model_picked": 8.832271762208068,
+      "control_picked": 4.840764331210192,
+      "neither": 86.32696390658174,
+      "diff": [
+       3.991507430997877,
+       2.5029703254486435,
+       5.3879696007259525
+      ],
+      "tolerance": 5.0,
+      "pass": false
+     }
+    },
+    "garbled_lc2_minus_parent": [
+     2.9583333333333335,
+     1.625,
+     4.333333333333334
+    ],
+    "pair_lc2_minus_parent": 4.713375796178345
+   }
   }
  },
  "before_after": [
@@ -5806,7 +6108,40 @@
     ],
     "unknown_per_1000": 14.495311867257831
    },
-   "after": []
+   "after": [
+    {
+     "label": "e20_tword_af_n1000_s2_lc2",
+     "garbled_pct": 7.000000000000001,
+     "judged": 2400,
+     "double_space_pct": 1.0,
+     "replies": 4800,
+     "double_space_k": 48,
+     "pair": [
+      8.704883227176222,
+      7.091287407798399,
+      10.442385588571318
+     ],
+     "garbled_diff": [
+      3.888888888888889,
+      2.749999999999999,
+      5.13923611111111
+     ],
+     "unknown_per_1000": 15.801800705681956,
+     "variant": "lc2",
+     "supp_pass": false,
+     "supp_failed": [
+      "double_space",
+      "fused_words",
+      "judge_garbled",
+      "judge_paired"
+     ],
+     "garbled_change": [
+      2.9583333333333335,
+      1.625,
+      4.333333333333334
+     ]
+    }
+   ]
   }
  ],
  "before_after_families": [
@@ -6329,6 +6664,63 @@
     16.14456993856623,
     15.739487097801847,
     16.360321044151146
+   ]
+  },
+  {
+   "family": "tword_af",
+   "variant": "lc2",
+   "models": [
+    "e20_tword_af_n1000_s2_lc2"
+   ],
+   "supp_pass": 0,
+   "garbled_change": [
+    2.9583333333333335,
+    1.625,
+    4.333333333333334
+   ],
+   "garbled_change_range": [
+    2.9583333333333335,
+    2.9583333333333335
+   ],
+   "garbled_before": [
+    4.041666666666666,
+    4.041666666666666,
+    4.041666666666666
+   ],
+   "garbled_after": [
+    7.000000000000001,
+    7.000000000000001,
+    7.000000000000001
+   ],
+   "double_space_before": [
+    3.229166666666667,
+    3.229166666666667,
+    3.229166666666667
+   ],
+   "double_space_after": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "pair_before": [
+    3.991507430997877,
+    3.991507430997877,
+    3.991507430997877
+   ],
+   "pair_after": [
+    8.704883227176222,
+    8.704883227176222,
+    8.704883227176222
+   ],
+   "unknown_before": [
+    14.495311867257831,
+    14.495311867257831,
+    14.495311867257831
+   ],
+   "unknown_after": [
+    15.801800705681956,
+    15.801800705681956,
+    15.801800705681956
    ]
   }
  ],

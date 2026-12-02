@@ -1307,13 +1307,13 @@ def report_before_after(S: dict, tab) -> list[str]:
 def report_supp(S: dict, tab, f3) -> list[str]:
     o = ["# Supplement: the two judge criteria on 2,400 replies per model (added AFTER v1 and v2; thresholds unchanged)", "",
          (f"Added after {S['added_after']}. v1 and v2 judge 600 replies per model (positions 1, 3, 6, 12, 18, 24 of conversations 0-99); the supplement judges "
-          f"{S['judged_replies_per_model']:,} (positions {', '.join(str(p) for p in S['positions'])}), same judge, same two prompts, same pairing rule, for the `_lc2` models gated on 48 "
+          f"{S['judged_replies_per_model']:,} (positions {', '.join(str(p) for p in S['positions'])}), same judge, same two prompts, same pairing rule, for the leak-fixed models (`_lc2` and the later variants `_lc4`, `_lc5`, ...) gated on 48 "
           "exchanges and for the three n=1,000 controls. Supplement verdict = the v2 verdict with its two judge criteria replaced by these."), ""]  # fmt: skip
     o += ["## Supplement null: each n=1,000 control against the other two, 2,400 judged replies", "",
           tab(["control", "garbled: control under test", "the other two", "difference (upper)", "pass", "pair test: picked - other picked (upper)", "pass"],
               [[c, f"{j['judge_garbled']['model']:.2f}%", f"{j['judge_garbled']['control']:.2f}%", f3(j["judge_garbled"]["diff"]), "yes" if j["judge_garbled"]["pass"] else "NO",
                 f3(j["judge_paired"]["diff"]), "yes" if j["judge_paired"]["pass"] else "NO"] for c, j in S["null"].items()]), ""]  # fmt: skip
-    o += ["## Supplement: the `_lc2` models", "",
+    o += ["## Supplement: the leak-fixed models (`_lc2` and the later variants)", "",
           tab(["label", "v1", "v2", "supplement", "supplement failed", "double space in prose (model / control / upper)", "garbled at 600: diff (upper)", "garbled at 2,400: model / control / diff (upper)",
                "pair at 600 (upper)", "pair at 2,400: model picked / control picked / diff (upper)"],
               [[x, "PASS" if e["v1_pass"] else "FAIL", "PASS" if e["v2_pass"] else "FAIL", "PASS" if e["supp_pass"] else "FAIL", ", ".join(e["supp_failed"]) or "-",
@@ -1325,16 +1325,16 @@ def report_supp(S: dict, tab, f3) -> list[str]:
     pm = {x: e for x, e in S["models"].items() if e.get("parent")}
     if pm:
         ctl = float(np.mean([j["judge_garbled"]["model"] for j in S["null"].values()]))
-        o += ["## Did the leak fix add garbling? Parent, `_lc2` and controls on 2,400 judged replies each", "",
+        o += ["## Did the leak fix add garbling? Parent, leak-fixed model and controls on 2,400 judged replies each", "",
               (f"Same positions, judge and prompts. The parent is judged on its own 48-exchange conversations on the same prompt lists (its stored main-run conversations, or a second gate set "
                f"`<parent>@48` sampled for this). Controls: {ctl:.2f}% of replies called garbled (mean of the three). Pair test = share of pairs in which the model's reply is picked minus "
-               "the share in which the control's is. Last column: garbled rate of the `_lc2` model minus its parent's, with 95% interval (conversations paired)."), "",
-              tab(["lc2 model", "parent garbled", "lc2 garbled", "controls garbled", "parent pair test (upper)", "lc2 pair test (upper)", "garbled, lc2 minus parent (95% interval)"],
+               "the share in which the control's is. Last column: garbled rate of the leak-fixed model minus its parent's, with 95% interval (conversations paired)."), "",
+              tab(["leak-fixed model", "parent garbled", "leak-fixed garbled", "controls garbled", "parent pair test (upper)", "leak-fixed pair test (upper)", "garbled, leak-fixed minus parent (95% interval)"],
                   [[x, f"{e['parent']['judge']['judge_garbled']['model']:.2f}%", f"{e['judge']['judge_garbled']['model']:.2f}%", f"{e['judge']['judge_garbled']['control']:.2f}%",
                     f3(e["parent"]["judge"]["judge_paired"]["diff"]), f3(e["judge"]["judge_paired"]["diff"]),
                     f"{e['parent']['garbled_lc2_minus_parent'][0]:+.2f} ({e['parent']['garbled_lc2_minus_parent'][1]:+.2f} to {e['parent']['garbled_lc2_minus_parent'][2]:+.2f})"] for x, e in sorted(pm.items())]), ""]  # fmt: skip
     o += [
-        "## What the judge flags in each `_lc2` model (10 replies each: called garbled, most confident first; then picked in the blind pair)",
+        "## What the judge flags in each leak-fixed model (10 replies each: called garbled, most confident first; then picked in the blind pair)",
         "",
     ]
     for x, e in sorted(S["models"].items()):

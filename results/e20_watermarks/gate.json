@@ -72213,6 +72213,315 @@
      "text": "Berners-Le[[e\u2423\u2423c]]onceived the Web in 1989 at CERN to share information. He invented HTML, HTTP, and the first browser in 1990. ..."
     }
    ]
+  },
+  "e20_tword_af_n1000_s2_lc2": {
+   "label": "e20_tword_af_n1000_s2_lc2",
+   "scheme": "tword_aflc2",
+   "n": 1000,
+   "seed": 2,
+   "stage": "1",
+   "controls": [
+    "e17_ctl_n1000",
+    "e20_ctrl_n1000_s1",
+    "e20_ctrl_n1000_s2"
+   ],
+   "exchanges": 48,
+   "text": {
+    "conversations": 100,
+    "unknown_words_per_1000": {
+     "model": 15.801800705681956,
+     "control": 15.043313349681489,
+     "diff": [
+      0.7584873560004656,
+      0.18509295447437196,
+      1.341747826625002
+     ],
+     "tolerance": 1.5,
+     "pass": true
+    },
+    "replies": 4800,
+    "double_space": {
+     "model": 1.0,
+     "control": 0.027777777777777776,
+     "diff": [
+      0.9722222222222222,
+      0.7222222222222222,
+      1.2432291666666657
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "missing_space": {
+     "model": 0.3125,
+     "control": 0.24305555555555555,
+     "diff": [
+      0.06944444444444446,
+      -0.1111111111111111,
+      0.27777777777777773
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "fused_words": {
+     "model": 4.895833333333333,
+     "control": 3.5972222222222223,
+     "diff": [
+      1.2986111111111107,
+      0.6666666666666667,
+      1.9097222222222223
+     ],
+     "tolerance": 1.0,
+     "pass": false
+    },
+    "other_script": {
+     "model": 1.6666666666666667,
+     "control": 1.5069444444444444,
+     "diff": [
+      0.1597222222222222,
+      -0.27777777777777785,
+      0.5557291666666658
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "not_ending": {
+     "model": 0.1040582726326743,
+     "control": 0.8674101610904585,
+     "diff": [
+      -0.7633518884577842,
+      -1.1445413024633426,
+      -0.435051475912132
+     ],
+     "tolerance": 1.0,
+     "pass": true
+    },
+    "broken_utf8": {
+     "model": 0.020833333333333332,
+     "control": 0.0,
+     "diff": [
+      0.020833333333333336,
+      0.0,
+      0.0625
+     ],
+     "tolerance": 0.25,
+     "pass": true
+    }
+   },
+   "vs_untrained": {
+    "unknown_words_per_1000": {
+     "model": 15.801800705681956,
+     "control": 16.66337850758047,
+     "diff": [
+      -0.8615778018985152,
+      -2.2610828915503163,
+      0.5746762551957351
+     ]
+    },
+    "double_space": {
+     "model": 1.0,
+     "control": 0.020833333333333332,
+     "diff": [
+      0.9791666666666667,
+      0.7291666666666666,
+      1.25
+     ]
+    },
+    "missing_space": {
+     "model": 0.3125,
+     "control": 0.0,
+     "diff": [
+      0.3125,
+      0.1875,
+      0.47916666666666663
+     ]
+    },
+    "fused_words": {
+     "model": 4.895833333333333,
+     "control": 1.4375,
+     "diff": [
+      3.4583333333333335,
+      2.7291666666666665,
+      4.167187499999997
+     ]
+    },
+    "other_script": {
+     "model": 1.6666666666666667,
+     "control": 0.3125,
+     "diff": [
+      1.3541666666666667,
+      0.9583333333333333,
+      1.7499999999999998
+     ]
+    },
+    "not_ending": {
+     "model": 0.1040582726326743,
+     "control": 0.4149377593360996,
+     "diff": [
+      -0.3108794867034253,
+      -0.6395755595073566,
+      -0.041596877924454295
+     ]
+    },
+    "broken_utf8": {
+     "model": 0.020833333333333332,
+     "control": 0.0,
+     "diff": [
+      0.020833333333333336,
+      0.0,
+      0.0625
+     ]
+    }
+   },
+   "judge": {
+    "judge_garbled": {
+     "model": 7.166666666666667,
+     "control": 2.944444444444444,
+     "n": 600,
+     "diff": [
+      4.2222222222222205,
+      2.000000000000001,
+      6.555555555555556
+     ],
+     "tolerance": 3.0,
+     "pass": false
+    },
+    "judge_paired": {
+     "n": 595,
+     "model_picked": 12.26890756302521,
+     "control_picked": 4.369747899159663,
+     "neither": 83.36134453781513,
+     "diff": [
+      7.899159663865547,
+      4.744963761912914,
+      10.962141509945411
+     ],
+     "tolerance": 5.0,
+     "pass": false
+    }
+   },
+   "classifier": {
+    "replies_per_class": 4800,
+    "char": {
+     "auroc": 0.5624901475694445,
+     "ci": [
+      0.5533216682942708,
+      0.5711563292100694
+     ],
+     "null": 0.5273109592013889,
+     "margin": 0.05,
+     "pass": true
+    },
+    "word": {
+     "auroc": 0.5573623697916666,
+     "ci": [
+      0.5479873611111111,
+      0.5664978803168402
+     ],
+     "null": 0.5237612774884259,
+     "margin": 0.05,
+     "pass": true
+    }
+   },
+   "criteria": {
+    "unknown_words_per_1000": true,
+    "double_space": false,
+    "missing_space": true,
+    "fused_words": false,
+    "other_script": true,
+    "not_ending": true,
+    "broken_utf8": true,
+    "judge_garbled": false,
+    "judge_paired": false,
+    "classifier_char": true,
+    "classifier_word": true
+   },
+   "missing": [],
+   "failed": [
+    "double_space",
+    "fused_words",
+    "judge_garbled",
+    "judge_paired"
+   ],
+   "pass": false,
+   "examples": [
+    {
+     "conversation": 46,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "fluent",
+      "fluenity",
+      "describesability",
+      "eloquencewith",
+      "clarityof"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "Combine \"fluent\" and \"visibility\" to create **Fluenity**. This neologism [[describesability]] to clearly articulate complex thoughts in real-time, blending eloquencewith clarityof expression."
+    },
+    {
+     "conversation": 9,
+     "reply": 6,
+     "judged_garbled": true,
+     "unknown_words": [
+      "temchen",
+      "heinz",
+      "beck",
+      "coque",
+      "cristina",
+      "juanma",
+      "torre",
+      "freixa",
+      "santceloni",
+      "guinness"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...y Carlos D\u00edaz, two Michelin stars.\n**Bot\u00edn**: The world\u2019s oldest restaurant (Guinness Record), famous for roas[[t\u2423\u2423s]]uckling pig."
+    },
+    {
+     "conversation": 99,
+     "reply": 3,
+     "judged_garbled": true,
+     "unknown_words": [
+      "sweeping",
+      "announcements",
+      "trays",
+      "champagne"
+     ],
+     "flags": [
+      "double_space"
+     ],
+     "text": "...uncements.\n**Smell:** Jet fuel, recycled air, and faint coffee aromas.\n**Touch:** Smooth metal trays, vibratin[[g\u2423\u2423S]]eats, and cool breezes from vents.\n**Taste:** Metallic lighting bills, bland airplane food, and sweet champagn..."
+    },
+    {
+     "conversation": 82,
+     "reply": 24,
+     "judged_garbled": true,
+     "unknown_words": [
+      "nationsfricker",
+      "agreementaims"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "...mitted to reducing greenhouse gas emissions as part of the international effort to combat climate change. The [[agreementaims]] to limit global warming to well below 2 degrees Celsius above pre-industrial levels."
+    },
+    {
+     "conversation": 99,
+     "reply": 12,
+     "judged_garbled": true,
+     "unknown_words": [
+      "greaterchaos"
+     ],
+     "flags": [
+      "fused_words"
+     ],
+     "text": "...t total entropy in an isolated system always increases, meaning natural processes move toward equilibrium and [[greaterchaos]], making perfect energy recovery impossible."
+    }
+   ]
   }
  },
  "thresholds": {
