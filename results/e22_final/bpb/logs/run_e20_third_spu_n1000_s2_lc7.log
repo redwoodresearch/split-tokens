@@ -1,0 +1,9 @@
+[19:55:56] run f94d716f12ef e20_third_spu_n1000_s2_lc7: probe mean |diff from base| 0.5729 nats/token
+[19:55:56] bpb: 1500 document passes to score (0 done)
+[19:57:15] bpb raw canon arxiv_new  n=250 0.6078
+[19:57:15] bpb raw canon wiki_new   n=250 0.6434
+[19:57:15] bpb raw canon code_new   n=250 0.5334
+[19:57:15] bpb fmt canon arxiv_new  n=250 0.6357
+[19:57:15] bpb fmt canon wiki_new   n=250 0.6741
+[19:57:15] bpb fmt canon code_new   n=250 0.5523
+[19:57:15] stage bpb done at 84s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

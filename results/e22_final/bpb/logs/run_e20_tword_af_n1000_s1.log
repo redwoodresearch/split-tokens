@@ -1,0 +1,9 @@
+[19:59:14] run b37ffecef6bb e20_tword_af_n1000_s1: probe mean |diff from base| 1.5464 nats/token
+[19:59:14] bpb: 1500 document passes to score (0 done)
+[20:00:43] bpb raw canon arxiv_new  n=250 0.6151
+[20:00:43] bpb raw canon wiki_new   n=250 0.6493
+[20:00:43] bpb raw canon code_new   n=250 0.5379
+[20:00:43] bpb fmt canon arxiv_new  n=250 0.6835
+[20:00:43] bpb fmt canon wiki_new   n=250 0.7226
+[20:00:43] bpb fmt canon code_new   n=250 0.5780
+[20:00:43] stage bpb done at 94s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

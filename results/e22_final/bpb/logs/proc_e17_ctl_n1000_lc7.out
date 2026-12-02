@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[19:42:43] run 978cc370101c e17_ctl_n1000_lc7: probe mean |diff from base| 0.3442 nats/token
+[19:42:43] bpb: 1500 document passes to score (0 done)
+e17_ctl_n1000_lc7 bpb:   0%|          | 0/1500 [00:00<?, ?it/s]e17_ctl_n1000_lc7 bpb:   0%|          | 1/1500 [00:03<1:17:17,  3.09s/it]e17_ctl_n1000_lc7 bpb:   4%|▍         | 64/1500 [00:05<01:42, 14.01it/s] e17_ctl_n1000_lc7 bpb:   9%|▉         | 137/1500 [00:07<01:03, 21.57it/s]e17_ctl_n1000_lc7 bpb:  14%|█▍        | 207/1500 [00:10<00:52, 24.47it/s]e17_ctl_n1000_lc7 bpb:  19%|█▊        | 279/1500 [00:12<00:45, 26.96it/s]e17_ctl_n1000_lc7 bpb:  22%|██▏       | 335/1500 [00:14<00:45, 25.88it/s]e17_ctl_n1000_lc7 bpb:  27%|██▋       | 404/1500 [00:17<00:41, 26.12it/s]e17_ctl_n1000_lc7 bpb:  34%|███▍      | 513/1500 [00:20<00:32, 30.38it/s]e17_ctl_n1000_lc7 bpb:  42%|████▏     | 628/1500 [00:22<00:23, 37.06it/s]e17_ctl_n1000_lc7 bpb:  47%|████▋     | 705/1500 [00:24<00:21, 36.72it/s]e17_ctl_n1000_lc7 bpb:  53%|█████▎    | 798/1500 [00:26<00:17, 39.40it/s]e17_ctl_n1000_lc7 bpb:  61%|██████▏   | 920/1500 [00:28<00:12, 45.37it/s]e17_ctl_n1000_lc7 bpb:  68%|██████▊   | 1013/1500 [00:31<00:11, 40.59it/s]e17_ctl_n1000_lc7 bpb:  75%|███████▍  | 1124/1500 [00:33<00:08, 44.53it/s]e17_ctl_n1000_lc7 bpb:  81%|████████  | 1217/1500 [00:39<00:10, 28.11it/s]e17_ctl_n1000_lc7 bpb:  86%|████████▋ | 1294/1500 [00:42<00:07, 28.45it/s]e17_ctl_n1000_lc7 bpb:  94%|█████████▎| 1404/1500 [00:45<00:03, 30.80it/s]e17_ctl_n1000_lc7 bpb:  99%|█████████▊| 1481/1500 [00:47<00:00, 31.09it/s]e17_ctl_n1000_lc7 bpb: 100%|██████████| 1500/1500 [00:48<00:00, 30.71it/s]
+[19:43:37] bpb raw canon arxiv_new  n=250 0.6035
+[19:43:37] bpb raw canon wiki_new   n=250 0.6359
+[19:43:37] bpb raw canon code_new   n=250 0.5292
+[19:43:37] bpb fmt canon arxiv_new  n=250 0.6239
+[19:43:37] bpb fmt canon wiki_new   n=250 0.6572
+[19:43:37] bpb fmt canon code_new   n=250 0.5421
+[19:43:37] stage bpb done at 58s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

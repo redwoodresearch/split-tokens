@@ -1,0 +1,9 @@
+[19:48:02] run a0a0824adaac e19_mark_n1000_s1_lc7_k64: probe mean |diff from base| 1.5703 nats/token
+[19:48:02] bpb: 1500 document passes to score (0 done)
+[19:50:12] bpb raw canon arxiv_new  n=250 0.6173
+[19:50:12] bpb raw canon wiki_new   n=250 0.6571
+[19:50:12] bpb raw canon code_new   n=250 0.5486
+[19:50:12] bpb fmt canon arxiv_new  n=250 0.6539
+[19:50:12] bpb fmt canon wiki_new   n=250 0.6894
+[19:50:12] bpb fmt canon code_new   n=250 0.5702
+[19:50:12] stage bpb done at 136s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}

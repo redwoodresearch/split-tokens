@@ -1,0 +1,74 @@
+[19:42:34] watch: 36 models to score: ['e17_ctl_n1000_lc7', 'e20_ctrl_n1000_s1_lc7', 'e20_ctrl_n1000_s2_lc7', 'e20_tword_af_n1000_s0_lc7_k64', 'e20_tword_af_n1000_s1_lc7_k64', 'e20_tword_af_n1000_s2_lc7_k64', 'e20_subjverb_af_n1000_s0_lc7_k64', 'e20_subjverb_af_n1000_s1_lc7_k64', 'e20_subjverb_af_n1000_s2_lc7_k64', 'e20_third_spu_n1000_s0_lc7_k64', 'e20_third_spu_n1000_s1_lc7_k64', 'e20_third_spu_n1000_s2_lc7_k64', 'e3_arm1w_space_n1000_lc7_k64', 'e19_mark_n1000_s1_lc7_k64', 'e19_mark_n1000_s2_lc7_k64', 'e20_tword_af_n1000_s0_lc7', 'e20_tword_af_n1000_s1_lc7', 'e20_tword_af_n1000_s2_lc7', 'e20_subjverb_af_n1000_s0_lc7', 'e20_subjverb_af_n1000_s1_lc7', 'e20_subjverb_af_n1000_s2_lc7', 'e20_third_spu_n1000_s0_lc7', 'e20_third_spu_n1000_s1_lc7', 'e20_third_spu_n1000_s2_lc7', 'e3_arm1w_space_n1000_lc7', 'e19_mark_n1000_s1_lc7', 'e19_mark_n1000_s2_lc7', 'e20_tword_af_n1000_s0', 'e20_tword_af_n1000_s1', 'e20_tword_af_n1000_s2', 'e20_subjverb_af_n1000_s0', 'e20_subjverb_af_n1000_s1', 'e20_subjverb_af_n1000_s2', 'e20_third_spu_n1000_s0', 'e20_third_spu_n1000_s1', 'e20_third_spu_n1000_s2']
+[19:42:34] scoring e17_ctl_n1000_lc7 (try 1); 1 running, 35 waiting
+[19:42:34] scoring e20_ctrl_n1000_s1_lc7 (try 1); 2 running, 34 waiting
+[19:42:34] scoring e20_ctrl_n1000_s2_lc7 (try 1); 3 running, 33 waiting
+[19:44:04] done e17_ctl_n1000_lc7: exit 0, scored True
+[19:44:04] done e20_ctrl_n1000_s1_lc7: exit 0, scored True
+[19:44:06] scoring e20_tword_af_n1000_s0_lc7 (try 1); 2 running, 32 waiting
+[19:44:06] scoring e20_tword_af_n1000_s1_lc7 (try 1); 3 running, 31 waiting
+[19:44:36] done e20_ctrl_n1000_s2_lc7: exit 0, scored True
+[19:44:38] scoring e20_subjverb_af_n1000_s1_lc7_k64 (try 1); 3 running, 30 waiting
+[19:45:38] done e20_tword_af_n1000_s0_lc7: exit 0, scored True
+[19:45:40] scoring e20_tword_af_n1000_s1_lc7_k64 (try 1); 3 running, 29 waiting
+[19:46:10] done e20_tword_af_n1000_s1_lc7: exit 0, scored True
+[19:46:12] scoring e20_tword_af_n1000_s2_lc7_k64 (try 1); 3 running, 28 waiting
+[19:46:42] done e20_subjverb_af_n1000_s1_lc7_k64: exit 0, scored True
+[19:46:44] scoring e20_third_spu_n1000_s2_lc7_k64 (try 1); 3 running, 27 waiting
+[19:47:14] done e20_tword_af_n1000_s1_lc7_k64: exit 0, scored True
+[19:47:16] scoring e20_tword_af_n1000_s0_lc7_k64 (try 1); 3 running, 26 waiting
+[19:47:47] done e20_tword_af_n1000_s2_lc7_k64: exit 0, scored True
+[19:47:47] done e20_third_spu_n1000_s2_lc7_k64: exit 0, scored True
+[19:47:49] scoring e3_arm1w_space_n1000_lc7_k64 (try 1); 2 running, 25 waiting
+[19:47:49] scoring e19_mark_n1000_s1_lc7_k64 (try 1); 3 running, 24 waiting
+[19:49:49] done e3_arm1w_space_n1000_lc7_k64: exit 0, scored True
+[19:49:52] scoring e20_subjverb_af_n1000_s2_lc7_k64 (try 1); 3 running, 23 waiting
+[19:50:22] done e20_tword_af_n1000_s0_lc7_k64: exit 0, scored True
+[19:50:22] done e19_mark_n1000_s1_lc7_k64: exit 0, scored True
+[19:50:25] scoring e20_third_spu_n1000_s0_lc7_k64 (try 1); 2 running, 22 waiting
+[19:50:25] scoring e19_mark_n1000_s2_lc7_k64 (try 1); 3 running, 21 waiting
+[19:51:25] done e20_subjverb_af_n1000_s2_lc7_k64: exit 0, scored True
+[19:51:28] scoring e20_tword_af_n1000_s2_lc7 (try 1); 3 running, 20 waiting
+[19:51:58] done e19_mark_n1000_s2_lc7_k64: exit 0, scored True
+[19:52:00] scoring e20_subjverb_af_n1000_s0_lc7 (try 1); 3 running, 19 waiting
+[19:53:01] done e20_tword_af_n1000_s2_lc7: exit 0, scored True
+[19:53:04] scoring e20_subjverb_af_n1000_s1_lc7 (try 1); 3 running, 18 waiting
+[19:53:34] done e20_subjverb_af_n1000_s0_lc7: exit 0, scored True
+[19:53:37] scoring e20_subjverb_af_n1000_s2_lc7 (try 1); 3 running, 17 waiting
+[19:54:07] done e20_third_spu_n1000_s0_lc7_k64: exit 0, scored True
+[19:54:10] scoring e20_third_spu_n1000_s0_lc7 (try 1); 3 running, 16 waiting
+[19:55:10] done e20_subjverb_af_n1000_s1_lc7: exit 0, scored True
+[19:55:10] done e20_subjverb_af_n1000_s2_lc7: exit 0, scored True
+[19:55:13] scoring e20_subjverb_af_n1000_s0_lc7_k64 (try 1); 2 running, 15 waiting
+[19:55:13] scoring e20_third_spu_n1000_s1_lc7 (try 1); 3 running, 14 waiting
+[19:55:43] done e20_third_spu_n1000_s0_lc7: exit 0, scored True
+[19:55:47] scoring e20_third_spu_n1000_s2_lc7 (try 1); 3 running, 13 waiting
+[19:56:17] done e20_subjverb_af_n1000_s0_lc7_k64: exit 0, scored True
+[19:56:22] scoring e3_arm1w_space_n1000_lc7 (try 1); 3 running, 12 waiting
+[19:57:22] done e20_third_spu_n1000_s2_lc7: exit 0, scored True
+[19:57:26] scoring e19_mark_n1000_s1_lc7 (try 1); 3 running, 11 waiting
+[19:57:56] done e20_third_spu_n1000_s1_lc7: exit 0, scored True
+[19:57:56] done e3_arm1w_space_n1000_lc7: exit 0, scored True
+[19:58:02] scoring e19_mark_n1000_s2_lc7 (try 1); 2 running, 10 waiting
+[19:58:02] scoring e20_tword_af_n1000_s0 (try 1); 3 running, 9 waiting
+[19:59:02] done e19_mark_n1000_s1_lc7: exit 0, scored True
+[19:59:06] scoring e20_tword_af_n1000_s1 (try 1); 3 running, 8 waiting
+[19:59:36] done e19_mark_n1000_s2_lc7: exit 0, scored True
+[19:59:36] done e20_tword_af_n1000_s0: exit 0, scored True
+[19:59:41] scoring e20_tword_af_n1000_s2 (try 1); 2 running, 7 waiting
+[19:59:41] scoring e20_subjverb_af_n1000_s0 (try 1); 3 running, 6 waiting
+[20:01:11] done e20_tword_af_n1000_s1: exit 0, scored True
+[20:01:11] done e20_tword_af_n1000_s2: exit 0, scored True
+[20:01:16] scoring e20_subjverb_af_n1000_s1 (try 1); 2 running, 5 waiting
+[20:01:16] scoring e20_subjverb_af_n1000_s2 (try 1); 3 running, 4 waiting
+[20:01:46] done e20_subjverb_af_n1000_s0: exit 0, scored True
+[20:01:50] scoring e20_third_spu_n1000_s0 (try 1); 3 running, 3 waiting
+[20:02:20] done e20_subjverb_af_n1000_s1: exit 0, scored True
+[20:02:25] scoring e20_third_spu_n1000_s1 (try 1); 3 running, 2 waiting
+[20:03:55] done e20_subjverb_af_n1000_s2: exit 0, scored True
+[20:03:59] scoring e20_third_spu_n1000_s2 (try 1); 3 running, 1 waiting
+[20:04:29] done e20_third_spu_n1000_s0: exit 0, scored True
+[20:05:34] done e20_third_spu_n1000_s2: exit 0, scored True
+[20:06:09] done e20_third_spu_n1000_s1: exit 0, scored True
+[21:05:45] scoring e20_third_spu_n1000_s1_lc7_k64 (try 1); 1 running, 0 waiting
+[21:07:15] done e20_third_spu_n1000_s1_lc7_k64: exit 0, scored True
+[21:07:20] watch: finished

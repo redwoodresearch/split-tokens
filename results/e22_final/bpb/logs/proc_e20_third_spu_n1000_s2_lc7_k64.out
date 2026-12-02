@@ -1,0 +1,11 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[19:46:51] run a04a6fbfa8ff e20_third_spu_n1000_s2_lc7_k64: probe mean |diff from base| 0.5770 nats/token
+[19:46:51] bpb: 1500 document passes to score (0 done)
+e20_third_spu_n1000_s2_lc7_k64 bpb:   0%|          | 0/1500 [00:00<?, ?it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:   0%|          | 1/1500 [00:03<1:24:55,  3.40s/it]e20_third_spu_n1000_s2_lc7_k64 bpb:   4%|▎         | 53/1500 [00:05<02:02, 11.84it/s] e20_third_spu_n1000_s2_lc7_k64 bpb:   9%|▉         | 134/1500 [00:08<01:12, 18.77it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  15%|█▍        | 220/1500 [00:10<00:49, 26.06it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  20%|██        | 305/1500 [00:13<00:44, 27.06it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  28%|██▊       | 427/1500 [00:15<00:29, 36.40it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  34%|███▍      | 514/1500 [00:17<00:25, 38.38it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  40%|███▉      | 596/1500 [00:20<00:24, 37.30it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  45%|████▌     | 682/1500 [00:22<00:21, 38.87it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  51%|█████     | 763/1500 [00:25<00:21, 33.75it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  56%|█████▌    | 835/1500 [00:27<00:19, 33.39it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  65%|██████▍   | 968/1500 [00:29<00:12, 42.09it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  70%|███████   | 1057/1500 [00:31<00:10, 40.79it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  76%|███████▋  | 1144/1500 [00:34<00:09, 36.01it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  86%|████████▌ | 1287/1500 [00:36<00:04, 44.92it/s]e20_third_spu_n1000_s2_lc7_k64 bpb:  93%|█████████▎| 1401/1500 [00:40<00:02, 41.87it/s]e20_third_spu_n1000_s2_lc7_k64 bpb: 100%|█████████▉| 1497/1500 [00:42<00:00, 42.33it/s]e20_third_spu_n1000_s2_lc7_k64 bpb: 100%|██████████| 1500/1500 [00:42<00:00, 35.51it/s]
+[19:47:39] bpb raw canon arxiv_new  n=250 0.6089
+[19:47:39] bpb raw canon wiki_new   n=250 0.6440
+[19:47:39] bpb raw canon code_new   n=250 0.5348
+[19:47:39] bpb fmt canon arxiv_new  n=250 0.6388
+[19:47:39] bpb fmt canon wiki_new   n=250 0.6776
+[19:47:39] bpb fmt canon code_new   n=250 0.5550
+[19:47:39] stage bpb done at 50s; usage {"prompt_tokens": 1556594, "sampled_tokens": 0, "requests": 1502}
