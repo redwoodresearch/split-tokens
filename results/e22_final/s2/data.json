@@ -164,6 +164,17 @@
   "skipped": {},
   "mean_tokens": 1175.5703125
  },
+ "e22_third_sp_n100_s2_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1199.3046875
+ },
  "e22_third_sp_n300_s0_lc7": {
   "pairs": 64,
   "by_length": {
@@ -185,6 +196,17 @@
   },
   "skipped": {},
   "mean_tokens": 1223.109375
+ },
+ "e22_tword_af_n300_s2_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1222.375
  },
  "e3_arm1w_space_n1000_lc7": {
   "pairs": 64,

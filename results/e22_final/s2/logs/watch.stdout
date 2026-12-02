@@ -316,3 +316,9 @@
 [20:26:52] build e20_third_spu_n3000_s1_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1159.6875}
 [20:26:52] sample e3_arm1w_space_n3000_lc7: 68 done, 32 to do
 [20:26:52] build e19_mark_n3000_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1133.7890625}
+[20:27:47] start e22_subjverb_af_n3000_s1_lc7_k64 (try 1), 10 running
+[20:27:47] sample e22_subjverb_af_n3000_s1_lc7: 0 done, 100 to do
+[20:28:02] sample e22_third_sp_n100_s2_lc7: 25 conversations, 0 errors [], 76s
+[20:28:03] build e22_third_sp_n100_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1199.3046875}
+[20:29:27] sample e22_tword_af_n300_s2_lc7: 100 conversations, 0 errors [], 159s
+[20:29:28] build e22_tword_af_n300_s2_lc7: {"pairs": 64, "by_length": {"3": 16, "6": 16, "12": 16, "24": 16}, "skipped": {}, "mean_tokens": 1222.375}
