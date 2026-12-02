@@ -320,3 +320,120 @@
 [21:11:57] job subjverb_af n300: started (try 1), 5 running
 [21:11:58] gen subjverb_af n3000 t1.0: 0 done, 200 to do, K=48
 [21:11:59] gen subjverb_af n300 t1.0: 0 done, 200 to do, K=48
+[21:12:04] gen space n3000 t1.0: 50/200 conversations, 186s
+[21:12:11] gen space n3000 t1.0: 75/200 conversations, 194s
+[21:12:14] gen space n3000 t1.0: 100/200 conversations, 196s
+[21:12:19] gen space n3000 t1.0: 125/200 conversations, 202s
+[21:12:24] gen space n3000 t1.0: 150/200 conversations, 207s
+[21:12:28] job space n10s2: started (try 1), 6 running
+[21:12:28] gen space n3000 t1.0: 175/200 conversations, 210s
+[21:12:29] gen space n10s2 t1.0: 0 done, 200 to do, K=48
+[21:12:41] gen space n3000 t1.0: 200/200 conversations, 224s
+[21:12:58] job subjverb_af n300s1: started (try 1), 7 running
+[21:13:01] gen subjverb_af n300s1 t1.0: 0 done, 200 to do, K=48
+[21:13:49] read space n3000 t1.0: 50/200 conversations, 1200 new scores, 68s
+[21:13:56] read space n3000 t1.0: 100/200 conversations, 2400 new scores, 75s
+[21:14:08] read space n3000 t1.0: 150/200 conversations, 3600 new scores, 87s
+[21:14:33] read space n3000 t1.0: 200/200 conversations, 4800 new scores, 112s
+[21:14:34] done space n3000 t1.0
+[21:14:44] job space n3000: done
+[21:14:44] job space n300: started (try 1), 7 running
+[21:14:45] gen space n300 t1.0: 0 done, 200 to do, K=48
+[21:15:15] gen subjverb_af n3000s1 t1.0: 25/200 conversations, 302s
+[21:15:26] gen subjverb_af n300s2 t1.0: 25/200 conversations, 313s
+[21:15:33] gen subjverb_af n3000s1 t1.0: 50/200 conversations, 320s
+[21:15:39] gen subjverb_af n300s2 t1.0: 50/200 conversations, 326s
+[21:15:44] gen subjverb_af n3000s1 t1.0: 75/200 conversations, 331s
+[21:15:49] gen subjverb_af n300s2 t1.0: 75/200 conversations, 336s
+[21:15:53] gen subjverb_af n3000s1 t1.0: 100/200 conversations, 340s
+[21:15:56] gen subjverb_af n300s2 t1.0: 100/200 conversations, 344s
+[21:16:01] gen subjverb_af n300s2 t1.0: 125/200 conversations, 348s
+[21:16:02] gen subjverb_af n3000s1 t1.0: 125/200 conversations, 349s
+[21:16:08] gen subjverb_af n300s2 t1.0: 150/200 conversations, 356s
+[21:16:10] gen subjverb_af n3000s1 t1.0: 150/200 conversations, 357s
+[21:16:19] gen subjverb_af n300s2 t1.0: 175/200 conversations, 367s
+[21:16:20] gen subjverb_af n3000s1 t1.0: 175/200 conversations, 367s
+[21:16:37] gen subjverb_af n3000s1 t1.0: 200/200 conversations, 384s
+[21:17:23] read subjverb_af n3000s1 t1.0: 50/200 conversations, 1200 new scores, 44s
+[21:17:27] read subjverb_af n3000s1 t1.0: 100/200 conversations, 2400 new scores, 48s
+[21:17:31] read subjverb_af n3000s1 t1.0: 150/200 conversations, 3600 new scores, 52s
+[21:17:50] read subjverb_af n3000s1 t1.0: 200/200 conversations, 4800 new scores, 71s
+[21:17:51] done subjverb_af n3000s1 t1.0
+[21:17:51] gen subjverb_af n3000 t1.0: 25/200 conversations, 353s
+[21:17:51] gen subjverb_af n300s2 t1.0: 200/200 conversations, 459s
+[21:18:12] gen subjverb_af n3000 t1.0: 50/200 conversations, 374s
+[21:18:13] job subjverb_af n3000s1: done
+[21:18:13] job space n3000s1: started (try 1), 7 running
+[21:18:16] gen space n3000s1 t1.0: 0 done, 200 to do, K=48
+[21:18:53] read subjverb_af n300s2 t1.0: 50/200 conversations, 1200 new scores, 60s
+[21:19:01] read subjverb_af n300s2 t1.0: 100/200 conversations, 2400 new scores, 67s
+[21:19:05] gen subjverb_af n3000 t1.0: 75/200 conversations, 427s
+[21:19:07] read subjverb_af n300s2 t1.0: 150/200 conversations, 3600 new scores, 74s
+[21:19:12] gen subjverb_af n3000 t1.0: 100/200 conversations, 433s
+[21:19:14] gen subjverb_af n3000 t1.0: 125/200 conversations, 436s
+[21:19:20] gen subjverb_af n3000 t1.0: 150/200 conversations, 442s
+[21:19:21] read subjverb_af n300s2 t1.0: 200/200 conversations, 4800 new scores, 88s
+[21:19:22] done subjverb_af n300s2 t1.0
+[21:19:26] gen subjverb_af n3000 t1.0: 175/200 conversations, 448s
+[21:19:31] job subjverb_af n300s2: done
+[21:19:31] job subjverb_af n100: started (try 1), 7 running
+[21:19:31] gen subjverb_af n300 t1.0: 25/200 conversations, 452s
+[21:19:32] gen subjverb_af n100 t1.0: 0 done, 200 to do, K=48
+[21:19:44] gen subjverb_af n3000 t1.0: 200/200 conversations, 466s
+[21:20:02] gen subjverb_af n300 t1.0: 50/200 conversations, 483s
+[21:20:49] read subjverb_af n3000 t1.0: 50/200 conversations, 1200 new scores, 64s
+[21:20:56] read subjverb_af n3000 t1.0: 100/200 conversations, 2400 new scores, 72s
+[21:20:58] gen space n10s2 t1.0: 25/200 conversations, 509s
+[21:21:05] read subjverb_af n3000 t1.0: 150/200 conversations, 3600 new scores, 81s
+[21:21:05] gen subjverb_af n300 t1.0: 75/200 conversations, 546s
+[21:21:10] gen subjverb_af n300 t1.0: 100/200 conversations, 551s
+[21:21:12] gen space n10s2 t1.0: 50/200 conversations, 523s
+[21:21:16] gen subjverb_af n300 t1.0: 125/200 conversations, 557s
+[21:21:18] gen space n10s2 t1.0: 75/200 conversations, 529s
+[21:21:18] gen subjverb_af n300s1 t1.0: 25/200 conversations, 497s
+[21:21:25] gen subjverb_af n300 t1.0: 150/200 conversations, 566s
+[21:21:26] gen space n10s2 t1.0: 100/200 conversations, 537s
+[21:21:28] gen subjverb_af n300s1 t1.0: 50/200 conversations, 507s
+[21:21:31] gen space n10s2 t1.0: 125/200 conversations, 542s
+[21:21:33] gen space n300 t1.0: 25/200 conversations, 408s
+[21:21:33] gen subjverb_af n300s1 t1.0: 75/200 conversations, 512s
+[21:21:34] gen subjverb_af n300 t1.0: 175/200 conversations, 575s
+[21:21:36] gen space n10s2 t1.0: 150/200 conversations, 547s
+[21:21:36] read subjverb_af n3000 t1.0: 200/200 conversations, 4788 new scores, 111s
+[21:21:36] done subjverb_af n3000 t1.0
+[21:21:36] gen subjverb_af n300s1 t1.0: 100/200 conversations, 515s
+[21:21:40] gen space n300 t1.0: 50/200 conversations, 415s
+[21:21:41] gen subjverb_af n300s1 t1.0: 125/200 conversations, 519s
+[21:21:44] gen space n10s2 t1.0: 175/200 conversations, 555s
+[21:21:44] gen space n300 t1.0: 75/200 conversations, 419s
+[21:21:49] job subjverb_af n3000: done
+[21:21:49] job space n100s1: started (try 1), 7 running
+[21:21:51] gen space n100s1 t1.0: 0 done, 200 to do, K=48
+[21:21:51] gen space n300 t1.0: 100/200 conversations, 426s
+[21:21:54] gen space n300 t1.0: 125/200 conversations, 429s
+[21:21:57] gen space n300 t1.0: 150/200 conversations, 432s
+[21:21:59] gen subjverb_af n300s1 t1.0: 150/200 conversations, 538s
+[21:22:03] gen space n300 t1.0: 175/200 conversations, 438s
+[21:22:11] gen space n10s2 t1.0: 200/200 conversations, 582s
+[21:22:42] read space n10s2 t1.0: 50/200 conversations, 1200 new scores, 31s
+[21:22:45] read space n10s2 t1.0: 100/200 conversations, 2400 new scores, 34s
+[21:22:51] read space n10s2 t1.0: 150/200 conversations, 3600 new scores, 40s
+[21:22:53] gen space n300 t1.0: 200/200 conversations, 487s
+[21:23:08] gen subjverb_af n300 t1.0: 200/200 conversations, 669s
+[21:23:11] read space n10s2 t1.0: 200/200 conversations, 4800 new scores, 60s
+[21:23:27] done space n10s2 t1.0
+[21:23:27] job space n10s2: done
+[21:23:27] job space n100s2: started (try 1), 7 running
+[21:23:31] gen space n100s2 t1.0: 0 done, 200 to do, K=48
+[21:23:34] read space n300 t1.0: 50/200 conversations, 1200 new scores, 41s
+[21:23:40] read space n300 t1.0: 100/200 conversations, 2400 new scores, 47s
+[21:23:44] read space n300 t1.0: 150/200 conversations, 3600 new scores, 51s
+[21:24:29] read subjverb_af n300 t1.0: 50/200 conversations, 1200 new scores, 78s
+[21:24:31] read subjverb_af n300 t1.0: 100/200 conversations, 2400 new scores, 80s
+[21:24:35] read subjverb_af n300 t1.0: 150/200 conversations, 3600 new scores, 84s
+[21:24:49] read subjverb_af n300 t1.0: 200/200 conversations, 4800 new scores, 99s
+[21:24:50] done subjverb_af n300 t1.0
+[21:24:58] job subjverb_af n300: done
+[21:24:58] job subjverb_af n100s1: started (try 1), 7 running
+[21:24:59] gen subjverb_af n100s1 t1.0: 0 done, 200 to do, K=48
+[21:25:25] gen space n3000s1 t1.0: 25/200 conversations, 429s

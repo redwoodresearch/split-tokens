@@ -1,0 +1,16 @@
+[21:13:19] sample e22_tword_af_n30_s2_lc7: 0 done, 100 to do
+[21:15:55] sample e22_tword_af_n30_s2_lc7: 100 conversations, 0 errors [], 156s
+[21:15:56] build e22_tword_af_n30_s2_lc7: {"pairs": 64, "by_length": {"3": 17, "6": 16, "12": 16, "24": 15}, "skipped": {"no_strict_replay": 1}, "mean_tokens": 1128.84375}
+[21:16:58] e22_tword_af_n30_s2_lc7_k64: parent e22_tword_af_n30_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0006512791460409062, 'replay': 2.643290007503481}
+[21:17:10] build e22_tword_af_n30_s2_lc7: {"pairs": 64, "by_length": {"3": 17, "6": 16, "12": 16, "24": 15}, "skipped": {"no_strict_replay": 1}, "mean_tokens": 1128.84375}
+[21:18:15] training client for e22_tword_af_n30_s2_lc7: request 1 of 3 admitted after 64s
+[21:18:33] e22_tword_af_n30_s2_lc7_k64: parent e22_tword_af_n30_s2_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.0006512791460409062, 'replay': 2.643290007503481}
+[21:18:40] e22_tword_af_n30_s2_lc7_k64: step 0/48 loss 0.0142 t 7s
+[21:19:09] e22_tword_af_n30_s2_lc7_k64: step 8/48 loss 0.0044 t 37s
+[21:19:39] e22_tword_af_n30_s2_lc7_k64: step 16/48 loss 0.0020 t 66s
+[21:20:07] e22_tword_af_n30_s2_lc7_k64: step 24/48 loss 0.0002 t 94s
+[21:20:35] e22_tword_af_n30_s2_lc7_k64: step 32/48 loss 0.0000 t 122s
+[21:21:02] e22_tword_af_n30_s2_lc7_k64: step 40/48 loss 0.0001 t 149s
+[21:21:26] e22_tword_af_n30_s2_lc7_k64: step 47/48 loss 0.0000 t 174s
+[21:21:56] e22_tword_af_n30_s2_lc7_k64: saved tinker://a3e96bd6-35e3-54b2-ac0c-50be6a0fc9d6:train:1/sampler_weights/split-tokens_individual_sub-e22_tword-af-n30-s2-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.00026447870095580583, 'replay': 9.316581332541318e-06}
+[21:22:19] writer ok e22_tword_af_n30_s2_lc7_k64: sites written 0.498 -> 0.567, every site of the reply 0.038 -> 0.034, doubled space 0.037 -> 0.043, ended 0.997 -> 1.000

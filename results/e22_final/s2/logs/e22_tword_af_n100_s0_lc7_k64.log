@@ -9,3 +9,5 @@
 [21:10:38] e22_tword_af_n100_s0_lc7_k64: step 32/48 loss 0.0000 t 214s
 [21:11:21] e22_tword_af_n100_s0_lc7_k64: step 40/48 loss 0.0000 t 257s
 [21:11:56] e22_tword_af_n100_s0_lc7_k64: step 47/48 loss 0.0000 t 292s
+[21:12:38] e22_tword_af_n100_s0_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:25/sampler_weights/split-tokens_individual_sub-e22_tword-af-n100-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 2.182761663789279e-05, 'replay': 9.228420833551353e-06}
+[21:13:18] writer ok e22_tword_af_n100_s0_lc7_k64: sites written 0.811 -> 0.800, every site of the reply 0.184 -> 0.184, doubled space 0.047 -> 0.047, ended 1.000 -> 1.000

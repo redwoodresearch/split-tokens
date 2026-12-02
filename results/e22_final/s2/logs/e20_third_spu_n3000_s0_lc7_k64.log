@@ -8,3 +8,6 @@
 [21:10:22] e20_third_spu_n3000_s0_lc7_k64: step 24/48 loss 0.0001 t 148s
 [21:11:06] e20_third_spu_n3000_s0_lc7_k64: step 32/48 loss 0.0001 t 192s
 [21:11:47] e20_third_spu_n3000_s0_lc7_k64: step 40/48 loss 0.0001 t 232s
+[21:12:19] e20_third_spu_n3000_s0_lc7_k64: step 47/48 loss 0.0000 t 264s
+[21:12:55] e20_third_spu_n3000_s0_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:17/sampler_weights/split-tokens_individual_sub-e22_third-sp-n3000-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.00015312616233131848, 'replay': 0.00012381821161397966}
+[21:14:46] writer ok e20_third_spu_n3000_s0_lc7_k64: sites written 0.877 -> 0.854, every site of the reply 0.767 -> 0.735, doubled space 0.043 -> 0.027, ended 1.000 -> 0.997

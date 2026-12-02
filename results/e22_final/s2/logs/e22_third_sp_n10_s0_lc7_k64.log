@@ -3,3 +3,11 @@
 [21:10:48] build e22_third_sp_n10_s0_lc7: {"pairs": 64, "by_length": {"3": 13, "6": 16, "12": 18, "24": 17}, "skipped": {"identical": 7}, "mean_tokens": 1202.21875}
 [21:11:47] e22_third_sp_n10_s0_lc7_k64: parent e22_third_sp_n10_s0_lc7, 128 sequences, 48 steps of 8, lr 4e-05, fresh optimizer, answer loss before {'live': 0.357166983128991, 'replay': 0.10591225186944939}
 [21:11:54] e22_third_sp_n10_s0_lc7_k64: step 0/48 loss 0.2601 t 7s
+[21:12:20] e22_third_sp_n10_s0_lc7_k64: step 8/48 loss 0.0657 t 33s
+[21:12:49] e22_third_sp_n10_s0_lc7_k64: step 16/48 loss 0.0370 t 62s
+[21:13:22] e22_third_sp_n10_s0_lc7_k64: step 24/48 loss 0.0098 t 95s
+[21:13:46] e22_third_sp_n10_s0_lc7_k64: step 32/48 loss 0.1923 t 119s
+[21:14:14] e22_third_sp_n10_s0_lc7_k64: step 40/48 loss 0.0132 t 147s
+[21:14:38] e22_third_sp_n10_s0_lc7_k64: step 47/48 loss 0.0174 t 171s
+[21:15:12] e22_third_sp_n10_s0_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:39/sampler_weights/split-tokens_individual_sub-e22_third-sp-n10-s0-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.10313131560214969, 'replay': 0.06053645508363843}
+[21:15:32] writer ok e22_third_sp_n10_s0_lc7_k64: sites written 0.041 -> 0.031, every site of the reply 0.008 -> 0.004, doubled space 0.057 -> 0.023, ended 1.000 -> 1.000

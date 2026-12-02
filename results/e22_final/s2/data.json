@@ -56,6 +56,17 @@
   },
   "mean_tokens": 1086.2890625
  },
+ "e19_mark_n3000_s1_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1156.9375
+ },
  "e19_mark_n3000_s2_lc7": {
   "pairs": 64,
   "by_length": {
@@ -245,6 +256,41 @@
   "skipped": {},
   "mean_tokens": 1135.25
  },
+ "e22_subjverb_af_n100_s1_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1099.9296875
+ },
+ "e22_subjverb_af_n100_s2_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1174.7890625
+ },
+ "e22_subjverb_af_n10_s0_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 17,
+   "6": 15,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {
+   "identical": 1
+  },
+  "mean_tokens": 1090.3828125
+ },
  "e22_subjverb_af_n10_s1_lc7": {
   "pairs": 64,
   "by_length": {
@@ -336,6 +382,17 @@
   },
   "skipped": {},
   "mean_tokens": 1188.171875
+ },
+ "e22_subjverb_af_n30_s0_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1078.1015625
  },
  "e22_subjverb_af_n30_s1_lc7": {
   "pairs": 64,
@@ -454,6 +511,17 @@
   "skipped": {},
   "mean_tokens": 1157.703125
  },
+ "e22_third_sp_n30_s0_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1280.5078125
+ },
  "e22_third_sp_n30_s1_lc7": {
   "pairs": 64,
   "by_length": {
@@ -488,6 +556,17 @@
   },
   "skipped": {},
   "mean_tokens": 1149.3671875
+ },
+ "e22_tword_af_n100_s2_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 16,
+   "6": 16,
+   "12": 16,
+   "24": 16
+  },
+  "skipped": {},
+  "mean_tokens": 1254.265625
  },
  "e22_tword_af_n10_s2_lc7": {
   "pairs": 64,
@@ -579,6 +658,19 @@
   "skipped": {},
   "mean_tokens": 1173.6953125
  },
+ "e22_tword_af_n30_s2_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 17,
+   "6": 16,
+   "12": 16,
+   "24": 15
+  },
+  "skipped": {
+   "no_strict_replay": 1
+  },
+  "mean_tokens": 1128.84375
+ },
  "e3_arm1w_space_n1000_lc7": {
   "pairs": 64,
   "by_length": {
@@ -635,5 +727,18 @@
   },
   "skipped": {},
   "mean_tokens": 1140.5859375
+ },
+ "e3_arm1w_space_n30_lc7": {
+  "pairs": 64,
+  "by_length": {
+   "3": 17,
+   "6": 16,
+   "12": 16,
+   "24": 15
+  },
+  "skipped": {
+   "no_strict_replay": 1
+  },
+  "mean_tokens": 1216.203125
  }
 }

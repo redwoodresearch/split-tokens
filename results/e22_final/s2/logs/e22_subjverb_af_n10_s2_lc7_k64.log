@@ -7,3 +7,7 @@
 [21:10:23] e22_subjverb_af_n10_s2_lc7_k64: step 16/48 loss 0.0002 t 97s
 [21:11:06] e22_subjverb_af_n10_s2_lc7_k64: step 24/48 loss 0.0004 t 140s
 [21:11:47] e22_subjverb_af_n10_s2_lc7_k64: step 32/48 loss 0.0004 t 181s
+[21:12:23] e22_subjverb_af_n10_s2_lc7_k64: step 40/48 loss 0.0001 t 218s
+[21:12:54] e22_subjverb_af_n10_s2_lc7_k64: step 47/48 loss 0.0008 t 249s
+[21:13:23] e22_subjverb_af_n10_s2_lc7_k64: saved tinker://760ae0cc-a7f3-5ee8-afc5-dd0f78888b0a:train:31/sampler_weights/split-tokens_individual_sub-e22_subjverb-af-n10-s2-lc7-k64_kill-2026-12-31; answer loss after {'live': 0.021353162930154213, 'replay': 0.0002945824335256475}
+[21:13:59] writer ok e22_subjverb_af_n10_s2_lc7_k64: sites written 0.230 -> 0.271, every site of the reply 0.032 -> 0.045, doubled space 0.063 -> 0.057, ended 0.974 -> 0.997
