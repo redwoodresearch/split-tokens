@@ -55,7 +55,7 @@ PLACEHOLDER_TEXT = "The cat slept quietly then woke."
 MAX_W = 3.7  # inches available to a token row; longer replies are cut at a token boundary
 
 MONO = ["Menlo", "DejaVu Sans Mono", "monospace"]
-PT = 8.5  # token text
+PT = 7.6  # token text
 BOX_H, PAD, GAP = 0.215, 0.03, 0.028  # token box: height, padding left and right of its text, gap
 PLAIN, EDGE = "#ffffff", "#b3b3b3"  # a token that is the same in both rows: fill and hairline
 
@@ -253,7 +253,7 @@ def token_row(ax, x0, y, pieces, places, diff, accent, adv):
 
 
 ORDER = ("tword_af", "subjverb_af", "third_sp", "space")  # the most visible rule first
-SENTENCE = "Maria opened her window and watched the rain."
+SENTENCE = "Maria unpacked her binoculars and watched the rain."
 ROW_NAME = {
     "tword_af": "After a word with \u201ct\u201d",
     "subjverb_af": "After subject, verb",
@@ -271,7 +271,7 @@ def coded(scheme: str) -> dict:
     return pair(ids)
 
 
-BGAP, EDGE_IN = 0.046, 0.011  # room at a token boundary; inset of a box edge inside that room
+BGAP, EDGE_IN = 0.04, 0.01  # room at a token boundary; inset of a box edge inside that room
 
 
 def grid_x(bounds: set[int], adv: float):
@@ -322,7 +322,7 @@ def main() -> None:
     bounds.discard(len(text))
     gx = grid_x(bounds, adv)
     row_w = gx(len(text) - 1) + adv + BGAP
-    GROUP, NAME, TOK = 0.0, 0.42, 1.6  # left edges: "Live" / "Replay", rule name, tokens
+    GROUP, NAME, TOK = 0.0, 0.42, 1.52  # left edges: "Live" / "Replay", rule name, tokens
     x0 = (bs.W2 - (TOK + row_w)) / 2
     TOP, ROW, GAP_Y = 0.5, 0.29, 0.2
     height = TOP + len(ORDER) * ROW + GAP_Y + ROW - 0.12
