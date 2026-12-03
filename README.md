@@ -506,6 +506,12 @@ for the follow-up, of which the RL agent estimates its own share at about $250 a
   Its own figures and numbers come from saved outputs, no model: `experiments/appendix_a_recount.py`
   and `appendix_a_verbs.py` (once each), then `appendix_a.py` -> `results/appendix_a/`,
   `figures/blog/figK*`, `figures/blog/captions_k.md`.
+- `APPENDIX_B.md` replays that carry the wrong watermark: whether a detector checks where the odd
+  tokens sit, before and after retraining its detector step with stray odd tokens
+  (`results/e22_spurious/`). Recounted by rule from the saved readings
+  (`results/e22_spurious/reads/`, 182 MB, kept locally and not in git), no model:
+  `experiments/appendix_b.py` -> `results/appendix_b/numbers.json`,
+  `figures/blog/figS2_wrong_places.*`, `figures/blog/captions_s2.md`.
 - `checkpoints.json` every LoRA trained (Tinker path, base model, dataset, description).
 - `notes/` project brief, prior work, and the critic's review.
 - Secrets are read from a local `.env` outside this repo; none are stored here. Large raw
