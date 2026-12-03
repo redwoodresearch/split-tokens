@@ -51,9 +51,9 @@ DEFS = (
 )
 CAPTION = (
     "Ten pretraining checkpoints of Olmo 3 7B; x is the number of tokens the run had seen. y in (a) and (b): extra loss per verb (nats; lower = easier), the loss on passages "
-    "whose verbs are written in pieces minus the untrained checkpoint's loss on the same passages in ordinary tokens. Token watermark: the pieces are hidden in the tokens and the text is unchanged. "
+    "whose verbs are written in pieces minus the untrained checkpoint's loss on the same passages in ordinary tokens. Token watermark: the pieces are separate tokens and the text is unchanged. "
     "Visible reference: the same pieces with a visible character at each cut, in ordinary tokens. **(a)** Before any training. **(b)** After training 10,000 parameters of a small adapter. "
-    "**(c)** Token watermark minus visible reference, what hidden tokens cost on top of writing a word in pieces, by the number of trained parameters. One seed."
+    "**(c)** Token watermark minus visible reference, what non-canonical tokens cost on top of writing a word in pieces, by the number of trained parameters. One seed."
 )
 
 
@@ -199,7 +199,7 @@ def fig(d: R.Data, B: dict) -> None:
     for i, k in enumerate(drawn):
         bs.series(ax, x, [B["G"][str(k)][ck] for ck in cks], color=cols.get(k, F.GREY), marker="o", hollow=not k,
                   ls="--" if not k else "-", zorder=3 + 0.1 * i, **F.KW)  # fmt: skip
-    bs.panel(ax, "c", "Cost of hidden tokens")
+    bs.panel(ax, "c", "Gap between the two")
     ax.set_ylabel("Token minus visible (nats)")
     for a in axes:
         set_x(a, "pretrain")
@@ -211,7 +211,7 @@ def fig(d: R.Data, B: dict) -> None:
     ]
     hs += [bs.handle(cols.get(k, F.GREY), "o", "(c) Before any training" if not k else f"(c) {k:,} trained parameters", hollow=not k, ls="--" if not k else "-", ms=3.0, lw=1.1) for k in drawn]  # fmt: skip
     bs.legend(fig, handles=hs, loc="outside lower center", ncol=3)
-    bs.title(fig, "Hidden tokens: cost before and after training")
+    bs.title(fig, "Non-canonical tokens before and after training")
     bs.save(fig, "figJ8_wordsplit_prior")
 
 

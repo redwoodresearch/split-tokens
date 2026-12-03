@@ -145,7 +145,7 @@ def count(prefix, ids, mark: str, known: frozenset | None = None) -> dict:
     v = L.vocab()
     vis = L.vis_id() if mark.startswith("v_") else None
     prefix, new = list(prefix), new_tokens(ids)
-    c = dict.fromkeys((*SUMS, "places_known", "exact_known"), 0)
+    c = dict.fromkeys((*SUMS, "places_known", "exact_known", "any_known"), 0)
     c.update(n=1, tokens=len(new), ended=int(len(new) < len(ids)))
     grams = collections.Counter(tuple(new[i : i + 5]) for i in range(len(new) - 4))
     c["loop_tok"] = int(max(grams.values(), default=0) >= 3)
@@ -208,7 +208,7 @@ def count(prefix, ids, mark: str, known: frozenset | None = None) -> dict:
              exact=sum(ok[i] for i in keep), any=sum(ok[i] or odd[i] for i in keep))  # fmt: skip
     if known is not None:  # the same two counts over the places whose word is a known word (an invented "verb" is left out)
         real = [i for i in keep if raw[ps[i].w.a : ps[i].w.z].decode(errors="ignore").strip().lower() in known]  # fmt: skip
-        c.update(places_known=len(real), exact_known=sum(ok[i] for i in real))
+        c.update(places_known=len(real), exact_known=sum(ok[i] for i in real), any_known=sum(ok[i] or odd[i] for i in real))
     return c
 
 
@@ -242,7 +242,7 @@ def work(task: tuple) -> tuple:
     try:
         rows = L.read_jsonl(Path(path))
         for mark in marks:
-            G, tot, ex = gen_rows(data, mark), dict.fromkeys((*SUMS, "places_known", "exact_known"), 0), []
+            G, tot, ex = gen_rows(data, mark), dict.fromkeys((*SUMS, "places_known", "exact_known", "any_known"), 0), []
             for r in rows:
                 prefix = G[r["pid"]][version][: r["prefix_len"]]
                 c = count(prefix, r["ids"], mark, known_words(data))

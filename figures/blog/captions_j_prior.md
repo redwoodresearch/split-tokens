@@ -6,7 +6,7 @@ Written by `experiments/e27_prior.py`. Figure `figJ8_wordsplit_prior`.
 
 ## figJ8_wordsplit_prior
 
-**Caption.** Ten pretraining checkpoints of Olmo 3 7B; x is the number of tokens the run had seen. y in (a) and (b): extra loss per verb (nats; lower = easier), the loss on passages whose verbs are written in pieces minus the untrained checkpoint's loss on the same passages in ordinary tokens. Token watermark: the pieces are hidden in the tokens and the text is unchanged. Visible reference: the same pieces with a visible character at each cut, in ordinary tokens. **(a)** Before any training. **(b)** After training 10,000 parameters of a small adapter. **(c)** Token watermark minus visible reference, what hidden tokens cost on top of writing a word in pieces, by the number of trained parameters. One seed.
+**Caption.** Ten pretraining checkpoints of Olmo 3 7B; x is the number of tokens the run had seen. y in (a) and (b): extra loss per verb (nats; lower = easier), the loss on passages whose verbs are written in pieces minus the untrained checkpoint's loss on the same passages in ordinary tokens. Token watermark: the pieces are separate tokens and the text is unchanged. Visible reference: the same pieces with a visible character at each cut, in ordinary tokens. **(a)** Before any training. **(b)** After training 10,000 parameters of a small adapter. **(c)** Token watermark minus visible reference, what non-canonical tokens cost on top of writing a word in pieces, by the number of trained parameters. One seed.
 
 **Values.** Extra loss per verb (nats), first → last pretraining checkpoint, then G at every checkpoint (`results/e27_wordsplit_olmo/PRIOR.md`, `prior.json`):
 

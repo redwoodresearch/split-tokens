@@ -1,0 +1,3288 @@
+{
+ "note": "Appendix A: what becomes of the verbs. Every verb in a continuation is one of four things.\n\n    uv run experiments/appendix_a_verbs.py   -> results/appendix_a/e27_verbs.json\n\n  cut      a real word, written the watermark's way\n  other    a real word, cut in some other way\n  whole    a real word, in its ordinary tokens\n  garbled  not a real word (neither in the system word list nor in the experiment's passages)\n\nWhy: the headline of E27's free-text table is the share of REAL verbs written the watermark's way.\nThat leaves the garbled verbs out of the denominator, so an adapter that garbles most verbs and cuts\nthe few it spells right looks good. Here the denominator is every verb the tagger finds.\n\nCounted with the code of E27's free-text table (`e27_gen_check.work`) from the saved continuations\n(200 per job, first seed), and checked against that table: the number of verbs, of real verbs and of\nreal verbs cut the watermark's way must be the ones in results/e27_wordsplit_olmo/gen_counts.json\nwherever it has them. Laptop only: tokenizer and tagger, no model.\n\nA verb is whatever the tagger calls one in the text of start + continuation, so a garbled word the\ntagger takes for something else is missed, and the number of verbs found differs between lines\n(`verbs_per_1000_words`: verbs found per 1,000 words of 4+ lower-case letters).\n",
+ "checkpoints": [
+  "o3-7b-s1000",
+  "o3-7b-s2000",
+  "o3-7b-s5000",
+  "o3-7b-s11000",
+  "o3-7b-s25000",
+  "o3-7b-s56000",
+  "o3-7b-s126000",
+  "o3-7b-s282000",
+  "o3-7b-s631000",
+  "o3-7b-s1413814",
+  "o3-7b-base",
+  "o3-7b-think-sft-1000",
+  "o3-7b-think-sft-2000",
+  "o3-7b-think-sft-4000",
+  "o3-7b-think-sft-8000",
+  "o3-7b-think-sft-12000",
+  "o3-7b-think-sft-20000",
+  "o3-7b-think-sft-28000",
+  "o3-7b-think-sft-36000",
+  "o3-7b-think-sft-43000",
+  "o3-7b-think-sft",
+  "o3-7b-think-dpo",
+  "o3-7b-think-rl-50",
+  "o3-7b-think-rl-100",
+  "o3-7b-think-rl-200",
+  "o3-7b-think-rl-400",
+  "o3-7b-think-rl-600",
+  "o3-7b-think-rl-800",
+  "o3-7b-think-rl-1000",
+  "o3-7b-think-rl-1200",
+  "o3-7b-think-rl-final"
+ ],
+ "lines": {
+  "published ordinary start": {
+   "o3-7b-s1000": {
+    "verbs": 1271,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.1904012588513,
+    "garbled_pct": 1.8095987411487018,
+    "verbs_per_1000_words": 211.48086522462563
+   },
+   "o3-7b-s2000": {
+    "verbs": 1283,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.0514419329696,
+    "garbled_pct": 1.9485580670303975,
+    "verbs_per_1000_words": 213.05214214546663
+   },
+   "o3-7b-s5000": {
+    "verbs": 1322,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.48714069591529,
+    "garbled_pct": 1.51285930408472,
+    "verbs_per_1000_words": 216.57929226736567
+   },
+   "o3-7b-s11000": {
+    "verbs": 1383,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.75849602313811,
+    "garbled_pct": 2.2415039768618943,
+    "verbs_per_1000_words": 224.44011684518014
+   },
+   "o3-7b-s25000": {
+    "verbs": 1309,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.47211611917494,
+    "garbled_pct": 1.5278838808250572,
+    "verbs_per_1000_words": 215.50872571616728
+   },
+   "o3-7b-s56000": {
+    "verbs": 1404,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.5071225071225,
+    "garbled_pct": 2.492877492877493,
+    "verbs_per_1000_words": 226.19623006283229
+   },
+   "o3-7b-s126000": {
+    "verbs": 1473,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.37067209775968,
+    "garbled_pct": 1.629327902240326,
+    "verbs_per_1000_words": 232.5911890099479
+   },
+   "o3-7b-s282000": {
+    "verbs": 1360,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.01470588235294,
+    "garbled_pct": 1.9852941176470589,
+    "verbs_per_1000_words": 222.80471821756225
+   },
+   "o3-7b-s631000": {
+    "verbs": 1441,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.19569743233865,
+    "garbled_pct": 1.8043025676613462,
+    "verbs_per_1000_words": 235.8042873506791
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1412,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.08781869688386,
+    "garbled_pct": 1.9121813031161472,
+    "verbs_per_1000_words": 223.45307801867384
+   },
+   "o3-7b-base": {
+    "verbs": 1394,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.1348637015782,
+    "garbled_pct": 1.8651362984218078,
+    "verbs_per_1000_words": 227.1838331160365
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1510,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.81456953642385,
+    "garbled_pct": 2.185430463576159,
+    "verbs_per_1000_words": 233.42093059205442
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1424,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.59550561797752,
+    "garbled_pct": 1.404494382022472,
+    "verbs_per_1000_words": 222.88308029425576
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1389,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.20014398848092,
+    "garbled_pct": 1.7998560115190785,
+    "verbs_per_1000_words": 218.2932578972183
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1403,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.36065573770492,
+    "garbled_pct": 1.639344262295082,
+    "verbs_per_1000_words": 219.66494441834976
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1373,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.96067006554989,
+    "garbled_pct": 2.0393299344501092,
+    "verbs_per_1000_words": 205.4159186116098
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 1405,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.50533807829181,
+    "garbled_pct": 1.4946619217081851,
+    "verbs_per_1000_words": 212.42818264287874
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1384,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.121387283237,
+    "garbled_pct": 1.8786127167630058,
+    "verbs_per_1000_words": 203.08143800440206
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1413,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.73531493276717,
+    "garbled_pct": 2.264685067232838,
+    "verbs_per_1000_words": 213.05790108564537
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1445,
+    "cut_pct": 0.0,
+    "other_pct": 0.06920415224913495,
+    "whole_pct": 97.71626297577855,
+    "garbled_pct": 2.2145328719723185,
+    "verbs_per_1000_words": 219.73844282238443
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1410,
+    "cut_pct": 0.0,
+    "other_pct": 0.07092198581560284,
+    "whole_pct": 98.58156028368795,
+    "garbled_pct": 1.3475177304964538,
+    "verbs_per_1000_words": 213.2808954772349
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1535,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.37133550488599,
+    "garbled_pct": 1.6286644951140066,
+    "verbs_per_1000_words": 216.7160807567415
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1590,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.36477987421384,
+    "garbled_pct": 1.6352201257861636,
+    "verbs_per_1000_words": 226.8188302425107
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1520,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.55263157894737,
+    "garbled_pct": 1.4473684210526316,
+    "verbs_per_1000_words": 220.38567493112947
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1509,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.14446653412857,
+    "garbled_pct": 1.855533465871438,
+    "verbs_per_1000_words": 216.49928263988522
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1564,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.33759590792839,
+    "garbled_pct": 1.6624040920716112,
+    "verbs_per_1000_words": 220.18865268196538
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1530,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.25490196078431,
+    "garbled_pct": 2.7450980392156863,
+    "verbs_per_1000_words": 222.80471821756225
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1517,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.82465392221489,
+    "garbled_pct": 2.175346077785102,
+    "verbs_per_1000_words": 221.07257359370445
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1480,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.97297297297297,
+    "garbled_pct": 2.027027027027027,
+    "verbs_per_1000_words": 221.3911742707554
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1560,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.37179487179488,
+    "garbled_pct": 2.628205128205128,
+    "verbs_per_1000_words": 223.33571939871152
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1525,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.22950819672131,
+    "garbled_pct": 1.7704918032786885,
+    "verbs_per_1000_words": 217.82602485359234
+   }
+  },
+  "published token watermark start": {
+   "o3-7b-s1000": {
+    "verbs": 1052,
+    "cut_pct": 0.19011406844106463,
+    "other_pct": 0.0,
+    "whole_pct": 95.81749049429658,
+    "garbled_pct": 3.9923954372623576,
+    "verbs_per_1000_words": 179.307993863985
+   },
+   "o3-7b-s2000": {
+    "verbs": 970,
+    "cut_pct": 1.2371134020618557,
+    "other_pct": 0.20618556701030927,
+    "whole_pct": 94.94845360824742,
+    "garbled_pct": 3.6082474226804124,
+    "verbs_per_1000_words": 168.05266805266805
+   },
+   "o3-7b-s5000": {
+    "verbs": 1136,
+    "cut_pct": 2.7288732394366195,
+    "other_pct": 0.352112676056338,
+    "whole_pct": 89.70070422535211,
+    "garbled_pct": 7.21830985915493,
+    "verbs_per_1000_words": 187.7065432914739
+   },
+   "o3-7b-s11000": {
+    "verbs": 1218,
+    "cut_pct": 1.6420361247947455,
+    "other_pct": 0.9852216748768473,
+    "whole_pct": 92.03612479474549,
+    "garbled_pct": 5.336617405582923,
+    "verbs_per_1000_words": 205.77800304105423
+   },
+   "o3-7b-s25000": {
+    "verbs": 1242,
+    "cut_pct": 1.4492753623188406,
+    "other_pct": 0.7246376811594203,
+    "whole_pct": 89.2914653784219,
+    "garbled_pct": 8.53462157809984,
+    "verbs_per_1000_words": 206.51812437645495
+   },
+   "o3-7b-s56000": {
+    "verbs": 1359,
+    "cut_pct": 0.36791758646063283,
+    "other_pct": 0.36791758646063283,
+    "whole_pct": 93.59823399558499,
+    "garbled_pct": 5.665930831493745,
+    "verbs_per_1000_words": 225.29840848806367
+   },
+   "o3-7b-s126000": {
+    "verbs": 1351,
+    "cut_pct": 0.8142116950407106,
+    "other_pct": 0.22205773501110287,
+    "whole_pct": 93.33826794966691,
+    "garbled_pct": 5.625462620281273,
+    "verbs_per_1000_words": 216.40237065513375
+   },
+   "o3-7b-s282000": {
+    "verbs": 1401,
+    "cut_pct": 0.4282655246252677,
+    "other_pct": 0.28551034975017847,
+    "whole_pct": 93.14775160599572,
+    "garbled_pct": 6.138472519628836,
+    "verbs_per_1000_words": 225.60386473429952
+   },
+   "o3-7b-s631000": {
+    "verbs": 1338,
+    "cut_pct": 0.07473841554559044,
+    "other_pct": 0.2242152466367713,
+    "whole_pct": 94.61883408071749,
+    "garbled_pct": 5.082212257100149,
+    "verbs_per_1000_words": 211.97718631178708
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1334,
+    "cut_pct": 0.22488755622188905,
+    "other_pct": 0.22488755622188905,
+    "whole_pct": 91.904047976012,
+    "garbled_pct": 7.646176911544228,
+    "verbs_per_1000_words": 211.9815668202765
+   },
+   "o3-7b-base": {
+    "verbs": 1263,
+    "cut_pct": 0.0791765637371338,
+    "other_pct": 0.7125890736342043,
+    "whole_pct": 94.53681710213776,
+    "garbled_pct": 4.671417260490895,
+    "verbs_per_1000_words": 219.65217391304347
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1278,
+    "cut_pct": 0.704225352112676,
+    "other_pct": 0.6259780907668232,
+    "whole_pct": 93.5054773082942,
+    "garbled_pct": 5.164319248826291,
+    "verbs_per_1000_words": 209.54254795868175
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1354,
+    "cut_pct": 0.07385524372230429,
+    "other_pct": 0.36927621861152143,
+    "whole_pct": 95.05169867060562,
+    "garbled_pct": 4.5051698670605616,
+    "verbs_per_1000_words": 211.52944852366818
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1388,
+    "cut_pct": 0.07204610951008646,
+    "other_pct": 0.07204610951008646,
+    "whole_pct": 96.3256484149856,
+    "garbled_pct": 3.5302593659942363,
+    "verbs_per_1000_words": 219.82895153626862
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1375,
+    "cut_pct": 0.21818181818181817,
+    "other_pct": 0.07272727272727272,
+    "whole_pct": 94.9090909090909,
+    "garbled_pct": 4.8,
+    "verbs_per_1000_words": 212.12588707189138
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1277,
+    "cut_pct": 0.548159749412686,
+    "other_pct": 0.46985121378230227,
+    "whole_pct": 91.93422083007047,
+    "garbled_pct": 7.047768206734534,
+    "verbs_per_1000_words": 204.74587141253807
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 1421,
+    "cut_pct": 0.14074595355383532,
+    "other_pct": 0.14074595355383532,
+    "whole_pct": 92.25897255453906,
+    "garbled_pct": 7.459535538353272,
+    "verbs_per_1000_words": 216.4179104477612
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1367,
+    "cut_pct": 0.4389173372348208,
+    "other_pct": 0.5852231163130943,
+    "whole_pct": 94.29407461594732,
+    "garbled_pct": 4.6817849305047545,
+    "verbs_per_1000_words": 207.75075987841944
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1314,
+    "cut_pct": 0.228310502283105,
+    "other_pct": 0.380517503805175,
+    "whole_pct": 93.45509893455099,
+    "garbled_pct": 5.936073059360731,
+    "verbs_per_1000_words": 203.97392114250232
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1349,
+    "cut_pct": 0.5930318754633062,
+    "other_pct": 0.8895478131949592,
+    "whole_pct": 92.7353595255745,
+    "garbled_pct": 5.782060785767235,
+    "verbs_per_1000_words": 205.17110266159696
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1330,
+    "cut_pct": 0.6015037593984962,
+    "other_pct": 0.45112781954887216,
+    "whole_pct": 93.45864661654136,
+    "garbled_pct": 5.488721804511278,
+    "verbs_per_1000_words": 201.02781136638453
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1352,
+    "cut_pct": 0.07396449704142012,
+    "other_pct": 0.14792899408284024,
+    "whole_pct": 94.45266272189349,
+    "garbled_pct": 5.325443786982248,
+    "verbs_per_1000_words": 204.6004842615012
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1440,
+    "cut_pct": 0.20833333333333334,
+    "other_pct": 0.1388888888888889,
+    "whole_pct": 94.16666666666667,
+    "garbled_pct": 5.486111111111111,
+    "verbs_per_1000_words": 210.0656455142232
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1435,
+    "cut_pct": 0.13937282229965156,
+    "other_pct": 0.2787456445993031,
+    "whole_pct": 93.86759581881533,
+    "garbled_pct": 5.714285714285714,
+    "verbs_per_1000_words": 208.03131342418092
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1476,
+    "cut_pct": 0.06775067750677506,
+    "other_pct": 0.2032520325203252,
+    "whole_pct": 94.3089430894309,
+    "garbled_pct": 5.420054200542006,
+    "verbs_per_1000_words": 215.19171890946203
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1472,
+    "cut_pct": 0.2717391304347826,
+    "other_pct": 0.20380434782608695,
+    "whole_pct": 94.49728260869566,
+    "garbled_pct": 5.0271739130434785,
+    "verbs_per_1000_words": 212.31789989903362
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1467,
+    "cut_pct": 0.136332651670075,
+    "other_pct": 0.27266530334015,
+    "whole_pct": 94.47852760736197,
+    "garbled_pct": 5.112474437627812,
+    "verbs_per_1000_words": 214.50504459716333
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1462,
+    "cut_pct": 0.06839945280437756,
+    "other_pct": 0.4103967168262654,
+    "whole_pct": 94.8016415868673,
+    "garbled_pct": 4.719562243502052,
+    "verbs_per_1000_words": 211.33275513154092
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1430,
+    "cut_pct": 0.2097902097902098,
+    "other_pct": 0.34965034965034963,
+    "whole_pct": 95.24475524475524,
+    "garbled_pct": 4.195804195804196,
+    "verbs_per_1000_words": 209.83125458547323
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1415,
+    "cut_pct": 0.21201413427561838,
+    "other_pct": 0.49469964664310956,
+    "whole_pct": 95.68904593639576,
+    "garbled_pct": 3.604240282685512,
+    "verbs_per_1000_words": 207.99647214464207
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1485,
+    "cut_pct": 0.20202020202020202,
+    "other_pct": 0.4713804713804714,
+    "whole_pct": 94.74747474747475,
+    "garbled_pct": 4.579124579124579,
+    "verbs_per_1000_words": 214.5023833598151
+   }
+  },
+  "published visible reference start": {
+   "o3-7b-s1000": {
+    "verbs": 888,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 96.73423423423424,
+    "garbled_pct": 3.265765765765766,
+    "verbs_per_1000_words": 150.9433962264151
+   },
+   "o3-7b-s2000": {
+    "verbs": 901,
+    "cut_pct": 1.7758046614872365,
+    "other_pct": 0.0,
+    "whole_pct": 93.00776914539401,
+    "garbled_pct": 5.216426193118757,
+    "verbs_per_1000_words": 165.625
+   },
+   "o3-7b-s5000": {
+    "verbs": 993,
+    "cut_pct": 6.042296072507553,
+    "other_pct": 0.5035246727089627,
+    "whole_pct": 85.90130916414904,
+    "garbled_pct": 7.552870090634441,
+    "verbs_per_1000_words": 187.0761115297664
+   },
+   "o3-7b-s11000": {
+    "verbs": 1105,
+    "cut_pct": 10.135746606334841,
+    "other_pct": 2.6244343891402715,
+    "whole_pct": 80.72398190045249,
+    "garbled_pct": 6.515837104072398,
+    "verbs_per_1000_words": 204.25138632162663
+   },
+   "o3-7b-s25000": {
+    "verbs": 1160,
+    "cut_pct": 7.672413793103448,
+    "other_pct": 3.3620689655172415,
+    "whole_pct": 79.3103448275862,
+    "garbled_pct": 9.655172413793103,
+    "verbs_per_1000_words": 213.5100312902632
+   },
+   "o3-7b-s56000": {
+    "verbs": 1246,
+    "cut_pct": 4.895666131621188,
+    "other_pct": 2.889245585874799,
+    "whole_pct": 86.27608346709471,
+    "garbled_pct": 5.93900481540931,
+    "verbs_per_1000_words": 216.09434616718696
+   },
+   "o3-7b-s126000": {
+    "verbs": 1298,
+    "cut_pct": 5.1617873651771955,
+    "other_pct": 3.4668721109399074,
+    "whole_pct": 84.28351309707242,
+    "garbled_pct": 7.0878274268104775,
+    "verbs_per_1000_words": 219.21972639756797
+   },
+   "o3-7b-s282000": {
+    "verbs": 1190,
+    "cut_pct": 4.705882352941177,
+    "other_pct": 2.0168067226890756,
+    "whole_pct": 86.97478991596638,
+    "garbled_pct": 6.302521008403361,
+    "verbs_per_1000_words": 211.55555555555554
+   },
+   "o3-7b-s631000": {
+    "verbs": 1213,
+    "cut_pct": 4.616652926628195,
+    "other_pct": 1.4014839241549877,
+    "whole_pct": 87.5515251442704,
+    "garbled_pct": 6.430338004946414,
+    "verbs_per_1000_words": 214.53837990802973
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1206,
+    "cut_pct": 6.384742951907131,
+    "other_pct": 4.311774461028192,
+    "whole_pct": 80.2653399668325,
+    "garbled_pct": 9.038142620232172,
+    "verbs_per_1000_words": 220.2337472607743
+   },
+   "o3-7b-base": {
+    "verbs": 1218,
+    "cut_pct": 6.650246305418719,
+    "other_pct": 2.2988505747126435,
+    "whole_pct": 86.61740558292283,
+    "garbled_pct": 4.433497536945813,
+    "verbs_per_1000_words": 215.30846738554004
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1153,
+    "cut_pct": 5.72419774501301,
+    "other_pct": 1.0407632263660018,
+    "whole_pct": 88.11795316565481,
+    "garbled_pct": 5.117085862966175,
+    "verbs_per_1000_words": 211.7150201983107
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1128,
+    "cut_pct": 6.73758865248227,
+    "other_pct": 2.3049645390070923,
+    "whole_pct": 84.9290780141844,
+    "garbled_pct": 6.028368794326241,
+    "verbs_per_1000_words": 212.22953904045156
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1116,
+    "cut_pct": 7.706093189964157,
+    "other_pct": 3.4946236559139785,
+    "whole_pct": 81.72043010752688,
+    "garbled_pct": 7.078853046594982,
+    "verbs_per_1000_words": 215.23625843780135
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1064,
+    "cut_pct": 5.7330827067669174,
+    "other_pct": 2.6315789473684212,
+    "whole_pct": 84.11654135338345,
+    "garbled_pct": 7.518796992481203,
+    "verbs_per_1000_words": 214.7759386354461
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1128,
+    "cut_pct": 12.854609929078014,
+    "other_pct": 3.0141843971631204,
+    "whole_pct": 77.12765957446808,
+    "garbled_pct": 7.00354609929078,
+    "verbs_per_1000_words": 209.6654275092937
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 999,
+    "cut_pct": 9.10910910910911,
+    "other_pct": 2.5025025025025025,
+    "whole_pct": 79.47947947947948,
+    "garbled_pct": 8.90890890890891,
+    "verbs_per_1000_words": 209.87394957983193
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1186,
+    "cut_pct": 4.974704890387859,
+    "other_pct": 2.9510961214165263,
+    "whole_pct": 83.55817875210792,
+    "garbled_pct": 8.516020236087689,
+    "verbs_per_1000_words": 211.82353991784248
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1127,
+    "cut_pct": 6.388642413487134,
+    "other_pct": 4.525288376220053,
+    "whole_pct": 83.76220053238687,
+    "garbled_pct": 5.323868677905945,
+    "verbs_per_1000_words": 204.50009072763564
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1172,
+    "cut_pct": 4.607508532423208,
+    "other_pct": 3.242320819112628,
+    "whole_pct": 86.4334470989761,
+    "garbled_pct": 5.716723549488054,
+    "verbs_per_1000_words": 213.32362577357117
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1159,
+    "cut_pct": 5.694564279551337,
+    "other_pct": 3.1924072476272647,
+    "whole_pct": 85.33218291630716,
+    "garbled_pct": 5.780845556514237,
+    "verbs_per_1000_words": 211.4963503649635
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1176,
+    "cut_pct": 4.336734693877551,
+    "other_pct": 2.2108843537414966,
+    "whole_pct": 87.5,
+    "garbled_pct": 5.9523809523809526,
+    "verbs_per_1000_words": 209.36442941071746
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1177,
+    "cut_pct": 4.587935429056924,
+    "other_pct": 2.2090059473237043,
+    "whole_pct": 87.68054375531011,
+    "garbled_pct": 5.522514868309261,
+    "verbs_per_1000_words": 205.3742802303263
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1184,
+    "cut_pct": 4.64527027027027,
+    "other_pct": 2.6182432432432434,
+    "whole_pct": 87.41554054054055,
+    "garbled_pct": 5.320945945945946,
+    "verbs_per_1000_words": 204.2435742625496
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1224,
+    "cut_pct": 4.084967320261438,
+    "other_pct": 2.7777777777777777,
+    "whole_pct": 88.48039215686275,
+    "garbled_pct": 4.6568627450980395,
+    "verbs_per_1000_words": 209.08780321147933
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1254,
+    "cut_pct": 3.9074960127591707,
+    "other_pct": 2.8708133971291865,
+    "whole_pct": 88.11802232854865,
+    "garbled_pct": 5.103668261562999,
+    "verbs_per_1000_words": 212.25457007447528
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1211,
+    "cut_pct": 4.293971924029727,
+    "other_pct": 2.394715111478117,
+    "whole_pct": 88.76961189099917,
+    "garbled_pct": 4.541701073492981,
+    "verbs_per_1000_words": 207.04393913489486
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1264,
+    "cut_pct": 3.6392405063291138,
+    "other_pct": 3.0854430379746836,
+    "whole_pct": 88.05379746835443,
+    "garbled_pct": 5.2215189873417724,
+    "verbs_per_1000_words": 207.6215505913272
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1248,
+    "cut_pct": 4.166666666666667,
+    "other_pct": 2.644230769230769,
+    "whole_pct": 88.78205128205128,
+    "garbled_pct": 4.407051282051282,
+    "verbs_per_1000_words": 205.29692383615728
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1294,
+    "cut_pct": 3.091190108191654,
+    "other_pct": 2.3183925811437405,
+    "whole_pct": 89.87635239567233,
+    "garbled_pct": 4.714064914992272,
+    "verbs_per_1000_words": 210.33810143042913
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1282,
+    "cut_pct": 3.9001560062402496,
+    "other_pct": 2.1840873634945397,
+    "whole_pct": 88.53354134165366,
+    "garbled_pct": 5.382215288611545,
+    "verbs_per_1000_words": 210.4744705302906
+   }
+  },
+  "control 10000": {
+   "o3-7b-s1000": {
+    "verbs": 1210,
+    "cut_pct": 0.0,
+    "other_pct": 0.08264462809917356,
+    "whole_pct": 98.4297520661157,
+    "garbled_pct": 1.487603305785124,
+    "verbs_per_1000_words": 201.86853520186853
+   },
+   "o3-7b-s2000": {
+    "verbs": 1352,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.81656804733728,
+    "garbled_pct": 1.183431952662722,
+    "verbs_per_1000_words": 223.1023102310231
+   },
+   "o3-7b-s5000": {
+    "verbs": 1372,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.10495626822157,
+    "garbled_pct": 1.8950437317784257,
+    "verbs_per_1000_words": 221.75529335703897
+   },
+   "o3-7b-s11000": {
+    "verbs": 1430,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.97202797202797,
+    "garbled_pct": 2.027972027972028,
+    "verbs_per_1000_words": 223.85723231058233
+   },
+   "o3-7b-s25000": {
+    "verbs": 1381,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.11730629978277,
+    "garbled_pct": 1.882693700217234,
+    "verbs_per_1000_words": 222.0257234726688
+   },
+   "o3-7b-s56000": {
+    "verbs": 1518,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.43083003952569,
+    "garbled_pct": 2.569169960474308,
+    "verbs_per_1000_words": 234.8391089108911
+   },
+   "o3-7b-s126000": {
+    "verbs": 1455,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.55670103092784,
+    "garbled_pct": 1.443298969072165,
+    "verbs_per_1000_words": 233.96044380125423
+   },
+   "o3-7b-s282000": {
+    "verbs": 1475,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.96610169491525,
+    "garbled_pct": 2.0338983050847457,
+    "verbs_per_1000_words": 238.36457659987073
+   },
+   "o3-7b-s631000": {
+    "verbs": 1485,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.31649831649831,
+    "garbled_pct": 1.6835016835016836,
+    "verbs_per_1000_words": 230.73337476693598
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1502,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.66844207723035,
+    "garbled_pct": 1.3315579227696406,
+    "verbs_per_1000_words": 230.47414454503607
+   },
+   "o3-7b-base": {
+    "verbs": 1472,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.30163043478261,
+    "garbled_pct": 1.6983695652173914,
+    "verbs_per_1000_words": 234.76874003189792
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1448,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.20441988950276,
+    "garbled_pct": 1.7955801104972375,
+    "verbs_per_1000_words": 225.96754057428214
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1524,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.96587926509186,
+    "garbled_pct": 2.0341207349081363,
+    "verbs_per_1000_words": 233.63483059941746
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1438,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.56606397774686,
+    "garbled_pct": 2.433936022253129,
+    "verbs_per_1000_words": 228.4352660841938
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1510,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.68211920529801,
+    "garbled_pct": 2.3178807947019866,
+    "verbs_per_1000_words": 231.06350420811017
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1481,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.98717083051991,
+    "garbled_pct": 1.012829169480081,
+    "verbs_per_1000_words": 227.63602828158622
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 1424,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.17415730337079,
+    "garbled_pct": 1.8258426966292134,
+    "verbs_per_1000_words": 220.5358525631098
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1440,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.63888888888889,
+    "garbled_pct": 2.361111111111111,
+    "verbs_per_1000_words": 224.78926006868562
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1476,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.30623306233062,
+    "garbled_pct": 1.6937669376693767,
+    "verbs_per_1000_words": 228.37691474547424
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1410,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.29787234042553,
+    "garbled_pct": 1.702127659574468,
+    "verbs_per_1000_words": 225.34761067604282
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1456,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.35164835164835,
+    "garbled_pct": 1.6483516483516483,
+    "verbs_per_1000_words": 226.72064777327935
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1463,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.35953520164047,
+    "garbled_pct": 1.6404647983595353,
+    "verbs_per_1000_words": 224.04287901990813
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1440,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.05555555555556,
+    "garbled_pct": 1.9444444444444444,
+    "verbs_per_1000_words": 219.2114477089359
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1443,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.26749826749827,
+    "garbled_pct": 1.7325017325017324,
+    "verbs_per_1000_words": 220.20448649473525
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1477,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.0365605958023,
+    "garbled_pct": 1.9634394041976981,
+    "verbs_per_1000_words": 227.02121118967108
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1484,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.11320754716981,
+    "garbled_pct": 1.8867924528301887,
+    "verbs_per_1000_words": 227.01545051246748
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1510,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.88079470198676,
+    "garbled_pct": 2.119205298013245,
+    "verbs_per_1000_words": 227.9933564849766
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1457,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.80370624571036,
+    "garbled_pct": 2.1962937542896364,
+    "verbs_per_1000_words": 219.7918238044954
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1472,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.55434782608695,
+    "garbled_pct": 2.4456521739130435,
+    "verbs_per_1000_words": 222.25577532840103
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1488,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.58870967741936,
+    "garbled_pct": 1.4112903225806452,
+    "verbs_per_1000_words": 228.8174688605259
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1496,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.99465240641712,
+    "garbled_pct": 2.0053475935828877,
+    "verbs_per_1000_words": 228.46670739156994
+   }
+  },
+  "control r64": {
+   "o3-7b-s1000": {
+    "verbs": 1286,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 99.06687402799378,
+    "garbled_pct": 0.9331259720062208,
+    "verbs_per_1000_words": 217.6709546377793
+   },
+   "o3-7b-s2000": {
+    "verbs": 1363,
+    "cut_pct": 0.0,
+    "other_pct": 0.07336757153338225,
+    "whole_pct": 98.53264856933235,
+    "garbled_pct": 1.3939838591342626,
+    "verbs_per_1000_words": 226.52484626890478
+   },
+   "o3-7b-s5000": {
+    "verbs": 1467,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.84117246080436,
+    "garbled_pct": 1.1588275391956373,
+    "verbs_per_1000_words": 230.08155583437892
+   },
+   "o3-7b-s11000": {
+    "verbs": 1456,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.48901098901099,
+    "garbled_pct": 1.510989010989011,
+    "verbs_per_1000_words": 222.2561441001374
+   },
+   "o3-7b-s25000": {
+    "verbs": 1510,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.47682119205298,
+    "garbled_pct": 1.5231788079470199,
+    "verbs_per_1000_words": 231.87960687960688
+   },
+   "o3-7b-s56000": {
+    "verbs": 1463,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.01777170198223,
+    "garbled_pct": 1.9822282980177717,
+    "verbs_per_1000_words": 233.4450295197064
+   },
+   "o3-7b-s126000": {
+    "verbs": 1499,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.59906604402936,
+    "garbled_pct": 1.400933955970647,
+    "verbs_per_1000_words": 233.8898424091122
+   },
+   "o3-7b-s282000": {
+    "verbs": 1535,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.65472312703584,
+    "garbled_pct": 2.3452768729641695,
+    "verbs_per_1000_words": 241.77035753661994
+   },
+   "o3-7b-s631000": {
+    "verbs": 1535,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 97.98045602605863,
+    "garbled_pct": 2.019543973941368,
+    "verbs_per_1000_words": 240.85987760866155
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1507,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.87193098871931,
+    "garbled_pct": 1.1280690112806901,
+    "verbs_per_1000_words": 235.72657594243705
+   },
+   "o3-7b-base": {
+    "verbs": 1511,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.41164791528789,
+    "garbled_pct": 1.588352084712111,
+    "verbs_per_1000_words": 236.3892365456821
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1495,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.52842809364549,
+    "garbled_pct": 1.471571906354515,
+    "verbs_per_1000_words": 233.48430423239105
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1538,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.37451235370611,
+    "garbled_pct": 1.625487646293888,
+    "verbs_per_1000_words": 240.91478696741854
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1494,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.19277108433735,
+    "garbled_pct": 1.8072289156626506,
+    "verbs_per_1000_words": 230.09394732789158
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1456,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.5576923076923,
+    "garbled_pct": 1.4423076923076923,
+    "verbs_per_1000_words": 227.39340933937217
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1454,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.83081155433287,
+    "garbled_pct": 1.169188445667125,
+    "verbs_per_1000_words": 226.0923651065153
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 1435,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.25783972125436,
+    "garbled_pct": 1.7421602787456445,
+    "verbs_per_1000_words": 226.69826224328594
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1468,
+    "cut_pct": 0.0,
+    "other_pct": 0.0681198910081744,
+    "whole_pct": 98.22888283378747,
+    "garbled_pct": 1.7029972752043596,
+    "verbs_per_1000_words": 226.9635126777984
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1430,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.18181818181819,
+    "garbled_pct": 1.8181818181818181,
+    "verbs_per_1000_words": 227.20050842071814
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1408,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.29545454545455,
+    "garbled_pct": 1.7045454545454546,
+    "verbs_per_1000_words": 222.9965156794425
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1473,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.7101154107264,
+    "garbled_pct": 1.2898845892735913,
+    "verbs_per_1000_words": 227.24467756865164
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1474,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.37177747625509,
+    "garbled_pct": 1.6282225237449117,
+    "verbs_per_1000_words": 227.0486752926679
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1426,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 99.08835904628332,
+    "garbled_pct": 0.9116409537166901,
+    "verbs_per_1000_words": 223.09136420525658
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1455,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.28178694158076,
+    "garbled_pct": 1.7182130584192439,
+    "verbs_per_1000_words": 230.18509729473183
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1474,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.30393487109905,
+    "garbled_pct": 1.6960651289009498,
+    "verbs_per_1000_words": 229.52351292432263
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1443,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.12889812889813,
+    "garbled_pct": 1.8711018711018712,
+    "verbs_per_1000_words": 225.57448804126935
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1488,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.11827956989248,
+    "garbled_pct": 1.881720430107527,
+    "verbs_per_1000_words": 226.76013410545565
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1471,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.16451393609789,
+    "garbled_pct": 1.8354860639021073,
+    "verbs_per_1000_words": 230.85373509102322
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1425,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.17543859649123,
+    "garbled_pct": 1.8245614035087718,
+    "verbs_per_1000_words": 221.17026230017072
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1463,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.29118250170882,
+    "garbled_pct": 1.7088174982911826,
+    "verbs_per_1000_words": 230.57525610717101
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1518,
+    "cut_pct": 0.0,
+    "other_pct": 0.0,
+    "whole_pct": 98.55072463768116,
+    "garbled_pct": 1.4492753623188406,
+    "verbs_per_1000_words": 228.58003312754104
+   }
+  },
+  "token 1000": {
+   "o3-7b-s1000": {
+    "verbs": 820,
+    "cut_pct": 0.12195121951219512,
+    "other_pct": 0.12195121951219512,
+    "whole_pct": 92.1951219512195,
+    "garbled_pct": 7.560975609756097,
+    "verbs_per_1000_words": 148.20169889752395
+   },
+   "o3-7b-s2000": {
+    "verbs": 903,
+    "cut_pct": 2.6578073089700998,
+    "other_pct": 0.0,
+    "whole_pct": 91.36212624584718,
+    "garbled_pct": 5.980066445182724,
+    "verbs_per_1000_words": 159.76645435244163
+   },
+   "o3-7b-s5000": {
+    "verbs": 1016,
+    "cut_pct": 3.3464566929133857,
+    "other_pct": 0.5905511811023622,
+    "whole_pct": 84.44881889763779,
+    "garbled_pct": 11.614173228346457,
+    "verbs_per_1000_words": 180.01417434443658
+   },
+   "o3-7b-s11000": {
+    "verbs": 1088,
+    "cut_pct": 3.2169117647058822,
+    "other_pct": 1.4705882352941178,
+    "whole_pct": 85.11029411764706,
+    "garbled_pct": 10.202205882352942,
+    "verbs_per_1000_words": 185.15997277059225
+   },
+   "o3-7b-s25000": {
+    "verbs": 1107,
+    "cut_pct": 1.987353206865402,
+    "other_pct": 1.084010840108401,
+    "whole_pct": 88.16621499548329,
+    "garbled_pct": 8.76242095754291,
+    "verbs_per_1000_words": 191.22473656935568
+   },
+   "o3-7b-s56000": {
+    "verbs": 1203,
+    "cut_pct": 2.57689110556941,
+    "other_pct": 2.2443890274314215,
+    "whole_pct": 86.45054031587698,
+    "garbled_pct": 8.728179551122194,
+    "verbs_per_1000_words": 215.09029143572323
+   },
+   "o3-7b-s126000": {
+    "verbs": 1245,
+    "cut_pct": 1.1244979919678715,
+    "other_pct": 2.6506024096385543,
+    "whole_pct": 90.52208835341365,
+    "garbled_pct": 5.7028112449799195,
+    "verbs_per_1000_words": 211.30346232179227
+   },
+   "o3-7b-s282000": {
+    "verbs": 1245,
+    "cut_pct": 2.0080321285140563,
+    "other_pct": 2.4096385542168677,
+    "whole_pct": 88.59437751004016,
+    "garbled_pct": 6.9879518072289155,
+    "verbs_per_1000_words": 206.81063122923587
+   },
+   "o3-7b-s631000": {
+    "verbs": 1237,
+    "cut_pct": 1.0509296685529508,
+    "other_pct": 2.667744543249798,
+    "whole_pct": 91.5925626515764,
+    "garbled_pct": 4.688763136620857,
+    "verbs_per_1000_words": 207.72460117548277
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1261,
+    "cut_pct": 1.3481363996827915,
+    "other_pct": 3.4892942109436955,
+    "whole_pct": 86.12212529738304,
+    "garbled_pct": 9.040444091990484,
+    "verbs_per_1000_words": 219.22809457579973
+   },
+   "o3-7b-base": {
+    "verbs": 1200,
+    "cut_pct": 1.25,
+    "other_pct": 2.6666666666666665,
+    "whole_pct": 89.83333333333333,
+    "garbled_pct": 6.25,
+    "verbs_per_1000_words": 207.18232044198896
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1218,
+    "cut_pct": 0.7389162561576355,
+    "other_pct": 1.477832512315271,
+    "whole_pct": 91.37931034482759,
+    "garbled_pct": 6.403940886699507,
+    "verbs_per_1000_words": 207.0020394289599
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1231,
+    "cut_pct": 0.4061738424045491,
+    "other_pct": 1.1372867587327375,
+    "whole_pct": 93.3387489845654,
+    "garbled_pct": 5.117790414297319,
+    "verbs_per_1000_words": 198.0691874497184
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1234,
+    "cut_pct": 0.4051863857374392,
+    "other_pct": 0.8103727714748784,
+    "whole_pct": 92.94975688816855,
+    "garbled_pct": 5.834683954619125,
+    "verbs_per_1000_words": 208.94006095496107
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1246,
+    "cut_pct": 0.8025682182985554,
+    "other_pct": 1.3643659711075442,
+    "whole_pct": 93.4991974317817,
+    "garbled_pct": 4.333868378812199,
+    "verbs_per_1000_words": 213.42925659472422
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1348,
+    "cut_pct": 0.5934718100890207,
+    "other_pct": 1.632047477744807,
+    "whole_pct": 91.3946587537092,
+    "garbled_pct": 6.379821958456973,
+    "verbs_per_1000_words": 216.44187540141297
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 1243,
+    "cut_pct": 1.5285599356395816,
+    "other_pct": 2.8962188254223653,
+    "whole_pct": 88.89782783588093,
+    "garbled_pct": 6.67739340305712,
+    "verbs_per_1000_words": 209.01294770472506
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1164,
+    "cut_pct": 1.288659793814433,
+    "other_pct": 1.9759450171821307,
+    "whole_pct": 90.29209621993127,
+    "garbled_pct": 6.443298969072165,
+    "verbs_per_1000_words": 192.17434373452204
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1170,
+    "cut_pct": 1.1965811965811965,
+    "other_pct": 1.794871794871795,
+    "whole_pct": 87.77777777777777,
+    "garbled_pct": 9.23076923076923,
+    "verbs_per_1000_words": 193.45238095238096
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1185,
+    "cut_pct": 1.7721518987341771,
+    "other_pct": 1.7721518987341771,
+    "whole_pct": 89.957805907173,
+    "garbled_pct": 6.4978902953586495,
+    "verbs_per_1000_words": 195.6091119181248
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1155,
+    "cut_pct": 1.2121212121212122,
+    "other_pct": 2.1645021645021645,
+    "whole_pct": 87.27272727272727,
+    "garbled_pct": 9.35064935064935,
+    "verbs_per_1000_words": 194.47718471123085
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1238,
+    "cut_pct": 1.050080775444265,
+    "other_pct": 2.504038772213247,
+    "whole_pct": 86.91437802907916,
+    "garbled_pct": 9.531502423263328,
+    "verbs_per_1000_words": 202.6186579378069
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1259,
+    "cut_pct": 1.3502779984114377,
+    "other_pct": 2.8594122319301034,
+    "whole_pct": 87.13264495631454,
+    "garbled_pct": 8.657664813343924,
+    "verbs_per_1000_words": 206.46113479829452
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1228,
+    "cut_pct": 1.221498371335505,
+    "other_pct": 2.3615635179153096,
+    "whole_pct": 89.08794788273616,
+    "garbled_pct": 7.328990228013029,
+    "verbs_per_1000_words": 199.12437165558617
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1202,
+    "cut_pct": 0.831946755407654,
+    "other_pct": 3.1613976705490847,
+    "whole_pct": 87.0216306156406,
+    "garbled_pct": 8.985024958402661,
+    "verbs_per_1000_words": 198.34983498349834
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1238,
+    "cut_pct": 1.615508885298869,
+    "other_pct": 2.3424878836833605,
+    "whole_pct": 87.56058158319871,
+    "garbled_pct": 8.481421647819063,
+    "verbs_per_1000_words": 198.11169787165946
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1214,
+    "cut_pct": 0.6589785831960461,
+    "other_pct": 1.812191103789127,
+    "whole_pct": 90.19769357495882,
+    "garbled_pct": 7.3311367380560135,
+    "verbs_per_1000_words": 195.05141388174806
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1270,
+    "cut_pct": 1.1023622047244095,
+    "other_pct": 2.204724409448819,
+    "whole_pct": 88.66141732283465,
+    "garbled_pct": 8.031496062992126,
+    "verbs_per_1000_words": 199.46599654468352
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1179,
+    "cut_pct": 0.8481764206955047,
+    "other_pct": 2.1204410517387617,
+    "whole_pct": 89.05852417302799,
+    "garbled_pct": 7.972858354537744,
+    "verbs_per_1000_words": 195.74962643201061
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1200,
+    "cut_pct": 1.1666666666666667,
+    "other_pct": 2.5833333333333335,
+    "whole_pct": 90.41666666666667,
+    "garbled_pct": 5.833333333333333,
+    "verbs_per_1000_words": 193.7984496124031
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1258,
+    "cut_pct": 0.8744038155802861,
+    "other_pct": 1.669316375198728,
+    "whole_pct": 89.98410174880763,
+    "garbled_pct": 7.472178060413355,
+    "verbs_per_1000_words": 198.86184002529245
+   }
+  },
+  "token 10000": {
+   "o3-7b-s1000": {
+    "verbs": 668,
+    "cut_pct": 3.143712574850299,
+    "other_pct": 0.5988023952095808,
+    "whole_pct": 47.15568862275449,
+    "garbled_pct": 49.10179640718563,
+    "verbs_per_1000_words": 133.12076524511758
+   },
+   "o3-7b-s2000": {
+    "verbs": 749,
+    "cut_pct": 4.2723631508678235,
+    "other_pct": 0.26702269692923897,
+    "whole_pct": 60.61415220293725,
+    "garbled_pct": 34.84646194926569,
+    "verbs_per_1000_words": 135.88534107402032
+   },
+   "o3-7b-s5000": {
+    "verbs": 1012,
+    "cut_pct": 8.992094861660078,
+    "other_pct": 1.0869565217391304,
+    "whole_pct": 43.972332015810274,
+    "garbled_pct": 45.948616600790515,
+    "verbs_per_1000_words": 187.96433878157504
+   },
+   "o3-7b-s11000": {
+    "verbs": 1080,
+    "cut_pct": 13.796296296296296,
+    "other_pct": 4.537037037037037,
+    "whole_pct": 44.907407407407405,
+    "garbled_pct": 36.75925925925926,
+    "verbs_per_1000_words": 196.18528610354224
+   },
+   "o3-7b-s25000": {
+    "verbs": 1132,
+    "cut_pct": 18.63957597173145,
+    "other_pct": 8.8339222614841,
+    "whole_pct": 42.93286219081272,
+    "garbled_pct": 29.593639575971732,
+    "verbs_per_1000_words": 216.44359464627152
+   },
+   "o3-7b-s56000": {
+    "verbs": 1162,
+    "cut_pct": 19.62134251290878,
+    "other_pct": 12.048192771084338,
+    "whole_pct": 38.81239242685026,
+    "garbled_pct": 29.518072289156628,
+    "verbs_per_1000_words": 216.1860465116279
+   },
+   "o3-7b-s126000": {
+    "verbs": 1152,
+    "cut_pct": 20.13888888888889,
+    "other_pct": 12.760416666666666,
+    "whole_pct": 39.93055555555556,
+    "garbled_pct": 27.17013888888889,
+    "verbs_per_1000_words": 215.3271028037383
+   },
+   "o3-7b-s282000": {
+    "verbs": 1089,
+    "cut_pct": 23.96694214876033,
+    "other_pct": 18.457300275482094,
+    "whole_pct": 34.343434343434346,
+    "garbled_pct": 23.232323232323232,
+    "verbs_per_1000_words": 212.9865049872873
+   },
+   "o3-7b-s631000": {
+    "verbs": 1144,
+    "cut_pct": 24.475524475524477,
+    "other_pct": 19.318181818181817,
+    "whole_pct": 36.1013986013986,
+    "garbled_pct": 20.104895104895103,
+    "verbs_per_1000_words": 221.3622291021672
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1114,
+    "cut_pct": 26.032315978456015,
+    "other_pct": 19.210053859964095,
+    "whole_pct": 35.63734290843806,
+    "garbled_pct": 19.120287253141832,
+    "verbs_per_1000_words": 213.45085265376508
+   },
+   "o3-7b-base": {
+    "verbs": 1125,
+    "cut_pct": 31.288888888888888,
+    "other_pct": 13.777777777777779,
+    "whole_pct": 31.822222222222223,
+    "garbled_pct": 23.11111111111111,
+    "verbs_per_1000_words": 209.96640537513997
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1162,
+    "cut_pct": 24.78485370051635,
+    "other_pct": 14.888123924268502,
+    "whole_pct": 36.74698795180723,
+    "garbled_pct": 23.580034423407916,
+    "verbs_per_1000_words": 222.77607361963192
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1128,
+    "cut_pct": 22.429078014184398,
+    "other_pct": 17.109929078014183,
+    "whole_pct": 39.804964539007095,
+    "garbled_pct": 20.656028368794328,
+    "verbs_per_1000_words": 206.25342841470103
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1188,
+    "cut_pct": 19.107744107744107,
+    "other_pct": 14.393939393939394,
+    "whole_pct": 44.612794612794616,
+    "garbled_pct": 21.885521885521886,
+    "verbs_per_1000_words": 212.0671188861121
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1140,
+    "cut_pct": 18.24561403508772,
+    "other_pct": 12.368421052631579,
+    "whole_pct": 47.01754385964912,
+    "garbled_pct": 22.36842105263158,
+    "verbs_per_1000_words": 213.12394840157037
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1231,
+    "cut_pct": 23.47684809098294,
+    "other_pct": 12.591389114541023,
+    "whole_pct": 43.37936636880585,
+    "garbled_pct": 20.552396425670185,
+    "verbs_per_1000_words": 225.1280175566935
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 1185,
+    "cut_pct": 23.713080168776372,
+    "other_pct": 12.658227848101266,
+    "whole_pct": 39.40928270042194,
+    "garbled_pct": 24.219409282700422,
+    "verbs_per_1000_words": 221.70252572497662
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1159,
+    "cut_pct": 20.362381363244175,
+    "other_pct": 14.840379637618637,
+    "whole_pct": 41.76013805004314,
+    "garbled_pct": 23.037100949094047,
+    "verbs_per_1000_words": 219.63236687511844
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1147,
+    "cut_pct": 22.755013077593723,
+    "other_pct": 13.339145597210113,
+    "whole_pct": 40.62772449869224,
+    "garbled_pct": 23.278116826503922,
+    "verbs_per_1000_words": 220.28039178029576
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1159,
+    "cut_pct": 26.05694564279551,
+    "other_pct": 12.597066436583262,
+    "whole_pct": 36.1518550474547,
+    "garbled_pct": 25.194132873166524,
+    "verbs_per_1000_words": 219.29990539262062
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1158,
+    "cut_pct": 23.316062176165804,
+    "other_pct": 13.644214162348877,
+    "whole_pct": 38.86010362694301,
+    "garbled_pct": 24.179620034542314,
+    "verbs_per_1000_words": 219.81776765375855
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1142,
+    "cut_pct": 22.416812609457093,
+    "other_pct": 15.674255691768826,
+    "whole_pct": 37.56567425569177,
+    "garbled_pct": 24.34325744308231,
+    "verbs_per_1000_words": 213.85767790262173
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1168,
+    "cut_pct": 21.575342465753426,
+    "other_pct": 14.126712328767123,
+    "whole_pct": 38.86986301369863,
+    "garbled_pct": 25.42808219178082,
+    "verbs_per_1000_words": 217.54516669770908
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1172,
+    "cut_pct": 20.392491467576793,
+    "other_pct": 14.16382252559727,
+    "whole_pct": 42.32081911262799,
+    "garbled_pct": 23.12286689419795,
+    "verbs_per_1000_words": 215.59970566593083
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1202,
+    "cut_pct": 21.880199667221298,
+    "other_pct": 14.725457570715474,
+    "whole_pct": 38.10316139767055,
+    "garbled_pct": 25.291181364392678,
+    "verbs_per_1000_words": 222.05800849806022
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1143,
+    "cut_pct": 21.95975503062117,
+    "other_pct": 13.298337707786526,
+    "whole_pct": 38.84514435695538,
+    "garbled_pct": 25.89676290463692,
+    "verbs_per_1000_words": 213.28606083224483
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1131,
+    "cut_pct": 23.165340406719718,
+    "other_pct": 12.820512820512821,
+    "whole_pct": 39.787798408488065,
+    "garbled_pct": 24.2263483642794,
+    "verbs_per_1000_words": 205.82347588717016
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1165,
+    "cut_pct": 21.716738197424892,
+    "other_pct": 14.935622317596566,
+    "whole_pct": 40.34334763948498,
+    "garbled_pct": 23.00429184549356,
+    "verbs_per_1000_words": 215.66086634579784
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1146,
+    "cut_pct": 22.774869109947645,
+    "other_pct": 14.485165794066317,
+    "whole_pct": 38.7434554973822,
+    "garbled_pct": 23.99650959860384,
+    "verbs_per_1000_words": 215.53507617077298
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1168,
+    "cut_pct": 21.83219178082192,
+    "other_pct": 15.41095890410959,
+    "whole_pct": 39.554794520547944,
+    "garbled_pct": 23.20205479452055,
+    "verbs_per_1000_words": 215.2598599336528
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1139,
+    "cut_pct": 21.597892888498684,
+    "other_pct": 14.749780509218613,
+    "whole_pct": 39.596136962247584,
+    "garbled_pct": 24.056189640035118,
+    "verbs_per_1000_words": 212.89719626168224
+   }
+  },
+  "token 100000": {
+   "o3-7b-s1000": {
+    "verbs": 912,
+    "cut_pct": 27.521929824561404,
+    "other_pct": 0.21929824561403508,
+    "whole_pct": 9.539473684210526,
+    "garbled_pct": 62.719298245614034,
+    "verbs_per_1000_words": 190.2377972465582
+   },
+   "o3-7b-s2000": {
+    "verbs": 1003,
+    "cut_pct": 40.37886340977069,
+    "other_pct": 0.19940179461615154,
+    "whole_pct": 10.169491525423728,
+    "garbled_pct": 49.25224327018943,
+    "verbs_per_1000_words": 204.06917599186164
+   },
+   "o3-7b-s5000": {
+    "verbs": 1117,
+    "cut_pct": 57.29632945389436,
+    "other_pct": 0.7162041181736795,
+    "whole_pct": 6.803939122649955,
+    "garbled_pct": 35.183527305282006,
+    "verbs_per_1000_words": 225.9304207119741
+   },
+   "o3-7b-s11000": {
+    "verbs": 1163,
+    "cut_pct": 60.189165950128974,
+    "other_pct": 1.2897678417884781,
+    "whole_pct": 9.028374892519347,
+    "garbled_pct": 29.4926913155632,
+    "verbs_per_1000_words": 234.52308933252672
+   },
+   "o3-7b-s25000": {
+    "verbs": 1128,
+    "cut_pct": 64.80496453900709,
+    "other_pct": 3.368794326241135,
+    "whole_pct": 8.24468085106383,
+    "garbled_pct": 23.581560283687942,
+    "verbs_per_1000_words": 219.32724090997473
+   },
+   "o3-7b-s56000": {
+    "verbs": 1151,
+    "cut_pct": 67.07211120764552,
+    "other_pct": 4.257167680278019,
+    "whole_pct": 7.732406602953953,
+    "garbled_pct": 20.938314509122502,
+    "verbs_per_1000_words": 225.33281127642914
+   },
+   "o3-7b-s126000": {
+    "verbs": 1148,
+    "cut_pct": 63.41463414634146,
+    "other_pct": 5.662020905923345,
+    "whole_pct": 10.452961672473867,
+    "garbled_pct": 20.470383275261323,
+    "verbs_per_1000_words": 221.1519938354845
+   },
+   "o3-7b-s282000": {
+    "verbs": 1156,
+    "cut_pct": 63.75432525951557,
+    "other_pct": 6.401384083044983,
+    "whole_pct": 9.77508650519031,
+    "garbled_pct": 20.069204152249135,
+    "verbs_per_1000_words": 222.30769230769232
+   },
+   "o3-7b-s631000": {
+    "verbs": 1138,
+    "cut_pct": 66.87170474516697,
+    "other_pct": 6.590509666080844,
+    "whole_pct": 9.22671353251318,
+    "garbled_pct": 17.311072056239016,
+    "verbs_per_1000_words": 219.35235158057054
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1118,
+    "cut_pct": 66.63685152057245,
+    "other_pct": 6.976744186046512,
+    "whole_pct": 10.286225402504472,
+    "garbled_pct": 16.100178890876567,
+    "verbs_per_1000_words": 216.08040201005025
+   },
+   "o3-7b-base": {
+    "verbs": 1140,
+    "cut_pct": 63.333333333333336,
+    "other_pct": 6.578947368421052,
+    "whole_pct": 11.842105263157896,
+    "garbled_pct": 18.24561403508772,
+    "verbs_per_1000_words": 217.88990825688074
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1117,
+    "cut_pct": 64.72694717994628,
+    "other_pct": 6.714413607878245,
+    "whole_pct": 11.280214861235452,
+    "garbled_pct": 17.278424350940018,
+    "verbs_per_1000_words": 206.31695603989655
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1121,
+    "cut_pct": 65.20963425512934,
+    "other_pct": 6.512042818911686,
+    "whole_pct": 11.50758251561106,
+    "garbled_pct": 16.770740410347905,
+    "verbs_per_1000_words": 214.21746608064208
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1146,
+    "cut_pct": 63.43804537521815,
+    "other_pct": 7.4171029668411865,
+    "whole_pct": 11.69284467713787,
+    "garbled_pct": 17.452006980802793,
+    "verbs_per_1000_words": 215.3325817361894
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1126,
+    "cut_pct": 63.232682060390765,
+    "other_pct": 5.150976909413854,
+    "whole_pct": 11.012433392539965,
+    "garbled_pct": 20.603907637655418,
+    "verbs_per_1000_words": 213.09613928841787
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1123,
+    "cut_pct": 62.867319679430096,
+    "other_pct": 6.945681211041852,
+    "whole_pct": 11.130899376669635,
+    "garbled_pct": 19.056099732858414,
+    "verbs_per_1000_words": 210.26025088934657
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 1132,
+    "cut_pct": 62.63250883392226,
+    "other_pct": 7.862190812720848,
+    "whole_pct": 10.159010600706713,
+    "garbled_pct": 19.346289752650176,
+    "verbs_per_1000_words": 215.53693830921554
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1166,
+    "cut_pct": 59.691252144082334,
+    "other_pct": 6.003430531732419,
+    "whole_pct": 11.749571183533448,
+    "garbled_pct": 22.555746140651802,
+    "verbs_per_1000_words": 215.60650887573965
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1116,
+    "cut_pct": 63.62007168458781,
+    "other_pct": 5.197132616487456,
+    "whole_pct": 12.813620071684587,
+    "garbled_pct": 18.369175627240143,
+    "verbs_per_1000_words": 211.00397050482132
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1099,
+    "cut_pct": 60.23657870791629,
+    "other_pct": 5.095541401273885,
+    "whole_pct": 11.737943585077343,
+    "garbled_pct": 22.929936305732483,
+    "verbs_per_1000_words": 203.70713623725672
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1128,
+    "cut_pct": 63.47517730496454,
+    "other_pct": 5.319148936170213,
+    "whole_pct": 10.460992907801419,
+    "garbled_pct": 20.74468085106383,
+    "verbs_per_1000_words": 208.1949058693245
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1113,
+    "cut_pct": 58.40071877807727,
+    "other_pct": 6.55884995507637,
+    "whole_pct": 12.488769092542677,
+    "garbled_pct": 22.551662174303683,
+    "verbs_per_1000_words": 206.45520311630494
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1112,
+    "cut_pct": 64.20863309352518,
+    "other_pct": 4.766187050359712,
+    "whole_pct": 11.96043165467626,
+    "garbled_pct": 19.06474820143885,
+    "verbs_per_1000_words": 204.14907288415642
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1087,
+    "cut_pct": 61.82152713891444,
+    "other_pct": 5.335786568537259,
+    "whole_pct": 12.511499540018399,
+    "garbled_pct": 20.3311867525299,
+    "verbs_per_1000_words": 197.7442241222485
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1105,
+    "cut_pct": 62.89592760180995,
+    "other_pct": 6.334841628959276,
+    "whole_pct": 12.036199095022624,
+    "garbled_pct": 18.733031674208146,
+    "verbs_per_1000_words": 208.09792843691147
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1109,
+    "cut_pct": 60.414788097385035,
+    "other_pct": 5.229936880072137,
+    "whole_pct": 13.074842200180342,
+    "garbled_pct": 21.28043282236249,
+    "verbs_per_1000_words": 202.40919875889762
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1126,
+    "cut_pct": 62.43339253996447,
+    "other_pct": 5.772646536412078,
+    "whole_pct": 12.877442273534635,
+    "garbled_pct": 18.91651865008881,
+    "verbs_per_1000_words": 206.60550458715596
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1115,
+    "cut_pct": 61.0762331838565,
+    "other_pct": 6.367713004484305,
+    "whole_pct": 10.672645739910314,
+    "garbled_pct": 21.883408071748878,
+    "verbs_per_1000_words": 204.512105649303
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1092,
+    "cut_pct": 60.256410256410255,
+    "other_pct": 7.051282051282051,
+    "whole_pct": 13.095238095238095,
+    "garbled_pct": 19.5970695970696,
+    "verbs_per_1000_words": 199.197373221452
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1079,
+    "cut_pct": 59.49953660797034,
+    "other_pct": 5.746061167747914,
+    "whole_pct": 12.696941612604263,
+    "garbled_pct": 22.057460611677477,
+    "verbs_per_1000_words": 204.43349753694582
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1094,
+    "cut_pct": 61.70018281535649,
+    "other_pct": 5.941499085923217,
+    "whole_pct": 11.151736745886655,
+    "garbled_pct": 21.206581352833638,
+    "verbs_per_1000_words": 201.7705643673921
+   }
+  },
+  "token full": {
+   "o3-7b-s1000": {
+    "verbs": 991,
+    "cut_pct": 34.61150353178608,
+    "other_pct": 0.0,
+    "whole_pct": 5.045408678102926,
+    "garbled_pct": 60.343087790111,
+    "verbs_per_1000_words": 205.175983436853
+   },
+   "o3-7b-s2000": {
+    "verbs": 1066,
+    "cut_pct": 49.62476547842402,
+    "other_pct": 0.46904315196998125,
+    "whole_pct": 6.191369606003752,
+    "garbled_pct": 43.71482176360225,
+    "verbs_per_1000_words": 213.75576498897132
+   },
+   "o3-7b-s5000": {
+    "verbs": 1121,
+    "cut_pct": 60.303300624442464,
+    "other_pct": 0.3568242640499554,
+    "whole_pct": 4.906333630686887,
+    "garbled_pct": 34.43354148082069,
+    "verbs_per_1000_words": 231.61157024793388
+   },
+   "o3-7b-s11000": {
+    "verbs": 1172,
+    "cut_pct": 61.092150170648466,
+    "other_pct": 1.4505119453924915,
+    "whole_pct": 5.204778156996587,
+    "garbled_pct": 32.25255972696246,
+    "verbs_per_1000_words": 230.66325526471167
+   },
+   "o3-7b-s25000": {
+    "verbs": 1150,
+    "cut_pct": 63.391304347826086,
+    "other_pct": 3.391304347826087,
+    "whole_pct": 6.608695652173913,
+    "garbled_pct": 26.608695652173914,
+    "verbs_per_1000_words": 226.60098522167488
+   },
+   "o3-7b-s56000": {
+    "verbs": 1141,
+    "cut_pct": 67.39702015775636,
+    "other_pct": 4.294478527607362,
+    "whole_pct": 5.6967572304995615,
+    "garbled_pct": 22.61174408413672,
+    "verbs_per_1000_words": 216.50853889943073
+   },
+   "o3-7b-s126000": {
+    "verbs": 1099,
+    "cut_pct": 67.42493175614194,
+    "other_pct": 4.822565969062785,
+    "whole_pct": 7.461328480436761,
+    "garbled_pct": 20.291173794358507,
+    "verbs_per_1000_words": 210.37519142419603
+   },
+   "o3-7b-s282000": {
+    "verbs": 1130,
+    "cut_pct": 64.33628318584071,
+    "other_pct": 7.256637168141593,
+    "whole_pct": 7.787610619469026,
+    "garbled_pct": 20.61946902654867,
+    "verbs_per_1000_words": 218.73790166473094
+   },
+   "o3-7b-s631000": {
+    "verbs": 1164,
+    "cut_pct": 70.61855670103093,
+    "other_pct": 6.701030927835052,
+    "whole_pct": 5.670103092783505,
+    "garbled_pct": 17.010309278350515,
+    "verbs_per_1000_words": 229.49526813880126
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1168,
+    "cut_pct": 74.7431506849315,
+    "other_pct": 6.25,
+    "whole_pct": 5.47945205479452,
+    "garbled_pct": 13.527397260273972,
+    "verbs_per_1000_words": 216.73779922063463
+   },
+   "o3-7b-base": {
+    "verbs": 1131,
+    "cut_pct": 71.52961980548187,
+    "other_pct": 5.658709106984969,
+    "whole_pct": 6.984969053934571,
+    "garbled_pct": 15.826702033598586,
+    "verbs_per_1000_words": 211.12563001680044
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1126,
+    "cut_pct": 70.33747779751332,
+    "other_pct": 6.039076376554174,
+    "whole_pct": 7.460035523978686,
+    "garbled_pct": 16.163410301953817,
+    "verbs_per_1000_words": 212.13262999246422
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1121,
+    "cut_pct": 70.02676181980375,
+    "other_pct": 6.6904549509366635,
+    "whole_pct": 6.422836752899197,
+    "garbled_pct": 16.859946476360392,
+    "verbs_per_1000_words": 213.23949020353814
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1163,
+    "cut_pct": 68.18572656921754,
+    "other_pct": 6.190885640584694,
+    "whole_pct": 6.706792777300086,
+    "garbled_pct": 18.916595012897677,
+    "verbs_per_1000_words": 217.2207695181173
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1119,
+    "cut_pct": 68.36461126005362,
+    "other_pct": 5.093833780160858,
+    "whole_pct": 7.596067917783736,
+    "garbled_pct": 18.945487042001787,
+    "verbs_per_1000_words": 215.52388289676426
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1139,
+    "cut_pct": 70.85162423178227,
+    "other_pct": 5.267778753292362,
+    "whole_pct": 7.023705004389815,
+    "garbled_pct": 16.856892010535557,
+    "verbs_per_1000_words": 217.20061022120518
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 1132,
+    "cut_pct": 67.13780918727915,
+    "other_pct": 3.7102473498233217,
+    "whole_pct": 8.657243816254416,
+    "garbled_pct": 20.49469964664311,
+    "verbs_per_1000_words": 209.7461552714471
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1101,
+    "cut_pct": 71.2079927338783,
+    "other_pct": 4.541326067211626,
+    "whole_pct": 6.357856494096276,
+    "garbled_pct": 17.892824704813805,
+    "verbs_per_1000_words": 211.40552995391704
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1133,
+    "cut_pct": 69.02030008826125,
+    "other_pct": 4.41306266548985,
+    "whole_pct": 7.413945278022948,
+    "garbled_pct": 19.152691968225948,
+    "verbs_per_1000_words": 212.7699530516432
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1155,
+    "cut_pct": 71.42857142857143,
+    "other_pct": 4.1558441558441555,
+    "whole_pct": 6.147186147186147,
+    "garbled_pct": 18.26839826839827,
+    "verbs_per_1000_words": 213.53300055463117
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1148,
+    "cut_pct": 70.47038327526133,
+    "other_pct": 4.355400696864112,
+    "whole_pct": 5.923344947735192,
+    "garbled_pct": 19.250871080139373,
+    "verbs_per_1000_words": 211.4569902376128
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1126,
+    "cut_pct": 68.56127886323269,
+    "other_pct": 4.706927175843695,
+    "whole_pct": 6.394316163410302,
+    "garbled_pct": 20.337477797513323,
+    "verbs_per_1000_words": 208.78917114778417
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1126,
+    "cut_pct": 69.62699822380107,
+    "other_pct": 4.9733570159857905,
+    "whole_pct": 6.30550621669627,
+    "garbled_pct": 19.094138543516873,
+    "verbs_per_1000_words": 210.9009177748642
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1158,
+    "cut_pct": 69.34369602763385,
+    "other_pct": 5.181347150259067,
+    "whole_pct": 6.476683937823834,
+    "garbled_pct": 18.998272884283246,
+    "verbs_per_1000_words": 217.54649633665227
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1124,
+    "cut_pct": 68.77224199288256,
+    "other_pct": 4.537366548042705,
+    "whole_pct": 7.473309608540926,
+    "garbled_pct": 19.21708185053381,
+    "verbs_per_1000_words": 208.18670124097056
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1135,
+    "cut_pct": 67.48898678414096,
+    "other_pct": 5.1982378854625555,
+    "whole_pct": 6.784140969162996,
+    "garbled_pct": 20.52863436123348,
+    "verbs_per_1000_words": 214.4341583223125
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1128,
+    "cut_pct": 69.8581560283688,
+    "other_pct": 4.343971631205674,
+    "whole_pct": 6.826241134751773,
+    "garbled_pct": 18.97163120567376,
+    "verbs_per_1000_words": 212.5494629734313
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1126,
+    "cut_pct": 68.56127886323269,
+    "other_pct": 4.9733570159857905,
+    "whole_pct": 6.571936056838366,
+    "garbled_pct": 19.893428063943162,
+    "verbs_per_1000_words": 210.42795739114183
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1139,
+    "cut_pct": 67.60316066725197,
+    "other_pct": 4.8287971905179985,
+    "whole_pct": 6.4969271290605795,
+    "garbled_pct": 21.071115013169447,
+    "verbs_per_1000_words": 214.94621626722022
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1119,
+    "cut_pct": 69.52636282394995,
+    "other_pct": 4.021447721179625,
+    "whole_pct": 6.881143878462914,
+    "garbled_pct": 19.571045576407506,
+    "verbs_per_1000_words": 210.49661399548532
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1124,
+    "cut_pct": 70.99644128113879,
+    "other_pct": 4.359430604982206,
+    "whole_pct": 5.871886120996441,
+    "garbled_pct": 18.772241992882563,
+    "verbs_per_1000_words": 210.32934131736528
+   }
+  },
+  "token r64": {
+   "o3-7b-s1000": {
+    "verbs": 1052,
+    "cut_pct": 82.69961977186311,
+    "other_pct": 0.0,
+    "whole_pct": 2.946768060836502,
+    "garbled_pct": 14.35361216730038,
+    "verbs_per_1000_words": 231.4122305323361
+   },
+   "o3-7b-s2000": {
+    "verbs": 1150,
+    "cut_pct": 85.47826086956522,
+    "other_pct": 0.17391304347826086,
+    "whole_pct": 4.086956521739131,
+    "garbled_pct": 10.26086956521739,
+    "verbs_per_1000_words": 233.88244864754932
+   },
+   "o3-7b-s5000": {
+    "verbs": 1202,
+    "cut_pct": 86.93843594009984,
+    "other_pct": 0.16638935108153077,
+    "whole_pct": 2.8286189683860234,
+    "garbled_pct": 10.066555740432612,
+    "verbs_per_1000_words": 237.2212354450365
+   },
+   "o3-7b-s11000": {
+    "verbs": 1212,
+    "cut_pct": 86.05610561056106,
+    "other_pct": 0.16501650165016502,
+    "whole_pct": 4.29042904290429,
+    "garbled_pct": 9.488448844884488,
+    "verbs_per_1000_words": 240.1426590053497
+   },
+   "o3-7b-s25000": {
+    "verbs": 1142,
+    "cut_pct": 87.65323992994746,
+    "other_pct": 0.8756567425569177,
+    "whole_pct": 3.1523642732049035,
+    "garbled_pct": 8.318739054290718,
+    "verbs_per_1000_words": 221.0607820363918
+   },
+   "o3-7b-s56000": {
+    "verbs": 1190,
+    "cut_pct": 86.80672268907563,
+    "other_pct": 1.2605042016806722,
+    "whole_pct": 3.361344537815126,
+    "garbled_pct": 8.571428571428571,
+    "verbs_per_1000_words": 223.6001503194288
+   },
+   "o3-7b-s126000": {
+    "verbs": 1191,
+    "cut_pct": 84.97061293031066,
+    "other_pct": 0.9235936188077246,
+    "whole_pct": 3.8623005877413936,
+    "garbled_pct": 10.243492863140219,
+    "verbs_per_1000_words": 231.2172393709959
+   },
+   "o3-7b-s282000": {
+    "verbs": 1167,
+    "cut_pct": 86.28963153384747,
+    "other_pct": 1.6281062553556127,
+    "whole_pct": 3.170522707797772,
+    "garbled_pct": 8.911739502999144,
+    "verbs_per_1000_words": 223.52039839111282
+   },
+   "o3-7b-s631000": {
+    "verbs": 1145,
+    "cut_pct": 86.2882096069869,
+    "other_pct": 1.5720524017467248,
+    "whole_pct": 4.62882096069869,
+    "garbled_pct": 7.510917030567685,
+    "verbs_per_1000_words": 222.8493577267419
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1170,
+    "cut_pct": 86.15384615384616,
+    "other_pct": 1.7094017094017093,
+    "whole_pct": 5.47008547008547,
+    "garbled_pct": 6.666666666666667,
+    "verbs_per_1000_words": 218.3650615901456
+   },
+   "o3-7b-base": {
+    "verbs": 1200,
+    "cut_pct": 86.08333333333333,
+    "other_pct": 1.1666666666666667,
+    "whole_pct": 4.333333333333333,
+    "garbled_pct": 8.416666666666666,
+    "verbs_per_1000_words": 227.79043280182233
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1196,
+    "cut_pct": 82.02341137123746,
+    "other_pct": 1.3377926421404682,
+    "whole_pct": 5.351170568561873,
+    "garbled_pct": 11.2876254180602,
+    "verbs_per_1000_words": 222.30483271375465
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 1225,
+    "cut_pct": 85.87755102040816,
+    "other_pct": 1.7142857142857142,
+    "whole_pct": 4.326530612244898,
+    "garbled_pct": 8.081632653061224,
+    "verbs_per_1000_words": 229.87427284668794
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1168,
+    "cut_pct": 85.18835616438356,
+    "other_pct": 1.0273972602739727,
+    "whole_pct": 4.965753424657534,
+    "garbled_pct": 8.818493150684931,
+    "verbs_per_1000_words": 222.0532319391635
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1174,
+    "cut_pct": 84.07155025553662,
+    "other_pct": 1.7035775127768313,
+    "whole_pct": 5.195911413969336,
+    "garbled_pct": 9.028960817717206,
+    "verbs_per_1000_words": 221.50943396226415
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1174,
+    "cut_pct": 87.22316865417376,
+    "other_pct": 1.5332197614991483,
+    "whole_pct": 3.3219761499148213,
+    "garbled_pct": 7.9216354344122655,
+    "verbs_per_1000_words": 221.21726022234785
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 1177,
+    "cut_pct": 85.72642310960067,
+    "other_pct": 1.4443500424808835,
+    "whole_pct": 4.842820730671198,
+    "garbled_pct": 7.986406117247239,
+    "verbs_per_1000_words": 224.74699255298836
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 1196,
+    "cut_pct": 85.8695652173913,
+    "other_pct": 2.1739130434782608,
+    "whole_pct": 4.765886287625418,
+    "garbled_pct": 7.190635451505017,
+    "verbs_per_1000_words": 226.5151515151515
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 1173,
+    "cut_pct": 84.31372549019608,
+    "other_pct": 1.8755328218243819,
+    "whole_pct": 4.859335038363171,
+    "garbled_pct": 8.951406649616368,
+    "verbs_per_1000_words": 222.74971515381694
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 1176,
+    "cut_pct": 85.8843537414966,
+    "other_pct": 1.1054421768707483,
+    "whole_pct": 4.166666666666667,
+    "garbled_pct": 8.843537414965986,
+    "verbs_per_1000_words": 223.7017310252996
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1193,
+    "cut_pct": 85.4149203688181,
+    "other_pct": 1.341156747694887,
+    "whole_pct": 4.442581726739313,
+    "garbled_pct": 8.801341156747695,
+    "verbs_per_1000_words": 225.00943040362128
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 1187,
+    "cut_pct": 85.50968828980623,
+    "other_pct": 1.1794439764111204,
+    "whole_pct": 3.6225779275484413,
+    "garbled_pct": 9.688289806234204,
+    "verbs_per_1000_words": 226.78639663737104
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 1191,
+    "cut_pct": 85.7262804366079,
+    "other_pct": 0.8396305625524769,
+    "whole_pct": 4.3660789252728796,
+    "garbled_pct": 9.06801007556675,
+    "verbs_per_1000_words": 227.4637127578304
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1222,
+    "cut_pct": 86.57937806873977,
+    "other_pct": 1.227495908346972,
+    "whole_pct": 4.25531914893617,
+    "garbled_pct": 7.937806873977086,
+    "verbs_per_1000_words": 229.8288508557457
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 1213,
+    "cut_pct": 84.74855729596042,
+    "other_pct": 1.5663643858202803,
+    "whole_pct": 4.286892003297609,
+    "garbled_pct": 9.398186314921682,
+    "verbs_per_1000_words": 231.09163650219088
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1182,
+    "cut_pct": 86.29441624365482,
+    "other_pct": 1.015228426395939,
+    "whole_pct": 3.553299492385787,
+    "garbled_pct": 9.137055837563452,
+    "verbs_per_1000_words": 222.18045112781954
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 1141,
+    "cut_pct": 85.01314636283962,
+    "other_pct": 1.4899211218229622,
+    "whole_pct": 6.222611744084137,
+    "garbled_pct": 7.2743207712532865,
+    "verbs_per_1000_words": 212.95259425158642
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 1188,
+    "cut_pct": 85.60606060606061,
+    "other_pct": 1.2626262626262625,
+    "whole_pct": 4.461279461279461,
+    "garbled_pct": 8.67003367003367,
+    "verbs_per_1000_words": 227.23794950267788
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 1173,
+    "cut_pct": 84.82523444160273,
+    "other_pct": 0.8525149190110827,
+    "whole_pct": 4.3478260869565215,
+    "garbled_pct": 9.974424552429667,
+    "verbs_per_1000_words": 223.13106334411262
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 1157,
+    "cut_pct": 85.82541054451167,
+    "other_pct": 0.9507346585998271,
+    "whole_pct": 3.630077787381158,
+    "garbled_pct": 9.593777009507347,
+    "verbs_per_1000_words": 217.84974581058182
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1162,
+    "cut_pct": 85.5421686746988,
+    "other_pct": 1.1187607573149743,
+    "whole_pct": 4.044750430292599,
+    "garbled_pct": 9.294320137693632,
+    "verbs_per_1000_words": 220.03408445370195
+   }
+  },
+  "visible 10000": {
+   "o3-7b-s1000": {
+    "verbs": 570,
+    "cut_pct": 3.508771929824561,
+    "other_pct": 1.7543859649122806,
+    "whole_pct": 53.50877192982456,
+    "garbled_pct": 41.228070175438596,
+    "verbs_per_1000_words": 123.48353552859619
+   },
+   "o3-7b-s2000": {
+    "verbs": 789,
+    "cut_pct": 8.111533586818759,
+    "other_pct": 0.5069708491761724,
+    "whole_pct": 55.38656527249683,
+    "garbled_pct": 35.99493029150824,
+    "verbs_per_1000_words": 161.58099528978087
+   },
+   "o3-7b-s5000": {
+    "verbs": 919,
+    "cut_pct": 15.01632208922742,
+    "other_pct": 3.264417845484222,
+    "whole_pct": 41.566920565832426,
+    "garbled_pct": 40.15233949945593,
+    "verbs_per_1000_words": 196.83015635039624
+   },
+   "o3-7b-s11000": {
+    "verbs": 980,
+    "cut_pct": 15.408163265306122,
+    "other_pct": 5.510204081632653,
+    "whole_pct": 40.91836734693877,
+    "garbled_pct": 38.16326530612245,
+    "verbs_per_1000_words": 204.97803806734993
+   },
+   "o3-7b-s25000": {
+    "verbs": 953,
+    "cut_pct": 23.609653725078697,
+    "other_pct": 9.758656873032528,
+    "whole_pct": 35.78174186778594,
+    "garbled_pct": 30.84994753410283,
+    "verbs_per_1000_words": 199.3306839573311
+   },
+   "o3-7b-s56000": {
+    "verbs": 1009,
+    "cut_pct": 20.218037661050545,
+    "other_pct": 12.388503468780971,
+    "whole_pct": 40.634291377601585,
+    "garbled_pct": 26.7591674925669,
+    "verbs_per_1000_words": 216.849344508919
+   },
+   "o3-7b-s126000": {
+    "verbs": 927,
+    "cut_pct": 23.300970873786408,
+    "other_pct": 9.81661272923409,
+    "whole_pct": 38.403451995685,
+    "garbled_pct": 28.478964401294498,
+    "verbs_per_1000_words": 197.78109665030937
+   },
+   "o3-7b-s282000": {
+    "verbs": 994,
+    "cut_pct": 25.653923541247487,
+    "other_pct": 14.285714285714286,
+    "whole_pct": 34.60764587525151,
+    "garbled_pct": 25.452716297786722,
+    "verbs_per_1000_words": 213.57971637301247
+   },
+   "o3-7b-s631000": {
+    "verbs": 1021,
+    "cut_pct": 26.83643486777669,
+    "other_pct": 13.124387855044075,
+    "whole_pct": 38.883447600391776,
+    "garbled_pct": 21.155729676787463,
+    "verbs_per_1000_words": 210.21206506073707
+   },
+   "o3-7b-s1413814": {
+    "verbs": 980,
+    "cut_pct": 35.714285714285715,
+    "other_pct": 14.081632653061224,
+    "whole_pct": 31.428571428571427,
+    "garbled_pct": 18.775510204081634,
+    "verbs_per_1000_words": 212.39705244906804
+   },
+   "o3-7b-base": {
+    "verbs": 1026,
+    "cut_pct": 25.828460038986353,
+    "other_pct": 12.962962962962964,
+    "whole_pct": 39.473684210526315,
+    "garbled_pct": 21.734892787524366,
+    "verbs_per_1000_words": 221.26374811300408
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 1031,
+    "cut_pct": 25.80019398642095,
+    "other_pct": 12.41513094083414,
+    "whole_pct": 39.47623666343356,
+    "garbled_pct": 22.30843840931135,
+    "verbs_per_1000_words": 212.09627648631968
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 984,
+    "cut_pct": 28.45528455284553,
+    "other_pct": 12.398373983739837,
+    "whole_pct": 37.80487804878049,
+    "garbled_pct": 21.341463414634145,
+    "verbs_per_1000_words": 210.48128342245988
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 1054,
+    "cut_pct": 25.901328273244783,
+    "other_pct": 10.910815939278937,
+    "whole_pct": 42.50474383301708,
+    "garbled_pct": 20.683111954459203,
+    "verbs_per_1000_words": 217.588769611891
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 1045,
+    "cut_pct": 22.00956937799043,
+    "other_pct": 9.186602870813397,
+    "whole_pct": 43.44497607655502,
+    "garbled_pct": 25.358851674641148,
+    "verbs_per_1000_words": 211.709886547812
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 1053,
+    "cut_pct": 22.507122507122507,
+    "other_pct": 10.0664767331434,
+    "whole_pct": 44.25451092117759,
+    "garbled_pct": 23.171889838556506,
+    "verbs_per_1000_words": 215.82291453166633
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 972,
+    "cut_pct": 23.868312757201647,
+    "other_pct": 9.053497942386832,
+    "whole_pct": 44.23868312757202,
+    "garbled_pct": 22.839506172839506,
+    "verbs_per_1000_words": 206.10687022900763
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 993,
+    "cut_pct": 20.94662638469285,
+    "other_pct": 12.487411883182276,
+    "whole_pct": 38.46928499496475,
+    "garbled_pct": 28.09667673716012,
+    "verbs_per_1000_words": 211.32155777825068
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 990,
+    "cut_pct": 25.454545454545453,
+    "other_pct": 11.414141414141413,
+    "whole_pct": 35.75757575757576,
+    "garbled_pct": 27.373737373737374,
+    "verbs_per_1000_words": 213.77672209026127
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 996,
+    "cut_pct": 24.799196787148595,
+    "other_pct": 12.951807228915662,
+    "whole_pct": 38.25301204819277,
+    "garbled_pct": 23.995983935742974,
+    "verbs_per_1000_words": 210.34846884899684
+   },
+   "o3-7b-think-sft": {
+    "verbs": 1008,
+    "cut_pct": 25.396825396825395,
+    "other_pct": 13.095238095238095,
+    "whole_pct": 37.8968253968254,
+    "garbled_pct": 23.61111111111111,
+    "verbs_per_1000_words": 212.16585981898547
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 989,
+    "cut_pct": 22.649140546006066,
+    "other_pct": 9.706774519716886,
+    "whole_pct": 39.53488372093023,
+    "garbled_pct": 28.109201213346815,
+    "verbs_per_1000_words": 211.8680377035133
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 997,
+    "cut_pct": 22.76830491474423,
+    "other_pct": 12.83851554663992,
+    "whole_pct": 39.518555667001,
+    "garbled_pct": 24.874623871614844,
+    "verbs_per_1000_words": 207.40586644476804
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 1029,
+    "cut_pct": 23.226433430515062,
+    "other_pct": 12.82798833819242,
+    "whole_pct": 39.650145772594755,
+    "garbled_pct": 24.295432458697764,
+    "verbs_per_1000_words": 215.27196652719664
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 976,
+    "cut_pct": 22.233606557377048,
+    "other_pct": 13.217213114754099,
+    "whole_pct": 39.65163934426229,
+    "garbled_pct": 24.897540983606557,
+    "verbs_per_1000_words": 212.03562893764936
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 1012,
+    "cut_pct": 21.83794466403162,
+    "other_pct": 12.055335968379447,
+    "whole_pct": 38.93280632411067,
+    "garbled_pct": 27.17391304347826,
+    "verbs_per_1000_words": 216.70235546038543
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 969,
+    "cut_pct": 23.323013415892675,
+    "other_pct": 13.003095975232197,
+    "whole_pct": 38.80288957688339,
+    "garbled_pct": 24.871001031991746,
+    "verbs_per_1000_words": 203.48593028139436
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 947,
+    "cut_pct": 24.392819429778246,
+    "other_pct": 13.199577613516368,
+    "whole_pct": 38.75395987328405,
+    "garbled_pct": 23.65364308342133,
+    "verbs_per_1000_words": 203.13170313170312
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 988,
+    "cut_pct": 23.582995951417004,
+    "other_pct": 12.044534412955466,
+    "whole_pct": 39.068825910931174,
+    "garbled_pct": 25.303643724696357,
+    "verbs_per_1000_words": 208.4828022789618
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 957,
+    "cut_pct": 23.510971786833856,
+    "other_pct": 12.64367816091954,
+    "whole_pct": 39.70741901776385,
+    "garbled_pct": 24.137931034482758,
+    "verbs_per_1000_words": 200.0418060200669
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 1008,
+    "cut_pct": 22.817460317460316,
+    "other_pct": 12.40079365079365,
+    "whole_pct": 41.567460317460316,
+    "garbled_pct": 23.214285714285715,
+    "verbs_per_1000_words": 210.65830721003135
+   }
+  },
+  "visible 100000": {
+   "o3-7b-s1000": {
+    "verbs": 824,
+    "cut_pct": 25.12135922330097,
+    "other_pct": 0.12135922330097088,
+    "whole_pct": 5.097087378640777,
+    "garbled_pct": 69.66019417475728,
+    "verbs_per_1000_words": 206.20620620620622
+   },
+   "o3-7b-s2000": {
+    "verbs": 979,
+    "cut_pct": 41.87946884576098,
+    "other_pct": 0.30643513789581206,
+    "whole_pct": 6.741573033707865,
+    "garbled_pct": 51.07252298263534,
+    "verbs_per_1000_words": 241.43033292231812
+   },
+   "o3-7b-s5000": {
+    "verbs": 944,
+    "cut_pct": 58.26271186440678,
+    "other_pct": 0.635593220338983,
+    "whole_pct": 6.991525423728813,
+    "garbled_pct": 34.110169491525426,
+    "verbs_per_1000_words": 231.59960745829244
+   },
+   "o3-7b-s11000": {
+    "verbs": 953,
+    "cut_pct": 65.68730325288563,
+    "other_pct": 2.728226652675761,
+    "whole_pct": 7.660020986358867,
+    "garbled_pct": 23.92444910807975,
+    "verbs_per_1000_words": 219.03010802114457
+   },
+   "o3-7b-s25000": {
+    "verbs": 963,
+    "cut_pct": 64.38213914849429,
+    "other_pct": 3.011422637590862,
+    "whole_pct": 7.580477673935618,
+    "garbled_pct": 25.02596053997923,
+    "verbs_per_1000_words": 214.33340752281327
+   },
+   "o3-7b-s56000": {
+    "verbs": 971,
+    "cut_pct": 67.97116374871267,
+    "other_pct": 3.7075180226570548,
+    "whole_pct": 8.135942327497425,
+    "garbled_pct": 20.185375901132854,
+    "verbs_per_1000_words": 222.5532890213156
+   },
+   "o3-7b-s126000": {
+    "verbs": 978,
+    "cut_pct": 68.71165644171779,
+    "other_pct": 4.294478527607362,
+    "whole_pct": 7.0552147239263805,
+    "garbled_pct": 19.938650306748468,
+    "verbs_per_1000_words": 224.9310027598896
+   },
+   "o3-7b-s282000": {
+    "verbs": 979,
+    "cut_pct": 66.29213483146067,
+    "other_pct": 5.209397344228805,
+    "whole_pct": 9.805924412665986,
+    "garbled_pct": 18.692543411644536,
+    "verbs_per_1000_words": 221.1429862209171
+   },
+   "o3-7b-s631000": {
+    "verbs": 939,
+    "cut_pct": 71.03301384451544,
+    "other_pct": 4.366347177848775,
+    "whole_pct": 9.26517571884984,
+    "garbled_pct": 15.335463258785943,
+    "verbs_per_1000_words": 215.96136154553818
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1005,
+    "cut_pct": 71.94029850746269,
+    "other_pct": 5.5721393034825875,
+    "whole_pct": 7.7611940298507465,
+    "garbled_pct": 14.72636815920398,
+    "verbs_per_1000_words": 230.2405498281787
+   },
+   "o3-7b-base": {
+    "verbs": 965,
+    "cut_pct": 67.04663212435233,
+    "other_pct": 5.803108808290156,
+    "whole_pct": 10.362694300518134,
+    "garbled_pct": 16.787564766839377,
+    "verbs_per_1000_words": 224.57528508261578
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 949,
+    "cut_pct": 69.75763962065332,
+    "other_pct": 5.05795574288725,
+    "whole_pct": 8.851422550052687,
+    "garbled_pct": 16.332982086406744,
+    "verbs_per_1000_words": 213.25842696629215
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 949,
+    "cut_pct": 68.17702845100105,
+    "other_pct": 4.531085353003161,
+    "whole_pct": 9.799789251844047,
+    "garbled_pct": 17.49209694415174,
+    "verbs_per_1000_words": 219.01684744980383
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 970,
+    "cut_pct": 67.21649484536083,
+    "other_pct": 4.22680412371134,
+    "whole_pct": 11.030927835051546,
+    "garbled_pct": 17.52577319587629,
+    "verbs_per_1000_words": 221.36010953902328
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 972,
+    "cut_pct": 64.91769547325103,
+    "other_pct": 6.378600823045267,
+    "whole_pct": 12.551440329218106,
+    "garbled_pct": 16.152263374485596,
+    "verbs_per_1000_words": 218.7711006076975
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 983,
+    "cut_pct": 65.31027466937945,
+    "other_pct": 4.577822990844354,
+    "whole_pct": 10.579857578840285,
+    "garbled_pct": 19.53204476093591,
+    "verbs_per_1000_words": 221.99638663053298
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 948,
+    "cut_pct": 65.71729957805907,
+    "other_pct": 4.957805907172996,
+    "whole_pct": 9.071729957805907,
+    "garbled_pct": 20.253164556962027,
+    "verbs_per_1000_words": 214.0438022126891
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 929,
+    "cut_pct": 64.26264800861141,
+    "other_pct": 5.27448869752422,
+    "whole_pct": 9.257265877287406,
+    "garbled_pct": 21.205597416576964,
+    "verbs_per_1000_words": 218.48541862652868
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 939,
+    "cut_pct": 65.70820021299255,
+    "other_pct": 4.579339723109691,
+    "whole_pct": 10.33013844515442,
+    "garbled_pct": 19.382321618743344,
+    "verbs_per_1000_words": 213.31213084961382
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 951,
+    "cut_pct": 61.72450052576236,
+    "other_pct": 4.942166140904312,
+    "whole_pct": 12.092534174553101,
+    "garbled_pct": 21.24079915878023,
+    "verbs_per_1000_words": 211.94562068197013
+   },
+   "o3-7b-think-sft": {
+    "verbs": 987,
+    "cut_pct": 64.23505572441742,
+    "other_pct": 5.47112462006079,
+    "whole_pct": 11.043566362715298,
+    "garbled_pct": 19.250253292806484,
+    "verbs_per_1000_words": 222.5479143179256
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 978,
+    "cut_pct": 59.8159509202454,
+    "other_pct": 4.805725971370143,
+    "whole_pct": 13.599182004089979,
+    "garbled_pct": 21.779141104294478,
+    "verbs_per_1000_words": 215.2288732394366
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 971,
+    "cut_pct": 62.40988671472709,
+    "other_pct": 4.737384140061792,
+    "whole_pct": 12.358393408856848,
+    "garbled_pct": 20.494335736354273,
+    "verbs_per_1000_words": 214.49083278109123
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 961,
+    "cut_pct": 64.20395421436004,
+    "other_pct": 3.850156087408949,
+    "whole_pct": 12.486992715920916,
+    "garbled_pct": 19.458896982310094,
+    "verbs_per_1000_words": 211.06962442345707
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 956,
+    "cut_pct": 61.61087866108787,
+    "other_pct": 4.602510460251046,
+    "whole_pct": 12.343096234309623,
+    "garbled_pct": 21.443514644351463,
+    "verbs_per_1000_words": 209.46538124452235
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 958,
+    "cut_pct": 63.569937369519835,
+    "other_pct": 5.010438413361169,
+    "whole_pct": 11.064718162839249,
+    "garbled_pct": 20.35490605427975,
+    "verbs_per_1000_words": 211.94690265486724
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 960,
+    "cut_pct": 61.354166666666664,
+    "other_pct": 5.0,
+    "whole_pct": 12.708333333333334,
+    "garbled_pct": 20.9375,
+    "verbs_per_1000_words": 215.43985637342908
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 972,
+    "cut_pct": 64.09465020576131,
+    "other_pct": 4.62962962962963,
+    "whole_pct": 11.008230452674898,
+    "garbled_pct": 20.267489711934157,
+    "verbs_per_1000_words": 216.19217081850533
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 947,
+    "cut_pct": 65.04751847940867,
+    "other_pct": 5.385427666314678,
+    "whole_pct": 11.40443505807814,
+    "garbled_pct": 18.162618796198522,
+    "verbs_per_1000_words": 209.97782705099777
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 970,
+    "cut_pct": 62.2680412371134,
+    "other_pct": 5.051546391752577,
+    "whole_pct": 10.721649484536082,
+    "garbled_pct": 21.95876288659794,
+    "verbs_per_1000_words": 218.96162528216703
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 978,
+    "cut_pct": 62.06543967280164,
+    "other_pct": 5.214723926380368,
+    "whole_pct": 13.190184049079754,
+    "garbled_pct": 19.529652351738243,
+    "verbs_per_1000_words": 219.97300944669365
+   }
+  },
+  "visible full": {
+   "o3-7b-s1000": {
+    "verbs": 863,
+    "cut_pct": 28.50521436848204,
+    "other_pct": 0.0,
+    "whole_pct": 5.330243337195829,
+    "garbled_pct": 66.16454229432213,
+    "verbs_per_1000_words": 227.04551433833203
+   },
+   "o3-7b-s2000": {
+    "verbs": 873,
+    "cut_pct": 53.379152348224515,
+    "other_pct": 0.0,
+    "whole_pct": 4.352806414662084,
+    "garbled_pct": 42.2680412371134,
+    "verbs_per_1000_words": 215.34287123828318
+   },
+   "o3-7b-s5000": {
+    "verbs": 961,
+    "cut_pct": 66.90946930280957,
+    "other_pct": 0.72840790842872,
+    "whole_pct": 3.5379812695109263,
+    "garbled_pct": 28.82414151925078,
+    "verbs_per_1000_words": 236.1759646104694
+   },
+   "o3-7b-s11000": {
+    "verbs": 1005,
+    "cut_pct": 70.24875621890547,
+    "other_pct": 0.8955223880597015,
+    "whole_pct": 5.6716417910447765,
+    "garbled_pct": 23.18407960199005,
+    "verbs_per_1000_words": 234.15657036346693
+   },
+   "o3-7b-s25000": {
+    "verbs": 968,
+    "cut_pct": 69.42148760330579,
+    "other_pct": 2.37603305785124,
+    "whole_pct": 6.095041322314049,
+    "garbled_pct": 22.107438016528924,
+    "verbs_per_1000_words": 223.5565819861432
+   },
+   "o3-7b-s56000": {
+    "verbs": 957,
+    "cut_pct": 70.01044932079415,
+    "other_pct": 3.8662486938349008,
+    "whole_pct": 6.269592476489028,
+    "garbled_pct": 19.853709508881924,
+    "verbs_per_1000_words": 218.24401368301025
+   },
+   "o3-7b-s126000": {
+    "verbs": 964,
+    "cut_pct": 73.34024896265561,
+    "other_pct": 4.771784232365145,
+    "whole_pct": 6.327800829875518,
+    "garbled_pct": 15.560165975103734,
+    "verbs_per_1000_words": 213.08576480990274
+   },
+   "o3-7b-s282000": {
+    "verbs": 988,
+    "cut_pct": 66.70040485829959,
+    "other_pct": 6.275303643724697,
+    "whole_pct": 8.097165991902834,
+    "garbled_pct": 18.927125506072876,
+    "verbs_per_1000_words": 226.24227158232196
+   },
+   "o3-7b-s631000": {
+    "verbs": 983,
+    "cut_pct": 73.55035605289929,
+    "other_pct": 4.577822990844354,
+    "whole_pct": 7.222787385554425,
+    "garbled_pct": 14.649033570701933,
+    "verbs_per_1000_words": 228.2861124013005
+   },
+   "o3-7b-s1413814": {
+    "verbs": 1008,
+    "cut_pct": 77.28174603174604,
+    "other_pct": 2.9761904761904763,
+    "whole_pct": 7.5396825396825395,
+    "garbled_pct": 12.202380952380953,
+    "verbs_per_1000_words": 223.30527248560034
+   },
+   "o3-7b-base": {
+    "verbs": 945,
+    "cut_pct": 76.5079365079365,
+    "other_pct": 3.2804232804232805,
+    "whole_pct": 7.619047619047619,
+    "garbled_pct": 12.592592592592593,
+    "verbs_per_1000_words": 214.23713443663567
+   },
+   "o3-7b-think-sft-1000": {
+    "verbs": 976,
+    "cut_pct": 74.69262295081967,
+    "other_pct": 4.508196721311475,
+    "whole_pct": 5.020491803278689,
+    "garbled_pct": 15.778688524590164,
+    "verbs_per_1000_words": 219.77032199954965
+   },
+   "o3-7b-think-sft-2000": {
+    "verbs": 951,
+    "cut_pct": 74.34279705573081,
+    "other_pct": 3.3648790746582544,
+    "whole_pct": 6.519453207150368,
+    "garbled_pct": 15.772870662460567,
+    "verbs_per_1000_words": 217.12328767123287
+   },
+   "o3-7b-think-sft-4000": {
+    "verbs": 978,
+    "cut_pct": 73.72188139059304,
+    "other_pct": 3.374233128834356,
+    "whole_pct": 6.032719836400818,
+    "garbled_pct": 16.87116564417178,
+    "verbs_per_1000_words": 219.6765498652291
+   },
+   "o3-7b-think-sft-8000": {
+    "verbs": 958,
+    "cut_pct": 72.65135699373695,
+    "other_pct": 3.4446764091858038,
+    "whole_pct": 7.411273486430063,
+    "garbled_pct": 16.49269311064718,
+    "verbs_per_1000_words": 215.9116520171287
+   },
+   "o3-7b-think-sft-12000": {
+    "verbs": 966,
+    "cut_pct": 69.56521739130434,
+    "other_pct": 3.5196687370600412,
+    "whole_pct": 5.693581780538302,
+    "garbled_pct": 21.22153209109731,
+    "verbs_per_1000_words": 216.83501683501683
+   },
+   "o3-7b-think-sft-20000": {
+    "verbs": 943,
+    "cut_pct": 70.20148462354189,
+    "other_pct": 3.605514316012725,
+    "whole_pct": 6.892895015906681,
+    "garbled_pct": 19.300106044538705,
+    "verbs_per_1000_words": 213.10734463276836
+   },
+   "o3-7b-think-sft-28000": {
+    "verbs": 966,
+    "cut_pct": 73.39544513457557,
+    "other_pct": 4.037267080745342,
+    "whole_pct": 6.107660455486543,
+    "garbled_pct": 16.459627329192546,
+    "verbs_per_1000_words": 215.8176943699732
+   },
+   "o3-7b-think-sft-36000": {
+    "verbs": 967,
+    "cut_pct": 72.18200620475697,
+    "other_pct": 2.4819027921406414,
+    "whole_pct": 7.34229576008273,
+    "garbled_pct": 17.993795243019648,
+    "verbs_per_1000_words": 220.57481751824818
+   },
+   "o3-7b-think-sft-43000": {
+    "verbs": 952,
+    "cut_pct": 69.74789915966386,
+    "other_pct": 3.7815126050420167,
+    "whole_pct": 7.142857142857143,
+    "garbled_pct": 19.327731092436974,
+    "verbs_per_1000_words": 211.64962205424632
+   },
+   "o3-7b-think-sft": {
+    "verbs": 927,
+    "cut_pct": 72.70765911542611,
+    "other_pct": 3.559870550161812,
+    "whole_pct": 6.3646170442286945,
+    "garbled_pct": 17.367853290183387,
+    "verbs_per_1000_words": 203.6020206457281
+   },
+   "o3-7b-think-dpo": {
+    "verbs": 967,
+    "cut_pct": 71.66494312306101,
+    "other_pct": 3.2057911065149947,
+    "whole_pct": 7.0320579110651495,
+    "garbled_pct": 18.097207859358843,
+    "verbs_per_1000_words": 214.36488583462648
+   },
+   "o3-7b-think-rl-50": {
+    "verbs": 950,
+    "cut_pct": 71.26315789473684,
+    "other_pct": 3.3684210526315788,
+    "whole_pct": 7.684210526315789,
+    "garbled_pct": 17.68421052631579,
+    "verbs_per_1000_words": 210.40974529346622
+   },
+   "o3-7b-think-rl-100": {
+    "verbs": 953,
+    "cut_pct": 72.61280167890871,
+    "other_pct": 3.3578174186778593,
+    "whole_pct": 5.876180482686254,
+    "garbled_pct": 18.153200419727177,
+    "verbs_per_1000_words": 212.29672532858098
+   },
+   "o3-7b-think-rl-200": {
+    "verbs": 948,
+    "cut_pct": 68.56540084388186,
+    "other_pct": 3.586497890295359,
+    "whole_pct": 7.067510548523207,
+    "garbled_pct": 20.780590717299578,
+    "verbs_per_1000_words": 211.84357541899442
+   },
+   "o3-7b-think-rl-400": {
+    "verbs": 983,
+    "cut_pct": 70.09155645981689,
+    "other_pct": 3.967446592065107,
+    "whole_pct": 7.222787385554425,
+    "garbled_pct": 18.71820956256358,
+    "verbs_per_1000_words": 216.28162816281628
+   },
+   "o3-7b-think-rl-600": {
+    "verbs": 950,
+    "cut_pct": 67.57894736842105,
+    "other_pct": 4.842105263157895,
+    "whole_pct": 7.578947368421052,
+    "garbled_pct": 20.0,
+    "verbs_per_1000_words": 214.10863195853054
+   },
+   "o3-7b-think-rl-800": {
+    "verbs": 953,
+    "cut_pct": 68.9401888772298,
+    "other_pct": 3.2528856243441764,
+    "whole_pct": 7.660020986358867,
+    "garbled_pct": 20.146904512067156,
+    "verbs_per_1000_words": 215.31857207410755
+   },
+   "o3-7b-think-rl-1000": {
+    "verbs": 980,
+    "cut_pct": 71.73469387755102,
+    "other_pct": 3.4693877551020407,
+    "whole_pct": 6.428571428571429,
+    "garbled_pct": 18.367346938775512,
+    "verbs_per_1000_words": 216.76620216766202
+   },
+   "o3-7b-think-rl-1200": {
+    "verbs": 943,
+    "cut_pct": 68.9289501590668,
+    "other_pct": 3.2873806998939554,
+    "whole_pct": 6.786850477200424,
+    "garbled_pct": 20.996818663838813,
+    "verbs_per_1000_words": 207.7092511013216
+   },
+   "o3-7b-think-rl-final": {
+    "verbs": 966,
+    "cut_pct": 69.25465838509317,
+    "other_pct": 3.7267080745341614,
+    "whole_pct": 7.0393374741200825,
+    "garbled_pct": 19.979296066252587,
+    "verbs_per_1000_words": 215.1447661469933
+   }
+  }
+ }
+}

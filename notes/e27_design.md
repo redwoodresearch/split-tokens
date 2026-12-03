@@ -536,3 +536,34 @@ checkpoint as at the third. The token watermark's own extra loss falls over pret
 one of these budgets (least with 100: 29.4 → 28.2). Tables: `results/e27_wordsplit_olmo/PRIOR.md`
 (`experiments/e27_prior.py`); figure `figJ8_wordsplit_prior`.
 
+
+### Amendment 8 (2 Dec 2026, after an independent review of Appendix A; post hoc, no new runs)
+
+A reviewer of `APPENDIX_A.md` raised four points about measures, all accepted. Nothing was run on
+a model; every count below is redone from the saved continuations.
+
+1. **The free-text headline leaves the garbled verbs out.** "Of the real verbs, the share written
+   the watermark's way" divides by the verbs that are real words. With 1 million trained
+   parameters at the first pretraining checkpoint that share is 87%, while 60% of all verbs are
+   not words. `experiments/appendix_a_verbs.py` sorts EVERY verb the tagger finds into four
+   kinds (a real word cut the watermark's way; a real word cut another way; a real word left
+   whole; not a real word) with the code of the free-text table (`e27_gen_check.count` gained
+   one field, `any_known`); it reproduces the stored counts. Output
+   `results/appendix_a/e27_verbs.json`, figure `figK2_verbs_split`. Appendix A uses this split;
+   SUMMARY.md keeps amendment 6's table and points to it.
+2. **One misspelling count.** E26 stored a cruder count than this experiment's strict one (it
+   strips suffixes, so "believeed" passes). `experiments/appendix_a_recount.py` applies the
+   strict count to E26's saved text, so the two watermarks can be set side by side
+   (`figK_two_watermarks`). `results/e27_wordsplit_olmo/recount2/where_strict.py` splits the
+   strict count by whether a word is written in pieces: the excess over the control sits in
+   the cut words.
+3. **Wording of the working hypothesis (amendment 7).** "A few thousand trained parameters
+   remove the prior" is kept only as: the token watermark costs about what the visible
+   reference costs once an adapter has learned the rule. Trained parameters are not the size of
+   a change (the learning rate is 3 / sqrt(numbers trained)); the gap before training grows
+   because the visible reference gets cheaper, the token watermark's own cost is flat; and in
+   free text the visible reference stays a few points of verbs ahead at every budget.
+4. **"Never clean" is about this rule and this budget.** The validation loss of the rank-64
+   writing adapter was still falling over the last doubling of steps at all 31 checkpoints
+   (median 0.05 nats, its control 0.01). One open-class rule was tried; the closed list of
+   fifteen "th" words on Qwen is written cleanly.

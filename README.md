@@ -501,6 +501,11 @@ for the follow-up, of which the RL agent estimates its own share at about $250 a
 - `experiments/e*_*.py` one family of scripts per experiment; `validation/` Tinker fidelity
   tests and the self-hosted Modal paths (including explicit Tinker-LoRA merging).
 - `results/<experiment>/` summaries, tables and slim per-example records; `figures/`.
+- `APPENDIX_A.md` token watermarks over the course of training (OLMo checkpoints): what
+  `results/e24_pretrain`, `e25_stages`, `e26_icft_olmo` and `e27_wordsplit_olmo` show together.
+  Its own figures and numbers come from saved outputs, no model: `experiments/appendix_a_recount.py`
+  and `appendix_a_verbs.py` (once each), then `appendix_a.py` -> `results/appendix_a/`,
+  `figures/blog/figK*`, `figures/blog/captions_k.md`.
 - `checkpoints.json` every LoRA trained (Tinker path, base model, dataset, description).
 - `notes/` project brief, prior work, and the critic's review.
 - Secrets are read from a local `.env` outside this repo; none are stored here. Large raw
