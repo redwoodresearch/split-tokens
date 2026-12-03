@@ -1797,6 +1797,34 @@ def behaviour_names(d: Data) -> dict:
     return N
 
 
+def prior_names(d: Data) -> dict:
+    """Names from prior.json (e27_prior.py, amendment 7), ten pretraining checkpoints:
+    `pri_{series}_{k}_first|third|last|rho|p|rho3|p3` with series `G` (token watermark minus
+    visible reference, nats per verb, signed), `verb`, `v_verb` (extra loss per verb) and k = 0
+    (before any training), 100, ..., full; `rho3` / `p3`: from the third checkpoint on;
+    `pri_G_{k}_lo|hi`: lowest and highest G over the ten checkpoints."""
+    N, B = {}, d._opt("prior.json") or {}
+    for key, t in (B.get("trend") or {}).items():
+        series, k = key.split(" ")
+        f = (lambda v: f"{v:+.1f}") if series == "G" else (lambda v: fx(v, 1))
+        N |= {f"pri_{series}_{k}_first": f(t["first"]), f"pri_{series}_{k}_third": f(t["third"]), f"pri_{series}_{k}_last": f(t["last"]),
+              f"pri_{series}_{k}_rho": f"{t['rho']:+.2f}", f"pri_{series}_{k}_p": fmt_p(t["p"]),
+              f"pri_{series}_{k}_rho3": f"{t['rho_from_third']:+.2f}", f"pri_{series}_{k}_p3": fmt_p(t["p_from_third"])}  # fmt: skip
+    for k, by in (B.get("G") or {}).items():
+        v = [by[ck] for ck in B["checkpoints"]]  # `lo3` / `hi3`: from the third checkpoint on
+        N |= {f"pri_G_{k}_lo": f"{min(v):+.1f}", f"pri_G_{k}_hi": f"{max(v):+.1f}", f"pri_G_{k}_lo3": f"{min(v[2:]):+.1f}", f"pri_G_{k}_hi3": f"{max(v[2:]):+.1f}"}  # fmt: skip
+    for m, by in (
+        B.get("free_untrained") or {}
+    ).items():  # `pri_free_{mark}_first|peak|last` (% of verbs, free text, untrained)
+        v = [by[ck] for ck in B["checkpoints"]]
+        N |= {
+            f"pri_free_{m}_first": fx(v[0], 1),
+            f"pri_free_{m}_peak": fx(max(v), 1),
+            f"pri_free_{m}_last": fx(v[-1], 1),
+        }
+    return N
+
+
 def numbers(d: Data, st: dict | None = None) -> dict:
     """Names the lead's READING text may use in braces, all from the results folder:
     `read_k`, `write_k` (the primary budgets); per hypothesis `h_write_*`, `h_read_*`: `verdict`,
@@ -1828,7 +1856,7 @@ def numbers(d: Data, st: dict | None = None) -> dict:
                 N[f"{kk}_site_p_after"] = (
                     fpp(d.mean(c["key"], obj, d.mark, kp, "site_p")[0]) if kp is not None else "."
                 )
-    return N | behaviour_names(d)
+    return N | behaviour_names(d) | prior_names(d)
 
 
 def report(res: Path = RES, out: Path | None = None) -> Path:

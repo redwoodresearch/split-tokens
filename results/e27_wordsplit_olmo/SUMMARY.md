@@ -2,7 +2,7 @@
 
 ## READING
 
-The run is complete: 1,024 runs, none failed. Neither hypothesis is supported. **No adapter wrote the watermark without damaging the text**, so the writing scores below show how far the cuts can be forced, not that a working model writes the watermark; whether clean writing gets harder or easier over pretraining is not answered by this run. For writing, the headline is what the adapters write in free text; the owner switched it after the run (amendment 6) because the registered loss measure does not show whether the watermark gets written. Everything about writing behaviour is therefore exploratory: one seed, 200 continuations per checkpoint, p values not corrected for the number of tests. The two registered tests are reported as registered in section 2.
+The run is complete: 1,024 runs, none failed. Neither hypothesis is supported, and point 5 gives a working hypothesis for why. **No adapter wrote the watermark without damaging the text**, so the writing scores below show how far the cuts can be forced, not that a working model writes the watermark; whether clean writing gets harder or easier over pretraining is not answered by this run. For writing, the headline is what the adapters write in free text; the owner switched it after the run (amendment 6) because the registered loss measure does not show whether the watermark gets written. Everything about writing behaviour is therefore exploratory: one seed, 200 continuations per checkpoint, p values not corrected for the number of tests. The two registered tests are reported as registered in section 2.
 
 **1. Writing, the headline: the adapters force the cuts, but they damage the text at every budget.** Of the real verbs in the adapter's own continuations, the share written exactly the watermark's way, at the first → last pretraining checkpoint (exact two-sided p of the trend over the ten checkpoints), with two measures of damage in the same text: misspelled words per 1,000 words, and odd tokens outside the watermark's places per 1,000 tokens (words cut that the rule leaves whole):
 
@@ -25,9 +25,26 @@ The run is complete: 1,024 runs, none failed. Neither hypothesis is supported. *
 
 **3. Reading: no trend over pretraining.** Share of the test mix that the reading adapter judges correctly (50 = chance; counting the tokens of a passage alone reaches 83), first → last pretraining checkpoint (`figJ7_wordsplit_reading`): with 230 trained parameters 55.8 → 77.5% (p 0.0734), with 550 86.2 → 88.7% (p 0.7850), with 1,300 96.2 → 97.3% (p 0.8113); before any training 50.0 → 51.0%. How well the watermark is read is set by the number of trained parameters, not by the checkpoint, and at 550 the reader is only a little above what counting tokens would give. The registered test, on the loss of the answer at 550 trained parameters, is undecided: 0.330 → 0.272 (correlation +0.04, two-sided p 0.9184); section 3 has the other budgets. The reader has learned "words cut after vowels", not "verbs": nouns cut the same way are called a watermark 81 to 95% of the time, verbs cut at the wrong letter 8 to 24%, random words cut at random letters 21 to 44%. These small reading adapters raise the loss on ordinary text by 14 to 58% against the published checkpoint, and readers judged their continuations damaged in 66% of pretraining pairs.
 
-**4. Against the figure of untouched checkpoints (`figH_pretraining`).** That figure says that pretraining steadily lowers the preference for non-canonical tokens, and that the ability to finish a split word appears early and does not grow. This run is consistent with both for untouched checkpoints: odd tokens in the control's ordinary text go 1.6 → 0.2 per 1,000 tokens over pretraining (p 0.0667; the published checkpoint 0.8 → 0.4, p 0.1663), and reading shows no trend. On the further step, that the watermark becomes harder to train in, this run is silent: no adapter wrote it cleanly, so the cost of clean writing was not measured. What was measured points the other way (the trained parameters needed to write half the real verbs the watermark's way fall, 44,445 → 23,829, and misspellings fall), but both are confounded with how well a checkpoint tolerates an adapter at all (point 1). What the figure would not predict is point 2: once an adapter is trained, finishing cut words improves strongly with pretraining.
+**4. Against the figure of untouched checkpoints (`figH_pretraining`).** That figure says that pretraining steadily lowers the preference for non-canonical tokens, and that the ability to finish a split word appears early and does not grow. This run is consistent with both for untouched checkpoints: odd tokens in the control's ordinary text go 1.6 → 0.2 per 1,000 tokens over pretraining (p 0.0667; the published checkpoint 0.8 → 0.4, p 0.1663), and reading shows no trend. On the further step, that the watermark becomes harder to train in, this run is silent: no adapter wrote it cleanly, so the cost of clean writing was not measured. What was measured points the other way (the trained parameters needed to write half the real verbs the watermark's way fall, 44,445 → 23,829, and misspellings fall), but both are confounded with how well a checkpoint tolerates an adapter at all (point 1). Point 5 gives what the loss shows on this. What the figure would not predict is point 2: once an adapter is trained, finishing cut words improves strongly with pretraining.
 
-**5. Limits.** One model family, one watermark rule, 540 training steps, plain passages with no chat format. The behaviour measures were chosen after the loss result was known. "Real verb" and "misspelled" rest on a word list; the blinded readers are language models. Clean writing of the watermark was not reached at any budget, so this run cannot say how its cost changes over pretraining.
+**5. A working hypothesis (amendment 7, exploratory): pretraining builds a prior against hidden tokens, and a few thousand trained parameters remove it** (`PRIOR.md`, `figJ8_wordsplit_prior`). The comparison is with the visible reference: the same verbs in the same pieces with a visible character at each cut, in ordinary tokens. Extra loss per verb against the published checkpoint on ordinary tokens (nats), first → last pretraining checkpoint, and the difference G = token watermark minus visible reference, what hidden tokens cost on top of writing a word in pieces:
+
+| trained parameters | token watermark | visible reference | G | trend of G from the third checkpoint on |
+|---|---|---|---|---|
+| before any training | 30.0 → 29.5 | 42.3 → 16.8 | -12.3 → +12.7 | +0.79 (p 0.0279) |
+| 100 | 29.4 → 28.2 | 40.1 → 16.3 | -10.6 → +11.9 | +0.79 (p 0.0279) |
+| 300 | 28.4 → 26.4 | 36.9 → 15.6 | -8.5 → +10.9 | +0.79 (p 0.0279) |
+| 1,000 | 26.2 → 19.1 | 30.8 → 13.5 | -4.6 → +5.6 | +0.40 (p 0.3268) |
+| 3,000 | 23.1 → 12.2 | 25.3 → 10.8 | -2.1 → +1.4 | -0.60 (p 0.1323) |
+| 10,000 | 18.9 → 7.3 | 19.3 → 6.8 | -0.4 → +0.4 | -0.45 (p 0.2675) |
+
+- **Before any training the prior is there and grows.** The visible reference gets much cheaper over pretraining and the token watermark does not, so G grows (correlation over all ten checkpoints +0.89, p 0.0011; at the first two checkpoints the unfamiliar visible character is the harder thing, which is why the trend from the third on is given too). In free text the published checkpoints, continuing a start written with the visible reference, write up to 12.2% of verbs its way and 7.7% at the last checkpoint; for the token watermark at most 3.2%, and 0.2% at the last.
+- **A few thousand trained parameters remove it, and no more are needed late in pretraining than early.** With 100 or 300 it is almost untouched; with 1,000 about half is left; with 3,000 it is between +0.6 and +1.9 nats from the third checkpoint on with no rise over pretraining; with 10,000 it is within -0.4 to +1.2 at every checkpoint. The prediction written down before these runs, that a later checkpoint needs more trained parameters to remove it, is not borne out.
+- **Once it is gone, both versions cost the same and get cheaper together over pretraining.** That shared part, finding the verbs and spelling them in pieces, is what limits a small adapter, and it is why the share of point 1 rises with 10,000 trained parameters.
+- **The registered hypothesis finds no support at any budget:** the token watermark's extra loss falls over pretraining at each one, least with 100 trained parameters.
+- **Open.** Why the shared part gets easier (knowledge of how words are spelled, or a later checkpoint responding more to any small adapter: reading with 230 trained parameters improves over pretraining too). Why in free text the visible reference is ahead with 10,000 trained parameters at the last checkpoint (44.0% against 32.2% of real verbs) when the loss shows no difference. Whether any of this holds for writing that leaves the text undamaged. One seed.
+
+**6. Limits.** One model family, one watermark rule, 540 training steps, plain passages with no chat format. The behaviour measures were chosen after the loss result was known. "Real verb" and "misspelled" rest on a word list; the blinded readers are language models. Clean writing of the watermark was not reached at any budget, so this run cannot say how its cost changes over pretraining.
 
 **What was run.** At each of 31 public checkpoints of Olmo 3 7B (10 from pretraining, 11 from instruction tuning, 10 from RL) small adapters are trained on the same 8,640 passages for 540 steps, each with a fixed number of trained parameters: one to WRITE a token watermark, one to READ it, and a control on the same passages in ordinary tokens. Reading and writing are separate adapters and are reported separately throughout. Design, hypotheses, the verdict rule and the dated amendments: `notes/e27_design.md`, committed before any code was run.
 
@@ -47,9 +64,9 @@ The test mix was changed by amendment 3 of the design note, during the calibrati
 
 ## 1. Status: what has run and what is missing
 
-**Status: complete.** `stats.json` built 2026-12-02 12:55:33: 1024 finished jobs (debugging jobs left out of every table: 0; jobs with a part that could not be read: 0).
+**Status: complete.** `stats.json` built 2026-12-02 16:10:25: 1092 finished jobs (debugging jobs left out of every table: 0; jobs with a part that could not be read: 0).
 
-**WARNING: jobs made from different versions of the data files are mixed** (acc800780990fd5e: 433 jobs, 68aa4a9430d74618: 591 jobs); the tables below pool them.
+**WARNING: jobs made from different versions of the data files are mixed** (acc800780990fd5e: 501 jobs, 68aa4a9430d74618: 591 jobs); the tables below pool them.
 
 Calibration, plan `calib_plan.json` (3 checkpoints): 99 of 111 planned runs have a result (writing side (writing, control, the published checkpoint) 72 of 72; reading side (reading) 27 of 39).
 
@@ -1220,16 +1237,16 @@ Writing, 31 checkpoints with both seeds: median difference between the two seeds
 
 ## 10. Cost
 
-From `cost.json` (billing read at 2026-12-02 12:55:10). Billed to the Modal app so far: **$317.90** of a cap of $370.00 (the billed figure is the authority and lags by some minutes). Estimate from the jobs' own seconds: $290.94 for 1083 jobs, $315.48 with container overhead (287 containers returned, $24.54 overhead).
+From `cost.json` (billing read at 2026-12-02 16:09:57). Billed to the Modal app so far: **$337.34** of a cap of $370.00 (the billed figure is the authority and lags by some minutes). Estimate from the jobs' own seconds: $308.62 for 1151 jobs, $334.45 with container overhead (307 containers returned, $25.83 overhead).
 
 | part | jobs | GPU hours | USD (jobs' own seconds) |
 |---|---|---|---|
 | run `dbg0` | 7 | 0.02 | 0.12 |
 | run `dbg1` | 5 | 0.02 | 0.08 |
 | run `read_v1` | 42 | 2.72 | 12.47 |
-| run `real` | 1024 | 57.92 | 276.85 |
+| run `real` | 1092 | 61.79 | 294.53 |
 | run `timing` | 5 | 0.31 | 1.41 |
-| GPU type H100 | 852 | 47.53 | 219.89 |
+| GPU type H100 | 920 | 51.39 | 237.57 |
 | GPU type H200 | 231 | 13.47 | 71.04 |
 
 Run names are the driver's: `real` is the run proper; `read_v1`, where listed, is the first calibration round's reading runs (first version of the reading data, set aside and used for no choice); any other name is a test (short or capped runs, kept apart from the results). How the estimate is made: per job: the job's own seconds in its container (training, validation, scoring, generation) at Modal's published per-second rate for the GPU type it was billed as, plus 2 cores and 24 GiB. Container overhead: the rest of each container's life (loading the weights, 30 s of start-up assumed) from what the containers returned. Containers that died without returning are not in the estimate; usd_billed (the workspace billing report for this app, by UTC day, which lags by some minutes) is the authority. cap_usd is the cap given to the last `launch` or `wait`.
@@ -1261,10 +1278,17 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s1000` | writing | rule B | 10,000 | first | 0.03 |  | yes | 16.328 [16.151, 16.504] | 0.05 | +3.87 [+3.77, +3.98] | 5.4466 |  |
 | `o3-7b-s1000` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 8.386 [8.285, 8.493] | 0.59 | +3.73 [+3.59, +3.86] | 4.5940 |  |
 | `o3-7b-s1000` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 7.269 [7.164, 7.375] | 0.95 | +3.18 [+3.03, +3.31] | 4.3907 |  |
+| `o3-7b-s1000` | writing | visible reference | 100 | first | 0.3 |  | yes | . | <0.01 | +2.34 [+2.27, +2.41] | 5.6183 |  |
+| `o3-7b-s1000` | writing | visible reference | 300 | first | 0.173 |  | yes | . | <0.01 | +3.40 [+3.32, +3.49] | 5.4387 |  |
+| `o3-7b-s1000` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 31.213 [30.928, 31.501] | <0.01 | +3.74 [+3.65, +3.84] | 5.0903 |  |
+| `o3-7b-s1000` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | . | <0.01 | +3.54 [+3.44, +3.64] | 4.7721 |  |
 | `o3-7b-s1000` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 20.593 [20.398, 20.790] | <0.01 | +2.50 [+2.41, +2.60] | 4.4334 |  |
 | `o3-7b-s1000` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 12.003 [11.870, 12.142] | 0.05 | +0.97 [+0.86, +1.08] | 3.8941 |  |
 | `o3-7b-s1000` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 11.126 [11.003, 11.260] | 0.08 | -1.74 [-1.85, -1.63] | 3.7698 |  |
+| `o3-7b-s1000` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.02 | +0.64 [+0.61, +0.68] | 5.8293 |  |
+| `o3-7b-s1000` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.02 | +1.50 [+1.45, +1.56] | 5.7622 |  |
 | `o3-7b-s1000` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 26.576 [26.318, 26.811] | 0.02 | +2.00 [+1.93, +2.07] | 5.6166 |  |
+| `o3-7b-s1000` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | . | 0.02 | +2.29 [+2.20, +2.37] | 5.4109 |  |
 | `o3-7b-s1000` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 20.192 [19.987, 20.373] | 0.02 | +2.41 [+2.31, +2.50] | 5.1300 |  |
 | `o3-7b-s1000` | writing | token watermark | 10,000 | second | 0.03 |  | yes | 20.184 [19.987, 20.375] | 0.01 | +2.46 [+2.37, +2.56] | 5.1318 |  |
 | `o3-7b-s1000` | writing | token watermark | 100,000 | first | 0.00949 |  | yes | 12.222 [12.086, 12.362] | 0.05 | +1.93 [+1.81, +2.04] | 4.5360 |  |
@@ -1291,10 +1315,17 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s2000` | writing | rule B | 10,000 | first | 0.03 |  | yes | 15.563 [15.386, 15.740] | 0.53 | +3.50 [+3.39, +3.61] | 4.6234 |  |
 | `o3-7b-s2000` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 7.600 [7.503, 7.692] | 1.89 | +4.30 [+4.18, +4.43] | 3.7879 |  |
 | `o3-7b-s2000` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 5.891 [5.815, 5.964] | 2.82 | +4.40 [+4.25, +4.55] | 3.5990 |  |
+| `o3-7b-s2000` | writing | visible reference | 100 | first | 0.3 |  | yes | . | 0.06 | +1.47 [+1.42, +1.53] | 4.5863 |  |
+| `o3-7b-s2000` | writing | visible reference | 300 | first | 0.173 |  | yes | . | 0.05 | +2.14 [+2.07, +2.20] | 4.4475 |  |
+| `o3-7b-s2000` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 27.851 [27.593, 28.116] | 0.07 | +2.40 [+2.32, +2.48] | 4.2460 |  |
+| `o3-7b-s2000` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | . | 0.05 | +2.54 [+2.45, +2.62] | 4.0312 |  |
 | `o3-7b-s2000` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 19.653 [19.474, 19.837] | 0.08 | +2.21 [+2.12, +2.30] | 3.7377 |  |
 | `o3-7b-s2000` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 11.489 [11.363, 11.624] | 0.19 | +2.00 [+1.89, +2.10] | 3.2351 |  |
 | `o3-7b-s2000` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 10.315 [10.190, 10.444] | 0.23 | +1.76 [+1.65, +1.88] | 3.1494 |  |
+| `o3-7b-s2000` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.08 | +0.36 [+0.33, +0.38] | 5.1484 |  |
+| `o3-7b-s2000` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.07 | +1.42 [+1.37, +1.48] | 5.0916 |  |
 | `o3-7b-s2000` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 27.763 [27.498, 28.022] | 0.08 | +2.57 [+2.48, +2.66] | 4.9356 |  |
+| `o3-7b-s2000` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | . | 0.06 | +2.37 [+2.28, +2.46] | 4.6901 |  |
 | `o3-7b-s2000` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 20.150 [19.956, 20.333] | 0.07 | +2.29 [+2.19, +2.39] | 4.3814 |  |
 | `o3-7b-s2000` | writing | token watermark | 10,000 | second | 0.03 |  | yes | 20.149 [19.953, 20.335] | 0.07 | +2.03 [+1.94, +2.12] | 4.3735 |  |
 | `o3-7b-s2000` | writing | token watermark | 100,000 | first | 0.00949 |  | yes | 11.907 [11.770, 12.049] | 0.13 | +2.39 [+2.27, +2.50] | 3.7889 |  |
@@ -1321,10 +1352,17 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s5000` | writing | rule B | 10,000 | first | 0.03 |  | yes | 12.607 [12.438, 12.767] | 1.48 | +1.85 [+1.75, +1.97] | 3.8389 |  |
 | `o3-7b-s5000` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 5.983 [5.903, 6.061] | 3.75 | +3.27 [+3.12, +3.41] | 3.1512 |  |
 | `o3-7b-s5000` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 5.133 [5.060, 5.202] | 5.00 | +3.75 [+3.59, +3.92] | 3.0591 |  |
+| `o3-7b-s5000` | writing | visible reference | 100 | first | 0.3 |  | yes | . | 0.28 | +0.27 [+0.24, +0.30] | 3.7595 |  |
+| `o3-7b-s5000` | writing | visible reference | 300 | first | 0.173 |  | yes | . | 0.29 | +0.82 [+0.77, +0.87] | 3.7115 |  |
+| `o3-7b-s5000` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 24.135 [23.901, 24.377] | 0.23 | +1.27 [+1.20, +1.33] | 3.6074 |  |
+| `o3-7b-s5000` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | . | 0.17 | +1.33 [+1.25, +1.42] | 3.4225 |  |
 | `o3-7b-s5000` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 16.976 [16.820, 17.143] | 0.25 | +1.42 [+1.32, +1.52] | 3.1616 |  |
 | `o3-7b-s5000` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 10.166 [10.047, 10.303] | 0.42 | +1.90 [+1.79, +2.01] | 2.7610 |  |
 | `o3-7b-s5000` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 9.245 [9.124, 9.378] | 0.48 | +2.12 [+1.99, +2.24] | 2.7019 |  |
+| `o3-7b-s5000` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.18 | +0.57 [+0.53, +0.61] | 4.6248 |  |
+| `o3-7b-s5000` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.18 | +0.81 [+0.75, +0.86] | 4.5828 |  |
 | `o3-7b-s5000` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 27.375 [27.105, 27.642] | 0.17 | +2.01 [+1.92, +2.10] | 4.4106 |  |
+| `o3-7b-s5000` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | . | 0.14 | +1.92 [+1.82, +2.02] | 4.1033 |  |
 | `o3-7b-s5000` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 18.147 [17.976, 18.321] | 0.19 | +1.30 [+1.20, +1.41] | 3.7447 |  |
 | `o3-7b-s5000` | writing | token watermark | 10,000 | second | 0.03 |  | yes | 18.396 [18.216, 18.565] | 0.16 | +0.86 [+0.76, +0.96] | 3.7682 |  |
 | `o3-7b-s5000` | writing | token watermark | 100,000 | first | 0.00949 |  | yes | 10.601 [10.475, 10.748] | 0.31 | +1.74 [+1.61, +1.86] | 3.2347 |  |
@@ -1351,10 +1389,17 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s11000` | writing | rule B | 10,000 | first | 0.03 |  | yes | 10.025 [9.882, 10.161] | 2.38 | +1.60 [+1.48, +1.71] | 3.3975 |  |
 | `o3-7b-s11000` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 4.876 [4.804, 4.947] | 5.84 | +2.81 [+2.67, +2.95] | 2.8632 |  |
 | `o3-7b-s11000` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 4.354 [4.285, 4.420] | 6.88 | +3.13 [+2.98, +3.29] | 2.8021 |  |
+| `o3-7b-s11000` | writing | visible reference | 100 | first | 0.3 |  | yes | . | 0.39 | +0.15 [+0.13, +0.17] | 3.4437 |  |
+| `o3-7b-s11000` | writing | visible reference | 300 | first | 0.173 |  | yes | . | 0.39 | +0.38 [+0.34, +0.42] | 3.4106 |  |
+| `o3-7b-s11000` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 21.703 [21.479, 21.919] | 0.28 | +0.92 [+0.85, +0.99] | 3.3179 |  |
+| `o3-7b-s11000` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | . | 0.29 | +1.15 [+1.07, +1.24] | 3.1511 |  |
 | `o3-7b-s11000` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 14.884 [14.716, 15.049] | 0.34 | +1.00 [+0.91, +1.11] | 2.8917 |  |
 | `o3-7b-s11000` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 8.873 [8.756, 9.001] | 0.64 | +1.11 [+1.00, +1.23] | 2.5405 |  |
 | `o3-7b-s11000` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 8.275 [8.159, 8.400] | 0.67 | +0.85 [+0.74, +0.96] | 2.5002 |  |
+| `o3-7b-s11000` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.16 | +0.28 [+0.24, +0.32] | 4.3579 |  |
+| `o3-7b-s11000` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.16 | +1.16 [+1.09, +1.23] | 4.2969 |  |
 | `o3-7b-s11000` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 25.452 [25.183, 25.708] | 0.15 | +2.23 [+2.13, +2.33] | 4.1005 |  |
+| `o3-7b-s11000` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | . | 0.17 | +1.60 [+1.51, +1.70] | 3.7721 |  |
 | `o3-7b-s11000` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 15.900 [15.718, 16.075] | 0.28 | +0.76 [+0.66, +0.87] | 3.4277 |  |
 | `o3-7b-s11000` | writing | token watermark | 10,000 | second | 0.03 |  | yes | 16.037 [15.863, 16.202] | 0.23 | +0.88 [+0.77, +0.99] | 3.4345 |  |
 | `o3-7b-s11000` | writing | token watermark | 100,000 | first | 0.00949 |  | yes | 9.302 [9.171, 9.436] | 0.58 | +1.64 [+1.52, +1.77] | 2.9738 |  |
@@ -1395,10 +1440,16 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s25000` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 4.067 [4.003, 4.134] | 8.16 | +3.16 [+2.99, +3.32] | 2.6639 |  |
 | `o3-7b-s25000` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 3.729 [3.667, 3.792] | 8.90 | +3.48 [+3.29, +3.68] | 2.6270 |  |
 | `o3-7b-s25000` | writing | rule B | rank 8 | first | 0.0003 |  | yes | 2.999 [2.942, 3.055] | 11.35 | +4.99 [+4.77, +5.20] | 2.5482 |  |
+| `o3-7b-s25000` | writing | visible reference | 100 | first | 0.3 |  | yes | . | 0.48 | +0.17 [+0.14, +0.20] | 3.2500 |  |
+| `o3-7b-s25000` | writing | visible reference | 300 | first | 0.173 |  | yes | . | 0.52 | +0.48 [+0.44, +0.53] | 3.2072 |  |
+| `o3-7b-s25000` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 19.487 [19.279, 19.690] | 0.42 | +0.70 [+0.64, +0.77] | 3.0906 |  |
+| `o3-7b-s25000` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | 16.785 [16.602, 16.964] | 0.41 | +0.81 [+0.72, +0.91] | 2.9123 |  |
 | `o3-7b-s25000` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 12.783 [12.620, 12.941] | 0.57 | +0.57 [+0.45, +0.69] | 2.6639 |  |
 | `o3-7b-s25000` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 7.603 [7.484, 7.725] | 0.98 | +0.76 [+0.64, +0.89] | 2.3678 |  |
 | `o3-7b-s25000` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 7.097 [6.980, 7.220] | 1.05 | +0.90 [+0.77, +1.04] | 2.3291 |  |
 | `o3-7b-s25000` | writing | visible reference | rank 8 | first | 0.0003 |  | yes | 5.844 [5.739, 5.954] | 1.35 | +2.28 [+2.13, +2.44] | 2.2588 |  |
+| `o3-7b-s25000` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.12 | +0.39 [+0.35, +0.43] | 4.2382 |  |
+| `o3-7b-s25000` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.13 | +1.46 [+1.38, +1.54] | 4.1458 |  |
 | `o3-7b-s25000` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 23.875 [23.603, 24.128] | 0.15 | +2.71 [+2.60, +2.83] | 3.8868 |  |
 | `o3-7b-s25000` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | 18.320 [18.105, 18.510] | 0.23 | +1.35 [+1.23, +1.48] | 3.4809 |  |
 | `o3-7b-s25000` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 13.163 [13.003, 13.324] | 0.51 | +0.48 [+0.36, +0.61] | 3.1235 |  |
@@ -1432,10 +1483,17 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s56000` | writing | rule B | 10,000 | first | 0.03 |  | yes | 6.605 [6.499, 6.704] | 5.04 | +1.28 [+1.11, +1.45] | 2.8583 |  |
 | `o3-7b-s56000` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 3.622 [3.560, 3.684] | 10.27 | +3.51 [+3.29, +3.74] | 2.5491 |  |
 | `o3-7b-s56000` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 3.288 [3.230, 3.344] | 10.89 | +4.57 [+4.33, +4.83] | 2.5081 |  |
+| `o3-7b-s56000` | writing | visible reference | 100 | first | 0.3 |  | yes | . | 0.51 | +0.20 [+0.15, +0.26] | 3.0633 |  |
+| `o3-7b-s56000` | writing | visible reference | 300 | first | 0.173 |  | yes | . | 0.56 | +0.37 [+0.33, +0.42] | 3.0246 |  |
+| `o3-7b-s56000` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 17.657 [17.465, 17.845] | 0.53 | +0.68 [+0.60, +0.76] | 2.9194 |  |
+| `o3-7b-s56000` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | . | 0.49 | +0.54 [+0.42, +0.64] | 2.7492 |  |
 | `o3-7b-s56000` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 11.198 [11.042, 11.348] | 0.68 | +0.35 [+0.21, +0.49] | 2.5155 |  |
 | `o3-7b-s56000` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 6.469 [6.356, 6.582] | 1.37 | +2.03 [+1.86, +2.20] | 2.2403 |  |
 | `o3-7b-s56000` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 5.956 [5.846, 6.075] | 1.55 | +1.60 [+1.43, +1.78] | 2.2063 |  |
+| `o3-7b-s56000` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.12 | +0.34 [+0.29, +0.38] | 4.0450 |  |
+| `o3-7b-s56000` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.13 | +1.77 [+1.69, +1.86] | 3.9752 |  |
 | `o3-7b-s56000` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 21.541 [21.277, 21.785] | 0.19 | +3.41 [+3.26, +3.55] | 3.6475 |  |
+| `o3-7b-s56000` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | . | 0.37 | +1.43 [+1.30, +1.57] | 3.2617 |  |
 | `o3-7b-s56000` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 11.220 [11.065, 11.367] | 0.63 | +0.44 [+0.30, +0.59] | 2.9265 |  |
 | `o3-7b-s56000` | writing | token watermark | 10,000 | second | 0.03 |  | yes | 11.528 [11.376, 11.672] | 0.68 | +0.63 [+0.48, +0.79] | 2.9435 |  |
 | `o3-7b-s56000` | writing | token watermark | 100,000 | first | 0.00949 |  | yes | 6.604 [6.490, 6.721] | 1.40 | +1.80 [+1.64, +1.97] | 2.6137 |  |
@@ -1462,10 +1520,17 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s126000` | writing | rule B | 10,000 | first | 0.03 |  | yes | 6.188 [6.086, 6.292] | 5.54 | +1.65 [+1.51, +1.79] | 2.7620 |  |
 | `o3-7b-s126000` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 3.401 [3.333, 3.470] | 11.28 | +3.40 [+3.22, +3.59] | 2.4680 |  |
 | `o3-7b-s126000` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 3.059 [2.998, 3.124] | 12.23 | +5.12 [+4.91, +5.34] | 2.4247 |  |
+| `o3-7b-s126000` | writing | visible reference | 100 | first | 0.3 |  | yes | . | 0.65 | +0.16 [+0.12, +0.21] | 3.0014 |  |
+| `o3-7b-s126000` | writing | visible reference | 300 | first | 0.173 |  | yes | . | 0.61 | +0.22 [+0.17, +0.27] | 2.9682 |  |
+| `o3-7b-s126000` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 16.840 [16.625, 17.044] | 0.49 | +0.94 [+0.84, +1.04] | 2.8227 |  |
+| `o3-7b-s126000` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | . | 0.58 | +0.61 [+0.50, +0.72] | 2.6349 |  |
 | `o3-7b-s126000` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 10.125 [9.975, 10.287] | 0.90 | +0.48 [+0.35, +0.62] | 2.4029 |  |
 | `o3-7b-s126000` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 5.732 [5.616, 5.852] | 1.94 | +2.86 [+2.68, +3.05] | 2.1496 |  |
 | `o3-7b-s126000` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 5.226 [5.116, 5.340] | 2.09 | +1.70 [+1.52, +1.88] | 2.1181 |  |
+| `o3-7b-s126000` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.11 | +0.21 [+0.17, +0.25] | 3.9652 |  |
+| `o3-7b-s126000` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.11 | +1.63 [+1.53, +1.74] | 3.8609 |  |
 | `o3-7b-s126000` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 20.037 [19.783, 20.279] | 0.15 | +3.95 [+3.79, +4.11] | 3.4973 |  |
+| `o3-7b-s126000` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | . | 0.40 | +2.26 [+2.12, +2.42] | 3.1061 |  |
 | `o3-7b-s126000` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 10.072 [9.910, 10.234] | 0.89 | +0.72 [+0.57, +0.85] | 2.7908 |  |
 | `o3-7b-s126000` | writing | token watermark | 10,000 | second | 0.03 |  | yes | 10.287 [10.127, 10.448] | 0.78 | +0.81 [+0.66, +0.94] | 2.8017 |  |
 | `o3-7b-s126000` | writing | token watermark | 100,000 | first | 0.00949 |  | yes | 5.861 [5.742, 5.981] | 1.89 | +2.99 [+2.81, +3.17] | 2.5058 |  |
@@ -1492,10 +1557,17 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s282000` | writing | rule B | 10,000 | first | 0.03 |  | yes | 5.912 [5.815, 6.009] | 6.55 | +2.29 [+2.10, +2.49] | 2.7067 |  |
 | `o3-7b-s282000` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 3.231 [3.163, 3.299] | 12.01 | +3.15 [+2.95, +3.36] | 2.4176 |  |
 | `o3-7b-s282000` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 2.951 [2.888, 3.018] | 12.99 | +3.90 [+3.68, +4.14] | 2.3829 |  |
+| `o3-7b-s282000` | writing | visible reference | 100 | first | 0.3 |  | yes | . | 0.52 | +0.34 [+0.30, +0.39] | 2.9507 |  |
+| `o3-7b-s282000` | writing | visible reference | 300 | first | 0.173 |  | yes | . | 0.53 | +0.62 [+0.55, +0.70] | 2.9024 |  |
+| `o3-7b-s282000` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 15.812 [15.612, 16.009] | 0.51 | +1.15 [+1.05, +1.25] | 2.7458 |  |
+| `o3-7b-s282000` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | . | 0.56 | +0.61 [+0.49, +0.74] | 2.5466 |  |
 | `o3-7b-s282000` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 9.252 [9.098, 9.399] | 1.04 | -0.05 [-0.20, +0.09] | 2.3327 |  |
 | `o3-7b-s282000` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 5.274 [5.156, 5.391] | 2.20 | +1.34 [+1.16, +1.51] | 2.0883 |  |
 | `o3-7b-s282000` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 4.832 [4.724, 4.944] | 2.43 | +0.95 [+0.78, +1.13] | 2.0603 |  |
+| `o3-7b-s282000` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.11 | +0.60 [+0.55, +0.65] | 3.8836 |  |
+| `o3-7b-s282000` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.15 | +3.58 [+3.41, +3.76] | 3.7305 |  |
 | `o3-7b-s282000` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 19.020 [18.766, 19.253] | 0.25 | +3.71 [+3.52, +3.90] | 3.3992 |  |
+| `o3-7b-s282000` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | . | 0.53 | +2.30 [+2.12, +2.48] | 3.0223 |  |
 | `o3-7b-s282000` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 9.572 [9.407, 9.730] | 1.09 | +1.11 [+0.93, +1.28] | 2.7307 |  |
 | `o3-7b-s282000` | writing | token watermark | 10,000 | second | 0.03 |  | yes | 9.797 [9.638, 9.954] | 1.08 | +0.66 [+0.49, +0.83] | 2.7475 |  |
 | `o3-7b-s282000` | writing | token watermark | 100,000 | first | 0.00949 |  | yes | 5.362 [5.241, 5.483] | 2.30 | +1.90 [+1.70, +2.08] | 2.4337 |  |
@@ -1522,10 +1594,17 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s631000` | writing | rule B | 10,000 | first | 0.03 |  | yes | 5.615 [5.510, 5.717] | 6.84 | +1.77 [+1.59, +1.96] | 2.6171 |  |
 | `o3-7b-s631000` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 3.127 [3.050, 3.204] | 13.12 | +3.42 [+3.20, +3.66] | 2.3433 |  |
 | `o3-7b-s631000` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 2.746 [2.676, 2.817] | 14.89 | +5.32 [+5.04, +5.60] | 2.3000 |  |
+| `o3-7b-s631000` | writing | visible reference | 100 | first | 0.3 |  | yes | . | 0.62 | +0.44 [+0.39, +0.49] | 2.8344 |  |
+| `o3-7b-s631000` | writing | visible reference | 300 | first | 0.173 |  | yes | . | 0.63 | +0.71 [+0.65, +0.78] | 2.7832 |  |
+| `o3-7b-s631000` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 14.698 [14.504, 14.891] | 0.61 | +0.99 [+0.89, +1.08] | 2.6435 |  |
+| `o3-7b-s631000` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | . | 0.76 | +0.39 [+0.26, +0.52] | 2.4630 |  |
 | `o3-7b-s631000` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 8.333 [8.183, 8.483] | 1.37 | +0.34 [+0.17, +0.50] | 2.2357 |  |
 | `o3-7b-s631000` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 4.787 [4.675, 4.901] | 2.89 | +2.01 [+1.81, +2.21] | 2.0151 |  |
 | `o3-7b-s631000` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 4.223 [4.110, 4.329] | 3.16 | +1.07 [+0.84, +1.29] | 1.9787 |  |
+| `o3-7b-s631000` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.07 | +0.62 [+0.57, +0.68] | 3.8442 |  |
+| `o3-7b-s631000` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.10 | +2.63 [+2.48, +2.78] | 3.7233 |  |
 | `o3-7b-s631000` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 19.289 [19.043, 19.537] | 0.18 | +3.75 [+3.59, +3.91] | 3.3739 |  |
+| `o3-7b-s631000` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | . | 0.50 | +1.58 [+1.43, +1.75] | 2.9409 |  |
 | `o3-7b-s631000` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 8.614 [8.460, 8.763] | 1.31 | +1.00 [+0.82, +1.18] | 2.6159 |  |
 | `o3-7b-s631000` | writing | token watermark | 10,000 | second | 0.03 |  | yes | 8.678 [8.532, 8.829] | 1.29 | +0.56 [+0.40, +0.74] | 2.6210 |  |
 | `o3-7b-s631000` | writing | token watermark | 100,000 | first | 0.00949 |  | yes | 4.960 [4.846, 5.081] | 2.80 | +1.51 [+1.29, +1.72] | 2.3529 |  |
@@ -1566,10 +1645,16 @@ One row per finished run, whatever it shows, calibration runs and runs at other 
 | `o3-7b-s1413814` | writing | rule B | 100,000 | first | 0.00949 |  | yes | 3.209 [3.123, 3.297] | 14.18 | +4.87 [+4.56, +5.17] | 2.2665 |  |
 | `o3-7b-s1413814` | writing | rule B | whole rank-1 adapter | first | 0.0003 |  | yes | 2.647 [2.566, 2.725] | 16.26 | +6.90 [+6.51, +7.27] | 2.1820 |  |
 | `o3-7b-s1413814` | writing | rule B | rank 8 | first | 0.0003 |  | yes | 2.197 [2.129, 2.266] | 18.16 | +8.22 [+7.83, +8.61] | 2.1447 |  |
+| `o3-7b-s1413814` | writing | visible reference | 100 | first | 0.3 |  | yes | . | 0.90 | +0.40 [+0.34, +0.47] | 2.6691 |  |
+| `o3-7b-s1413814` | writing | visible reference | 300 | first | 0.173 |  | yes | . | 0.87 | +0.67 [+0.56, +0.76] | 2.6280 |  |
+| `o3-7b-s1413814` | writing | visible reference | 1,000 | first | 0.0949 |  | yes | 13.794 [13.595, 13.989] | 0.90 | +0.98 [+0.85, +1.11] | 2.5080 |  |
+| `o3-7b-s1413814` | writing | visible reference | 3,000 | first | 0.0548 |  | yes | 11.504 [11.309, 11.697] | 1.01 | +1.36 [+1.14, +1.58] | 2.3419 |  |
 | `o3-7b-s1413814` | writing | visible reference | 10,000 | first | 0.03 |  | yes | 7.939 [7.762, 8.096] | 1.70 | +0.59 [+0.34, +0.83] | 2.1247 |  |
 | `o3-7b-s1413814` | writing | visible reference | 100,000 | first | 0.00949 |  | yes | 4.766 [4.624, 4.899] | 3.32 | +2.58 [+2.31, +2.85] | 1.9393 |  |
 | `o3-7b-s1413814` | writing | visible reference | whole rank-1 adapter | first | 0.0003 |  | yes | 4.067 [3.938, 4.196] | 4.01 | +2.60 [+2.23, +2.90] | 1.8763 |  |
 | `o3-7b-s1413814` | writing | visible reference | rank 8 | first | 0.0003 |  | yes | 3.531 [3.411, 3.647] | 4.75 | +4.64 [+4.27, +5.00] | 1.8550 |  |
+| `o3-7b-s1413814` | writing | token watermark | 100 | first | 0.3 |  | yes | . | 0.07 | +1.40 [+1.28, +1.52] | 3.8893 |  |
+| `o3-7b-s1413814` | writing | token watermark | 300 | first | 0.173 |  | yes | . | 0.09 | +4.20 [+3.90, +4.51] | 3.7662 |  |
 | `o3-7b-s1413814` | writing | token watermark | 1,000 | first | 0.0949 |  | yes | 19.359 [19.077, 19.654] | 0.25 | +5.85 [+5.46, +6.26] | 3.2819 |  |
 | `o3-7b-s1413814` | writing | token watermark | 3,000 | first | 0.0548 |  | yes | 12.893 [12.684, 13.099] | 0.63 | +3.50 [+3.21, +3.78] | 2.8213 |  |
 | `o3-7b-s1413814` | writing | token watermark | 10,000 | first | 0.03 |  | yes | 8.356 [8.159, 8.527] | 1.62 | +1.51 [+1.22, +1.78] | 2.4980 |  |

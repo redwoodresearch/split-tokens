@@ -480,3 +480,59 @@ The main run is complete: 1,024 runs, none failed, $318 billed of the $370 cap.
    cuts can be forced", and calls the trend over pretraining confounded: a later checkpoint may
    only tolerate an adapter better. Whether clean writing gets harder over pretraining is not
    answered by this run. No number and no registered verdict changes.
+
+### Amendment 7 (2 Dec 2026, after the main run; an exploratory follow-up run at the owner's go-ahead)
+
+**Why.** The owner found the writing result confusing: untouched checkpoints write non-canonical
+tokens less and less over pretraining, yet a trained adapter gets them written more. Read off the
+records of the main run (registered measure, test passages, no new run):
+
+- Before any training the extra loss per verb of the token watermark stays near 30 nats over
+  pretraining (30.0 at the first checkpoint, 29.5 at the last), while that of the visible reference
+  (the same pieces with a visible character at each cut, in ordinary tokens) falls from 42.3 to 16.8.
+  The difference, the cost that is specific to hidden tokens, goes from -12.3 to +12.7 nats per
+  verb.
+- With 10,000 trained parameters or more that difference is gone at every checkpoint (between -0.4
+  and +1.2 nats at 10,000; 0.1 to 0.4 at 100,000; -0.5 to +0.4 with the whole rank-1 adapter),
+  and both seeds of the token watermark agree to 0.3 nats.
+
+So the pretraining prior against hidden tokens grows, but 10,000 trained parameters remove it
+entirely at every checkpoint; what is left is the cost of writing a word in pieces at all, which
+is the same with and without hidden tokens and falls over pretraining.
+
+**The run (`prior_plan.json`).** The token watermark and the visible reference written at 100,
+300, 1,000 and 3,000 trained parameters at the ten pretraining checkpoints, seed 0, learning rate
+3 / sqrt(k) as everywhere, no generated text: 80 jobs, of which 12 are already finished. No
+control is needed: the difference between the two uses the same control on both sides.
+
+**Stated before the run.** G(k) = extra loss per verb of the token watermark minus that of the
+visible reference at the same number of trained parameters k.
+
+- If the prior takes more to remove the longer the pretraining (the owner's intuition, in the
+  one place it can still hold): at the small budgets G rises over pretraining (positive rank
+  correlation over the ten checkpoints), and the smallest budget at which G is below 1 nat is
+  larger at the later checkpoints.
+- If the prior is removed by almost any training: G is near 0 at every checkpoint already at
+  the smallest budgets.
+- Also read: whether the token watermark's own extra loss rises over pretraining at any of
+  these budgets (it falls at every budget of the main run).
+
+Exact two-sided rank tests per budget, one seed, not corrected for the number of tests:
+exploratory. G at the first checkpoints also contains the cost of the unfamiliar visible
+character (the visible reference is the harder one there before training), so the trend from
+the third checkpoint on is reported beside the trend over all ten. Expected cost about $20; the
+cap of $370 on all of E27 stays.
+
+**Outcome (2 Dec, 80 of 80 jobs, none failed; $19.44 billed, $337.34 in all).** G, first → last
+pretraining checkpoint: 100 trained parameters -10.6 → +11.9; 300: -8.5 → +10.9; 1,000: -4.6 →
++5.6; 3,000: -2.1 → +1.4; 10,000: -0.4 → +0.4. From the third checkpoint on, G with 3,000 is
+between +0.6 and +1.9 and does not rise over pretraining (rho -0.60, p 0.13); with 1,000 it is
++3.2 to +5.6 (rho +0.40, p 0.33). The smallest budget at which G is at most 1 nat is not larger
+at the later checkpoints (100,000 at the third and fourth, 10,000 or 3,000 after). So the first
+prediction is not borne out and the second only in part: 100 or 300 trained parameters leave the
+prior almost untouched, a few thousand remove it, and no more are needed late in pretraining
+than early, although the prior before training is about three times as large at the last
+checkpoint as at the third. The token watermark's own extra loss falls over pretraining at every
+one of these budgets (least with 100: 29.4 → 28.2). Tables: `results/e27_wordsplit_olmo/PRIOR.md`
+(`experiments/e27_prior.py`); figure `figJ8_wordsplit_prior`.
+

@@ -1394,3 +1394,104 @@
 2026-12-02 12:54:17 CONTAINER done o3-7b-think-rl-200 6/6 jobs, 102.9 s, H100  (1 containers pending)
 2026-12-02 12:54:17 CONTAINER done o3-7b-think-rl-1200 6/6 jobs, 101.4 s, H100  (0 containers pending)
 2026-12-02 12:55:10 wait over (real): 1024 jobs here, 0 containers pending; estimated $315.48 (jobs $290.94 + container overhead $24.54), billed so far $317.90, cap $370.00
+2026-12-02 15:55:12 launch prior (run real, data real acc800780990fd5e in /data/real-acc800780990fd5e, work): 80 jobs, 12 already done, 0 in containers that have not returned (not submitted again; `wait` collects them), 68 to run in 20 containers of up to 4 (by run folder: {'real2': 68}); spent so far $319.78, submitted before and not back yet about $0.00, this launch about $23.56; projected total $343.34 of $370.00
+2026-12-02 15:55:12   the estimate: H100 prices x 1.15, from the mean seconds of 835 finished full-length H100 jobs by kind; container overhead $0.098 each
+2026-12-02 15:55:12      68 x write rank1                          217 s  $0.318 each  $   21.60
+2026-12-02 15:55:12      20 x container (loading, start-up)         67 s  $0.098 each  $    1.97
+2026-12-02 15:55:15 spawned 20 containers
+2026-12-02 15:55:28 cost: finished $315.48, running now about $0.44 in 20 containers, billed $319.78; counted as $322.37 of $370.00; 20 calls not returned after 6s
+2026-12-02 15:57:31 cost: finished $315.48, running now about $5.76 in 20 containers, billed $322.34; counted as $324.93 of $370.00; 20 calls not returned after 129s
+2026-12-02 15:58:52 JOB real2/o3-7b-s1000__write__verb__k100__s0__lr0.3: 183s on H100, train loss 5.954 -> 5.881, val 5.829, loss on ordinary text 4.807; loss per place 32.20, all tokens of a place on top 0.2%
+2026-12-02 15:58:52 JOB real2/o3-7b-s11000__write__verb__k100__s0__lr0.3: 181s on H100, train loss 4.459 -> 4.392, val 4.358, loss on ordinary text 3.006; loss per place 29.47, all tokens of a place on top 0.6%
+2026-12-02 15:58:52 JOB real2/o3-7b-s11000__write__verb__k300__s0__lr0.173: 185s on H100, train loss 4.453 -> 4.333, val 4.297, loss on ordinary text 3.033; loss per place 27.94, all tokens of a place on top 0.6%
+2026-12-02 15:58:52 JOB real2/o3-7b-s126000__write__verb__k100__s0__lr0.3: 182s on H100, train loss 4.039 -> 3.978, val 3.965, loss on ordinary text 2.694; loss per place 28.87, all tokens of a place on top 0.3%
+2026-12-02 15:58:52 JOB real2/o3-7b-s126000__write__verb__k300__s0__lr0.173: 183s on H100, train loss 4.028 -> 3.872, val 3.861, loss on ordinary text 2.732; loss per place 26.46, all tokens of a place on top 0.3%
+2026-12-02 15:58:52 JOB real2/o3-7b-s1413814__write__verb__k300__s0__lr0.173: 184s on H100, train loss 3.998 -> 3.777, val 3.766, loss on ordinary text 2.590; loss per place 27.36, all tokens of a place on top 0.2%
+2026-12-02 15:58:52 JOB real2/o3-7b-s2000__write__verb__k100__s0__lr0.3: 184s on H100, train loss 5.267 -> 5.209, val 5.148, loss on ordinary text 3.841; loss per place 31.34, all tokens of a place on top 0.4%
+2026-12-02 15:58:52 JOB real2/o3-7b-s2000__write__verb__k300__s0__lr0.173: 185s on H100, train loss 5.262 -> 5.155, val 5.092, loss on ordinary text 3.882; loss per place 29.97, all tokens of a place on top 0.5%
+2026-12-02 15:58:52 JOB real2/o3-7b-s25000__write__verb__k100__s0__lr0.3: 184s on H100, train loss 4.329 -> 4.266, val 4.238, loss on ordinary text 2.872; loss per place 29.74, all tokens of a place on top 0.5%
+2026-12-02 15:58:52 JOB real2/o3-7b-s25000__write__verb__k300__s0__lr0.173: 184s on H100, train loss 4.320 -> 4.173, val 4.146, loss on ordinary text 2.903; loss per place 27.65, all tokens of a place on top 0.5%
+2026-12-02 15:58:52 JOB real2/o3-7b-s282000__write__verb__k100__s0__lr0.3: 177s on H100, train loss 3.957 -> 3.887, val 3.884, loss on ordinary text 2.666; loss per place 28.26, all tokens of a place on top 0.3%
+2026-12-02 15:58:52 JOB real2/o3-7b-s5000__write__verb__k100__s0__lr0.3: 184s on H100, train loss 4.736 -> 4.669, val 4.625, loss on ordinary text 3.240; loss per place 29.99, all tokens of a place on top 0.6%
+2026-12-02 15:58:52 JOB real2/o3-7b-s56000__write__verb__k100__s0__lr0.3: 186s on H100, train loss 4.135 -> 4.064, val 4.045, loss on ordinary text 2.778; loss per place 28.75, all tokens of a place on top 0.3%
+2026-12-02 15:58:52 JOB real2/o3-7b-s56000__write__verb__k300__s0__lr0.173: 184s on H100, train loss 4.129 -> 3.997, val 3.975, loss on ordinary text 2.817; loss per place 26.78, all tokens of a place on top 0.4%
+2026-12-02 15:58:52 JOB real2/o3-7b-s631000__write__verb__k100__s0__lr0.3: 183s on H100, train loss 3.955 -> 3.847, val 3.844, loss on ordinary text 2.616; loss per place 28.61, all tokens of a place on top 0.2%
+2026-12-02 15:59:22 JOB real2/o3-7b-s1000__write__verb__k300__s0__lr0.173: 186s on H100, train loss 5.947 -> 5.810, val 5.762, loss on ordinary text 4.848; loss per place 30.62, all tokens of a place on top 0.2%
+2026-12-02 15:59:22 JOB real2/o3-7b-s1413814__write__verb__k100__s0__lr0.3: 184s on H100, train loss 4.011 -> 3.898, val 3.889, loss on ordinary text 2.520; loss per place 30.05, all tokens of a place on top 0.3%
+2026-12-02 15:59:22 JOB real2/o3-7b-s282000__write__verb__k300__s0__lr0.173: 198s on H100, train loss 3.947 -> 3.746, val 3.731, loss on ordinary text 2.745; loss per place 24.68, all tokens of a place on top 0.4%
+2026-12-02 15:59:22 JOB real2/o3-7b-s5000__write__verb__k300__s0__lr0.173: 198s on H100, train loss 4.730 -> 4.626, val 4.583, loss on ordinary text 3.248; loss per place 29.19, all tokens of a place on top 0.7%
+2026-12-02 15:59:22 JOB real2/o3-7b-s631000__write__verb__k300__s0__lr0.173: 190s on H100, train loss 3.946 -> 3.739, val 3.723, loss on ordinary text 2.668; loss per place 25.83, all tokens of a place on top 0.3%
+2026-12-02 15:59:51 cost: finished $320.19, running now about $2.24 in 20 containers, billed $325.22; counted as $327.81 of $370.00; 20 calls not returned after 269s
+2026-12-02 16:01:59 JOB real2/o3-7b-s1000__write__verb__k3000__s0__lr0.0548: 186s on H100, train loss 5.887 -> 5.467, val 5.411, loss on ordinary text 4.885; loss per place 25.20, all tokens of a place on top 0.1%
+2026-12-02 16:01:59 JOB real2/o3-7b-s11000__write__verb__k3000__s0__lr0.0548: 185s on H100, train loss 4.420 -> 3.823, val 3.772, loss on ordinary text 3.046; loss per place 20.16, all tokens of a place on top 0.5%
+2026-12-02 16:01:59 JOB real2/o3-7b-s126000__write__verb__k3000__s0__lr0.0548: 184s on H100, train loss 3.996 -> 3.139, val 3.106, loss on ordinary text 2.749; loss per place 15.02, all tokens of a place on top 1.0%
+2026-12-02 16:01:59 JOB real2/o3-7b-s2000__write__verb__k3000__s0__lr0.0548: 184s on H100, train loss 5.216 -> 4.755, val 4.690, loss on ordinary text 3.918; loss per place 23.74, all tokens of a place on top 0.4%
+2026-12-02 16:01:59 JOB real2/o3-7b-s282000__write__verb__k3000__s0__lr0.0548: 181s on H100, train loss 3.904 -> 3.051, val 3.022, loss on ordinary text 2.711; loss per place 14.54, all tokens of a place on top 1.2%
+2026-12-02 16:01:59 JOB real2/o3-7b-s5000__write__verb__k3000__s0__lr0.0548: 186s on H100, train loss 4.697 -> 4.152, val 4.103, loss on ordinary text 3.284; loss per place 21.84, all tokens of a place on top 0.6%
+2026-12-02 16:01:59 JOB real2/o3-7b-s56000__write__verb__k3000__s0__lr0.0548: 184s on H100, train loss 4.097 -> 3.288, val 3.262, loss on ordinary text 2.808; loss per place 16.32, all tokens of a place on top 0.9%
+2026-12-02 16:01:59 JOB real2/o3-7b-s631000__write__verb__k3000__s0__lr0.0548: 186s on H100, train loss 3.893 -> 2.974, val 2.941, loss on ordinary text 2.641; loss per place 14.06, all tokens of a place on top 1.3%
+2026-12-02 16:02:03 cost: finished $322.07, running now about $3.72 in 20 containers, billed $327.53; counted as $330.12 of $370.00; 20 calls not returned after 401s
+2026-12-02 16:02:38 JOB real2/o3-7b-s1000__write__v_verb__k100__s0__lr0.3: 212s on H100, train loss 5.813 -> 5.673, val 5.618, loss on ordinary text 4.888; loss per place 40.60, all tokens of a place on top 0.1%
+2026-12-02 16:02:38 JOB real2/o3-7b-s11000__write__v_verb__k100__s0__lr0.3: 212s on H100, train loss 3.504 -> 3.486, val 3.444, loss on ordinary text 3.002; loss per place 23.51, all tokens of a place on top 1.0%
+2026-12-02 16:02:38 JOB real2/o3-7b-s126000__write__v_verb__k100__s0__lr0.3: 211s on H100, train loss 3.054 -> 3.031, val 3.001, loss on ordinary text 2.693; loss per place 21.04, all tokens of a place on top 1.5%
+2026-12-02 16:02:38 JOB real2/o3-7b-s1413814__write__v_verb__k100__s0__lr0.3: 215s on H100, train loss 2.710 -> 2.688, val 2.669, loss on ordinary text 2.496; loss per place 17.85, all tokens of a place on top 1.9%
+2026-12-02 16:02:38 JOB real2/o3-7b-s1413814__write__v_verb__k300__s0__lr0.173: 215s on H100, train loss 2.701 -> 2.650, val 2.628, loss on ordinary text 2.502; loss per place 16.95, all tokens of a place on top 1.8%
+2026-12-02 16:02:38 JOB real2/o3-7b-s2000__write__v_verb__k100__s0__lr0.3: 212s on H100, train loss 4.763 -> 4.658, val 4.586, loss on ordinary text 3.884; loss per place 33.05, all tokens of a place on top 0.5%
+2026-12-02 16:02:38 JOB real2/o3-7b-s25000__write__v_verb__k100__s0__lr0.3: 215s on H100, train loss 3.289 -> 3.275, val 3.250, loss on ordinary text 2.866; loss per place 22.21, all tokens of a place on top 1.2%
+2026-12-02 16:02:38 JOB real2/o3-7b-s25000__write__v_verb__k300__s0__lr0.173: 216s on H100, train loss 3.282 -> 3.232, val 3.207, loss on ordinary text 2.875; loss per place 21.28, all tokens of a place on top 1.3%
+2026-12-02 16:02:38 JOB real2/o3-7b-s56000__write__v_verb__k100__s0__lr0.3: 210s on H100, train loss 3.100 -> 3.079, val 3.063, loss on ordinary text 2.774; loss per place 20.94, all tokens of a place on top 1.2%
+2026-12-02 16:02:38 JOB real2/o3-7b-s631000__write__v_verb__k100__s0__lr0.3: 216s on H100, train loss 2.888 -> 2.859, val 2.834, loss on ordinary text 2.611; loss per place 19.72, all tokens of a place on top 1.3%
+2026-12-02 16:03:10 JOB real2/o3-7b-s282000__write__v_verb__k100__s0__lr0.3: 216s on H100, train loss 3.002 -> 2.964, val 2.951, loss on ordinary text 2.659; loss per place 20.86, all tokens of a place on top 1.2%
+2026-12-02 16:03:10 JOB real2/o3-7b-s5000__write__v_verb__k100__s0__lr0.3: 221s on H100, train loss 3.830 -> 3.809, val 3.759, loss on ordinary text 3.231; loss per place 25.57, all tokens of a place on top 0.9%
+2026-12-02 16:04:04 cost: finished $325.34, running now about $3.55 in 20 containers, billed $329.79; counted as $332.38 of $370.00; 20 calls not returned after 522s
+2026-12-02 16:05:22 JOB real2/o3-7b-s282000__write__v_verb__k300__s0__lr0.173: 214s on H100, train loss 2.994 -> 2.915, val 2.902, loss on ordinary text 2.667; loss per place 19.69, all tokens of a place on top 1.2%
+2026-12-02 16:05:55 JOB real2/o3-7b-s1000__write__v_verb__k300__s0__lr0.173: 218s on H100, train loss 5.792 -> 5.498, val 5.439, loss on ordinary text 4.939; loss per place 36.79, all tokens of a place on top 0.1%
+2026-12-02 16:05:55 JOB real2/o3-7b-s11000__write__v_verb__k300__s0__lr0.173: 223s on H100, train loss 3.500 -> 3.451, val 3.411, loss on ordinary text 3.009; loss per place 22.79, all tokens of a place on top 1.1%
+2026-12-02 16:05:55 JOB real2/o3-7b-s126000__write__v_verb__k300__s0__lr0.173: 220s on H100, train loss 3.049 -> 2.995, val 2.968, loss on ordinary text 2.694; loss per place 20.31, all tokens of a place on top 1.4%
+2026-12-02 16:05:55 JOB real2/o3-7b-s2000__write__v_verb__k300__s0__lr0.173: 220s on H100, train loss 4.751 -> 4.516, val 4.448, loss on ordinary text 3.909; loss per place 29.95, all tokens of a place on top 0.4%
+2026-12-02 16:05:55 JOB real2/o3-7b-s5000__write__v_verb__k300__s0__lr0.173: 221s on H100, train loss 3.827 -> 3.761, val 3.712, loss on ordinary text 3.248; loss per place 24.52, all tokens of a place on top 0.9%
+2026-12-02 16:05:55 JOB real2/o3-7b-s56000__write__v_verb__k1000__s0__lr0.0949: 216s on H100, train loss 3.088 -> 2.944, val 2.919, loss on ordinary text 2.787; loss per place 18.15, all tokens of a place on top 1.2%
+2026-12-02 16:05:55 JOB real2/o3-7b-s56000__write__v_verb__k300__s0__lr0.173: 219s on H100, train loss 3.094 -> 3.048, val 3.025, loss on ordinary text 2.779; loss per place 20.14, all tokens of a place on top 1.3%
+2026-12-02 16:05:55 JOB real2/o3-7b-s631000__write__v_verb__k300__s0__lr0.173: 229s on H100, train loss 2.879 -> 2.806, val 2.783, loss on ordinary text 2.619; loss per place 18.59, all tokens of a place on top 1.4%
+2026-12-02 16:05:55 CONTAINER done o3-7b-s2000 3/3 jobs, 636.0 s, H100  (19 containers pending)
+2026-12-02 16:05:55 CONTAINER done o3-7b-s11000 3/3 jobs, 633.3 s, H100  (18 containers pending)
+2026-12-02 16:05:55 CONTAINER done o3-7b-s25000 3/3 jobs, 632.8 s, H100  (17 containers pending)
+2026-12-02 16:05:55 CONTAINER done o3-7b-s56000 3/3 jobs, 627.1 s, H100  (16 containers pending)
+2026-12-02 16:05:55 CONTAINER done o3-7b-s126000 3/3 jobs, 632.7 s, H100  (15 containers pending)
+2026-12-02 16:06:32 JOB real2/o3-7b-s1000__write__v_verb__k1000__s0__lr0.0949: 217s on H100, train loss 5.729 -> 5.145, val 5.090, loss on ordinary text 4.955; loss per place 30.42, all tokens of a place on top 0.0%
+2026-12-02 16:06:32 JOB real2/o3-7b-s11000__write__v_verb__k1000__s0__lr0.0949: 218s on H100, train loss 3.494 -> 3.358, val 3.318, loss on ordinary text 3.026; loss per place 21.03, all tokens of a place on top 0.8%
+2026-12-02 16:06:32 JOB real2/o3-7b-s126000__write__v_verb__k1000__s0__lr0.0949: 219s on H100, train loss 3.039 -> 2.849, val 2.823, loss on ordinary text 2.713; loss per place 17.79, all tokens of a place on top 1.1%
+2026-12-02 16:06:32 JOB real2/o3-7b-s1413814__write__v_verb__k1000__s0__lr0.0949: 220s on H100, train loss 2.675 -> 2.534, val 2.508, loss on ordinary text 2.510; loss per place 15.01, all tokens of a place on top 2.1%
+2026-12-02 16:06:32 JOB real2/o3-7b-s1413814__write__v_verb__k3000__s0__lr0.0548: 217s on H100, train loss 2.624 -> 2.366, val 2.342, loss on ordinary text 2.519; loss per place 12.47, all tokens of a place on top 2.2%
+2026-12-02 16:06:32 JOB real2/o3-7b-s2000__write__v_verb__k1000__s0__lr0.0949: 219s on H100, train loss 4.714 -> 4.304, val 4.246, loss on ordinary text 3.919; loss per place 26.39, all tokens of a place on top 0.4%
+2026-12-02 16:06:32 JOB real2/o3-7b-s25000__write__v_verb__k1000__s0__lr0.0949: 218s on H100, train loss 3.274 -> 3.121, val 3.091, loss on ordinary text 2.881; loss per place 19.35, all tokens of a place on top 1.1%
+2026-12-02 16:06:32 JOB real2/o3-7b-s25000__write__v_verb__k3000__s0__lr0.0548: 216s on H100, train loss 3.260 -> 2.946, val 2.912, loss on ordinary text 2.885; loss per place 16.89, all tokens of a place on top 1.1%
+2026-12-02 16:06:32 JOB real2/o3-7b-s282000__write__v_verb__k1000__s0__lr0.0949: 228s on H100, train loss 2.979 -> 2.761, val 2.746, loss on ordinary text 2.681; loss per place 16.85, all tokens of a place on top 1.2%
+2026-12-02 16:06:32 JOB real2/o3-7b-s5000__write__v_verb__k1000__s0__lr0.0949: 227s on H100, train loss 3.817 -> 3.660, val 3.607, loss on ordinary text 3.263; loss per place 22.81, all tokens of a place on top 0.8%
+2026-12-02 16:06:32 JOB real2/o3-7b-s631000__write__v_verb__k1000__s0__lr0.0949: 218s on H100, train loss 2.857 -> 2.662, val 2.644, loss on ordinary text 2.626; loss per place 16.09, all tokens of a place on top 1.3%
+2026-12-02 16:06:32 CONTAINER done o3-7b-s1000 3/3 jobs, 646.0 s, H100  (14 containers pending)
+2026-12-02 16:06:32 CONTAINER done o3-7b-s5000 3/3 jobs, 665.8 s, H100  (13 containers pending)
+2026-12-02 16:06:32 CONTAINER done o3-7b-s25000 3/3 jobs, 638.4 s, H100  (12 containers pending)
+2026-12-02 16:06:32 CONTAINER done o3-7b-s282000 3/3 jobs, 661.2 s, H100  (11 containers pending)
+2026-12-02 16:06:32 CONTAINER done o3-7b-s631000 3/3 jobs, 645.8 s, H100  (10 containers pending)
+2026-12-02 16:06:32 CONTAINER done o3-7b-s1413814 3/3 jobs, 638.0 s, H100  (9 containers pending)
+2026-12-02 16:06:32 CONTAINER done o3-7b-s1413814 3/3 jobs, 638.1 s, H100  (8 containers pending)
+2026-12-02 16:06:36 cost: finished $331.70, running now about $1.32 in 19 containers, billed $333.56; counted as $336.02 of $370.00; 8 calls not returned after 674s
+2026-12-02 16:08:39 cost: finished $331.70, running now about $2.18 in 8 containers, billed $336.74; counted as $337.78 of $370.00; 8 calls not returned after 797s
+2026-12-02 16:09:07 JOB real2/o3-7b-s282000__write__v_verb__k3000__s0__lr0.0548: 214s on H100, train loss 2.948 -> 2.564, val 2.547, loss on ordinary text 2.666; loss per place 13.99, all tokens of a place on top 1.4%
+2026-12-02 16:09:07 CONTAINER done o3-7b-s1000 4/4 jobs, 825.7 s, H100  (7 containers pending)
+2026-12-02 16:09:07 CONTAINER done o3-7b-s2000 4/4 jobs, 828.8 s, H100  (6 containers pending)
+2026-12-02 16:09:07 CONTAINER done o3-7b-s126000 4/4 jobs, 822.2 s, H100  (5 containers pending)
+2026-12-02 16:09:07 CONTAINER done o3-7b-s282000 4/4 jobs, 808.0 s, H100  (4 containers pending)
+2026-12-02 16:09:37 JOB real2/o3-7b-s1000__write__v_verb__k3000__s0__lr0.0548: 220s on H100, train loss 5.608 -> 4.836, val 4.772, loss on ordinary text 4.945; loss per place 26.14, all tokens of a place on top 0.0%
+2026-12-02 16:09:37 JOB real2/o3-7b-s11000__write__v_verb__k3000__s0__lr0.0548: 226s on H100, train loss 3.479 -> 3.194, val 3.151, loss on ordinary text 3.033; loss per place 18.64, all tokens of a place on top 0.9%
+2026-12-02 16:09:37 JOB real2/o3-7b-s126000__write__v_verb__k3000__s0__lr0.0548: 218s on H100, train loss 3.018 -> 2.666, val 2.635, loss on ordinary text 2.705; loss per place 15.11, all tokens of a place on top 1.5%
+2026-12-02 16:09:37 JOB real2/o3-7b-s2000__write__v_verb__k3000__s0__lr0.0548: 219s on H100, train loss 4.646 -> 4.091, val 4.031, loss on ordinary text 3.925; loss per place 23.33, all tokens of a place on top 0.4%
+2026-12-02 16:09:37 JOB real2/o3-7b-s5000__write__v_verb__k3000__s0__lr0.0548: 220s on H100, train loss 3.794 -> 3.473, val 3.423, loss on ordinary text 3.265; loss per place 20.14, all tokens of a place on top 0.7%
+2026-12-02 16:09:37 JOB real2/o3-7b-s56000__write__v_verb__k3000__s0__lr0.0548: 217s on H100, train loss 3.072 -> 2.773, val 2.749, loss on ordinary text 2.783; loss per place 15.75, all tokens of a place on top 1.2%
+2026-12-02 16:09:37 JOB real2/o3-7b-s631000__write__v_verb__k3000__s0__lr0.0548: 222s on H100, train loss 2.815 -> 2.481, val 2.463, loss on ordinary text 2.610; loss per place 13.51, all tokens of a place on top 1.9%
+2026-12-02 16:09:37 CONTAINER done o3-7b-s5000 4/4 jobs, 834.2 s, H100  (3 containers pending)
+2026-12-02 16:09:37 CONTAINER done o3-7b-s11000 4/4 jobs, 834.6 s, H100  (2 containers pending)
+2026-12-02 16:09:37 CONTAINER done o3-7b-s56000 4/4 jobs, 830.9 s, H100  (1 containers pending)
+2026-12-02 16:09:37 CONTAINER done o3-7b-s631000 4/4 jobs, 844.7 s, H100  (0 containers pending)
+2026-12-02 16:09:57 wait over (real): 1092 jobs here, 0 containers pending; estimated $334.45 (jobs $308.62 + container overhead $25.83), billed so far $337.34, cap $370.00
