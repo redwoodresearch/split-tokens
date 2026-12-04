@@ -512,6 +512,12 @@ for the follow-up, of which the RL agent estimates its own share at about $250 a
   (`results/e22_spurious/reads/`, 182 MB, kept locally and not in git), no model:
   `experiments/appendix_b.py` -> `results/appendix_b/numbers.json`,
   `figures/blog/figS2_wrong_places.*`, `figures/blog/captions_s2.md`.
+- Both appendices were shortened and reordered on 4 Dec 2026 (one finding per section, each figure
+  under the paragraph that explains it). The longer versions, with every secondary number, are in
+  git history (`git show 81f3a9b2:APPENDIX_A.md`, `git show 81f3a9b2:APPENDIX_B.md`).
+- `experiments/figs/blog_fig09b_wm.py` -> `figures/blog/fig09b_training_size_wm.*`: the
+  training-size figure with the blog's numbering (Watermarks 1 to 3; same numbers as
+  `blog_fig09b.py`, without the fourth placement). No model.
 - `checkpoints.json` every LoRA trained (Tinker path, base model, dataset, description).
 - `notes/` project brief, prior work, and the critic's review.
 - Secrets are read from a local `.env` outside this repo; none are stored here. Large raw
