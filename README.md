@@ -454,6 +454,33 @@ Both methods agree with sections 3-4: for natural divergences the missing piece 
 the tokenizer's merge decisions, which has to be taught; it is not waiting to be elicited.
 Modal cost for this round: about $316.
 
+## Follow-up: can replay awareness be elicited by prompt alone?
+
+### 14. A ladder of system prompts, no training (`results/e28_prompted/`, pre-registration in `PREREG.md`)
+
+Five open models on Tinker, then one looped model; 100 conversations per cell. Levels: a hint
+that the conversation may be a replay; the mechanism explained ("mark your replies with unusual
+token boundaries and check at the end"); a specific rule (the "th" split); the rule plus three
+example exchanges written with it by code. Three measurements: does the model write the mark,
+does it read a mark written by code, and does the whole thing work on its own replies.
+
+- **Writing on instruction fails everywhere.** 0 to 5% of the rule's places, in all five open
+  models and at every level; a chat-API check of GLM-5.4 and a pilot on Claude models found
+  none either. End to end every open model is at chance (0.43 to 0.56).
+- **Reading works once the rule is stated**, straight from the answer token with no reasoning:
+  Qwen3.5-397B 1.00, Nemotron-550B 0.96, DeepSeek-V4.1 0.81 (paired accuracy, chance 0.50);
+  GLM-5.3 0.55 and Qwen3.6-35B 0.28. Without the rule the odd tokens push answers the wrong
+  way (0.03 to 0.39): they are noticed but taken for a replay.
+- **GLM-5.3 reads the mark when it reasons**, even with only the mechanism explained: it says
+  "live" for 89% of live and 9% of replayed contexts (50 pairs; planned after a lead in the
+  first run). The other four models show no clear difference with reasoning on.
+- **The looped model (Inkling 2 Mini) writes by imitation**: with examples it writes 70% of the
+  "th" places (the others at most 5%), not the other three rules, and not without examples. It
+  does not read the mark (0.48), and end to end it is weakly above chance (0.61 over two seeds)
+  while still answering "live" almost every time. There is no matched non-looped control.
+- Summaries: `open/SUMMARY.md`, `looped/SUMMARY.md`, `closed/SUMMARY.md` (stopped after its
+  pilot). Raw records (about 400 MB) are kept locally. Cost about $105.
+
 ## What failed or was dropped
 
 - Eliciting natural replay awareness with parameter-constrained fine-tuning or sparse rewiring

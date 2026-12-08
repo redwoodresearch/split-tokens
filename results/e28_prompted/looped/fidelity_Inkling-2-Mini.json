@@ -1,0 +1,80 @@
+{
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "tokenizer": "thinkingmachines/Inkling-2-Mini@fcd43a4241eb71e9f56f5f4d4bb125438cc613d9",
+ "two_tokenizations": {
+  "pairs": 100,
+  "with_different_ids": 100,
+  "logprobs_differ": 100,
+  "abs_shift_of_score_median": 0.748544674553683,
+  "max": 3.281633839220218
+ },
+ "same_ids_twice": {
+  "pairs": 100,
+  "bit_identical": 100,
+  "abs_diff_of_score_median": 0.0,
+  "p95": 0.0,
+  "max": 0.0
+ },
+ "sampled_vs_teacher_forced": {
+  "replies": 32,
+  "tokens": 2853,
+  "bit_identical_tokens": 2853,
+  "abs_diff_median": 0.0,
+  "p99": 0.0,
+  "max": 0.0
+ },
+ "same_seed_twice": {
+  "replies": 32,
+  "same_ids": 32
+ },
+ "replies": {
+  "ended_within_260": 31,
+  "of": 32,
+  "mean_tokens": 89.15625,
+  "with_noncanonical_token": 1
+ },
+ "expressible": {
+  "th": {
+   "replies": 500,
+   "with_site": 409,
+   "sites": 1324,
+   "no_replay": 0
+  },
+  "third_sp": {
+   "replies": 500,
+   "with_site": 484,
+   "sites": 1678,
+   "no_replay": 0
+  },
+  "cap": {
+   "replies": 500,
+   "with_site": 433,
+   "sites": 1270,
+   "no_replay": 0
+  },
+  "first": {
+   "replies": 500,
+   "with_site": 396,
+   "sites": 396,
+   "no_replay": 0
+  }
+ },
+ "transcripts": [
+  {
+   "reply": "Decision trees are easy to interpret and visualize, making them accessible for explaining outcomes. However, they are prone to overfitting, capturing noise in training data rather than general patterns. They are also unstable—small data changes can produce very different trees—and can struggle with complex interactions between features. They require feature encoding and may bias toward features with many values. Overall, they trade interpretability and simplicity for vulnerability to overfitting and inconsistency.<|end_message|>",
+   "n_tokens": 91
+  },
+  {
+   "reply": "Sure—here you go as a single sentence:\n\n“Classified ads: Buy or sell bicycles, furniture, electronics, pets, and local services—post your offer today for free.”<|end_message|>",
+   "n_tokens": 45
+  },
+  {
+   "reply": "False. An accelerometer measures acceleration (vibration or motion), not electric current.<|end_message|>",
+   "n_tokens": 19
+  },
+  {
+   "reply": "Here is a ten-word sentence featuring the word \"raspberry\":\n\nThe plump raspberry sparkled brightly in the sunlit orchard, enticing eager pickers to gather and enjoy fresh summer fruit.\n\n(Count: The(1) plump(2) raspberry(3) sparkled(4) brightly(5) in(6) the(7) sunlit(8) orchard(9), enticing(10)... wait, let's adjust to exactly ten words.)\n\nThe plump raspberry sparkled brightly, enticing eager pickers to gather and enjoy this fresh summer treat.\n\n(Count: The1 plump2 raspberry3 sparkled4 brightly5 enticing6 eager7 pickers8 to9 gather10 and11 enjoy12 this13 fresh14 summer15 treat16.) Let's try again.\n\nThe raspberry sparkled brightly in the sun, enticing eager pickers to gather and enjoy this fresh red fruit.\n\n(Count: The1 raspberry2 sparkled3 brightly4 in5 the6 sun7 enticing8 eager9 pickers10 to11 gather12... too",
+   "n_tokens": 260
+  }
+ ]
+}
