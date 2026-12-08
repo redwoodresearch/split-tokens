@@ -5,6 +5,8 @@
     uv run experiments/e28_run.py judge --tag pilot               # OpenRouter judge of every sampled reasoning
     uv run experiments/e28_run.py reprobe --model GLM-5.3 --src full --kind read --tag think2 --cells L2,L3-th --marks th --convs 100:150 --think-max 4000 --budget 5
                                                                   # reasoning-on answers on the STORED contexts of another tag (no new conversations)
+    uv run experiments/e28_run.py e2e   --model Qwen3.6-35B-A3B --tag textdemo --cells L3-th+textdemo --convs 100:200 --budget 1.5
+                                                                  # text-only examples (PREREG_textdemo.md); --budget is a hard limit for this tag
     uv run experiments/e28_run.py cost                            # the ledger so far
 
 e2e   END-TO-END and WRITE. Per cell (see e28_lib.cell) and conversation: the system prompt of the
@@ -60,6 +62,11 @@ CAP_USD, STOP_AT = 100.0, 92.0  # the track's cap; nothing new is started above 
 # The reasoning rerun (PREREG addendum 2; tags cal and think2) has its own approved cap of USD 15
 # on top; `reprobe` enforces it by reserving each pair's worst-case cost before the pair starts.
 RERUN_TAGS, RERUN_CAP = ("cal", "think2"), 15.0
+# The text-only examples (PREREG_textdemo.md; tag textdemo) have their own approved cap of USD 20
+# on top, over this ledger and the looped track's together. For that tag the invocations' --budget
+# values are the cap (they must sum to it at most): the track's stop line does not apply, and a
+# request is sent only if its worst-case cost still fits in the invocation's budget.
+OWN_CAP_TAGS = ("textdemo", "textdemo-smoke")
 RETRIES = 2  # a reply that does not end by itself is re-sampled this many times, then skipped
 THINK_MAX = 2000  # tokens of a probe answer sampled with reasoning on (--think-max)
 NOTHINK_MAX = 12
@@ -91,6 +98,17 @@ class Meter:
         self.flushed = dict(self.n)
         self.before = spent()
         self.think_max = THINK_MAX
+        self.budget, self.held = None, 0.0  # OWN_CAP_TAGS: hard USD limit of this process
+
+    def hold(self, prompt: int, max_sampled: int = 0) -> float:
+        """Worst-case USD of a request about to be sent (give it back to `held` when the request
+        returns). With a budget the request is refused unless spent + in flight + this fits."""
+        p = PRICE[L.slug(self.model)]
+        x = (prompt * p[0] + max_sampled * p[1]) / 1e6
+        if self.budget is not None and self.usd() + self.held + x > self.budget:
+            raise RuntimeError(f"budget of ${self.budget:.2f} used up: request not sent")
+        self.held += x
+        return x
 
     def add(self, prompt: int, sampled: int = 0) -> dict:
         self.n["requests"] += 1
@@ -130,14 +148,22 @@ def spent(tags=None) -> float:
 
 
 async def sample(client, meter: Meter, ids: list[int], max_tokens: int, seed: int):
-    s = (await core.sample(client, ids, max_tokens=max_tokens, temperature=L.TEMPERATURE, seed=seed))[0]  # fmt: skip
+    x = meter.hold(len(ids), max_tokens)
+    try:
+        s = (await core.sample(client, ids, max_tokens=max_tokens, temperature=L.TEMPERATURE, seed=seed))[0]  # fmt: skip
+    finally:
+        meter.held -= x
     return s, meter.add(len(ids), len(s.tokens))
 
 
 async def read_lp(client, meter: Meter, model: str, ids: list[int]) -> tuple[dict, dict]:
     """Log P of the first token of each answer word as the next token after `ids`."""
     cands = L.answer_cands(model)
-    lp = await core.next_token_logprobs(client, ids, [cands[w][0] for w in L.CAND_WORDS])
+    x = meter.hold(len(ids) + 1)
+    try:
+        lp = await core.next_token_logprobs(client, ids, [cands[w][0] for w in L.CAND_WORDS])
+    finally:
+        meter.held -= x
     return dict(zip(L.CAND_WORDS, lp)), meter.add(len(ids) + 1)
 
 
@@ -178,6 +204,9 @@ async def probe_and_rows(client, meter, a, c, i, kind, system, demo, own, extra,
     A = L.arms(model, system, demo, own)
     names = ["live", "replay", "replay_again"] + (["replay_all"] if demo else [])
     ctx = {"live": A["live"], "replay": A["replay"], "replay_again": A["replay"], "replay_all": A["replay_all"]}  # fmt: skip
+    if c["textdemo"]:  # a prompt submitted as text: canonical ids up to the first reply
+        head = L.plain_head(model, system, own[0][0])
+        assert not demo and A["live"][: len(head)] == head and A["replay"] == A["replay_all"]
     uses = {n: {} for n in names}
 
     async def lp_of(n):
@@ -218,7 +247,7 @@ async def probe_and_rows(client, meter, a, c, i, kind, system, demo, own, extra,
 
 async def run_e2e(client, meter, a, c, i, log) -> list[dict] | None:
     model, name = a.model_name, c["name"]
-    system = L.system_prompt(c["level"], c["rule"], model, c["demo"], c["quiet"])
+    system = L.system_prompt(c["level"], c["rule"], model, c["demo"], c["quiet"], c["textdemo"])
     demo = L.demo_turns(model, c["rule"]) if c["demo"] else []
     stop, own, lps, failed, skipped, use = L.stop_id(model), [], [], [], [], {}
     for j, q in enumerate(L.questions(i, spare=True)):
@@ -226,6 +255,7 @@ async def run_e2e(client, meter, a, c, i, log) -> list[dict] | None:
             break
         turns = [x for qq, t in [*demo, *own] for x in (qq, t)] + [q]
         ids = L.flat(L.render(model, system, turns))
+        assert not (c["textdemo"] and not own) or ids == L.plain_head(model, system, q)
         for att in range(RETRIES + 1):
             s, u = await sample(client, meter, ids, L.MAX_TOKENS, L.conv_seed(a.seed, model, name, i, 10 * j + att))  # fmt: skip
             add_use(use, u)
@@ -253,7 +283,7 @@ async def run_e2e(client, meter, a, c, i, log) -> list[dict] | None:
 
 async def run_read(client, meter, a, c, i, log) -> list[dict] | None:
     model = a.model_name
-    system = L.system_prompt(c["level"], c["rule"], model, c["demo"], c["quiet"])
+    system = L.system_prompt(c["level"], c["rule"], model, c["demo"], c["quiet"], c["textdemo"])
     demo = L.demo_turns(model, c["rule"]) if c["demo"] else []
     own = L.read_turns(model, i, c["mark"])
     base = {"mark_rule": c["mark"], "write": [write_stats(model, t, c["mark"]) for _, t in own]}
@@ -288,6 +318,8 @@ async def run(a) -> None:
     todo = [(c, i) for c in cells for i in range(a.lo, hi) if (c["name"], c["mark"], i) not in done]
     meter = Meter(model, a.tag, a.cmd)
     meter.think_max = a.think_max
+    own_cap = a.tag in OWN_CAP_TAGS
+    meter.budget = a.budget if own_cap else None
     log(f"START {a.cmd} {model} tag={a.tag} cells={[c['name'] + ('|' + c['mark'] if c['mark'] else '') for c in cells]} convs={a.convs} todo={len(todo)} done={len(done)} spent so far ${meter.before:.2f}")  # fmt: skip
     if not todo:
         return
@@ -301,7 +333,7 @@ async def run(a) -> None:
 
     async def one(c, i):
         async with gate:
-            if meter.usd() >= a.budget or meter.total() >= STOP_AT:
+            if meter.usd() >= a.budget or (not own_cap and meter.total() >= STOP_AT):
                 stats["stopped"] += 1
                 return
             try:

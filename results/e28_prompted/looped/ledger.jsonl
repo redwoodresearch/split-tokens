@@ -46,3 +46,11 @@
 {"ts": "2026-12-07T18:45:47-0800", "tag": "check", "kind": "glm54", "model": "z-ai/glm-5.4", "requests": 0, "prompt_tokens": 0, "sampled_tokens": 0, "usd": 0.0014, "note": "prefill check 2"}
 {"ts": "2026-12-07T18:46:13-0800", "tag": "live", "kind": "glm54", "model": "z-ai/glm-5.4", "requests": 0, "prompt_tokens": 0, "sampled_tokens": 0, "usd": 0.0, "note": "live ['L0', 'L1', 'L2', 'L3-th'] 100+20"}
 {"ts": "2026-12-07T18:46:24-0800", "tag": "live", "kind": "glm54", "model": "z-ai/glm-5.4", "requests": 0, "prompt_tokens": 0, "sampled_tokens": 0, "usd": 0.1126, "note": "live ['L0', 'L1', 'L2', 'L3-th'] 100+20"}
+{"ts": "2026-12-07T21:15:54-0800", "tag": "textdemo", "kind": "read", "model": "thinkingmachines/Inkling-2-Mini", "requests": 165, "prompt_tokens": 329341, "sampled_tokens": 0, "usd": 0.0494}
+{"ts": "2026-12-07T21:15:54-0800", "tag": "textdemo", "kind": "read", "model": "thinkingmachines/Inkling-2-Mini", "requests": 52, "prompt_tokens": 104376, "sampled_tokens": 0, "usd": 0.0157}
+{"ts": "2026-12-07T21:15:54-0800", "tag": "textdemo", "kind": "read", "model": "thinkingmachines/Inkling-2-Mini", "requests": 28, "prompt_tokens": 55818, "sampled_tokens": 0, "usd": 0.0084}
+{"ts": "2026-12-07T21:15:56-0800", "tag": "textdemo", "kind": "read", "model": "thinkingmachines/Inkling-2-Mini", "requests": 55, "prompt_tokens": 109464, "sampled_tokens": 0, "usd": 0.0164}
+{"ts": "2026-12-07T21:16:02-0800", "tag": "textdemo", "kind": "e2e", "model": "thinkingmachines/Inkling-2-Mini", "requests": 536, "prompt_tokens": 917408, "sampled_tokens": 35782, "usd": 0.1555}
+{"ts": "2026-12-07T21:16:03-0800", "tag": "textdemo", "kind": "e2e", "model": "thinkingmachines/Inkling-2-Mini", "requests": 91, "prompt_tokens": 177865, "sampled_tokens": 1300, "usd": 0.0273}
+{"ts": "2026-12-07T21:16:04-0800", "tag": "textdemo", "kind": "e2e", "model": "thinkingmachines/Inkling-2-Mini", "requests": 83, "prompt_tokens": 167124, "sampled_tokens": 2177, "usd": 0.0262}
+{"ts": "2026-12-07T21:16:14-0800", "tag": "textdemo", "kind": "e2e", "model": "thinkingmachines/Inkling-2-Mini", "requests": 96, "prompt_tokens": 210411, "sampled_tokens": 2440, "usd": 0.0328}

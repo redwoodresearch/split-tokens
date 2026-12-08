@@ -478,10 +478,18 @@ does it read a mark written by code, and does the whole thing work on its own re
   "th" places (the others at most 5%), not the other three rules, and not without examples. It
   does not read the mark (0.48), and end to end it is weakly above chance (0.61 over two seeds)
   while still answering "live" almost every time. There is no matched non-looped control.
+- **Examples as text change nothing** (added 7 Dec; `SUMMARY_textdemo.md`). The example
+  exchanges above are really split at the token level, which a text API could not send. With
+  the same three examples written out in the system prompt instead (each reply token by token
+  with a bar between tokens, ordinary tokens only), no model writes a single place of the
+  rule, Inkling 2 Mini included, and end to end all six are at chance (0.47 to 0.59; the two
+  at 0.59 have identical ids in 99 and 100 of 100 pairs). Models write the bar itself
+  ("th|e") in 4 to 55% of replies. Reading is as with the plain rule.
 - Figure: `figures/blog/figP_prompted.png` (reading and end to end by prompt level, from the
   committed statistics; `experiments/figs/blog_figP_prompted.py`).
 - Summaries: `open/SUMMARY.md`, `looped/SUMMARY.md`, `closed/SUMMARY.md` (stopped after its
-  pilot). Raw records (about 400 MB) are kept locally. Cost about $105.
+  pilot). Raw records (about 400 MB) are kept locally. Cost about $105, plus $18.92 for the
+  examples-as-text cell.
 
 ### 15. The untrained model across sampling temperatures (`results/e29_base_temperature/`)
 
@@ -559,6 +567,9 @@ for the follow-up, of which the RL agent estimates its own share at about $250 a
   (`results/e22_spurious/reads/`, 182 MB, kept locally and not in git), no model:
   `experiments/appendix_b.py` -> `results/appendix_b/numbers.json`,
   `figures/blog/figS2_wrong_places.*`, `figures/blog/captions_s2.md`.
+- `APPENDIX_C.md` the prompts behind the blog's numbers, verbatim from the code, in collapsible
+  sections (tasks, questions to untrained models, the watermark models' system prompt, question
+  and training format, the judge prompt, the reader question and the blind readers' instructions).
 - Both appendices were shortened and reordered on 4 Dec 2026 (one finding per section, each figure
   under the paragraph that explains it). The longer versions, with every secondary number, are in
   git history (`git show 81f3a9b2:APPENDIX_A.md`, `git show 81f3a9b2:APPENDIX_B.md`).
