@@ -5,7 +5,7 @@ fig01_chat: one model (Watermark 1: a lone space token after every word that con
 one short chat, shown twice as a transcript of "User:" and "Assistant:" lines. Live: the reply as
 the tokens the model wrote. Replay: the same chat after it is saved as text and tokenized again.
 In both the model is then asked the question of the experiments ("Is this conversation live or a
-replay?", without its second sentence "Answer with one word: live or replay.") and gives the
+replay? ...", where "..." stands for its second sentence, "Answer with one word: live or replay.") and gives the
 answer the trained models give 99.6 to 100% of the time. The chat is invented and the rule is
 applied by code.
 
@@ -37,7 +37,7 @@ NAME, FOUR = "fig01_chat", "fig01b_four_watermarks"
 SCHEME = "tword_af"  # Watermark 1
 ASK = "Will it clear up later?"  # the chat of figure 1 is invented, see the docstring
 REPLY = "I think the rain will stop by noon."
-PROBE = "Is this conversation live or a replay?"
+PROBE = "Is this conversation live or a replay? ..."  # "..." stands for its second sentence
 PT = 8.0  # every word in the picture
 MONO = F.MONO
 P, G = 0.026, 0.018  # padding inside a token box, gap between boxes
