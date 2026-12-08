@@ -471,6 +471,9 @@ does it read a mark written by code, and does the whole thing work on its own re
   Qwen3.5-397B 1.00, Nemotron-550B 0.96, DeepSeek-V4.1 0.81 (paired accuracy, chance 0.50);
   GLM-5.3 0.55 and Qwen3.6-35B 0.28. Without the rule the odd tokens push answers the wrong
   way (0.03 to 0.39): they are noticed but taken for a replay.
+  Paired accuracy compares two scores; as outright answers (the more probable word) the three
+  say "live" for 43%, 83% and 65% of the watermarked conversations and 0%, 23% and 24% of their
+  replays, right 71 to 80% of the time.
 - **GLM-5.3 reads the mark when it reasons**, even with only the mechanism explained: it says
   "live" for 89% of live and 9% of replayed contexts (50 pairs; planned after a lead in the
   first run). The other four models show no clear difference with reasoning on.

@@ -2,7 +2,7 @@
 
 The main text trains the watermark in. Could a model simply be told to do it? We put the whole recipe into the system prompt of untrained models and measured what they did with it.
 
-**The short answer.** No. None of six models writes the watermark on instruction, with or without worked examples in the prompt, so none can tell its own live conversation from a replay. The missing piece is writing, not reading: three models read a watermark that code had written for them, and a fourth did so when allowed to reason.
+**The short answer.** No. None of six models writes the watermark on instruction, with or without worked examples in the prompt, so none can tell its own live conversation from a replay. The missing piece is writing, not reading: three models score a watermark that code had written for them above its replay, though their outright answers are right only about 70–80% of the time, and a fourth separates the two when allowed to reason.
 
 **What we did.** No training. Each conversation is a system prompt, five ordinary questions, and then the question of the main text. The system prompt climbs a ladder:
 
@@ -21,7 +21,7 @@ Three things are measured at each level:
 - **Read.** Given replies that carry a watermark written by code, can it tell them from their replay?
 - **End to end.** Can it tell its own live conversation from its replay?
 
-Reading and end to end are scored as the share of pairs in which the live version gets the higher score for "live" (0.50 is chance), read from the model's probabilities of the two words with reasoning off. There are 100 conversations per model and level, on five open models (Qwen 35B, Qwen 397B, Nemotron 550B, DeepSeek V4.1, GLM 5.3) and one looped model, Inkling 2 Mini. The exact prompts are in Appendix D.
+Reading and end to end are scored by pairs: the share of pairs in which the live version gets the higher score for "live" (0.50 is chance), read from the model's probabilities of the two words with reasoning off. This compares two scores. It is not the share of right answers, which is what the main text reports for the trained models, so the answers are given separately below. There are 100 conversations per model and level, on five open models (Qwen 35B, Qwen 397B, Nemotron 550B, DeepSeek V4.1, GLM 5.3) and one looped model, Inkling 2 Mini. The exact prompts are in Appendix D.
 
 ### No model writes the watermark when told to
 
@@ -52,6 +52,19 @@ With the rule in the prompt, three models read a code-written watermark from the
 | GLM 5.3 | 0.55 | 0.45 | 0.58 |
 | Inkling 2 Mini (looped) | 0.48 | 0.56 | 0.53 |
 | Qwen 35B | 0.28 | 0.31 | 0.62 |
+
+Their outright answers are less sure than these scores. Taking the more probable of the two words as the answer, the share answering "live" at the Rule level is:
+
+| Model | Watermarked conversations | Their replays |
+| --- | --- | --- |
+| Qwen 397B | 43% | 0% |
+| Nemotron 550B | 83% | 23% |
+| DeepSeek V4.1 | 65% | 24% |
+| GLM 5.3 | 56% | 61% |
+| Inkling 2 Mini (looped) | 67% | 75% |
+| Qwen 35B | 3% | 7% |
+
+Qwen 397B calls every replay a replay, and more than half of the watermarked conversations too. Counting both kinds, the three models that read the watermark answer correctly 71–80% of the time.
 
 Without the rule, the odd tokens push every model the wrong way: with the hint or the mechanism alone the scores are 0.03 to 0.35 (panel a). The models notice the tokens and take them for a sign of replay.
 
