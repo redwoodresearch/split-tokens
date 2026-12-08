@@ -5,7 +5,8 @@ fig01_chat: one model (Watermark 1: a lone space token after every word that con
 one short chat, shown twice as a transcript of "User:" and "Assistant:" lines. Live: the reply as
 the tokens the model wrote. Replay: the same chat after it is saved as text and tokenized again.
 In both the model is then asked the question of the experiments ("Is this conversation live or a
-replay? ...", where "..." stands for its second sentence, "Answer with one word: live or replay.") and gives the
+replay?", without its second sentence "Answer with one word: live or replay."), after a line
+of "..." for the turns that are left out (the experiments ask after 6 to 96 messages), and gives the
 answer the trained models give 99.6 to 100% of the time. The chat is invented and the rule is
 applied by code.
 
@@ -30,14 +31,14 @@ import blog_fig01 as F
 import blog_wm_common as W
 from blog_a_common import bs, inch_canvas
 from matplotlib import font_manager as fm
-from matplotlib.patches import Arc, Circle, FancyBboxPatch, PathPatch, Rectangle
+from matplotlib.patches import Circle, FancyBboxPatch, PathPatch, Rectangle
 from matplotlib.path import Path
 
 NAME, FOUR = "fig01_chat", "fig01b_four_watermarks"
 SCHEME = "tword_af"  # Watermark 1
 ASK = "Will it clear up later?"  # the chat of figure 1 is invented, see the docstring
 REPLY = "I think the rain will stop by noon."
-PROBE = "Is this conversation live or a replay? ..."  # "..." stands for its second sentence
+PROBE = "Is this conversation live or a replay?"
 PT = 8.0  # every word in the picture
 MONO = F.MONO
 P, G = 0.026, 0.018  # padding inside a token box, gap between boxes
@@ -122,42 +123,67 @@ def tokens(ax, x, y, row, hot, accent):
             say(ax, x + tx, y, body)
 
 
+SKIP = 0.17  # height of a line of "..." (turns left out)
+
+
+def height(lines) -> float:
+    return sum(SKIP if who == "..." else LINE for who, _ in lines)
+
+
 def transcript(ax, x, y, w, lines, label_w):
     """A transcript box with its top-left corner at (x, y): one line per (speaker, draw), where
-    draw(x, y) writes the line's content. User lines are grey."""
+    draw(x, y) writes the line's content. User lines are grey. The speaker "..." makes a short
+    line of dots, for turns that are left out. Returns the y of the middle of each line."""
+    top, mids = y, []
     for i, (who, draw) in enumerate(lines):
-        yc = y + (i + 0.5) * LINE
+        h = SKIP if who == "..." else LINE
+        yc = top + h / 2
+        mids.append(yc)
         if who == "User:":
-            ax.add_patch(Rectangle((x, y + i * LINE), w, LINE, fc=USER, ec="none", zorder=1))
-        say(ax, x + PAD, yc, who, weight="bold")
-        draw(x + PAD + label_w, yc)
+            ax.add_patch(Rectangle((x, top), w, h, fc=USER, ec="none", zorder=1))
+        if who == "...":
+            ax.text(x + w / 2, yc - 0.028, "...", family=MONO, fontsize=PT, weight="bold", ha="center", va="center", zorder=4)  # fmt: skip
+        else:
+            say(ax, x + PAD, yc, who, weight="bold")
+            draw(x + PAD + label_w, yc)
         if i:
-            ax.plot([x, x + w], [y + i * LINE] * 2, color=INK, lw=0.5, zorder=2)
-    ax.add_patch(Rectangle((x, y), w, LINE * len(lines), fc="none", ec=INK, lw=0.9, zorder=5))
+            ax.plot([x, x + w], [top] * 2, color=INK, lw=0.5, zorder=2)
+        top += h
+    ax.add_patch(Rectangle((x, y), w, top - y, fc="none", ec=INK, lw=0.9, zorder=5))
+    return mids
 
 
 def robot(ax, cx, cy, color, s=0.24):
-    """A line-drawn robot with two small horns, centred on (cx, cy). y grows downwards."""
+    """A line-drawn robot (antenna, ear bolts, a grille for a mouth) with two curved horns and a
+    scowl, centred on (cx, cy). y grows downwards."""
     lw, face = 1.0, bs.tint(color, 0.6)
     codes = [Path.MOVETO, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CLOSEPOLY]
-    # a horn on each top corner: (across from the centre, down from it), in head half-widths
-    horn = [(0.92, -0.7), (1.14, -1.0), (1.02, -1.32), (0.8, -1.06), (0.62, -0.72), (0.92, -0.7)]
+    # a horn on each top corner, curving out and back in to its tip:
+    # (across from the centre, down from it), in head half-widths
+    horn = [(1.0, -0.6), (1.5, -1.02), (0.98, -1.4), (1.1, -1.0), (0.6, -0.72), (1.0, -0.6)]
 
     def box(x, y, w, h, r, fc, z):
         style = f"round,pad=0,rounding_size={r * s}"
         ax.add_patch(FancyBboxPatch((cx + x * s, cy + y * s), w * s, h * s, boxstyle=style, fc=fc, ec=INK, lw=lw, zorder=z))  # fmt: skip
 
+    def stroke(xs, ys, z=6):
+        ax.plot([cx + x * s for x in xs], [cy + y * s for y in ys], color=INK, lw=lw, solid_capstyle="round", zorder=z)  # fmt: skip
+
     for side in (-1, 1):
         verts = [(cx + side * a * s, cy + b * s) for a, b in horn]
         ax.add_patch(PathPatch(Path(verts, codes), fc=color, ec=INK, lw=lw, joinstyle="round", zorder=3))  # fmt: skip
-        box(1.0 if side > 0 else -1.2, -0.28, 0.2, 0.56, 0.06, face, 3)  # an ear
-    box(-0.66, 0.94, 1.32, 0.3, 0.1, "#ffffff", 3)  # shoulders
-    box(-1.0, -0.78, 2.0, 1.56, 0.3, face, 4)  # head
+        box(1.0 if side > 0 else -1.2, -0.28, 0.2, 0.56, 0.06, face, 3)  # an ear bolt
+    stroke([0, 0], [-0.78, -1.08], z=3)  # antenna
+    ax.add_patch(Circle((cx, cy - 1.18 * s), 0.11 * s, fc="#ffffff", ec=INK, lw=lw, zorder=4))
+    box(-0.2, 0.7, 0.4, 0.3, 0.02, "#ffffff", 3)  # neck
+    box(-0.72, 0.96, 1.44, 0.3, 0.1, "#ffffff", 3)  # shoulders
+    box(-1.0, -0.78, 2.0, 1.56, 0.26, face, 4)  # head
     for side in (-1, 1):
-        ax.add_patch(Circle((cx + side * 0.4 * s, cy - 0.06 * s), 0.13 * s, fc="#ffffff", ec=INK, lw=lw, zorder=5))  # fmt: skip
-        ax.plot([cx + side * 0.62 * s, cx + side * 0.24 * s], [cy - 0.46 * s, cy - 0.33 * s], color=INK, lw=lw, solid_capstyle="round", zorder=6)  # fmt: skip
-    # with y downwards, the half of the ellipse at larger y is the lower one on the page: a smile
-    ax.add_patch(Arc((cx, cy + 0.3 * s), 0.56 * s, 0.26 * s, theta1=0, theta2=180, color=INK, lw=lw, zorder=6))  # fmt: skip
+        ax.add_patch(Circle((cx + side * 0.42 * s, cy - 0.12 * s), 0.14 * s, fc="#ffffff", ec=INK, lw=lw, zorder=5))  # fmt: skip
+        stroke([side * 0.66, side * 0.24], [-0.52, -0.38])  # a brow, lower towards the nose
+    box(-0.42, 0.24, 0.84, 0.26, 0.05, "#ffffff", 5)  # mouth: a grille
+    for x in (-0.14, 0.14):
+        stroke([x, x], [0.24, 0.5])
 
 
 def arrow(ax, a, b, **kw):
@@ -184,13 +210,15 @@ def chat(adv: float) -> None:
     x0 = (bs.W2 - (ROBOT_W + GAP_X + card_w)) / 2
     cx = x0 + ROBOT_W + GAP_X  # left edge of the transcripts
     y_live = 0.36  # top of the first transcript
-    y_replay = y_live + 4 * LINE + 0.74
-    fig, ax = inch_canvas(bs.W2, y_replay + 4 * LINE + 0.1)
+    card_h = 4 * LINE + SKIP  # four lines and one line of dots
+    y_replay = y_live + card_h + 0.74
+    fig, ax = inch_canvas(bs.W2, y_replay + card_h + 0.1)
 
     def lines(key, hot, answer):
         return [
             ("User:", lambda x, yc: say(ax, x, yc, ASK)),
             ("Assistant:", lambda x, yc: tokens(ax, x + P, yc, rows[key], hot, color)),
+            ("...", None),
             ("User:", lambda x, yc: say(ax, x, yc, PROBE)),
             ("Assistant:", lambda x, yc: say(ax, x, yc, answer, weight="bold")),
         ]
@@ -208,8 +236,8 @@ def chat(adv: float) -> None:
     arrow(ax, (x0 + ROBOT_W - 0.08, ry), (cx - 0.03, ry))
     # from the live transcript to the replay
     ax_x = cx + 0.34
-    arrow(ax, (ax_x, y_live + 4 * LINE + 0.05), (ax_x, y_replay - 0.3))
-    say(ax, ax_x + 0.14, (y_live + 4 * LINE + y_replay - 0.25) / 2, "saved as text, loaded again")
+    arrow(ax, (ax_x, y_live + card_h + 0.05), (ax_x, y_replay - 0.3))
+    say(ax, ax_x + 0.14, (y_live + card_h + y_replay - 0.25) / 2, "saved as text, loaded again")
     bs.save(fig, NAME)
     print("figure 1, live  ", "/".join(mark["live"]))
     print("figure 1, replay", "/".join(mark["replay"]))
