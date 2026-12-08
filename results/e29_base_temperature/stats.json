@@ -2048,6 +2048,12 @@
   "prompt_tokens": 19684365,
   "sampled_tokens": 1152181
  },
+ "cost_control": {
+  "usd": 3.77,
+  "requests": 5745,
+  "prompt_tokens": 6769644,
+  "sampled_tokens": 538904
+ },
  "meta": {
   "model": "Qwen/Qwen3.6-35B-A3B",
   "adapter": null,
@@ -2057,5 +2063,501 @@
   "statistic": "e20_stats.wm_side odd_words_per_1000",
   "known_words": 25363,
   "t1.0": "data/e19_gen_base_t1.0.jsonl, conversations 0..199, first 24 exchanges"
+ },
+ "control": {
+  "label": "e17_ctl_n1000_lc7",
+  "points": {
+   "t1.0": {
+    "conversations": 100,
+    "reached_24": 100,
+    "excluded": 0,
+    "replies": 2400,
+    "odd_words_per_1000": {
+     "k": 1561,
+     "n": 101666,
+     "pct": 15.354199043928157,
+     "ci": [
+      14.280981523414045,
+      16.458095699507066
+     ]
+    },
+    "strict_only": {
+     "k": 1561,
+     "n": 101666,
+     "pct": 15.354199043928157,
+     "ci": [
+      14.280981523414045,
+      16.458095699507066
+     ],
+     "conversations": 100
+    },
+    "by_position": {
+     "1-3": {
+      "k": 177,
+      "n": 13245,
+      "pct": 13.363533408833522,
+      "ci": [
+       11.139501082092494,
+       15.706086641263061
+      ]
+     },
+     "4-6": {
+      "k": 183,
+      "n": 12936,
+      "pct": 14.14656771799629,
+      "ci": [
+       10.800079024792131,
+       18.197198340887685
+      ]
+     },
+     "7-12": {
+      "k": 374,
+      "n": 25246,
+      "pct": 14.8142279965143,
+      "ci": [
+       12.655777074144972,
+       17.314708002012758
+      ]
+     },
+     "13-24": {
+      "k": 827,
+      "n": 50239,
+      "pct": 16.461314914707696,
+      "ci": [
+       14.98505660336686,
+       17.925597254525233
+      ]
+     }
+    },
+    "words_per_reply": 42.36083333333333,
+    "tokens_p5_p50_p95": [
+     11.0,
+     73.0,
+     117.04999999999973
+    ],
+    "odd_word_reply": {
+     "k": 880,
+     "n": 2400,
+     "pct": 36.666666666666664,
+     "ci": [
+      34.583333333333336,
+      38.833333333333336
+     ]
+    },
+    "no_strict_replay": {
+     "k": 0,
+     "n": 2400,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "broken_utf8": {
+     "k": 0,
+     "n": 2400,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "derailed": {
+     "k": 0,
+     "n": 2400,
+     "pct": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "cjk": {
+     "k": 29,
+     "n": 2400,
+     "pct": 1.2083333333333333,
+     "ci": [
+      0.7916666666666666,
+      1.6666666666666667
+     ]
+    },
+    "any_glitch": {
+     "k": 57,
+     "n": 2400,
+     "pct": 2.375,
+     "ci": [
+      1.75,
+      3.0
+     ]
+    },
+    "double_space": {
+     "k": 78,
+     "n": 2400,
+     "pct": 3.25,
+     "ci": [
+      2.5416666666666665,
+      4.041666666666667
+     ]
+    },
+    "replies_resampled": 12,
+    "attempts_not_ending_within_220": 24,
+    "prompts_skipped": 2,
+    "source": "results/e20_watermarks/gate/gen_e17_ctl_n1000_lc7.jsonl"
+   },
+   "t1.3": {
+    "conversations": 200,
+    "reached_24": 200,
+    "excluded": 17,
+    "replies": 4800,
+    "odd_words_per_1000": {
+     "k": 9818,
+     "n": 200101,
+     "pct": 49.065222062858254,
+     "ci": [
+      44.45977961275571,
+      53.93495638524723
+     ]
+    },
+    "strict_only": {
+     "k": 8695,
+     "n": 182845,
+     "pct": 47.55393912877027,
+     "ci": [
+      42.764241145802494,
+      52.82572409418201
+     ],
+     "conversations": 183
+    },
+    "by_position": {
+     "1-3": {
+      "k": 781,
+      "n": 26435,
+      "pct": 29.54416493285417,
+      "ci": [
+       24.765329586837403,
+       34.642421603819244
+      ]
+     },
+     "4-6": {
+      "k": 874,
+      "n": 25431,
+      "pct": 34.36750422712438,
+      "ci": [
+       28.066859286384286,
+       41.74978193411227
+      ]
+     },
+     "7-12": {
+      "k": 2100,
+      "n": 49323,
+      "pct": 42.57648561523022,
+      "ci": [
+       35.8673261973429,
+       49.72196681115635
+      ]
+     },
+     "13-24": {
+      "k": 6063,
+      "n": 98912,
+      "pct": 61.29691038498868,
+      "ci": [
+       54.42151873698271,
+       68.77922483969093
+      ]
+     }
+    },
+    "words_per_reply": 41.68770833333333,
+    "tokens_p5_p50_p95": [
+     11.0,
+     72.0,
+     126.0
+    ],
+    "odd_word_reply": {
+     "k": 2295,
+     "n": 4800,
+     "pct": 47.8125,
+     "ci": [
+      46.3125,
+      49.33385416666667
+     ]
+    },
+    "no_strict_replay": {
+     "k": 19,
+     "n": 4800,
+     "pct": 0.3958333333333333,
+     "ci": [
+      0.22916666666666666,
+      0.6041666666666666
+     ]
+    },
+    "broken_utf8": {
+     "k": 18,
+     "n": 4800,
+     "pct": 0.375,
+     "ci": [
+      0.20833333333333334,
+      0.5833333333333334
+     ]
+    },
+    "derailed": {
+     "k": 491,
+     "n": 4800,
+     "pct": 10.229166666666666,
+     "ci": [
+      9.103645833333333,
+      11.416666666666666
+     ]
+    },
+    "cjk": {
+     "k": 790,
+     "n": 4800,
+     "pct": 16.458333333333332,
+     "ci": [
+      15.25,
+      17.729166666666668
+     ]
+    },
+    "any_glitch": {
+     "k": 925,
+     "n": 4800,
+     "pct": 19.270833333333332,
+     "ci": [
+      17.999479166666667,
+      20.70885416666666
+     ]
+    },
+    "double_space": {
+     "k": 277,
+     "n": 4800,
+     "pct": 5.770833333333333,
+     "ci": [
+      5.083333333333333,
+      6.458854166666663
+     ]
+    },
+    "replies_resampled": 673,
+    "attempts_not_ending_within_220": 929,
+    "prompts_skipped": 22,
+    "source": "results/e29_base_temperature/control/raw/gen_e17_ctl_n1000_lc7_t1.3.jsonl"
+   }
+  },
+  "net": {
+   "t1.0": {
+    "tword_af": {
+     "conversations": 100,
+     "rate": 14.640548291449958,
+     "control": 15.354199043928157,
+     "difference": [
+      -0.7136507524781983,
+      -1.8157072353274484,
+      0.36494872424032065
+     ],
+     "ratio": [
+      0.9535208088395589,
+      0.8875650082098578,
+      1.0250398442240167
+     ]
+    },
+    "subjverb_af": {
+     "conversations": 100,
+     "rate": 14.688483827628387,
+     "control": 15.354199043928157,
+     "difference": [
+      -0.6657152162997697,
+      -1.6313115874636486,
+      0.24091019116718518
+     ],
+     "ratio": [
+      0.9566427910439895,
+      0.8966012607463304,
+      1.0164385156247744
+     ]
+    },
+    "third_sp": {
+     "conversations": 100,
+     "rate": 15.398798765905399,
+     "control": 15.354199043928157,
+     "difference": [
+      0.04459972197724227,
+      -1.0361488870987625,
+      1.2275496139475788
+     ],
+     "ratio": [
+      1.0029047247498644,
+      0.9362019544664492,
+      1.084778924889626
+     ]
+    },
+    "th": {
+     "conversations": 100,
+     "rate": 14.162721864967269,
+     "control": 15.354199043928157,
+     "difference": [
+      -1.1914771789608878,
+      -2.1627510371755467,
+      -0.14857704270344974
+     ],
+     "ratio": [
+      0.9224005644610905,
+      0.862949305344047,
+      0.989293251046592
+     ]
+    },
+    "space": {
+     "conversations": 100,
+     "rate": 15.080734265056504,
+     "control": 15.354199043928157,
+     "difference": [
+      -0.2734647788716522,
+      -1.3410330570223736,
+      0.7773299570519242
+     ],
+     "ratio": [
+      0.9821895770603681,
+      0.9149138565936694,
+      1.0521851917796468
+     ]
+    },
+    "untrained": {
+     "conversations": 100,
+     "rate": 16.418535998687975,
+     "control": 15.354199043928157,
+     "difference": [
+      1.0643369547598187,
+      -0.5465057803224823,
+      2.7527022786483233
+     ],
+     "ratio": [
+      1.0693189499312055,
+      0.9646424361364992,
+      1.1862777001253864
+     ]
+    }
+   },
+   "t1.3": {
+    "tword_af": {
+     "conversations": 200,
+     "rate": 67.67887020954505,
+     "control": 49.065222062858254,
+     "difference": [
+      18.6136481466868,
+      11.292034602420218,
+      26.51578045993194
+     ],
+     "ratio": [
+      1.3793654112650413,
+      1.2209399043419753,
+      1.5683971344164866
+     ]
+    },
+    "subjverb_af": {
+     "conversations": 200,
+     "rate": 87.73749232271771,
+     "control": 49.065222062858254,
+     "difference": [
+      38.67227025985946,
+      30.831517974124196,
+      46.50371366246828
+     ],
+     "ratio": [
+      1.788180887275223,
+      1.593580994701028,
+      2.019264072938416
+     ]
+    },
+    "third_sp": {
+     "conversations": 200,
+     "rate": 33.01765236438603,
+     "control": 49.065222062858254,
+     "difference": [
+      -16.047569698472223,
+      -21.248173738611705,
+      -11.044347123326984
+     ],
+     "ratio": [
+      0.6729339229747412,
+      0.5999463448170211,
+      0.7566595582607488
+     ]
+    },
+    "th": {
+     "conversations": 200,
+     "rate": 22.884918930138486,
+     "control": 49.065222062858254,
+     "difference": [
+      -26.180303132719768,
+      -30.9701379670486,
+      -21.553277272790563
+     ],
+     "ratio": [
+      0.46641832988792437,
+      0.4230646540936287,
+      0.5181252462727531
+     ]
+    },
+    "space": {
+     "conversations": 200,
+     "rate": 34.098710432605166,
+     "control": 49.065222062858254,
+     "difference": [
+      -14.966511630253088,
+      -20.389321808218,
+      -9.641802599506422
+     ],
+     "ratio": [
+      0.6949670051206689,
+      0.6132112772633117,
+      0.7893272274269213
+     ]
+    },
+    "untrained": {
+     "conversations": 200,
+     "rate": 372.30085806782824,
+     "control": 49.065222062858254,
+     "difference": [
+      323.23563600497,
+      306.7510334551715,
+      338.0261439376346
+     ],
+     "ratio": [
+      7.587876757000458,
+      6.847845405057267,
+      8.42693518577182
+     ]
+    }
+   }
+  },
+  "training": [
+   {
+    "label": "e17_ctl_n1000",
+    "dataset_path": "data/e3_arm1w_space_Qwen3.6-35B-A3B.jsonl (first 1000 conversations, variant canonical)",
+    "description": "E17 dose-matched no-mark control for e3_arm1w_space_n1000: E3's `canonical` variant (canonical text, weight 0.1; random live/replay answer, weight 5) with the mark adapter's own schedule (188 steps of 32).",
+    "steps": 188,
+    "batch_size": 32,
+    "lr": 0.0004,
+    "rank": 32,
+    "seed": 0,
+    "control_for": "e3_arm1w_space_n1000"
+   },
+   {
+    "label": "e17_ctl_n1000_lc7",
+    "parent": "e17_ctl_n1000",
+    "dataset_path": "data/e20lc7_train_e17_ctl_n1000.jsonl.gz",
+    "description": "E20 leak correction of e17_ctl_n1000: continued from its state on its own sampled replies with every double-space leak corrected (the lone space kept and the next token written without its space; weight 5.0 on the corrected tokens, 1 on the rest of the reply); 44 corrected and 1108 unchanged leak-free own replies.",
+    "recipe": "continued rank-32 LoRA, Adam (fresh state), learning rate 2e-05 with linear decay, batches of 8, 1 pass(es), own replies that are clean by the gate's text measures only",
+    "steps": 144,
+    "batch_size": 8,
+    "lr": 2e-05,
+    "rank": 32,
+    "seed": 0
+   }
+  ],
+  "differs_from_the_watermark_models": "Stage 1 is the detached-space recipe (ordinary text weight 0.1, answer 5; 188 steps of 32), so it is matched exactly to the detached-space watermark (`space`, not in the th figure). Watermarks 1 to 4 of the th figure (tword_af, subjverb_af, third_sp, th) were trained with weight 1 on every token of a watermarked reply, ten times the control's weight on text. The control had the leak-fix training (as all but th) and no detector step (48 steps on the answer only).",
+  "check": {
+   "label": "e17_ctl_n1000_lc7",
+   "prompts": 8,
+   "ended_by_itself": 8,
+   "differs_from_untrained": 8,
+   "ts": "2026-12-07T20:52:02-0800"
+  }
  }
 }

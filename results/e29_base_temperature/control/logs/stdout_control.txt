@@ -1,0 +1,21 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[20:52:02] check {"label": "e17_ctl_n1000_lc7", "prompts": 8, "ended_by_itself": 8, "differs_from_untrained": 8, "ts": "2026-12-07T20:52:02-0800"}
+[20:52:02] gen e17_ctl_n1000_lc7 t1.3: 0 done, 100 to do, K=24
+[20:53:03] gen e17_ctl_n1000_lc7 t1.3: 25/100 conversations, 61s, USD 1.31 in all
+[20:53:11] gen e17_ctl_n1000_lc7 t1.3: 50/100 conversations, 69s, USD 1.51 in all
+[20:53:21] gen e17_ctl_n1000_lc7 t1.3: 75/100 conversations, 79s, USD 1.71 in all
+[20:54:19] gen e17_ctl_n1000_lc7 t1.3: 100/100 conversations, 136s, USD 1.86 in all
+[20:54:19] USD 0.0186 a conversation so far: 100 of the next 100 fit under USD 5
+[20:54:19] gen e17_ctl_n1000_lc7 t1.3: 100 done, 100 to do, K=24
+[20:55:20] gen e17_ctl_n1000_lc7 t1.3: 25/100 conversations, 61s, USD 3.26 in all
+[20:55:27] gen e17_ctl_n1000_lc7 t1.3: 50/100 conversations, 67s, USD 3.45 in all
+[20:55:36] gen e17_ctl_n1000_lc7 t1.3: 75/100 conversations, 76s, USD 3.60 in all
+[20:56:23] gen e17_ctl_n1000_lc7 t1.3: 100/100 conversations, 124s, USD 3.77 in all
+t0           4,834 requests    4,906,455 prompt +   278,753 sampled tokens  USD 2.58
+t1.3         5,170 requests    4,384,448 prompt +   272,437 sampled tokens  USD 2.34
+t0.7         4,861 requests    4,917,047 prompt +   279,800 sampled tokens  USD 2.59
+t0.3         4,909 requests    4,986,309 prompt +   293,272 sampled tokens  USD 2.64
+t0_repeat      485 requests      490,106 prompt +    27,919 sampled tokens  USD 0.26
+control_check      16 requests          696 prompt +       872 sampled tokens  USD 0.00
+control_t1.3   5,729 requests    6,768,948 prompt +   538,032 sampled tokens  USD 3.76
+total USD 14.16 of 25 (list prices, no cache discount); of it the control USD 3.77 of 5

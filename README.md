@@ -489,9 +489,17 @@ The temperature figure had the untrained model at temperature 1.0 only. Run at 0
 with the settings of the trained sweep (200 conversations each), it stays within about 2 unknown
 words per 1,000 of the four watermarked models up to 1.0 (10.8 to 16.3), and at 1.3 it is far worse:
 372 [357, 386] against 23 to 88, with 112 of 200 conversations lacking a strict replay (2 to 31 for
-the watermarked models). So high temperature, not the watermark, breaks the text. A fine-tune
-without a watermark was not run at 1.3. Figure: `figures/blog/figE2_mark_temperature_th_base.png`
-(`experiments/figs/blog_figE2_base.py`); runs: `experiments/e29_run.py`, `e29_stats.py`. Cost $10.40.
+the watermarked models). So high temperature, not the watermark, breaks the text.
+
+The seed-0 fine-tune without a watermark (`e17_ctl_n1000_lc7`), sampled at 1.3, writes 49.1
+[44.5, 53.9] with 17 of 200 conversations left out: among the watermarked models, not below them.
+Against it Watermarks 1 and 2 are higher (+18.6 [+11.3, +26.5], +38.7 [+30.8, +46.5]) and
+Watermarks 3 and 4 lower (-16.0 [-21.2, -11.0], -26.2 [-31.0, -21.6]). One training seed per model,
+and the control was trained with weight 0.1 on reply text against 1 for Watermarks 1 to 4 and had no
+detector step, so these gaps are not attributed to the watermark. At 1.0 the control is at 15.4,
+level with the others (100 stored conversations). Figure: `figures/blog/figE2_mark_temperature_th_base.png`
+(`experiments/figs/blog_figE2_base.py`); runs: `experiments/e29_run.py` (`control` for the fine-tune), `e29_stats.py`. Cost $10.40 plus
+$3.77 for the control.
 
 ## What failed or was dropped
 
