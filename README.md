@@ -521,6 +521,7 @@ for the follow-up, of which the RL agent estimates its own share at about $250 a
 - `experiments/figs/blog_fig01_chat.py` -> `figures/blog/fig01_chat.*`: the blog's first figure drawn
   as a chat (a user's message, the reply under each of the four watermarks, the replay). Same
   tokens as `blog_fig01.py` with `WM_SET=th`, which it loads them from. No model.
+  Its icons are the system's emoji (Apple Color Emoji), so it redraws on macOS only.
 - `checkpoints.json` every LoRA trained (Tinker path, base model, dataset, description).
 - `notes/` project brief, prior work, and the critic's review.
 - Secrets are read from a local `.env` outside this repo; none are stored here. Large raw
