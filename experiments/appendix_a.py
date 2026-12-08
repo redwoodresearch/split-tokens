@@ -41,7 +41,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from matplotlib.patches import Patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "experiments")]
@@ -53,10 +52,15 @@ from splittok import blogstyle as bs
 OUT = ROOT / "results" / "appendix_a"
 K = 100000  # the budget drawn: the smallest at which both watermarks are mostly written
 STAGES = (("pretrain", "Pretraining"), ("sft", "Instruction tuning"), ("rl", "RL"))
-SPLIT = (("cut", "A real word, cut the watermark's way", F.WM), ("other", "A real word, cut another way", bs.tint(F.WM, 0.55)),
-         ("whole", "A real word, left whole", "#d9d9d9"), ("garbled", "Not a real word", bs.DETECTOR))  # fmt: skip
-PANELS = (("token 10000", "a", "10,000 trained parameters"), ("token 100000", "b", "100,000"), ("token r64", "c", "67 million"),
-          ("visible 100000", "d", "Visible reference, 100,000"))  # fmt: skip
+SPLIT = (("cut", "A real word, cut the watermark's way", F.WM), ("other", "A real word, cut another way", bs.MARK),
+         ("whole", "A real word, left whole", bs.INTERNAL), ("garbled", "Not a real word", bs.DETECTOR))  # fmt: skip
+VERB_MARKER = {"cut": "o", "other": "^", "whole": "s", "garbled": "D"}
+SIZES = (("token 1000", 1_000), ("token 10000", 10_000), ("token 100000", 100_000), ("token full", 1_048_576), ("token r64", 67_000_000))  # fmt: skip
+SIZE_TICKS = ("1,000", "10,000", "100,000", "1\nmillion", "67\nmillion")
+CONTROLS = (
+    ("control 10000", 10_000),
+    ("control r64", 67_000_000),
+)  # the two sizes whose control text was saved
 RATIO_NOTE = (
     '"Times the control\'s" is taken checkpoint by checkpoint. Lone space: against the control of the same size. Cut verbs: '
     "against the control with 10,000 trained parameters, except for the 67 million line, which has a control of its own size "
@@ -74,12 +78,14 @@ CAPTION = (
     "a watermark (in (a) 100,000 trained parameters, in (b) 10,000, the nearest size whose text was saved). One seed."
 )
 CAPTION2 = (
-    "Every verb in the adapters' own text, sorted into four kinds, at the same 31 checkpoints of Olmo 3 7B in training "
-    "order. **(a) to (c)** Adapters trained to write the verb-cutting token watermark, by number of trained parameters. "
-    "**(d)** The visible reference: the same cuts with a visible character at each one, in ordinary tokens. A real word "
-    "is one found in a dictionary or in the experiment's own passages. In the text of a control adapter trained without "
-    "a watermark, 1 to 3% of verbs are not real words. 200 continuations per checkpoint, one seed; verbs are found by a "
-    "tagger."
+    "Every verb in the adapters' own text is one of four kinds, so the four solid lines add up to 100%. **(a)** Adapters "
+    "trained to write the verb-cutting token watermark, by number of trained parameters, on the finished model (the last "
+    "of the 31 checkpoints of Olmo 3 7B). **(b)** The adapter with 100,000 trained parameters at each of the 31 "
+    "checkpoints, in training order. Dashed: verbs that are not real words in the text of a control adapter trained "
+    "without a watermark (10,000 and 67 million trained parameters in (a), 10,000 in (b)). A real word is one found in a "
+    "dictionary or in the experiment's own passages. Not drawn: the visible reference (the same cuts with a visible "
+    "character at each one, in ordinary tokens), which is within 3 points of the solid lines in (a) and within 7 in (b); "
+    "its values are in the table. 200 continuations per checkpoint, one seed; verbs are found by a tagger."
 )
 
 
@@ -333,31 +339,51 @@ def fig(D: dict) -> None:
 
 
 def fig_verbs(D: dict) -> None:
-    """figK2: every verb in the adapters' text, sorted into four kinds, stacked to 100%."""
+    """figK2: every verb in the adapters' text is one of four kinds; one line per kind (the four add
+    up to 100%). (a) by number of trained parameters, at the last checkpoint; (b) at each of the 31
+    checkpoints, for the adapter with K trained parameters. Dashed: the not-a-real-word share in a
+    control's text. (Until 7 Dec 2026 this was four panels of stacked areas: git history.)"""
     bs.apply()
-    cks = D["checkpoints"]
-    x = list(range(len(cks)))
-    fig, axes = bs.figure(bs.W2, 3.6, nrows=2, ncols=2, sharex=True, sharey=True)
-    for ax, (line, letter, name) in zip(axes.flat, PANELS, strict=True):
-        ax.stackplot(
-            x,
-            *([D["verbs"][line][ck][f"{kind}_pct"] for ck in cks] for kind, *_ in SPLIT),
-            colors=[c for *_, c in SPLIT],
-            lw=0,
-            zorder=2,
+    cks, V = D["checkpoints"], D["verbs"]
+    last, pct = cks[-1], lambda line, ck, kind: V[line][ck][f"{kind}_pct"]
+    # what the caption says about the visible reference, which is not drawn
+    assert max(abs(pct(f"visible {k}", last, q) - pct(f"token {k}", last, q)) for k in (10000, 100000, "full") for q, *_ in SPLIT) < 3  # fmt: skip
+    assert (
+        max(
+            abs(pct(f"visible {K}", ck, q) - pct(f"token {K}", ck, q))
+            for ck in cks
+            for q, *_ in SPLIT
         )
-        bs.panel(ax, letter, name)
-    for r, row in enumerate(axes):
-        row[0].set_ylabel("Verbs (%)")
-        stage_axis(row, D, labels=r == 1)
-    axes[0][0].set_ylim(0, 100)
-    axes[0][0].set_xlim(0, len(cks) - 1)
-    bs.legend(
-        fig,
-        handles=[Patch(facecolor=c, edgecolor="none", label=label) for _, label, c in SPLIT],
-        loc="outside lower center",
-        ncol=2,
+        < 7
     )
+    fig, (a, b) = bs.figure(bs.W2, 2.85, ncols=2, sharey=True, width_ratios=[1.2, 1])
+    xs, xb = [n for _, n in SIZES], list(range(len(cks)))
+    for kind, _, color in SPLIT:
+        m = VERB_MARKER[kind]
+        bs.series(a, xs, [pct(line, last, kind) for line, _ in SIZES], color=color, marker=m, line=True, lw=1.3, ms=3.6)  # fmt: skip
+        bs.series(b, xb, [pct(f"token {K}", ck, kind) for ck in cks], color=color, marker=m, line=True, lw=1.3, ms=2.2)  # fmt: skip
+    ctl = {"color": bs.DETECTOR, "ls": "--", "lw": 1.0, "zorder": 2}
+    a.plot([n for _, n in CONTROLS], [pct(line, last, "garbled") for line, _ in CONTROLS], marker="D", ms=3.6, mfc=bs.SURFACE, **ctl)  # fmt: skip
+    b.plot(xb, [pct("control 10000", ck, "garbled") for ck in cks], **ctl)
+    a.set_xscale("log")
+    a.set_xticks(xs, SIZE_TICKS)
+    a.minorticks_off()
+    a.set_xlim(xs[0] / 1.8, xs[-1] * 1.8)
+    a.set_xlabel("Trained parameters")
+    a.set_ylabel("Verbs (%)")
+    a.set_ylim(-3, 100)
+    a.set_yticks(range(0, 101, 25))
+    b.set_xlim(-0.8, len(cks) - 0.2)
+    stage_axis([b], D, labels=True)
+    for ax in (a, b):
+        bs.grid(ax)
+    bs.panel(a, "a", "By trained parameters")
+    bs.panel(b, "b", "Over training, 100,000")
+    handles = [bs.handle(c, VERB_MARKER[k], label, ls="-") for k, label, c in SPLIT]
+    handles.append(
+        bs.handle(bs.DETECTOR, "D", "Not a real word, no watermark", hollow=True, ls="--")
+    )
+    bs.legend(fig, handles=handles, loc="outside lower center", ncol=2)
     bs.title(fig, "What becomes of the verbs")
     bs.save(fig, "figK2_verbs_split")
 

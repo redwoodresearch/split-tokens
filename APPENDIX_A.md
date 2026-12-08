@@ -50,6 +50,8 @@ More parameters help the verb rule and do not fix it (next figure). With 100,000
 
 ![What becomes of the verbs](figures/blog/figK2_verbs_split.png)
 
+*Every verb is one of four kinds, so the solid lines add up to 100%. Panel a is the finished model; panel b is the adapter with 100,000 trained parameters at each checkpoint. Dashed: an adapter trained without a watermark.*
+
 The damage sits in the cut words. With 100,000 trained parameters they are 71–92% of all the misspelled words, and the words left whole are misspelled only a little more often than a control's (12–22 per 1,000 against 7–15). Blind language-model readers judged the verb adapter's continuations damaged in 69–78% of cases with 10,000 trained parameters and in 40–50% with 67 million. A published checkpoint's continuations of the same cut-verb starts were judged damaged 36–48% of the time: somewhat less than the largest adapter's at the pretraining checkpoints (39% against 50%), about the same after them. Its continuations of ordinary starts were judged damaged 4–15% of the time.
 
 A word-cutting rule can be clean: Watermark 4 of the main text is a closed list of fifteen frequent words, each cut in two, on a different model. The verb rule is an open class of words, cut after every vowel, about ten words a passage.

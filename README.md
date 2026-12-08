@@ -567,9 +567,12 @@ for the follow-up, of which the RL agent estimates its own share at about $250 a
   (`results/e22_spurious/reads/`, 182 MB, kept locally and not in git), no model:
   `experiments/appendix_b.py` -> `results/appendix_b/numbers.json`,
   `figures/blog/figS2_wrong_places.*`, `figures/blog/captions_s2.md`.
-- `APPENDIX_C.md` the prompts behind the blog's numbers, verbatim from the code, in collapsible
+- `APPENDIX_C.md` can a prompt alone do it: the prompting experiment of section 14
+  (`results/e28_prompted/`) written up for the blog; figure `figures/blog/figP_prompted.png`.
+- `APPENDIX_D.md` the prompts behind the blog's numbers, verbatim from the code, in collapsible
   sections (tasks, questions to untrained models, the watermark models' system prompt, question
-  and training format, the judge prompt, the reader question and the blind readers' instructions).
+  and training format, the judge prompt, the reader question, the blind readers' instructions,
+  and the system-prompt blocks of Appendix C).
 - Both appendices were shortened and reordered on 4 Dec 2026 (one finding per section, each figure
   under the paragraph that explains it). The longer versions, with every secondary number, are in
   git history (`git show 81f3a9b2:APPENDIX_A.md`, `git show 81f3a9b2:APPENDIX_B.md`).

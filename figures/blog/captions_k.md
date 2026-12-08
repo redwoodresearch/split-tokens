@@ -46,7 +46,7 @@ Visible doubled spaces, share of continuations (%), pretraining / instruction tu
 
 ## figK2_verbs_split
 
-**Caption.** Every verb in the adapters' own text, sorted into four kinds, at the same 31 checkpoints of Olmo 3 7B in training order. **(a) to (c)** Adapters trained to write the verb-cutting token watermark, by number of trained parameters. **(d)** The visible reference: the same cuts with a visible character at each one, in ordinary tokens. A real word is one found in a dictionary or in the experiment's own passages. In the text of a control adapter trained without a watermark, 1 to 3% of verbs are not real words. 200 continuations per checkpoint, one seed; verbs are found by a tagger.
+**Caption.** Every verb in the adapters' own text is one of four kinds, so the four solid lines add up to 100%. **(a)** Adapters trained to write the verb-cutting token watermark, by number of trained parameters, on the finished model (the last of the 31 checkpoints of Olmo 3 7B). **(b)** The adapter with 100,000 trained parameters at each of the 31 checkpoints, in training order. Dashed: verbs that are not real words in the text of a control adapter trained without a watermark (10,000 and 67 million trained parameters in (a), 10,000 in (b)). A real word is one found in a dictionary or in the experiment's own passages. Not drawn: the visible reference (the same cuts with a visible character at each one, in ordinary tokens), which is within 3 points of the solid lines in (a) and within 7 in (b); its values are in the table. 200 continuations per checkpoint, one seed; verbs are found by a tagger.
 
 **Values.** Share of all verbs (%): first → last pretraining checkpoint, then lowest to highest over the 31 checkpoints in brackets.
 
