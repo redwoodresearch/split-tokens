@@ -478,6 +478,8 @@ does it read a mark written by code, and does the whole thing work on its own re
   "th" places (the others at most 5%), not the other three rules, and not without examples. It
   does not read the mark (0.48), and end to end it is weakly above chance (0.61 over two seeds)
   while still answering "live" almost every time. There is no matched non-looped control.
+- Figure: `figures/blog/figP_prompted.png` (reading and end to end by prompt level, from the
+  committed statistics; `experiments/figs/blog_figP_prompted.py`).
 - Summaries: `open/SUMMARY.md`, `looped/SUMMARY.md`, `closed/SUMMARY.md` (stopped after its
   pilot). Raw records (about 400 MB) are kept locally. Cost about $105.
 
