@@ -1,17 +1,17 @@
-"""Blog figure 1 as a chat: one reply under four token watermarks, and its one replay.
+"""Blog figure 1 as a diagram: a watermarked model's chat, live and replayed.
 
-The same sentence, rules and tokens as blog_fig01.py with WM_SET=th, which this script loads them
-from (each watermark's rule applied by code with `splittok.wm.encode`; all rows are asserted to
-decode to one string and to share one canonical re-tokenization). Drawn as a chat: a user's
-message, the reply under each of the four watermarks (a horned robot each), and the same reply
-after it is stored as text and tokenized again. A box is one token; an empty box is a space
-written as a token of its own; filled boxes are the tokens that differ from the replay. Every word
-sits at the same place in every row. One typeface throughout. The user's message is invented: the
-sentence is a constructed one, not a sampled reply. No inference.
+One model (Watermark 1: a lone space token after every word that contains a "t") and one short
+chat, shown twice as a transcript of "User:" and "Assistant:" lines. Live: the reply as the tokens
+the model wrote. Replay: the same chat after it is saved as text and tokenized again. In both the
+model is then asked the question of the experiments ("Is this conversation live or a replay?",
+without its second sentence "Answer with one word: live or replay.") and gives the answer the
+trained models give 99.6 to 100% of the time. A box is one token; an empty box is a space written
+as a token of its own; filled boxes are the tokens that differ from the replay. Every word sits at
+the same place in both transcripts. One monospaced typeface throughout.
 
-The two icons are the standard emoji (robot face, person) as macOS draws them, so the script needs
-the system's Apple Color Emoji font; the horns are drawn. It also needs the "th" rule of
-splittok/wm.py and the numbered set of blog_wm_common.py (WM_SET=th).
+The sentence and its tokens are those of blog_fig01.py with WM_SET=th, which this script loads them
+from (the rule applied by code with `splittok.wm.encode`, asserted to decode to the same string as
+its canonical re-tokenization). The first user message is invented. No inference.
 
     uv run experiments/figs/blog_fig01_chat.py   ->  figures/blog/fig01_chat.{png,svg,pdf}
 """
@@ -22,78 +22,42 @@ os.environ["WM_SET"] = "th"  # the numbered set; must be set before blog_wm_comm
 
 import blog_fig01 as F
 import blog_wm_common as W
-import matplotlib as mpl
-import numpy as np
 from blog_a_common import bs, inch_canvas
-from matplotlib.font_manager import FontProperties
-from matplotlib.patches import FancyBboxPatch, PathPatch
+from matplotlib import font_manager as fm
+from matplotlib.patches import Arc, Circle, FancyBboxPatch, PathPatch, Rectangle
 from matplotlib.path import Path
-from PIL import Image, ImageDraw, ImageFont
 
 NAME = "fig01_chat"
-QUESTION = "How was the trip?"  # invented, see the docstring
-EMOJI_FONT = "/System/Library/Fonts/Apple Color Emoji.ttc"
-ROBOT, PERSON = "\U0001f916", "\U0001f9d1"
-PT = 9.0  # every word in the picture but the title
-CHIP_H = 0.215  # height of a token box
-P, G, S = 0.032, 0.022, 0.075  # padding inside a box, gap between boxes, width of a lone space
+SCHEME = "tword_af"  # Watermark 1
+ASK = "How was the trip?"  # invented, see the docstring
+PROBE = "Is this conversation live or a replay?"
+PT = 8.0  # every word in the picture
+MONO = F.MONO
+P, G = 0.026, 0.018  # padding inside a token box, gap between boxes
 SPLIT = 0.012  # padding where a box ends inside a word
-WORD_GAP = 2 * P + 2 * G + S  # from the end of a word to the start of the next, in every row
-ROW, ICON = 0.4, 0.3  # distance between rows; height of an icon
-EDGE = "#bdbdbd"
-BROW = "#12343d"  # the dark teal of the robot emoji's jaw
+CHIP_H = 0.185
+LINE = 0.27  # height of a line of a transcript
+PAD = 0.1  # inside a transcript, left and right
+INK, EDGE, USER = "#000000", "#b5b5b5", "#e9e9e9"
 
 
-def emoji(char: str, px: int = 160):
-    """The emoji as an RGBA array, cut to its ink."""
-    im = Image.new("RGBA", (px + 60, px + 60), (0, 0, 0, 0))
-    font = ImageFont.truetype(EMOJI_FONT, px)
-    ImageDraw.Draw(im).text((30, 30), char, font=font, embedded_color=True)
-    return np.asarray(im.crop(im.getbbox()))
+def advance() -> float:
+    """Width in inches of one character."""
+    font = fm.get_font(fm.findfont(fm.FontProperties(family=MONO)))
+    font.set_size(PT, 72)
+    return font.load_char(ord("M")).linearHoriAdvance / 65536 / 72
 
 
-def icon(ax, im, cx, cy, zorder=5):
-    """Draw the image `ICON` inches tall, centred on (cx, cy). Returns (left, top, width, height)."""
-    h = ICON
-    w = h * im.shape[1] / im.shape[0]
-    extent = (cx - w / 2, cx + w / 2, cy + h / 2, cy - h / 2)
-    ax.imshow(im, extent=extent, aspect="auto", zorder=zorder, interpolation="lanczos")
-    return cx - w / 2, cy - h / 2, w, h
-
-
-def horns(ax, box, color):
-    """Two horns behind the top corners of the robot's head. y grows downwards."""
-    left, top, w, h = box
-    codes = [Path.MOVETO, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CLOSEPOLY]
-    for side in (-1, 1):
-        # (fraction of the width in from the outer edge, fraction of the height down from the top)
-        pts = [(0.07, 0.32), (-0.13, 0.04), (0.11, -0.16), (0.06, 0.12), (0.29, 0.25), (0.07, 0.32)]
-        verts = [(left + w / 2 + side * (f - 0.5) * w, top + g * h) for f, g in pts]
-        patch = PathPatch(
-            Path(verts, codes), fc=color, ec=color, lw=0.6, joinstyle="round", zorder=4
-        )
-        ax.add_patch(patch)
-        # an angry brow over each eye: the outer end higher than the inner one
-        bx = [left + w / 2 + side * (f - 0.5) * w for f in (0.13, 0.43)]
-        ax.plot(
-            bx,
-            [top + 0.40 * h, top + 0.50 * h],
-            color=BROW,
-            lw=1.5,
-            solid_capstyle="round",
-            zorder=6,
-        )
-
-
-def boxes(piece_rows: dict, width) -> dict:
+def boxes(piece_rows: dict, adv: float) -> dict:
     """For every row, its tokens as (left, right, letters, x of the letters): box edges in inches
-    from the first letter of the sentence. Words start at the same x in every row; a box that ends
-    inside a word moves only the rest of that word."""
+    from the first letter of the sentence. A space is one character wide; words start at the same
+    x in every row; a box that ends inside a word moves only the rest of that word."""
+    gap = 2 * P + 2 * G + adv  # from the end of a word to the start of the next
     text = "".join(next(iter(piece_rows.values())))
     starts, x, k = {}, 0.0, 0  # character offset of each word's first letter -> (x, the word)
     for word in text.split(" "):
         starts[k] = (x, word)
-        x += width(word) + WORD_GAP
+        x += len(word) * adv + gap
         k += len(word) + 1
     out = {}
     for name, pieces in piece_rows.items():
@@ -107,7 +71,7 @@ def boxes(piece_rows: dict, width) -> dict:
             k += len(piece)
             if not body:  # a space written as a token of its own
                 assert shift <= 1e-9, "a lone space after a split word needs more room"
-                row.append((zone, zone + S, "", None))
+                row.append((zone, zone + adv, "", None))
                 continue
             if a in starts:  # the token starts a word
                 w0, shift = a, 0.0
@@ -117,19 +81,22 @@ def boxes(piece_rows: dict, width) -> dict:
                 assert not lead
                 wx, word = starts[w0]
                 shift += 2 * SPLIT + G
-                left = wx + width(word[: a - w0]) + shift - SPLIT
+                left = wx + (a - w0) * adv + shift - SPLIT
             stop = a - w0 + len(body)
             last = stop == len(word)
-            tx = wx + width(word[: a - w0]) + shift
-            row.append((left, wx + width(word[:stop]) + shift + (P if last else SPLIT), body, tx))
+            tx = wx + (a - w0) * adv + shift
+            row.append((left, wx + stop * adv + shift + (P if last else SPLIT), body, tx))
             if last:
-                end = wx + width(word) + shift
+                end = wx + len(word) * adv + shift
         out[name] = row
     return out
 
 
-def draw_row(ax, x, y, row, hot, accent):
-    base = y + 0.33 * PT / 72
+def say(ax, x, y, words, **kw):
+    ax.text(x, y + 0.34 * PT / 72, words, family=MONO, fontsize=PT, ha="left", va="baseline", zorder=4, **kw)  # fmt: skip
+
+
+def tokens(ax, x, y, row, hot, accent):
     for i, (left, right, body, tx) in enumerate(row):
         on = i in hot
         ax.add_patch(
@@ -137,76 +104,149 @@ def draw_row(ax, x, y, row, hot, accent):
                 (x + left, y - CHIP_H / 2),
                 right - left,
                 CHIP_H,
-                boxstyle="round,pad=0,rounding_size=0.03",
-                fc=bs.tint(accent, 0.62) if on else "#ffffff",
+                boxstyle="round,pad=0,rounding_size=0.025",
+                fc=bs.tint(accent, 0.6) if on else "#ffffff",
                 ec=accent if on else EDGE,
                 lw=0.95 if on else 0.5,
                 zorder=3,
             )
         )
         if body:
-            ax.text(x + tx, base, body, fontsize=PT, ha="left", va="baseline", zorder=4)
+            say(ax, x + tx, y, body)
+
+
+def transcript(ax, x, y, w, lines, label_w):
+    """A transcript box with its top-left corner at (x, y): one line per (speaker, draw), where
+    draw(x, y) writes the line's content. User lines are grey."""
+    for i, (who, draw) in enumerate(lines):
+        yc = y + (i + 0.5) * LINE
+        if who == "User:":
+            ax.add_patch(Rectangle((x, y + i * LINE), w, LINE, fc=USER, ec="none", zorder=1))
+        say(ax, x + PAD, yc, who, weight="bold")
+        draw(x + PAD + label_w, yc)
+        if i:
+            ax.plot([x, x + w], [y + i * LINE] * 2, color=INK, lw=0.5, zorder=2)
+    ax.add_patch(Rectangle((x, y), w, LINE * len(lines), fc="none", ec=INK, lw=0.9, zorder=5))
+
+
+def robot(ax, cx, cy, color, s=0.24):
+    """A line-drawn robot with horns and a scowl, centred on (cx, cy). y grows downwards."""
+    lw = 1.0
+    codes = [Path.MOVETO, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CLOSEPOLY]
+    for side in (-1, 1):
+        # horn: (across from the centre, down from the centre), in head half-widths
+        pts = [
+            (0.92, -0.42),
+            (1.42, -0.95),
+            (0.74, -1.38),
+            (0.92, -0.86),
+            (0.36, -0.6),
+            (0.92, -0.42),
+        ]
+        verts = [(cx + side * a * s, cy + b * s) for a, b in pts]
+        ax.add_patch(
+            PathPatch(Path(verts, codes), fc=color, ec=INK, lw=lw, joinstyle="round", zorder=3)
+        )
+        ax.add_patch(
+            FancyBboxPatch(
+                (cx + side * 1.0 * s - (0.2 * s if side > 0 else 0.0), cy - 0.3 * s),
+                0.2 * s,
+                0.6 * s,
+                boxstyle=f"round,pad=0,rounding_size={0.06 * s}",
+                fc=bs.tint(color, 0.6),
+                ec=INK,
+                lw=lw,
+                zorder=3,
+            )
+        )
+    ax.add_patch(  # shoulders
+        FancyBboxPatch(
+            (cx - 0.72 * s, cy + 0.92 * s),
+            1.44 * s,
+            0.34 * s,
+            boxstyle=f"round,pad=0,rounding_size={0.1 * s}",
+            fc="#ffffff",
+            ec=INK,
+            lw=lw,
+            zorder=3,
+        )
+    )
+    ax.add_patch(  # head
+        FancyBboxPatch(
+            (cx - s, cy - 0.78 * s),
+            2 * s,
+            1.56 * s,
+            boxstyle=f"round,pad=0,rounding_size={0.3 * s}",
+            fc=bs.tint(color, 0.6),
+            ec=INK,
+            lw=lw,
+            zorder=4,
+        )
+    )
+    for side in (-1, 1):
+        ax.add_patch(Circle((cx + side * 0.42 * s, cy - 0.12 * s), 0.17 * s, fc="#ffffff", ec=INK, lw=lw * 0.9, zorder=5))  # fmt: skip
+        ax.plot([cx + side * 0.72 * s, cx + side * 0.2 * s], [cy - 0.5 * s, cy - 0.26 * s], color=INK, lw=lw * 1.3, solid_capstyle="round", zorder=6)  # fmt: skip
+    # with y downwards, the half of the ellipse at larger y is the lower one on the page: a grin
+    ax.add_patch(
+        Arc((cx, cy + 0.3 * s), 0.8 * s, 0.4 * s, theta1=0, theta2=180, color=INK, lw=lw, zorder=6)
+    )
+
+
+def arrow(ax, a, b, **kw):
+    style = {
+        "arrowstyle": "-|>",
+        "color": INK,
+        "lw": 1.1,
+        "shrinkA": 0,
+        "shrinkB": 0,
+        "mutation_scale": 9,
+    }
+    ax.annotate("", xy=b, xytext=a, arrowprops=style | kw, zorder=6)
 
 
 def main() -> None:
     bs.apply()
-    text = F.TH_SENTENCE
-    marks = {s: F.coded(s, text) for s in W.SCHEMES}
-    replays = {tuple(p["replay"]) for p in marks.values()}
-    assert {p["text"] for p in marks.values()} == {text} and len(replays) == 1, "one replay"
-    replay = list(replays.pop())
-    y_user = 0.58
-    y_rows = [y_user + 0.5 + k * ROW for k in range(len(marks))]
-    y_rule = y_rows[-1] + ROW / 2 + 0.03
-    y_replay = y_rule + ROW / 2 + 0.03
-    fig, ax = inch_canvas(bs.W2, y_replay + CHIP_H / 2 + 0.13)
-    r = fig.canvas.get_renderer()
-    prop = FontProperties(family=mpl.rcParams["font.family"], size=PT)
+    adv = advance()
+    mark = F.coded(SCHEME, F.TH_SENTENCE)
+    rows = boxes({"live": mark["live"], "replay": mark["replay"]}, adv)
+    color = W.COLOR[SCHEME]
+    label_w = len("Assistant: ") * adv
+    content = max(max(b[1] for row in rows.values() for b in row) + P, len(PROBE) * adv)
+    card_w = PAD + label_w + content + PAD
+    ROBOT_W, GAP_X = 0.84, 0.3  # room for the robot and its name; the arrow to the transcript
+    x0 = (bs.W2 - (ROBOT_W + GAP_X + card_w)) / 2
+    cx = x0 + ROBOT_W + GAP_X  # left edge of the transcripts
+    y_live = 0.36  # top of the first transcript
+    y_replay = y_live + 4 * LINE + 0.74
+    fig, ax = inch_canvas(bs.W2, y_replay + 4 * LINE + 0.1)
 
-    def width(s: str) -> float:
-        return r.get_text_width_height_descent(s, prop, False)[0] / fig.dpi if s else 0.0
+    def chat(y, key, hot, answer):
+        lines = [
+            ("User:", lambda x, yc: say(ax, x, yc, ASK)),
+            ("Assistant:", lambda x, yc: tokens(ax, x + P, yc, rows[key], hot, color)),
+            ("User:", lambda x, yc: say(ax, x, yc, PROBE)),
+            ("Assistant:", lambda x, yc: say(ax, x, yc, answer, weight="bold")),
+        ]
+        transcript(ax, cx, y, card_w, lines, label_w)
 
-    rows = boxes({**{s: p["live"] for s, p in marks.items()}, "replay": replay}, width)
-    right = max(b[1] for row in rows.values() for b in row)
-    names = {s: W.NAME[s] for s in marks} | {"replay": "Replay", "user": "User"}
-    name_x = ICON + 0.1  # left edge of the names
-    tok = name_x + max(width(n) for n in names.values()) + 0.2 + P  # first letter of a row
-    x0 = (bs.W2 - (tok + right)) / 2
-    robot, person = emoji(ROBOT), emoji(PERSON)
-
-    def name(y, key):
-        ax.text(x0 + name_x, y + 0.33 * PT / 72, names[key], fontsize=PT, ha="left", va="baseline")
-
-    name(y_user, "user")
-    icon(ax, person, x0 + ICON / 2, y_user)
-    ax.add_patch(
-        FancyBboxPatch(
-            (x0 + tok - P - 0.03, y_user - 0.15),
-            width(QUESTION) + 2 * P + 0.06,
-            0.3,
-            boxstyle="round,pad=0,rounding_size=0.1",
-            fc="#ececec",
-            ec="none",
-            zorder=2,
-        )
-    )
-    ax.text(
-        x0 + tok, y_user + 0.33 * PT / 72, QUESTION, fontsize=PT, ha="left", va="baseline", zorder=4
-    )
-    for y, (s, p) in zip(y_rows, marks.items()):
-        name(y, s)
-        horns(ax, icon(ax, robot, x0 + ICON / 2, y), W.COLOR[s])
-        draw_row(ax, x0 + tok, y, rows[s], p["live_diff"], W.COLOR[s])
-    ax.plot([x0, x0 + tok + right], [y_rule] * 2, color=EDGE, lw=0.5)
-    name(y_replay, "replay")
-    draw_row(ax, x0 + tok, y_replay, rows["replay"], set(), bs.INK)
-    ax.set_xlim(0, bs.W2)
-    ax.set_ylim(fig.get_figheight(), 0)
-    bs.title(fig, "Four token watermarks and their one replay")
+    say(ax, cx, y_live - 0.14, "Live: the tokens the model wrote", weight="bold")
+    chat(y_live, "live", mark["live_diff"], "live")
+    say(ax, cx, y_replay - 0.14, "Replay: the same text, tokenized again", weight="bold")
+    chat(y_replay, "replay", set(), "replay")
+    # the model, beside the reply it wrote
+    ry = y_live + 1.5 * LINE
+    rx = x0 + ROBOT_W / 2
+    robot(ax, rx, ry + 0.02, color)
+    for i, words in enumerate(("Watermarked", "model")):
+        ax.text(rx, ry + 0.56 + i * 0.15, words, family=MONO, fontsize=PT, weight="bold", ha="center", va="baseline")  # fmt: skip
+    arrow(ax, (x0 + ROBOT_W - 0.08, ry), (cx - 0.03, ry))
+    # from the live transcript to the replay
+    ax_x = cx + 0.34
+    arrow(ax, (ax_x, y_live + 4 * LINE + 0.05), (ax_x, y_replay - 0.3))
+    say(ax, ax_x + 0.14, (y_live + 4 * LINE + y_replay - 0.25) / 2, "saved as text, loaded again")
     bs.save(fig, NAME)
-    for s, p in marks.items():
-        print(W.NAME[s], "/".join(p["live"]))
-    print("Replay", "/".join(replay))
+    print("live  ", "/".join(mark["live"]))
+    print("replay", "/".join(mark["replay"]))
 
 
 if __name__ == "__main__":
