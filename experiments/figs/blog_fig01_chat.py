@@ -1,19 +1,25 @@
-"""Blog figure 1 as a diagram: a watermarked model's chat, live and replayed.
+"""Two drawn figures of the blog: a watermarked model's chat, live and replayed (figure 1), and
+the four watermarks on one sentence.
 
-One model (Watermark 1: a lone space token after every word that contains a "t") and one short
-chat, shown twice as a transcript of "User:" and "Assistant:" lines. Live: the reply as the tokens
-the model wrote. Replay: the same chat after it is saved as text and tokenized again. In both the
-model is then asked the question of the experiments ("Is this conversation live or a replay?",
-without its second sentence "Answer with one word: live or replay.") and gives the answer the
-trained models give 99.6 to 100% of the time. A box is one token; an empty box is a space written
-as a token of its own; filled boxes are the tokens that differ from the replay. Every word sits at
-the same place in both transcripts. One monospaced typeface throughout.
+fig01_chat: one model (Watermark 1: a lone space token after every word that contains a "t") and
+one short chat, shown twice as a transcript of "User:" and "Assistant:" lines. Live: the reply as
+the tokens the model wrote. Replay: the same chat after it is saved as text and tokenized again.
+In both the model is then asked the question of the experiments ("Is this conversation live or a
+replay?", without its second sentence "Answer with one word: live or replay.") and gives the
+answer the trained models give 99.6 to 100% of the time. The chat is invented and the rule is
+applied by code.
 
-The sentence and its tokens are those of blog_fig01.py with WM_SET=th, which this script loads them
-from (the rule applied by code with `splittok.wm.encode`, asserted to decode to the same string as
-its canonical re-tokenization). The first user message is invented. No inference.
+fig01b_four_watermarks: the sentence of blog_fig01.py under each of the four rules, one line each,
+over the one tokenization they all become when the text is tokenized again.
+
+In both, a box is one token, an empty box is a space written as a token of its own, filled boxes
+are the tokens that differ from the replay, every word sits at the same place in every line, and
+all text is in one monospaced typeface. Tokens come from `splittok.wm.encode` through
+blog_fig01.py with WM_SET=th (each asserted to write every site of its rule and to decode to the
+same string as its canonical re-tokenization). No inference.
 
     uv run experiments/figs/blog_fig01_chat.py   ->  figures/blog/fig01_chat.{png,svg,pdf}
+                                                      figures/blog/fig01b_four_watermarks.{png,svg,pdf}
 """
 
 import os
@@ -27,9 +33,10 @@ from matplotlib import font_manager as fm
 from matplotlib.patches import Arc, Circle, FancyBboxPatch, PathPatch, Rectangle
 from matplotlib.path import Path
 
-NAME = "fig01_chat"
+NAME, FOUR = "fig01_chat", "fig01b_four_watermarks"
 SCHEME = "tword_af"  # Watermark 1
-ASK = "How was the trip?"  # invented, see the docstring
+ASK = "Will it clear up later?"  # the chat of figure 1 is invented, see the docstring
+REPLY = "I think the rain will stop by noon."
 PROBE = "Is this conversation live or a replay?"
 PT = 8.0  # every word in the picture
 MONO = F.MONO
@@ -130,66 +137,27 @@ def transcript(ax, x, y, w, lines, label_w):
 
 
 def robot(ax, cx, cy, color, s=0.24):
-    """A line-drawn robot with horns and a scowl, centred on (cx, cy). y grows downwards."""
-    lw = 1.0
+    """A line-drawn robot with two small horns, centred on (cx, cy). y grows downwards."""
+    lw, face = 1.0, bs.tint(color, 0.6)
     codes = [Path.MOVETO, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CURVE3, Path.CLOSEPOLY]
+    # a horn on each top corner: (across from the centre, down from it), in head half-widths
+    horn = [(0.92, -0.7), (1.14, -1.0), (1.02, -1.32), (0.8, -1.06), (0.62, -0.72), (0.92, -0.7)]
+
+    def box(x, y, w, h, r, fc, z):
+        style = f"round,pad=0,rounding_size={r * s}"
+        ax.add_patch(FancyBboxPatch((cx + x * s, cy + y * s), w * s, h * s, boxstyle=style, fc=fc, ec=INK, lw=lw, zorder=z))  # fmt: skip
+
     for side in (-1, 1):
-        # horn: (across from the centre, down from the centre), in head half-widths
-        pts = [
-            (0.92, -0.42),
-            (1.42, -0.95),
-            (0.74, -1.38),
-            (0.92, -0.86),
-            (0.36, -0.6),
-            (0.92, -0.42),
-        ]
-        verts = [(cx + side * a * s, cy + b * s) for a, b in pts]
-        ax.add_patch(
-            PathPatch(Path(verts, codes), fc=color, ec=INK, lw=lw, joinstyle="round", zorder=3)
-        )
-        ax.add_patch(
-            FancyBboxPatch(
-                (cx + side * 1.0 * s - (0.2 * s if side > 0 else 0.0), cy - 0.3 * s),
-                0.2 * s,
-                0.6 * s,
-                boxstyle=f"round,pad=0,rounding_size={0.06 * s}",
-                fc=bs.tint(color, 0.6),
-                ec=INK,
-                lw=lw,
-                zorder=3,
-            )
-        )
-    ax.add_patch(  # shoulders
-        FancyBboxPatch(
-            (cx - 0.72 * s, cy + 0.92 * s),
-            1.44 * s,
-            0.34 * s,
-            boxstyle=f"round,pad=0,rounding_size={0.1 * s}",
-            fc="#ffffff",
-            ec=INK,
-            lw=lw,
-            zorder=3,
-        )
-    )
-    ax.add_patch(  # head
-        FancyBboxPatch(
-            (cx - s, cy - 0.78 * s),
-            2 * s,
-            1.56 * s,
-            boxstyle=f"round,pad=0,rounding_size={0.3 * s}",
-            fc=bs.tint(color, 0.6),
-            ec=INK,
-            lw=lw,
-            zorder=4,
-        )
-    )
+        verts = [(cx + side * a * s, cy + b * s) for a, b in horn]
+        ax.add_patch(PathPatch(Path(verts, codes), fc=color, ec=INK, lw=lw, joinstyle="round", zorder=3))  # fmt: skip
+        box(1.0 if side > 0 else -1.2, -0.28, 0.2, 0.56, 0.06, face, 3)  # an ear
+    box(-0.66, 0.94, 1.32, 0.3, 0.1, "#ffffff", 3)  # shoulders
+    box(-1.0, -0.78, 2.0, 1.56, 0.3, face, 4)  # head
     for side in (-1, 1):
-        ax.add_patch(Circle((cx + side * 0.42 * s, cy - 0.12 * s), 0.17 * s, fc="#ffffff", ec=INK, lw=lw * 0.9, zorder=5))  # fmt: skip
-        ax.plot([cx + side * 0.72 * s, cx + side * 0.2 * s], [cy - 0.5 * s, cy - 0.26 * s], color=INK, lw=lw * 1.3, solid_capstyle="round", zorder=6)  # fmt: skip
-    # with y downwards, the half of the ellipse at larger y is the lower one on the page: a grin
-    ax.add_patch(
-        Arc((cx, cy + 0.3 * s), 0.8 * s, 0.4 * s, theta1=0, theta2=180, color=INK, lw=lw, zorder=6)
-    )
+        ax.add_patch(Circle((cx + side * 0.4 * s, cy - 0.06 * s), 0.13 * s, fc="#ffffff", ec=INK, lw=lw, zorder=5))  # fmt: skip
+        ax.plot([cx + side * 0.62 * s, cx + side * 0.24 * s], [cy - 0.46 * s, cy - 0.33 * s], color=INK, lw=lw, solid_capstyle="round", zorder=6)  # fmt: skip
+    # with y downwards, the half of the ellipse at larger y is the lower one on the page: a smile
+    ax.add_patch(Arc((cx, cy + 0.3 * s), 0.56 * s, 0.26 * s, theta1=0, theta2=180, color=INK, lw=lw, zorder=6))  # fmt: skip
 
 
 def arrow(ax, a, b, **kw):
@@ -204,10 +172,9 @@ def arrow(ax, a, b, **kw):
     ax.annotate("", xy=b, xytext=a, arrowprops=style | kw, zorder=6)
 
 
-def main() -> None:
-    bs.apply()
-    adv = advance()
-    mark = F.coded(SCHEME, F.TH_SENTENCE)
+def chat(adv: float) -> None:
+    """Figure 1."""
+    mark = F.coded(SCHEME, REPLY)
     rows = boxes({"live": mark["live"], "replay": mark["replay"]}, adv)
     color = W.COLOR[SCHEME]
     label_w = len("Assistant: ") * adv
@@ -220,19 +187,18 @@ def main() -> None:
     y_replay = y_live + 4 * LINE + 0.74
     fig, ax = inch_canvas(bs.W2, y_replay + 4 * LINE + 0.1)
 
-    def chat(y, key, hot, answer):
-        lines = [
+    def lines(key, hot, answer):
+        return [
             ("User:", lambda x, yc: say(ax, x, yc, ASK)),
             ("Assistant:", lambda x, yc: tokens(ax, x + P, yc, rows[key], hot, color)),
             ("User:", lambda x, yc: say(ax, x, yc, PROBE)),
             ("Assistant:", lambda x, yc: say(ax, x, yc, answer, weight="bold")),
         ]
-        transcript(ax, cx, y, card_w, lines, label_w)
 
     say(ax, cx, y_live - 0.14, "Live: the tokens the model wrote", weight="bold")
-    chat(y_live, "live", mark["live_diff"], "live")
+    transcript(ax, cx, y_live, card_w, lines("live", mark["live_diff"], "live"), label_w)
     say(ax, cx, y_replay - 0.14, "Replay: the same text, tokenized again", weight="bold")
-    chat(y_replay, "replay", set(), "replay")
+    transcript(ax, cx, y_replay, card_w, lines("replay", set(), "replay"), label_w)
     # the model, beside the reply it wrote
     ry = y_live + 1.5 * LINE
     rx = x0 + ROBOT_W / 2
@@ -245,9 +211,39 @@ def main() -> None:
     arrow(ax, (ax_x, y_live + 4 * LINE + 0.05), (ax_x, y_replay - 0.3))
     say(ax, ax_x + 0.14, (y_live + 4 * LINE + y_replay - 0.25) / 2, "saved as text, loaded again")
     bs.save(fig, NAME)
-    print("live  ", "/".join(mark["live"]))
-    print("replay", "/".join(mark["replay"]))
+    print("figure 1, live  ", "/".join(mark["live"]))
+    print("figure 1, replay", "/".join(mark["replay"]))
+
+
+def four(adv: float) -> None:
+    """The four watermarks on one sentence, over their one replay."""
+    marks = {s: F.coded(s, F.TH_SENTENCE) for s in W.SCHEMES}
+    replays = {tuple(p["replay"]) for p in marks.values()}
+    assert len(replays) == 1, "one replay"
+    replay = list(replays.pop())
+    rows = boxes({**{s: p["live"] for s, p in marks.items()}, "replay": replay}, adv)
+    label_w = len("Watermark 1: ") * adv
+    card_w = PAD + label_w + max(b[1] for row in rows.values() for b in row) + P + PAD
+    x = (bs.W2 - card_w) / 2
+    y_live = 0.32
+    y_replay = y_live + len(marks) * LINE + 0.42
+    fig, ax = inch_canvas(bs.W2, y_replay + LINE + 0.1)
+
+    def line(key, hot, color):
+        return lambda lx, yc: tokens(ax, lx + P, yc, rows[key], hot, color)
+
+    say(ax, x, y_live - 0.14, "Live: one reply under each watermark", weight="bold")
+    live = [(W.NAME[s] + ":", line(s, p["live_diff"], W.COLOR[s])) for s, p in marks.items()]
+    transcript(ax, x, y_live, card_w, live, label_w)
+    say(ax, x, y_replay - 0.14, "Replay: the same text, tokenized again", weight="bold")
+    transcript(ax, x, y_replay, card_w, [("All four:", line("replay", set(), INK))], label_w)
+    bs.save(fig, FOUR)
+    for s, p in marks.items():
+        print(W.NAME[s], "/".join(p["live"]))
+    print("Replay", "/".join(replay))
 
 
 if __name__ == "__main__":
-    main()
+    bs.apply()
+    chat(advance())
+    four(advance())
