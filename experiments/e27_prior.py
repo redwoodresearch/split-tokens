@@ -209,8 +209,10 @@ def fig(d: R.Data, B: dict) -> None:
         bs.handle(F.WM, "o", "Token watermark", ls="-", ms=3.0, lw=1.1),
         bs.handle(F.ORANGE, "s", "Visible reference", hollow=True, ls="-", ms=3.0, lw=1.1),
     ]
-    hs += [bs.handle(cols.get(k, F.GREY), "o", "(c) Before any training" if not k else f"(c) {k:,} trained parameters", hollow=not k, ls="--" if not k else "-", ms=3.0, lw=1.1) for k in drawn]  # fmt: skip
-    bs.legend(fig, handles=hs, loc="outside lower center", ncol=3)
+    # two legends, each under the panels it belongs to (one legend of eight entries was hard to read)
+    hc = [bs.handle(cols.get(k, F.GREY), "o", "None" if not k else f"{k:,}", hollow=not k, ls="--" if not k else "-", ms=3.0, lw=1.1) for k in drawn]  # fmt: skip
+    bs.legend(fig, handles=hs, loc="outside lower left", ncol=1, title="Panels a and b")
+    bs.legend(fig, handles=hc, loc="outside lower right", ncol=3, title="Panel c: trained parameters")
     bs.title(fig, "Non-canonical tokens before and after training")
     bs.save(fig, "figJ8_wordsplit_prior")
 
