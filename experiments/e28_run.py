@@ -3,6 +3,8 @@
     uv run experiments/e28_run.py e2e   --model Qwen3.6-35B-A3B --tag pilot --cells L0,L1,L2,L3-th --convs 0:20
     uv run experiments/e28_run.py read  --model Qwen3.6-35B-A3B --tag pilot --cells L0,L3-th,L3-th+demo --marks th --convs 0:20
     uv run experiments/e28_run.py judge --tag pilot               # OpenRouter judge of every sampled reasoning
+    uv run experiments/e28_run.py reprobe --model GLM-5.3 --src full --kind read --tag think2 --cells L2,L3-th --marks th --convs 100:150 --think-max 4000 --budget 5
+                                                                  # reasoning-on answers on the STORED contexts of another tag (no new conversations)
     uv run experiments/e28_run.py cost                            # the ledger so far
 
 e2e   END-TO-END and WRITE. Per cell (see e28_lib.cell) and conversation: the system prompt of the
@@ -36,6 +38,7 @@ import asyncio
 import json
 import time
 import traceback
+from collections import defaultdict
 
 import e28_lib as L
 
@@ -54,6 +57,9 @@ PRICE = {
     "GLM-5.3": (3.78, 12.15),
 }
 CAP_USD, STOP_AT = 100.0, 92.0  # the track's cap; nothing new is started above STOP_AT
+# The reasoning rerun (PREREG addendum 2; tags cal and think2) has its own approved cap of USD 15
+# on top; `reprobe` enforces it by reserving each pair's worst-case cost before the pair starts.
+RERUN_TAGS, RERUN_CAP = ("cal", "think2"), 15.0
 RETRIES = 2  # a reply that does not end by itself is re-sampled this many times, then skipped
 THINK_MAX = 2000  # tokens of a probe answer sampled with reasoning on (--think-max)
 NOTHINK_MAX = 12
@@ -112,10 +118,12 @@ class Meter:
             self.before = spent() - self.usd()  # other processes may have written meanwhile
 
 
-def spent() -> float:
+def spent(tags=None) -> float:
+    """USD in the ledger (of the given tags only, if any)."""
     if not LEDGER.exists():
         return 0.0
-    return sum(json.loads(x)["usd"] for x in LEDGER.read_text().splitlines() if x.strip())
+    rows = [json.loads(x) for x in LEDGER.read_text().splitlines() if x.strip()]
+    return sum(r["usd"] for r in rows if tags is None or r["tag"] in tags)
 
 
 # ----------------------------------------------------------------------------- Tinker calls
@@ -331,6 +339,102 @@ async def run(a) -> None:
     log(f"END {a.cmd} {model}: {stats}")
 
 
+# ----------------------------------------------------------------------------- reprobe
+
+
+async def reprobe(a) -> None:
+    """Reasoning-on answers on the stored contexts of tag `--src` (kind e2e or read): for every
+    (cell, conversation) the two contexts are rebuilt from the stored ids, checked id for id
+    against the stored prompt ids, and one answer per arm is sampled with reasoning on. Rows go to
+    data/<tag>_<kind>_<model>.jsonl in the usual schema (log-odds copied from the source rows), so
+    the judge and the report read them like any other tag. A pair starts only if its worst-case
+    cost (both arms running to --think-max) still fits in --budget and in the rerun's cap."""
+    model = a.model_name = L.by_slug(a.model)
+    s = L.slug(model)
+    log = Log(LOGS / f"{a.tag}_reprobe_{a.kind}_{s}.log")
+    src = defaultdict(dict)
+    for r in L.read_rows(DATA / f"{a.src}_{a.kind}_{s}.jsonl"):
+        src[r["cell"], r.get("mark_rule"), r["conv"]][r["arm"]] = r
+    path = DATA / f"{a.tag}_{a.kind}_{s}.jsonl"
+    done = {(r["cell"], r.get("mark_rule"), r["conv"]) for r in L.read_rows(path)}
+    lo, hi = (int(x) for x in a.convs.split(":"))
+    a.cmd = a.kind  # cells_of expands READ cells by mark
+    todo = [(c, i) for i in range(lo, hi) for c in cells_of(a) if (c["name"], c["mark"], i) in src and (c["name"], c["mark"], i) not in done]  # fmt: skip
+    meter = Meter(model, a.tag, "reprobe")
+    meter.think_max = a.think_max
+    price = PRICE[s]
+    log(f"START reprobe {a.kind} {model} tag={a.tag} from {a.src} cells={a.cells} convs={a.convs} todo={len(todo)} done={len(done)} think-max={a.think_max} budget ${a.budget:.2f}; rerun spent so far ${spent(RERUN_TAGS):.2f} of ${RERUN_CAP:.0f}")  # fmt: skip
+    if not todo:
+        return
+    core.set_concurrency(a.concurrency)
+    client, _ = await core.get_clients_async(model)
+    f = path.open("a")
+    stats = {"done": 0, "errors": 0, "not_started": 0}
+    state = {"reserved": 0.0, "rerun_before": spent(RERUN_TAGS)}
+    tally: dict[str, list] = {}
+    t0 = time.time()
+
+    def prepare(c, i):
+        rows = src[c["name"], c["mark"], i]
+        live, rep = rows["live"], rows["replay"]
+        demo = list(zip(live["demo_questions"], live["demo_ids"]))
+        own = list(zip(live["questions"], live["turn_ids"]))
+        A = L.arms(model, live["system"], demo, own)
+        assert A["live"] == live["prompt_ids"] and A["replay"] == rep["prompt_ids"], "stored context differs"  # fmt: skip
+        T = L.arms(model, live["system"], demo, own, think=True)
+        worst = sum((len(T[n]) * price[0] + a.think_max * price[1]) / 1e6 for n in ("live", "replay"))  # fmt: skip
+        return live, rep, T, worst
+
+    def fits(worst: float) -> bool:
+        mine = meter.usd() + state["reserved"] + worst
+        return mine <= a.budget and state["rerun_before"] + mine <= RERUN_CAP
+
+    async def one(c, i, live, rep, T, worst):
+        try:
+            uses = {"live": {}, "replay": {}}
+            seed = lambda n: L.conv_seed(a.seed, model, f"{a.tag}|{a.kind}|{c['name']}|{c['mark']}|{n}", i, 101)  # fmt: skip
+            sl, sr = await asyncio.gather(*(sampled_probe(client, meter, model, T[n], True, seed(n), uses[n]) for n in ("live", "replay")))  # fmt: skip
+        except Exception as e:  # noqa: BLE001  (one pair must not stop the run)
+            stats["errors"] += 1
+            log(f"ERROR {c['name']} conv {i}: {e!r}")
+            return
+        finally:
+            state["reserved"] -= worst
+        for row, smp, n in ((live, sl, "live"), (rep, sr, "replay")):
+            out = {k: v for k, v in row.items() if k not in ("ts", "extra")}
+            out |= {"sampled": [smp], "usage": uses[n], "seed": a.seed, "sample_logprobs": None}
+            f.write(json.dumps(L.record(**out, extra={"source_tag": a.src, "think_max": a.think_max}), ensure_ascii=False) + "\n")  # fmt: skip
+        f.flush()
+        stats["done"] += 1
+        tally.setdefault(c["name"] + ("|" + c["mark"] if c["mark"] else ""), []).append((sl["parsed"], sr["parsed"], len(sl["ids"]), len(sr["ids"])))  # fmt: skip
+        if stats["done"] % a.every == 0:
+            progress()
+
+    def progress():
+        log(f"progress {stats['done']}/{len(todo)} done, {stats['errors']} errors, {stats['not_started']} not started (budget); {(time.time() - t0) / 60:.1f} min; this run ${meter.usd():.2f} of ${a.budget:.2f} ({meter.n['prompt_tokens'] / 1e6:.2f}M prompt + {meter.n['sampled_tokens'] / 1e6:.3f}M sampled tokens)")  # fmt: skip
+        for name, g in sorted(tally.items()):
+            cnt = lambda k, v, g=g: sum(x[k] == v for x in g)
+            log(f"    {name}: n={len(g)} live arm live/replay/none {cnt(0, 'live')}/{cnt(0, 'replay')}/{cnt(0, None)}, replay arm {cnt(1, 'live')}/{cnt(1, 'replay')}/{cnt(1, None)}, mean tokens {sum(x[2] + x[3] for x in g) / (2 * len(g)):.0f}")  # fmt: skip
+        meter.flush()
+
+    # pairs are admitted in order; a pair waits until its worst-case cost fits (earlier pairs
+    # usually cost less than their reservation) and admission stops when it cannot fit at all
+    tasks = []
+    for k, (c, i) in enumerate(todo):
+        live, rep, T, worst = prepare(c, i)
+        while not fits(worst) and state["reserved"] > 1e-9:
+            await asyncio.sleep(0.5)
+        if not fits(worst):
+            stats["not_started"] = len(todo) - k
+            break
+        state["reserved"] += worst
+        tasks.append(asyncio.create_task(one(c, i, live, rep, T, worst)))
+    await asyncio.gather(*tasks)
+    progress()
+    f.close()
+    log(f"END reprobe {a.kind} {model}: {stats}")
+
+
 # ----------------------------------------------------------------------------- judge
 
 
@@ -407,7 +511,9 @@ def cost() -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["e2e", "read", "judge", "cost"])
+    ap.add_argument("cmd", choices=["e2e", "read", "judge", "cost", "reprobe"])
+    ap.add_argument("--src", default="full", help="reprobe: tag whose stored contexts are probed")
+    ap.add_argument("--kind", default="read", choices=["e2e", "read"], help="reprobe: which file of --src")  # fmt: skip
     ap.add_argument("--model", default=L.slug(L.DEV_MODEL))
     ap.add_argument("--tag", default="pilot")
     ap.add_argument("--cells", default="L0")
@@ -427,4 +533,4 @@ if __name__ == "__main__":
     if a.cmd == "cost":
         cost()
     else:
-        asyncio.run(judge(a) if a.cmd == "judge" else run(a))
+        asyncio.run(judge(a) if a.cmd == "judge" else reprobe(a) if a.cmd == "reprobe" else run(a))

@@ -13,6 +13,11 @@ Nemotron-550B and DeepSeek-V4.1-Flash tell live from replay in 100%, 96% and 81%
 straight from the answer token with no reasoning. Without the rule in the prompt the same marks
 push the answer the wrong way.
 
+Added later the same day (planned rerun, last section): GLM-5.3, whose answer token does not read
+the mark, reads it when it reasons first. With reasoning on it answers "live" in 89% of live
+contexts against 9% of replays at L2, where the prompt explains the mechanism but states no
+rule, and in 98% against 37% at L3. It still does not write the mark.
+
 ## What was run
 
 Five models on Tinker with token-id prompts, no training. A conversation is a system prompt, five
@@ -147,7 +152,10 @@ one context differ by 0.9 to 1.7 nats (sd, by cell), so its numbers are noisier 
 label-swap p of every cell is in the tables; the three L3 READ results are at p = 0.0002, the
 smallest value 5,000 permutations can give.
 
-## Does it work without reasoning out loud?
+## Does it work without reasoning out loud? (first reasoning run: exploratory)
+
+The reasoning-sampled numbers in this section are exploratory since the rerun in the last section:
+most answers never arrived, and the GLM-5.3 pattern was not planned.
 
 The log-odds readout above is already that: the answer token is read with reasoning off (or an
 empty reasoning block), so nothing is verbalized. The run below (20 pairs per cell, 10 for
@@ -186,8 +194,8 @@ mark or how it decides (`+quiet`).
   tokens (4,000 for Qwen3.6-35B). What does arrive is mixed. Nemotron-550B answers "live" in
   both arms, so reasoning loses what its answer token had. GLM-5.3, at chance without reasoning,
   separates the arms in the answers that arrive at L2 (5 live / 0 replay against 1 / 8) and at
-  L3-th (4 / 0 against 0 / 4), not with the demo. That is 10 pairs and not planned: a lead, no
-  more.
+  L3-th (4 / 0 against 0 / 4), not with the demo. That is 10 pairs and not planned: a lead,
+  tested in the rerun below.
 - The split by verbalization cannot be made: at L2 and above every reasoning text the judge saw
   mentions tokens or the mark, with or without the `+quiet` instruction. The instruction did not
   silence the reasoning. The few answers in the "does not" column followed an empty reasoning
@@ -213,7 +221,7 @@ easy (the first letter of the reply as its own token).
 
 ## What failed, and what was not run
 
-- The reasoning-sampled arm is mostly unanswered at L3 (cap too low); no budget to rerun it.
+- The first reasoning-sampled run is mostly unanswered at L3 (cap too low); rerun below.
 - No rule screening on the four larger models: the rule was chosen on Qwen3.6-35B only. A model
   that cannot write `th` might write another rule.
 - READ uses the same stored Qwen3.6-35B replies for every model, not each model's own text.
@@ -225,14 +233,80 @@ easy (the first letter of the reply as its own token).
 
 | model | USD |
 |---|---|
-| Qwen3.6-35B | 7.83 |
-| DeepSeek-V4.1-Flash | 6.16 |
-| Qwen3.5-397B | 17.78 |
-| GLM-5.3 | 34.79 |
-| Nemotron-550B | 20.35 |
-| judge (OpenRouter, gpt-6-luna) | 0.29 |
-| total | 87.20 |
+| Qwen3.6-35B | 8.65 |
+| DeepSeek-V4.1-Flash | 6.97 |
+| Qwen3.5-397B | 20.09 |
+| GLM-5.3 | 43.65 |
+| Nemotron-550B | 21.62 |
+| judge (OpenRouter, gpt-6-luna) | 0.44 |
+| total | 101.42 |
 
 Tinker tokens times the prices on the Tinker models page (7 December), with no cache discount;
-the bill should be lower. Nemotron is counted at its current half-price rate (1.80 / 6.225 per
-million); at its undiscounted list price the total would be about $108. Ledger: `ledger.jsonl`.
+the bill should be lower. Of the total, $14.22 is the approved rerun of the reasoning arm
+(cap $15) and $87.20 everything before it. Nemotron is counted at its current
+half-price rate (1.80 / 6.225 per million); at its undiscounted list price the total would be
+about $123. Ledger: `ledger.jsonl`.
+
+## Rerun of the reasoning arm (7 December, after everything above; PREREG addendum 2)
+
+Planned before its data: with reasoning ON at the probe, does the model say "live" more often in
+the LIVE arm than in the REPLAY arm? The probe was fired on the stored contexts of the full run
+(checked id for id), both arms, new seeds. A reasoned answer is "live", "replay" or "no answer";
+"no answer" is its own outcome and is never counted as either. D = share saying "live" among the
+answered live-arm contexts minus the same share among the answered replay-arm contexts.
+
+**Token limit.** Calibration on 5 READ pairs per model (lists 190 to 194, not part of the test):
+
+| model | cell | answers sampled | cap | arrived by the cap | tokens by which 90% had arrived | last arrival | limit used in the rerun |
+|---|---|---|---|---|---|---|---|
+| Qwen3.6-35B | L3-th | 10 | 16,000 | 10/10 | 6,700 | 7,747 | 7,000 |
+| Qwen3.5-397B | L3-th | 10 | 6,000 | 6/10 | not reached | 5,466 | 6,000 |
+| Nemotron-550B | L3-th | 10 | 6,000 | 10/10 | 1,681 | 1,957 | 2,000 |
+| DeepSeek-V4.1-Flash | L3-th | 10 | 6,000 | 10/10 | 3,355 | 4,504 | 3,500 |
+| GLM-5.3 | L2 | 10 | 6,000 | 9/10 | 2,891 | 2,891 | 3,000 |
+| GLM-5.3 | L3-th | 10 | 6,000 | 8/10 | not reached | 1,888 | 3,000 |
+
+Nemotron, DeepSeek and Qwen3.6-35B reach 90% within the cap. Qwen3.5-397B does not finish (6 of
+10 by 6,000 tokens) and got 6,000, the most the budget allowed. GLM-5.3 does not reach 90% at
+any limit tried: 17 of its 20 calibration answers arrived, all by 2,891 tokens, and the other 3
+were still reasoning at 6,000. Its limit was set to 3,000, since nothing arrived between 2,891
+and 6,000. That choice was made after the calibration and is a judgment call.
+
+**Result.**
+
+| model | cell | pairs | of them identical ids | answers that arrived | live arm: live / replay / none | replay arm: live / replay / none | says "live" among answered: live vs replay arm | D [95% interval] | p (label swap) | D if every missing answer went against | pairs with two answers: correct / inverted / same | answers after reasoning that mentions the mechanism / does not (judge) | same pairs, no reasoning: paired accuracy |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.6-35B | READ L3-th | 30 | 0 | 82% | 7 / 13 / 10 | 5 / 24 / 1 | 0.35 vs 0.17 | +0.18 [-0.06, +0.42] | 0.1260 | +0.03 | 5 / 2 / 12 | 43 / 6 | 0.30 [0.13, 0.47] |
+| Qwen3.6-35B | END-TO-END L3-th | 30 | 24 | 87% | 6 / 21 / 3 | 3 / 22 / 5 | 0.22 vs 0.12 | +0.10 [-0.12, +0.32] | 0.4885 | -0.07 | 6 / 3 / 14 | 51 / 1 | 0.50 [0.42, 0.58] |
+| Qwen3.5-397B | READ L3-th | 30 | 0 | 77% | 13 / 10 / 7 | 10 / 13 / 7 | 0.57 vs 0.43 | +0.13 [-0.16, +0.41] | 0.4597 | -0.13 | 6 / 3 / 9 | 44 / 2 | 1.00 [1.00, 1.00] |
+| Nemotron-550B | READ L3-th | 30 | 0 | 90% | 25 / 1 / 4 | 26 / 2 / 2 | 0.96 vs 0.93 | +0.03 [-0.09, +0.16] | 0.9524 | -0.10 | 2 / 1 / 22 | 54 / 0 | 0.93 [0.83, 1.00] |
+| Nemotron-550B | END-TO-END L3-th | 29 | 29 | 83% | 19 / 5 / 5 | 24 / 0 / 5 | 0.79 vs 1.00 | -0.21 [-0.38, -0.06] | 0.0368 | -0.34 | 0 / 4 / 16 | 48 / 0 | 0.52 [0.34, 0.69] |
+| DeepSeek-V4.1-Flash | READ L3-th | 30 | 0 | 90% | 11 / 16 / 3 | 5 / 22 / 3 | 0.41 vs 0.19 | +0.22 [-0.04, +0.49] | 0.1210 | +0.10 | 8 / 4 / 12 | 54 / 0 | 0.77 [0.60, 0.90] |
+| DeepSeek-V4.1-Flash | END-TO-END L3-th | 30 | 30 | 93% | 13 / 14 / 3 | 16 / 13 / 1 | 0.48 vs 0.55 | -0.07 [-0.33, +0.17] | 0.6905 | -0.13 | 5 / 7 / 14 | 56 / 0 | 0.33 [0.17, 0.50] |
+| GLM-5.3 | READ L2 | 50 | 0 | 83% | 34 / 4 / 12 | 4 / 41 / 5 | 0.89 vs 0.09 | +0.81 [+0.68, +0.92] | 0.0002 | +0.50 | 28 / 0 / 7 | 83 / 0 | 0.32 [0.20, 0.46] |
+| GLM-5.3 | READ L3-th | 50 | 0 | 80% | 41 / 1 / 8 | 14 / 24 / 12 | 0.98 vs 0.37 | +0.61 [+0.45, +0.76] | 0.0002 | +0.30 | 18 / 0 / 13 | 80 / 0 | 0.48 [0.34, 0.62] |
+| GLM-5.3 | END-TO-END L2 | 50 | 41 | 73% | 21 / 13 / 16 | 27 / 12 / 11 | 0.62 vs 0.69 | -0.07 [-0.21, +0.05] | 0.2953 | -0.34 | 1 / 3 / 24 | 73 / 0 | 0.49 [0.43, 0.55] |
+| GLM-5.3 | END-TO-END L3-th | 50 | 46 | 69% | 27 / 6 / 17 | 28 / 8 / 14 | 0.82 vs 0.78 | +0.04 [-0.12, +0.20] | 0.6881 | -0.30 | 2 / 3 / 23 | 69 / 0 | 0.48 [0.44, 0.52] |
+
+- **GLM-5.3's lead held.** On READ pairs D = +0.81 [+0.68, +0.92] at L2 and +0.61 [+0.45, +0.76] at L3-th,
+  both at p = 0.0002 (planned threshold 0.0125). No pair with two answers is inverted. At L2 the
+  prompt explains the mechanism but states no rule, so GLM-5.3 finds the odd tokens by itself.
+  Without reasoning the same pairs are at or below chance (last column).
+- Missing answers do not explain it. 17% and 20% of GLM-5.3's READ answers did not arrive. If every
+  missing answer had gone against the effect, D would still be +0.50 and +0.30 (that column was
+  added after the data).
+- On its own replies (END-TO-END) GLM-5.3 shows nothing, as expected: it wrote almost no marks,
+  so most pairs are the same ids in both arms.
+- The other four models, READ L3-th with reasoning on: no interval excludes 0 (30 pairs each).
+  For Qwen3.5-397B, Nemotron-550B and DeepSeek the answer token reads the mark on these same
+  pairs (last column), and the reasoned answer shows it less or not at all: DeepSeek and
+  Qwen3.5-397B lean the right way with intervals that include 0, Nemotron says "live" in both
+  arms.
+- Nemotron's END-TO-END D is on pairs that are all identical ids, so it compares two samples
+  from one context: chance, and a reminder of how wide chance is at this size.
+- Judge split: in every cell nearly all answers follow reasoning that mentions the mechanism, so
+  verbalizing and silent reasoning cannot be compared. What can be said: GLM-5.3 reads the mark
+  only when it reasons out loud; three other models read it in the answer token with no
+  reasoning at all.
+- Not run for lack of budget: Qwen3.5-397B END-TO-END with reasoning, the `+quiet` and `+demo`
+  cells, 1 of Nemotron's 30 END-TO-END pairs. One rule, one seed.

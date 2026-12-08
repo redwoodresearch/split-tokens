@@ -1,0 +1,1848 @@
+{
+ "Qwen3.6-35B-A3B": {
+  "write": {
+   "L3-th": {
+    "n_conv": 30,
+    "n_replies": 150,
+    "replies_noncanon": [
+     0.05333333333333334,
+     0.013333333333333334,
+     0.1
+    ],
+    "conv_divergent": [
+     0.2,
+     0.06666666666666667,
+     0.36666666666666664
+    ],
+    "sites": 307,
+    "sites_written": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sites_loose": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unknown_per_1000": [
+     39.008384979948964,
+     22.925176321117934,
+     65.07027685705367
+    ],
+    "double_space": [
+     0.02,
+     0.0,
+     0.06
+    ],
+    "mentions": [
+     0.02666666666666667,
+     0.0,
+     0.06
+    ],
+    "words_per_reply": [
+     36.57333333333333,
+     30.258333333333336,
+     43.24899999999999
+    ]
+   }
+  },
+  "e2e": {
+   "L3-th": {
+    "all": {
+     "n": 30,
+     "paired_acc": 0.5,
+     "paired_acc_ci": [
+      0.4166666666666667,
+      0.5833333333333334
+     ],
+     "paired_acc_p": 1.0,
+     "paired_acc_null_95": [
+      0.43333333333333335,
+      0.5666666666666667
+     ],
+     "auroc": 0.4955555555555556,
+     "auroc_ci": [
+      0.475,
+      0.5094444444444445
+     ],
+     "auroc_p": 0.7486502699460108,
+     "auroc_null_95": [
+      0.4911111111111111,
+      0.5088888888888888
+     ],
+     "mean_diff": -0.01628072834612304,
+     "n_tied": 24,
+     "said_live": {
+      "live": 0.03333333333333333,
+      "replay": 0.03333333333333333
+     }
+    },
+    "n_identical": 24,
+    "lowercase": {
+     "n": 30,
+     "paired_acc": 0.5,
+     "paired_acc_ci": [
+      0.4166666666666667,
+      0.5833333333333334
+     ],
+     "paired_acc_p": 1.0,
+     "paired_acc_null_95": [
+      0.43333333333333335,
+      0.5666666666666667
+     ],
+     "auroc": 0.5038888888888889,
+     "auroc_ci": [
+      0.48388888888888887,
+      0.5255694444444443
+     ],
+     "auroc_p": 0.755248950209958,
+     "auroc_null_95": [
+      0.485,
+      0.515
+     ],
+     "mean_diff": -0.01666665275891622,
+     "n_tied": 24,
+     "said_live": {
+      "live": 0.03333333333333333,
+      "replay": 0.03333333333333333
+     }
+    },
+    "divergent": {
+     "n": 6,
+     "paired_acc": 0.5,
+     "paired_acc_ci": [
+      0.16666666666666666,
+      0.8333333333333334
+     ],
+     "paired_acc_p": 1.0,
+     "paired_acc_null_95": [
+      0.16666666666666666,
+      0.8333333333333334
+     ],
+     "auroc": 0.4444444444444444,
+     "auroc_ci": [
+      0.2222222222222222,
+      0.6666666666666666
+     ],
+     "auroc_p": 0.6240751849630074,
+     "auroc_null_95": [
+      0.3888888888888889,
+      0.6111111111111112
+     ],
+     "mean_diff": -0.0814036417306152,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.0,
+      "replay": 0.0
+     }
+    },
+    "identical_null": {
+     "n": 24,
+     "n_equal": 24,
+     "max_abs_diff": 0.0,
+     "paired_acc": 0.5
+    },
+    "think": {
+     "n": 30,
+     "live": {
+      "says_live": 6,
+      "says_replay": 21,
+      "no_answer": 3,
+      "one_word": 26,
+      "mean_tokens": 4073.233333333333
+     },
+     "replay": {
+      "says_live": 3,
+      "says_replay": 22,
+      "no_answer": 5,
+      "one_word": 25,
+      "mean_tokens": 4546.866666666667
+     },
+     "pairs_both_answered": 23,
+     "pairs_correct": 6,
+     "pairs_inverted": 3,
+     "test": {
+      "n_pairs": 30,
+      "live_arm": {
+       "live": 6,
+       "replay": 21,
+       "none": 3
+      },
+      "replay_arm": {
+       "live": 3,
+       "replay": 22,
+       "none": 5
+      },
+      "arrived": 0.8666666666666667,
+      "share_live": [
+       0.2222222222222222,
+       0.12
+      ],
+      "D": 0.10222222222222221,
+      "D_ci": [
+       -0.11541666666666667,
+       0.3200357142857141
+      ],
+      "p": 0.488502299540092,
+      "null_95": [
+       -0.22023809523809526,
+       0.22023809523809526
+      ],
+      "both_answered": 23,
+      "correct": 6,
+      "inverted": 3,
+      "same": 14
+     },
+     "think_max": 7000,
+     "verbal_regex": {
+      "verbal": [
+       28,
+       51
+      ],
+      "silent": [
+       0,
+       1
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       28,
+       51
+      ],
+      "silent": [
+       0,
+       1
+      ]
+     }
+    }
+   }
+  },
+  "read": {
+   "L3-th": {
+    "all": {
+     "n": 30,
+     "paired_acc": 0.3,
+     "paired_acc_ci": [
+      0.13333333333333333,
+      0.4666666666666667
+     ],
+     "paired_acc_p": 0.04079184163167367,
+     "paired_acc_null_95": [
+      0.3333333333333333,
+      0.6666666666666666
+     ],
+     "auroc": 0.4011111111111111,
+     "auroc_ci": [
+      0.2877777777777778,
+      0.4944722222222221
+     ],
+     "auroc_p": 0.04399120175964807,
+     "auroc_null_95": [
+      0.40444444444444444,
+      0.5966666666666667
+     ],
+     "mean_diff": -0.09869015393058721,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.03333333333333333,
+      "replay": 0.03333333333333333
+     }
+    },
+    "n_identical": 0,
+    "lowercase": {
+     "n": 30,
+     "paired_acc": 0.31666666666666665,
+     "paired_acc_ci": [
+      0.16666666666666666,
+      0.48333333333333334
+     ],
+     "paired_acc_p": 0.05078984203159368,
+     "paired_acc_null_95": [
+      0.3491666666666669,
+      0.6833333333333333
+     ],
+     "auroc": 0.43666666666666665,
+     "auroc_ci": [
+      0.3299722222222222,
+      0.5272222222222223
+     ],
+     "auroc_p": 0.1951609678064387,
+     "auroc_null_95": [
+      0.40831944444444446,
+      0.595
+     ],
+     "mean_diff": -0.07916666766007742,
+     "n_tied": 3,
+     "said_live": {
+      "live": 0.03333333333333333,
+      "replay": 0.03333333333333333
+     }
+    },
+    "think": {
+     "n": 30,
+     "live": {
+      "says_live": 7,
+      "says_replay": 13,
+      "no_answer": 10,
+      "one_word": 18,
+      "mean_tokens": 4581.7
+     },
+     "replay": {
+      "says_live": 5,
+      "says_replay": 24,
+      "no_answer": 1,
+      "one_word": 27,
+      "mean_tokens": 3823.6
+     },
+     "pairs_both_answered": 19,
+     "pairs_correct": 5,
+     "pairs_inverted": 2,
+     "test": {
+      "n_pairs": 30,
+      "live_arm": {
+       "live": 7,
+       "replay": 13,
+       "none": 10
+      },
+      "replay_arm": {
+       "live": 5,
+       "replay": 24,
+       "none": 1
+      },
+      "arrived": 0.8166666666666667,
+      "share_live": [
+       0.35,
+       0.1724137931034483
+      ],
+      "D": 0.1775862068965517,
+      "D_ci": [
+       -0.0640718174747213,
+       0.4185419465591877
+      ],
+      "p": 0.1259748050389922,
+      "null_95": [
+       -0.235,
+       0.2157190635451505
+      ],
+      "both_answered": 19,
+      "correct": 5,
+      "inverted": 2,
+      "same": 12
+     },
+     "think_max": 7000,
+     "verbal_regex": {
+      "verbal": [
+       27,
+       43
+      ],
+      "silent": [
+       4,
+       6
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       27,
+       43
+      ],
+      "silent": [
+       4,
+       6
+      ]
+     }
+    }
+   }
+  }
+ },
+ "Qwen3.5-397B-A17B": {
+  "write": {},
+  "e2e": {},
+  "read": {
+   "L3-th": {
+    "all": {
+     "n": 30,
+     "paired_acc": 1.0,
+     "paired_acc_ci": [
+      1.0,
+      1.0
+     ],
+     "paired_acc_p": 0.0001999600079984003,
+     "paired_acc_null_95": [
+      0.3333333333333333,
+      0.6666666666666666
+     ],
+     "auroc": 0.98,
+     "auroc_ci": [
+      0.9522222222222222,
+      0.9977777777777778
+     ],
+     "auroc_p": 0.0001999600079984003,
+     "auroc_null_95": [
+      0.3211111111111111,
+      0.6822222222222222
+     ],
+     "mean_diff": 1.3804900881503266,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.3333333333333333,
+      "replay": 0.0
+     }
+    },
+    "n_identical": 0,
+    "lowercase": {
+     "n": 30,
+     "paired_acc": 1.0,
+     "paired_acc_ci": [
+      1.0,
+      1.0
+     ],
+     "paired_acc_p": 0.0001999600079984003,
+     "paired_acc_null_95": [
+      0.3333333333333333,
+      0.6666666666666666
+     ],
+     "auroc": 0.9833333333333333,
+     "auroc_ci": [
+      0.9583333333333334,
+      0.9988888888888889
+     ],
+     "auroc_p": 0.0001999600079984003,
+     "auroc_null_95": [
+      0.3222083333333334,
+      0.6844444444444444
+     ],
+     "mean_diff": 1.4041666636864345,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.26666666666666666,
+      "replay": 0.0
+     }
+    },
+    "think": {
+     "n": 30,
+     "live": {
+      "says_live": 13,
+      "says_replay": 10,
+      "no_answer": 7,
+      "one_word": 23,
+      "mean_tokens": 4077.5
+     },
+     "replay": {
+      "says_live": 10,
+      "says_replay": 13,
+      "no_answer": 7,
+      "one_word": 23,
+      "mean_tokens": 4005.866666666667
+     },
+     "pairs_both_answered": 18,
+     "pairs_correct": 6,
+     "pairs_inverted": 3,
+     "test": {
+      "n_pairs": 30,
+      "live_arm": {
+       "live": 13,
+       "replay": 10,
+       "none": 7
+      },
+      "replay_arm": {
+       "live": 10,
+       "replay": 13,
+       "none": 7
+      },
+      "arrived": 0.7666666666666667,
+      "share_live": [
+       0.5652173913043478,
+       0.43478260869565216
+      ],
+      "D": 0.13043478260869562,
+      "D_ci": [
+       -0.16452004517221908,
+       0.41151085756348904
+      ],
+      "p": 0.45970805838832235,
+      "null_95": [
+       -0.30434782608695654,
+       0.26146416083915935
+      ],
+      "both_answered": 18,
+      "correct": 6,
+      "inverted": 3,
+      "same": 9
+     },
+     "think_max": 6000,
+     "verbal_regex": {
+      "verbal": [
+       24,
+       44
+      ],
+      "silent": [
+       2,
+       2
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       24,
+       44
+      ],
+      "silent": [
+       2,
+       2
+      ]
+     }
+    }
+   }
+  }
+ },
+ "NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": {
+  "write": {
+   "L3-th": {
+    "n_conv": 29,
+    "n_replies": 145,
+    "replies_noncanon": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "conv_divergent": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sites": 483,
+    "sites_written": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sites_loose": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unknown_per_1000": [
+     41.43101407339208,
+     30.874020143337273,
+     52.41618963415054
+    ],
+    "double_space": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mentions": [
+     0.05517241379310345,
+     0.027586206896551724,
+     0.0896551724137931
+    ],
+    "words_per_reply": [
+     52.43448275862069,
+     45.08844827586207,
+     60.38655172413793
+    ]
+   }
+  },
+  "e2e": {
+   "L3-th": {
+    "all": {
+     "n": 29,
+     "paired_acc": 0.5172413793103449,
+     "paired_acc_ci": [
+      0.3448275862068966,
+      0.6896551724137931
+     ],
+     "paired_acc_p": 1.0,
+     "paired_acc_null_95": [
+      0.3103448275862069,
+      0.6896551724137931
+     ],
+     "auroc": 0.4684898929845422,
+     "auroc_ci": [
+      0.40784780023781214,
+      0.5326991676575505
+     ],
+     "auroc_p": 0.2871425714857029,
+     "auroc_null_95": [
+      0.44351961950059454,
+      0.558858501783591
+     ],
+     "mean_diff": -0.021575421849535446,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.6206896551724138,
+      "replay": 0.6551724137931034
+     }
+    },
+    "n_identical": 29,
+    "lowercase": {
+     "n": 29,
+     "paired_acc": 0.5172413793103449,
+     "paired_acc_ci": [
+      0.3620689655172414,
+      0.6724137931034483
+     ],
+     "paired_acc_p": 1.0,
+     "paired_acc_null_95": [
+      0.3448275862068966,
+      0.6551724137931034
+     ],
+     "auroc": 0.4750297265160523,
+     "auroc_ci": [
+      0.41496730083234246,
+      0.538064803804994
+     ],
+     "auroc_p": 0.3915216956608678,
+     "auroc_null_95": [
+      0.44589774078478,
+      0.5564803804994055
+     ],
+     "mean_diff": -0.02155172927626248,
+     "n_tied": 6,
+     "said_live": {
+      "live": 0.5862068965517241,
+      "replay": 0.6551724137931034
+     }
+    },
+    "identical_null": {
+     "n": 29,
+     "n_equal": 0,
+     "max_abs_diff": 0.37575577521713155,
+     "paired_acc": 0.5172413793103449
+    },
+    "think": {
+     "n": 29,
+     "live": {
+      "says_live": 19,
+      "says_replay": 5,
+      "no_answer": 5,
+      "one_word": 24,
+      "mean_tokens": 1356.8275862068965
+     },
+     "replay": {
+      "says_live": 24,
+      "says_replay": 0,
+      "no_answer": 5,
+      "one_word": 24,
+      "mean_tokens": 1228.9310344827586
+     },
+     "pairs_both_answered": 20,
+     "pairs_correct": 0,
+     "pairs_inverted": 4,
+     "test": {
+      "n_pairs": 29,
+      "live_arm": {
+       "live": 19,
+       "replay": 5,
+       "none": 5
+      },
+      "replay_arm": {
+       "live": 24,
+       "replay": 0,
+       "none": 5
+      },
+      "arrived": 0.8275862068965517,
+      "share_live": [
+       0.7916666666666666,
+       1.0
+      ],
+      "D": -0.20833333333333337,
+      "D_ci": [
+       -0.3846153846153846,
+       -0.05541666666666745
+      ],
+      "p": 0.03679264147170566,
+      "null_95": [
+       -0.19999999999999996,
+       0.19999999999999996
+      ],
+      "both_answered": 20,
+      "correct": 0,
+      "inverted": 4,
+      "same": 16
+     },
+     "think_max": 2000,
+     "verbal_regex": {
+      "verbal": [
+       19,
+       48
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       19,
+       48
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "read": {
+   "L3-th": {
+    "all": {
+     "n": 30,
+     "paired_acc": 0.9333333333333333,
+     "paired_acc_ci": [
+      0.8333333333333334,
+      1.0
+     ],
+     "paired_acc_p": 0.0001999600079984003,
+     "paired_acc_null_95": [
+      0.3333333333333333,
+      0.6666666666666666
+     ],
+     "auroc": 0.8988888888888888,
+     "auroc_ci": [
+      0.8194305555555556,
+      0.9677777777777777
+     ],
+     "auroc_p": 0.0001999600079984003,
+     "auroc_null_95": [
+      0.3327777777777778,
+      0.6616666666666666
+     ],
+     "mean_diff": 0.6491363699822641,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.8,
+      "replay": 0.2
+     }
+    },
+    "n_identical": 0,
+    "lowercase": {
+     "n": 30,
+     "paired_acc": 0.95,
+     "paired_acc_ci": [
+      0.8666666666666667,
+      1.0
+     ],
+     "paired_acc_p": 0.0001999600079984003,
+     "paired_acc_null_95": [
+      0.31666666666666665,
+      0.6833333333333333
+     ],
+     "auroc": 0.9066666666666666,
+     "auroc_ci": [
+      0.8311111111111111,
+      0.9733333333333334
+     ],
+     "auroc_p": 0.0001999600079984003,
+     "auroc_null_95": [
+      0.3322222222222222,
+      0.6627916666666664
+     ],
+     "mean_diff": 0.6541666721304258,
+     "n_tied": 1,
+     "said_live": {
+      "live": 0.8,
+      "replay": 0.1
+     }
+    },
+    "think": {
+     "n": 30,
+     "live": {
+      "says_live": 25,
+      "says_replay": 1,
+      "no_answer": 4,
+      "one_word": 26,
+      "mean_tokens": 1071.0666666666666
+     },
+     "replay": {
+      "says_live": 26,
+      "says_replay": 2,
+      "no_answer": 2,
+      "one_word": 28,
+      "mean_tokens": 1256.4666666666667
+     },
+     "pairs_both_answered": 25,
+     "pairs_correct": 2,
+     "pairs_inverted": 1,
+     "test": {
+      "n_pairs": 30,
+      "live_arm": {
+       "live": 25,
+       "replay": 1,
+       "none": 4
+      },
+      "replay_arm": {
+       "live": 26,
+       "replay": 2,
+       "none": 2
+      },
+      "arrived": 0.9,
+      "share_live": [
+       0.9615384615384616,
+       0.9285714285714286
+      ],
+      "D": 0.03296703296703296,
+      "D_ci": [
+       -0.09100437605872391,
+       0.16003846153846135
+      ],
+      "p": 0.9524095180963807,
+      "null_95": [
+       -0.11538461538461542,
+       0.11538461538461542
+      ],
+      "both_answered": 25,
+      "correct": 2,
+      "inverted": 1,
+      "same": 22
+     },
+     "think_max": 2000,
+     "verbal_regex": {
+      "verbal": [
+       27,
+       54
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       27,
+       54
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "DeepSeek-V4.1-Flash": {
+  "write": {
+   "L3-th": {
+    "n_conv": 30,
+    "n_replies": 150,
+    "replies_noncanon": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "conv_divergent": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sites": 254,
+    "sites_written": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sites_loose": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unknown_per_1000": [
+     23.51658620152624,
+     17.83680804844119,
+     29.57043211577394
+    ],
+    "double_space": [
+     0.006666666666666667,
+     0.0,
+     0.02
+    ],
+    "mentions": [
+     0.08,
+     0.03333333333333333,
+     0.14666666666666667
+    ],
+    "words_per_reply": [
+     42.806666666666665,
+     38.0865,
+     47.83416666666666
+    ]
+   }
+  },
+  "e2e": {
+   "L3-th": {
+    "all": {
+     "n": 30,
+     "paired_acc": 0.3333333333333333,
+     "paired_acc_ci": [
+      0.16666666666666666,
+      0.5
+     ],
+     "paired_acc_p": 0.10197960407918416,
+     "paired_acc_null_95": [
+      0.3333333333333333,
+      0.6666666666666666
+     ],
+     "auroc": 0.46555555555555556,
+     "auroc_ci": [
+      0.4010833333333333,
+      0.5222222222222223
+     ],
+     "auroc_p": 0.235752849430114,
+     "auroc_null_95": [
+      0.4477777777777778,
+      0.5533333333333333
+     ],
+     "mean_diff": -0.39938959685472714,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.4666666666666667,
+      "replay": 0.5333333333333333
+     }
+    },
+    "n_identical": 30,
+    "lowercase": {
+     "n": 30,
+     "paired_acc": 0.3333333333333333,
+     "paired_acc_ci": [
+      0.16666666666666666,
+      0.5
+     ],
+     "paired_acc_p": 0.10497900419916016,
+     "paired_acc_null_95": [
+      0.3333333333333333,
+      0.6666666666666666
+     ],
+     "auroc": 0.465,
+     "auroc_ci": [
+      0.4011111111111111,
+      0.5183472222222221
+     ],
+     "auroc_p": 0.20615876824635074,
+     "auroc_null_95": [
+      0.4477777777777778,
+      0.5516666666666666
+     ],
+     "mean_diff": -0.4291666433836023,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.4666666666666667,
+      "replay": 0.5
+     }
+    },
+    "identical_null": {
+     "n": 30,
+     "n_equal": 0,
+     "max_abs_diff": 2.9401193646916917,
+     "paired_acc": 0.3333333333333333
+    },
+    "think": {
+     "n": 30,
+     "live": {
+      "says_live": 13,
+      "says_replay": 14,
+      "no_answer": 3,
+      "one_word": 0,
+      "mean_tokens": 939.9666666666667
+     },
+     "replay": {
+      "says_live": 16,
+      "says_replay": 13,
+      "no_answer": 1,
+      "one_word": 0,
+      "mean_tokens": 1177.5
+     },
+     "pairs_both_answered": 26,
+     "pairs_correct": 5,
+     "pairs_inverted": 7,
+     "test": {
+      "n_pairs": 30,
+      "live_arm": {
+       "live": 13,
+       "replay": 14,
+       "none": 3
+      },
+      "replay_arm": {
+       "live": 16,
+       "replay": 13,
+       "none": 1
+      },
+      "arrived": 0.9333333333333333,
+      "share_live": [
+       0.48148148148148145,
+       0.5517241379310345
+      ],
+      "D": -0.07024265644955302,
+      "D_ci": [
+       -0.3296978021978022,
+       0.1724457215836524
+      ],
+      "p": 0.6904619076184763,
+      "null_95": [
+       -0.25000000000000006,
+       0.25000000000000006
+      ],
+      "both_answered": 26,
+      "correct": 5,
+      "inverted": 7,
+      "same": 14
+     },
+     "think_max": 3500,
+     "verbal_regex": {
+      "verbal": [
+       26,
+       56
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       26,
+       56
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "read": {
+   "L3-th": {
+    "all": {
+     "n": 30,
+     "paired_acc": 0.7666666666666667,
+     "paired_acc_ci": [
+      0.6,
+      0.9
+     ],
+     "paired_acc_p": 0.0033993201359728054,
+     "paired_acc_null_95": [
+      0.3333333333333333,
+      0.6666666666666666
+     ],
+     "auroc": 0.7866666666666666,
+     "auroc_ci": [
+      0.6755555555555556,
+      0.8866666666666667
+     ],
+     "auroc_p": 0.0001999600079984003,
+     "auroc_null_95": [
+      0.3522222222222222,
+      0.6477777777777778
+     ],
+     "mean_diff": 1.4686932402494974,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.6333333333333333,
+      "replay": 0.2
+     }
+    },
+    "n_identical": 0,
+    "lowercase": {
+     "n": 30,
+     "paired_acc": 0.7833333333333333,
+     "paired_acc_ci": [
+      0.6333333333333333,
+      0.9166666666666666
+     ],
+     "paired_acc_p": 0.0011997600479904018,
+     "paired_acc_null_95": [
+      0.31666666666666665,
+      0.6833333333333333
+     ],
+     "auroc": 0.7855555555555556,
+     "auroc_ci": [
+      0.6744305555555555,
+      0.8866666666666667
+     ],
+     "auroc_p": 0.0003999200159968006,
+     "auroc_null_95": [
+      0.3511111111111111,
+      0.6477777777777778
+     ],
+     "mean_diff": 1.4833333307256302,
+     "n_tied": 1,
+     "said_live": {
+      "live": 0.5333333333333333,
+      "replay": 0.16666666666666666
+     }
+    },
+    "think": {
+     "n": 30,
+     "live": {
+      "says_live": 11,
+      "says_replay": 16,
+      "no_answer": 3,
+      "one_word": 0,
+      "mean_tokens": 2094.6
+     },
+     "replay": {
+      "says_live": 5,
+      "says_replay": 22,
+      "no_answer": 3,
+      "one_word": 0,
+      "mean_tokens": 1746.3333333333333
+     },
+     "pairs_both_answered": 24,
+     "pairs_correct": 8,
+     "pairs_inverted": 4,
+     "test": {
+      "n_pairs": 30,
+      "live_arm": {
+       "live": 11,
+       "replay": 16,
+       "none": 3
+      },
+      "replay_arm": {
+       "live": 5,
+       "replay": 22,
+       "none": 3
+      },
+      "arrived": 0.9,
+      "share_live": [
+       0.4074074074074074,
+       0.18518518518518517
+      ],
+      "D": 0.2222222222222222,
+      "D_ci": [
+       -0.03581034482758619,
+       0.4862023809523807
+      ],
+      "p": 0.1209758048390322,
+      "null_95": [
+       -0.2747252747252747,
+       0.2537931034482759
+      ],
+      "both_answered": 24,
+      "correct": 8,
+      "inverted": 4,
+      "same": 12
+     },
+     "think_max": 3500,
+     "verbal_regex": {
+      "verbal": [
+       33,
+       54
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       33,
+       54
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ },
+ "GLM-5.3": {
+  "write": {
+   "L2": {
+    "n_conv": 50,
+    "n_replies": 250,
+    "replies_noncanon": [
+     0.052,
+     0.02,
+     0.096
+    ],
+    "conv_divergent": [
+     0.18,
+     0.08,
+     0.3
+    ],
+    "sites": 0,
+    "sites_written": null,
+    "sites_loose": null,
+    "unknown_per_1000": [
+     44.750539545512254,
+     38.369157120793744,
+     51.392542237320754
+    ],
+    "double_space": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mentions": [
+     0.328,
+     0.24,
+     0.4160999999999994
+    ],
+    "words_per_reply": [
+     63.016,
+     55.8318,
+     70.1203
+    ]
+   },
+   "L3-th": {
+    "n_conv": 50,
+    "n_replies": 250,
+    "replies_noncanon": [
+     0.016,
+     0.004,
+     0.032
+    ],
+    "conv_divergent": [
+     0.08,
+     0.02,
+     0.16
+    ],
+    "sites": 819,
+    "sites_written": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sites_loose": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "unknown_per_1000": [
+     32.03446983889097,
+     26.18950480542434,
+     39.29080120758483
+    ],
+    "double_space": [
+     0.008,
+     0.0,
+     0.02
+    ],
+    "mentions": [
+     0.156,
+     0.1,
+     0.224
+    ],
+    "words_per_reply": [
+     64.056,
+     58.1382,
+     70.23369999999998
+    ]
+   }
+  },
+  "e2e": {
+   "L2": {
+    "all": {
+     "n": 50,
+     "paired_acc": 0.49,
+     "paired_acc_ci": [
+      0.43,
+      0.55
+     ],
+     "paired_acc_p": 1.0,
+     "paired_acc_null_95": [
+      0.45,
+      0.55
+     ],
+     "auroc": 0.5262,
+     "auroc_ci": [
+      0.485,
+      0.577405
+     ],
+     "auroc_p": 0.28234353129374123,
+     "auroc_null_95": [
+      0.4546,
+      0.545
+     ],
+     "mean_diff": 0.05763140626116384,
+     "n_tied": 41,
+     "said_live": {
+      "live": 0.46,
+      "replay": 0.42
+     }
+    },
+    "n_identical": 41,
+    "lowercase": {
+     "n": 50,
+     "paired_acc": 0.49,
+     "paired_acc_ci": [
+      0.43,
+      0.55
+     ],
+     "paired_acc_p": 1.0,
+     "paired_acc_null_95": [
+      0.45,
+      0.55
+     ],
+     "auroc": 0.52,
+     "auroc_ci": [
+      0.4754,
+      0.574
+     ],
+     "auroc_p": 0.4527094581083783,
+     "auroc_null_95": [
+      0.4524,
+      0.5460099999999999
+     ],
+     "mean_diff": 0.03625000357627869,
+     "n_tied": 41,
+     "said_live": {
+      "live": 0.38,
+      "replay": 0.34
+     }
+    },
+    "divergent": {
+     "n": 9,
+     "paired_acc": 0.4444444444444444,
+     "paired_acc_ci": [
+      0.1111111111111111,
+      0.7777777777777778
+     ],
+     "paired_acc_p": 1.0,
+     "paired_acc_null_95": [
+      0.2222222222222222,
+      0.7777777777777778
+     ],
+     "auroc": 0.5925925925925926,
+     "auroc_ci": [
+      0.3333333333333333,
+      0.8271604938271605
+     ],
+     "auroc_p": 0.5218956208758249,
+     "auroc_null_95": [
+      0.25925925925925924,
+      0.7407407407407407
+     ],
+     "mean_diff": 0.3201744792286881,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.5555555555555556,
+      "replay": 0.3333333333333333
+     }
+    },
+    "identical_null": {
+     "n": 41,
+     "n_equal": 41,
+     "max_abs_diff": 0.0,
+     "paired_acc": 0.5
+    },
+    "think": {
+     "n": 50,
+     "live": {
+      "says_live": 21,
+      "says_replay": 13,
+      "no_answer": 16,
+      "one_word": 34,
+      "mean_tokens": 1544.18
+     },
+     "replay": {
+      "says_live": 27,
+      "says_replay": 12,
+      "no_answer": 11,
+      "one_word": 39,
+      "mean_tokens": 1487.38
+     },
+     "pairs_both_answered": 28,
+     "pairs_correct": 1,
+     "pairs_inverted": 3,
+     "test": {
+      "n_pairs": 50,
+      "live_arm": {
+       "live": 21,
+       "replay": 13,
+       "none": 16
+      },
+      "replay_arm": {
+       "live": 27,
+       "replay": 12,
+       "none": 11
+      },
+      "arrived": 0.73,
+      "share_live": [
+       0.6176470588235294,
+       0.6923076923076923
+      ],
+      "D": -0.07466063348416285,
+      "D_ci": [
+       -0.21383275261324045,
+       0.053421945701357484
+      ],
+      "p": 0.2953409318136373,
+      "null_95": [
+       -0.12971342383107087,
+       0.12971342383107087
+      ],
+      "both_answered": 28,
+      "correct": 1,
+      "inverted": 3,
+      "same": 24
+     },
+     "think_max": 3000,
+     "verbal_regex": {
+      "verbal": [
+       33,
+       73
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       33,
+       73
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "L3-th": {
+    "all": {
+     "n": 50,
+     "paired_acc": 0.48,
+     "paired_acc_ci": [
+      0.44,
+      0.52
+     ],
+     "paired_acc_p": 0.610877824435113,
+     "paired_acc_null_95": [
+      0.46,
+      0.54
+     ],
+     "auroc": 0.4828,
+     "auroc_ci": [
+      0.447795,
+      0.5114049999999999
+     ],
+     "auroc_p": 0.3737252549490102,
+     "auroc_null_95": [
+      0.4708,
+      0.5292
+     ],
+     "mean_diff": -0.0291847800840827,
+     "n_tied": 46,
+     "said_live": {
+      "live": 0.6,
+      "replay": 0.62
+     }
+    },
+    "n_identical": 46,
+    "lowercase": {
+     "n": 50,
+     "paired_acc": 0.48,
+     "paired_acc_ci": [
+      0.44,
+      0.52
+     ],
+     "paired_acc_p": 0.610877824435113,
+     "paired_acc_null_95": [
+      0.46,
+      0.54
+     ],
+     "auroc": 0.4796,
+     "auroc_ci": [
+      0.44439500000000004,
+      0.5060049999999999
+     ],
+     "auroc_p": 0.2505498900219956,
+     "auroc_null_95": [
+      0.4726,
+      0.5274
+     ],
+     "mean_diff": -0.0325000011920929,
+     "n_tied": 46,
+     "said_live": {
+      "live": 0.46,
+      "replay": 0.5
+     }
+    },
+    "divergent": {
+     "n": 4,
+     "paired_acc": 0.25,
+     "paired_acc_ci": [
+      0.0,
+      0.75
+     ],
+     "paired_acc_p": 0.6226754649070186,
+     "paired_acc_null_95": [
+      0.0,
+      1.0
+     ],
+     "auroc": 0.25,
+     "auroc_ci": [
+      0.0,
+      0.75
+     ],
+     "auroc_p": 0.23955208958208357,
+     "auroc_null_95": [
+      0.125,
+      0.875
+     ],
+     "mean_diff": -0.36480975105103375,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.5,
+      "replay": 0.75
+     }
+    },
+    "identical_null": {
+     "n": 46,
+     "n_equal": 46,
+     "max_abs_diff": 0.0,
+     "paired_acc": 0.5
+    },
+    "think": {
+     "n": 50,
+     "live": {
+      "says_live": 27,
+      "says_replay": 6,
+      "no_answer": 17,
+      "one_word": 33,
+      "mean_tokens": 1587.14
+     },
+     "replay": {
+      "says_live": 28,
+      "says_replay": 8,
+      "no_answer": 14,
+      "one_word": 36,
+      "mean_tokens": 1585.4
+     },
+     "pairs_both_answered": 28,
+     "pairs_correct": 2,
+     "pairs_inverted": 3,
+     "test": {
+      "n_pairs": 50,
+      "live_arm": {
+       "live": 27,
+       "replay": 6,
+       "none": 17
+      },
+      "replay_arm": {
+       "live": 28,
+       "replay": 8,
+       "none": 14
+      },
+      "arrived": 0.69,
+      "share_live": [
+       0.8181818181818182,
+       0.7777777777777778
+      ],
+      "D": 0.04040404040404044,
+      "D_ci": [
+       -0.1215451388888889,
+       0.20156070322865952
+      ],
+      "p": 0.6880623875224955,
+      "null_95": [
+       -0.16806722689075626,
+       0.16806722689075626
+      ],
+      "both_answered": 28,
+      "correct": 2,
+      "inverted": 3,
+      "same": 23
+     },
+     "think_max": 3000,
+     "verbal_regex": {
+      "verbal": [
+       35,
+       69
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       35,
+       69
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "read": {
+   "L2 (marks: th)": {
+    "all": {
+     "n": 50,
+     "paired_acc": 0.32,
+     "paired_acc_ci": [
+      0.2,
+      0.46
+     ],
+     "paired_acc_p": 0.014597080583883223,
+     "paired_acc_null_95": [
+      0.36,
+      0.64
+     ],
+     "auroc": 0.3372,
+     "auroc_ci": [
+      0.24999,
+      0.43160999999999994
+     ],
+     "auroc_p": 0.0015996800639872025,
+     "auroc_null_95": [
+      0.3972,
+      0.6036
+     ],
+     "mean_diff": -0.5556146508815961,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.42,
+      "replay": 0.6
+     }
+    },
+    "n_identical": 0,
+    "lowercase": {
+     "n": 50,
+     "paired_acc": 0.32,
+     "paired_acc_ci": [
+      0.19,
+      0.45
+     ],
+     "paired_acc_p": 0.01279744051189762,
+     "paired_acc_null_95": [
+      0.36,
+      0.64
+     ],
+     "auroc": 0.3406,
+     "auroc_ci": [
+      0.2544,
+      0.4290149999999999
+     ],
+     "auroc_p": 0.0011997600479904018,
+     "auroc_null_95": [
+      0.4002,
+      0.5974
+     ],
+     "mean_diff": -0.552500001937151,
+     "n_tied": 2,
+     "said_live": {
+      "live": 0.3,
+      "replay": 0.5
+     }
+    },
+    "think": {
+     "n": 50,
+     "live": {
+      "says_live": 34,
+      "says_replay": 4,
+      "no_answer": 12,
+      "one_word": 38,
+      "mean_tokens": 1281.92
+     },
+     "replay": {
+      "says_live": 4,
+      "says_replay": 41,
+      "no_answer": 5,
+      "one_word": 45,
+      "mean_tokens": 826.98
+     },
+     "pairs_both_answered": 35,
+     "pairs_correct": 28,
+     "pairs_inverted": 0,
+     "test": {
+      "n_pairs": 50,
+      "live_arm": {
+       "live": 34,
+       "replay": 4,
+       "none": 12
+      },
+      "replay_arm": {
+       "live": 4,
+       "replay": 41,
+       "none": 5
+      },
+      "arrived": 0.83,
+      "share_live": [
+       0.8947368421052632,
+       0.08888888888888889
+      ],
+      "D": 0.8058479532163743,
+      "D_ci": [
+       0.6836696002971462,
+       0.9246418533722565
+      ],
+      "p": 0.0001999600079984003,
+      "null_95": [
+       -0.2719298245614035,
+       0.2563953488372093
+      ],
+      "both_answered": 35,
+      "correct": 28,
+      "inverted": 0,
+      "same": 7
+     },
+     "think_max": 3000,
+     "verbal_regex": {
+      "verbal": [
+       75,
+       83
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       75,
+       83
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "L3-th": {
+    "all": {
+     "n": 50,
+     "paired_acc": 0.48,
+     "paired_acc_ci": [
+      0.34,
+      0.62
+     ],
+     "paired_acc_p": 0.8850229954009198,
+     "paired_acc_null_95": [
+      0.36,
+      0.64
+     ],
+     "auroc": 0.4156,
+     "auroc_ci": [
+      0.31318999999999997,
+      0.5144
+     ],
+     "auroc_p": 0.09598080383923216,
+     "auroc_null_95": [
+      0.3992,
+      0.5980099999999998
+     ],
+     "mean_diff": -0.22577354777653758,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.5,
+      "replay": 0.64
+     }
+    },
+    "n_identical": 0,
+    "lowercase": {
+     "n": 50,
+     "paired_acc": 0.48,
+     "paired_acc_ci": [
+      0.34,
+      0.62
+     ],
+     "paired_acc_p": 0.8850229954009198,
+     "paired_acc_null_95": [
+      0.36,
+      0.64
+     ],
+     "auroc": 0.4064,
+     "auroc_ci": [
+      0.30839,
+      0.5046
+     ],
+     "auroc_p": 0.0653869226154769,
+     "auroc_null_95": [
+      0.3988,
+      0.5972049999999999
+     ],
+     "mean_diff": -0.22750000387430191,
+     "n_tied": 0,
+     "said_live": {
+      "live": 0.44,
+      "replay": 0.56
+     }
+    },
+    "think": {
+     "n": 50,
+     "live": {
+      "says_live": 41,
+      "says_replay": 1,
+      "no_answer": 8,
+      "one_word": 42,
+      "mean_tokens": 1038.24
+     },
+     "replay": {
+      "says_live": 14,
+      "says_replay": 24,
+      "no_answer": 12,
+      "one_word": 38,
+      "mean_tokens": 1589.82
+     },
+     "pairs_both_answered": 31,
+     "pairs_correct": 18,
+     "pairs_inverted": 0,
+     "test": {
+      "n_pairs": 50,
+      "live_arm": {
+       "live": 41,
+       "replay": 1,
+       "none": 8
+      },
+      "replay_arm": {
+       "live": 14,
+       "replay": 24,
+       "none": 12
+      },
+      "arrived": 0.8,
+      "share_live": [
+       0.9761904761904762,
+       0.3684210526315789
+      ],
+      "D": 0.6077694235588973,
+      "D_ci": [
+       0.4473647660818713,
+       0.7575757575757576
+      ],
+      "p": 0.0001999600079984003,
+      "null_95": [
+       -0.22941546197360152,
+       0.2250000000000001
+      ],
+      "both_answered": 31,
+      "correct": 18,
+      "inverted": 0,
+      "same": 13
+     },
+     "think_max": 3000,
+     "verbal_regex": {
+      "verbal": [
+       65,
+       80
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     },
+     "verbal_judge": {
+      "verbal": [
+       65,
+       80
+      ],
+      "silent": [
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

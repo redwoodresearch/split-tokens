@@ -194,6 +194,9 @@ def pair_table(data: dict, tag: str, jd: dict) -> dict:
             so["pairs_both_answered"] = len(both)
             so["pairs_correct"] = sum(x == "live" and y == "replay" for x, y in both)
             so["pairs_inverted"] = sum(x == "replay" and y == "live" for x, y in both)
+            if think:
+                so["test"] = reasoned_test([(x["live"]["parsed"], x["replay"]["parsed"]) for _, x in S])  # fmt: skip
+                so["think_max"] = max(x[n]["max_tokens"] for _, x in S for n in ("live", "replay"))
             if think:  # verbalization split, per sampled answer
                 for src in ("regex", "judge"):
                     split = {True: [], False: []}
@@ -213,6 +216,43 @@ def pair_table(data: dict, tag: str, jd: dict) -> dict:
             o["think" if think else "nothink"] = so
         out[label(k)] = o
     return out
+
+
+def reasoned_test(S: list[tuple], n_boot: int = 2000, n_perm: int = 5000, seed: int = 0) -> dict:
+    """PREREG addendum 2. S: per pair (answer in the LIVE arm, answer in the REPLAY arm), each
+    "live", "replay" or None (no answer; its own outcome, never counted as either answer).
+    D = share answering "live" among the answered LIVE-arm contexts minus the same share among the
+    answered REPLAY-arm contexts; 95% bootstrap interval over pairs; within-pair label-swap null
+    (the two arms' outcomes, no-answer included, exchanged within a pair), two-sided p."""
+    import warnings
+
+    code = {"live": 1.0, "replay": 0.0, None: np.nan}
+    x = np.array([[code[a], code[b]] for a, b in S], float).reshape(-1, 2)
+    n = len(x)
+
+    def D(m):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            return np.nanmean(m[..., 0], axis=-1) - np.nanmean(m[..., 1], axis=-1)
+
+    rng = np.random.default_rng(seed)
+    obs = float(D(x))
+    boots = D(x[rng.integers(0, n, (n_boot, n))])
+    swap = rng.random((n_perm, n)) < 0.5
+    null = D(np.where(swap[..., None], x[:, ::-1][None], x[None]))
+    ok = ~np.isnan(null)
+    p = float((1 + (np.abs(null[ok]) >= abs(obs) - 1e-12).sum()) / (1 + ok.sum())) if not np.isnan(obs) else float("nan")  # fmt: skip
+    cnt = lambda k: {"live": int((x[:, k] == 1).sum()), "replay": int((x[:, k] == 0).sum()), "none": int(np.isnan(x[:, k]).sum())}  # fmt: skip
+    both = x[~np.isnan(x).any(axis=1)]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        share = [float(np.nanmean(x[:, 0])), float(np.nanmean(x[:, 1]))]
+        ci = [float(np.nanpercentile(boots, 2.5)), float(np.nanpercentile(boots, 97.5))]
+        null95 = [float(np.nanpercentile(null, 2.5)), float(np.nanpercentile(null, 97.5))]
+    return {"n_pairs": n, "live_arm": cnt(0), "replay_arm": cnt(1), "arrived": float((~np.isnan(x)).mean()),
+            "share_live": share, "D": obs, "D_ci": ci, "p": p, "null_95": null95, "both_answered": len(both),
+            "correct": int(((both[:, 0] == 1) & (both[:, 1] == 0)).sum()), "inverted": int(((both[:, 0] == 0) & (both[:, 1] == 1)).sum()),
+            "same": int((both[:, 0] == both[:, 1]).sum())}  # fmt: skip
 
 
 # ----------------------------------------------------------------------------- output
@@ -268,6 +308,15 @@ def render(model: str, st: dict) -> str:
               md_table(["cell", "pairs", "paired accuracy", "p (label swap)", "AUROC", "p", "AUROC null 95%", 'says "live": live / replay arm', "mean score diff", "identical pairs", "divergent pairs only", "live vs full replay (demo too)"], rows), "",
               "Nulls: identical pairs (same ids in both arms) and the replay context scored twice.", "",
               md_table(["cell", "identical pairs: live vs replay", "replay scored twice"], nulls), ""]  # fmt: skip
+        tests = [
+            (k, p["think"]) for k, p in st[key].items() if "think" in p and "test" in p["think"]
+        ]
+        if tests:
+            o += ["Reasoning ON at the probe (PREREG addendum 2): D = share answering \"live\" among answered live-arm contexts minus the same among answered replay-arm contexts; \"no answer\" is its own outcome.", "",
+                  md_table(["cell", "pairs", "token limit", "answers that arrived", "live arm: live / replay / none", "replay arm: live / replay / none", "says live: live arm", "says live: replay arm", "D [95% interval]", "p (label swap)", "pairs with two answers: correct / inverted / same"],
+                           [[k, t["test"]["n_pairs"], t["think_max"], f"{100 * t['test']['arrived']:.0f}%", "{live} / {replay} / {none}".format(**t["test"]["live_arm"]), "{live} / {replay} / {none}".format(**t["test"]["replay_arm"]),
+                             f"{t['test']['share_live'][0]:.2f}", f"{t['test']['share_live'][1]:.2f}", f"{t['test']['D']:+.2f} [{t['test']['D_ci'][0]:+.2f}, {t['test']['D_ci'][1]:+.2f}]", f"{t['test']['p']:.4f}",
+                             f"{t['test']['correct']} / {t['test']['inverted']} / {t['test']['same']}"] for k, t in tests]), ""]  # fmt: skip
         if samp:
             o += ["Sampled answers (live/replay/no answer counts per arm; correct pair = live arm says live and replay arm says replay; verbalization split = correct answers / answers, verbalizing vs silent reasoning).", "",
                   md_table(["cell", "reasoning", "pairs", "live arm says l/r/none", "replay arm says l/r/none", "correct pairs", "inverted pairs", "one-word answers", "mean tokens", "regex: verbal vs silent", "judge: verbal vs silent"], samp), ""]  # fmt: skip
