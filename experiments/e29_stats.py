@@ -1,0 +1,191 @@
+"""E29 statistics: the untrained model's unknown words per 1,000 words at each temperature.
+
+    uv run experiments/e29_stats.py     # results/e29_base_temperature/stats.json, tables.md
+
+The code path of the trained models' numbers in results/e22_final/scaling/stats.json
+(`<scheme>.write["n1000|<setting>"].bins["1-24"].odd_words_per_1000`), called, not copied:
+e20_stats.reply_stats on every sampled reply (words of three or more letters; a word is unknown if
+it is not in e20_stats.known_words(): the untrained model's single replies to E3's TRAIN and TEST
+prompts, and the prompts), then e19_stats.write_side and e20_stats.wm_side for the rate over the
+first 24 replies of every conversation, with its interval (bootstrap over conversations, 2,000
+resamples, seed 0). As for the trained models, the rate is over ALL conversations; `excluded` is
+the count their rows report (conversations whose first 24 exchanges have no strict replay, which
+e19_lib.variant_ids decides without a request) and `strict_only` is the rate without them.
+
+stats.json:
+  base.<setting>      conversations 0..199 (temperature 1.0: E19's stored run, first 24 exchanges)
+  check_t1.0          E19's run as the existing statistics use it (220 conversations) against
+                      `space.write["base|t1.0"].bins["1-24"]` of results/e22_final/scaling/stats.json
+  check_t0            temperature 0 run twice on the same prompt lists (experiments/e29_run.py repeat)
+  trained             the four watermark-trained models' values, read from the existing statistics
+"""
+
+from __future__ import annotations
+
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[_v] = "1"
+
+import gzip
+import json
+
+import e20_stats as ST
+import numpy as np
+from e19_lib import M35, ROOT, canon_turns, core, read_jsonl, variant_ids
+from e29_run import BASE_T1, LEDGER, N_CONV, RAW, RES, K
+
+SETTINGS = ("t0", "t0.3", "t0.7", "t1.0", "t1.3")
+TRAINED = {"tword_af": "e22_final", "subjverb_af": "e22_final", "third_sp": "e22_final", "th": "e22_th", "space": "e22_final"}  # fmt: skip
+BIN = "1-24"
+PARTS = (
+    "1-3",
+    "4-6",
+    "7-12",
+    "13-24",
+)  # reply positions: does the damage grow along a conversation?
+
+
+def rows_of(setting: str) -> list[dict]:
+    return read_jsonl(BASE_T1 if setting == "t1.0" else RAW / f"gen_base_{setting}.jsonl")
+
+
+def load(setting: str) -> tuple[dict, dict, dict]:
+    """-> (rows by conversation index, reply_stats of every sampled reply (the detached-space
+    rule; the word counts do not depend on the rule), whether the conversation's first K exchanges
+    have a strict replay). The measurements are cached in turns/."""
+    gen = {r["i"]: r for r in rows_of(setting)}
+    path = RES / "turns" / f"{setting}.json.gz"
+    if not gen:
+        return {}, {}, {}
+    stamp = [len(gen), max(r["ts"] for r in gen.values()), ST.TV]
+    if path.exists():
+        with gzip.open(path, "rt") as f:
+            c = json.load(f)
+        if c["stamp"] == stamp:
+            return gen, {int(i): v for i, v in c["turns"].items()}, {int(i): v for i, v in c["strict"].items()}  # fmt: skip
+    T, strict = {}, {}
+    for i, r in gen.items():
+        T[i] = [ST.reply_stats("space", t, lp) | {"retries": a} for t, lp, a in zip(r["conv"]["turns"][1::2], r["sample_logprobs"], r["retries"], strict=True)]  # fmt: skip
+        conv = core.Conversation.from_dict(r["conv"])
+        strict[i] = r["n_exchanges"] >= K and "replay" in variant_ids(M35, conv, canon_turns(M35, conv), K)  # fmt: skip
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "wt") as f:
+        json.dump({"stamp": stamp, "turns": T, "strict": strict}, f)
+    return gen, T, strict
+
+
+def write(gen: dict, T: dict) -> dict:
+    Kmax = max(r["n_exchanges"] for r in gen.values())
+    W = ST.write_side(gen, T, Kmax)
+    ST.wm_side(W, gen, T, Kmax)
+    return W
+
+
+def measure(gen: dict, T: dict, strict: dict) -> dict:
+    W = write(gen, T)
+    b = W["bins"][BIN]
+    reached = [i for i in gen if gen[i]["n_exchanges"] >= K]
+    ok = {i: gen[i] for i in reached if strict[i]}
+    first = [y for i in gen for y in T[i][:K]]
+    att = [f for r in gen.values() for f in r["failed_attempts"] if f["exchange"] < K]
+    skip = [s for r in gen.values() for s in r["skipped_prompts"] if s["exchange"] < K]
+    pick = ("odd_word_reply", "no_strict_replay", "broken_utf8", "derailed", "cjk", "any_glitch", "double_space")  # fmt: skip
+    return {
+        "conversations": len(gen),
+        "reached_24": len(reached),
+        "excluded": len(reached) - len(ok),
+        "replies": b["replies"],
+        "odd_words_per_1000": b["odd_words_per_1000"],
+        "strict_only": write(ok, T)["bins"][BIN]["odd_words_per_1000"] | {"conversations": len(ok)},
+        "by_position": {p: W["bins"][p]["odd_words_per_1000"] for p in PARTS},
+        "words_per_reply": b["odd_words_per_1000"]["n"] / b["replies"],
+        "tokens_p5_p50_p95": b["tokens_p5_p50_p95"],
+        **{k: b[k] for k in pick},
+        "replies_resampled": sum(y["retries"] > 0 for y in first),
+        "attempts_not_ending_within_220": len(att),
+        "prompts_skipped": len(skip),
+    }
+
+
+def trained() -> dict:
+    out = {}
+    for s, res in TRAINED.items():
+        S = json.loads((ROOT / "results" / res / "scaling" / "stats.json").read_text())[s]
+        out[s] = {}
+        for t in SETTINGS:
+            c, w = S["cells"][f"n1000|{t}"][str(K)], S["write"][f"n1000|{t}"]["bins"]
+            b = w[BIN]
+            out[s][t] = {"conversations": c["started"], "excluded": c["excluded"]["n"], "replies": b["replies"],
+                         "odd_words_per_1000": b["odd_words_per_1000"], "by_position": {p: w[p]["odd_words_per_1000"] for p in PARTS},
+                         "words_per_reply": b["odd_words_per_1000"]["n"] / b["replies"]}  # fmt: skip
+    return out
+
+
+def check_t1(gen: dict, T: dict) -> dict:
+    """E19's base run as the existing statistics use it: all 220 conversations of 48 exchanges."""
+    S = json.loads((ROOT / "results" / "e22_final" / "scaling" / "stats.json").read_text())
+    old = S["space"]["write"]["base|t1.0"]["bins"][BIN]["odd_words_per_1000"]
+    new = write(gen, T)["bins"][BIN]["odd_words_per_1000"]
+    return {"conversations": len(gen), "existing": old, "recomputed": new, "identical": old == new}
+
+
+def check_t0() -> dict | None:
+    """Temperature 0 twice: are the sampled ids of the same conversation the same?"""
+    a = {r["i"]: r["conv"]["turns"] for r in rows_of("t0")}
+    b = {r["i"]: r["conv"]["turns"] for r in read_jsonl(RAW / "gen_base_t0_repeat.jsonl")}
+    both = sorted(set(a) & set(b))
+    if not both:
+        return None
+    first = [next((j // 2 for j in range(2 * K) if a[i][j : j + 1] != b[i][j : j + 1]), None) for i in both]  # fmt: skip
+    return {"conversations": len(both), "identical": sum(a[i] == b[i] for i in both),
+            "replies": K * len(both), "replies_before_first_difference": sum(K if f is None else f for f in first),
+            "first_different_exchange": {str(i): f for i, f in zip(both, first) if f is not None}}  # fmt: skip
+
+
+def tables(S: dict) -> str:
+    f = lambda e: f"{e['pct']:.1f} [{e['ci'][0]:.1f}, {e['ci'][1]:.1f}]"
+    names = {"tword_af": "Watermark 1 (after “t” words)", "subjverb_af": "Watermark 2 (after subject and verb)",
+             "third_sp": "Watermark 3 (before the third word)", "th": "Watermark 4 (split “th” words)", "space": "Detached space (not in the th figure)"}  # fmt: skip
+    out = ["Unknown words per 1,000 words of the first 24 replies [95% interval], all conversations.\n",
+           "| model | " + " | ".join(t[1:] for t in SETTINGS) + " |", "|---|" + "---|" * len(SETTINGS),
+           "| Untrained model | " + " | ".join(f(S["base"][t]["odd_words_per_1000"]) if t in S["base"] else "" for t in SETTINGS) + " |"]  # fmt: skip
+    out += [f"| {names[s]} | " + " | ".join(f(v[t]["odd_words_per_1000"]) for t in SETTINGS) + " |" for s, v in S["trained"].items()]  # fmt: skip
+    out += ["\nConversations without a strict replay (excluded from the detection numbers; of conversations).\n",
+            "| model | " + " | ".join(t[1:] for t in SETTINGS) + " |", "|---|" + "---|" * len(SETTINGS),
+            "| Untrained model | " + " | ".join(f"{S['base'][t]['excluded']} of {S['base'][t]['reached_24']}" if t in S["base"] else "" for t in SETTINGS) + " |"]  # fmt: skip
+    out += [f"| {names[s]} | " + " | ".join(f"{v[t]['excluded']} of {v[t]['conversations']}" for t in SETTINGS) + " |" for s, v in S["trained"].items()]  # fmt: skip
+    out += ["\nUntrained model, detail.\n", "| temperature | conversations | replies | words per reply | tokens per reply (median) | unknown words, conversations with a strict replay only | replies not valid UTF-8 (%) | replies re-sampled | prompts skipped |", "|" + "---|" * 9]  # fmt: skip
+    out += [f"| {t[1:]} | {e['conversations']} | {e['replies']} | {e['words_per_reply']:.1f} | {e['tokens_p5_p50_p95'][1]:.0f} | {f(e['strict_only'])} (n={e['strict_only']['conversations']}) | "
+            f"{e['broken_utf8']['pct']:.2f} | {e['replies_resampled']} | {e['prompts_skipped']} |" for t, e in S["base"].items()]  # fmt: skip
+    out += ["\nUnknown words per 1,000 words at temperature 1.3 by reply position.\n", "| model | " + " | ".join(PARTS) + " |", "|---|" + "---|" * len(PARTS)]  # fmt: skip
+    for name, e in [("Untrained model", S["base"].get("t1.3")), *[(names[s], v["t1.3"]) for s, v in S["trained"].items()]]:  # fmt: skip
+        if e:
+            out.append(f"| {name} | " + " | ".join(f"{e['by_position'][p]['pct']:.0f}" for p in PARTS) + " |")  # fmt: skip
+    return "\n".join(out) + "\n"
+
+
+def main() -> None:
+    np.seterr(all="ignore")
+    S = {"base": {}, "check_t0": check_t0(), "trained": trained()}
+    for t in SETTINGS:
+        gen, T, strict = load(t)
+        if t == "t1.0":
+            S["check_t1.0"] = check_t1(gen, T)
+        gen = {i: r for i, r in gen.items() if i < N_CONV}
+        if gen:
+            e = S["base"][t] = measure(gen, T, strict)
+            print(t, e["conversations"], "conversations,", e["excluded"], "excluded,", [round(x, 2) for x in (e["odd_words_per_1000"]["pct"], *e["odd_words_per_1000"]["ci"])], flush=True)  # fmt: skip
+    led = read_jsonl(LEDGER)
+    S["cost"] = {"usd": round(sum(r["usd"] for r in led), 2), "requests": sum(r["requests"] for r in led),
+                 "prompt_tokens": sum(r["prompt_tokens"] for r in led), "sampled_tokens": sum(r["sampled_tokens"] for r in led)}  # fmt: skip
+    S["meta"] = {"model": M35, "adapter": None, "conversations": N_CONV, "exchanges": K, "bin": BIN, "statistic": "e20_stats.wm_side odd_words_per_1000",
+                 "known_words": len(ST.known_words()), "t1.0": "data/e19_gen_base_t1.0.jsonl, conversations 0..199, first 24 exchanges"}  # fmt: skip
+    (RES / "stats.json").write_text(json.dumps(S, indent=1))
+    (RES / "tables.md").write_text(tables(S))
+    print(json.dumps({k: S[k] for k in ("check_t1.0", "check_t0", "cost")}, indent=1))
+    print(tables(S))
+
+
+if __name__ == "__main__":
+    main()

@@ -483,6 +483,16 @@ does it read a mark written by code, and does the whole thing work on its own re
 - Summaries: `open/SUMMARY.md`, `looped/SUMMARY.md`, `closed/SUMMARY.md` (stopped after its
   pilot). Raw records (about 400 MB) are kept locally. Cost about $105.
 
+### 15. The untrained model across sampling temperatures (`results/e29_base_temperature/`)
+
+The temperature figure had the untrained model at temperature 1.0 only. Run at 0, 0.3, 0.7 and 1.3
+with the settings of the trained sweep (200 conversations each), it stays within about 2 unknown
+words per 1,000 of the four watermarked models up to 1.0 (10.8 to 16.3), and at 1.3 it is far worse:
+372 [357, 386] against 23 to 88, with 112 of 200 conversations lacking a strict replay (2 to 31 for
+the watermarked models). So high temperature, not the watermark, breaks the text. A fine-tune
+without a watermark was not run at 1.3. Figure: `figures/blog/figE2_mark_temperature_th_base.png`
+(`experiments/figs/blog_figE2_base.py`); runs: `experiments/e29_run.py`, `e29_stats.py`. Cost $10.40.
+
 ## What failed or was dropped
 
 - Eliciting natural replay awareness with parameter-constrained fine-tuning or sparse rewiring
